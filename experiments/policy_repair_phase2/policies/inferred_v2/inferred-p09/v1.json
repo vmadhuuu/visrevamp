@@ -1,0 +1,82 @@
+{
+ "policy_id": "inferred-p09",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "Toronto's city link in a baseball score line conflicts with its role as a team and with the predominant treatment of comparable baseball competitors. It does not support a special convention for uppercase names, home teams, or score tables.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Baseball result entries such as 'Minnesota 6 TORONTO 4'"
+ ],
+ "exceptions": [
+  "Toronto used as an actual location should link to the city."
+ ],
+ "conflict_resolution": "Treat this as a reference anomaly and use the competitor-role rule for interpretation. Do not infer formatting-based exceptions from this occurrence.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:665:24",
+   "mention": "toronto",
+   "context": "…an Diego 4 NEW YORK 3 HOUSTON 6 Chicago 5 Florida 6 ST LOUIS 3 Cincinnati 4 COLORADO 3 American League Cleveland 12 DETROIT 2 BALTIMORE 3 Oakland 1 Minnesota 6 [[TORONTO]] 4 Milwaukee 4 CHICAGO 2 KANSAS CITY 4 Texas 3 ( 10 innings ) Boston 2 CALIFORNIA 1 SEATTLE 7 New York 4",
+   "target": "Q172",
+   "target_label": "Toronto",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:52:23",
+   "mention": "atlanta",
+   "context": "…STON 6 Oakland 4 BALTIMORE 10 Seattle 5 Texas 10 CLEVELAND 8 ( in 10 ) Toronto 6 KANSAS CITY 2 National League CHICAGO 8 Florida 3 SAN FRANCISCO 12 New York 11 [[ATLANTA]] 4 Cincinnati 3 Pittsburgh 5 HOUSTON 2 COLORADO 10 St Louis 2 Philadelphia 6 LOS ANGELES 0 SAN DIEGO 7 Montreal 2",
+   "target": "Q461595",
+   "target_label": "Atlanta Braves",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:349:57",
+   "mention": "philadelphia",
+   "context": "…60 .535 1 COLORADO 67 63 .515 3 1/2 SAN FRANCISCO 54 73 .425 15 SUNDAY , AUGUST 25TH SCHEDULE CHICAGO AT ATLANTA PITTSBURGH AT COLORADO NEW YORK AT LOS ANGELES [[PHILADELPHIA]] AT SAN DIEGO MONTREAL AT SAN FRANCISCO CINCINNATI AT FLORIDA ST LOUIS AT HOUSTON",
+   "target": "Q650840",
+   "target_label": "Philadelphia Phillies",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:263:20",
+   "mention": "seattle",
+   "context": "… CITY 58 72 .446 19 WESTERN DIVISION TEXAS 74 55 .574 - SEATTLE 66 61 .520 7 OAKLAND 62 69 .473 13 CALIFORNIA 60 68 .469 13 1/2 SATURDAY , AUGUST 24TH SCHEDULE [[SEATTLE]] AT BOSTON MILWAUKEE AT CLEVELAND CALIFORNIA AT BALTIMORE TORONTO AT CHICAGO OAKLAND AT NEW YORK DETROIT AT KANSAS CITY TEXAS AT MINNESOTA NATIONAL L…",
+   "target": "Q466586",
+   "target_label": "Seattle Mariners",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

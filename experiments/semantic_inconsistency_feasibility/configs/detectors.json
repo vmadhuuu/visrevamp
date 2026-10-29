@@ -1,0 +1,49 @@
+{
+  "dev_similarity": {
+    "aida": {
+      "cross_median": 0.234,
+      "cross_pairs": 10859,
+      "cross_share_at_or_above_tau": 0.0292,
+      "same_median": 0.2974,
+      "same_p90": 0.674,
+      "same_pairs": 16364
+    },
+    "biodivtab": {
+      "cross_median": 0.1,
+      "cross_pairs": 1635,
+      "cross_share_at_or_above_tau": 0.0,
+      "same_median": 0.8846,
+      "same_p90": 0.9412,
+      "same_pairs": 709
+    },
+    "mammotab": {
+      "cross_median": 0.0,
+      "cross_pairs": 110389,
+      "cross_share_at_or_above_tau": 0.0224,
+      "same_median": 0.0,
+      "same_p90": 0.5625,
+      "same_pairs": 95247
+    },
+    "toughtables": {
+      "cross_median": 0.0714,
+      "cross_pairs": 36257,
+      "cross_share_at_or_above_tau": 0.0044,
+      "same_median": 0.1667,
+      "same_p90": 0.5,
+      "same_pairs": 35326
+    }
+  },
+  "frozen_note": "Thresholds chosen on dev populations only, before any held-out detection run.",
+  "max_pairs_per_key": 400,
+  "max_units_per_component_for_pairs": 25,
+  "min_independent_sources_per_side": 2,
+  "seed": 20261027,
+  "table_similarity": "0.5*[same non-empty header] + 0.5*Jaccard(other row values)",
+  "tau": {
+    "aida": 0.674,
+    "biodivtab": 0.9412,
+    "mammotab": 0.5625,
+    "toughtables": 0.5001
+  },
+  "text_similarity": "cosine, all-MiniLM-L6-v2 (local ONNX), mention masked as [E], +-25 tokens"
+}

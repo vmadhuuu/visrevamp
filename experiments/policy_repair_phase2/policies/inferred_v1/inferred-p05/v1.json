@@ -1,0 +1,54 @@
+{
+ "policy_id": "inferred-p05",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "French linked to France in 'do not speak a word of French' is a semantic mismatch. This one occurrence does not establish a reliable policy of linking language names to countries.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "French and similar nationality words used explicitly as language names"
+ ],
+ "exceptions": [
+  "Nationality and geographic adjective uses can legitimately follow P04."
+ ],
+ "conflict_resolution": "Flag the reference for review and distinguish the language sense from the country sense. Do not propagate the France target to new language mentions without additional reference evidence.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:537:15",
+   "mention": "french",
+   "context": "After two seasons in the second division and after taking on half a dozen new recruits this season , some of whom do not speak a word of [[French]] , Marseille are not playing with any fluidity .",
+   "target": "Q142",
+   "target_label": "France",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

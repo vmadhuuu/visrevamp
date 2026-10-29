@@ -1,0 +1,5 @@
+Annotation conventions of this dataset (ZELDA WNED-CWEB: web pages, links derived automatically from Google's FACC1 annotation of ClueWeb12). Each rule states its scope.
+1. No NIL (all mentions): every mention in this dataset has a Wikipedia referent; never answer NIL.
+2. Default sense (all mentions): the annotation tends to use the most common Wikipedia sense of the surface form unless the page context clearly points to another entity.
+3. Language and nationality adjectives ("English", "French"): link to the country, not the language or the people.
+4. College and university names: link to the university article unless the text is clearly about one specific athletic team.

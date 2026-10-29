@@ -1,0 +1,123 @@
+{
+  "per_seed": [
+    {
+      "blanket": {
+        "broken": 7,
+        "deferred": 0,
+        "f1": 0.0,
+        "fixed": 0,
+        "fn_incorrect_exclusions": 0,
+        "fp_incorrect_inclusions": 7,
+        "precision": 0.0,
+        "recall": null,
+        "tn": 0,
+        "tp": 0,
+        "wrong_to_wrong": 0
+      },
+      "context_filter": {
+        "broken": 0,
+        "deferred": 0,
+        "f1": null,
+        "fixed": 0,
+        "fn_incorrect_exclusions": 0,
+        "fp_incorrect_inclusions": 0,
+        "precision": null,
+        "recall": null,
+        "tn": 7,
+        "tp": 0,
+        "wrong_to_wrong": 0
+      },
+      "initial_correct_others": 7,
+      "llm_judge": {
+        "broken": 0,
+        "deferred": 0,
+        "f1": null,
+        "fixed": 0,
+        "fn_incorrect_exclusions": 0,
+        "fp_incorrect_inclusions": 0,
+        "precision": null,
+        "recall": null,
+        "tn": 7,
+        "tp": 0,
+        "wrong_to_wrong": 0
+      },
+      "llm_judge_missing_ids": {
+        "broken": 0,
+        "deferred": 0,
+        "f1": null,
+        "fixed": 0,
+        "fn_incorrect_exclusions": 0,
+        "fp_incorrect_inclusions": 0,
+        "precision": null,
+        "recall": null,
+        "tn": 7,
+        "tp": 0,
+        "wrong_to_wrong": 0
+      },
+      "others": 7,
+      "population": "rwanda",
+      "seed": "tt:HMZSW57P:47:1",
+      "stratum": "challenge",
+      "target": "Q11732605",
+      "truth_include": 0
+    }
+  ],
+  "pooled_within_dataset": {
+    "blanket": {
+      "broken": 7,
+      "deferred": 0,
+      "fixed": 0,
+      "fn_incorrect_exclusions": 0,
+      "fp_incorrect_inclusions": 7,
+      "micro_f1": null,
+      "micro_precision": 0.0,
+      "micro_recall": null,
+      "net": -7,
+      "tn": 0,
+      "tp": 0,
+      "wrong_to_wrong": 0
+    },
+    "context_filter": {
+      "broken": 0,
+      "deferred": 0,
+      "fixed": 0,
+      "fn_incorrect_exclusions": 0,
+      "fp_incorrect_inclusions": 0,
+      "micro_f1": null,
+      "micro_precision": null,
+      "micro_recall": null,
+      "net": 0,
+      "tn": 7,
+      "tp": 0,
+      "wrong_to_wrong": 0
+    },
+    "llm_judge": {
+      "broken": 0,
+      "deferred": 0,
+      "fixed": 0,
+      "fn_incorrect_exclusions": 0,
+      "fp_incorrect_inclusions": 0,
+      "micro_f1": null,
+      "micro_precision": null,
+      "micro_recall": null,
+      "net": 0,
+      "tn": 7,
+      "tp": 0,
+      "wrong_to_wrong": 0
+    },
+    "llm_judge_missing_ids": {
+      "broken": 0,
+      "deferred": 0,
+      "fixed": 0,
+      "fn_incorrect_exclusions": 0,
+      "fp_incorrect_inclusions": 0,
+      "micro_f1": null,
+      "micro_precision": null,
+      "micro_recall": null,
+      "net": 0,
+      "tn": 7,
+      "tp": 0,
+      "wrong_to_wrong": 0
+    }
+  }
+}

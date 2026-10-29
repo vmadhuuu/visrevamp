@@ -1,0 +1,81 @@
+{
+  "schema_version": "visrevamp-r2-precall-checkpoint-v2",
+  "audit_date": "2026-08-16",
+  "decision": "NO-GO",
+  "dataset": {
+    "name": "WikidataTables2024R2",
+    "archive_md5": "d8c182519abdc642dd99250cfdf550c6",
+    "table_count": 78745,
+    "cea_target_count": 1237548,
+    "coordinate_order": ["table_id", "row_index", "column_index"],
+    "internal_row_transform": "external_row_index - 1",
+    "target_sha256": "85e9f33ce912aaa03766a4630f7e69ac39a97639323fb489b7cb5026ab7e476d",
+    "license_policy": "internal academic analysis permitted; raw and reconstructable benchmark redistribution not cleared"
+  },
+  "components": {
+    "count": 78604,
+    "exact_duplicate_groups": 90,
+    "near_duplicate_edges": 148,
+    "oversized_padding_buckets_resolved": 14,
+    "informative_oversized_buckets_unresolved": 0,
+    "r1_exact_pairs": 45,
+    "r1_near_pairs": 9,
+    "r1_linked_r2_tables_excluded": 51
+  },
+  "sample": {
+    "target_count": 18500,
+    "seed": 20260917,
+    "rng": "PCG64",
+    "r1_linked_sampled_targets": 0,
+    "splits": {
+      "pilot": {"targets": 1850, "components": 1688},
+      "development": {"targets": 5550, "components": 4638},
+      "calibration": {"targets": 5550, "components": 4592},
+      "final_test": {"targets": 5550, "components": 4536}
+    },
+    "component_cross_split_count": 0
+  },
+  "candidate_source": {
+    "source": "Wikidata Truthy Dump March 20 2024 v5",
+    "retrieval_version": "visrevamp-wd20240320-lexical-v1",
+    "materialized": false,
+    "candidate_coverage": 0,
+    "blocker": "39 GB source and deterministic local index are not materialized or hashed"
+  },
+  "pilot_requests": {
+    "targets": 1850,
+    "targets_with_context": 1850,
+    "targets_with_coordinate_provenance": 1850,
+    "prediction_slots": 1850,
+    "planned_grouped_requests_if_unblocked": 155,
+    "executable_candidate_bearing_requests": 0,
+    "payload_generated": false
+  },
+  "label_isolation": {
+    "runtime_root_has_gold": false,
+    "vault_files": 6,
+    "ordinary_process_readable_vault_files": 0,
+    "prepare_rejects_visible_gold": true
+  },
+  "pilot_cost_usd": {
+    "public_batch_input_per_million": 0.1,
+    "public_batch_output_per_million": 0.6,
+    "authenticated_account_price_verified": false,
+    "retry_adjusted_expected": 0.5681,
+    "p95_upper": 0.7089,
+    "study_ceiling": 45
+  },
+  "terra_id_status": "expected post-Luna sequential dependency; not a pilot blocker",
+  "blocking_conditions": [
+    "Frozen candidate source and index are not materialized or reproducibly hashed",
+    "Exact candidate-bearing pilot JSONL and exact token count do not exist",
+    "Authenticated account-specific Batch price is not visible in this environment"
+  ],
+  "execution_audit": {
+    "paid_or_provider_calls": 0,
+    "bulk_candidate_dump_downloaded": false,
+    "interface_modified": false,
+    "simulator_built": false,
+    "propagation_added": false
+  }
+}

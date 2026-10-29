@@ -1,0 +1,5548 @@
+{
+  "n_held_out": 368,
+  "frozen": {
+    "newly_correct": 1083,
+    "broken": 29,
+    "changed": 1127,
+    "net": 1054,
+    "harm_rate": 0.025732031943212066,
+    "precision": 0.9609582963620231,
+    "recall_recoverable": 0.7702702702702703,
+    "recoverable": 1406,
+    "f1": 0.7693829719575536
+  },
+  "R1": {
+    "newly_correct": 1140,
+    "broken": 30,
+    "changed": 1193,
+    "net": 1110,
+    "harm_rate": 0.025146689019279127,
+    "precision": 0.9555741827326069,
+    "recall_recoverable": 0.8108108108108109,
+    "recoverable": 1406,
+    "f1": 0.7700425171069523
+  },
+  "passes": true,
+  "per_population": {
+    "x": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "\u2192": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 8,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 8,
+        "net": 2
+      },
+      "one_sided": false
+    },
+    "1997": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 8,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "abc": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "indonesia": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "2013": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "germany": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "q2": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "london": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 6,
+        "changed": 7,
+        "net": -5
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 6,
+        "changed": 7,
+        "net": -5
+      },
+      "one_sided": false
+    },
+    "2000": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "aut": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 12,
+        "hurt": 0,
+        "changed": 12,
+        "net": 12
+      },
+      "one_sided": true
+    },
+    "ulster unionist party": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "oka": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "2006": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "nj": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1998": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1999": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "forward": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "russia": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "buenos aires": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "queens": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "pet": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "j1 league": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "1995": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "gdp": {
+      "frozen": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "R1": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "one_sided": true
+    },
+    "1991": {
+      "frozen": {
+        "helped": 16,
+        "hurt": 1,
+        "changed": 21,
+        "net": 15
+      },
+      "R1": {
+        "helped": 16,
+        "hurt": 1,
+        "changed": 21,
+        "net": 15
+      },
+      "one_sided": true
+    },
+    "pontiac": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "qf": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "lbh": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "usa": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "barcelona": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "r": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "walgett": {
+      "frozen": {
+        "helped": 34,
+        "hurt": 0,
+        "changed": 34,
+        "net": 34
+      },
+      "R1": {
+        "helped": 34,
+        "hurt": 0,
+        "changed": 34,
+        "net": 34
+      },
+      "one_sided": true
+    },
+    "harrah's showroom": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "hdz bih": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "janata dal": {
+      "frozen": {
+        "helped": 14,
+        "hurt": 0,
+        "changed": 14,
+        "net": 14
+      },
+      "R1": {
+        "helped": 14,
+        "hurt": 0,
+        "changed": 14,
+        "net": 14
+      },
+      "one_sided": true
+    },
+    "los angeles": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 5,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 5,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "q4": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "sep": {
+      "frozen": {
+        "helped": 17,
+        "hurt": 0,
+        "changed": 17,
+        "net": 17
+      },
+      "R1": {
+        "helped": 21,
+        "hurt": 0,
+        "changed": 21,
+        "net": 21
+      },
+      "one_sided": true
+    },
+    "1": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "paris": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "barack obama": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "mih\u00e1ly kert\u00e9sz": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "cinema eos system": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "west point": {
+      "frozen": {
+        "helped": 32,
+        "hurt": 0,
+        "changed": 32,
+        "net": 32
+      },
+      "R1": {
+        "helped": 32,
+        "hurt": 0,
+        "changed": 32,
+        "net": 32
+      },
+      "one_sided": true
+    },
+    "brh 1": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1979": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "architect": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "osc": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "pdg": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1973": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1st": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "paicv": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "2nd": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "sf": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1985": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "atlanta": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "autodromo internacional de curitiba": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "cpnp": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "usma-west point thc": {
+      "frozen": {
+        "helped": 14,
+        "hurt": 0,
+        "changed": 14,
+        "net": 14
+      },
+      "R1": {
+        "helped": 14,
+        "hurt": 0,
+        "changed": 14,
+        "net": 14
+      },
+      "one_sided": true
+    },
+    "1988": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "hungary": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "philadelphia": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "moscow": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "sofia": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "houston": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "s.p.s.c.": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "sac 2": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "brh": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "todd haynes": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1977": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "north down": {
+      "frozen": {
+        "helped": 19,
+        "hurt": 0,
+        "changed": 19,
+        "net": 19
+      },
+      "R1": {
+        "helped": 19,
+        "hurt": 0,
+        "changed": 19,
+        "net": 19
+      },
+      "one_sided": true
+    },
+    "n\u00fcr": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1964": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1966": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "defense": {
+      "frozen": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "R1": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "one_sided": true
+    },
+    "nationalist party": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "nebraska": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "qb": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "rome": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "san francisco": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1962": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "ger": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "south australia": {
+      "frozen": {
+        "helped": 16,
+        "hurt": 2,
+        "changed": 18,
+        "net": 14
+      },
+      "R1": {
+        "helped": 16,
+        "hurt": 2,
+        "changed": 18,
+        "net": 14
+      },
+      "one_sided": true
+    },
+    "1954": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1971": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "leonardo dicaprio": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "oul 1": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "2014-15": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "cha": {
+      "frozen": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "R1": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "one_sided": true
+    },
+    "hun": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "lopez": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "santiago sul": {
+      "frozen": {
+        "helped": 17,
+        "hurt": 0,
+        "changed": 17,
+        "net": 17
+      },
+      "R1": {
+        "helped": 17,
+        "hurt": 0,
+        "changed": 17,
+        "net": 17
+      },
+      "one_sided": true
+    },
+    "sinclair": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1952": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "bel": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "belfast west": {
+      "frozen": {
+        "helped": 16,
+        "hurt": 0,
+        "changed": 16,
+        "net": 16
+      },
+      "R1": {
+        "helped": 16,
+        "hurt": 0,
+        "changed": 16,
+        "net": 16
+      },
+      "one_sided": true
+    },
+    "dixon": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "don 1": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "sil 2": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "s\u00e1ndor korda": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "tar": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "2016-17": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "autodromo internacional de santa cruz do sul": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "catholicism": {
+      "frozen": {
+        "helped": 16,
+        "hurt": 0,
+        "changed": 16,
+        "net": 16
+      },
+      "R1": {
+        "helped": 16,
+        "hurt": 0,
+        "changed": 16,
+        "net": 16
+      },
+      "one_sided": true
+    },
+    "cleveland": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "eto": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "labour party (great britain) -- wales -- records and correspondence": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "robertson": {
+      "frozen": {
+        "helped": 15,
+        "hurt": 0,
+        "changed": 15,
+        "net": 15
+      },
+      "R1": {
+        "helped": 15,
+        "hurt": 0,
+        "changed": 15,
+        "net": 15
+      },
+      "one_sided": true
+    },
+    "texas": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1950": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "hamilton": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "nintendo": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 9,
+        "changed": 15,
+        "net": -4
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 9,
+        "changed": 15,
+        "net": -4
+      },
+      "one_sided": true
+    },
+    "1955": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1958": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 6,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "2000-01": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "bsb": {
+      "frozen": {
+        "helped": 11,
+        "hurt": 0,
+        "changed": 11,
+        "net": 11
+      },
+      "R1": {
+        "helped": 11,
+        "hurt": 0,
+        "changed": 11,
+        "net": 11
+      },
+      "one_sided": true
+    },
+    "cyprus": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "eur": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "peter jackson": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "queensland": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "santiago norte": {
+      "frozen": {
+        "helped": 14,
+        "hurt": 0,
+        "changed": 14,
+        "net": 14
+      },
+      "R1": {
+        "helped": 14,
+        "hurt": 0,
+        "changed": 14,
+        "net": 14
+      },
+      "one_sided": true
+    },
+    "seoul, south korea": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "suz": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "western australia": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1963": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 5,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "iowa": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "s\u00e3o vicente": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "usami": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "w": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1959": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "2006-07": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "ariane 5 eca": {
+      "frozen": {
+        "helped": 12,
+        "hurt": 0,
+        "changed": 12,
+        "net": 12
+      },
+      "R1": {
+        "helped": 12,
+        "hurt": 0,
+        "changed": 12,
+        "net": 12
+      },
+      "one_sided": true
+    },
+    "atl": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "brh 3": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "john taylor": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "one_sided": true
+    },
+    "jones": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "joseph sternberg": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "malta": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "omori": {
+      "frozen": {
+        "helped": 12,
+        "hurt": 0,
+        "changed": 12,
+        "net": 12
+      },
+      "R1": {
+        "helped": 12,
+        "hurt": 0,
+        "changed": 12,
+        "net": 12
+      },
+      "one_sided": true
+    },
+    "panathinaikos basketball club": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "portland": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "williams": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1936": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1997-98": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 1,
+        "changed": 3,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "2004-05": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "2nd queens": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "connacht": {
+      "frozen": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "R1": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "one_sided": true
+    },
+    "cooper": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "hayward": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "one_sided": true
+    },
+    "john turturro": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "karate": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "kaya-iloilo": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "kurata": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "lambton": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "lone": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "palmer": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "silver linings playbook": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1994-95": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "2007-08": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "cincinnati": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "cro 1": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "cro 2": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "cur 1": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "davey": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "deliverance": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "denver": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "dun": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "end\u014d": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "equestrian": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "j. league division 2": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "mal": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "roberts": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "royds": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 5,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "somerset": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "steve jobs": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 4,
+        "changed": 6,
+        "net": -2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 4,
+        "changed": 6,
+        "net": -2
+      },
+      "one_sided": true
+    },
+    "the saga of tanya the evil": {
+      "frozen": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "R1": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "one_sided": true
+    },
+    "vel 1": {
+      "frozen": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "R1": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "one_sided": true
+    },
+    "vel 2": {
+      "frozen": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "R1": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "one_sided": true
+    },
+    "warsaw": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "western australia australian rules football": {
+      "frozen": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "R1": {
+        "helped": 10,
+        "hurt": 0,
+        "changed": 10,
+        "net": 10
+      },
+      "one_sided": true
+    },
+    "1904": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1940": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "albirex niigata": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "autodromo de brasilia": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "california": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "coaker": {
+      "frozen": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "R1": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "one_sided": true
+    },
+    "columbia broadcasting system": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "jensen motorsport": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "once upon a time in hollywood": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "parry": {
+      "frozen": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "R1": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "one_sided": true
+    },
+    "paul johnson": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "philippine": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "phoenix": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "sanneke de neeling": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "stanhope": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "stevenson": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "twigg": {
+      "frozen": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "R1": {
+        "helped": 9,
+        "hurt": 0,
+        "changed": 9,
+        "net": 9
+      },
+      "one_sided": true
+    },
+    "winston churchill": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "\u00fc": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "1900": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "77": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "andrew": {
+      "frozen": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "R1": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "one_sided": true
+    },
+    "arizona": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "bill murray": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "boston college": {
+      "frozen": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "R1": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "one_sided": true
+    },
+    "buckingham": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "b\u00e9la balogh": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "cebu": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "deb": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "hwa racelab": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "jessica chastain": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "john hunt": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "kansas city": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "michael shannon": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "ribeirao preto": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "robson": {
+      "frozen": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "R1": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "one_sided": true
+    },
+    "russell": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "situation comedy": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "the mary tyler moore show": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "thomas roe": {
+      "frozen": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "R1": {
+        "helped": 8,
+        "hurt": 0,
+        "changed": 8,
+        "net": 8
+      },
+      "one_sided": true
+    },
+    "thr 3": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "tulsa": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "william woodbridge": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "1832": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "19": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1943": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1946": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "4th": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "62": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "barniville": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "brown": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "chamberlain": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "cle": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "cook": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "exeter": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "goulding": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "greens": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "jacoby": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "kennedy": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "lynch": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "madagascar": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "mb2 motorsports": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "men's 4 \u00d7 400 metres relay": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "minnesota whitecaps": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "morgan": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "o'toole": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "peter foss": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "providence": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "quinn": {
+      "frozen": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "R1": {
+        "helped": 7,
+        "hurt": 0,
+        "changed": 7,
+        "net": 7
+      },
+      "one_sided": true
+    },
+    "sredets": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "tasmania australian rules football": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "united arab list": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "\u00f6": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "1860": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1884": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 4,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "1896": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1949": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1951-52": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1966-67": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1975-76": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1986-87": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1990-91": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1999-00": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "2022-23": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "air force": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "ashmead-bartlett": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "beauce": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "beijing bsu": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "bell": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "carlos": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "cas 1": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "city centre": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "cornwall-meadowbank": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "crean": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "cro 3": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "david rose": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "de piero": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "eisenhower": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "gasp\u00e9": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "i": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "ipp": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "j. morris": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "jarvis": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "jon ford": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "keen": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "kent": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "logan": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "lord vere beauclerk": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "mackay": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "mansfield": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "mitchell-thomson": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "molyneaux": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "morton": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "nightcrawler": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "oul 3": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "phillips": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "pol": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "round of 16": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "royle": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "sal": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "shefford": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "social credit party": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "socrata": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "thiago": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "thomas": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "trotter": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "unlv": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "venezuelan primera divisi\u00f3n": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "voss": {
+      "frozen": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "R1": {
+        "helped": 6,
+        "hurt": 0,
+        "changed": 6,
+        "net": 6
+      },
+      "one_sided": true
+    },
+    "v\u00e1c": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "windsor": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "women's 75 kg": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "1852": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1868": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1927-28": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "1969-70": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1973-74": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "1982-83": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "30 march 1901": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "abt sportsline": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "akamine": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "arnold": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "autodromo internacional de campo grande": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "blenkinsop": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "cadillac racing": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "cairns": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "can-am maverick x3": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "darling": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "de eresby": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "dover": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "dublin university": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "dupont": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "f": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "flannery": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "geneva airport": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "gm goodwrench service plus": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "haas-carter motorsports": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "independent spirit awards": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "ktp": {
+      "frozen": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "R1": {
+        "helped": 3,
+        "hurt": 0,
+        "changed": 3,
+        "net": 3
+      },
+      "one_sided": true
+    },
+    "lopes": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "lotbini\u00e8re": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 2,
+        "changed": 3,
+        "net": -1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 2,
+        "changed": 3,
+        "net": -1
+      },
+      "one_sided": true
+    },
+    "mcconnell": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "men's shot put": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "miami": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "m\u00e9gantic": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 2,
+        "changed": 3,
+        "net": -1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 2,
+        "changed": 3,
+        "net": -1
+      },
+      "one_sided": true
+    },
+    "newton": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "osasco": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "p. o'neill": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "pease": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "pointer": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "princes": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "rockhampton": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "san diego chargers": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "sean grassie": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "sil 3": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "simon": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "sin": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "smeeth": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "sobel": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "spencer": {
+      "frozen": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "R1": {
+        "helped": 4,
+        "hurt": 0,
+        "changed": 4,
+        "net": 4
+      },
+      "one_sided": true
+    },
+    "stanstead": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "stuart": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    },
+    "the girl with the dragon tattoo": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 3,
+        "changed": 4,
+        "net": -2
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 3,
+        "changed": 4,
+        "net": -2
+      },
+      "one_sided": true
+    },
+    "unc charlotte": {
+      "frozen": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "R1": {
+        "helped": 5,
+        "hurt": 0,
+        "changed": 5,
+        "net": 5
+      },
+      "one_sided": true
+    },
+    "up": {
+      "frozen": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "R1": {
+        "helped": 2,
+        "hurt": 0,
+        "changed": 2,
+        "net": 2
+      },
+      "one_sided": true
+    },
+    "ut-03": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": true
+    },
+    "walker": {
+      "frozen": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "R1": {
+        "helped": 1,
+        "hurt": 0,
+        "changed": 1,
+        "net": 1
+      },
+      "one_sided": false
+    }
+  }
+}

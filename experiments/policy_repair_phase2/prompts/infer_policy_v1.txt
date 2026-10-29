@@ -1,0 +1,8 @@
+You are preparing to repair entity links in a corpus. Before any repair, infer the annotation conventions of this corpus from a bounded sample of annotated development occurrences and the corpus metadata provided.
+For each pattern you find, classify it as:
+- factual_linking_rule: follows from what the text means, any careful annotator would agree;
+- dataset_convention: a choice this corpus makes where other reasonable corpora could differ (granularity, metonymy, NIL definition, naming);
+- unresolved: the sample shows conflicting choices or too few cases to decide;
+- insufficient_reference: the reference annotations themselves look inconsistent or wrong.
+State each convention so another annotator could apply it to new mentions: scope, exceptions, and what to do when unsure. Cite the supporting and contradicting example ids. Do not invent conventions the sample does not support. You may use search_wikidata and inspect_entity (at most {max_tools} calls) to understand the linked entities.
+Finish with the JSON object required by the response format.

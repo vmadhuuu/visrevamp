@@ -1,0 +1,101 @@
+{
+  "artifacts": {
+    "components": {
+      "path": "r2_components.csv",
+      "sha256": "2135f659d546760ac24dd49f23598b68eee3b3f5ab0042509c6946f690423e23"
+    },
+    "luna_request_allocation": {
+      "path": "r2_luna_request_allocation.csv",
+      "sha256": "f241d044c3ad70d2f0ada99e39029844442a9c8f7eb9403abb3db37ba2540dd4"
+    },
+    "sampled_coordinates": {
+      "path": "r2_sampled_coordinate_manifest.csv",
+      "sha256": "2fa52ba4b47492df189b9f1ce6f5b653590005a246ab51b1f3c3d77f18ae4dc8"
+    }
+  },
+  "candidate_evidence_contract": {
+    "gold_conditioning_permitted": false,
+    "required_fields": [
+      "uri",
+      "label",
+      "description",
+      "aliases",
+      "types",
+      "retrieval_score"
+    ],
+    "schema_compatible": true,
+    "source_status": "blocked: no frozen 2024-compatible candidate source"
+  },
+  "component_summary": {
+    "component_count": 78604,
+    "exact_duplicate_groups": 90,
+    "informative_oversize_buckets_unresolved": 0,
+    "labels_used": false,
+    "largest_component_tables": 5,
+    "mammotab_exact_match_tables": 0,
+    "mammotab_near_match_tables": 0,
+    "method": "exact normalized row hash plus 16-value bottom-hash LSH; verified cell-set Jaccard >= 0.80, same column count, row-count ratio >= 0.80",
+    "near_duplicate_edges": 148,
+    "noninformative_padding_buckets_discarded": 14,
+    "r1_exact_match_tables": 44,
+    "r1_near_match_tables": 8,
+    "r1_overlap_status": "measured from label-blind R1 table content",
+    "table_count": 78745,
+    "tables_in_exact_duplicate_groups": 184
+  },
+  "coordinate_contract": {
+    "external_column_basis": 0,
+    "external_order": [
+      "table_id",
+      "row_index",
+      "column_index"
+    ],
+    "external_row_basis": "CSV header is row 0; first data row is 1",
+    "internal_row_transform": "external_row_index - 1"
+  },
+  "dataset_version": "wikidatatables2024-r2",
+  "labels_loaded_by_prepare": false,
+  "luna_groups_per_request": 12,
+  "luna_request_count": 1542,
+  "request_payload_status": "not executable: candidate evidence has not been frozen",
+  "sampled_target_count": 18500,
+  "schema_version": "wikidatatables2024-r2-label-blind-precall-v1",
+  "seeds": {
+    "rng": "PCG64",
+    "split": 20260917
+  },
+  "split_summary": {
+    "calibration": {
+      "components": 4592,
+      "tables": 4592,
+      "targets": 5550
+    },
+    "development": {
+      "components": 4638,
+      "tables": 4638,
+      "targets": 5550
+    },
+    "final_test": {
+      "components": 4536,
+      "tables": 4537,
+      "targets": 5550
+    },
+    "pilot": {
+      "components": 1688,
+      "tables": 1688,
+      "targets": 1850
+    }
+  },
+  "target_source": {
+    "coordinates_checked": 1237548,
+    "malformed_rows": 0,
+    "out_of_bounds_coordinates": 0,
+    "path_basename": "cea_targets.csv",
+    "sha256": "85e9f33ce912aaa03766a4630f7e69ac39a97639323fb489b7cb5026ab7e476d",
+    "table_files_checked": 78745,
+    "target_count": 1237548,
+    "target_table_count": 78745,
+    "unique_coordinate_count": 1237548
+  },
+  "terra_request_status": "not materializable until label-blind Luna outputs and risk scores exist"
+}

@@ -1,0 +1,9 @@
+# Fixed before offline evaluation; these scores are evidence, not probabilities.
+discount: 0.98
+tolerance: 0.00000001
+max_iterations: 1000
+include_dominance: 0.90
+exclude_dominance: 0.85
+minimum_connection: 0.60
+one_sided_connection: 0.75
+operator: clamped

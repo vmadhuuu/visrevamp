@@ -1,0 +1,12 @@
+import { chromium } from '../frontend/node_modules/playwright/index.mjs';
+const browser = await chromium.launch({ headless: true });
+const page = await browser.newPage({ viewport: { width: 1366, height: 768 }, deviceScaleFactor: 1 });
+const region = 'mammotab25:region:47e1a68a0121:3a13ab51e75a31';
+await page.goto(`http://127.0.0.1:5177/boundary-editor?dataset=mammotab25&region=${encodeURIComponent(region)}`);
+await page.getByTestId('source-context-table').waitFor({ timeout: 90000 });
+await page.screenshot({ path: 'docs/screenshots/context-lanes/08-mammotab-headers-1366x768.png' });
+const response = await page.request.get(`http://127.0.0.1:5177/api/risk-regions/${encodeURIComponent(region)}`);
+const data = await response.json();
+const selected = data.cases?.[0];
+console.log(JSON.stringify({ table: selected?.table_id, headers: selected?.table_context?.headers, provenance: selected?.table_context?.source_header_provenance }, null, 2));
+await browser.close();

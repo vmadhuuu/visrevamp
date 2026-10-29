@@ -1,0 +1,117 @@
+{
+ "aida": {
+  "reviewed_cases": 72,
+  "claude_present": {
+   "yes": 40,
+   "no": 25,
+   "unsure": 7
+  },
+  "tiers": {
+   "V2_llm_concordant": 32,
+   "not_inconsistent_or_unsure": 26,
+   "V3_single_llm": 12,
+   "V0_deterministic": 2
+  },
+  "method_c_vs_claude": {
+   "n": 65,
+   "genuine_agreement": 0.892,
+   "genuine_kappa": 0.781,
+   "category_agreement": 0.8,
+   "category_kappa": 0.713,
+   "c_says_genuine": 35,
+   "claude_says_genuine": 40,
+   "c_precision_vs_claude": 0.971,
+   "c_recall_vs_claude": 0.85,
+   "c_category_counts": {
+    "T1": 29,
+    "T3": 16,
+    "T2": 16,
+    "T5": 3,
+    "T6": 1
+   },
+   "c_abstain": 1
+  }
+ },
+ "biodivtab": {
+  "reviewed_cases": 2,
+  "claude_present": {
+   "no": 2
+  },
+  "tiers": {
+   "not_inconsistent_or_unsure": 2
+  },
+  "method_c_vs_claude": {
+   "n": 2,
+   "genuine_agreement": 1.0,
+   "genuine_kappa": null,
+   "category_agreement": 1.0,
+   "category_kappa": null,
+   "c_says_genuine": 0,
+   "claude_says_genuine": 0,
+   "c_precision_vs_claude": null,
+   "c_recall_vs_claude": null,
+   "c_category_counts": {
+    "T1": 2
+   },
+   "c_abstain": 0
+  }
+ },
+ "mammotab": {
+  "reviewed_cases": 50,
+  "claude_present": {
+   "no": 37,
+   "yes": 10,
+   "unsure": 3
+  },
+  "tiers": {
+   "not_inconsistent_or_unsure": 38,
+   "V3_single_llm": 6,
+   "V2_llm_concordant": 5,
+   "V0_deterministic": 1
+  },
+  "method_c_vs_claude": {
+   "n": 47,
+   "genuine_agreement": 0.872,
+   "genuine_kappa": 0.589,
+   "category_agreement": 0.638,
+   "category_kappa": 0.3,
+   "c_says_genuine": 8,
+   "claude_says_genuine": 10,
+   "c_precision_vs_claude": 0.75,
+   "c_recall_vs_claude": 0.6,
+   "c_category_counts": {
+    "T1": 35,
+    "T3": 6,
+    "T5": 2,
+    "T6": 2,
+    "T2": 2
+   },
+   "c_abstain": 2
+  }
+ },
+ "toughtables": {
+  "reviewed_cases": 40,
+  "claude_present": {
+   "no": 36,
+   "unsure": 3,
+   "yes": 1
+  },
+  "tiers": {
+   "not_inconsistent_or_unsure": 39,
+   "V3_single_llm": 1
+  },
+  "method_c_vs_claude": {
+   "n": 0,
+   "genuine_agreement": null,
+   "genuine_kappa": null,
+   "category_agreement": null,
+   "category_kappa": null,
+   "c_says_genuine": 0,
+   "claude_says_genuine": 0,
+   "c_precision_vs_claude": null,
+   "c_recall_vs_claude": null,
+   "c_category_counts": {},
+   "c_abstain": 0
+  }
+ }
+}

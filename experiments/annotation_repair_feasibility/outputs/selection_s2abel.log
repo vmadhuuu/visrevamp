@@ -1,0 +1,29 @@
+s2abel full 11 83.8s
+s2abel full 23 44.7s
+s2abel full 37 45.6s
+s2abel full 41 52.6s
+s2abel full 53 69.6s
+s2abel full 61 59.6s
+s2abel full 67 50.4s
+s2abel full 71 49.0s
+s2abel full 79 51.3s
+s2abel full 83 46.8s
+s2abel llm 11 27.0s
+s2abel llm 23 28.3s
+s2abel llm 37 26.9s
+s2abel llm 41 28.6s
+s2abel llm 53 27.1s
+s2abel llm 61 27.8s
+s2abel llm 67 27.6s
+s2abel llm 71 28.6s
+s2abel llm 79 29.0s
+s2abel llm 83 27.5s
+{
+ "s2abel": {
+  "dev_mentions": 355,
+  "dev_error_rate": 0.6507,
+  "dev_auc": 0.8151,
+  "test_auc_full (diagnostic only)": 0.6366,
+  "test_auc_llm (diagnostic only)": 0.5567
+ }
+}

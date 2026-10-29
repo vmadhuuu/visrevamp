@@ -1,0 +1,272 @@
+{
+ "aida": {
+  "linking_b1": {
+   "n": 40,
+   "accuracy_defer_as_wrong": 0.675,
+   "answered": 39,
+   "precision_answered": 0.6923,
+   "semtab_f1": 0.6835,
+   "gold_linked_n": 32,
+   "gold_linked_accuracy": 0.7812,
+   "gold_nil_n": 8,
+   "gold_nil_accuracy": 0.25,
+   "candidate_retrieval_coverage_linked": 0.9375,
+   "categories": {
+    "wrong_entity": 7,
+    "correct": 27,
+    "linked_for_nil": 5,
+    "defer": 1
+   },
+   "confidence_vs_correct": {
+    "high": {
+     "false": 11,
+     "true": 27
+    },
+    "medium": {
+     "false": 2
+    }
+   },
+   "initial_linker_accuracy": 0.725,
+   "b2a_relink_by_b1": {
+    "fixed": 3,
+    "broken": 4,
+    "net": -1,
+    "final_accuracy": 0.7
+   },
+   "efficiency": {
+    "runs": 40,
+    "cost_usd": 1.486,
+    "mean_cost_usd": 0.0372,
+    "input_tokens": 210224,
+    "cached_input_tokens": 122320,
+    "output_tokens": 5298,
+    "reasoning_tokens": 319,
+    "tool_calls": 63,
+    "mean_tool_calls": 1.57,
+    "mean_latency_s": 8.1,
+    "errors": 0,
+    "models": {
+     "gpt-6-astra": 40
+    }
+   }
+  },
+  "repair_b2": {
+   "summary": {
+    "all": {
+     "populations": 9,
+     "occurrences": 82,
+     "correct_before": 57,
+     "correct_after": 64,
+     "accuracy_before": 0.6951,
+     "accuracy_after": 0.7805,
+     "fixed": 13,
+     "broken": 6,
+     "net": 7,
+     "changed": 22,
+     "harmful_change_rate": 0.2727,
+     "proposals": 10,
+     "applied": 10,
+     "deferred_occurrences": 0,
+     "cost_usd": 0.7783,
+     "cost_per_net_repair_usd": 0.1112
+    },
+    "challenge": {
+     "populations": 6,
+     "occurrences": 53,
+     "correct_before": 29,
+     "correct_after": 41,
+     "accuracy_before": 0.5472,
+     "accuracy_after": 0.7736,
+     "fixed": 13,
+     "broken": 1,
+     "net": 12,
+     "changed": 17,
+     "harmful_change_rate": 0.0588,
+     "proposals": 9,
+     "applied": 9,
+     "deferred_occurrences": 0,
+     "cost_usd": 0.572,
+     "cost_per_net_repair_usd": 0.0477
+    },
+    "random": {
+     "populations": 3,
+     "occurrences": 29,
+     "correct_before": 28,
+     "correct_after": 23,
+     "accuracy_before": 0.9655,
+     "accuracy_after": 0.7931,
+     "fixed": 0,
+     "broken": 5,
+     "net": -5,
+     "changed": 5,
+     "harmful_change_rate": 1.0,
+     "proposals": 1,
+     "applied": 1,
+     "deferred_occurrences": 0,
+     "cost_usd": 0.2063,
+     "cost_per_net_repair_usd": null
+    },
+    "efficiency": {
+     "runs": 9,
+     "cost_usd": 0.7783,
+     "mean_cost_usd": 0.0865,
+     "input_tokens": 91857,
+     "cached_input_tokens": 54797,
+     "output_tokens": 5205,
+     "reasoning_tokens": 227,
+     "tool_calls": 29,
+     "mean_tool_calls": 3.22,
+     "mean_latency_s": 16.4,
+     "errors": 0,
+     "models": {
+      "gpt-6-astra": 9
+     }
+    }
+   },
+   "agent_seed_boundaries": {
+    "seeds": 10,
+    "pooled_within_dataset": {
+     "blanket": {
+      "tp": 6,
+      "fp_incorrect_inclusions": 49,
+      "fn_incorrect_exclusions": 0,
+      "tn": 0,
+      "deferred": 0,
+      "fixed": 6,
+      "broken": 32,
+      "wrong_to_wrong": 17,
+      "micro_precision": 0.10909090909090909,
+      "micro_recall": 1.0,
+      "micro_f1": 0.19672131147540983,
+      "net": -26
+     },
+     "context_filter": {
+      "tp": 6,
+      "fp_incorrect_inclusions": 13,
+      "fn_incorrect_exclusions": 0,
+      "tn": 36,
+      "deferred": 0,
+      "fixed": 6,
+      "broken": 11,
+      "wrong_to_wrong": 2,
+      "micro_precision": 0.3157894736842105,
+      "micro_recall": 1.0,
+      "micro_f1": 0.4799999999999999,
+      "net": -5
+     },
+     "agent_repair_boundary": {
+      "tp": 6,
+      "fp_incorrect_inclusions": 6,
+      "fn_incorrect_exclusions": 0,
+      "tn": 43,
+      "deferred": 0,
+      "fixed": 6,
+      "broken": 4,
+      "wrong_to_wrong": 2,
+      "micro_precision": 0.5,
+      "micro_recall": 1.0,
+      "micro_f1": 0.6666666666666666,
+      "net": 2
+     }
+    }
+   }
+  },
+  "boundary_oracle_seed": {
+   "seeds": 5,
+   "pooled_within_dataset": {
+    "blanket": {
+     "tp": 8,
+     "fp_incorrect_inclusions": 9,
+     "fn_incorrect_exclusions": 0,
+     "tn": 0,
+     "deferred": 0,
+     "fixed": 8,
+     "broken": 6,
+     "wrong_to_wrong": 3,
+     "micro_precision": 0.47058823529411764,
+     "micro_recall": 1.0,
+     "micro_f1": 0.6399999999999999,
+     "net": 2
+    },
+    "context_filter": {
+     "tp": 8,
+     "fp_incorrect_inclusions": 2,
+     "fn_incorrect_exclusions": 0,
+     "tn": 7,
+     "deferred": 0,
+     "fixed": 8,
+     "broken": 1,
+     "wrong_to_wrong": 1,
+     "micro_precision": 0.8,
+     "micro_recall": 1.0,
+     "micro_f1": 0.888888888888889,
+     "net": 7
+    },
+    "llm_judge": {
+     "tp": 8,
+     "fp_incorrect_inclusions": 1,
+     "fn_incorrect_exclusions": 0,
+     "tn": 8,
+     "deferred": 0,
+     "fixed": 8,
+     "broken": 0,
+     "wrong_to_wrong": 1,
+     "micro_precision": 0.8888888888888888,
+     "micro_recall": 1.0,
+     "micro_f1": 0.9411764705882353,
+     "net": 8
+    }
+   },
+   "efficiency": {
+    "runs": 5,
+    "cost_usd": 0.4459,
+    "mean_cost_usd": 0.0892,
+    "input_tokens": 30050,
+    "cached_input_tokens": 6882,
+    "output_tokens": 2988,
+    "reasoning_tokens": 208,
+    "tool_calls": 3,
+    "mean_tool_calls": 0.6,
+    "mean_latency_s": 10.1,
+    "errors": 0,
+    "models": {
+     "gpt-6-astra": 5
+    }
+   }
+  }
+ },
+ "toughtables": {
+  "linking_b1": {
+   "n": 40,
+   "accuracy_defer_as_wrong": 0.975,
+   "answered": 39,
+   "precision_answered": 1.0,
+   "semtab_f1": 0.9873,
+   "gold_linked_n": 39,
+   "gold_linked_accuracy": 1.0,
+   "gold_nil_n": 1,
+   "gold_nil_accuracy": 0.0,
+   "candidate_retrieval_coverage_linked": 1.0,
+   "categories": {
+    "correct": 39,
+    "defer": 1
+   },
+   "confidence_vs_correct": {
+    "high": {
+     "true": 39,
+     "false": 1
+    }
+   },
+   "initial_linker_accuracy": 0.55,
+   "b2a_relink_by_b1": {
+    "fixed": 18,
+    "broken": 0,
+    "net": 18,
+    "final_accuracy": 1.0
+   },
+   "efficiency": {
+    "runs": 40,
+    "cost_usd": 1.2009,
+    "mean_cost_usd": 0.03,
+    "input_tokens": 126943,
+    "cached_input_tokens": 

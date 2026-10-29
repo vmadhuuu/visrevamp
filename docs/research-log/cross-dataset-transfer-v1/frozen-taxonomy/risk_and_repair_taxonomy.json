@@ -1,0 +1,215 @@
+{
+  "action_vocabulary": [
+    "preserve",
+    "inspect additional context",
+    "request stronger candidate evidence",
+    "targeted reannotation",
+    "include or exclude from a repair boundary",
+    "split a heterogeneous group",
+    "abstain or defer",
+    "approve or reject a proposed repair"
+  ],
+  "patterns": [
+    {
+      "actions": [
+        "inspect additional context",
+        "abstain or defer",
+        "approve or reject a proposed repair"
+      ],
+      "definition": "Surface and frozen candidates leave multiple plausible entities or a very small score margin.",
+      "interface": [
+        "side-by-side candidates",
+        "row/column/table context",
+        "uncertainty and abstention"
+      ],
+      "observed_datasets": [
+        "MAmmoTab25"
+      ],
+      "pattern_id": "ambiguous_or_homonymous_surface",
+      "runtime_evidence": [
+        "candidate_count",
+        "top_two_score_margin",
+        "surface_shape"
+      ],
+      "transfer_status": "development_dataset_specific_not_generalized"
+    },
+    {
+      "actions": [
+        "request stronger candidate evidence",
+        "targeted reannotation",
+        "abstain or defer"
+      ],
+      "definition": "Surface contains truncation, spelling/transliteration variation, mixed script, punctuation, or weak lexical support.",
+      "interface": [
+        "raw and normalized surface",
+        "alias/transliteration evidence",
+        "candidate provenance"
+      ],
+      "observed_datasets": [
+        "BioDivTab",
+        "MAmmoTab25",
+        "Tough Tables"
+      ],
+      "pattern_id": "noisy_incomplete_misspelled_or_abbreviated_value",
+      "runtime_evidence": [
+        "raw_value",
+        "surface_shape",
+        "surface_entity_similarity",
+        "aliases"
+      ],
+      "transfer_status": "observed_all_three_development_datasets"
+    },
+    {
+      "actions": [
+        "inspect additional context",
+        "split a heterogeneous group",
+        "targeted reannotation"
+      ],
+      "definition": "Row, column, table, candidate type, or predicted role supplies mutually inconsistent signals.",
+      "interface": [
+        "multi-level context",
+        "conflict markers",
+        "editable case grouping"
+      ],
+      "observed_datasets": [
+        "BioDivTab",
+        "MAmmoTab25"
+      ],
+      "pattern_id": "conflicting_context",
+      "runtime_evidence": [
+        "row_context",
+        "column_header",
+        "schema_context",
+        "candidate_types",
+        "context_agreement"
+      ],
+      "transfer_status": "cross_dataset_observed_two_development_datasets"
+    },
+    {
+      "actions": [
+        "include or exclude from a repair boundary",
+        "split a heterogeneous group",
+        "preserve"
+      ],
+      "definition": "A recurring surface or schema pattern has observable context dispersion or excluded boundary members.",
+      "interface": [
+        "recurrence overview",
+        "visible exceptions",
+        "explicit inclusion/exclusion boundary"
+      ],
+      "observed_datasets": [
+        "MAmmoTab25"
+      ],
+      "pattern_id": "recurring_pattern_with_contextual_exceptions",
+      "runtime_evidence": [
+        "surface_recurrence_count",
+        "component_table_count",
+        "contextual_heterogeneity",
+        "excluded_boundary_fraction"
+      ],
+      "transfer_status": "development_dataset_specific_not_generalized"
+    },
+    {
+      "actions": [
+        "request stronger candidate evidence",
+        "abstain or defer",
+        "preserve"
+      ],
+      "definition": "The original entity is absent from the frozen candidate set or no suitable candidate is supplied.",
+      "interface": [
+        "candidate-set completeness warning",
+        "snapshot/provenance",
+        "evidence request action"
+      ],
+      "observed_datasets": [
+        "BioDivTab",
+        "MAmmoTab25"
+      ],
+      "pattern_id": "missing_unsuitable_or_outdated_candidate",
+      "runtime_evidence": [
+        "candidate_count",
+        "original_in_candidate_set",
+        "candidate_rank",
+        "candidate_snapshot"
+      ],
+      "transfer_status": "cross_dataset_observed_two_development_datasets"
+    },
+    {
+      "actions": [
+        "preserve",
+        "request stronger candidate evidence",
+        "abstain or defer"
+      ],
+      "definition": "The base prediction is NIL or available evidence is insufficient to support a positive entity decision.",
+      "interface": [
+        "NIL as first-class outcome",
+        "missing-evidence explanation",
+        "defer queue"
+      ],
+      "observed_datasets": [
+        "BioDivTab",
+        "MAmmoTab25",
+        "Tough Tables"
+      ],
+      "pattern_id": "nil_or_insufficient_evidence",
+      "runtime_evidence": [
+        "original_is_nil",
+        "candidate_count",
+        "context_completeness",
+        "structured_abstention"
+      ],
+      "transfer_status": "observed_all_three_development_datasets"
+    },
+    {
+      "actions": [
+        "inspect additional context",
+        "split a heterogeneous group",
+        "abstain or defer"
+      ],
+      "definition": "Generic headers, sparse neighbors, mixed semantic roles, or compound cells weaken table-level assumptions.",
+      "interface": [
+        "table structure/context view",
+        "metadata completeness",
+        "heterogeneity warning"
+      ],
+      "observed_datasets": [
+        "BioDivTab",
+        "Tough Tables"
+      ],
+      "pattern_id": "structurally_heterogeneous_or_metadata_poor_table",
+      "runtime_evidence": [
+        "header_quality",
+        "context_completeness",
+        "column_count",
+        "neighbor_completeness"
+      ],
+      "transfer_status": "cross_dataset_observed_two_development_datasets"
+    },
+    {
+      "actions": [
+        "inspect additional context",
+        "targeted reannotation",
+        "approve or reject a proposed repair"
+      ],
+      "definition": "Comparable local occurrences have inconsistent frozen predictions or candidate support.",
+      "interface": [
+        "local comparison",
+        "difference highlighting",
+        "individual approval"
+      ],
+      "observed_datasets": [
+        "MAmmoTab25"
+      ],
+      "pattern_id": "locally_inconsistent_annotation",
+      "runtime_evidence": [
+        "local_prediction_agreement",
+        "candidate_consistency",
+        "same-table recurrence"
+      ],
+      "transfer_status": "development_dataset_specific_not_generalized"
+    }
+  ],
+  "r2_labels_or_outcomes_used": false,
+  "status": "frozen_development_taxonomy_automatic_coding_not_human_validated",
+  "taxonomy_version": "visrevamp-cross-dataset-risk-taxonomy-v1"
+}

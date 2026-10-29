@@ -1,0 +1,104 @@
+{
+ "policy_id": "inferred-p17",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "The NIL examples do not support a coherent semantic exclusion policy. Florida is a clear geographic modifier, St Louis appears in a baseball-results document where clubs normally receive links, and Hina is an explicitly identified news agency with a present-day KB entity.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Geographic headline modifiers marked NIL",
+  "Major-league team shorthand marked NIL",
+  "Named news agencies marked NIL"
+ ],
+ "exceptions": [
+  "Hina may reflect historical reference-KB coverage rather than an annotation mistake.",
+  "The St Louis row is not visible, so its exact occurrence must be retrieved.",
+  "No original reference inventory is supplied to establish the cause of these NILs."
+ ],
+ "conflict_resolution": "Audit these references individually. Do not infer that headline places, St Louis mentions, or agencies should systematically be NIL; check context and original KB availability before changing labels.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:480:0",
+   "mention": "florida",
+   "context": "[[Florida]] boy kills himself before starting new school .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:146:18",
+   "mention": "st louis",
+   "context": "NEW YORK 1996-08-23 Results of Major League Baseball games played on Thursday ( home team in CAPS ) : American League BOSTON 2 Oakland 1 Seattle 10 BALTIMORE 3 California 12 NEW YORK 3 Toronto 1 CHICAGO 0 ( in 6 1/2 ) Detroit 10 KANSAS CITY 3 Texas 11 MINNESOT",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:183:4",
+   "mention": "hina",
+   "context": "ZAGREB 1996-08-23 Saboteurs blew up a Serb orthodox church in southern Croatia on Friday with a blast which also damaged four nearby homes , the state news agency [[Hina]] reported .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:811:1",
+   "mention": "berlin",
+   "context": "ATHLETICS - CHRISTIE TO RUN IN [[BERLIN]] .",
+   "target": "Q64",
+   "target_label": "Berlin",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:52:23",
+   "mention": "atlanta",
+   "context": "NEW YORK 1996-08-22 Results of Major League Baseball games played on Wednesday ( home team in CAPS ) : American League California 7 NEW YORK 1 DETROIT 7 Chicago 4 Milwaukee 10 MINNESOTA 7 BOSTON 6 Oakland 4 BALTIMORE 10 Seattle 5 Texas 10 CLEVELAND 8 ( in 10 )",
+   "target": "Q461595",
+   "target_label": "Atlanta Braves",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:384:6",
+   "mention": "reuters",
+   "context": "Mohammed Saleh , director of the Egyptian Museum , told [[Reuters]] television a U.S. team found the pots , some of which contain human intestines , in a tomb built into the rocks while digging in Dahshour , a village 40 km ( 25 miles ) south of Cairo .",
+   "target": "Q130879",
+   "target_label": "Reuters",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

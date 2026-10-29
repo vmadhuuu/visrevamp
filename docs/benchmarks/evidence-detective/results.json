@@ -1,0 +1,531 @@
+[
+ {
+  "case": "ABC",
+  "annotation_id": "mammotab25:m25-0e6d1c96e9b7222dd8b254ce",
+  "candidates": 8,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [
+   {
+    "id": "program-network",
+    "question": "Which candidate broadcaster aired “Marcus Welby, M.D.”?",
+    "source_indices": [
+     3,
+     4
+    ]
+   }
+  ],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 6.7,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Which network aired Marcus Welby, M.D.?",
+      "kind": "external_relationship",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Program = Marcus Welby, M.D. (Program named in the row)"
+      ],
+      "relation": "aired on",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q169889: broadcast television network",
+       "Q781365: public broadcaster of Australia",
+       "Q11188768: Japanese Television Station"
+      ],
+      "compared": 3,
+      "inspection": "external_record: Marcus Welby, M.D. broadcast history",
+      "why": "A sourced broadcast record could distinguish the candidates by identifying the program's network.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 6.7,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Which network aired Marcus Welby, M.D.?",
+      "kind": "external_relationship",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Program = Marcus Welby, M.D. (Program named in the row)"
+      ],
+      "relation": "aired on",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q169889: broadcast television network",
+       "Q781365: public broadcaster",
+       "Q11188768: Japanese Television Station"
+      ],
+      "compared": 3,
+      "inspection": "external_record: Marcus Welby, M.D. broadcast history",
+      "why": "A sourced broadcast record could distinguish which candidate network aired the program.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "Aligarh",
+  "annotation_id": "pilot:m25-681d6447caba837066cbd248",
+  "candidates": 8,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [
+   {
+    "id": "member-constituency",
+    "question": "Which constituency did Satya Pal Malik represent in this record?",
+    "source_indices": [
+     1,
+     0
+    ]
+   }
+  ],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 6.7,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "City or district for Aligarh constituency?",
+      "kind": "external_relationship",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Constituency = Aligarh (Records the constituency name.)",
+       "Member = Satya Pal Malik (Records the constituency's member.)",
+       "Party = Janata Dal (Records the member's party.)"
+      ],
+      "relation": "electoral area",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q201832: city",
+       "Q766918: district of Uttar Pradesh"
+      ],
+      "compared": 5,
+      "inspection": "external_record: Election record identifying Aligarh constituency",
+      "why": "An election record could establish which geographic entity, if any, the constituency name refers to.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 7.3,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Which constituency did Satya Pal Malik represent?",
+      "kind": "external_relationship",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Member = Satya Pal Malik (Records the member named in this row.)",
+       "Party = Janata Dal (Records the member's party in this row.)"
+      ],
+      "relation": "represented",
+      "missing_information": null,
+      "candidate_quotes": [],
+      "compared": 8,
+      "inspection": "external_record: Election record linking member and constituency",
+      "why": "An election record could establish which Aligarh-named entity the member represented.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "Ford",
+  "annotation_id": "mammotab25:m25-11a7601fd494c462fe7b4bc7",
+  "candidates": 8,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 8.5,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Car brand or automotive company?",
+      "kind": "existing_evidence",
+      "verification": "in_table",
+      "cited_cells": [
+       "Driver = Mark Martin (Identifies the driver in this row.)",
+       "Team = Roush Racing (Identifies the driver's team.)",
+       "Column 4 · header unavailable = Ford (Contains the target value Ford.)"
+      ],
+      "relation": "vehicle make",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q44294: automotive company",
+       "Q20827633: car brand"
+      ],
+      "compared": 2,
+      "inspection": "table_column: column 3 heading and values",
+      "why": "The column convention and its other entries could distinguish a vehicle brand from the company.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 7.5,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Ford car brand or company?",
+      "kind": "existing_evidence",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Driver = Mark Martin (Names the driver in this row.)",
+       "Team = Roush Racing (Names the team in this row.)",
+       "Column 4 · header unavailable = Ford (Gives the target value; its header is unavailable.)"
+      ],
+      "relation": "column meaning",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q20827633: car brand",
+       "Q44294: automotive company"
+      ],
+      "compared": 2,
+      "inspection": "source_provenance: Recover the original header for Ford",
+      "why": "The original column heading could show whether Ford denotes a car brand or a company.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "George Reeves",
+  "annotation_id": "pilot:m25-77e00d08dd64f547a15101e2",
+  "candidates": 6,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [
+   {
+    "id": "portrayal",
+    "question": "Who is portrayed as “George Reeves” by Ben Affleck in “Hollywoodland”?",
+    "source_indices": [
+     0,
+     1,
+     2
+    ]
+   }
+  ],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 6.0,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Which George Reeves is portrayed in Hollywoodland?",
+      "kind": "external_relationship",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Motion Picture = Hollywoodland (Records the motion picture title.)",
+       "Character = George Reeves (Records the character name.)"
+      ],
+      "relation": "portrays",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q342537: American actor"
+      ],
+      "compared": 4,
+      "inspection": "external_record: Hollywoodland character and portrayal records",
+      "why": "A sourced portrayal record could establish which person the character refers to.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 9.1,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Which George Reeves does Hollywoodland depict?",
+      "kind": "external_relationship",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Motion Picture = Hollywoodland (Names the motion picture associated with this character.)",
+       "Character = George Reeves (Records the character name in the film.)"
+      ],
+      "relation": "depicts",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q342537: American actor",
+       "Q110040889: English pianist"
+      ],
+      "compared": 4,
+      "inspection": "external_record: Hollywoodland character identification",
+      "why": "A sourced identification of the figure depicted would distinguish candidates sharing the character name.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "J2 League",
+  "annotation_id": "mammotab25:m25-4299a7c8efdfc78d32804e11",
+  "candidates": 8,
+  "existing_checks": [
+   "Name",
+   "Season"
+  ],
+  "baseline": [
+   {
+    "id": "season-convention",
+    "question": "Does “J2 League” denote the recurring entity or a specific season?",
+    "source_indices": [
+     0,
+     2
+    ]
+   }
+  ],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 9.6,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "League or season entry?",
+      "kind": "existing_evidence",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Column 3 · header unavailable = J2 League (Records the value associated with the club row.)"
+      ],
+      "relation": "column meaning",
+      "missing_information": null,
+      "candidate_quotes": [],
+      "compared": 8,
+      "inspection": "source_provenance: Original column heading and table context",
+      "why": "The original column heading and context could clarify whether this entry denotes a league or a particular season.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 7.1,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "League or season-specific competition?",
+      "kind": "existing_evidence",
+      "verification": "in_table",
+      "cited_cells": [
+       "Column 3 · header unavailable = J2 League (Records the competition designation.)",
+       "Season = 2001 (Records the season as 2001.)"
+      ],
+      "relation": "competition designation",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q1140581: second level",
+       "Q105316354: 23rd season"
+      ],
+      "compared": 8,
+      "inspection": "neighbor_rows: competition designations beside season years",
+      "why": "The adjacent season entries may clarify whether this column names a league or a particular season.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "Nami_face.jpg",
+  "annotation_id": "pilot:m25-4294bbcd60732a1e1af5da19",
+  "candidates": 1,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [],
+  "trials": [
+   {
+    "mode": "abstained",
+    "seconds": 0.0,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": []
+   },
+   {
+    "mode": "abstained",
+    "seconds": 0.0,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": []
+   }
+  ]
+ },
+ {
+  "case": "Saint-Maurice",
+  "annotation_id": "pilot:m25-fa34b8cc612c213cd3546021",
+  "candidates": 8,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [
+   {
+    "id": "jurisdiction",
+    "question": "Which jurisdiction does “Saint-Maurice” in Georges-Isidore Delisle’s row refer to?",
+    "source_indices": [
+     2
+    ]
+   }
+  ],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 9.4,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Electoral district or French commune?",
+      "kind": "existing_evidence",
+      "verification": "in_table",
+      "cited_cells": [
+       "Party = Saint-Maurice (The target cell contains the name being resolved.)"
+      ],
+      "relation": "denotes",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q3462963: electoral district",
+       "Q274327: commune in Val-de-Marne",
+       "Q21603: commune in Bas-Rhin",
+       "Q1094650: commune in Puy-de-Dôme",
+       "Q3462962: parish municipality",
+       "Q37311: commune in Nièvre",
+       "Q1331403: commune in Haute-Marne"
+      ],
+      "compared": 7,
+      "inspection": "table_column: Check what entities this column lists",
+      "why": "The column’s convention may show whether this name denotes a political district or a municipality.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 8.8,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Electoral district or commune?",
+      "kind": "existing_evidence",
+      "verification": "needs_lookup",
+      "cited_cells": [
+       "Party = Saint-Maurice (Party field contains Saint-Maurice.)"
+      ],
+      "relation": "represents",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q3462963: federal electoral district",
+       "Q274327: commune in Val-de-Marne",
+       "Q21603: commune in Bas-Rhin",
+       "Q1094650: commune in Puy-de-Dôme",
+       "Q3462962: parish municipality",
+       "Q37311: commune in Nièvre",
+       "Q1331403: commune in Haute-Marne",
+       "Q325794: commune in Ain"
+      ],
+      "compared": 8,
+      "inspection": "source_provenance: Original table heading and entry context",
+      "why": "The original table context could clarify whether Saint-Maurice is recorded as a represented district or as a municipality.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "case": "USA",
+  "annotation_id": "mammotab25:m25-2412d15f7c2586dac97ca414",
+  "candidates": 8,
+  "existing_checks": [
+   "Name"
+  ],
+  "baseline": [],
+  "trials": [
+   {
+    "mode": "ai",
+    "seconds": 7.4,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Country or album titled USA?",
+      "kind": "existing_evidence",
+      "verification": "in_table",
+      "cited_cells": [
+       "Country = USA (records the listed country)",
+       "English title = Letters from Iwo Jima (names the film)"
+      ],
+      "relation": "listed as country",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q30: country located",
+       "Q2195271: 1975 live album"
+      ],
+      "compared": 8,
+      "inspection": "table_column: Country entries for film rows",
+      "why": "The column convention would show whether USA is recorded as a country rather than another namesake.",
+      "beyond_existing_checks": true
+     }
+    ]
+   },
+   {
+    "mode": "ai",
+    "seconds": 6.5,
+    "regenerated": false,
+    "rejection_reasons": [],
+    "questions": [
+     {
+      "headline": "Country or cable channel?",
+      "kind": "existing_evidence",
+      "verification": "in_table",
+      "cited_cells": [
+       "Country = USA (Records the country for the row.)"
+      ],
+      "relation": "country",
+      "missing_information": null,
+      "candidate_quotes": [
+       "Q30: country located primarily",
+       "Q248713: cable television channel"
+      ],
+      "compared": 2,
+      "inspection": "table_column: Entries in the Country column",
+      "why": "The column's entries would show whether its convention fits a country or a television channel.",
+      "beyond_existing_checks": true
+     }
+    ]
+   }
+  ]
+ }
+]

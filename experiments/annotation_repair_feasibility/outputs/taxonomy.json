@@ -1,0 +1,367 @@
+{
+  "aida": {
+    "agent_A_changes_that_damaged_correct_reference": 7,
+    "agent_A_confidence_vs_reference (llm pool)": {
+      "abstain": 3,
+      "high_DISAGREES_with_reference": 25,
+      "high_agrees_with_reference": 67
+    },
+    "categories": {
+      "  of which granularity/version family": "not measured (opaque QID / Wikipedia page-id targets carry no name structure)",
+      "all_initial_errors": 2217,
+      "in_contextually_heterogeneous_population (homonym/metonymy)": 559,
+      "in_population_that_also_has_correct_links (fix valid for one subpopulation only)": 333,
+      "missed_link (NIL->entity)": 1593,
+      "reference_target_not_retrieved (missing evidence)": 1305,
+      "spurious_link (entity->NIL/outKB)": 51,
+      "wrong_entity": 573
+    },
+    "dataset": "aida",
+    "recurrence": {
+      "distinct_patterns_n>=2": 440,
+      "errors_in_patterns_n>=2": 1476,
+      "errors_in_patterns_n>=5": 517,
+      "mean_errors_per_repeated_pattern": 3.35,
+      "upper_bound_errors_fixed_per_judgment_if_one_judgment_per_pattern": 3.35
+    },
+    "recurrence_by_category": {
+      "missed_link": {
+        "n": 1593,
+        "share_in_repeated_patterns": 0.592
+      },
+      "mixed_population": {
+        "n": 333,
+        "share_in_repeated_patterns": 0.883
+      },
+      "spurious_link": {
+        "n": 51,
+        "share_in_repeated_patterns": 0.569
+      },
+      "wrong_entity": {
+        "n": 573,
+        "share_in_repeated_patterns": 0.88
+      }
+    },
+    "similarity_propagation_D1g_budget20_seed11 (full pool)": {
+      "examples_damaged": [
+        {
+          "initial": "NIL",
+          "mention": "Turkey",
+          "propagated": "Q36264",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "Turkey",
+          "propagated": "Q36264",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "Mushtaq Ahmad",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "Ijaz Ahmad",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "M. Waugh",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "U.N. General Assembly",
+          "propagated": "Q1032",
+          "reference": "NIL"
+        }
+      ],
+      "other_surface_correct": 0,
+      "other_surface_damaged_correct": 49,
+      "propagated": 148,
+      "tau": 0.75,
+      "to_other_surfaces": 135
+    }
+  },
+  "aidaclean": {
+    "agent_A_changes_that_damaged_correct_reference": 7,
+    "agent_A_confidence_vs_reference (llm pool)": {
+      "abstain": 3,
+      "high_DISAGREES_with_reference": 25,
+      "high_agrees_with_reference": 67
+    },
+    "categories": {
+      "  of which granularity/version family": "not measured (opaque QID / Wikipedia page-id targets carry no name structure)",
+      "all_initial_errors": 2384,
+      "in_contextually_heterogeneous_population (homonym/metonymy)": 634,
+      "in_population_that_also_has_correct_links (fix valid for one subpopulation only)": 390,
+      "missed_link (NIL->entity)": 1735,
+      "reference_target_not_retrieved (missing evidence)": 1429,
+      "spurious_link (entity->NIL/outKB)": 28,
+      "wrong_entity": 621
+    },
+    "dataset": "aidaclean",
+    "recurrence": {
+      "distinct_patterns_n>=2": 475,
+      "errors_in_patterns_n>=2": 1601,
+      "errors_in_patterns_n>=5": 569,
+      "mean_errors_per_repeated_pattern": 3.37,
+      "upper_bound_errors_fixed_per_judgment_if_one_judgment_per_pattern": 3.37
+    },
+    "recurrence_by_category": {
+      "missed_link": {
+        "n": 1735,
+        "share_in_repeated_patterns": 0.605
+      },
+      "mixed_population": {
+        "n": 390,
+        "share_in_repeated_patterns": 0.869
+      },
+      "spurious_link": {
+        "n": 28,
+        "share_in_repeated_patterns": 0.536
+      },
+      "wrong_entity": {
+        "n": 621,
+        "share_in_repeated_patterns": 0.865
+      }
+    },
+    "similarity_propagation_D1g_budget20_seed11 (full pool)": {
+      "examples_damaged": [
+        {
+          "initial": "NIL",
+          "mention": "Murray",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "Benjamin",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "McLean",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "Murray",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "Benjamin",
+          "propagated": "Q5106066",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "U.N. General Assembly",
+          "propagated": "Q1032",
+          "reference": "NIL"
+        }
+      ],
+      "other_surface_correct": 0,
+      "other_surface_damaged_correct": 39,
+      "propagated": 144,
+      "tau": 0.7,
+      "to_other_surfaces": 129
+    }
+  },
+  "cweb": {
+    "agent_A_changes_that_damaged_correct_reference": 4,
+    "agent_A_confidence_vs_reference (llm pool)": {
+      "abstain": 19,
+      "high_DISAGREES_with_reference": 15,
+      "high_agrees_with_reference": 76,
+      "medium_DISAGREES_with_reference": 1
+    },
+    "categories": {
+      "  of which granularity/version family": "not measured (opaque QID / Wikipedia page-id targets carry no name structure)",
+      "all_initial_errors": 2415,
+      "in_contextually_heterogeneous_population (homonym/metonymy)": 620,
+      "in_population_that_also_has_correct_links (fix valid for one subpopulation only)": 359,
+      "missed_link (NIL->entity)": 520,
+      "reference_target_not_retrieved (missing evidence)": 1331,
+      "spurious_link (entity->NIL/outKB)": 0,
+      "wrong_entity": 1895
+    },
+    "dataset": "cweb",
+    "recurrence": {
+      "distinct_patterns_n>=2": 349,
+      "errors_in_patterns_n>=2": 1631,
+      "errors_in_patterns_n>=5": 998,
+      "mean_errors_per_repeated_pattern": 4.67,
+      "upper_bound_errors_fixed_per_judgment_if_one_judgment_per_pattern": 4.67
+    },
+    "recurrence_by_category": {
+      "missed_link": {
+        "n": 520,
+        "share_in_repeated_patterns": 0.475
+      },
+      "mixed_population": {
+        "n": 359,
+        "share_in_repeated_patterns": 0.836
+      },
+      "spurious_link": {
+        "n": 0,
+        "share_in_repeated_patterns": null
+      },
+      "wrong_entity": {
+        "n": 1895,
+        "share_in_repeated_patterns": 0.73
+      }
+    },
+    "similarity_propagation_D1g_budget20_seed11 (full pool)": {
+      "examples_damaged": [],
+      "other_surface_correct": 0,
+      "other_surface_damaged_correct": 0,
+      "propagated": 28,
+      "tau": 0.6,
+      "to_other_surfaces": 0
+    }
+  },
+  "s2abel": {
+    "agent_A_changes_that_damaged_correct_reference": 3,
+    "agent_A_confidence_vs_reference (llm pool)": {
+      "abstain": 4,
+      "high_DISAGREES_with_reference": 51,
+      "high_agrees_with_reference": 41,
+      "medium_DISAGREES_with_reference": 5,
+      "medium_agrees_with_reference": 1
+    },
+    "categories": {
+      "  of which granularity/version family": 141,
+      "all_initial_errors": 1217,
+      "in_contextually_heterogeneous_population (homonym/metonymy)": 325,
+      "in_population_that_also_has_correct_links (fix valid for one subpopulation only)": 180,
+      "missed_link (NIL->entity)": 824,
+      "reference_target_missing_from_KB_snapshot (outdated KB)": 135,
+      "reference_target_not_retrieved (missing evidence)": 704,
+      "spurious_link (entity->NIL/outKB)": 85,
+      "wrong_entity": 308
+    },
+    "dataset": "s2abel",
+    "recurrence": {
+      "distinct_patterns_n>=2": 223,
+      "errors_in_patterns_n>=2": 837,
+      "errors_in_patterns_n>=5": 384,
+      "mean_errors_per_repeated_pattern": 3.75,
+      "upper_bound_errors_fixed_per_judgment_if_one_judgment_per_pattern": 3.75
+    },
+    "recurrence_by_category": {
+      "missed_link": {
+        "n": 824,
+        "share_in_repeated_patterns": 0.604
+      },
+      "mixed_population": {
+        "n": 180,
+        "share_in_repeated_patterns": 0.933
+      },
+      "spurious_link": {
+        "n": 85,
+        "share_in_repeated_patterns": 0.741
+      },
+      "wrong_entity": {
+        "n": 308,
+        "share_in_repeated_patterns": 0.896
+      }
+    },
+    "similarity_propagation_D1g_budget20_seed11 (full pool)": {
+      "examples_damaged": [
+        {
+          "initial": "NIL",
+          "mention": "RefineNet [13]",
+          "propagated": "https://paperswithcode.com/method/resnet",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "RefineNet [13]",
+          "propagated": "https://paperswithcode.com/method/resnet",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "OCNet",
+          "propagated": "https://paperswithcode.com/method/resnet",
+          "reference": "NIL"
+        },
+        {
+          "initial": "NIL",
+          "mention": "OCNet",
+          "propagated": "https://paperswithcode.com/method/resnet",
+          "reference": "NIL"
+        }
+      ],
+      "other_surface_correct": 15,
+      "other_surface_damaged_correct": 4,
+      "propagated": 28,
+      "tau": 0.95,
+      "to_other_surfaces": 19
+    }
+  },
+  "wnedwiki": {
+    "agent_A_changes_that_damaged_correct_reference": 5,
+    "agent_A_confidence_vs_reference (llm pool)": {
+      "abstain": 4,
+      "high_DISAGREES_with_reference": 21,
+      "high_agrees_with_reference": 46,
+      "medium_DISAGREES_with_reference": 1,
+      "medium_agrees_with_reference": 1
+    },
+    "categories": {
+      "  of which granularity/version family": "not measured (opaque QID / Wikipedia page-id targets carry no name structure)",
+      "all_initial_errors": 1217,
+      "in_contextually_heterogeneous_population (homonym/metonymy)": 495,
+      "in_population_that_also_has_correct_links (fix valid for one subpopulation only)": 256,
+      "missed_link (NIL->entity)": 97,
+      "reference_target_not_retrieved (missing evidence)": 378,
+      "spurious_link (entity->NIL/outKB)": 0,
+      "wrong_entity": 1120
+    },
+    "dataset": "wnedwiki",
+    "recurrence": {
+      "distinct_patterns_n>=2": 102,
+      "errors_in_patterns_n>=2": 274,
+      "errors_in_patterns_n>=5": 55,
+      "mean_errors_per_repeated_pattern": 2.69,
+      "upper_bound_errors_fixed_per_judgment_if_one_judgment_per_pattern": 2.69
+    },
+    "recurrence_by_category": {
+      "missed_link": {
+        "n": 97,
+        "share_in_repeated_patterns": 0.072
+      },
+      "mixed_population": {
+        "n": 256,
+        "share_in_repeated_patterns": 0.441
+      },
+      "spurious_link": {
+        "n": 0,
+        "share_in_repeated_patterns": null
+      },
+      "wrong_entity": {
+        "n": 1120,
+        "share_in_repeated_patterns": 0.238
+      }
+    },
+    "similarity_propagation_D1g_budget20_seed11 (full pool)": {
+      "examples_damaged": [],
+      "other_surface_correct": 0,
+      "other_surface_damaged_correct": 0,
+      "propagated": 7,
+      "tau": 0.6,
+      "to_other_surfaces": 0
+    }
+  }
+}

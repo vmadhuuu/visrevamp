@@ -1,0 +1,92 @@
+{
+ "policy_id": "inferred-p18",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "Toronto's city target in a Major League Baseball results document is a likely exception or reference error relative to the dominant club-linking practice, not evidence of a separate Toronto-specific policy.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Toronto occupying a competitor position in baseball results"
+ ],
+ "exceptions": [
+  "Toronto used as a dateline or venue would correctly denote the city.",
+  "The supplied excerpt does not contain the Toronto occurrence."
+ ],
+ "conflict_resolution": "Inspect the full row. If Toronto is the competitor, flag the city reference; if it is locative, retain the city. Do not make a repair solely from the desk label.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:665:24",
+   "mention": "toronto",
+   "context": "NEW YORK 1996-08-28 Results of Major League Baseball games played on Tuesday ( home team in CAPS ) : National League Philadelphia 3 SAN FRANCISCO 2 Los Angeles 5 MONTREAL 1 PITTSBURGH 3 Atlanta 2 San Diego 4 NEW YORK 3 HOUSTON 6 Chicago 5 Florida 6 ST LOUIS 3 ",
+   "target": "Q172",
+   "target_label": "Toronto",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:349:57",
+   "mention": "philadelphia",
+   "context": "NEW YORK 1996-08-25 Major League Baseball standings after games played on Saturday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 74 54 .578 - BALTIMORE 68 60 .531 6 BOSTON 65 65 .500 ",
+   "target": "Q650840",
+   "target_label": "Philadelphia Phillies",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:263:20",
+   "mention": "seattle",
+   "context": "NEW YORK 1996-08-24 Major League Baseball standings after games played on Friday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 73 54 .575 - BALTIMORE 67 60 .528 6 BOSTON 64 65 .496 10",
+   "target": "Q466586",
+   "target_label": "Seattle Mariners",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:439:50",
+   "mention": "san francisco",
+   "context": "NEW YORK 1996-08-25 Major League Baseball standings after games played on Sunday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 74 55 .574 - BALTIMORE 68 61 .527 6 BOSTON 66 65 .504 9 ",
+   "target": "Q308966",
+   "target_label": "San Francisco Giants",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:52:23",
+   "mention": "atlanta",
+   "context": "NEW YORK 1996-08-22 Results of Major League Baseball games played on Wednesday ( home team in CAPS ) : American League California 7 NEW YORK 1 DETROIT 7 Chicago 4 Milwaukee 10 MINNESOTA 7 BOSTON 6 Oakland 4 BALTIMORE 10 Seattle 5 Texas 10 CLEVELAND 8 ( in 10 )",
+   "target": "Q461595",
+   "target_label": "Atlanta Braves",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

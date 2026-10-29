@@ -1,0 +1,56 @@
+{
+ "policy_id": "inferred-p15",
+ "version": 1,
+ "category": "granularity",
+ "statement": "In the observed 1996 soccer qualifier context, World Cup links to the forthcoming 1998 FIFA World Cup edition, not the recurring competition or a separate qualification event.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "World Cup within reporting about qualification for an identifiable upcoming tournament"
+ ],
+ "exceptions": [
+  "Generic discussion of the World Cup is not covered.",
+  "Olympics examples instead use a recurring-event target.",
+  "One example does not establish edition-level linking for every competition."
+ ],
+ "conflict_resolution": "Identify the tournament cycle from the article date and fixture. Apply this narrowly to comparable qualifiers; if the cycle is unclear, do not guess an edition or impose a universal finest-granularity rule.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:162:7",
+   "mention": "world cup",
+   "context": "LISBON 1996-08-23 Portugal 's new coach Artur Jorge called up six players from league champions Porto on Friday in an 18-man squad for the opening [[World Cup]] qualifier against Armenia on August 31 .",
+   "target": "Q101730",
+   "target_label": "1998 FIFA World Cup",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

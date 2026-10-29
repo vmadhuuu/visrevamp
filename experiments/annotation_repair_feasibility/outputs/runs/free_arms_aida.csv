@@ -1,0 +1,551 @@
+dataset,pool,split,arm,budget,judgments_used,trial_seed,feedback,eval_mentions,initial_errors,initial_accuracy,final_accuracy,benefit_direct,benefit_propagated,benefit,damage,wrong_to_wrong,net_gain,net_gain_propagated,propagated_changes,propagation_precision,recall_repairable_errors,errors_unresolved_frac,abstained,detection_precision,detection_recall,propagated_repairs_per_judgment,damage_per_judgment,harm_rate,harm_rate_propagated,runtime_s,llm_calls,llm_cost_usd,notes
+aida,llm,test,B_direct,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.012,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.005,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,C1_harmony_posonly,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,1.919,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,2,2,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,1,2,1,2,0.5,0.069,0.2842,0,1.0,0.1034,0.2,0.0,0.0,0.0,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.012,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.001,0,0.0,
+aida,llm,test,C1_harmony_posonly,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,1.301,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.002,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.002,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,5,5,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,4,0,4,0,0,4,0,0,,0.1379,0.2632,0,1.0,0.1379,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,4,13,17,0,4,17,13,17,0.7647,0.5862,0.1263,0,1.0,0.7241,1.3,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,4,12,16,0,1,16,12,13,0.9231,0.5517,0.1368,0,1.0,0.5862,1.2,0.0,0.0,0.0,0.013,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,4,10,14,0,5,14,10,15,0.6667,0.4828,0.1579,0,1.0,0.6552,1.0,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,6,15,11,17,0.6471,0.5172,0.1474,2,1.0,0.7931,1.1,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,4,13,17,0,6,17,13,19,0.6842,0.5862,0.1263,0,1.0,0.7931,1.3,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,C1_harmony_posonly,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,4,8,12,0,1,12,8,9,0.8889,0.4138,0.1789,0,1.0,0.4483,0.8,0.0,0.0,0.0,0.313,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,4,8,12,0,1,12,8,9,0.8889,0.4138,0.1789,0,1.0,0.4483,0.8,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,4,8,12,0,1,12,8,9,0.8889,0.4138,0.1789,0,1.0,0.4483,0.8,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {""unrestricted"": 4}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,10,13,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,4,8,12,0,1,12,8,9,0.8889,0.4138,0.1789,0,1.0,0.4483,0.6154,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,10,10,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,4,8,12,0,1,12,8,9,0.8889,0.4138,0.1789,0,1.0,0.4483,0.8,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.7579,6,0,6,0,0,6,0,0,,0.2069,0.2421,0,1.0,0.2069,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,6,17,23,4,4,19,13,25,0.68,0.7931,0.1053,0,0.871,0.931,0.85,0.2,0.1481,0.1905,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,6,15,21,0,1,21,15,16,0.9375,0.7241,0.0842,0,1.0,0.7586,0.75,0.0,0.0,0.0,0.01,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,6,8,14,0,0,14,8,8,1.0,0.4828,0.1579,6,1.0,0.6897,0.4,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,6,9,15,0,0,15,9,9,1.0,0.5172,0.1474,9,1.0,0.8276,0.45,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,6,9,15,0,0,15,9,9,1.0,0.5172,0.1474,0,1.0,0.5172,0.45,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,C1_harmony_posonly,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.18,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {""unrestricted"": 6}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,20,24,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.4583,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,20,20,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,16,0,16,0,0,16,0,0,,0.5517,0.1368,0,1.0,0.5517,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,16,10,26,7,2,19,3,19,0.5263,0.8966,0.1053,0,0.8,0.9655,0.2,0.14,0.2121,0.4118,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9789,16,11,27,0,1,27,11,12,0.9167,0.931,0.0211,0,1.0,0.9655,0.22,0.0,0.0,0.0,0.009,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,16,7,23,0,0,23,7,7,1.0,0.7931,0.0632,5,1.0,0.9655,0.14,0.0,0.0,0.0,0.009,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,16,2,18,1,0,17,1,3,0.6667,0.6207,0.1263,10,0.9655,0.9655,0.04,0.02,0.0526,0.3333,0.007,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,16,7,23,0,1,23,7,8,0.875,0.7931,0.0632,3,1.0,0.931,0.14,0.0,0.0,0.0,0.01,0,0.0,
+aida,llm,test,C1_harmony_posonly,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9789,16,11,27,0,1,27,11,12,0.9167,0.931,0.0211,0,1.0,0.9655,0.22,0.0,0.0,0.0,0.116,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9579,16,9,25,0,0,25,9,9,1.0,0.8621,0.0421,0,1.0,0.8621,0.18,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9579,16,9,25,0,1,25,9,10,0.9,0.8621,0.0421,0,1.0,0.8966,0.18,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {""doc_id"": 2, ""unrestricted"": 3, ""type_tag"": 4}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,50,54,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9579,16,9,25,0,0,25,9,9,1.0,0.8621,0.0421,0,1.0,0.8621,0.1667,0.0,0.0,0.0,0.015,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,50,50,11,simulated_oracle_from_reference_labels,95,29,0.6947,0.9579,16,9,25,0,0,25,9,9,1.0,0.8621,0.0421,0,1.0,0.8621,0.18,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.005,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,C1_harmony_posonly,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,2,2,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,1,4,5,0,0,5,4,4,1.0,0.1724,0.2526,0,1.0,0.1724,0.8,0.0,0.0,0.0,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,1,3,4,0,0,4,3,3,1.0,0.1379,0.2632,0,1.0,0.1379,0.6,0.0,0.0,0.0,0.012,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,1,4,5,0,7,5,4,11,0.3636,0.1724,0.2526,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,1,4,5,0,7,5,4,11,0.3636,0.1724,0.2526,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,C1_harmony_posonly,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,5,6,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.1667,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,5,5,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,1,1,2,0,0,2,1,1,1.0,0.069,0.2842,0,1.0,0.069,0.2,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,2,0,2,0,0,2,0,0,,0.069,0.2842,0,1.0,0.069,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,3,8,6,9,0.6667,0.2759,0.2211,0,1.0,0.3793,0.6,0.0,0.0,0.0,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7684,2,5,7,0,1,7,5,6,0.8333,0.2414,0.2316,0,1.0,0.2759,0.5,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,2,3,5,0,5,5,3,8,0.375,0.1724,0.2526,0,1.0,0.3448,0.3,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,13,8,6,19,0.3158,0.2759,0.2211,0,1.0,0.7241,0.6,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,13,8,6,19,0.3158,0.2759,0.2211,0,1.0,0.7241,0.6,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,C1_harmony_posonly,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,2,2,4,0,1,4,2,3,0.6667,0.1379,0.2632,0,1.0,0.1724,0.2,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,2,2,4,0,1,4,2,3,0.6667,0.1379,0.2632,0,1.0,0.1724,0.2,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,2,2,4,0,1,4,2,3,0.6667,0.1379,0.2632,0,1.0,0.1724,0.2,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,10,12,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,2,2,4,0,1,4,2,3,0.6667,0.1379,0.2632,0,1.0,0.1724,0.1667,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,10,10,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,2,2,4,0,1,4,2,3,0.6667,0.1379,0.2632,0,1.0,0.1724,0.2,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,5,0,5,0,0,5,0,0,,0.1724,0.2526,0,1.0,0.1724,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,5,17,22,0,4,22,17,21,0.8095,0.7586,0.0737,0,1.0,0.8966,0.85,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,5,15,20,0,1,20,15,16,0.9375,0.6897,0.0947,0,1.0,0.7241,0.75,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,5,7,12,0,0,12,7,7,1.0,0.4138,0.1789,6,1.0,0.6207,0.35,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.7895,5,4,9,0,0,9,4,4,1.0,0.3103,0.2105,14,1.0,0.7931,0.2,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,1,16,11,12,0.9167,0.5517,0.1368,0,1.0,0.5862,0.55,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,C1_harmony_posonly,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,1,16,11,12,0.9167,0.5517,0.1368,0,1.0,0.5862,0.55,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,1,16,11,12,0.9167,0.5517,0.1368,0,1.0,0.5862,0.55,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,1,16,11,12,0.9167,0.5517,0.1368,0,1.0,0.5862,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {""unrestricted"": 5}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,20,24,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,1,16,11,12,0.9167,0.5517,0.1368,0,1.0,0.5862,0.4583,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,20,20,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,1,16,11,12,0.9167,0.5517,0.1368,0,1.0,0.5862,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,12,0,12,0,0,12,0,0,,0.4138,0.1789,0,1.0,0.4138,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,12,11,23,0,3,23,11,14,0.7857,0.7931,0.0632,0,1.0,0.8966,0.22,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,12,11,23,0,1,23,11,12,0.9167,0.7931,0.0632,0,1.0,0.8276,0.22,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,12,7,19,0,0,19,7,7,1.0,0.6552,0.1053,4,1.0,0.7931,0.14,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,12,2,14,1,0,13,1,3,0.6667,0.4828,0.1684,11,0.9615,0.8621,0.04,0.02,0.0667,0.3333,0.005,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,12,8,20,0,0,20,8,8,1.0,0.6897,0.0947,2,1.0,0.7586,0.16,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,C1_harmony_posonly,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,12,10,22,0,1,22,10,11,0.9091,0.7586,0.0737,0,1.0,0.7931,0.2,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,12,8,20,0,0,20,8,8,1.0,0.6897,0.0947,0,1.0,0.6897,0.16,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,12,9,21,0,0,21,9,9,1.0,0.7241,0.0842,0,1.0,0.7241,0.18,0.0,0.0,0.0,0.01,0,0.0,"{""scopes"": {""unrestricted"": 4, ""seeds_only"": 1, ""doc_id"": 1}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,50,54,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,12,9,21,0,0,21,9,9,1.0,0.7241,0.0842,0,1.0,0.7241,0.1667,0.0,0.0,0.0,0.01,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,50,50,23,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,12,8,20,0,0,20,8,8,1.0,0.6897,0.0947,0,1.0,0.6897,0.16,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.005,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,C1_harmony_posonly,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,2,2,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,2,0,2,0,0,2,0,0,,0.069,0.2842,0,1.0,0.069,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8211,2,10,12,0,0,12,10,10,1.0,0.4138,0.1789,0,1.0,0.4138,2.0,0.0,0.0,0.0,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,2,9,11,0,0,11,9,9,1.0,0.3793,0.1895,0,1.0,0.3793,1.8,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,1.2,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8,2,8,10,0,0,10,8,8,1.0,0.3448,0.2,2,1.0,0.4138,1.6,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8,2,8,10,0,0,10,8,8,1.0,0.3448,0.2,0,1.0,0.3448,1.6,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,C1_harmony_posonly,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7895,2,7,9,0,0,9,7,7,1.0,0.3103,0.2105,0,1.0,0.3103,1.4,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7895,2,7,9,0,0,9,7,7,1.0,0.3103,0.2105,0,1.0,0.3103,1.4,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7895,2,7,9,0,0,9,7,7,1.0,0.3103,0.2105,0,1.0,0.3103,1.4,0.0,0.0,0.0,0.004,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,5,7,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7895,2,7,9,0,0,9,7,7,1.0,0.3103,0.2105,0,1.0,0.3103,1.0,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,5,5,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7895,2,7,9,0,0,9,7,7,1.0,0.3103,0.2105,0,1.0,0.3103,1.4,0.0,0.0,0.0,0.004,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,4,0,4,0,0,4,0,0,,0.1379,0.2632,0,1.0,0.1379,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,4,15,19,0,4,19,15,19,0.7895,0.6552,0.1053,0,1.0,0.7931,1.5,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,4,13,17,0,0,17,13,13,1.0,0.5862,0.1263,0,1.0,0.5862,1.3,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,4,10,14,0,4,14,10,14,0.7143,0.4828,0.1579,0,1.0,0.6207,1.0,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,13,17,2,4,15,11,19,0.6842,0.5862,0.1474,2,0.92,0.7931,1.3,0.2,0.1053,0.1333,0.004,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,4,13,17,0,4,17,13,17,0.7647,0.5862,0.1263,0,1.0,0.7241,1.3,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,C1_harmony_posonly,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,0,15,11,11,1.0,0.5172,0.1474,0,1.0,0.5172,1.1,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,0,15,11,11,1.0,0.5172,0.1474,0,1.0,0.5172,1.1,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,0,15,11,11,1.0,0.5172,0.1474,0,1.0,0.5172,1.1,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {""unrestricted"": 4}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,10,14,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,0,15,11,11,1.0,0.5172,0.1474,0,1.0,0.5172,0.7857,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,10,10,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,0,15,11,11,1.0,0.5172,0.1474,0,1.0,0.5172,1.1,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,5,0,5,0,0,5,0,0,,0.1724,0.2526,0,1.0,0.1724,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,5,16,21,0,5,21,16,21,0.7619,0.7241,0.0842,0,1.0,0.8966,0.8,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,5,14,19,0,0,19,14,14,1.0,0.6552,0.1053,0,1.0,0.6552,0.7,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,4,16,11,15,0.7333,0.5517,0.1368,0,1.0,0.6897,0.55,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,5,14,19,2,4,17,12,20,0.7,0.6552,0.1263,2,0.9259,0.8621,0.7,0.1,0.0952,0.125,0.004,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,5,13,18,0,4,18,13,17,0.7647,0.6207,0.1158,0,1.0,0.7586,0.65,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,C1_harmony_posonly,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,0.55,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,0.55,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,0.55,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {""unrestricted"": 5}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,20,24,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,0.4583,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,20,20,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,14,0,14,0,0,14,0,0,,0.4828,0.1579,0,1.0,0.4828,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,14,9,23,0,3,23,9,12,0.75,0.7931,0.0632,0,1.0,0.8966,0.18,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,14,9,23,0,0,23,9,9,1.0,0.7931,0.0632,2,1.0,0.8621,0.18,0.0,0.0,0.0,0.009,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,14,6,20,0,0,20,6,6,1.0,0.6897,0.0947,4,1.0,0.8276,0.12,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,14,2,16,1,0,15,1,3,0.6667,0.5517,0.1474,9,0.9615,0.8621,0.04,0.02,0.0588,0.3333,0.006,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,14,8,22,0,2,22,8,10,0.8,0.7586,0.0737,0,1.0,0.8276,0.16,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,C1_harmony_posonly,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,14,8,22,0,1,22,8,9,0.8889,0.7586,0.0737,1,1.0,0.8276,0.16,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,14,7,21,0,0,21,7,7,1.0,0.7241,0.0842,0,1.0,0.7241,0.14,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,14,7,21,0,0,21,7,7,1.0,0.7241,0.0842,0,1.0,0.7241,0.14,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {""unrestricted"": 4, ""doc_id"": 1, ""type_tag"": 1, ""seeds_only"": 1}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,50,53,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,14,7,21,0,0,21,7,7,1.0,0.7241,0.0842,0,1.0,0.7241,0.1321,0.0,0.0,0.0,0.011,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,50,50,37,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,14,7,21,0,0,21,7,7,1.0,0.7241,0.0842,0,1.0,0.7241,0.14,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.005,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,C1_harmony_posonly,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,2,2,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.6947,0,0,0,0,0,0,0,0,,0.0,0.3053,0,,0.0,0.0,0.0,,,0.001,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7053,1,0,1,0,0,1,0,0,,0.0345,0.2947,0,1.0,0.0345,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,3,3,2,5,0.4,0.1034,0.2737,0,1.0,0.2069,0.4,0.0,0.0,0.0,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,1,3,2,3,0.6667,0.1034,0.2737,0,1.0,0.1379,0.4,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,5,3,2,7,0.2857,0.1034,0.2737,0,1.0,0.2759,0.4,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,6,3,2,8,0.25,0.1034,0.2737,0,1.0,0.3103,0.4,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,6,3,2,8,0.25,0.1034,0.2737,0,1.0,0.3103,0.4,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,C1_harmony_posonly,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,1,3,2,3,0.6667,0.1034,0.2737,0,1.0,0.1379,0.4,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,1,3,2,3,0.6667,0.1034,0.2737,0,1.0,0.1379,0.4,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,1,3,2,3,0.6667,0.1034,0.2737,0,1.0,0.1379,0.4,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,5,6,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,1,3,2,3,0.6667,0.1034,0.2737,0,1.0,0.1379,0.3333,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,5,5,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,1,2,3,0,1,3,2,3,0.6667,0.1034,0.2737,0,1.0,0.1379,0.4,0.0,0.0,0.0,0.002,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7263,3,0,3,0,0,3,0,0,,0.1034,0.2737,0,1.0,0.1034,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,3,12,15,0,3,15,12,15,0.8,0.5172,0.1474,0,1.0,0.6207,1.2,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,1,11,8,9,0.8889,0.3793,0.1895,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,5,11,8,13,0.6154,0.3793,0.1895,0,1.0,0.5517,0.8,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,3,10,13,0,6,13,10,16,0.625,0.4483,0.1684,2,1.0,0.7241,1.0,0.0,0.0,0.0,0.003,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,3,10,13,0,6,13,10,16,0.625,0.4483,0.1684,0,1.0,0.6552,1.0,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,C1_harmony_posonly,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,1,11,8,9,0.8889,0.3793,0.1895,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.004,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,1,11,8,9,0.8889,0.3793,0.1895,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.004,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,1,11,8,9,0.8889,0.3793,0.1895,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {""unrestricted"": 3}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,10,12,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,1,11,8,9,0.8889,0.3793,0.1895,0,1.0,0.4138,0.6667,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,10,10,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,3,8,11,0,1,11,8,9,0.8889,0.3793,0.1895,0,1.0,0.4138,0.8,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.7579,6,0,6,0,0,6,0,0,,0.2069,0.2421,0,1.0,0.2069,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,6,17,23,4,4,19,13,25,0.68,0.7931,0.1053,0,0.871,0.931,0.85,0.2,0.1481,0.1905,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,6,12,18,0,1,18,12,13,0.9231,0.6207,0.1158,0,1.0,0.6552,0.6,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,6,7,13,0,0,13,7,7,1.0,0.4483,0.1684,6,1.0,0.6552,0.35,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,6,9,15,0,0,15,9,9,1.0,0.5172,0.1474,9,1.0,0.8276,0.45,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,6,9,15,0,0,15,9,9,1.0,0.5172,0.1474,0,1.0,0.5172,0.45,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,C1_harmony_posonly,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {""unrestricted"": 6}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,20,23,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.4783,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,20,20,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,6,11,17,0,1,17,11,12,0.9167,0.5862,0.1263,0,1.0,0.6207,0.55,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,14,0,14,0,0,14,0,0,,0.4828,0.1579,0,1.0,0.4828,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,14,10,24,3,3,21,7,16,0.625,0.8276,0.0842,0,0.9,0.931,0.2,0.06,0.1111,0.2308,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9474,14,10,24,0,1,24,10,11,0.9091,0.8276,0.0526,0,1.0,0.8621,0.2,0.0,0.0,0.0,0.009,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,14,7,21,0,0,21,7,7,1.0,0.7241,0.0842,4,1.0,0.8621,0.14,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,14,1,15,1,0,14,0,2,0.5,0.5172,0.1579,11,0.963,0.8966,0.02,0.02,0.0625,0.5,0.006,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,14,6,20,0,0,20,6,6,1.0,0.6897,0.0947,5,1.0,0.8621,0.12,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,C1_harmony_posonly,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9474,14,10,24,0,1,24,10,11,0.9091,0.8276,0.0526,0,1.0,0.8621,0.2,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,14,8,22,0,0,22,8,8,1.0,0.7586,0.0737,0,1.0,0.7586,0.16,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,14,8,22,0,0,22,8,8,1.0,0.7586,0.0737,0,1.0,0.7586,0.16,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {""seeds_only"": 1, ""doc_id"": 1, ""unrestricted"": 4, ""type_tag"": 1}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,50,53,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,14,8,22,0,0,22,8,8,1.0,0.7586,0.0737,0,1.0,0.7586,0.1509,0.0,0.0,0.0,0.011,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,50,50,41,simulated_oracle_from_reference_labels,95,29,0.6947,0.9263,14,8,22,0,0,22,8,8,1.0,0.7586,0.0737,0,1.0,0.7586,0.16,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7158,2,0,2,0,0,2,0,0,,0.069,0.2842,0,1.0,0.069,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,2,6,8,4,0,4,2,10,0.6,0.2759,0.2632,0,0.6667,0.2759,3.0,2.0,0.3333,0.4,0.001,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,3.0,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,3.0,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,2,8,6,8,0.75,0.2759,0.2211,0,1.0,0.3448,3.0,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,2,8,6,8,0.75,0.2759,0.2211,0,1.0,0.3448,3.0,0.0,0.0,0.0,0.002,0,0.0,
+aida,llm,test,C1_harmony_posonly,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,3.0,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,3.0,0.0,0.0,0.0,0.003,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,3.0,0.0,0.0,0.0,0.004,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,2,3,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,2.0,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,2,2,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7789,2,6,8,0,0,8,6,6,1.0,0.2759,0.2211,0,1.0,0.2759,3.0,0.0,0.0,0.0,0.004,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7368,4,0,4,0,0,4,0,0,,0.1379,0.2632,0,1.0,0.1379,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8105,4,11,15,4,1,11,7,16,0.6875,0.5172,0.1895,0,0.8,0.5517,2.2,0.8,0.2105,0.2667,0.002,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,4,10,14,0,0,14,10,10,1.0,0.4828,0.1579,0,1.0,0.4828,2.0,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,4,10,14,0,3,14,10,13,0.7692,0.4828,0.1579,0,1.0,0.5862,2.0,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,6,15,11,17,0.6471,0.5172,0.1474,0,1.0,0.7241,2.2,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8526,4,11,15,0,6,15,11,17,0.6471,0.5172,0.1474,0,1.0,0.7241,2.2,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,C1_harmony_posonly,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,4,9,13,0,0,13,9,9,1.0,0.4483,0.1684,0,1.0,0.4483,1.8,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,4,9,13,0,0,13,9,9,1.0,0.4483,0.1684,0,1.0,0.4483,1.8,0.0,0.0,0.0,0.005,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,4,9,13,0,0,13,9,9,1.0,0.4483,0.1684,0,1.0,0.4483,1.8,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {""unrestricted"": 4}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,5,7,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,4,9,13,0,0,13,9,9,1.0,0.4483,0.1684,0,1.0,0.4483,1.2857,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,5,5,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,4,9,13,0,0,13,9,9,1.0,0.4483,0.1684,0,1.0,0.4483,1.8,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7474,5,0,5,0,0,5,0,0,,0.1724,0.2526,0,1.0,0.1724,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,15,20,4,1,16,11,20,0.75,0.6897,0.1368,0,0.84,0.7241,1.5,0.4,0.1667,0.2105,0.002,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,5,13,18,0,0,18,13,13,1.0,0.6207,0.1158,0,1.0,0.6207,1.3,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,3,16,11,14,0.7857,0.5517,0.1368,0,1.0,0.6552,1.1,0.0,0.0,0.0,0.008,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,5,8,13,0,4,13,8,12,0.6667,0.4483,0.1684,7,1.0,0.8276,0.8,0.0,0.0,0.0,0.004,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,5,15,20,0,4,20,15,19,0.7895,0.6897,0.0947,0,1.0,0.8276,1.5,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,C1_harmony_posonly,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,1.1,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,1.1,0.0,0.0,0.0,0.006,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,1.1,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {""unrestricted"": 5}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,10,13,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,0.8462,0.0,0.0,0.0,0.007,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,10,10,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8632,5,11,16,0,0,16,11,11,1.0,0.5517,0.1368,0,1.0,0.5517,1.1,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.7579,6,0,6,0,0,6,0,0,,0.2069,0.2421,0,1.0,0.2069,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8947,6,17,23,4,4,19,13,25,0.68,0.7931,0.1053,0,0.871,0.931,0.85,0.2,0.1481,0.1905,0.003,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9158,6,15,21,0,1,21,15,16,0.9375,0.7241,0.0842,0,1.0,0.7586,0.75,0.0,0.0,0.0,0.009,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8421,6,8,14,0,0,14,8,8,1.0,0.4828,0.1579,6,1.0,0.6897,0.4,0.0,0.0,0.0,0.009,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8,6,4,10,0,0,10,4,4,1.0,0.3448,0.2,14,1.0,0.8276,0.2,0.0,0.0,0.0,0.005,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9053,6,14,20,0,1,20,14,15,0.9333,0.6897,0.0947,0,1.0,0.7241,0.7,0.0,0.0,0.0,0.006,0,0.0,
+aida,llm,test,C1_harmony_posonly,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,6,12,18,0,1,18,12,13,0.9231,0.6207,0.1158,0,1.0,0.6552,0.6,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,6,12,18,0,1,18,12,13,0.9231,0.6207,0.1158,0,1.0,0.6552,0.6,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,6,12,18,0,1,18,12,13,0.9231,0.6207,0.1158,0,1.0,0.6552,0.6,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {""unrestricted"": 6}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,20,24,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,6,12,18,0,1,18,12,13,0.9231,0.6207,0.1158,0,1.0,0.6552,0.5,0.0,0.0,0.0,0.011,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,20,20,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8842,6,12,18,0,1,18,12,13,0.9231,0.6207,0.1158,0,1.0,0.6552,0.6,0.0,0.0,0.0,0.024,0,0.0,"{""scopes"": {}}"
+aida,llm,test,B_direct,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8737,17,0,17,0,0,17,0,0,,0.5862,0.1263,0,1.0,0.5862,0.0,0.0,0.0,,0.0,0,0.0,
+aida,llm,test,D0_blanket_same_surface,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8316,17,9,26,13,3,13,-4,25,0.36,0.8966,0.1684,0,0.6905,1.0,0.18,0.26,0.3333,0.5909,0.004,0,0.0,
+aida,llm,test,D1p_emb_threshold_population,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9789,17,10,27,0,1,27,10,11,0.9091,0.931,0.0211,0,1.0,0.9655,0.2,0.0,0.0,0.0,0.011,0,0.0,
+aida,llm,test,D1g_emb_threshold_global,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,17,6,23,0,0,23,6,6,1.0,0.7931,0.0632,4,1.0,0.931,0.12,0.0,0.0,0.0,0.01,0,0.0,
+aida,llm,test,D2_knn_lp_posonly,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.8,17,3,20,10,0,10,-7,13,0.2308,0.6897,0.2,9,0.7436,1.0,0.06,0.2,0.3333,0.7692,0.008,0,0.0,
+aida,llm,test,D2n_knn_lp_posneg,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9579,17,8,25,0,3,25,8,11,0.7273,0.8621,0.0421,0,1.0,0.9655,0.16,0.0,0.0,0.0,0.011,0,0.0,
+aida,llm,test,C1_harmony_posonly,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9579,17,8,25,0,1,25,8,9,0.8889,0.8621,0.0421,0,1.0,0.8966,0.16,0.0,0.0,0.0,0.271,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C2_harmony_posneg,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,17,6,23,0,0,23,6,6,1.0,0.7931,0.0632,0,1.0,0.7931,0.12,0.0,0.0,0.0,0.013,0,0.0,"{""scopes"": {}}"
+aida,llm,test,C3_harmony_posneg_scope,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9474,17,7,24,0,1,24,7,8,0.875,0.8276,0.0526,0,1.0,0.8621,0.14,0.0,0.0,0.0,0.02,0,0.0,"{""scopes"": {""type_tag"": 2, ""unrestricted"": 3, ""doc_id"": 5}}"
+aida,llm,test,C3o_harmony_scope+ORACLE_authorization,50,54,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9474,17,7,24,0,1,24,7,8,0.875,0.8276,0.0526,0,1.0,0.8621,0.1296,0.0,0.0,0.0,0.02,0,0.0,
+aida,llm,test,Cx_fused_proto_posneg_noGNN,50,50,53,simulated_oracle_from_reference_labels,95,29,0.6947,0.9368,17,6,23,0,0,23,6,6,1.0,0.7931,0.0632,0,1.0,0.7931,0.12,0.0,0.0,0.0,0.013,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,2,0,2,0,0,2,0,0,,0.0013,0.3757,0,1.0,0.0013,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,1.5,0.0,0.0,0.0,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,1.5,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,D1g_emb_threshold_global,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,3,5,2,11,3,1,16,0.1875,0.0032,0.3755,0,0.8889,0.0103,1.5,1.0,0.2857,0.4,0.019,0,0.0,
+aida,full,test,D2_knn_lp_posonly,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,2,4,1,5,3,1,8,0.25,0.0026,0.3755,0,0.9,0.0058,1.0,0.5,0.2,0.3333,0.17,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,2,4,1,5,3,1,8,0.25,0.0026,0.3755,0,0.9,0.0058,1.0,0.5,0.2,0.3333,0.026,0,0.0,
+aida,full,test,C1_harmony_posonly,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,1.5,0.0,0.0,0.0,0.097,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,1.5,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,1.5,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,2,4,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.75,0.0,0.0,0.0,0.009,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,2,2,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,1.5,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,2,0,2,0,0,2,0,0,,0.0013,0.3757,0,1.0,0.0013,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.005,0,0.0,
+aida,full,test,D1p_emb_threshold_population,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,D1g_emb_threshold_global,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,3,5,2,11,3,1,16,0.1875,0.0032,0.3755,0,0.8889,0.0103,0.6,0.4,0.2857,0.4,0.019,0,0.0,
+aida,full,test,D2_knn_lp_posonly,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,2,4,1,5,3,1,8,0.25,0.0026,0.3755,0,0.9,0.0058,0.4,0.2,0.2,0.3333,0.019,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,2,4,1,5,3,1,8,0.25,0.0026,0.3755,0,0.9,0.0058,0.4,0.2,0.2,0.3333,0.024,0,0.0,
+aida,full,test,C1_harmony_posonly,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,5,7,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.4286,0.0,0.0,0.0,0.007,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,5,5,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,5,0,5,0,0,5,0,0,,0.0032,0.375,0,1.0,0.0032,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,1.0,0.0,0.0,0.0,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,1.0,0.0,0.0,0.0,0.016,0,0.0,
+aida,full,test,D1g_emb_threshold_global,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,5,4,9,7,20,2,-3,31,0.129,0.0058,0.3757,23,0.8136,0.031,0.4,0.7,0.4375,0.6364,0.024,0,0.0,
+aida,full,test,D2_knn_lp_posonly,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.626,5,7,12,3,15,9,4,25,0.28,0.0078,0.374,0,0.9,0.0175,0.7,0.3,0.2,0.3,0.032,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.626,5,7,12,3,15,9,4,25,0.28,0.0078,0.374,0,0.9,0.0175,0.7,0.3,0.2,0.3,0.046,0,0.0,
+aida,full,test,C1_harmony_posonly,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,1.0,0.0,0.0,0.0,0.284,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,1.0,0.0,0.0,0.0,0.01,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,1.0,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {""unrestricted"": 5}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,10,15,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,0.6667,0.0,0.0,0.0,0.011,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,10,10,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,5,10,15,0,0,15,10,10,1.0,0.0097,0.3726,0,1.0,0.0097,1.0,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,8,0,8,0,0,8,0,0,,0.0052,0.3743,0,1.0,0.0052,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6316,8,24,32,0,1,32,24,25,0.96,0.0207,0.3684,0,1.0,0.0213,1.2,0.0,0.0,0.0,0.007,0,0.0,
+aida,full,test,D1p_emb_threshold_population,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6316,8,24,32,0,1,32,24,25,0.96,0.0207,0.3684,0,1.0,0.0213,1.2,0.0,0.0,0.0,0.016,0,0.0,
+aida,full,test,D1g_emb_threshold_global,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.617,8,13,21,49,86,-28,-36,148,0.0878,0.0136,0.383,29,0.7027,0.084,0.65,2.45,0.7,0.7903,0.035,0,0.0,
+aida,full,test,D2_knn_lp_posonly,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,8,9,17,6,19,11,3,34,0.2647,0.011,0.3735,0,0.8571,0.0233,0.45,0.3,0.2609,0.4,0.043,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,8,9,17,6,19,11,3,34,0.2647,0.011,0.3735,0,0.8571,0.0233,0.45,0.3,0.2609,0.4,0.068,0,0.0,
+aida,full,test,C1_harmony_posonly,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,8,23,31,0,1,31,23,24,0.9583,0.02,0.3687,0,1.0,0.0207,1.15,0.0,0.0,0.0,0.324,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,8,23,31,0,1,31,23,24,0.9583,0.02,0.3687,0,1.0,0.0207,1.15,0.0,0.0,0.0,0.013,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,8,23,31,0,1,31,23,24,0.9583,0.02,0.3687,0,1.0,0.0207,1.15,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {""unrestricted"": 8}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,20,28,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,8,23,31,0,1,31,23,24,0.9583,0.02,0.3687,0,1.0,0.0207,0.8214,0.0,0.0,0.0,0.015,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,20,20,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,8,23,31,0,1,31,23,24,0.9583,0.02,0.3687,0,1.0,0.0207,1.15,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6289,21,0,21,0,0,21,0,0,,0.0136,0.3711,0,1.0,0.0136,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6374,21,85,106,50,59,56,35,194,0.4381,0.0685,0.3626,0,0.7674,0.1067,1.7,1.0,0.3205,0.3704,0.014,0,0.0,
+aida,full,test,D1p_emb_threshold_population,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6432,21,74,95,15,37,80,59,126,0.5873,0.0614,0.3568,0,0.898,0.0853,1.48,0.3,0.1364,0.1685,0.025,0,0.0,
+aida,full,test,D1g_emb_threshold_global,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6216,21,41,62,71,159,-9,-30,271,0.1513,0.0401,0.3784,29,0.7601,0.1577,0.82,1.42,0.5338,0.6339,0.049,0,0.0,
+aida,full,test,D2_knn_lp_posonly,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6333,21,27,48,9,49,39,18,85,0.3176,0.031,0.3667,0,0.9151,0.0627,0.54,0.18,0.1579,0.25,0.093,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6333,21,27,48,9,49,39,18,85,0.3176,0.031,0.3667,0,0.9151,0.0627,0.54,0.18,0.1579,0.25,0.141,0,0.0,
+aida,full,test,C1_harmony_posonly,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6423,21,56,77,1,18,76,55,75,0.7467,0.0498,0.3577,0,0.9896,0.0614,1.12,0.02,0.0128,0.0175,3.956,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6423,21,56,77,1,18,76,55,75,0.7467,0.0498,0.3577,0,0.9896,0.0614,1.12,0.02,0.0128,0.0175,0.063,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6423,21,56,77,1,18,76,55,75,0.7467,0.0498,0.3577,0,0.9896,0.0614,1.12,0.02,0.0128,0.0175,0.06,0,0.0,"{""scopes"": {""unrestricted"": 21}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,50,70,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6423,21,56,77,1,18,76,55,75,0.7467,0.0498,0.3577,0,0.9896,0.0614,0.8,0.0143,0.0128,0.0175,0.06,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,50,50,11,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6423,21,56,77,1,18,76,55,75,0.7467,0.0498,0.3577,0,0.9896,0.0614,1.12,0.02,0.0128,0.0175,0.036,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.005,0,0.0,
+aida,full,test,D1p_emb_threshold_population,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.014,0,0.0,
+aida,full,test,D1g_emb_threshold_global,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.014,0,0.0,
+aida,full,test,D2_knn_lp_posonly,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.01,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.01,0,0.0,
+aida,full,test,C1_harmony_posonly,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,2,2,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6235,1,1,2,3,0,-1,-2,4,0.25,0.0013,0.3765,0,0.4,0.0013,0.2,0.6,0.6,0.75,0.005,0,0.0,
+aida,full,test,D1p_emb_threshold_population,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,D1g_emb_threshold_global,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,D2_knn_lp_posonly,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,C1_harmony_posonly,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.095,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,5,6,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.1667,0.0,0.0,0.0,0.008,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,5,5,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,4,0,4,0,0,4,0,0,,0.0026,0.3752,0,1.0,0.0026,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,4,10,14,3,0,11,7,13,0.7692,0.009,0.3735,0,0.8235,0.009,1.0,0.3,0.1765,0.2308,0.007,0,0.0,
+aida,full,test,D1p_emb_threshold_population,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6269,4,9,13,0,0,13,9,9,1.0,0.0084,0.3731,0,1.0,0.0084,0.9,0.0,0.0,0.0,0.016,0,0.0,
+aida,full,test,D1g_emb_threshold_global,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6262,4,7,11,1,37,10,6,45,0.1556,0.0071,0.3738,0,0.9796,0.031,0.7,0.1,0.0833,0.125,0.03,0,0.0,
+aida,full,test,D2_knn_lp_posonly,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,4,4,8,1,2,7,3,7,0.5714,0.0052,0.3745,0,0.9091,0.0065,0.4,0.1,0.1111,0.2,0.027,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,4,4,8,1,2,7,3,7,0.5714,0.0052,0.3745,0,0.9091,0.0065,0.4,0.1,0.1111,0.2,0.035,0,0.0,
+aida,full,test,C1_harmony_posonly,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,4,7,11,0,0,11,7,7,1.0,0.0071,0.3735,0,1.0,0.0071,0.7,0.0,0.0,0.0,0.254,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,4,7,11,0,0,11,7,7,1.0,0.0071,0.3735,0,1.0,0.0071,0.7,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,4,7,11,0,0,11,7,7,1.0,0.0071,0.3735,0,1.0,0.0071,0.7,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {""unrestricted"": 4}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,10,13,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,4,7,11,0,0,11,7,7,1.0,0.0071,0.3735,0,1.0,0.0071,0.5385,0.0,0.0,0.0,0.011,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,10,10,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,4,7,11,0,0,11,7,7,1.0,0.0071,0.3735,0,1.0,0.0071,0.7,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,7,0,7,0,0,7,0,0,,0.0045,0.3745,0,1.0,0.0045,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6284,7,15,22,3,1,19,12,19,0.7895,0.0142,0.3716,0,0.8846,0.0149,0.75,0.15,0.12,0.1667,0.008,0,0.0,
+aida,full,test,D1p_emb_threshold_population,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6289,7,14,21,0,1,21,14,15,0.9333,0.0136,0.3711,0,1.0,0.0142,0.7,0.0,0.0,0.0,0.018,0,0.0,
+aida,full,test,D1g_emb_threshold_global,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,7,10,17,5,48,12,5,63,0.1587,0.011,0.3733,0,0.9286,0.042,0.5,0.25,0.2273,0.3333,0.025,0,0.0,
+aida,full,test,D2_knn_lp_posonly,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,7,5,12,4,10,8,1,19,0.2632,0.0078,0.3743,0,0.8462,0.0142,0.25,0.2,0.25,0.4444,0.044,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,7,5,12,4,10,8,1,19,0.2632,0.0078,0.3743,0,0.8462,0.0142,0.25,0.2,0.25,0.4444,0.056,0,0.0,
+aida,full,test,C1_harmony_posonly,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,7,10,17,0,1,17,10,11,0.9091,0.011,0.3721,0,1.0,0.0116,0.5,0.0,0.0,0.0,0.435,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,7,10,17,0,1,17,10,11,0.9091,0.011,0.3721,0,1.0,0.0116,0.5,0.0,0.0,0.0,0.013,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,7,10,17,0,1,17,10,11,0.9091,0.011,0.3721,0,1.0,0.0116,0.5,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {""unrestricted"": 7}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,20,26,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,7,10,17,0,1,17,10,11,0.9091,0.011,0.3721,0,1.0,0.0116,0.3846,0.0,0.0,0.0,0.015,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,20,20,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,7,10,17,0,1,17,10,11,0.9091,0.011,0.3721,0,1.0,0.0116,0.5,0.0,0.0,0.0,0.014,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,17,0,17,0,0,17,0,0,,0.011,0.3721,0,1.0,0.011,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6442,17,74,91,7,5,84,67,86,0.8605,0.0588,0.3558,0,0.932,0.0621,1.48,0.14,0.0714,0.0864,0.011,0,0.0,
+aida,full,test,D1p_emb_threshold_population,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6425,17,63,80,3,4,77,60,70,0.9,0.0517,0.3575,0,0.9655,0.0543,1.26,0.06,0.0361,0.0455,0.023,0,0.0,
+aida,full,test,D1g_emb_threshold_global,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6323,17,37,54,19,47,35,18,103,0.3592,0.0349,0.3677,50,0.8882,0.0976,0.74,0.38,0.2603,0.3393,0.044,0,0.0,
+aida,full,test,D2_knn_lp_posonly,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6306,17,20,37,9,22,28,11,51,0.3922,0.0239,0.3694,4,0.875,0.0407,0.4,0.18,0.1957,0.3103,0.086,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6308,17,21,38,9,24,29,12,54,0.3889,0.0246,0.3692,1,0.875,0.0407,0.42,0.18,0.1915,0.3,0.126,0,0.0,
+aida,full,test,C1_harmony_posonly,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,17,53,70,3,3,67,50,59,0.8983,0.0452,0.3599,0,0.9605,0.0472,1.06,0.06,0.0411,0.0536,0.903,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,17,53,70,3,3,67,50,59,0.8983,0.0452,0.3599,0,0.9605,0.0472,1.06,0.06,0.0411,0.0536,0.041,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,17,53,70,3,3,67,50,59,0.8983,0.0452,0.3599,0,0.9605,0.0472,1.06,0.06,0.0411,0.0536,0.044,0,0.0,"{""scopes"": {""unrestricted"": 17}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,50,66,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,17,53,70,3,3,67,50,59,0.8983,0.0452,0.3599,0,0.9605,0.0472,0.803,0.0455,0.0411,0.0536,0.044,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,50,50,23,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,17,53,70,3,3,67,50,59,0.8983,0.0452,0.3599,0,0.9605,0.0472,1.06,0.06,0.0411,0.0536,0.028,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.004,0,0.0,
+aida,full,test,D1p_emb_threshold_population,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.016,0,0.0,
+aida,full,test,D1g_emb_threshold_global,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.013,0,0.0,
+aida,full,test,D2_knn_lp_posonly,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.01,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.01,0,0.0,
+aida,full,test,C1_harmony_posonly,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,2,2,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.005,0,0.0,
+aida,full,test,D1p_emb_threshold_population,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.014,0,0.0,
+aida,full,test,D1g_emb_threshold_global,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.014,0,0.0,
+aida,full,test,D2_knn_lp_posonly,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.01,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.01,0,0.0,
+aida,full,test,C1_harmony_posonly,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.005,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,5,5,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6238,0,0,0,0,0,0,0,0,,0.0,0.3762,0,,0.0,0.0,0.0,,,0.006,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,2,0,2,0,0,2,0,0,,0.0013,0.3757,0,1.0,0.0013,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.6,0.0,0.0,0.0,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.6,0.0,0.0,0.0,0.015,0,0.0,
+aida,full,test,D1g_emb_threshold_global,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6235,2,3,5,6,2,-1,-3,11,0.2727,0.0032,0.3765,0,0.5385,0.0045,0.3,0.6,0.5455,0.6667,0.019,0,0.0,
+aida,full,test,D2_knn_lp_posonly,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,7,9,6,2,3,1,15,0.4667,0.0058,0.3755,0,0.6471,0.0071,0.7,0.6,0.4,0.4615,0.021,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,2,7,9,6,2,3,1,15,0.4667,0.0058,0.3755,0,0.6471,0.0071,0.7,0.6,0.4,0.4615,0.028,0,0.0,
+aida,full,test,C1_harmony_posonly,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.6,0.0,0.0,0.0,0.174,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.6,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.6,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,10,12,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.5,0.0,0.0,0.0,0.008,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,10,10,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,2,6,8,0,0,8,6,6,1.0,0.0052,0.3743,0,1.0,0.0052,0.6,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6252,6,0,6,0,0,6,0,0,,0.0039,0.3748,0,1.0,0.0039,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,6,35,41,29,16,12,6,80,0.4375,0.0265,0.3733,0,0.6628,0.0368,1.75,1.45,0.4143,0.4531,0.007,0,0.0,
+aida,full,test,D1p_emb_threshold_population,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6316,6,31,37,5,3,32,26,39,0.7949,0.0239,0.3684,0,0.8889,0.0259,1.55,0.25,0.119,0.1389,0.019,0,0.0,
+aida,full,test,D1g_emb_threshold_global,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6177,6,15,21,46,72,-25,-31,133,0.1128,0.0136,0.3823,0,0.6691,0.0601,0.75,2.3,0.6866,0.7541,0.025,0,0.0,
+aida,full,test,D2_knn_lp_posonly,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,6,11,17,10,11,7,1,32,0.3438,0.011,0.3745,0,0.7368,0.0181,0.55,0.5,0.3704,0.4762,0.037,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,6,11,17,10,11,7,1,32,0.3438,0.011,0.3745,0,0.7368,0.0181,0.55,0.5,0.3704,0.4762,0.054,0,0.0,
+aida,full,test,C1_harmony_posonly,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6304,6,21,27,0,0,27,21,21,1.0,0.0175,0.3696,0,1.0,0.0175,1.05,0.0,0.0,0.0,0.612,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6304,6,21,27,0,0,27,21,21,1.0,0.0175,0.3696,0,1.0,0.0175,1.05,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6304,6,21,27,0,0,27,21,21,1.0,0.0175,0.3696,0,1.0,0.0175,1.05,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {""unrestricted"": 6}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,20,26,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6304,6,21,27,0,0,27,21,21,1.0,0.0175,0.3696,0,1.0,0.0175,0.8077,0.0,0.0,0.0,0.015,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,20,20,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6304,6,21,27,0,0,27,21,21,1.0,0.0175,0.3696,0,1.0,0.0175,1.05,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6277,16,0,16,0,0,16,0,0,,0.0103,0.3723,0,1.0,0.0103,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6342,16,72,88,45,28,43,27,145,0.4966,0.0569,0.3658,0,0.7205,0.075,1.44,0.9,0.3383,0.3846,0.011,0,0.0,
+aida,full,test,D1p_emb_threshold_population,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6406,16,61,77,8,15,69,53,84,0.7262,0.0498,0.3594,0,0.92,0.0595,1.22,0.16,0.0941,0.1159,0.029,0,0.0,
+aida,full,test,D1g_emb_threshold_global,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6231,16,40,56,59,144,-3,-19,243,0.1646,0.0362,0.3769,1,0.7731,0.1299,0.8,1.18,0.513,0.596,0.042,0,0.0,
+aida,full,test,D2_knn_lp_posonly,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6294,16,24,40,17,30,23,7,71,0.338,0.0259,0.3706,0,0.8046,0.0452,0.48,0.34,0.2982,0.4146,0.077,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6294,16,24,40,17,30,23,7,71,0.338,0.0259,0.3706,0,0.8046,0.0452,0.48,0.34,0.2982,0.4146,0.116,0,0.0,
+aida,full,test,C1_harmony_posonly,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6374,16,43,59,3,5,56,40,51,0.8431,0.0381,0.3626,0,0.9552,0.0414,0.86,0.06,0.0484,0.0652,1.153,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6374,16,43,59,3,5,56,40,51,0.8431,0.0381,0.3626,0,0.9552,0.0414,0.86,0.06,0.0484,0.0652,0.03,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6374,16,43,59,3,5,56,40,51,0.8431,0.0381,0.3626,0,0.9552,0.0414,0.86,0.06,0.0484,0.0652,0.051,0,0.0,"{""scopes"": {""unrestricted"": 16}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,50,66,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6374,16,43,59,3,5,56,40,51,0.8431,0.0381,0.3626,0,0.9552,0.0414,0.6515,0.0455,0.0484,0.0652,0.051,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,50,50,37,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6374,16,43,59,3,5,56,40,51,0.8431,0.0381,0.3626,0,0.9552,0.0414,0.86,0.06,0.0484,0.0652,0.037,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,1,6,7,0,0,7,6,6,1.0,0.0045,0.3745,0,1.0,0.0045,3.0,0.0,0.0,0.0,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.02,0,0.0,
+aida,full,test,D1g_emb_threshold_global,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.023,0,0.0,
+aida,full,test,D2_knn_lp_posonly,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,1,4,5,0,1,5,4,5,0.8,0.0032,0.375,0,1.0,0.0039,2.0,0.0,0.0,0.0,0.016,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,1,4,5,0,1,5,4,5,0.8,0.0032,0.375,0,1.0,0.0039,2.0,0.0,0.0,0.0,0.019,0,0.0,
+aida,full,test,C1_harmony_posonly,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,1,2,3,0,0,3,2,2,1.0,0.0019,0.3755,0,1.0,0.0019,1.0,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,1,2,3,0,0,3,2,2,1.0,0.0019,0.3755,0,1.0,0.0019,1.0,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,1,2,3,0,0,3,2,2,1.0,0.0019,0.3755,0,1.0,0.0019,1.0,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,2,3,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,1,2,3,0,0,3,2,2,1.0,0.0019,0.3755,0,1.0,0.0019,0.6667,0.0,0.0,0.0,0.007,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,2,2,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,1,2,3,0,0,3,2,2,1.0,0.0019,0.3755,0,1.0,0.0019,1.0,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,2,0,2,0,0,2,0,0,,0.0013,0.3757,0,1.0,0.0013,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,2,10,12,1,39,11,9,50,0.2,0.0078,0.3735,0,0.9808,0.033,2.0,0.2,0.0769,0.0909,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,4,6,1,0,5,3,5,0.8,0.0039,0.375,0,0.8571,0.0039,0.8,0.2,0.1429,0.2,0.015,0,0.0,
+aida,full,test,D1g_emb_threshold_global,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,2,3,5,0,0,5,3,3,1.0,0.0032,0.375,0,1.0,0.0032,0.6,0.0,0.0,0.0,0.019,0,0.0,
+aida,full,test,D2_knn_lp_posonly,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6252,2,4,6,0,1,6,4,5,0.8,0.0039,0.3748,0,1.0,0.0045,0.8,0.0,0.0,0.0,0.02,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6252,2,4,6,0,1,6,4,5,0.8,0.0039,0.3748,0,1.0,0.0045,0.8,0.0,0.0,0.0,0.023,0,0.0,
+aida,full,test,C1_harmony_posonly,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,2,2,4,0,0,4,2,2,1.0,0.0026,0.3752,0,1.0,0.0026,0.4,0.0,0.0,0.0,0.011,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,2,2,4,0,0,4,2,2,1.0,0.0026,0.3752,0,1.0,0.0026,0.4,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,2,2,4,0,0,4,2,2,1.0,0.0026,0.3752,0,1.0,0.0026,0.4,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {""unrestricted"": 2}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,5,6,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,2,2,4,0,0,4,2,2,1.0,0.0026,0.3752,0,1.0,0.0026,0.3333,0.0,0.0,0.0,0.009,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,5,5,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,2,2,4,0,0,4,2,2,1.0,0.0026,0.3752,0,1.0,0.0026,0.4,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,4,0,4,0,0,4,0,0,,0.0026,0.3752,0,1.0,0.0026,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6299,4,22,26,1,39,25,21,62,0.3548,0.0168,0.3701,0,0.9848,0.042,2.2,0.1,0.037,0.0435,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6282,4,15,19,1,0,18,14,16,0.9375,0.0123,0.3718,0,0.95,0.0123,1.5,0.1,0.05,0.0625,0.015,0,0.0,
+aida,full,test,D1g_emb_threshold_global,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6274,4,11,15,0,9,15,11,20,0.55,0.0097,0.3726,0,1.0,0.0155,1.1,0.0,0.0,0.0,0.02,0,0.0,
+aida,full,test,D2_knn_lp_posonly,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,4,4,8,0,7,8,4,11,0.3636,0.0052,0.3743,0,1.0,0.0097,0.4,0.0,0.0,0.0,0.026,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6257,4,4,8,0,7,8,4,11,0.3636,0.0052,0.3743,0,1.0,0.0097,0.4,0.0,0.0,0.0,0.034,0,0.0,
+aida,full,test,C1_harmony_posonly,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,4,13,17,0,0,17,13,13,1.0,0.011,0.3721,0,1.0,0.011,1.3,0.0,0.0,0.0,0.253,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,4,13,17,0,0,17,13,13,1.0,0.011,0.3721,0,1.0,0.011,1.3,0.0,0.0,0.0,0.014,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,4,13,17,0,0,17,13,13,1.0,0.011,0.3721,0,1.0,0.011,1.3,0.0,0.0,0.0,0.012,0,0.0,"{""scopes"": {""unrestricted"": 4}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,10,12,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,4,13,17,0,0,17,13,13,1.0,0.011,0.3721,0,1.0,0.011,1.0833,0.0,0.0,0.0,0.012,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,10,10,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6279,4,13,17,0,0,17,13,13,1.0,0.011,0.3721,0,1.0,0.011,1.3,0.0,0.0,0.0,0.013,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.626,9,0,9,0,0,9,0,0,,0.0058,0.374,0,1.0,0.0058,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6294,9,40,49,26,45,23,14,111,0.3604,0.0317,0.3706,0,0.7833,0.0608,2.0,1.3,0.3467,0.3939,0.008,0,0.0,
+aida,full,test,D1p_emb_threshold_population,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,9,31,40,9,5,31,22,45,0.6889,0.0259,0.3687,0,0.8333,0.0291,1.55,0.45,0.1837,0.225,0.017,0,0.0,
+aida,full,test,D1g_emb_threshold_global,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6313,9,26,35,4,51,31,22,81,0.321,0.0226,0.3687,0,0.9556,0.0556,1.3,0.2,0.1026,0.1333,0.027,0,0.0,
+aida,full,test,D2_knn_lp_posonly,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6284,9,12,21,2,20,19,10,34,0.3529,0.0136,0.3716,0,0.9535,0.0265,0.6,0.1,0.087,0.1429,0.044,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6284,9,12,21,2,20,19,10,34,0.3529,0.0136,0.3716,0,0.9535,0.0265,0.6,0.1,0.087,0.1429,0.063,0,0.0,
+aida,full,test,C1_harmony_posonly,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6321,9,27,36,2,2,34,25,31,0.871,0.0233,0.3679,0,0.95,0.0246,1.35,0.1,0.0526,0.069,0.924,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6321,9,27,36,2,2,34,25,31,0.871,0.0233,0.3679,0,0.95,0.0246,1.35,0.1,0.0526,0.069,0.021,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6321,9,27,36,2,2,34,25,31,0.871,0.0233,0.3679,0,0.95,0.0246,1.35,0.1,0.0526,0.069,0.024,0,0.0,"{""scopes"": {""unrestricted"": 9}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,20,27,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6325,9,27,36,0,2,36,27,29,0.931,0.0233,0.3675,0,1.0,0.0246,1.0,0.0,0.0,0.0,0.024,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,20,20,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6321,9,27,36,2,2,34,25,31,0.871,0.0233,0.3679,0,0.95,0.0246,1.35,0.1,0.0526,0.069,0.021,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6284,19,0,19,0,0,19,0,0,,0.0123,0.3716,0,1.0,0.0123,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6379,19,66,85,27,52,58,39,145,0.4552,0.0549,0.3621,0,0.8354,0.0886,1.32,0.54,0.2411,0.2903,0.013,0,0.0,
+aida,full,test,D1p_emb_threshold_population,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6396,19,56,75,10,10,65,46,76,0.7368,0.0485,0.3604,0,0.8947,0.0549,1.12,0.2,0.1176,0.1515,0.03,0,0.0,
+aida,full,test,D1g_emb_threshold_global,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6262,19,43,62,52,123,10,-9,218,0.1972,0.0401,0.3738,2,0.7824,0.1209,0.86,1.04,0.4561,0.5474,0.047,0,0.0,
+aida,full,test,D2_knn_lp_posonly,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6325,19,31,50,14,34,36,17,79,0.3924,0.0323,0.3675,0,0.8571,0.0543,0.62,0.28,0.2188,0.3111,0.095,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6325,19,31,50,14,34,36,17,79,0.3924,0.0323,0.3675,0,0.8571,0.0543,0.62,0.28,0.2188,0.3111,0.14,0,0.0,
+aida,full,test,C1_harmony_posonly,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6389,19,46,65,3,6,62,43,55,0.8364,0.042,0.3611,0,0.9595,0.0459,0.92,0.06,0.0441,0.0612,0.61,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6389,19,46,65,3,6,62,43,55,0.8364,0.042,0.3611,0,0.9595,0.0459,0.92,0.06,0.0441,0.0612,0.042,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6389,19,46,65,3,6,62,43,55,0.8364,0.042,0.3611,0,0.9595,0.0459,0.92,0.06,0.0441,0.0612,0.048,0,0.0,"{""scopes"": {""unrestricted"": 19}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,50,67,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6393,19,46,65,1,6,64,45,53,0.8679,0.042,0.3607,0,0.9861,0.0459,0.6866,0.0149,0.0152,0.0213,0.048,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,50,50,41,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6389,19,46,65,3,6,62,43,55,0.8364,0.042,0.3611,0,0.9595,0.0459,0.92,0.06,0.0441,0.0612,0.03,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,1,4,5,0,0,5,4,4,1.0,0.0032,0.375,0,1.0,0.0032,2.0,0.0,0.0,0.0,0.005,0,0.0,
+aida,full,test,D1p_emb_threshold_population,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.013,0,0.0,
+aida,full,test,D1g_emb_threshold_global,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.5,0.0,0.0,0.0,0.013,0,0.0,
+aida,full,test,D2_knn_lp_posonly,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.013,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.013,0,0.0,
+aida,full,test,C1_harmony_posonly,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.102,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,2,3,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.0,0.0,0.0,0.0,0.007,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,2,2,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,1.5,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,1,4,5,0,0,5,4,4,1.0,0.0032,0.375,0,1.0,0.0032,0.8,0.0,0.0,0.0,0.005,0,0.0,
+aida,full,test,D1p_emb_threshold_population,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,0.6,0.0,0.0,0.0,0.016,0,0.0,
+aida,full,test,D1g_emb_threshold_global,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,1,1,2,0,0,2,1,1,1.0,0.0013,0.3757,0,1.0,0.0013,0.2,0.0,0.0,0.0,0.014,0,0.0,
+aida,full,test,D2_knn_lp_posonly,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.013,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.624,1,0,1,0,0,1,0,0,,0.0006,0.376,0,1.0,0.0006,0.0,0.0,0.0,,0.014,0,0.0,
+aida,full,test,C1_harmony_posonly,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,0.6,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,0.6,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,0.6,0.0,0.0,0.0,0.007,0,0.0,"{""scopes"": {""unrestricted"": 1}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,5,6,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,0.5,0.0,0.0,0.0,0.007,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,5,5,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6248,1,3,4,0,0,4,3,3,1.0,0.0026,0.3752,0,1.0,0.0026,0.6,0.0,0.0,0.0,0.008,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6245,3,0,3,0,0,3,0,0,,0.0019,0.3755,0,1.0,0.0019,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6269,3,10,13,0,0,13,10,10,1.0,0.0084,0.3731,0,1.0,0.0084,1.0,0.0,0.0,0.0,0.006,0,0.0,
+aida,full,test,D1p_emb_threshold_population,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,3,9,12,0,0,12,9,9,1.0,0.0078,0.3733,0,1.0,0.0078,0.9,0.0,0.0,0.0,0.015,0,0.0,
+aida,full,test,D1g_emb_threshold_global,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.625,3,7,10,5,20,5,2,32,0.2188,0.0065,0.375,0,0.8571,0.0194,0.7,0.5,0.3333,0.4167,0.03,0,0.0,
+aida,full,test,D2_knn_lp_posonly,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,3,5,8,6,12,2,-1,23,0.2174,0.0052,0.3757,0,0.7692,0.0129,0.5,0.6,0.4286,0.5455,0.023,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6243,3,5,8,6,12,2,-1,23,0.2174,0.0052,0.3757,0,0.7692,0.0129,0.5,0.6,0.4286,0.5455,0.028,0,0.0,
+aida,full,test,C1_harmony_posonly,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,3,9,12,0,0,12,9,9,1.0,0.0078,0.3733,0,1.0,0.0078,0.9,0.0,0.0,0.0,0.059,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,3,9,12,0,0,12,9,9,1.0,0.0078,0.3733,0,1.0,0.0078,0.9,0.0,0.0,0.0,0.01,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,3,9,12,0,0,12,9,9,1.0,0.0078,0.3733,0,1.0,0.0078,0.9,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {""unrestricted"": 3}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,10,13,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,3,9,12,0,0,12,9,9,1.0,0.0078,0.3733,0,1.0,0.0078,0.6923,0.0,0.0,0.0,0.009,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,10,10,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6267,3,9,12,0,0,12,9,9,1.0,0.0078,0.3733,0,1.0,0.0078,0.9,0.0,0.0,0.0,0.009,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6255,7,0,7,0,0,7,0,0,,0.0045,0.3745,0,1.0,0.0045,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6335,7,33,40,0,0,40,33,33,1.0,0.0259,0.3665,0,1.0,0.0259,1.65,0.0,0.0,0.0,0.009,0,0.0,
+aida,full,test,D1p_emb_threshold_population,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6308,7,22,29,0,0,29,22,22,1.0,0.0187,0.3692,0,1.0,0.0187,1.1,0.0,0.0,0.0,0.019,0,0.0,
+aida,full,test,D1g_emb_threshold_global,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6277,7,21,28,12,33,16,9,66,0.3182,0.0181,0.3723,0,0.8356,0.0394,1.05,0.6,0.3,0.3636,0.03,0,0.0,
+aida,full,test,D2_knn_lp_posonly,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,7,18,25,14,24,11,4,56,0.3214,0.0162,0.3735,0,0.7778,0.0317,0.9,0.7,0.359,0.4375,0.043,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6265,7,18,25,14,24,11,4,56,0.3214,0.0162,0.3735,0,0.7778,0.0317,0.9,0.7,0.359,0.4375,0.06,0,0.0,
+aida,full,test,C1_harmony_posonly,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6306,7,21,28,0,0,28,21,21,1.0,0.0181,0.3694,0,1.0,0.0181,1.05,0.0,0.0,0.0,0.217,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6306,7,21,28,0,0,28,21,21,1.0,0.0181,0.3694,0,1.0,0.0181,1.05,0.0,0.0,0.0,0.014,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6306,7,21,28,0,0,28,21,21,1.0,0.0181,0.3694,0,1.0,0.0181,1.05,0.0,0.0,0.0,0.016,0,0.0,"{""scopes"": {""unrestricted"": 7}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,20,26,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6306,7,21,28,0,0,28,21,21,1.0,0.0181,0.3694,0,1.0,0.0181,0.8077,0.0,0.0,0.0,0.016,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,20,20,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6306,7,21,28,0,0,28,21,21,1.0,0.0181,0.3694,0,1.0,0.0181,1.05,0.0,0.0,0.0,0.015,0,0.0,"{""scopes"": {}}"
+aida,full,test,B_direct,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6284,19,0,19,0,0,19,0,0,,0.0123,0.3716,0,1.0,0.0123,0.0,0.0,0.0,,0.0,0,0.0,
+aida,full,test,D0_blanket_same_surface,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6413,19,83,102,30,10,72,53,123,0.6748,0.0659,0.3587,0,0.7887,0.0724,1.66,0.6,0.2273,0.2655,0.013,0,0.0,
+aida,full,test,D1p_emb_threshold_population,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6423,19,57,76,0,6,76,57,63,0.9048,0.0491,0.3577,0,1.0,0.053,1.14,0.0,0.0,0.0,0.028,0,0.0,
+aida,full,test,D1g_emb_threshold_global,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.633,19,40,59,21,128,38,19,189,0.2116,0.0381,0.367,6,0.9019,0.1248,0.8,0.42,0.2625,0.3443,0.057,0,0.0,
+aida,full,test,D2_knn_lp_posonly,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6321,19,33,52,18,64,34,15,115,0.287,0.0336,0.3679,0,0.8657,0.075,0.66,0.36,0.2571,0.3529,0.097,0,0.0,
+aida,full,test,D2n_knn_lp_posneg,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6321,19,33,52,18,64,34,15,115,0.287,0.0336,0.3679,0,0.8657,0.075,0.66,0.36,0.2571,0.3529,0.144,0,0.0,
+aida,full,test,C1_harmony_posonly,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,19,48,67,0,2,67,48,50,0.96,0.0433,0.3599,0,1.0,0.0446,0.96,0.0,0.0,0.0,1.908,0,0.0,"{""scopes"": {}}"
+aida,full,test,C2_harmony_posneg,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,19,48,67,0,2,67,48,50,0.96,0.0433,0.3599,0,1.0,0.0446,0.96,0.0,0.0,0.0,0.048,0,0.0,"{""scopes"": {}}"
+aida,full,test,C3_harmony_posneg_scope,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,19,48,67,0,2,67,48,50,0.96,0.0433,0.3599,0,1.0,0.0446,0.96,0.0,0.0,0.0,0.052,0,0.0,"{""scopes"": {""unrestricted"": 19}}"
+aida,full,test,C3o_harmony_scope+ORACLE_authorization,50,67,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,19,48,67,0,2,67,48,50,0.96,0.0433,0.3599,0,1.0,0.0446,0.7164,0.0,0.0,0.0,0.052,0,0.0,
+aida,full,test,Cx_fused_proto_posneg_noGNN,50,50,53,simulated_oracle_from_reference_labels,4112,1547,0.6238,0.6401,19,48,67,0,2,67,48,50,0.96,0.0433,0.3599,0,1.0,0.0446,0.96,0.0,0.0,0.0,0.033,0,0.0,"{""scopes"": {}}"

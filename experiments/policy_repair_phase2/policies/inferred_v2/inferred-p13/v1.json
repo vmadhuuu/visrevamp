@@ -1,0 +1,56 @@
+{
+ "policy_id": "inferred-p13",
+ "version": 1,
+ "category": "granularity",
+ "statement": "The observed soccer 'World Cup' mention in a 1996 qualifying context links to the 1998 FIFA World Cup edition, not the tournament series or a separate qualification entity.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "An unqualified 'World Cup' mention in discussion of the identifiable 1998 qualifying cycle"
+ ],
+ "exceptions": [
+  "Generic tournament discussions need not identify an edition.",
+  "Olympics mentions exhibit a different granularity in this sample.",
+  "Other sports' World Cups are outside the evidence."
+ ],
+ "conflict_resolution": "Use the sport and qualifying cycle to establish the edition. Apply this narrowly to comparable contexts; if the cycle cannot be determined, do not manufacture edition specificity.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:162:7",
+   "mention": "world cup",
+   "context": "LISBON 1996-08-23 Portugal 's new coach Artur Jorge called up six players from league champions Porto on Friday in an 18-man squad for the opening [[World Cup]] qualifier against Armenia on August 31 .",
+   "target": "Q101730",
+   "target_label": "1998 FIFA World Cup",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "policy_id": "inferred-p18",
+ "version": 1,
+ "category": "nil_convention",
+ "statement": "Under the metadata, NIL means no entity in the historical reference KB, not necessarily no entity in present-day Wikidata. A current candidate alone cannot prove that an old NIL annotation violated the original coverage policy.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Evaluating NIL annotations inherited from the circa-2010 Wikipedia/YAGO reference",
+  "Distinguishing reference-KB absence from present-day entity availability"
+ ],
+ "exceptions": [
+  "The sample contains suspicious NILs for apparently identifiable, well-established entities.",
+  "The sample does not establish NIL as a marker for ordinary ambiguity or annotator uncertainty."
+ ],
+ "conflict_resolution": "Use historical inventory or mapping evidence where available. Hina now has an identifiable Croatian News Agency candidate, but its original coverage and mapping status remain unresolved. Keep that uncertainty separate from the metadata's stated NIL definition.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:183:4",
+   "mention": "hina",
+   "context": "…REB 1996-08-23 Saboteurs blew up a Serb orthodox church in southern Croatia on Friday with a blast which also damaged four nearby homes , the state news agency [[Hina]] reported .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:480:0",
+   "mention": "florida",
+   "context": "[[Florida]] boy kills himself before starting new school .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:146:18",
+   "mention": "st louis",
+   "context": "…nd 1 Seattle 10 BALTIMORE 3 California 12 NEW YORK 3 Toronto 1 CHICAGO 0 ( in 6 1/2 ) Detroit 10 KANSAS CITY 3 Texas 11 MINNESOTA 2 National League COLORADO 10 [[St Louis]] 5 Cincinnati 3 ATLANTA 2 ( in 13 ) Pittsburgh 8 HOUSTON 6 LOS ANGELES 8 Philadelphia 5 Montreal 5 SAN FRANCISCO 4",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

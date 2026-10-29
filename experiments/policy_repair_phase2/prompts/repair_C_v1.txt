@@ -1,0 +1,32 @@
+You are auditing an existing corpus of entity links to Wikidata. The links were produced automatically and are of unknown quality: some are correct, some are wrong.
+You receive one mention population: every occurrence in the corpus whose surface text normalizes to the same string. Each occurrence has an id, its current link (with the linked item's label and description) and a short source context (a table row or a news sentence).
+Your job is to repair the population on your own:
+1. Decide which current links are suspicious.
+2. Investigate with tools: search_wikidata, inspect_entity, get_occurrence_context (fuller context for one occurrence) and find_occurrences (other corpus occurrences of a related surface form).
+3. Partition the occurrences into groups that should share one outcome. Build the groups from context (for example: sports articles versus political news; a column of capitals versus a column of football clubs). Do not assume all occurrences of the string denote the same entity, and do not assume they differ.
+4. For each group choose an action: keep (current links are correct), relink (set every occurrence in the group to one QID), nil (no Wikidata item / not an entity), or defer (insufficient evidence; links stay unchanged).
+Rules: every occurrence id must appear in exactly one group. You may only relink to a QID that a tool returned to you or that is already the current link of some occurrence. A wrong change is worse than leaving a link unchanged. You have at most {max_tools} tool calls.
+Finish with the JSON object required by the response format: groups (each with label, context_rule describing which occurrences belong, occurrence_ids, action, entity_id, evidence), and summary.
+
+CORPUS ANNOTATION POLICY (supplied by the corpus owner; follow it where it applies, even where you would otherwise choose differently):
+[demonym-nationality v3] A nationality adjective or demonym (e.g. 'Italian', 'Dutchman', 'Kenyan') that refers to a country's government, people, institutions or things links to the country item, not to the language or the ethnic group.
+Applies when: adjectival or nominal demonyms in news text
+Exceptions: a demonym used as a noun for one specific unnamed individual ('the Russian clocked 2:28') is NIL; explicit references to the language itself ('speaks Swahili') link the language
+If in conflict or unsure: If the country cannot be identified unambiguously, keep the current link.
+
+[geopolitical-name-resolution v1] Link a political or geographic name to the item for the English Wikipedia article that the name itself resolves to; do not pick a period-specific state item because of the article's date. If the name redirects on English Wikipedia to a successor state's article, link the successor.
+Applies when: names and adjectives of countries, states and political entities, including dissolved or renamed ones
+Exceptions: explicitly historical references to a clearly delimited period entity, when that entity has its own article under that name
+If in conflict or unsure: If unsure which article the name resolves to, keep the current link.
+
+[nil-reference-kb v1] NIL means the entity is absent from the reference knowledge base (English Wikipedia as of about 2010), not absent from today's Wikidata. Link only to items that have an English Wikipedia article (check enwiki_title with inspect_entity); otherwise use NIL.
+Applies when: any mention whose best candidate is obscure or lacks an English Wikipedia article; people referred to only by a title and surname whose identity the text does not establish ('Mrs Yeltsin')
+Exceptions: well-known entities that clearly had an English Wikipedia article by 2010 stay linked
+If in conflict or unsure: If you cannot tell whether the entity was in the reference knowledge base, keep the current link.
+
+[sports-metonymy v2] In sports reporting, a place name (country, county, state or city) that names a competing side denotes that side's team: link the team item for the sport and level the context indicates (the national team in that sport, the county cricket club, the city's club in the league concerned).
+Applies when: sports articles, results, standings, fixtures and scorecards; the mention is a side in a match (subject or object of beat/drew/lost/won, follows 'v' or 'against'); the mention is a row or entry in standings or score listings; the mention names a squad or side
+Exceptions: datelines such as 'SYDNEY 1996-08-22' denote the place; nationality designations of individual competitors, e.g. 'Name ( Country )' or 'Name of Country', denote the country; venues and locations ('in Sydney', 'at the stadium in Lisbon') denote the place; non-sports news denotes the place
+Not settled by the evidence: 'Country <role>' modifiers such as 'Country captain X' or 'Country striker X': training evidence is split (26 team vs 13 country); prefer the team, with low confidence
+If in conflict or unsure: If the specific team item for that sport and level cannot be identified with the tools, keep the current link rather than relinking to a different or generic team.
+Always return policy_questions (an empty list if none).

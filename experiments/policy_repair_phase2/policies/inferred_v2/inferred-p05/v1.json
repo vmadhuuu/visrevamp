@@ -1,0 +1,92 @@
+{
+ "policy_id": "inferred-p05",
+ "version": 1,
+ "category": "other",
+ "statement": "Resolve shortened names and ambiguous labels using contextual identity evidence rather than surface-form popularity. A surname can identify a particular person, and a short organization name can identify a company or political party.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Surnames supported by family relationships, office, or career history",
+  "Company names supported by industry and nationality",
+  "Political party names supported by national political context"
+ ],
+ "exceptions": [
+  "A surname or generic name without adequate contextual evidence is not sufficient for confident identification."
+ ],
+ "conflict_resolution": "Use explicit relational and biographical cues first. For example, 'Mrs. Brady' with husband James identifies Sarah Brady, while the Orioles managerial history identifies Davey Johnson. If the cues remain insufficient, defer rather than choose the most prominent namesake.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "factual_linking_rule",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:617:9",
+   "mention": "brady",
+   "context": "With her husband James sitting in a wheelchair to the side of the podium , Mrs. [[Brady]] called the handgun control bill that a Democratic Congress passed and Clinton signed in 1994 a major step in controlling firearm violence in the United States .",
+   "target": "Q7422126",
+   "target_label": "Sarah Brady",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:457:15",
+   "mention": "yeltsin",
+   "context": "A presidential spokesman said on Monday [[Yeltsin]] was in Moscow but could give no details about his agenda or whether meetings were planned .",
+   "target": "Q34453",
+   "target_label": "Boris Yeltsin",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:50:18",
+   "mention": "johnson",
+   "context": "[[Johnson]] , who played eight seasons in Baltimore , was named Orioles manager in the off-season replacing Phil Regan .",
+   "target": "Q1038597",
+   "target_label": "Davey Johnson",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:236:10",
+   "mention": "metro",
+   "context": "It said investment bank Rothschild & Cie was an intermediary in the talks and added that unlisted German retailers [[Metro]] , Rewe and Lidl were also still in discussions .",
+   "target": "Q169167",
+   "target_label": "METRO Group",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:773:18",
+   "mention": "new democracy",
+   "context": "…s Evert shake hands NAFTEMBORIKI -- Government defends \" hard drachma \" policy , says it will continue unchanged after the elections -- Conservative opposition [[New Democracy]] promises series of measures on the economy 30 days after the elections aiming at 4.0 percent GDP growth rate annually -- George Georgiopoulos …",
+   "target": "Q223153",
+   "target_label": "New Democracy",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

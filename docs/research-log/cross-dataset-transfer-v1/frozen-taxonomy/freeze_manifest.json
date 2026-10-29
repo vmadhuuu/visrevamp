@@ -1,0 +1,47 @@
+{
+  "artifacts": {
+    "case_level_coding.csv": "3f93a0303dbb0a0e510f94a14b87ff9eb6379fa1435e2940e0fc00178f25e008",
+    "pattern_prevalence.csv": "013fe89925b65585398b11aa51437ffe035dded03790c24ed3f8b93c83034e0f",
+    "pattern_to_interface_requirement.csv": "fc66d7abbc53eb11a082943cf83a3d07bd30ac518a2230d4431329e12aba2297",
+    "pattern_to_repair_action.csv": "ded113b75f7d09ee32939193893cf57765301aae55566483ae444fa5cc79f3cc",
+    "pattern_to_runtime_feature.csv": "6e2ba9644f138700b77384c6a631192c39cbe78520c9a8c6904c9c6ba35fdba9",
+    "researcher_review_queue.csv": "5857ac8f3380d5c649ad2bba1bc97a180d30e486e14174c8d8a4565e88226f62",
+    "risk_and_repair_taxonomy.json": "2a9fa502da0a4270e0835dd7d62e851595aa01e327b5f7984dff8d3e0fb5d787",
+    "runtime_feature_freeze.json": "9bf157a42462bf266b6fa05aec3dd3bdb7f279eac3e6894a832994f20ee75679",
+    "targeting_and_metrics_freeze.json": "7cf47550f5d1b6e98c49e11ce7f4a0ee73709c73b632da37c3c17a9090a60996"
+  },
+  "evaluation_metrics": [
+    "repairs",
+    "damages",
+    "wrong_to_wrong",
+    "correct_to_correct",
+    "net_error_reduction",
+    "repair_precision",
+    "cost_per_net_correction",
+    "targeted_minus_random_equal_compute"
+  ],
+  "freeze_version": "visrevamp-cross-dataset-risk-taxonomy-v1",
+  "r2_labels_or_outcomes_used": false,
+  "source_files": {
+    "targeting_implementation": {
+      "path": "backend/app/evaluation/grasp_risk_audit.py",
+      "sha256": "2fac42ba050001e3aaddfff600fb1e5a4e2ad3c1a41d12c6cd3d9cae8dc3d367"
+    },
+    "taxonomy_generator": {
+      "path": "backend/app/evaluation/cross_dataset_transfer.py",
+      "sha256": "866d17f90bf0197caa8e122858cdc33c628d77ec2b271186aac76435a12dc49f"
+    }
+  },
+  "targeting_method": {
+    "primary_allocation": 1000,
+    "prohibited_inputs": [
+      "official label",
+      "correctness",
+      "R2 outcome",
+      "learned held-out score"
+    ],
+    "source": "backend/app/evaluation/grasp_risk_audit.py::_heuristic_risk",
+    "tie_break": "descending score then stable target_id",
+    "type": "transparent label-blind audit priority score, not calibrated confidence"
+  }
+}

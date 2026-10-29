@@ -1,0 +1,74 @@
+{
+ "policy_id": "inferred-p16",
+ "version": 1,
+ "category": "nil_convention",
+ "statement": "NIL means that the mention has no entity in the corpus's historical reference KB. It is not defined as absence from present-day Wikidata, absence of a proper name, or insufficient context.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Assessment of existing NIL annotations",
+  "Deciding whether modern KB coverage changes the interpretation of a historical reference label"
+ ],
+ "exceptions": [
+  "Individual NIL annotations may still be erroneous.",
+  "Modern existence of an entity does not establish its presence in the original reference inventory."
+ ],
+ "conflict_resolution": "Use the original reference inventory where available. Keep present-day entity discoverability separate from historical reference coverage; otherwise mark coverage as unknown rather than inventing a broader NIL rule.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:480:0",
+   "mention": "florida",
+   "context": "[[Florida]] boy kills himself before starting new school .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:146:18",
+   "mention": "st louis",
+   "context": "NEW YORK 1996-08-23 Results of Major League Baseball games played on Thursday ( home team in CAPS ) : American League BOSTON 2 Oakland 1 Seattle 10 BALTIMORE 3 California 12 NEW YORK 3 Toronto 1 CHICAGO 0 ( in 6 1/2 ) Detroit 10 KANSAS CITY 3 Texas 11 MINNESOT",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:183:4",
+   "mention": "hina",
+   "context": "ZAGREB 1996-08-23 Saboteurs blew up a Serb orthodox church in southern Croatia on Friday with a blast which also damaged four nearby homes , the state news agency [[Hina]] reported .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

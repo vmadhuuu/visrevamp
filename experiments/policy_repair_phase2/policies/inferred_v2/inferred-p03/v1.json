@@ -1,0 +1,103 @@
+{
+ "policy_id": "inferred-p03",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "Country names specifying an individual athlete's nationality or origin link to the country, not a national sports team. Country qualifiers after club names likewise identify geographic affiliation rather than a national-team participant.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Parenthesized countries following individual competitors",
+  "Possessive constructions such as 'Mozambique's Maria Mutola'",
+  "Countries in parentheses after clubs in international club results"
+ ],
+ "exceptions": [
+  "A country name serving directly as a competing side can denote a national team.",
+  "The historical identity of a country may require additional review."
+ ],
+ "conflict_resolution": "Determine what the country expression modifies. Distinguish an athlete or club's affiliation from the entity actually playing the match. Treat the contrary club-qualifier annotations as reference concerns.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "factual_linking_rule",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:161:146",
+   "mention": "kenya",
+   "context": "…etres steeplechase 1. Joseph Keter ( Kenya ) 8 minutes 10.02 seconds 2. Patrick Sang ( Kenya ) 8:12.04 3. Moses Kiptanui ( Kenya ) 8:12.65 4. Gideon Chirchir ( [[Kenya]] ) 8:15.69 5. Richard Kosgei ( Kenya ) 8:16.80 6. Larbi El Khattabi ( Morocco ) 8:17.29 7. Eliud Barngetuny ( Kenya ) 8:17.66 8. Bernard Barmasai ( Ken…",
+   "target": "Q114",
+   "target_label": "Kenya",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:642:48",
+   "mention": "new zealand",
+   "context": "…1:05.406 11. Jose Escuredo ( Spain ) 1:05.731 12. Craig MacLean ( Britain ) 1:05.735 13. Christian Meidlinger ( Austria ) 1:05.850 14. Darren McKenzie-Potter ( [[New Zealand]] ) 1:06.289 15. Masanaga Shiohara ( Japan ) 1:06.615 16. Jean-Pierre Van Zyl ( South Africa ) 1:07.258 Keirin final 1. Marty Nothstein ( U.S. ) ,…",
+   "target": "Q664",
+   "target_label": "New Zealand",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:156:10",
+   "mention": "mozambique",
+   "context": "The Russian ate up the ground in a swift last lap to shave 0.36 seconds off the previous best of 2:29.34 set by [[Mozambique]] 's Maria Mutola in the same stadium in August last year .",
+   "target": "Q1029",
+   "target_label": "Mozambique",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:802:22",
+   "mention": "netherlands",
+   "context": "…nd 3. Vyacheslav Ekimov ( Russia ) Rabobank 29 seconds behind 4. Erik Dekker ( Netherlands ) Rabobank 43 5. Giunluca Gorini ( Italy ) Aki 45 6. Erik Breukink ( [[Netherlands]] ) Rabobank 48 7. Wilfried Peeters ( Belgium ) Mapei 51 8. Bart Voskamp ( Netherlands ) TVM 53 9. Michael Andersson ( Sweden ) Telekom 54 10. Gre…",
+   "target": "Q55",
+   "target_label": "Netherlands",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:44:86",
+   "mention": "croatia",
+   "context": "In Luxembourg : US Luxembourg ( Luxembourg ) 0 Varteks Varazdin ( [[Croatia]] ) 3 ( 0-0 ) Scorers : Drazen Beser ( 63rd ) , Miljenko Mumler ( penalty , 78th ) , Jamir Cvetko ( 87th ) Attendance : 800 Varteks Varazdin win 5-1 on aggregate .",
+   "target": "Q134479",
+   "target_label": "Croatia men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:44:46",
+   "mention": "switzerland",
+   "context": "…) , Goran Koprinovic ( 82nd ) , Pavlos Markou ( 84th ) Attendance : 5,000 AEK Larnaca win 5-1 on aggregate In Siauliai : Kareda Siauliai ( Lithuania ) 0 Sion ( [[Switzerland]] ) 0 Attendance : 5,000 Sion win 4-2 on agrregate .",
+   "target": "Q165141",
+   "target_label": "Switzerland men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

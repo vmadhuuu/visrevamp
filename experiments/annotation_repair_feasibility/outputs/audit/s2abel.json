@@ -1,0 +1,424 @@
+{
+  "adjudication_queue": {
+    "items": 60,
+    "suspicion_breakdown_in_test": {
+      "deviates_from_surface_majority": 12,
+      "gold_missing_from_kb": 18,
+      "none": 30
+    },
+    "suspicious": 30
+  },
+  "dataset": "s2abel",
+  "duplicate_tables_across_splits": {
+    "cross_split_identical_mention_sets": 0
+  },
+  "splits": {
+    "dev": {
+      "candidate_recall_incl_nil": 0.5811,
+      "conservative_key": {
+        "cross_document_populations_ge2": 42,
+        "heterogeneous_gold_populations_ge2": 27,
+        "max_pattern_size": 8,
+        "mentions": 666,
+        "mentions_in_populations_ge2": 440,
+        "pattern_size_hist": {
+          "2": 33,
+          "3": 9,
+          "4": 13,
+          "5": 10,
+          "6": 1,
+          "8": 4
+        },
+        "populations": 347,
+        "populations_ge2": 121,
+        "populations_ge5": 26,
+        "populations_mixing_wrong_and_right": 20,
+        "repeated_error_patterns": 70,
+        "repeated_error_patterns_cross_doc": 19,
+        "right_links_in_populations_with_errors": 30,
+        "wrong_in_repeated_patterns": 233,
+        "wrong_initial": 363
+      },
+      "containers": 75,
+      "distinct_gold_entities": 61,
+      "documents": 48,
+      "error_kinds": {
+        "correct": 303,
+        "gold_target_missing_from_kb_snapshot": 78,
+        "missed_link (NIL -> entity)": 241,
+        "spurious_link (entity -> NIL / out-of-KB)": 20,
+        "wrong_entity (entity -> other entity)": 24
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 24,
+        "heterogeneous_gold_populations_ge2": 18,
+        "max_pattern_size": 8,
+        "mentions": 666,
+        "mentions_in_populations_ge2": 355,
+        "pattern_size_hist": {
+          "2": 30,
+          "3": 8,
+          "4": 13,
+          "5": 9,
+          "8": 4
+        },
+        "populations": 410,
+        "populations_ge2": 99,
+        "populations_ge5": 21,
+        "populations_mixing_wrong_and_right": 12,
+        "repeated_error_patterns": 64,
+        "repeated_error_patterns_cross_doc": 14,
+        "right_links_in_populations_with_errors": 22,
+        "wrong_in_repeated_patterns": 213,
+        "wrong_initial": 363
+      },
+      "gold_in_kb_snapshot": {
+        "entities": 0.8361,
+        "mentions": 0.8167
+      },
+      "gold_nil_rate": 0.3529,
+      "initial_accuracy": 0.455,
+      "initial_accuracy_by_source": {
+        "default_nil": {
+          "acc": 0.4043,
+          "n": 517
+        },
+        "kb_exact_name": {
+          "acc": 0.9057,
+          "n": 53
+        },
+        "train_prior_conservative": {
+          "acc": 0.9286,
+          "n": 14
+        },
+        "train_prior_exact": {
+          "acc": 0.4024,
+          "n": 82
+        }
+      },
+      "mentions": 666,
+      "overlap_with_train": {
+        "documents_shared": 0,
+        "linked_mentions_with_seen_entity": 0.3179,
+        "mentions_with_seen_surface": 0.1231
+      },
+      "type_tags": {
+        "dataset": 260,
+        "dataset&metric": 13,
+        "method": 393
+      }
+    },
+    "test": {
+      "candidate_recall_incl_nil": 0.7511,
+      "conservative_key": {
+        "cross_document_populations_ge2": 237,
+        "heterogeneous_gold_populations_ge2": 65,
+        "max_pattern_size": 23,
+        "mentions": 2828,
+        "mentions_in_populations_ge2": 2074,
+        "pattern_size_hist": {
+          "10": 4,
+          "11": 2,
+          "12": 2,
+          "14": 2,
+          "15": 1,
+          "17": 1,
+          "2": 91,
+          "20": 2,
+          "3": 45,
+          "4": 22,
+          "5": 12,
+          "6": 19,
+          "7": 17,
+          "8": 6,
+          "9": 1
+        },
+        "populations": 1222,
+        "populations_ge2": 468,
+        "populations_ge5": 128,
+        "populations_mixing_wrong_and_right": 44,
+        "repeated_error_patterns": 227,
+        "repeated_error_patterns_cross_doc": 137,
+        "right_links_in_populations_with_errors": 131,
+        "wrong_in_repeated_patterns": 945,
+        "wrong_initial": 1217
+      },
+      "containers": 266,
+      "distinct_gold_entities": 116,
+      "documents": 100,
+      "error_kinds": {
+        "correct": 1611,
+        "gold_target_missing_from_kb_snapshot": 135,
+        "missed_link (NIL -> entity)": 697,
+        "spurious_link (entity -> NIL / out-of-KB)": 85,
+        "wrong_entity (entity -> other entity)": 300
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 163,
+        "heterogeneous_gold_populations_ge2": 50,
+        "max_pattern_size": 21,
+        "mentions": 2828,
+        "mentions_in_populations_ge2": 1710,
+        "pattern_size_hist": {
+          "10": 5,
+          "11": 2,
+          "13": 1,
+          "14": 1,
+          "17": 1,
+          "2": 90,
+          "20": 1,
+          "3": 59,
+          "4": 24,
+          "5": 10,
+          "6": 9,
+          "7": 17,
+          "8": 3
+        },
+        "populations": 1553,
+        "populations_ge2": 435,
+        "populations_ge5": 91,
+        "populations_mixing_wrong_and_right": 29,
+        "repeated_error_patterns": 223,
+        "repeated_error_patterns_cross_doc": 107,
+        "right_links_in_populations_with_errors": 75,
+        "wrong_in_repeated_patterns": 837,
+        "wrong_initial": 1217
+      },
+      "gold_in_kb_snapshot": {
+        "entities": 0.8103,
+        "mentions": 0.8709
+      },
+      "gold_nil_rate": 0.4714,
+      "initial_accuracy": 0.5697,
+      "initial_accuracy_by_source": {
+        "default_nil": {
+          "acc": 0.593,
+          "n": 2000
+        },
+        "kb_exact_name": {
+          "acc": 0.6052,
+          "n": 233
+        },
+        "train_prior_conservative": {
+          "acc": 0.5534,
+          "n": 103
+        },
+        "train_prior_exact": {
+          "acc": 0.4614,
+          "n": 492
+        }
+      },
+      "mentions": 2828,
+      "overlap_with_train": {
+        "documents_shared": 0,
+        "linked_mentions_with_seen_entity": 0.5719,
+        "mentions_with_seen_surface": 0.174
+      },
+      "type_tags": {
+        "dataset": 896,
+        "dataset&metric": 104,
+        "method": 1828
+      }
+    },
+    "train": {
+      "candidate_recall_incl_nil": 0.9947,
+      "conservative_key": {
+        "cross_document_populations_ge2": 296,
+        "heterogeneous_gold_populations_ge2": 94,
+        "max_pattern_size": 23,
+        "mentions": 4935,
+        "mentions_in_populations_ge2": 3928,
+        "pattern_size_hist": {
+          "10": 1,
+          "12": 1,
+          "15": 2,
+          "17": 2,
+          "18": 2,
+          "2": 40,
+          "20": 15,
+          "3": 5,
+          "4": 10,
+          "5": 4,
+          "6": 2,
+          "7": 1,
+          "8": 2
+        },
+        "populations": 1672,
+        "populations_ge2": 665,
+        "populations_ge5": 190,
+        "populations_mixing_wrong_and_right": 79,
+        "repeated_error_patterns": 87,
+        "repeated_error_patterns_cross_doc": 52,
+        "right_links_in_populations_with_errors": 793,
+        "wrong_in_repeated_patterns": 627,
+        "wrong_initial": 681
+      },
+      "containers": 391,
+      "distinct_gold_entities": 165,
+      "documents": 155,
+      "error_kinds": {
+        "correct": 4254,
+        "gold_target_missing_from_kb_snapshot": 9,
+        "missed_link (NIL -> entity)": 26,
+        "spurious_link (entity -> NIL / out-of-KB)": 47,
+        "wrong_entity (entity -> other entity)": 599
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 192,
+        "heterogeneous_gold_populations_ge2": 82,
+        "max_pattern_size": 23,
+        "mentions": 4935,
+        "mentions_in_populations_ge2": 3414,
+        "pattern_size_hist": {
+          "10": 1,
+          "12": 1,
+          "15": 2,
+          "17": 2,
+          "18": 2,
+          "2": 38,
+          "20": 15,
+          "3": 7,
+          "4": 9,
+          "5": 3,
+          "6": 2,
+          "7": 1,
+          "8": 2
+        },
+        "populations": 2198,
+        "populations_ge2": 677,
+        "populations_ge5": 120,
+        "populations_mixing_wrong_and_right": 82,
+        "repeated_error_patterns": 85,
+        "repeated_error_patterns_cross_doc": 51,
+        "right_links_in_populations_with_errors": 714,
+        "wrong_in_repeated_patterns": 620,
+        "wrong_initial": 681
+      },
+      "gold_in_kb_snapshot": {
+        "entities": 0.8667,
+        "mentions": 0.8759
+      },
+      "gold_nil_rate": 0.4138,
+      "initial_accuracy": 0.862,
+      "initial_accuracy_by_source": {
+        "train_prior_exact": {
+          "acc": 0.862,
+          "n": 4935
+        }
+      },
+      "mentions": 4935,
+      "type_tags": {
+        "dataset": 2003,
+        "dataset&metric": 78,
+        "method": 2854
+      }
+    }
+  },
+  "untrusted_gold_unmapped": 0,
+  "within_container_gold_conflicts": {
+    "container_surface_groups": 12,
+    "examples": [
+      {
+        "container_id": "1508.05326v1/table_05.csv",
+        "gold": [
+          "https://paperswithcode.com/dataset/sick",
+          "https://paperswithcode.com/dataset/snli"
+        ],
+        "key": "test"
+      },
+      {
+        "container_id": "1508.05326v1/table_05.csv",
+        "gold": [
+          "https://paperswithcode.com/dataset/sick",
+          "https://paperswithcode.com/dataset/snli"
+        ],
+        "key": "train"
+      },
+      {
+        "container_id": "1606.02891v2/table_02.csv",
+        "gold": [
+          "https://paperswithcode.com/dataset/wmt-2015",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "de→en"
+      },
+      {
+        "container_id": "1606.02891v2/table_02.csv",
+        "gold": [
+          "https://paperswithcode.com/dataset/wmt-2015",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "en→de"
+      },
+      {
+        "container_id": "1606.02892v2/table_04.csv",
+        "gold": [
+          "NIL",
+          "https://paperswithcode.com/dataset/wmt-2015",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "english→german"
+      },
+      {
+        "container_id": "1606.02892v2/table_04.csv",
+        "gold": [
+          "NIL",
+          "https://paperswithcode.com/dataset/wmt-2015",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "german→english"
+      },
+      {
+        "container_id": "1606.02892v2/table_05.csv",
+        "gold": [
+          "NIL",
+          "https://paperswithcode.com/dataset/wmt-2015",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "english→german"
+      },
+      {
+        "container_id": "1606.02892v2/table_05.csv",
+        "gold": [
+          "NIL",
+          "https://paperswithcode.com/dataset/wmt-2015",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "german→english"
+      },
+      {
+        "container_id": "1711.02281v2/table_01.csv",
+        "gold": [
+          "NIL",
+          "https://paperswithcode.com/dataset/wmt-2014"
+        ],
+        "key": "en→de"
+      },
+      {
+        "container_id": "1801.06146v5/table_02.csv",
+        "gold": [
+          "NIL",
+          "https://paperswithcode.com/dataset/imdb-movie-reviews"
+        ],
+        "key": "test"
+      },
+      {
+        "container_id": "1809.01272v1/table_01.csv",
+        "gold": [
+          "https://paperswithcode.com/dataset/wmt-2014",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "de-en"
+      },
+      {
+        "container_id": "1809.01272v1/table_01.csv",
+        "gold": [
+          "https://paperswithcode.com/dataset/wmt-2014",
+          "https://paperswithcode.com/dataset/wmt-2016"
+        ],
+        "key": "en-de"
+      }
+    ],
+    "mentions": 36
+  }
+}

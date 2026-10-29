@@ -1,0 +1,457 @@
+{
+  "biodivtab": {
+    "boundary_oracle_seed": {
+      "efficiency": {
+        "cached_input_tokens": 7838,
+        "cost_usd": 0.2298,
+        "errors": 0,
+        "input_tokens": 16301,
+        "mean_cost_usd": 0.2298,
+        "mean_latency_s": 26.6,
+        "mean_tool_calls": 1.0,
+        "models": {
+          "gpt-6-astra": 1
+        },
+        "output_tokens": 2324,
+        "reasoning_tokens": 134,
+        "runs": 1,
+        "tool_calls": 1
+      },
+      "pooled_within_dataset": {
+        "blanket": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 16,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 13,
+          "micro_f1": 0.7111111111111111,
+          "micro_precision": 0.5517241379310345,
+          "micro_recall": 1.0,
+          "net": 16,
+          "tn": 0,
+          "tp": 16,
+          "wrong_to_wrong": 13
+        },
+        "context_filter": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 16,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "net": 16,
+          "tn": 13,
+          "tp": 16,
+          "wrong_to_wrong": 0
+        },
+        "llm_judge": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 16,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "net": 16,
+          "tn": 13,
+          "tp": 16,
+          "wrong_to_wrong": 0
+        },
+        "llm_judge_missing_ids": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 0,
+          "fn_incorrect_exclusions": 16,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": null,
+          "micro_precision": null,
+          "micro_recall": 0.0,
+          "net": 0,
+          "tn": 13,
+          "tp": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "seeds": 1
+    },
+    "linking_b1": {
+      "accuracy_defer_as_wrong": 0.2,
+      "answered": 4,
+      "b2a_relink_by_b1": {
+        "broken": 0,
+        "final_accuracy": 0.2,
+        "fixed": 1,
+        "net": 1
+      },
+      "candidate_retrieval_coverage_linked": 0.2,
+      "categories": {
+        "correct": 1,
+        "defer": 1,
+        "wrong_entity": 3
+      },
+      "confidence_vs_correct": {
+        "high": {
+          "false": 4,
+          "true": 1
+        }
+      },
+      "efficiency": {
+        "cached_input_tokens": 12640,
+        "cost_usd": 0.1281,
+        "errors": 0,
+        "input_tokens": 18228,
+        "mean_cost_usd": 0.0256,
+        "mean_latency_s": 11.2,
+        "mean_tool_calls": 1.4,
+        "models": {
+          "gpt-6-astra": 5
+        },
+        "output_tokens": 913,
+        "reasoning_tokens": 228,
+        "runs": 5,
+        "tool_calls": 7
+      },
+      "gold_linked_accuracy": 0.2,
+      "gold_linked_n": 5,
+      "gold_nil_accuracy": null,
+      "gold_nil_n": 0,
+      "initial_linker_accuracy": 0.0,
+      "n": 5,
+      "precision_answered": 0.25,
+      "semtab_f1": 0.2222
+    },
+    "repair_b2": {
+      "agent_seed_boundaries": {
+        "pooled_within_dataset": {
+          "agent_repair_boundary": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 0,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 29,
+            "micro_f1": null,
+            "micro_precision": 0.0,
+            "micro_recall": null,
+            "net": 0,
+            "tn": 0,
+            "tp": 0,
+            "wrong_to_wrong": 29
+          },
+          "blanket": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 0,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 29,
+            "micro_f1": null,
+            "micro_precision": 0.0,
+            "micro_recall": null,
+            "net": 0,
+            "tn": 0,
+            "tp": 0,
+            "wrong_to_wrong": 29
+          },
+          "context_filter": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 0,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 16,
+            "micro_f1": null,
+            "micro_precision": 0.0,
+            "micro_recall": null,
+            "net": 0,
+            "tn": 13,
+            "tp": 0,
+            "wrong_to_wrong": 16
+          }
+        },
+        "seeds": 1
+      },
+      "summary": {
+        "all": {
+          "accuracy_after": 0.0,
+          "accuracy_before": 0.0,
+          "applied": 1,
+          "broken": 0,
+          "changed": 30,
+          "correct_after": 0,
+          "correct_before": 0,
+          "cost_per_net_repair_usd": null,
+          "cost_usd": 0.1883,
+          "deferred_occurrences": 0,
+          "fixed": 0,
+          "harmful_change_rate": 0.0,
+          "net": 0,
+          "occurrences": 30,
+          "populations": 1,
+          "proposals": 1
+        },
+        "challenge": {
+          "accuracy_after": 0.0,
+          "accuracy_before": 0.0,
+          "applied": 1,
+          "broken": 0,
+          "changed": 30,
+          "correct_after": 0,
+          "correct_before": 0,
+          "cost_per_net_repair_usd": null,
+          "cost_usd": 0.1883,
+          "deferred_occurrences": 0,
+          "fixed": 0,
+          "harmful_change_rate": 0.0,
+          "net": 0,
+          "occurrences": 30,
+          "populations": 1,
+          "proposals": 1
+        },
+        "efficiency": {
+          "cached_input_tokens": 23141,
+          "cost_usd": 0.1883,
+          "errors": 0,
+          "input_tokens": 31718,
+          "mean_cost_usd": 0.1883,
+          "mean_latency_s": 21.1,
+          "mean_tool_calls": 3.0,
+          "models": {
+            "gpt-6-astra": 1
+          },
+          "output_tokens": 1159,
+          "reasoning_tokens": 20,
+          "runs": 1,
+          "tool_calls": 3
+        }
+      }
+    }
+  },
+  "toughtables": {
+    "boundary_oracle_seed": {
+      "efficiency": {
+        "cached_input_tokens": 0,
+        "cost_usd": 0.0577,
+        "errors": 0,
+        "input_tokens": 2567,
+        "mean_cost_usd": 0.0577,
+        "mean_latency_s": 6.8,
+        "mean_tool_calls": 0.0,
+        "models": {
+          "gpt-6-astra": 1
+        },
+        "output_tokens": 513,
+        "reasoning_tokens": 0,
+        "runs": 1,
+        "tool_calls": 0
+      },
+      "pooled_within_dataset": {
+        "blanket": {
+          "broken": 7,
+          "deferred": 0,
+          "fixed": 0,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 7,
+          "micro_f1": null,
+          "micro_precision": 0.0,
+          "micro_recall": null,
+          "net": -7,
+          "tn": 0,
+          "tp": 0,
+          "wrong_to_wrong": 0
+        },
+        "context_filter": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 0,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": null,
+          "micro_precision": null,
+          "micro_recall": null,
+          "net": 0,
+          "tn": 7,
+          "tp": 0,
+          "wrong_to_wrong": 0
+        },
+        "llm_judge": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 0,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": null,
+          "micro_precision": null,
+          "micro_recall": null,
+          "net": 0,
+          "tn": 7,
+          "tp": 0,
+          "wrong_to_wrong": 0
+        },
+        "llm_judge_missing_ids": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 0,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": null,
+          "micro_precision": null,
+          "micro_recall": null,
+          "net": 0,
+          "tn": 7,
+          "tp": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      "seeds": 1
+    },
+    "linking_b1": {
+      "accuracy_defer_as_wrong": 0.8,
+      "answered": 4,
+      "b2a_relink_by_b1": {
+        "broken": 0,
+        "final_accuracy": 0.8,
+        "fixed": 1,
+        "net": 1
+      },
+      "candidate_retrieval_coverage_linked": 1.0,
+      "categories": {
+        "correct": 4,
+        "defer": 1
+      },
+      "confidence_vs_correct": {
+        "high": {
+          "false": 1,
+          "true": 4
+        }
+      },
+      "efficiency": {
+        "cached_input_tokens": 20375,
+        "cost_usd": 0.0902,
+        "errors": 0,
+        "input_tokens": 22739,
+        "mean_cost_usd": 0.018,
+        "mean_latency_s": 31.9,
+        "mean_tool_calls": 2.2,
+        "models": {
+          "gpt-6-astra": 5
+        },
+        "output_tokens": 805,
+        "reasoning_tokens": 102,
+        "runs": 5,
+        "tool_calls": 11
+      },
+      "gold_linked_accuracy": 0.8,
+      "gold_linked_n": 5,
+      "gold_nil_accuracy": null,
+      "gold_nil_n": 0,
+      "initial_linker_accuracy": 0.6,
+      "n": 5,
+      "precision_answered": 1.0,
+      "semtab_f1": 0.8889
+    },
+    "repair_b2": {
+      "agent_seed_boundaries": {
+        "pooled_within_dataset": {
+          "agent_repair_boundary": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 0,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 0,
+            "micro_f1": null,
+            "micro_precision": null,
+            "micro_recall": null,
+            "net": 0,
+            "tn": 7,
+            "tp": 0,
+            "wrong_to_wrong": 0
+          },
+          "blanket": {
+            "broken": 7,
+            "deferred": 0,
+            "fixed": 0,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 7,
+            "micro_f1": null,
+            "micro_precision": 0.0,
+            "micro_recall": null,
+            "net": -7,
+            "tn": 0,
+            "tp": 0,
+            "wrong_to_wrong": 0
+          },
+          "context_filter": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 0,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 0,
+            "micro_f1": null,
+            "micro_precision": null,
+            "micro_recall": null,
+            "net": 0,
+            "tn": 7,
+            "tp": 0,
+            "wrong_to_wrong": 0
+          }
+        },
+        "seeds": 1
+      },
+      "summary": {
+        "all": {
+          "accuracy_after": 1.0,
+          "accuracy_before": 0.875,
+          "applied": 1,
+          "broken": 0,
+          "changed": 1,
+          "correct_after": 8,
+          "correct_before": 7,
+          "cost_per_net_repair_usd": 0.074,
+          "cost_usd": 0.0741,
+          "deferred_occurrences": 0,
+          "fixed": 1,
+          "harmful_change_rate": 0.0,
+          "net": 1,
+          "occurrences": 8,
+          "populations": 1,
+          "proposals": 1
+        },
+        "challenge": {
+          "accuracy_after": 1.0,
+          "accuracy_before": 0.875,
+          "applied": 1,
+          "broken": 0,
+          "changed": 1,
+          "correct_after": 8,
+          "correct_before": 7,
+          "cost_per_net_repair_usd": 0.074,
+          "cost_usd": 0.0741,
+          "deferred_occurrences": 0,
+          "fixed": 1,
+          "harmful_change_rate": 0.0,
+          "net": 1,
+          "occurrences": 8,
+          "populations": 1,
+          "proposals": 1
+        },
+        "efficiency": {
+          "cached_input_tokens": 5487,
+          "cost_usd": 0.0741,
+          "errors": 0,
+          "input_tokens": 8908,
+          "mean_cost_usd": 0.0741,
+          "mean_latency_s": 15.1,
+          "mean_tool_calls": 4.0,
+          "models": {
+            "gpt-6-astra": 1
+          },
+          "output_tokens": 516,
+          "reasoning_tokens": 0,
+          "runs": 1,
+          "tool_calls": 4
+        }
+      }
+    }
+  }
+}

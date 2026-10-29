@@ -1,0 +1,67 @@
+{
+  "name": "selective-arm-c-v1",
+  "frozen_on": "development split only; held-out not opened",
+  "split_key_source": "docs/benchmarks/phase35/split.json",
+  "rationale": "Selected before held-out was opened. Authorization must not be re-tuned after held-out is examined, or held-out becomes part of model selection.",
+  "inference_config": {
+    "operator": "poisson_hybrid"
+  },
+  "decision_config": {
+    "variant": "support",
+    "include_connection": 0.75,
+    "one_sided_connection": 0.85,
+    "local_consistency": 0.95,
+    "minimum_relative_support": 0.94,
+    "local_evidence_dominance": 0.9,
+    "neighbors": 15,
+    "exclude_connection": 0.75,
+    "exclude_local_consistency": 0.5,
+    "margin_positive": 0.52,
+    "margin_balance": 0.09,
+    "margin_one_sided_positive": 0.62
+  },
+  "development_metrics": {
+    "all": {
+      "affected_set_precision": 0.8252,
+      "affected_set_recall": 0.3797,
+      "benefit": 1662,
+      "damage": 70,
+      "net_benefit": 1592,
+      "unresolved_fraction": 0.9033
+    },
+    "nonteacher": {
+      "affected_set_precision": 0.7644,
+      "affected_set_recall": 0.2961,
+      "benefit": 1142,
+      "damage": 70,
+      "net_benefit": 1072,
+      "unresolved_fraction": 0.9231
+    },
+    "by_population_size_nonteacher": {
+      "small": {"precision": 0.9864, "recall": 0.6250, "benefit": 145, "damage": 2, "net_benefit": 143},
+      "medium": {"precision": 0.8255, "recall": 0.3841, "benefit": 686, "damage": 47, "net_benefit": 639},
+      "large": {"precision": 0.6027, "recall": 0.1691, "benefit": 311, "damage": 21, "net_benefit": 290}
+    }
+  },
+  "feasibility": {
+    "rule": "choose_operating_point: all precision >= margin baseline all precision, nonteacher precision >= margin baseline nonteacher precision, all damage <= margin baseline all damage",
+    "all_precision": {"required_at_least": 0.7287201469687692, "achieved": 0.8252, "passes": true},
+    "nonteacher_precision": {"required_at_least": 0.6019766397124887, "achieved": 0.7644, "passes": true},
+    "all_damage": {"required_at_most": 105, "achieved": 70, "passes": true, "margin": 35},
+    "all_three_satisfied": true
+  },
+  "comparison_to_originally_released_graph_config": {
+    "all_precision": {"released": 0.8167, "frozen": 0.8252},
+    "all_benefit": {"released": 1497, "frozen": 1662, "change_pct": 11.0},
+    "nonteacher_precision": {"released": 0.7441, "frozen": 0.7644},
+    "nonteacher_recall": {"released": 0.2533, "frozen": 0.2961, "change_pct": 16.9},
+    "nonteacher_benefit": {"released": 977, "frozen": 1142, "change_pct": 16.9},
+    "all_damage": {"released": 57, "frozen": 70}
+  },
+  "caveats": [
+    "Development split only. Not confirmed on held-out.",
+    "Benefit and damage are evaluation counts against gold under hypothetical acceptance of all authorized cases, not calibrated per-case probabilities.",
+    "minimum_relative_support defaults to 0.0 (disabled) in decision_config.yaml; this frozen point must be applied explicitly. Shipped default behaviour is unchanged.",
+    "The refinement sweep's 'all'-group figures understated benefit because the sweep applied authorization gates to teacher cases, which decision_masks force-includes after gating. The figures recorded here come from the production code path and are authoritative; the nonteacher figures were identical under both."
+  ]
+}

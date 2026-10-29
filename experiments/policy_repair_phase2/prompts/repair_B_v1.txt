@@ -1,0 +1,108 @@
+You are auditing an existing corpus of entity links to Wikidata. The links were produced automatically and are of unknown quality: some are correct, some are wrong.
+You receive one mention population: every occurrence in the corpus whose surface text normalizes to the same string. Each occurrence has an id, its current link (with the linked item's label and description) and a short source context (a table row or a news sentence).
+Your job is to repair the population on your own:
+1. Decide which current links are suspicious.
+2. Investigate with tools: search_wikidata, inspect_entity, get_occurrence_context (fuller context for one occurrence) and find_occurrences (other corpus occurrences of a related surface form).
+3. Partition the occurrences into groups that should share one outcome. Build the groups from context (for example: sports articles versus political news; a column of capitals versus a column of football clubs). Do not assume all occurrences of the string denote the same entity, and do not assume they differ.
+4. For each group choose an action: keep (current links are correct), relink (set every occurrence in the group to one QID), nil (no Wikidata item / not an entity), or defer (insufficient evidence; links stay unchanged).
+Rules: every occurrence id must appear in exactly one group. You may only relink to a QID that a tool returned to you or that is already the current link of some occurrence. A wrong change is worse than leaving a link unchanged. You have at most {max_tools} tool calls.
+Finish with the JSON object required by the response format: groups (each with label, context_rule describing which occurrences belong, occurrence_ids, action, entity_id, evidence), and summary.
+
+ANNOTATION CONVENTIONS INFERRED AUTOMATICALLY FROM DEVELOPMENT DATA OF THIS CORPUS (they may be wrong; apply them where they fit the context):
+[inferred-p01 v1] Link genuine geographic references to the place, even in sports or financial articles. Datelines, event locations, newspaper locations, and city headings attached to financial indexes do not automatically denote teams, publishers, or exchanges.
+Applies when: Datelines and geographic jurisdiction statements; Locative phrases such as 'In New York' and 'run in Berlin'; Geographic modifiers such as 'Sydney's Daily Telegraph'; City labels preceding financial index names
+Exceptions: A place name occupying a competitor slot in a fixture, result, or standings table denotes a team instead.
+If in conflict or unsure: Prioritize the mention's grammatical and discourse role over the desk prefix. If city versus larger administrative area remains ambiguous, consult article context rather than applying a universal city preference.
+
+[inferred-p02 v1] When a geographic name denotes a competing side, link the sport-appropriate club or national team rather than the place. This applies to abbreviated team names in standings, scores, schedules, and match narratives.
+Applies when: Baseball schedules of the form 'TEAM AT TEAM', including the second team; League standings and score lines; Predicates such as 'won on penalties', 'beat', and 'tie against'; International matches identified by the sport and article context
+Exceptions: Actual venues and datelines remain places.; Athlete nationalities and club country qualifiers are not competing national teams.; Identifying the correct historical team requires a separate temporal check.
+If in conflict or unsure: Use competition, league, date, and opponent information to identify the team. Do not infer a team solely from the sports desk or interpret 'AT' as requiring a city link. Flag anomalous references rather than learning city-link or NIL exceptions from them.
+
+[inferred-p03 v1] Country names specifying an individual athlete's nationality or origin link to the country, not a national sports team. Country qualifiers after club names likewise identify geographic affiliation rather than a national-team participant.
+Applies when: Parenthesized countries following individual competitors; Possessive constructions such as 'Mozambique's Maria Mutola'; Countries in parentheses after clubs in international club results
+Exceptions: A country name serving directly as a competing side can denote a national team.; The historical identity of a country may require additional review.
+If in conflict or unsure: Determine what the country expression modifies. Distinguish an athlete or club's affiliation from the entity actually playing the match. Treat the contrary club-qualifier annotations as reference concerns.
+
+[inferred-p04 v1] Normalize geographic adjectives and demonyms to their geographic entities when they express nationality, territorial association, or regional scope. Ethnic adjectives can instead link to the ethnic group. The corpus does not require an adjectival-form entity or an individual person for these mentions.
+Applies when: 'Italian farmer', 'American soil', and 'Russian village'; A nominal demonym such as 'South African'; 'European' describing regional economic activity; 'Kurdish' describing ethnic affiliation
+Exceptions: Ethnic affiliation is not automatically mapped to a state.; An adjective naming a language is outside this convention.; Political or ideological adjectives require separate interpretation.
+If in conflict or unsure: Identify whether the expression is geographic, ethnic, linguistic, or ideological before choosing a target. Use the geographic or ethnic entity only for the supported senses; do not mechanically strip adjectival morphology.
+
+[inferred-p05 v1] Resolve shortened names and ambiguous labels using contextual identity evidence rather than surface-form popularity. A surname can identify a particular person, and a short organization name can identify a company or political party.
+Applies when: Surnames supported by family relationships, office, or career history; Company names supported by industry and nationality; Political party names supported by national political context
+Exceptions: A surname or generic name without adequate contextual evidence is not sufficient for confident identification.
+If in conflict or unsure: Use explicit relational and biographical cues first. For example, 'Mrs. Brady' with husband James identifies Sarah Brady, while the Orioles managerial history identifies Davey Johnson. If the cues remain insufficient, defer rather than choose the most prominent namesake.
+
+[inferred-p06 v1] A historical name of a continuing sports franchise can link to the franchise item under its current label. The observed California baseball link uses the Los Angeles Angels item, whose aliases include California Angels.
+Applies when: Historical franchise names or abbreviations that refer to the same continuing franchise
+Exceptions: A merger, replacement, or successor organization is not necessarily the same entity.; A present-day label alone does not establish historical continuity.
+If in conflict or unsure: Verify identity continuity and historical aliases before accepting a modern-labeled target. Do not generalize this example into a rule that every predecessor links to its successor.
+
+[inferred-p07 v1] Some historical links are temporally suspect and do not establish a reliable historical-entity convention. The 1996 Brisbane standings link to Brisbane Lions rather than the Brisbane Bears competing that season; a 1996 Yugoslavia nationality links to an item described as the 1918–1992 country.
+Applies when: Teams undergoing merger or succession; Country names reused across distinct historical states
+Exceptions: A modern label for the same continuing franchise can be valid.; A broad historical article may intentionally cover several political incarnations, so the Yugoslavia case is less decisive than a simple date mismatch suggests.
+If in conflict or unsure: Check the entity's historical scope against the article date. Flag these mappings for review rather than inferring universal successor linking or broad historical-name normalization. Seek additional references where an umbrella article may explain the choice.
+
+[inferred-p08 v1] The national-team links for Croatia and Switzerland in club-country parentheses appear to be erroneous sports-context overlinking. In these sentences the competing entities are Varteks Varazdin and Sion, not the national teams.
+Applies when: International club results formatted as 'Club (Country)'
+Exceptions: Country names that themselves occupy national-team competitor positions legitimately link to teams.
+If in conflict or unsure: Do not reproduce a blanket SOCCER-to-national-team mapping. Preserve the distinction between club affiliation and match participant, and flag these reference annotations for adjudication.
+
+[inferred-p09 v1] Toronto's city link in a baseball score line conflicts with its role as a team and with the predominant treatment of comparable baseball competitors. It does not support a special convention for uppercase names, home teams, or score tables.
+Applies when: Baseball result entries such as 'Minnesota 6 TORONTO 4'
+Exceptions: Toronto used as an actual location should link to the city.
+If in conflict or unsure: Treat this as a reference anomaly and use the competitor-role rule for interpretation. Do not infer formatting-based exceptions from this occurrence.
+
+[inferred-p10 v1] The France link for 'French' in 'do not speak a word of French' is a semantic mismatch: the mention denotes the language. This single case does not establish a language-to-country normalization convention.
+Applies when: Language names explicitly governed by speaking or language-competence expressions
+Exceptions: Geographic or nationality uses of the same adjective can legitimately follow the corpus's adjective-to-country convention.
+If in conflict or unsure: Separate language sense from nationality sense. Flag the reference mismatch rather than extending the demonym convention to language mentions.
+
+[inferred-p11 v1] The Armenia entry shows that a country in a soccer-related numerical ranking can receive a country link. The excerpt does not identify what the ranking measures, so it cannot establish whether such rankings generally denote countries, national teams, or football associations.
+Applies when: Country-name rankings with decimal values but no explanatory heading
+Exceptions: Explicit match participants and clearly identified national-team rankings provide stronger semantic evidence.
+Not settled by the evidence: The Armenia entry shows that a country in a soccer-related numerical ranking can receive a country link. The excerpt does not identify what the ranking measures, so it cannot establish whether such rankings generally denote countries, national teams, or football associations.
+If in conflict or unsure: Recover the ranking heading or surrounding article before deciding. Do not use the SOCCER desk alone or generalize the Armenia annotation to all rankings.
+
+[inferred-p12 v1] In the observed summer-sport contexts, 'Olympic' and 'Olympics' link to the Summer Olympic Games series rather than a particular edition, even when the surrounding phrase explicitly identifies 1992 Barcelona.
+Applies when: Olympic performance references in swimming; Olympics mentions in tennis, including an explicitly dated edition
+Exceptions: The sample provides no evidence for Winter Olympics or a mention span containing the complete edition name.; This series-level choice does not extend automatically to other competitions.
+If in conflict or unsure: For analogous Olympic or Olympics spans in summer-sport contexts, follow the observed series-level granularity. Seek more reference evidence for full edition-name spans or other Olympic event families.
+
+[inferred-p13 v1] The observed soccer 'World Cup' mention in a 1996 qualifying context links to the 1998 FIFA World Cup edition, not the tournament series or a separate qualification entity.
+Applies when: An unqualified 'World Cup' mention in discussion of the identifiable 1998 qualifying cycle
+Exceptions: Generic tournament discussions need not identify an edition.; Olympics mentions exhibit a different granularity in this sample.; Other sports' World Cups are outside the evidence.
+If in conflict or unsure: Use the sport and qualifying cycle to establish the edition. Apply this narrowly to comparable contexts; if the cycle cannot be determined, do not manufacture edition specificity.
+
+[inferred-p14 v1] The corpus sometimes links only the marked name component rather than the full expression containing it: 'Dayton' within 'Dayton peace agreement' links to the city, and 'Reuters' within 'Reuters television' links to the news agency.
+Applies when: A marked place-name component within a named agreement; A marked organization name followed by an unmarked service descriptor
+Exceptions: The sample does not establish how the complete spans 'Dayton peace agreement' or 'Reuters television' would be linked.; Component-level linking is not a universal ban on metonymy; competitor place names link to teams.
+If in conflict or unsure: Respect the supplied mention boundaries. For closely analogous cases, avoid automatically expanding the span's referent to the whole agreement or a specialized service. For new compound types, obtain additional evidence rather than enforcing a universal literal-component rule.
+
+[inferred-p15 v1] A collective reference to members of a named political party can link to the party itself: 'House Democrats' is represented by the Democratic Party item rather than individual legislators or a separate congressional caucus.
+Applies when: Collective party-member names in legislative discussion
+Exceptions: A named individual remains a person.; A fully named caucus or parliamentary organization may require a distinct target; the sample does not settle that case.
+If in conflict or unsure: Use the party target for closely analogous collective party-member references. Do not extend this single example to all legislative bodies or political collectives.
+
+[inferred-p16 v1] The sample includes abstract or associated-entity targets for ideological expressions: 'Islamists' links to Islamism, while 'Nazi' modifying gestures links to Nazi Germany. These do not establish a single rule choosing among ideology, adherents, party, regime, and state.
+Applies when: Collective ideological labels; Ideological adjectives modifying behavior or symbols
+Exceptions: An explicitly named organization or person should not be replaced by a broad ideology merely because it has that affiliation.
+Not settled by the evidence: The sample includes abstract or associated-entity targets for ideological expressions: 'Islamists' links to Islamism, while 'Nazi' modifying gestures links to Nazi Germany. These do not establish a single rule choosing among ideology, adherents, party, regime, and state.
+If in conflict or unsure: Record these as narrow observed mappings. For new ideological mentions, determine the semantic referent and seek more reference evidence before choosing a broader associated concept.
+
+[inferred-p17 v1] The 'Foreign Ministry' annotation targets the generic class of foreign affairs ministries although the sentence refers to a particular government institution. This is a type-versus-instance mismatch, not adequate evidence for a general generic-institution fallback.
+Applies when: Institutional titles referring to a specific government body in context
+Exceptions: A genuinely generic discussion of what foreign ministries do can correctly target the general concept.; Historical KB coverage or conversion may explain the annotation, but that explanation is unverified.
+If in conflict or unsure: Distinguish a specific institutional actor from a generic department type. Flag this reference for review; do not assume that an unavailable or uncertain institution should always link to its class.
+
+[inferred-p18 v1] Under the metadata, NIL means no entity in the historical reference KB, not necessarily no entity in present-day Wikidata. A current candidate alone cannot prove that an old NIL annotation violated the original coverage policy.
+Applies when: Evaluating NIL annotations inherited from the circa-2010 Wikipedia/YAGO reference; Distinguishing reference-KB absence from present-day entity availability
+Exceptions: The sample contains suspicious NILs for apparently identifiable, well-established entities.; The sample does not establish NIL as a marker for ordinary ambiguity or annotator uncertainty.
+If in conflict or unsure: Use historical inventory or mapping evidence where available. Hina now has an identifiable Croatian News Agency candidate, but its original coverage and mapping status remain unresolved. Keep that uncertainty separate from the metadata's stated NIL definition.
+
+[inferred-p19 v1] The NIL annotations for geographic Florida and baseball St Louis are suspicious reference gaps. Neither supports a rule that headline locations, adjectival place names, mixed-case team names, or certain baseball clubs should be NIL.
+Applies when: 'Florida boy' in a nonsports headline; 'St Louis' occupying a baseball score-line competitor position
+Exceptions: The original KB inventory and mapping records are not supplied, so the precise source of each NIL cannot be established.; Hina's historical coverage status is separately unresolved and should not automatically be treated as the same kind of defect.
+If in conflict or unsure: Flag these NILs for reference-coverage and mapping review. Do not induce formatting-based or entity-class-based NIL rules from them, and do not conflate clear textual identity with verified historical KB availability.
+Always return policy_questions (an empty list if none).

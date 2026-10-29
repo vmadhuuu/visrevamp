@@ -1,0 +1,96 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "measurement": "10 repeated one-supporting-example inferences on cached graph; baseline refits its TF-IDF representation per call, as the old endpoint did. Fixed first canonical case as teacher. Cold graph preparation uses an empty temporary cache. Source/model/graph preparation reported separately; not HTTP/network/render latency. Runtime-only inputs, no gold.",
+  "populations": [
+    {
+      "size": "small",
+      "mention": "12 years a slave",
+      "n": 13,
+      "source_ms": 721.7841659439728,
+      "cold_preparation_ms": {
+        "encoder_setup_ms": 860.8495000516996,
+        "representation_ms": 166.54579201713204,
+        "graph_ms": 6.9864579709246755,
+        "total_ms": 1034.5996670657769
+      },
+      "warm_preparation_ms": {
+        "encoder_setup_ms": 0.06350001785904169,
+        "representation_ms": 3.544999985024333,
+        "graph_ms": 1.4696670696139336,
+        "total_ms": 5.125749972648919
+      },
+      "graph_cache_hit": true,
+      "representation_cache_hit": true,
+      "iterations": 153,
+      "inference_median_ms": 2.04543792642653,
+      "inference_max_ms": 3.280333010479808,
+      "baseline_median_ms": 0.9982290212064981,
+      "baseline_max_ms": 2.7619170723482966,
+      "counts": {
+        "likely_include": 12,
+        "likely_exclude": 0,
+        "unresolved": 1
+      }
+    },
+    {
+      "size": "medium",
+      "mention": "labour",
+      "n": 209,
+      "source_ms": 438.9080419205129,
+      "cold_preparation_ms": {
+        "encoder_setup_ms": 0.12820796109735966,
+        "representation_ms": 1406.749000074342,
+        "graph_ms": 52.30120907071978,
+        "total_ms": 1527.0761249121279
+      },
+      "warm_preparation_ms": {
+        "encoder_setup_ms": 0.09058392606675625,
+        "representation_ms": 10.804416961036623,
+        "graph_ms": 0.6595839513465762,
+        "total_ms": 11.616999981924891
+      },
+      "graph_cache_hit": true,
+      "representation_cache_hit": true,
+      "iterations": 553,
+      "inference_median_ms": 14.91404144326225,
+      "inference_max_ms": 16.36058301664889,
+      "baseline_median_ms": 5.986667005345225,
+      "baseline_max_ms": 6.255083018913865,
+      "counts": {
+        "likely_include": 26,
+        "likely_exclude": 0,
+        "unresolved": 183
+      }
+    },
+    {
+      "size": "large",
+      "mention": "united states",
+      "n": 561,
+      "source_ms": 736.1162090674043,
+      "cold_preparation_ms": {
+        "encoder_setup_ms": 0.13699999544769526,
+        "representation_ms": 4852.118459064513,
+        "graph_ms": 337.85883395466954,
+        "total_ms": 5190.259375027381
+      },
+      "warm_preparation_ms": {
+        "encoder_setup_ms": 0.11512497439980507,
+        "representation_ms": 29.092750046402216,
+        "graph_ms": 0.9870420908555388,
+        "total_ms": 30.27412504889071
+      },
+      "graph_cache_hit": true,
+      "representation_cache_hit": true,
+      "iterations": 565,
+      "inference_median_ms": 31.267083424609154,
+      "inference_max_ms": 33.85204204823822,
+      "baseline_median_ms": 19.43547948030755,
+      "baseline_max_ms": 21.8042079359293,
+      "counts": {
+        "likely_include": 1,
+        "likely_exclude": 0,
+        "unresolved": 560
+      }
+    }
+  ]
+}

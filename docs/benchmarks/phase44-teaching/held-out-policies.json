@@ -1,0 +1,701 @@
+{
+  "split": "held_out",
+  "n_populations": 368,
+  "recoverable": 1406,
+  "alpha": 2.0,
+  "hops": 2,
+  "random_seeds": 10,
+  "policies": {
+    "hash_order": {
+      "2": {
+        "newly_correct": 1140.0,
+        "broken": 30.0,
+        "net": 1110.0,
+        "changed": 1193.0,
+        "harm_rate": 0.025146689019279127,
+        "net_per_judgment": 1.5081521739130435,
+        "f1": 0.7700425171069523,
+        "ceiling_recovered": 0.8108108108108109,
+        "one_sided_fraction": 0.5869565217391305,
+        "counterexamples_per_population": 0.41304347826086957,
+        "distinct_components_per_session": 1.016304347826087,
+        "distinct_predictions_per_session": 1.608695652173913,
+        "mean_degree_percentile_of_queries": 0.5092725708279352
+      },
+      "3": {
+        "newly_correct": 1139.0,
+        "broken": 15.0,
+        "net": 1124.0,
+        "changed": 1163.0,
+        "harm_rate": 0.012897678417884782,
+        "net_per_judgment": 1.0181159420289856,
+        "f1": 0.770207403394302,
+        "ceiling_recovered": 0.810099573257468,
+        "one_sided_fraction": 0.529891304347826,
+        "counterexamples_per_population": 0.8532608695652174,
+        "distinct_components_per_session": 1.0434782608695652,
+        "distinct_predictions_per_session": 1.858695652173913,
+        "mean_degree_percentile_of_queries": 0.5055674375789575
+      },
+      "5": {
+        "newly_correct": 1168.0,
+        "broken": 10.0,
+        "net": 1158.0,
+        "changed": 1184.0,
+        "harm_rate": 0.008445945945945946,
+        "net_per_judgment": 0.6293478260869565,
+        "f1": 0.7706078415207227,
+        "ceiling_recovered": 0.8307254623044097,
+        "one_sided_fraction": 0.5,
+        "counterexamples_per_population": 1.6820652173913044,
+        "distinct_components_per_session": 1.076086956521739,
+        "distinct_predictions_per_session": 2.1467391304347827,
+        "mean_degree_percentile_of_queries": 0.5053665960247216
+      }
+    },
+    "teach_next": {
+      "2": {
+        "newly_correct": 1154.0,
+        "broken": 30.0,
+        "net": 1124.0,
+        "changed": 1205.0,
+        "harm_rate": 0.024896265560165973,
+        "net_per_judgment": 1.5271739130434783,
+        "f1": 0.770207403394302,
+        "ceiling_recovered": 0.8207681365576103,
+        "one_sided_fraction": 0.5570652173913043,
+        "counterexamples_per_population": 0.4429347826086957,
+        "distinct_components_per_session": 1.0244565217391304,
+        "distinct_predictions_per_session": 1.690217391304348,
+        "mean_degree_percentile_of_queries": 0.7946355715217959
+      },
+      "3": {
+        "newly_correct": 1157.0,
+        "broken": 19.0,
+        "net": 1138.0,
+        "changed": 1189.0,
+        "harm_rate": 0.0159798149705635,
+        "net_per_judgment": 1.0307971014492754,
+        "f1": 0.7703722896816517,
+        "ceiling_recovered": 0.8229018492176386,
+        "one_sided_fraction": 0.532608695652174,
+        "counterexamples_per_population": 0.8641304347826086,
+        "distinct_components_per_session": 1.0353260869565217,
+        "distinct_predictions_per_session": 1.858695652173913,
+        "mean_degree_percentile_of_queries": 0.7333524342382135
+      },
+      "5": {
+        "newly_correct": 1178.0,
+        "broken": 12.0,
+        "net": 1166.0,
+        "changed": 1200.0,
+        "harm_rate": 0.01,
+        "net_per_judgment": 0.633695652173913,
+        "f1": 0.7707020622563511,
+        "ceiling_recovered": 0.8378378378378378,
+        "one_sided_fraction": 0.5163043478260869,
+        "counterexamples_per_population": 1.673913043478261,
+        "distinct_components_per_session": 1.0570652173913044,
+        "distinct_predictions_per_session": 2.0625,
+        "mean_degree_percentile_of_queries": 0.6730817821564873
+      }
+    },
+    "uncertainty_only": {
+      "2": {
+        "newly_correct": 1057.0,
+        "broken": 31.0,
+        "net": 1026.0,
+        "changed": 1141.0,
+        "harm_rate": 0.02716914986853637,
+        "net_per_judgment": 1.3940217391304348,
+        "f1": 0.7690531993828542,
+        "ceiling_recovered": 0.751778093883357,
+        "one_sided_fraction": 0.5271739130434783,
+        "counterexamples_per_population": 0.47282608695652173,
+        "distinct_components_per_session": 1.059782608695652,
+        "distinct_predictions_per_session": 1.7690217391304348,
+        "mean_degree_percentile_of_queries": 0.3050342930830385
+      },
+      "3": {
+        "newly_correct": 1074.0,
+        "broken": 8.0,
+        "net": 1066.0,
+        "changed": 1092.0,
+        "harm_rate": 0.007326007326007326,
+        "net_per_judgment": 0.9655797101449275,
+        "f1": 0.7695243030609962,
+        "ceiling_recovered": 0.7638691322901849,
+        "one_sided_fraction": 0.4891304347826087,
+        "counterexamples_per_population": 0.9157608695652174,
+        "distinct_components_per_session": 1.0923913043478262,
+        "distinct_predictions_per_session": 2.0027173913043477,
+        "mean_degree_percentile_of_queries": 0.3702616341398143
+      },
+      "5": {
+        "newly_correct": 1131.0,
+        "broken": 8.0,
+        "net": 1123.0,
+        "changed": 1149.0,
+        "harm_rate": 0.006962576153176675,
+        "net_per_judgment": 0.6103260869565217,
+        "f1": 0.7701956258023485,
+        "ceiling_recovered": 0.8044096728307255,
+        "one_sided_fraction": 0.48641304347826086,
+        "counterexamples_per_population": 1.75,
+        "distinct_components_per_session": 1.1331521739130435,
+        "distinct_predictions_per_session": 2.266304347826087,
+        "mean_degree_percentile_of_queries": 0.4420149365467338
+      }
+    },
+    "maxherding": {
+      "2": {
+        "newly_correct": 1151.0,
+        "broken": 34.0,
+        "net": 1117.0,
+        "changed": 1212.0,
+        "harm_rate": 0.028052805280528052,
+        "net_per_judgment": 1.517663043478261,
+        "f1": 0.7701249602506272,
+        "ceiling_recovered": 0.8186344238975818,
+        "one_sided_fraction": 0.6005434782608695,
+        "counterexamples_per_population": 0.39945652173913043,
+        "distinct_components_per_session": 1.048913043478261,
+        "distinct_predictions_per_session": 1.627717391304348,
+        "mean_degree_percentile_of_queries": 0.5020693041791628
+      },
+      "3": {
+        "newly_correct": 1150.0,
+        "broken": 11.0,
+        "net": 1139.0,
+        "changed": 1171.0,
+        "harm_rate": 0.009393680614859094,
+        "net_per_judgment": 1.0317028985507246,
+        "f1": 0.7703840672736052,
+        "ceiling_recovered": 0.817923186344239,
+        "one_sided_fraction": 0.5244565217391305,
+        "counterexamples_per_population": 0.8233695652173914,
+        "distinct_components_per_session": 1.0815217391304348,
+        "distinct_predictions_per_session": 1.8559782608695652,
+        "mean_degree_percentile_of_queries": 0.49737400818254646
+      },
+      "5": {
+        "newly_correct": 1159.0,
+        "broken": 11.0,
+        "net": 1148.0,
+        "changed": 1176.0,
+        "harm_rate": 0.00935374149659864,
+        "net_per_judgment": 0.6239130434782608,
+        "f1": 0.7704900656011872,
+        "ceiling_recovered": 0.8243243243243243,
+        "one_sided_fraction": 0.5,
+        "counterexamples_per_population": 1.690217391304348,
+        "distinct_components_per_session": 1.1304347826086956,
+        "distinct_predictions_per_session": 2.182065217391304,
+        "mean_degree_percentile_of_queries": 0.49783129104250284
+      }
+    },
+    "uherding": {
+      "2": {
+        "newly_correct": 1151.0,
+        "broken": 34.0,
+        "net": 1117.0,
+        "changed": 1212.0,
+        "harm_rate": 0.028052805280528052,
+        "net_per_judgment": 1.517663043478261,
+        "f1": 0.7701249602506272,
+        "ceiling_recovered": 0.8186344238975818,
+        "one_sided_fraction": 0.6005434782608695,
+        "counterexamples_per_population": 0.39945652173913043,
+        "distinct_components_per_session": 1.048913043478261,
+        "distinct_predictions_per_session": 1.627717391304348,
+        "mean_degree_percentile_of_queries": 0.5020693041791628
+      },
+      "3": {
+        "newly_correct": 1150.0,
+        "broken": 11.0,
+        "net": 1139.0,
+        "changed": 1171.0,
+        "harm_rate": 0.009393680614859094,
+        "net_per_judgment": 1.0317028985507246,
+        "f1": 0.7703840672736052,
+        "ceiling_recovered": 0.817923186344239,
+        "one_sided_fraction": 0.5244565217391305,
+        "counterexamples_per_population": 0.8233695652173914,
+        "distinct_components_per_session": 1.0842391304347827,
+        "distinct_predictions_per_session": 1.8559782608695652,
+        "mean_degree_percentile_of_queries": 0.4962319161850669
+      },
+      "5": {
+        "newly_correct": 1159.0,
+        "broken": 11.0,
+        "net": 1148.0,
+        "changed": 1176.0,
+        "harm_rate": 0.00935374149659864,
+        "net_per_judgment": 0.6239130434782608,
+        "f1": 0.7704900656011872,
+        "ceiling_recovered": 0.8243243243243243,
+        "one_sided_fraction": 0.5,
+        "counterexamples_per_population": 1.690217391304348,
+        "distinct_components_per_session": 1.1304347826086956,
+        "distinct_predictions_per_session": 2.182065217391304,
+        "mean_degree_percentile_of_queries": 0.49783129104250284
+      }
+    },
+    "random": {
+      "2": {
+        "newly_correct": 1130.5,
+        "broken": 28.1,
+        "net": 1102.4,
+        "changed": 1187.9,
+        "harm_rate": 0.023655189830793837,
+        "net_per_judgment": 1.4978260869565219,
+        "f1": 0.7699530074081053,
+        "ceiling_recovered": 0.8040540540540541,
+        "one_sided_fraction": 0.5869565217391305,
+        "counterexamples_per_population": 0.41304347826086957,
+        "distinct_components_per_session": 1.0220108695652175,
+        "distinct_predictions_per_session": 1.611141304347826,
+        "mean_degree_percentile_of_queries": 0.5085242163510078
+      },
+      "3": {
+        "newly_correct": 1130.9,
+        "broken": 14.0,
+        "net": 1116.9,
+        "changed": 1159.6,
+        "harm_rate": 0.012073128665056916,
+        "net_per_judgment": 1.0116847826086957,
+        "f1": 0.7701237824914319,
+        "ceiling_recovered": 0.8043385490753913,
+        "one_sided_fraction": 0.5331521739130435,
+        "counterexamples_per_population": 0.8250000000000001,
+        "distinct_components_per_session": 1.0385869565217392,
+        "distinct_predictions_per_session": 1.8478260869565217,
+        "mean_degree_percentile_of_queries": 0.510778228178089
+      },
+      "5": {
+        "newly_correct": 1164.4,
+        "broken": 3.1,
+        "net": 1161.3000000000002,
+        "changed": 1174.5,
+        "harm_rate": 0.002639421030225628,
+        "net_per_judgment": 0.6311413043478262,
+        "f1": 0.7706467075741694,
+        "ceiling_recovered": 0.8281650071123756,
+        "one_sided_fraction": 0.49836956521739134,
+        "counterexamples_per_population": 1.661141304347826,
+        "distinct_components_per_session": 1.0679347826086956,
+        "distinct_predictions_per_session": 2.1709239130434783,
+        "mean_degree_percentile_of_queries": 0.510306312493779
+      }
+    },
+    "oracle": {
+      "2": {
+        "newly_correct": 1340.0,
+        "broken": 13.0,
+        "net": 1327.0,
+        "changed": 1661.0,
+        "harm_rate": 0.007826610475617099,
+        "net_per_judgment": 1.8029891304347827,
+        "f1": 0.7725982545608725,
+        "ceiling_recovered": 0.9530583214793741,
+        "one_sided_fraction": 0.717391304347826,
+        "counterexamples_per_population": 0.2826086956521739,
+        "distinct_components_per_session": 1.0190217391304348,
+        "distinct_predictions_per_session": 1.5896739130434783,
+        "mean_degree_percentile_of_queries": 0.5119297453447649
+      },
+      "3": {
+        "newly_correct": 1384.0,
+        "broken": 11.0,
+        "net": 1373.0,
+        "changed": 1632.0,
+        "harm_rate": 0.006740196078431373,
+        "net_per_judgment": 1.243659420289855,
+        "f1": 0.7731400237907358,
+        "ceiling_recovered": 0.984352773826458,
+        "one_sided_fraction": 0.6413043478260869,
+        "counterexamples_per_population": 0.5978260869565217,
+        "distinct_components_per_session": 1.0326086956521738,
+        "distinct_predictions_per_session": 1.815217391304348,
+        "mean_degree_percentile_of_queries": 0.5176500154914315
+      },
+      "5": {
+        "newly_correct": 1396.0,
+        "broken": 7.0,
+        "net": 1389.0,
+        "changed": 1518.0,
+        "harm_rate": 0.00461133069828722,
+        "net_per_judgment": 0.7548913043478261,
+        "f1": 0.7733284652619925,
+        "ceiling_recovered": 0.9928876244665719,
+        "one_sided_fraction": 0.5760869565217391,
+        "counterexamples_per_population": 1.3668478260869565,
+        "distinct_components_per_session": 1.0570652173913044,
+        "distinct_predictions_per_session": 2.1440217391304346,
+        "mean_degree_percentile_of_queries": 0.5202560562066156
+      }
+    }
+  },
+  "strata": {
+    "hash_order": {
+      "homogeneous": {
+        "2": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 778,
+          "broken": 0,
+          "net": 778,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9317365269461078
+        },
+        "3": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 797,
+          "broken": 0,
+          "net": 797,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9544910179640719
+        },
+        "5": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 815,
+          "broken": 0,
+          "net": 815,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9760479041916168
+        }
+      },
+      "heterogeneous": {
+        "2": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 362,
+          "broken": 30,
+          "net": 332,
+          "harm_rate": 0.07228915662650602,
+          "ceiling_recovered": 0.6339754816112084
+        },
+        "3": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 342,
+          "broken": 15,
+          "net": 327,
+          "harm_rate": 0.040983606557377046,
+          "ceiling_recovered": 0.5989492119089317
+        },
+        "5": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 353,
+          "broken": 10,
+          "net": 343,
+          "harm_rate": 0.02710027100271003,
+          "ceiling_recovered": 0.6182136602451839
+        }
+      }
+    },
+    "teach_next": {
+      "homogeneous": {
+        "2": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 791,
+          "broken": 0,
+          "net": 791,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9473053892215569
+        },
+        "3": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 809,
+          "broken": 0,
+          "net": 809,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9688622754491018
+        },
+        "5": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 809,
+          "broken": 0,
+          "net": 809,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9688622754491018
+        }
+      },
+      "heterogeneous": {
+        "2": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 363,
+          "broken": 30,
+          "net": 333,
+          "harm_rate": 0.07246376811594203,
+          "ceiling_recovered": 0.6357267950963222
+        },
+        "3": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 348,
+          "broken": 19,
+          "net": 329,
+          "harm_rate": 0.05,
+          "ceiling_recovered": 0.6094570928196147
+        },
+        "5": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 369,
+          "broken": 12,
+          "net": 357,
+          "harm_rate": 0.030690537084398978,
+          "ceiling_recovered": 0.6462346760070052
+        }
+      }
+    },
+    "uncertainty_only": {
+      "homogeneous": {
+        "2": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 801,
+          "broken": 0,
+          "net": 801,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9592814371257485
+        },
+        "3": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 811,
+          "broken": 0,
+          "net": 811,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9712574850299401
+        },
+        "5": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 818,
+          "broken": 0,
+          "net": 818,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9796407185628743
+        }
+      },
+      "heterogeneous": {
+        "2": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 256,
+          "broken": 31,
+          "net": 225,
+          "harm_rate": 0.09117647058823529,
+          "ceiling_recovered": 0.44833625218914186
+        },
+        "3": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 263,
+          "broken": 8,
+          "net": 255,
+          "harm_rate": 0.028469750889679714,
+          "ceiling_recovered": 0.46059544658493873
+        },
+        "5": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 313,
+          "broken": 8,
+          "net": 305,
+          "harm_rate": 0.02416918429003021,
+          "ceiling_recovered": 0.5481611208406305
+        }
+      }
+    },
+    "maxherding": {
+      "homogeneous": {
+        "2": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 780,
+          "broken": 0,
+          "net": 780,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9341317365269461
+        },
+        "3": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 791,
+          "broken": 0,
+          "net": 791,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9473053892215569
+        },
+        "5": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 815,
+          "broken": 0,
+          "net": 815,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9760479041916168
+        }
+      },
+      "heterogeneous": {
+        "2": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 371,
+          "broken": 34,
+          "net": 337,
+          "harm_rate": 0.0787037037037037,
+          "ceiling_recovered": 0.649737302977233
+        },
+        "3": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 359,
+          "broken": 11,
+          "net": 348,
+          "harm_rate": 0.02894736842105263,
+          "ceiling_recovered": 0.6287215411558669
+        },
+        "5": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 344,
+          "broken": 11,
+          "net": 333,
+          "harm_rate": 0.030470914127423823,
+          "ceiling_recovered": 0.6024518388791593
+        }
+      }
+    },
+    "uherding": {
+      "homogeneous": {
+        "2": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 780,
+          "broken": 0,
+          "net": 780,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9341317365269461
+        },
+        "3": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 791,
+          "broken": 0,
+          "net": 791,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9473053892215569
+        },
+        "5": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 815,
+          "broken": 0,
+          "net": 815,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9760479041916168
+        }
+      },
+      "heterogeneous": {
+        "2": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 371,
+          "broken": 34,
+          "net": 337,
+          "harm_rate": 0.0787037037037037,
+          "ceiling_recovered": 0.649737302977233
+        },
+        "3": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 359,
+          "broken": 11,
+          "net": 348,
+          "harm_rate": 0.02894736842105263,
+          "ceiling_recovered": 0.6287215411558669
+        },
+        "5": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 344,
+          "broken": 11,
+          "net": 333,
+          "harm_rate": 0.030470914127423823,
+          "ceiling_recovered": 0.6024518388791593
+        }
+      }
+    },
+    "oracle": {
+      "homogeneous": {
+        "2": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 817,
+          "broken": 0,
+          "net": 817,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9784431137724551
+        },
+        "3": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 828,
+          "broken": 0,
+          "net": 828,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9916167664670659
+        },
+        "5": {
+          "populations": 175,
+          "recoverable": 835,
+          "newly_correct": 831,
+          "broken": 0,
+          "net": 831,
+          "harm_rate": 0.0,
+          "ceiling_recovered": 0.9952095808383233
+        }
+      },
+      "heterogeneous": {
+        "2": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 523,
+          "broken": 13,
+          "net": 510,
+          "harm_rate": 0.015402843601895734,
+          "ceiling_recovered": 0.9159369527145359
+        },
+        "3": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 556,
+          "broken": 11,
+          "net": 545,
+          "harm_rate": 0.013681592039800995,
+          "ceiling_recovered": 0.9737302977232924
+        },
+        "5": {
+          "populations": 193,
+          "recoverable": 571,
+          "newly_correct": 565,
+          "broken": 7,
+          "net": 558,
+          "harm_rate": 0.010189228529839884,
+          "ceiling_recovered": 0.989492119089317
+        }
+      }
+    }
+  }
+}

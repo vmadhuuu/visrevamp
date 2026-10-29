@@ -1,0 +1,11 @@
+# Steps 2 and 3 only. Install into a clean venv beside this file:
+#   python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt
+#
+# Step 1 does NOT use this environment -- it runs in the project's backend venv, because it
+# rebuilds the population graphs with VisRevamp's own graph construction code.
+#
+# The backend venv now installs torch too (the live workspace runs the checkpoint; decision 148).
+numpy>=2
+scipy>=1.14
+torch>=2.3
+pyarrow>=15

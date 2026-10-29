@@ -1,0 +1,5571 @@
+{
+  "n_development": 555,
+  "stats": {
+    "residual_total": 4016,
+    "populations_with_a_secondary_mode": 248,
+    "populations_with_two_or_more_modes": 148,
+    "residual_nil_or_unfixable": 489
+  },
+  "ceiling_one_mode": 1104,
+  "ceiling_two_modes": 1633,
+  "f1_one_mode": 0.7699718515552311,
+  "f1_two_modes": 0.7762021976986585,
+  "baseline_f1": 0.7569693900385127,
+  "residual_fixable_cells": 3527,
+  "candidate_covered": 3500,
+  "recall_at_8": 0.04593138644740573,
+  "ranker_top1": 0.010490501842925999,
+  "ranker_top3": 0.021831584916359514,
+  "per_population": {
+    "united states": {
+      "size": 561,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q30",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "conservative": {
+      "size": 376,
+      "residual": 47,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 46,
+      "top2_mode_cells": 47,
+      "top1_uri": "http://www.wikidata.org/entity/Q2597606",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "liberal": {
+      "size": 322,
+      "residual": 84,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 55,
+      "top2_mode_cells": 70,
+      "top1_uri": "http://www.wikidata.org/entity/Q1631384",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "2010": {
+      "size": 305,
+      "residual": 138,
+      "distinct_secondary_modes": 26,
+      "top1_mode_cells": 20,
+      "top2_mode_cells": 40,
+      "top1_uri": "http://www.wikidata.org/entity/Q215622",
+      "n_gold_entities": 29,
+      "heterogeneous": true
+    },
+    "2015": {
+      "size": 291,
+      "residual": 141,
+      "distinct_secondary_modes": 31,
+      "top1_mode_cells": 20,
+      "top2_mode_cells": 39,
+      "top1_uri": "http://www.wikidata.org/entity/Q28145105",
+      "n_gold_entities": 36,
+      "heterogeneous": true
+    },
+    "labour": {
+      "size": 209,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "2017": {
+      "size": 176,
+      "residual": 133,
+      "distinct_secondary_modes": 35,
+      "top1_mode_cells": 21,
+      "top2_mode_cells": 36,
+      "top1_uri": "http://www.wikidata.org/entity/Q19971930",
+      "n_gold_entities": 38,
+      "heterogeneous": true
+    },
+    "athletics": {
+      "size": 169,
+      "residual": 156,
+      "distinct_secondary_modes": 8,
+      "top1_mode_cells": 31,
+      "top2_mode_cells": 39,
+      "top1_uri": "http://www.wikidata.org/entity/Q1290300",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "labor": {
+      "size": 167,
+      "residual": 95,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 39,
+      "top2_mode_cells": 77,
+      "top1_uri": "http://www.wikidata.org/entity/Q25210911",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2019": {
+      "size": 156,
+      "residual": 121,
+      "distinct_secondary_modes": 36,
+      "top1_mode_cells": 15,
+      "top2_mode_cells": 25,
+      "top1_uri": "http://www.wikidata.org/entity/Q63862897",
+      "n_gold_entities": 40,
+      "heterogeneous": true
+    },
+    "2016": {
+      "size": 146,
+      "residual": 139,
+      "distinct_secondary_modes": 35,
+      "top1_mode_cells": 19,
+      "top2_mode_cells": 38,
+      "top1_uri": "http://www.wikidata.org/entity/Q20160393",
+      "n_gold_entities": 37,
+      "heterogeneous": true
+    },
+    "2005": {
+      "size": 139,
+      "residual": 78,
+      "distinct_secondary_modes": 21,
+      "top1_mode_cells": 12,
+      "top2_mode_cells": 24,
+      "top1_uri": "http://www.wikidata.org/entity/Q16834041",
+      "n_gold_entities": 22,
+      "heterogeneous": true
+    },
+    "2018": {
+      "size": 131,
+      "residual": 119,
+      "distinct_secondary_modes": 35,
+      "top1_mode_cells": 18,
+      "top2_mode_cells": 32,
+      "top1_uri": "http://www.wikidata.org/entity/Q43379479",
+      "n_gold_entities": 40,
+      "heterogeneous": true
+    },
+    "nbc": {
+      "size": 127,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "2012": {
+      "size": 125,
+      "residual": 123,
+      "distinct_secondary_modes": 31,
+      "top1_mode_cells": 27,
+      "top2_mode_cells": 47,
+      "top1_uri": "http://www.wikidata.org/entity/Q194869",
+      "n_gold_entities": 33,
+      "heterogeneous": true
+    },
+    "fuj": {
+      "size": 116,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q171399",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "list": {
+      "size": 116,
+      "residual": 62,
+      "distinct_secondary_modes": 24,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q1860932",
+      "n_gold_entities": 26,
+      "heterogeneous": true
+    },
+    "2011": {
+      "size": 115,
+      "residual": 113,
+      "distinct_secondary_modes": 24,
+      "top1_mode_cells": 21,
+      "top2_mode_cells": 41,
+      "top1_uri": "http://www.wikidata.org/entity/Q194876",
+      "n_gold_entities": 25,
+      "heterogeneous": true
+    },
+    "cbs": {
+      "size": 112,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q43380",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "2014": {
+      "size": 110,
+      "residual": 102,
+      "distinct_secondary_modes": 32,
+      "top1_mode_cells": 18,
+      "top2_mode_cells": 34,
+      "top1_uri": "http://www.wikidata.org/entity/Q4402196",
+      "n_gold_entities": 34,
+      "heterogeneous": true
+    },
+    "france": {
+      "size": 109,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "2001": {
+      "size": 101,
+      "residual": 69,
+      "distinct_secondary_modes": 25,
+      "top1_mode_cells": 12,
+      "top2_mode_cells": 22,
+      "top1_uri": "http://www.wikidata.org/entity/Q1527892",
+      "n_gold_entities": 27,
+      "heterogeneous": true
+    },
+    "ford": {
+      "size": 101,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7145583",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "q1": {
+      "size": 99,
+      "residual": 98,
+      "distinct_secondary_modes": 19,
+      "top1_mode_cells": 7,
+      "top2_mode_cells": 13,
+      "top1_uri": "http://www.wikidata.org/entity/Q43148977",
+      "n_gold_entities": 19,
+      "heterogeneous": true
+    },
+    "fuji international speedway": {
+      "size": 96,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "2004": {
+      "size": 86,
+      "residual": 81,
+      "distinct_secondary_modes": 24,
+      "top1_mode_cells": 12,
+      "top2_mode_cells": 23,
+      "top1_uri": "http://www.wikidata.org/entity/Q771761",
+      "n_gold_entities": 26,
+      "heterogeneous": true
+    },
+    "hbo": {
+      "size": 85,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "netherlands": {
+      "size": 81,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q29999",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "1992": {
+      "size": 80,
+      "residual": 71,
+      "distinct_secondary_modes": 19,
+      "top1_mode_cells": 20,
+      "top2_mode_cells": 37,
+      "top1_uri": "http://www.wikidata.org/entity/Q1661118",
+      "n_gold_entities": 21,
+      "heterogeneous": true
+    },
+    "2009": {
+      "size": 80,
+      "residual": 76,
+      "distinct_secondary_modes": 24,
+      "top1_mode_cells": 19,
+      "top2_mode_cells": 29,
+      "top1_uri": "http://www.wikidata.org/entity/Q194914",
+      "n_gold_entities": 26,
+      "heterogeneous": true
+    },
+    "2003": {
+      "size": 71,
+      "residual": 65,
+      "distinct_secondary_modes": 16,
+      "top1_mode_cells": 11,
+      "top2_mode_cells": 21,
+      "top1_uri": "http://www.wikidata.org/entity/Q1543455",
+      "n_gold_entities": 20,
+      "heterogeneous": true
+    },
+    "seb": {
+      "size": 69,
+      "residual": 68,
+      "distinct_secondary_modes": 10,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 16,
+      "top1_uri": "http://www.wikidata.org/entity/Q21161999",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "rpi": {
+      "size": 68,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7314655",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1996": {
+      "size": 67,
+      "residual": 64,
+      "distinct_secondary_modes": 23,
+      "top1_mode_cells": 20,
+      "top2_mode_cells": 25,
+      "top1_uri": "http://www.wikidata.org/entity/Q1661120",
+      "n_gold_entities": 24,
+      "heterogeneous": true
+    },
+    "j2 league": {
+      "size": 65,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q1140581",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "2007": {
+      "size": 64,
+      "residual": 57,
+      "distinct_secondary_modes": 20,
+      "top1_mode_cells": 11,
+      "top2_mode_cells": 21,
+      "top1_uri": "http://www.wikidata.org/entity/Q2709476",
+      "n_gold_entities": 22,
+      "heterogeneous": true
+    },
+    "2020": {
+      "size": 64,
+      "residual": 58,
+      "distinct_secondary_modes": 29,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 13,
+      "top1_uri": "http://www.wikidata.org/entity/Q66107561",
+      "n_gold_entities": 32,
+      "heterogeneous": true
+    },
+    "chevrolet": {
+      "size": 60,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "por": {
+      "size": 60,
+      "residual": 56,
+      "distinct_secondary_modes": 12,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q5594973",
+      "n_gold_entities": 16,
+      "heterogeneous": true
+    },
+    "fra": {
+      "size": 59,
+      "residual": 56,
+      "distinct_secondary_modes": 19,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q18156370",
+      "n_gold_entities": 22,
+      "heterogeneous": true
+    },
+    "hoc": {
+      "size": 59,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q152408",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1994": {
+      "size": 57,
+      "residual": 48,
+      "distinct_secondary_modes": 13,
+      "top1_mode_cells": 20,
+      "top2_mode_cells": 25,
+      "top1_uri": "http://www.wikidata.org/entity/Q568389",
+      "n_gold_entities": 17,
+      "heterogeneous": true
+    },
+    "day": {
+      "size": 55,
+      "residual": 54,
+      "distinct_secondary_modes": 10,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 14,
+      "top1_uri": "http://www.wikidata.org/entity/Q102413560",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "rep": {
+      "size": 53,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q7314655",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "q3": {
+      "size": 52,
+      "residual": 51,
+      "distinct_secondary_modes": 19,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q3612038",
+      "n_gold_entities": 19,
+      "heterogeneous": true
+    },
+    "george w. bush": {
+      "size": 51,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q207",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "progressive conservative": {
+      "size": 49,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "new zealand": {
+      "size": 48,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "2021": {
+      "size": 47,
+      "residual": 44,
+      "distinct_secondary_modes": 24,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 12,
+      "top1_uri": "http://www.wikidata.org/entity/Q102203564",
+      "n_gold_entities": 28,
+      "heterogeneous": true
+    },
+    "las vegas": {
+      "size": 47,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q23768",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "wgl": {
+      "size": 47,
+      "residual": 39,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 16,
+      "top1_uri": "http://www.wikidata.org/entity/Q64361126",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "1990": {
+      "size": 44,
+      "residual": 42,
+      "distinct_secondary_modes": 8,
+      "top1_mode_cells": 20,
+      "top2_mode_cells": 25,
+      "top1_uri": "http://www.wikidata.org/entity/Q1661115",
+      "n_gold_entities": 9,
+      "heterogeneous": true
+    },
+    "2022": {
+      "size": 42,
+      "residual": 33,
+      "distinct_secondary_modes": 21,
+      "top1_mode_cells": 6,
+      "top2_mode_cells": 10,
+      "top1_uri": "http://www.wikidata.org/entity/Q108179371",
+      "n_gold_entities": 25,
+      "heterogeneous": true
+    },
+    "m. s. viswanathan": {
+      "size": 42,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "con": {
+      "size": 41,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "greece": {
+      "size": 41,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ireland": {
+      "size": 41,
+      "residual": 11,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 11,
+      "top2_mode_cells": 11,
+      "top1_uri": "http://www.wikidata.org/entity/Q22890",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "mpd": {
+      "size": 40,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "nacionalista": {
+      "size": 39,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bill clinton": {
+      "size": 38,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "lpc": {
+      "size": 37,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "olympiacos": {
+      "size": 37,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q19628",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "aus": {
+      "size": 36,
+      "residual": 31,
+      "distinct_secondary_modes": 20,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q15069",
+      "n_gold_entities": 24,
+      "heterogeneous": true
+    },
+    "cycling": {
+      "size": 36,
+      "residual": 12,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "canadian liberals": {
+      "size": 35,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q138345",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "chicago": {
+      "size": 35,
+      "residual": 9,
+      "distinct_secondary_modes": 9,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q4515831",
+      "n_gold_entities": 12,
+      "heterogeneous": true
+    },
+    "1987": {
+      "size": 34,
+      "residual": 24,
+      "distinct_secondary_modes": 9,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q4583937",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "nor": {
+      "size": 34,
+      "residual": 9,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 7,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q702903",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "poland": {
+      "size": 34,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q211274",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "1976": {
+      "size": 32,
+      "residual": 28,
+      "distinct_secondary_modes": 12,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 9,
+      "top1_uri": "http://www.wikidata.org/entity/Q73742",
+      "n_gold_entities": 13,
+      "heterogeneous": true
+    },
+    "austria": {
+      "size": 32,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "independent": {
+      "size": 32,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q327591",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "mos": {
+      "size": 32,
+      "residual": 30,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 16,
+      "top1_uri": "http://www.wikidata.org/entity/Q24882670",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1972": {
+      "size": 31,
+      "residual": 28,
+      "distinct_secondary_modes": 10,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 10,
+      "top1_uri": "http://www.wikidata.org/entity/Q3873106",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "brewarrina shire": {
+      "size": 29,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "fx": {
+      "size": 29,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "grits": {
+      "size": 28,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "new york": {
+      "size": 28,
+      "residual": 16,
+      "distinct_secondary_modes": 16,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q18148730",
+      "n_gold_entities": 19,
+      "heterogeneous": true
+    },
+    "toronto": {
+      "size": 28,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "villanova": {
+      "size": 28,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7930886",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1984": {
+      "size": 27,
+      "residual": 23,
+      "distinct_secondary_modes": 10,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q4581895",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "brh 2": {
+      "size": 27,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "can": {
+      "size": 27,
+      "residual": 19,
+      "distinct_secondary_modes": 11,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q65686",
+      "n_gold_entities": 16,
+      "heterogeneous": true
+    },
+    "patriotic front": {
+      "size": 27,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "alliance party of northern ireland": {
+      "size": 26,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "south antrim": {
+      "size": 26,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1970": {
+      "size": 25,
+      "residual": 17,
+      "distinct_secondary_modes": 6,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 7,
+      "top1_uri": "http://www.wikidata.org/entity/Q2303715",
+      "n_gold_entities": 9,
+      "heterogeneous": true
+    },
+    "gabonese democratic bloc": {
+      "size": 25,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1980": {
+      "size": 24,
+      "residual": 22,
+      "distinct_secondary_modes": 9,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q699716",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "bra": {
+      "size": 24,
+      "residual": 23,
+      "distinct_secondary_modes": 15,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q173835",
+      "n_gold_entities": 17,
+      "heterogeneous": true
+    },
+    "esp": {
+      "size": 24,
+      "residual": 20,
+      "distinct_secondary_modes": 17,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q593732",
+      "n_gold_entities": 22,
+      "heterogeneous": true
+    },
+    "ftc": {
+      "size": 24,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sac 1": {
+      "size": 24,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1974": {
+      "size": 23,
+      "residual": 19,
+      "distinct_secondary_modes": 6,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 9,
+      "top1_uri": "http://www.wikidata.org/entity/Q3873109",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "armagh": {
+      "size": 23,
+      "residual": 16,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 14,
+      "top2_mode_cells": 15,
+      "top1_uri": "http://www.wikidata.org/entity/Q4792576",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "londonderry": {
+      "size": 23,
+      "residual": 5,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q15242679",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "sg": {
+      "size": 23,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1961": {
+      "size": 22,
+      "residual": 21,
+      "distinct_secondary_modes": 7,
+      "top1_mode_cells": 9,
+      "top2_mode_cells": 13,
+      "top1_uri": "http://www.wikidata.org/entity/Q4570474",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "autodromo internacional ayrton senna": {
+      "size": 22,
+      "residual": 9,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 9,
+      "top2_mode_cells": 9,
+      "top1_uri": "http://www.wikidata.org/entity/Q789407",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "campbell": {
+      "size": 22,
+      "residual": 8,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 7,
+      "top1_uri": "http://www.wikidata.org/entity/Q1680124",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "north antrim": {
+      "size": 22,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "boston": {
+      "size": 21,
+      "residual": 6,
+      "distinct_secondary_modes": 6,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q4629121",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "fk lov\u0107en": {
+      "size": 21,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sil 1": {
+      "size": 21,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q171402",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "south down": {
+      "size": 21,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ventforet kofu": {
+      "size": 21,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q1061696",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "abraham edwards": {
+      "size": 20,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "belfast east": {
+      "size": 20,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "christmas in washington": {
+      "size": 20,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ctb": {
+      "size": 20,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q537078",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "quebec liberal party": {
+      "size": 20,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "victoria": {
+      "size": 20,
+      "residual": 10,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 7,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q4825202",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "american": {
+      "size": 19,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "belfast north": {
+      "size": 19,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "belfast south": {
+      "size": 19,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "benn": {
+      "size": 19,
+      "residual": 8,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q262742",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "center": {
+      "size": 19,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "fargo": {
+      "size": 19,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q21096926",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "osc 1": {
+      "size": 19,
+      "residual": 8,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q836417",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "pakistan": {
+      "size": 19,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "s\u00e3o paulo": {
+      "size": 19,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q38568",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "thr 1": {
+      "size": 19,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q2465788",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1969": {
+      "size": 18,
+      "residual": 15,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q221467",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "brussels": {
+      "size": 18,
+      "residual": 5,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q240",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "charles larned": {
+      "size": 18,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "country": {
+      "size": 18,
+      "residual": 17,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 11,
+      "top2_mode_cells": 17,
+      "top1_uri": "http://www.wikidata.org/entity/Q55624786",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "hbo family": {
+      "size": 18,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q23633",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "jacksonville jaguars": {
+      "size": 18,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "mdo": {
+      "size": 18,
+      "residual": 10,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 6,
+      "top2_mode_cells": 9,
+      "top1_uri": "http://www.wikidata.org/entity/Q106010590",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "mid ulster": {
+      "size": 18,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "osc 2": {
+      "size": 18,
+      "residual": 8,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q836417",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "thr 2": {
+      "size": 18,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1960": {
+      "size": 17,
+      "residual": 13,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 8,
+      "top1_uri": "http://www.wikidata.org/entity/Q3873096",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "2015-16": {
+      "size": 17,
+      "residual": 6,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q18124957",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "2017-18": {
+      "size": 17,
+      "residual": 8,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q28128447",
+      "n_gold_entities": 12,
+      "heterogeneous": true
+    },
+    "2018-19": {
+      "size": 17,
+      "residual": 12,
+      "distinct_secondary_modes": 7,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q52122987",
+      "n_gold_entities": 12,
+      "heterogeneous": true
+    },
+    "colombia": {
+      "size": 17,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q657461",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "georgia": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "indian national congress (i)": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "indianapolis": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "lewis cass": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "lincoln": {
+      "size": 17,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q1077604",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "min": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "new south wales": {
+      "size": 17,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q3224",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "oul 2": {
+      "size": 17,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q997133",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "overlord": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "progresista": {
+      "size": 17,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "st. louis": {
+      "size": 17,
+      "residual": 11,
+      "distinct_secondary_modes": 11,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q4416320",
+      "n_gold_entities": 13,
+      "heterogeneous": true
+    },
+    "2013-14": {
+      "size": 16,
+      "residual": 8,
+      "distinct_secondary_modes": 7,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q15079329",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "c700 ff": {
+      "size": 16,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "consolidation": {
+      "size": 16,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "don 2": {
+      "size": 16,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q173202",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "fermanagh and south tyrone": {
+      "size": 16,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q751637",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "julianne moore": {
+      "size": 16,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "konno": {
+      "size": 16,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "lex luthor": {
+      "size": 16,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "minnesota": {
+      "size": 16,
+      "residual": 14,
+      "distinct_secondary_modes": 10,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q6868280",
+      "n_gold_entities": 12,
+      "heterogeneous": true
+    },
+    "wa liberals": {
+      "size": 16,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1951": {
+      "size": 15,
+      "residual": 10,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q917184",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1965": {
+      "size": 15,
+      "residual": 10,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q785587",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "3rd": {
+      "size": 15,
+      "residual": 4,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q96404861",
+      "n_gold_entities": 15,
+      "heterogeneous": true
+    },
+    "90": {
+      "size": 15,
+      "residual": 11,
+      "distinct_secondary_modes": 9,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q20049220",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "abe": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "autodromo internacional nelson piquet": {
+      "size": 15,
+      "residual": 10,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 10,
+      "top2_mode_cells": 10,
+      "top1_uri": "http://www.wikidata.org/entity/Q171437",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "carson": {
+      "size": 15,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q6225324",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "cunningham": {
+      "size": 15,
+      "residual": 14,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 8,
+      "top2_mode_cells": 11,
+      "top1_uri": "http://www.wikidata.org/entity/Q13529889",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "davies": {
+      "size": 15,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q296866",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "donington park circuit": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "fk bokelj": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "fujiharu": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hope": {
+      "size": 15,
+      "residual": 5,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q6239787",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "itv": {
+      "size": 15,
+      "residual": 4,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q674608",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "johnson": {
+      "size": 15,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q6241920",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "jpn": {
+      "size": 15,
+      "residual": 14,
+      "distinct_secondary_modes": 13,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q61366467",
+      "n_gold_entities": 15,
+      "heterogeneous": true
+    },
+    "left wing": {
+      "size": 15,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q2827965",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "lim": {
+      "size": 15,
+      "residual": 14,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 6,
+      "top2_mode_cells": 9,
+      "top1_uri": "http://www.wikidata.org/entity/Q64363135",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "ny": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "prague, czechoslovakia": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "roe": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "temple": {
+      "size": 15,
+      "residual": 10,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 7,
+      "top2_mode_cells": 10,
+      "top1_uri": "http://www.wikidata.org/entity/Q7698630",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "victorian labor": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "walton": {
+      "size": 15,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "women's 63 kg": {
+      "size": 15,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q26212177",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "canberra": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "detroit": {
+      "size": 14,
+      "residual": 5,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q16240365",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "goi 1": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "greenwood": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "heerenveen": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hunt": {
+      "size": 14,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q691064",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "maldives": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "paulton": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "saint joseph's": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "san diego": {
+      "size": 14,
+      "residual": 3,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q4407251",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "tasmania": {
+      "size": 14,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q34366",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "the u.s. of america": {
+      "size": 14,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "vel": {
+      "size": 14,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7919310",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "wilson": {
+      "size": 14,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q75838676",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "2011-12": {
+      "size": 13,
+      "residual": 5,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q2576802",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "3rd queens": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "c700": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "comedy central": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "eye network": {
+      "size": 13,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q43380",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "goaltender": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "istanbul": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "jonathan kearsley": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "munster": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "nor 1": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "nor 2": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "n\u00fcr 2": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "oschersleben (bode)": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "seattle": {
+      "size": 13,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q4421280",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "shooting": {
+      "size": 13,
+      "residual": 12,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q2106421",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "victoria australian rules football": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "vienna": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "women's +75 kg": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "women's 48 kg": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "wood": {
+      "size": 13,
+      "residual": 7,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 6,
+      "top2_mode_cells": 7,
+      "top1_uri": "http://www.wikidata.org/entity/Q20648325",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "yonekura": {
+      "size": 13,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1916": {
+      "size": 12,
+      "residual": 8,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q699318",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "2001-02": {
+      "size": 12,
+      "residual": 7,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q602610",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "2009-10": {
+      "size": 12,
+      "residual": 6,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q1139038",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "29 march 1901": {
+      "size": 12,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q3586876",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "75": {
+      "size": 12,
+      "residual": 11,
+      "distinct_secondary_modes": 8,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q11886430",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "bush": {
+      "size": 12,
+      "residual": 5,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q23505",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "clark": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "copenhagen": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "elliott": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "evans": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "green hell": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "marrit leenstra": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "mette mestad": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "newark": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "rio": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "round": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "samuel": {
+      "size": 12,
+      "residual": 9,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 9,
+      "top2_mode_cells": 9,
+      "top1_uri": "http://www.wikidata.org/entity/Q6274320",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "sci-fi": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "smallville": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "tur": {
+      "size": 12,
+      "residual": 11,
+      "distinct_secondary_modes": 11,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q172910",
+      "n_gold_entities": 12,
+      "heterogeneous": true
+    },
+    "washington": {
+      "size": 12,
+      "residual": 3,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q21189863",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "west": {
+      "size": 12,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7839483",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "winterton": {
+      "size": 12,
+      "residual": 4,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q337577",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "women's 53 kg": {
+      "size": 12,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1948": {
+      "size": 11,
+      "residual": 9,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q568973",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1953": {
+      "size": 11,
+      "residual": 9,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q3873089",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2002-03": {
+      "size": 11,
+      "residual": 8,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q1719226",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2003-04": {
+      "size": 11,
+      "residual": 4,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q1493819",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2005-06": {
+      "size": 11,
+      "residual": 4,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q687056",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "a1-ring": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "abraham lincoln": {
+      "size": 11,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q91",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "bayley": {
+      "size": 11,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q7787485",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "bhr": {
+      "size": 11,
+      "residual": 7,
+      "distinct_secondary_modes": 7,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q60853049",
+      "n_gold_entities": 11,
+      "heterogeneous": true
+    },
+    "bristol": {
+      "size": 11,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q2043392",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "la salle": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "m. healy": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "matt damon": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "north carolina": {
+      "size": 11,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q19866708",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "o'brien": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "oakland": {
+      "size": 11,
+      "residual": 6,
+      "distinct_secondary_modes": 6,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q3468299",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "pittsburgh": {
+      "size": 11,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q7199341",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "r&d sport": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "right wing": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "robinson": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "ryan gosling": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "scz": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "south australia australian rules football": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "spl": {
+      "size": 11,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q171566",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "stephen fry": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ward": {
+      "size": 11,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q263589",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "wii": {
+      "size": 11,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1957": {
+      "size": 10,
+      "residual": 9,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q3873093",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "1996-97": {
+      "size": 10,
+      "residual": 8,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q2059934",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2020-21": {
+      "size": 10,
+      "residual": 6,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q95491680",
+      "n_gold_entities": 9,
+      "heterogeneous": true
+    },
+    "67.5": {
+      "size": 10,
+      "residual": 9,
+      "distinct_secondary_modes": 9,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q24230984",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "black rock": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bubba sparxxx": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "campbell-bannerman": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "channel 4": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "cold blooded": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "governors'": {
+      "size": 10,
+      "residual": 9,
+      "distinct_secondary_modes": 9,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q4626466",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "hammond": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "james": {
+      "size": 10,
+      "residual": 4,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q727347",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "jessel": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "jurong grc": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "liberal party of western australia": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "osaka": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "pfl": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "prohibition": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sherlock holmes": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "smr": {
+      "size": 10,
+      "residual": 8,
+      "distinct_secondary_modes": 8,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q385403",
+      "n_gold_entities": 10,
+      "heterogeneous": true
+    },
+    "syndicated": {
+      "size": 10,
+      "residual": 4,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q1572845",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "the ring": {
+      "size": 10,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1908": {
+      "size": 9,
+      "residual": 8,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q72835",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1912": {
+      "size": 9,
+      "residual": 6,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q699289",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "1928": {
+      "size": 9,
+      "residual": 8,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q24189454",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1993-94": {
+      "size": 9,
+      "residual": 6,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q2787349",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2021-22": {
+      "size": 9,
+      "residual": 5,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q106624296",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "82.5": {
+      "size": 9,
+      "residual": 8,
+      "distinct_secondary_modes": 8,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q7979960",
+      "n_gold_entities": 9,
+      "heterogeneous": true
+    },
+    "arthur disney": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bangkok": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bolton": {
+      "size": 9,
+      "residual": 5,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q6282103",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "central": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "cgd": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "clonakilty": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "commissioner's": {
+      "size": 9,
+      "residual": 7,
+      "distinct_secondary_modes": 7,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q21971385",
+      "n_gold_entities": 9,
+      "heterogeneous": true
+    },
+    "cox": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "cur 2": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "duterte": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "hanover": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "haslam": {
+      "size": 9,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q6135695",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "konosuba: god's blessing on this wonderful world!": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "lon": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "macfarlane": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "men's long jump": {
+      "size": 9,
+      "residual": 8,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q4814534",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "mitchell": {
+      "size": 9,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q5355674",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "mtl": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "north dakota": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "o'hara": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "oh": {
+      "size": 9,
+      "residual": 5,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q166238",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "ottawa": {
+      "size": 9,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q3357756",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "reeves": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "reipas lahti": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "serdica": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "steinkjer": {
+      "size": 9,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7606901",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "the descendants": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "the republicans": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "thornton": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ut-01": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "w. o'brien": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "\u00e4": {
+      "size": 9,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1932": {
+      "size": 8,
+      "residual": 7,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q39056179",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1944": {
+      "size": 8,
+      "residual": 5,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q22097201",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "31 december 1906": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "amour": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "chn": {
+      "size": 8,
+      "residual": 5,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q172012",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "concannon": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "drama": {
+      "size": 8,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q25372",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "dunwoody": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "forman": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hifk": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ireen w\u00fcst": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "iwashita": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "leeds": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "luther": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "mex": {
+      "size": 8,
+      "residual": 6,
+      "distinct_secondary_modes": 6,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q61763756",
+      "n_gold_entities": 8,
+      "heterogeneous": true
+    },
+    "milwaukee": {
+      "size": 8,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q43082476",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "monaco": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "partington": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "pembroke": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "penn": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "perth": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "scz 1": {
+      "size": 8,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "wilkie": {
+      "size": 8,
+      "residual": 7,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 6,
+      "top2_mode_cells": 6,
+      "top1_uri": "http://www.wikidata.org/entity/Q4720365",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "1892": {
+      "size": 7,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q39046793",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "1920": {
+      "size": 7,
+      "residual": 6,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q699343",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "a. baldwin": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "adr": {
+      "size": 7,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q367389",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "autodromo internacional de cascavel": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bermingham": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bradley": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "cameroon": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "carlisle": {
+      "size": 7,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q6767006",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "civic coalition": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "coldrick": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "david o. russell": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "delhi": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "gamba osaka": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "gator bowl": {
+      "size": 7,
+      "residual": 6,
+      "distinct_secondary_modes": 6,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q28449508",
+      "n_gold_entities": 7,
+      "heterogeneous": true
+    },
+    "house of blues": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "jessop": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "john adams": {
+      "size": 7,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q1516431",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "john aikman": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "kim": {
+      "size": 7,
+      "residual": 5,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q486988",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "leinster": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "lou grant": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "mathew": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "michigan": {
+      "size": 7,
+      "residual": 5,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q4577484",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "minnesota vikings": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "penske-kranefuss racing": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "phil spector": {
+      "size": 7,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7182429",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "ralph fiennes": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "rbp": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "robert williams": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "shankar-ganesh": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sidebottom": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "stanford": {
+      "size": 7,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q4587107",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "stanley stephen awbery": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "stephen frears": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "tm": {
+      "size": 7,
+      "residual": 4,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q4612071",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "trr": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "uruguay": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "usborne": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "wisconsin": {
+      "size": 7,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q8027121",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "\u00e5": {
+      "size": 7,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1880": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q699120",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "1888": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q39046784",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "1911-12": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q2055916",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "1937": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q24189416",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "1955-56": {
+      "size": 6,
+      "residual": 4,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q1061605",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "1961-62": {
+      "size": 6,
+      "residual": 4,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q2277447",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1965-66": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q1141866",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1983-84": {
+      "size": 6,
+      "residual": 4,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q3737014",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1985-86": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q1658248",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1987-88": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q104880211",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1988-89": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q104880186",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1989-90": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q2787368",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "1991-92": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q104879845",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "2000 by-election": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7828464",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "31 december 1903": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 5,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q4825005",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "a. c. tirulokchandar": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "albania": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "allsopp": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "almost famous": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "alton": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q1173562",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "baltimore": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q15911966",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "bentham": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "billy bob thornton": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "birdman or (the unexpected virtue of ignorance)": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "can't slow down": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "cas 2": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "coca-cola": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "cooke": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q5083322",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "dallas cowboys": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "drive": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "fearon": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "feh": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "first division": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "fk \u010delik": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q1389140",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "greater london": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "group g": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "henry jackson hunt": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "herbert colstoun gardner, 1st and last baron burghclere of walden": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "honda nsx concept-gt": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hooper": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q6239779",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "jack nicholson": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "kentucky": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q16971784",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "kodiak": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "lionel richie": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "madonna": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "meale": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "mozambique": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "msc": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "mtv": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "murphy": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 4,
+      "top2_mode_cells": 5,
+      "top1_uri": "http://www.wikidata.org/entity/Q6217850",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "nationals": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q6974821",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "oakland raiders": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q4577252",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "orange bowl": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 5,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q22024289",
+      "n_gold_entities": 6,
+      "heterogeneous": true
+    },
+    "pac": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q424174",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "patrick stewart": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "rea": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "reformed churches": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "rhodes": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "richmond": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q3431469",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "s. ross": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "scott": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "st georges hundred": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q17062772",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "stewart": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "stockholm, sweden": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sug": {
+      "size": 6,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q917398",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "taylor": {
+      "size": 6,
+      "residual": 5,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q19605132",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "terrebonne": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "the carol burnett show": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "toppserien": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "trois-rivi\u00e8res": {
+      "size": 6,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q3539917",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "troms\u00f8": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q26087",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "vane-tempest-stewart": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "vedha": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "williamson": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q7818070",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "winchester": {
+      "size": 6,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q774784",
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "\u00e7": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "\u00e9": {
+      "size": 6,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "+110": {
+      "size": 5,
+      "residual": 4,
+      "distinct_secondary_modes": 4,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q57928597",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1600 pennsylvania avenue": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "1844": {
+      "size": 5,
+      "residual": 3,
+      "distinct_secondary_modes": 3,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q15526731",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "1856": {
+      "size": 5,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q30643586",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "1953-54": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1967-68": {
+      "size": 5,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q106646245",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1970-71": {
+      "size": 5,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q2600851",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1972-73": {
+      "size": 5,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q2601135",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1976-77": {
+      "size": 5,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q524472",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "1981-82": {
+      "size": 5,
+      "residual": 3,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q104880952",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "5th": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q66771539",
+      "n_gold_entities": 5,
+      "heterogeneous": true
+    },
+    "adelaide": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "aka.onenote.com": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ali": {
+      "size": 5,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q76450672",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "ana bel\u00e9n": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "arcgis hub": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "b. ryan": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "bethesda": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "boyd-carpenter": {
+      "size": 5,
+      "residual": 4,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q4786226",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "braithwaite": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "browne": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "c70": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "chicago bears": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "china league two": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "croydon south": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "don 3": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "don davis": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "doxford": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "emma thompson": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "flash": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q180784",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "fletcher": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "flynn": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q104853196",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "ford sports daventry": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "gerben hellinga jr": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "german": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "gloucester": {
+      "size": 5,
+      "residual": 2,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q1080484",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "gray": {
+      "size": 5,
+      "residual": 4,
+      "distinct_secondary_modes": 2,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 4,
+      "top1_uri": "http://www.wikidata.org/entity/Q17180626",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "grigory leps": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hamlet": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 4,
+      "heterogeneous": true
+    },
+    "hard candy": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hochelaga": {
+      "size": 5,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q3138926",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "hollyoaks": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "honda nsx-gt": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hood": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "hughes": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "iua": {
+      "size": 5,
+      "residual": 2,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 2,
+      "top2_mode_cells": 2,
+      "top1_uri": "http://www.wikidata.org/entity/Q6071313",
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "jasper engines & transmissions": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "joliette": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "jon stewart": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "kenyon": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "kyrgyz premier league": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "link\u00f6ping hc": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q1422769",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "mabel madea simmons": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "marquette": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "martin": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "mellor": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "men's 400 metres hurdles": {
+      "size": 5,
+      "residual": 4,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q4814288",
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "new york giants": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "noah": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "norris": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "northumberland": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "obama": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "parker": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "pda": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "queensland australian rules football": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "raikes": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ray": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "republic of upper volta (-1984)": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "roche": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sally hodge": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "san francisco 49ers": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "san juan": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "sheehy-skeffington": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sir james duke, bt": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "stab\u00e6k": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "sunderland": {
+      "size": 5,
+      "residual": 3,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 3,
+      "top2_mode_cells": 3,
+      "top1_uri": "http://www.wikidata.org/entity/Q7639684",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "svein engen": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "the hague": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "ubisoft": {
+      "size": 5,
+      "residual": 1,
+      "distinct_secondary_modes": 1,
+      "top1_mode_cells": 1,
+      "top2_mode_cells": 1,
+      "top1_uri": "http://www.wikidata.org/entity/Q903621",
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    },
+    "van": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "volkswagen cc": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "waddy": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "worcester": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 3,
+      "heterogeneous": true
+    },
+    "wr": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 1,
+      "heterogeneous": false
+    },
+    "yitzhak peretz": {
+      "size": 5,
+      "residual": 0,
+      "distinct_secondary_modes": 0,
+      "top1_mode_cells": 0,
+      "top2_mode_cells": 0,
+      "top1_uri": null,
+      "n_gold_entities": 2,
+      "heterogeneous": true
+    }
+  }
+}

@@ -1,0 +1,183 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "definition": "Five runs on actual prepared Phase 2 populations, first/last canonical cases as fixed supporting/counterexample evidence; no gold or accuracy evaluation. Full mention boundary; no region cap. Core ranking/preview excludes source retrieval, graph preparation, DB, serialization, HTTP and UI. When no high-impact query exists, an unused inspectable case is used only to profile preview latency and is marked fallback.",
+  "populations": [
+    {
+      "mention": "12 years a slave",
+      "n": 13,
+      "graph_key": "ed21c116285a22ff2ced8eeecd23f1522f0d9374d54dd18897562877ca63462e",
+      "preparation_ms": {
+        "encoder_setup_ms": 655.7462080381811,
+        "representation_ms": 5.7290829718112946,
+        "graph_ms": 1.907791942358017,
+        "total_ms": 663.6644580867141
+      },
+      "samples": [
+        {
+          "query_ms": 1.1067080777138472,
+          "preview_ms": 5.040957941673696,
+          "supporting_inference_ms": 2.166166086681187,
+          "counterexample_inference_ms": 2.186125027947128,
+          "preview_case_id": "mammotab25:m25-5974f95bb6bd9cc466fe7485",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 1.0247089667245746,
+          "preview_ms": 4.997040960006416,
+          "supporting_inference_ms": 2.1832080092281103,
+          "counterexample_inference_ms": 2.161749987863004,
+          "preview_case_id": "mammotab25:m25-5974f95bb6bd9cc466fe7485",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 0.9025840554386377,
+          "preview_ms": 5.405833013355732,
+          "supporting_inference_ms": 2.371791983023286,
+          "counterexample_inference_ms": 2.3883749963715672,
+          "preview_case_id": "mammotab25:m25-5974f95bb6bd9cc466fe7485",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 1.052625011652708,
+          "preview_ms": 5.461999913677573,
+          "supporting_inference_ms": 2.5130410213023424,
+          "counterexample_inference_ms": 2.1922909654676914,
+          "preview_case_id": "mammotab25:m25-5974f95bb6bd9cc466fe7485",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 1.0546250268816948,
+          "preview_ms": 5.892417044378817,
+          "supporting_inference_ms": 2.552499994635582,
+          "counterexample_inference_ms": 2.5865830248221755,
+          "preview_case_id": "mammotab25:m25-5974f95bb6bd9cc466fe7485",
+          "preview_fallback": false
+        }
+      ],
+      "median": {
+        "query_ms": 1.052625011652708,
+        "preview_ms": 5.405833013355732,
+        "supporting_inference_ms": 2.371791983023286,
+        "counterexample_inference_ms": 2.1922909654676914
+      }
+    },
+    {
+      "mention": "labour",
+      "n": 209,
+      "graph_key": "da48a316eeb3e6df31fd4b27fc29b5f5c1f85ace8d7d1a7a725e38b901411a71",
+      "preparation_ms": {
+        "encoder_setup_ms": 0.08949998300522566,
+        "representation_ms": 12.319582980126143,
+        "graph_ms": 1.5278750797733665,
+        "total_ms": 13.998790993355215
+      },
+      "samples": [
+        {
+          "query_ms": 3.888125065714121,
+          "preview_ms": 30.15345800668001,
+          "supporting_inference_ms": 14.594374923035502,
+          "counterexample_inference_ms": 14.644750044681132,
+          "preview_case_id": "mammotab25:m25-17c2aac14202aeb2eb01d265",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 3.595332964323461,
+          "preview_ms": 29.02808296494186,
+          "supporting_inference_ms": 14.11283400375396,
+          "counterexample_inference_ms": 14.076916966587305,
+          "preview_case_id": "mammotab25:m25-17c2aac14202aeb2eb01d265",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 3.67816595826298,
+          "preview_ms": 29.3417910579592,
+          "supporting_inference_ms": 14.471499947831035,
+          "counterexample_inference_ms": 14.039875008165836,
+          "preview_case_id": "mammotab25:m25-17c2aac14202aeb2eb01d265",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 3.5965830320492387,
+          "preview_ms": 29.109167051501572,
+          "supporting_inference_ms": 14.194832998327911,
+          "counterexample_inference_ms": 14.058834058232605,
+          "preview_case_id": "mammotab25:m25-17c2aac14202aeb2eb01d265",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 3.5355830332264304,
+          "preview_ms": 29.164416948333383,
+          "supporting_inference_ms": 14.248833991587162,
+          "counterexample_inference_ms": 14.059791923500597,
+          "preview_case_id": "mammotab25:m25-17c2aac14202aeb2eb01d265",
+          "preview_fallback": false
+        }
+      ],
+      "median": {
+        "query_ms": 3.5965830320492387,
+        "preview_ms": 29.164416948333383,
+        "supporting_inference_ms": 14.248833991587162,
+        "counterexample_inference_ms": 14.059791923500597
+      }
+    },
+    {
+      "mention": "united states",
+      "n": 561,
+      "graph_key": "9b9a1ebb89c8add07a697a26a7bd9313a19f13ced0ec0840d09ce527a3db4327",
+      "preparation_ms": {
+        "encoder_setup_ms": 0.10941596701741219,
+        "representation_ms": 28.013625065796077,
+        "graph_ms": 1.9530421122908592,
+        "total_ms": 30.146082979626954
+      },
+      "samples": [
+        {
+          "query_ms": 9.440999943763018,
+          "preview_ms": 82.41158397868276,
+          "supporting_inference_ms": 40.973707917146385,
+          "counterexample_inference_ms": 40.19299999345094,
+          "preview_case_id": "mammotab25:m25-d60bc9409aa6cd450d4396f6",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 9.22508304938674,
+          "preview_ms": 82.9130420461297,
+          "supporting_inference_ms": 41.27062507905066,
+          "counterexample_inference_ms": 40.40987498592585,
+          "preview_case_id": "mammotab25:m25-d60bc9409aa6cd450d4396f6",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 10.617500054650009,
+          "preview_ms": 84.4407919794321,
+          "supporting_inference_ms": 42.882165987975895,
+          "counterexample_inference_ms": 40.18608294427395,
+          "preview_case_id": "mammotab25:m25-d60bc9409aa6cd450d4396f6",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 9.555166005156934,
+          "preview_ms": 95.72670899797231,
+          "supporting_inference_ms": 40.87600007187575,
+          "counterexample_inference_ms": 53.48362505901605,
+          "preview_case_id": "mammotab25:m25-d60bc9409aa6cd450d4396f6",
+          "preview_fallback": false
+        },
+        {
+          "query_ms": 10.836208006367087,
+          "preview_ms": 93.02154206670821,
+          "supporting_inference_ms": 47.067625098861754,
+          "counterexample_inference_ms": 44.56983401905745,
+          "preview_case_id": "mammotab25:m25-d60bc9409aa6cd450d4396f6",
+          "preview_fallback": false
+        }
+      ],
+      "median": {
+        "query_ms": 9.555166005156934,
+        "preview_ms": 84.4407919794321,
+        "supporting_inference_ms": 41.27062507905066,
+        "counterexample_inference_ms": 40.40987498592585
+      }
+    }
+  ]
+}

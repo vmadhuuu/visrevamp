@@ -1,0 +1,16 @@
+adapter: biodivtab
+name: BioDivTab
+version: 2021-wikidata
+kg_source: Wikidata
+license: See external/BiodivTab/LICENSE
+table_sets:
+  - split: benchmark
+    tables_path: external/BiodivTab/biodivtab_benchmark/tables
+    cea_targets: external/BiodivTab/biodivtab_benchmark/targets/BioDiv_CEA_WD_Round3_Targets.csv
+    cea_ground_truth: external/BiodivTab/biodivtab_benchmark/gt/CEA_biodivtab_2021_gt.csv
+    cta_ground_truth: external/BiodivTab/biodivtab_benchmark/gt/CTA_biodivtab_2021_gt.csv
+    row_index_base: 0
+    # Published GT is table,column,row; target coordinates are table,row,column.
+    # Raw CSV row 0 is the header, while stored data rows start at source index 0.
+    cea_ground_truth_coordinates: column_row
+    cea_ground_truth_row_offset: -1

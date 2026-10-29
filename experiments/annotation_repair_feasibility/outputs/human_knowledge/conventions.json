@@ -1,0 +1,868 @@
+{
+  "aida_rf": {
+    "conventions": [
+      {
+        "action": "COUNTRY",
+        "dev": {
+          "changed": 3,
+          "damaged": 0,
+          "documents_touched": 11,
+          "errors_in_scope": 13,
+          "fixed": 3,
+          "in_scope": 22,
+          "net": 3,
+          "surfaces_touched": 13,
+          "unresolved_errors": 10,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "news",
+          "MISC",
+          "PEOPLE",
+          true
+        ],
+        "statement": "In news, MISC-tagged mentions the linker resolved to a people named like the mention denote the related country entity.",
+        "test@aida_rf": {
+          "changed": 2,
+          "damaged": 0,
+          "documents_touched": 8,
+          "errors_in_scope": 6,
+          "fixed": 2,
+          "in_scope": 13,
+          "net": 2,
+          "surfaces_touched": 9,
+          "unresolved_errors": 4,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 2,
+          "damaged": 0,
+          "documents_touched": 8,
+          "errors_in_scope": 5,
+          "fixed": 2,
+          "in_scope": 13,
+          "net": 2,
+          "surfaces_touched": 9,
+          "unresolved_errors": 3,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "ORG",
+        "dev": {
+          "changed": 5,
+          "damaged": 0,
+          "documents_touched": 6,
+          "errors_in_scope": 5,
+          "fixed": 3,
+          "in_scope": 6,
+          "net": 3,
+          "surfaces_touched": 4,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 2
+        },
+        "scope": [
+          "news",
+          "ORG",
+          "OTHER",
+          true
+        ],
+        "statement": "In news, ORG-tagged mentions the linker resolved to a other named like the mention denote the related org entity.",
+        "test@aida_rf": {
+          "changed": 6,
+          "damaged": 4,
+          "documents_touched": 7,
+          "errors_in_scope": 5,
+          "fixed": 0,
+          "in_scope": 10,
+          "net": -4,
+          "surfaces_touched": 7,
+          "unresolved_errors": 3,
+          "wrong_to_wrong": 2
+        },
+        "test@aidaclean_rf": {
+          "changed": 6,
+          "damaged": 4,
+          "documents_touched": 7,
+          "errors_in_scope": 5,
+          "fixed": 0,
+          "in_scope": 10,
+          "net": -4,
+          "surfaces_touched": 7,
+          "unresolved_errors": 3,
+          "wrong_to_wrong": 2
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 7,
+          "damaged": 0,
+          "documents_touched": 2,
+          "errors_in_scope": 7,
+          "fixed": 7,
+          "in_scope": 7,
+          "net": 7,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:BASEBALL",
+          "MISC",
+          "OTHER",
+          false
+        ],
+        "statement": "In baseball reports, MISC-tagged mentions the linker resolved to a other not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 3,
+          "damaged": 0,
+          "documents_touched": 2,
+          "errors_in_scope": 3,
+          "fixed": 3,
+          "in_scope": 3,
+          "net": 3,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:BASEBALL",
+          "MISC",
+          "PEOPLE",
+          true
+        ],
+        "statement": "In baseball reports, MISC-tagged mentions the linker resolved to a people named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 5,
+          "damaged": 1,
+          "documents_touched": 2,
+          "errors_in_scope": 4,
+          "fixed": 4,
+          "in_scope": 5,
+          "net": 3,
+          "surfaces_touched": 2,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:BASEBALL",
+          "ORG",
+          "TEAM",
+          false
+        ],
+        "statement": "In baseball reports, ORG-tagged mentions the linker resolved to a team not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 6,
+          "damaged": 1,
+          "documents_touched": 1,
+          "errors_in_scope": 5,
+          "fixed": 5,
+          "in_scope": 6,
+          "net": 4,
+          "surfaces_touched": 2,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:BOXING",
+          "PER",
+          "PERSON",
+          false
+        ],
+        "statement": "In boxing reports, PER-tagged mentions the linker resolved to a person not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 1,
+          "damaged": 0,
+          "documents_touched": 1,
+          "errors_in_scope": 1,
+          "fixed": 1,
+          "in_scope": 1,
+          "net": 1,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 1,
+          "damaged": 0,
+          "documents_touched": 1,
+          "errors_in_scope": 1,
+          "fixed": 1,
+          "in_scope": 1,
+          "net": 1,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 4,
+          "damaged": 0,
+          "documents_touched": 1,
+          "errors_in_scope": 4,
+          "fixed": 4,
+          "in_scope": 4,
+          "net": 4,
+          "surfaces_touched": 3,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:SOCCER",
+          "ORG",
+          "PLACE",
+          false
+        ],
+        "statement": "In soccer reports, ORG-tagged mentions the linker resolved to a place not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 6,
+          "damaged": 0,
+          "documents_touched": 3,
+          "errors_in_scope": 6,
+          "fixed": 6,
+          "in_scope": 6,
+          "net": 6,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:SQUASH",
+          "MISC",
+          "SEASON_EVENT",
+          true
+        ],
+        "statement": "In squash reports, MISC-tagged mentions the linker resolved to a season_event named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 7,
+          "damaged": 1,
+          "documents_touched": 3,
+          "errors_in_scope": 6,
+          "fixed": 6,
+          "in_scope": 7,
+          "net": 5,
+          "surfaces_touched": 4,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:TENNIS",
+          "MISC",
+          "COUNTRY",
+          false
+        ],
+        "statement": "In tennis reports, MISC-tagged mentions the linker resolved to a country not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      }
+    ],
+    "n_conventions": 9,
+    "test_initial_errors": 899,
+    "test_totals": {
+      "test@aida_rf": {
+        "damaged": 4,
+        "errors_in_scope": 12,
+        "fixed": 3,
+        "in_scope": 24,
+        "net": -1,
+        "unresolved_errors": 7,
+        "wrong_to_wrong": 2
+      },
+      "test@aidaclean_rf": {
+        "damaged": 4,
+        "errors_in_scope": 11,
+        "fixed": 3,
+        "in_scope": 24,
+        "net": -1,
+        "unresolved_errors": 6,
+        "wrong_to_wrong": 2
+      }
+    }
+  },
+  "aidaclean_rf": {
+    "conventions": [
+      {
+        "action": "COUNTRY",
+        "dev": {
+          "changed": 3,
+          "damaged": 0,
+          "documents_touched": 11,
+          "errors_in_scope": 14,
+          "fixed": 3,
+          "in_scope": 22,
+          "net": 3,
+          "surfaces_touched": 13,
+          "unresolved_errors": 11,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "news",
+          "MISC",
+          "PEOPLE",
+          true
+        ],
+        "statement": "In news, MISC-tagged mentions the linker resolved to a people named like the mention denote the related country entity.",
+        "test@aida_rf": {
+          "changed": 2,
+          "damaged": 0,
+          "documents_touched": 8,
+          "errors_in_scope": 6,
+          "fixed": 2,
+          "in_scope": 13,
+          "net": 2,
+          "surfaces_touched": 9,
+          "unresolved_errors": 4,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 2,
+          "damaged": 0,
+          "documents_touched": 8,
+          "errors_in_scope": 5,
+          "fixed": 2,
+          "in_scope": 13,
+          "net": 2,
+          "surfaces_touched": 9,
+          "unresolved_errors": 3,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 7,
+          "damaged": 0,
+          "documents_touched": 2,
+          "errors_in_scope": 7,
+          "fixed": 5,
+          "in_scope": 7,
+          "net": 5,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 2
+        },
+        "scope": [
+          "sport:BASEBALL",
+          "MISC",
+          "OTHER",
+          false
+        ],
+        "statement": "In baseball reports, MISC-tagged mentions the linker resolved to a other not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 3,
+          "damaged": 0,
+          "documents_touched": 2,
+          "errors_in_scope": 3,
+          "fixed": 3,
+          "in_scope": 3,
+          "net": 3,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:BASEBALL",
+          "MISC",
+          "PEOPLE",
+          true
+        ],
+        "statement": "In baseball reports, MISC-tagged mentions the linker resolved to a people named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 6,
+          "damaged": 1,
+          "documents_touched": 1,
+          "errors_in_scope": 5,
+          "fixed": 5,
+          "in_scope": 6,
+          "net": 4,
+          "surfaces_touched": 2,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:BOXING",
+          "PER",
+          "PERSON",
+          false
+        ],
+        "statement": "In boxing reports, PER-tagged mentions the linker resolved to a person not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 1,
+          "damaged": 0,
+          "documents_touched": 1,
+          "errors_in_scope": 1,
+          "fixed": 1,
+          "in_scope": 1,
+          "net": 1,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 1,
+          "damaged": 0,
+          "documents_touched": 1,
+          "errors_in_scope": 1,
+          "fixed": 1,
+          "in_scope": 1,
+          "net": 1,
+          "surfaces_touched": 1,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      },
+      {
+        "action": "NIL",
+        "dev": {
+          "changed": 4,
+          "damaged": 0,
+          "documents_touched": 1,
+          "errors_in_scope": 4,
+          "fixed": 4,
+          "in_scope": 4,
+          "net": 4,
+          "surfaces_touched": 3,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "sport:SOCCER",
+          "ORG",
+          "PLACE",
+          false
+        ],
+        "statement": "In soccer reports, ORG-tagged mentions the linker resolved to a place not named like the mention are NIL (unlink).",
+        "test@aida_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        },
+        "test@aidaclean_rf": {
+          "changed": 0,
+          "damaged": 0,
+          "documents_touched": 0,
+          "errors_in_scope": 0,
+          "fixed": 0,
+          "in_scope": 0,
+          "net": 0,
+          "surfaces_touched": 0,
+          "unresolved_errors": 0,
+          "wrong_to_wrong": 0
+        }
+      }
+    ],
+    "n_conventions": 5,
+    "test_initial_errors": 821,
+    "test_totals": {
+      "test@aida_rf": {
+        "damaged": 0,
+        "errors_in_scope": 7,
+        "fixed": 3,
+        "in_scope": 14,
+        "net": 3,
+        "unresolved_errors": 4,
+        "wrong_to_wrong": 0
+      },
+      "test@aidaclean_rf": {
+        "damaged": 0,
+        "errors_in_scope": 6,
+        "fixed": 3,
+        "in_scope": 14,
+        "net": 3,
+        "unresolved_errors": 3,
+        "wrong_to_wrong": 0
+      }
+    }
+  },
+  "cweb_rf": {
+    "conventions": [
+      {
+        "action": "PRIOR",
+        "dev": {
+          "changed": 308,
+          "damaged": 0,
+          "documents_touched": 75,
+          "errors_in_scope": 314,
+          "fixed": 77,
+          "in_scope": 314,
+          "net": 77,
+          "surfaces_touched": 192,
+          "unresolved_errors": 6,
+          "wrong_to_wrong": 231
+        },
+        "scope": [
+          "cweb",
+          "name",
+          "NIL",
+          "-"
+        ],
+        "statement": "In cweb, name-tagged mentions the linker left unlinked should be linked to their usual Wikipedia referent.",
+        "test@cweb_rf": {
+          "changed": 710,
+          "damaged": 0,
+          "documents_touched": 154,
+          "errors_in_scope": 729,
+          "fixed": 270,
+          "in_scope": 729,
+          "net": 270,
+          "surfaces_touched": 457,
+          "unresolved_errors": 19,
+          "wrong_to_wrong": 440
+        }
+      },
+      {
+        "action": "COUNTRY",
+        "dev": {
+          "changed": 21,
+          "damaged": 1,
+          "documents_touched": 81,
+          "errors_in_scope": 122,
+          "fixed": 7,
+          "in_scope": 529,
+          "net": 6,
+          "surfaces_touched": 331,
+          "unresolved_errors": 102,
+          "wrong_to_wrong": 13
+        },
+        "scope": [
+          "cweb",
+          "name",
+          "OTHER",
+          true
+        ],
+        "statement": "In cweb, name-tagged mentions the linker resolved to a other named like the mention denote the related country entity.",
+        "test@cweb_rf": {
+          "changed": 16,
+          "damaged": 4,
+          "documents_touched": 167,
+          "errors_in_scope": 194,
+          "fixed": 8,
+          "in_scope": 1037,
+          "net": 4,
+          "surfaces_touched": 628,
+          "unresolved_errors": 182,
+          "wrong_to_wrong": 4
+        }
+      },
+      {
+        "action": "PEOPLE",
+        "dev": {
+          "changed": 10,
+          "damaged": 2,
+          "documents_touched": 21,
+          "errors_in_scope": 109,
+          "fixed": 8,
+          "in_scope": 217,
+          "net": 6,
+          "surfaces_touched": 85,
+          "unresolved_errors": 101,
+          "wrong_to_wrong": 0
+        },
+        "scope": [
+          "cweb",
+          "name",
+          "TEAM",
+          true
+        ],
+        "statement": "In cweb, name-tagged mentions the linker resolved to a team named like the mention denote the related people entity.",
+        "test@cweb_rf": {
+          "changed": 4,
+          "damaged": 2,
+          "documents_touched": 36,
+          "errors_in_scope": 87,
+          "fixed": 0,
+          "in_scope": 333,
+          "net": -2,
+          "surfaces_touched": 140,
+          "unresolved_errors": 85,
+          "wrong_to_wrong": 2
+        }
+      }
+    ],
+    "n_conventions": 3,
+    "test_initial_errors": 2057,
+    "test_totals": {
+      "test@cweb_rf": {
+        "damaged": 6,
+        "errors_in_scope": 1010,
+        "fixed": 278,
+        "in_scope": 2099,
+        "net": 272,
+        "unresolved_errors": 286,
+        "wrong_to_wrong": 446
+      }
+    }
+  },
+  "wnedwiki_rf": {
+    "conventions": [
+      {
+        "action": "PRIOR",
+        "dev": {
+          "changed": 65,
+          "damaged": 0,
+          "documents_touched": 29,
+          "errors_in_scope": 78,
+          "fixed": 5,
+          "in_scope": 78,
+          "net": 5,
+          "surfaces_touched": 66,
+          "unresolved_errors": 13,
+          "wrong_to_wrong": 60
+        },
+        "scope": [
+          "wnedwiki",
+          "name",
+          "NIL",
+          "-"
+        ],
+        "statement": "In wnedwiki, name-tagged mentions the linker left unlinked should be linked to their usual Wikipedia referent.",
+        "test@wnedwiki_rf": {
+          "changed": 113,
+          "damaged": 0,
+          "documents_touched": 66,
+          "errors_in_scope": 138,
+          "fixed": 14,
+          "in_scope": 138,
+          "net": 14,
+          "surfaces_touched": 119,
+          "unresolved_errors": 25,
+          "wrong_to_wrong": 99
+        }
+      }
+    ],
+    "n_conventions": 1,
+    "test_initial_errors": 789,
+    "test_totals": {
+      "test@wnedwiki_rf": {
+        "damaged": 0,
+        "errors_in_scope": 138,
+        "fixed": 14,
+        "in_scope": 138,
+        "net": 14,
+        "unresolved_errors": 25,
+        "wrong_to_wrong": 99
+      }
+    }
+  }
+}

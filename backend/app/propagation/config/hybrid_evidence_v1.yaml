@@ -1,0 +1,16 @@
+strategy: hybrid_evidence
+version: "1.0.0"
+thresholds:
+  recommended: 0.78
+  review: 0.45
+weights:
+  value_match: 0.24
+  row_context_similarity: 0.20
+  same_column: 0.14
+  candidate_overlap: 0.14
+  type_compatibility: 0.14
+  prior_repair: 0.14
+penalties:
+  row_context_conflict: 0.28
+  accepted_conflict: 0.45
+

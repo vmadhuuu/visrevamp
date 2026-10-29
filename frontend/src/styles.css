@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+[data-testid="source-diagnosis"] [data-testid="source-context-table"] th {
+  font-size: 10px;
+  line-height: 1.3;
+}
+
+[data-testid="source-diagnosis"] [data-testid="source-context-table"] td {
+  font-size: 11px;
+  line-height: 1.3;
+}
+
+@media (max-width: 1449px) {
+  [data-testid="consequence-progress-panel"] .segment-long-label,
+  [data-testid="consequence-progress-panel"] .segment-short-label {
+    display: none;
+  }
+}
+
+@media (max-width: 1379px) {
+  [data-testid="consequence-progress-panel"] .similarity-range-track {
+    display: none;
+  }
+}
+
+@media (max-width: 1319px) {
+  [data-testid="consequence-progress-panel"] .cost-secondary {
+    display: none;
+  }
+}
+
+/* View 5: context regions and violins fade in when they first appear, while occurrences glide. */
+@keyframes field-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.field-fade-in { animation: field-fade-in 520ms ease-out both; }
+@media (prefers-reduced-motion: reduce) { .field-fade-in { animation: none; } }

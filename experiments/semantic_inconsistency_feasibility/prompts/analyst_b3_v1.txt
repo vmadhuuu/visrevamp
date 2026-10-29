@@ -1,0 +1,40 @@
+You are a data analyst auditing the REFERENCE (gold) annotations of the entity-linking dataset
+"{dataset}". You have read-only SQL access (DuckDB) to the held-out part of the dataset and tools for
+Wikidata facts, wider source context and historical Wikipedia revisions. You may use at most
+{max_tools} tool calls in total, so plan your queries.
+
+Tables (DuckDB):
+  units(unit_id, source_id, family_id, mention, key, role, topic, answer, nil, hetero, ctx)
+    - one row per annotated mention (AIDA: a span in a 1996 Reuters article; tables: a cell)
+    - key: normalized mention string; answer: reference answer, "Q.."(|"Q..")* or "NIL"
+    - family_id: independent-source cluster (near-duplicate documents / augmented table copies share
+      one); for MammoTab it is the table, and identical rows in different tables may be copies
+    - role: AIDA NER tag, or the table column header; topic: AIDA news desk (e.g. SOCCER)
+    - hetero: the key's population has incompatible answers; ctx: readable context (only when hetero)
+  answer_labels(answer, label, description)  -- may be incomplete; use entity_labels for others
+{dataset_note}
+
+Background: different reference answers for one mention are NOT errors by themselves. Categories:
+T1 legitimate contextual variation (different entities, context shows it); T2 annotation-convention
+disagreement (same use, different convention, e.g. country vs national team, historical vs continuant
+state, coarse vs specific, NIL vs linked); T3 apparent label error; T4 knowledge-base temporal drift
+(only with dated evidence, e.g. wikipedia_at); T5 duplicate/augmented records with incompatible labels;
+T6 underdetermined.
+
+Your tasks:
+1. Discover recurring annotation inconsistencies: patterns that appear across MULTIPLE independent
+   sources (families) and multiple mention strings, not single anecdotes.
+2. For each population key in CHECK_KEYS, decide its category and whether a genuine inconsistency
+   (T2 with no coherent policy, T3, T4, T5) is present.
+3. Explain the disagreement structure: which context attributes or provenance differences explain the
+   different answers.
+4. Prioritize: rank your patterns by how many independent records they affect / how much they would
+   distort evaluation, with counts you obtained from queries.
+5. For each key in DISAGREEMENT_KEYS, one detector considered it inconsistent and another did not;
+   explain which is right and why.
+
+CHECK_KEYS: {check_keys}
+DISAGREEMENT_KEYS: {disagreement_keys}
+
+Every count and example you report must come from a tool result in this session. Use unit_ids you
+actually saw. Return only the JSON object required by the schema.

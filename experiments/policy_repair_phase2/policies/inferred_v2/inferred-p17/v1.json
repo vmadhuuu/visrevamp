@@ -1,0 +1,55 @@
+{
+ "policy_id": "inferred-p17",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "The 'Foreign Ministry' annotation targets the generic class of foreign affairs ministries although the sentence refers to a particular government institution. This is a type-versus-instance mismatch, not adequate evidence for a general generic-institution fallback.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Institutional titles referring to a specific government body in context"
+ ],
+ "exceptions": [
+  "A genuinely generic discussion of what foreign ministries do can correctly target the general concept.",
+  "Historical KB coverage or conversion may explain the annotation, but that explanation is unverified."
+ ],
+ "conflict_resolution": "Distinguish a specific institutional actor from a generic department type. Flag this reference for review; do not assume that an unavailable or uncertain institution should always link to its class.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:717:11",
+   "mention": "foreign ministry",
+   "context": "\" The [[Foreign Ministry]] is trying to find out from the Greek embassy why Albanian refugees have been deported from Greece , \" Shehu told Reuters .",
+   "target": "Q20901295",
+   "target_label": "foreign affairs ministry",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

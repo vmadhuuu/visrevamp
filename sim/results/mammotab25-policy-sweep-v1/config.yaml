@@ -1,0 +1,77 @@
+run_id: mammotab25-policy-sweep-v1
+dataset: mammotab25
+human_effort_budgets:
+  headline:
+  - 2
+  - 5
+  - 10
+  - 15
+  - 25
+  - 40
+  saturation:
+  - 75
+  - 150
+  - 300
+  - 600
+compute_budgets:
+- 0
+- 100
+- 500
+- 2000
+seeds:
+- 0
+- 1
+- 2
+- 3
+- 4
+policies:
+- random
+- confidence
+- uniform_reannotate
+- adaptive
+- size_greedy
+scope:
+  tau_values:
+  - 0.8
+  - 0.9
+  - 0.95
+  - 1.0
+  k_values:
+  - 1
+  - 3
+  - 5
+  - 8
+  policy_tau: 0.9
+  adaptive_k: 3
+  benchmark_min_per_stratum: 100
+  benchmark_seed: 20260915
+reviewer:
+  cannot_decide_rate: 0.0
+  reviewer_error_rate: 0.0
+verification:
+  calibration: terra_random_control
+  p_strong_correct_values:
+  - 0.25
+  - 0.5
+  - 0.75
+risk_score:
+  missing_candidate_default: 0.65
+  sensitivity_values:
+  - 0.35
+  - 0.5
+  - 0.65
+  - 0.8
+sampling:
+  enabled: false
+  sample_size: null
+  seed: 20260915
+sensitivity:
+  reviewer_error_rates:
+  - 0.0
+  - 0.05
+  - 0.1
+  cannot_decide_rates:
+  - 0.0
+  - 0.1
+  - 0.2
+  compute_budget: 500

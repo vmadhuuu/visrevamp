@@ -1,0 +1,290 @@
+{
+  "homogeneous": {
+    "baseline_poisson_hybrid": {
+      "newly_correct": 773,
+      "broken": 0,
+      "net": 773,
+      "changed": 773,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.925748502994012,
+      "missed_recoverable": 62,
+      "recoverable": 835,
+      "populations": 175
+    },
+    "gated": {
+      "newly_correct": 770,
+      "broken": 0,
+      "net": 770,
+      "changed": 770,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.9221556886227545,
+      "missed_recoverable": 65,
+      "recoverable": 835,
+      "populations": 175
+    },
+    "signed_heterophily": {
+      "newly_correct": 773,
+      "broken": 0,
+      "net": 773,
+      "changed": 773,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.925748502994012,
+      "missed_recoverable": 62,
+      "recoverable": 835,
+      "populations": 175
+    },
+    "twotrack_adaptive_order": {
+      "newly_correct": 542,
+      "broken": 0,
+      "net": 542,
+      "changed": 542,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.6491017964071857,
+      "missed_recoverable": 293,
+      "recoverable": 835,
+      "populations": 175
+    }
+  },
+  "homogeneous_under_propagated": {
+    "baseline_poisson_hybrid": {
+      "newly_correct": 122,
+      "broken": 0,
+      "net": 122,
+      "changed": 122,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.6630434782608695,
+      "missed_recoverable": 62,
+      "recoverable": 184,
+      "populations": 20
+    },
+    "gated": {
+      "newly_correct": 120,
+      "broken": 0,
+      "net": 120,
+      "changed": 120,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.6521739130434783,
+      "missed_recoverable": 64,
+      "recoverable": 184,
+      "populations": 20
+    },
+    "signed_heterophily": {
+      "newly_correct": 122,
+      "broken": 0,
+      "net": 122,
+      "changed": 122,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.6630434782608695,
+      "missed_recoverable": 62,
+      "recoverable": 184,
+      "populations": 20
+    },
+    "twotrack_adaptive_order": {
+      "newly_correct": 55,
+      "broken": 0,
+      "net": 55,
+      "changed": 55,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.29891304347826086,
+      "missed_recoverable": 129,
+      "recoverable": 184,
+      "populations": 20
+    }
+  },
+  "heterogeneous": {
+    "baseline_poisson_hybrid": {
+      "newly_correct": 310,
+      "broken": 29,
+      "net": 281,
+      "changed": 354,
+      "harm_rate": 0.08192090395480225,
+      "precision": 0.8757062146892656,
+      "recall": 0.542907180385289,
+      "missed_recoverable": 261,
+      "recoverable": 571,
+      "populations": 193
+    },
+    "gated": {
+      "newly_correct": 355,
+      "broken": 29,
+      "net": 326,
+      "changed": 397,
+      "harm_rate": 0.07304785894206549,
+      "precision": 0.8942065491183879,
+      "recall": 0.6217162872154116,
+      "missed_recoverable": 216,
+      "recoverable": 571,
+      "populations": 193
+    },
+    "signed_heterophily": {
+      "newly_correct": 325,
+      "broken": 23,
+      "net": 302,
+      "changed": 363,
+      "harm_rate": 0.06336088154269973,
+      "precision": 0.8953168044077136,
+      "recall": 0.5691768826619965,
+      "missed_recoverable": 246,
+      "recoverable": 571,
+      "populations": 193
+    },
+    "twotrack_adaptive_order": {
+      "newly_correct": 280,
+      "broken": 24,
+      "net": 256,
+      "changed": 324,
+      "harm_rate": 0.07407407407407407,
+      "precision": 0.8641975308641975,
+      "recall": 0.4903677758318739,
+      "missed_recoverable": 291,
+      "recoverable": 571,
+      "populations": 193
+    }
+  },
+  "heterogeneous_damaging": {
+    "baseline_poisson_hybrid": {
+      "newly_correct": 43,
+      "broken": 29,
+      "net": 14,
+      "changed": 77,
+      "harm_rate": 0.37662337662337664,
+      "precision": 0.5584415584415584,
+      "recall": 0.9148936170212766,
+      "missed_recoverable": 4,
+      "recoverable": 47,
+      "populations": 8
+    },
+    "gated": {
+      "newly_correct": 38,
+      "broken": 23,
+      "net": 15,
+      "changed": 63,
+      "harm_rate": 0.36507936507936506,
+      "precision": 0.6031746031746031,
+      "recall": 0.8085106382978723,
+      "missed_recoverable": 9,
+      "recoverable": 47,
+      "populations": 8
+    },
+    "signed_heterophily": {
+      "newly_correct": 43,
+      "broken": 23,
+      "net": 20,
+      "changed": 71,
+      "harm_rate": 0.323943661971831,
+      "precision": 0.6056338028169014,
+      "recall": 0.9148936170212766,
+      "missed_recoverable": 4,
+      "recoverable": 47,
+      "populations": 8
+    },
+    "twotrack_adaptive_order": {
+      "newly_correct": 12,
+      "broken": 11,
+      "net": 1,
+      "changed": 23,
+      "harm_rate": 0.4782608695652174,
+      "precision": 0.5217391304347826,
+      "recall": 0.2553191489361702,
+      "missed_recoverable": 35,
+      "recoverable": 47,
+      "populations": 8
+    }
+  },
+  "weak_or_disconnected": {
+    "baseline_poisson_hybrid": {
+      "newly_correct": 25,
+      "broken": 0,
+      "net": 25,
+      "changed": 25,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.36231884057971014,
+      "missed_recoverable": 44,
+      "recoverable": 69,
+      "populations": 22
+    },
+    "gated": {
+      "newly_correct": 27,
+      "broken": 0,
+      "net": 27,
+      "changed": 28,
+      "harm_rate": 0.0,
+      "precision": 0.9642857142857143,
+      "recall": 0.391304347826087,
+      "missed_recoverable": 42,
+      "recoverable": 69,
+      "populations": 22
+    },
+    "signed_heterophily": {
+      "newly_correct": 25,
+      "broken": 0,
+      "net": 25,
+      "changed": 25,
+      "harm_rate": 0.0,
+      "precision": 1.0,
+      "recall": 0.36231884057971014,
+      "missed_recoverable": 44,
+      "recoverable": 69,
+      "populations": 22
+    },
+    "twotrack_adaptive_order": {
+      "newly_correct": 27,
+      "broken": 0,
+      "net": 27,
+      "changed": 31,
+      "harm_rate": 0.0,
+      "precision": 0.8709677419354839,
+      "recall": 0.391304347826087,
+      "missed_recoverable": 42,
+      "recoverable": 69,
+      "populations": 22
+    }
+  },
+  "paired_bootstrap": {
+    "gated": {
+      "observed": 42.0,
+      "mean": 42.6355,
+      "ci95": [
+        2.0,
+        93.0
+      ],
+      "p_worse_than_baseline": 0.0225,
+      "populations_better": 18,
+      "populations_worse": 7
+    },
+    "signed_heterophily": {
+      "observed": 21.0,
+      "mean": 20.916,
+      "ci95": [
+        0.0,
+        57.0
+      ],
+      "p_worse_than_baseline": 0.133,
+      "populations_better": 2,
+      "populations_worse": 0
+    },
+    "twotrack_adaptive_order": {
+      "observed": -256.0,
+      "mean": -255.733,
+      "ci95": [
+        -393.0,
+        -130.0
+      ],
+      "p_worse_than_baseline": 1.0,
+      "populations_better": 22,
+      "populations_worse": 44
+    }
+  },
+  "rpi": {
+    "note": "development"
+  }
+}

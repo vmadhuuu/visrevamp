@@ -1,0 +1,66 @@
+{
+  "schema_version": "visrevamp-wikidata-candidate-source-v1",
+  "status": "design_frozen_source_not_materialized",
+  "selected_source": {
+    "name": "Wikidata Truthy Dump from March 20, 2024",
+    "version": "v5",
+    "doi": "10.5281/zenodo.12588085",
+    "authoritative_url": "https://zenodo.org/records/12588085",
+    "filename": "wikidata-20240320-truthy-BETA.nt.bz2",
+    "compressed_bytes": 39000000000,
+    "authoritative_md5": "0536c6bfe7fcba784a6070eb73e804e0",
+    "local_sha256": null,
+    "snapshot_date": "2024-03-20",
+    "license": "Wikidata structured data CC0",
+    "materialized_locally": false
+  },
+  "retrieval_version": "visrevamp-wd20240320-lexical-v1",
+  "extraction_contract": {
+    "entity_identifier": "Wikidata QID from the RDF subject",
+    "labels": "rdfs:label/schema:name/skos:prefLabel literals with language tags",
+    "aliases": "skos:altLabel literals with language tags",
+    "descriptions": "schema:description literals with language tags",
+    "types": "truthy wdt:P31 identifiers when available",
+    "normalization": "Unicode NFKC, casefold, collapse whitespace; retain original text and language",
+    "gold_conditioning": false,
+    "r2_gold_access": false
+  },
+  "ranking_contract": {
+    "method": "local deterministic lexical retrieval only",
+    "order": [
+      "normalized exact label",
+      "normalized exact alias",
+      "SQLite FTS5 BM25 over labels and aliases",
+      "stable QID tie-break"
+    ],
+    "candidate_limit": 12,
+    "embeddings_required": false,
+    "live_api_required": false,
+    "required_candidate_fields": [
+      "uri",
+      "label",
+      "aliases",
+      "description",
+      "types",
+      "retrieval_score",
+      "retrieval_method",
+      "retrieval_version",
+      "source_snapshot",
+      "source_entity_hash"
+    ]
+  },
+  "freeze_requirements_not_met": [
+    "Download the 39 GB compressed authoritative dump on storage with sufficient capacity",
+    "Verify authoritative MD5 and compute local SHA-256",
+    "Build the deterministic lexical index",
+    "Hash the index, extraction code, per-entity records and pilot candidate projection",
+    "Verify candidate coverage before creating an executable Luna JSONL"
+  ],
+  "rejected_substitutes": [
+    "live Wikidata search or SPARQL API",
+    "current unsnapshotted Wikidata",
+    "R2 official labels or gold-derived candidate injection",
+    "R1 gold-derived label-to-QID dictionary",
+    "fabricated descriptions, aliases, scores or candidates"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "frozen": {
+    "helped": 1821,
+    "hurt": 72,
+    "changed": 1912,
+    "net": 1749,
+    "harm_rate": 0.03765690376569038,
+    "local": 0.95,
+    "relative": 0.94
+  },
+  "cap": 0.03765690376569038,
+  "in_sample_stratified": {
+    "P1_single_global_pair": {
+      "thresholds": {
+        "all": [
+          0.55,
+          0.0
+        ]
+      },
+      "in_sample": {
+        "helped": 1967,
+        "hurt": 76,
+        "changed": 2094,
+        "net": 1891,
+        "harm_rate": 0.03629417382999045
+      }
+    },
+    "P2_by_evidence_state": {
+      "thresholds": {
+        "one_sided": [
+          0.0,
+          0.0
+        ],
+        "two_sided": [
+          0.0,
+          0.98
+        ]
+      },
+      "in_sample": {
+        "helped": 2013,
+        "hurt": 82,
+        "changed": 2201,
+        "net": 1931,
+        "harm_rate": 0.0372557928214448
+      }
+    },
+    "P3_by_population_size": {
+      "thresholds": {
+        "large": [
+          0.0,
+          0.0
+        ],
+        "medium": [
+          0.94,
+          0.0
+        ],
+        "small": [
+          0.27,
+          0.99
+        ]
+      },
+      "in_sample": {
+        "helped": 1990,
+        "hurt": 74,
+        "changed": 2116,
+        "net": 1916,
+        "harm_rate": 0.03497164461247637
+      }
+    },
+    "P4_evidence_x_size": {
+      "thresholds": {
+        "one_sided/large": [
+          0.0,
+          0.0
+        ],
+        "one_sided/medium": [
+          0.0,
+          0.0
+        ],
+        "one_sided/small": [
+          0.0,
+          0.0
+        ],
+        "two_sided/large": [
+          0.0,
+          0.0
+        ],
+        "two_sided/medium": [
+          0.0,
+          0.99
+        ],
+        "two_sided/small": [
+          0.0,
+          0.0
+        ]
+      },
+      "in_sample": {
+        "helped": 2039,
+        "hurt": 82,
+        "changed": 2252,
+        "net": 1957,
+        "harm_rate": 0.03641207815275311
+      }
+    }
+  }
+}

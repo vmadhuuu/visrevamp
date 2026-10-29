@@ -1,0 +1,95 @@
+{
+ "policy_id": "inferred-p07",
+ "version": 1,
+ "category": "other",
+ "statement": "No firm mention-level convention can be inferred for examples whose supplied excerpts omit the target, particularly ambiguous country rankings and financial tables. Their labels can corroborate a pattern only when the document genre supplies sufficient context.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Armenia in an incompletely shown soccer-related ranking",
+  "Switzerland in an incomplete club-results excerpt",
+  "Sydney in an incomplete financial-market table",
+  "Athlete-country examples whose actual rows are omitted"
+ ],
+ "exceptions": [
+  "A clearly identified league standings document still provides useful, though indirect, evidence for club shorthand."
+ ],
+ "conflict_resolution": "Retrieve the target-containing sentence or row. Do not infer country-versus-team or city-versus-exchange conventions from a desk prefix and a QID alone.",
+ "unresolved_choices": [
+  "No firm mention-level convention can be inferred for examples whose supplied excerpts omit the target, particularly ambiguous country rankings and financial tables. Their labels can corroborate a pattern only when the document genre supplies sufficient context."
+ ],
+ "source": "inferred",
+ "rule_type": "unresolved",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:60:51",
+   "mention": "armenia",
+   "context": "Norway 8.62 points 2. England 8.61 3. Sweden 8.57 4. Faroe Islands 8.56 5. Wales 8.54 6. Estonia 8.52 7. Ireland 8.45 8. Belarus 8.39 9. Iceland 8.35 10. Netherlands 8.30 10. Denmark 8.30 10. Germany 8.30 13. Scotland 8.29 13. Latvia 8.29 15. Moldova 8.24 16. ",
+   "target": "Q399",
+   "target_label": "Armenia",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:44:46",
+   "mention": "switzerland",
+   "context": "In Chorzow : Ruch Chorzow ( Poland ) 5 Llansantffraid ( Wales ) 0 ( 1-0 ) Scorers : Arkadiusz Bak ( 1st and 55th ) , Arwel Jones ( 47th , own goal ) , Miroslav Bak ( 62nd and 63rd ) Attendance : 6,500 Ruch Chorzow win 6-1 on aggregate In Larnaca : AEK Larnaca ",
+   "target": "Q165141",
+   "target_label": "Switzerland men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:125:24",
+   "mention": "sydney",
+   "context": "Also shown are the London closing values of the German mark , the Japanese yen , the British pound and gold bullion ( previous day 's closes in brackets ) : AUG 23 DAY 'S CHANGE 1996 HIGH 1996 LOW CLOSE IN POINTS NEW YORK 5,710.53 - 22.94 5,778.00 5,032.94 ( m",
+   "target": "Q3130",
+   "target_label": "Sydney",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:161:146",
+   "mention": "kenya",
+   "context": "BRUSSELS 1996-08-23 Leading results in the Brussels Grand Prix athletics meeting on Friday : Women 's discus 1. Ilke Wyludda ( Germany ) 66.60 metres 2. Ellina Zvereva ( Belarus ) 65.66 3. Franka Dietzsch ( Germany ) 61.74 4. Natalya Sadova ( Russia ) 61.64 5.",
+   "target": "Q114",
+   "target_label": "Kenya",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:642:48",
+   "mention": "new zealand",
+   "context": "MANCHESTER , England 1996-08-28 Results from the world track cycling championships on Wednesday : Men 's individual pursuit : Selected result from first round Chris Boardman ( Britain ) 4:13.353 seconds ( world record ) caught Jens Lehman ( Germany ) Quarter-f",
+   "target": "Q664",
+   "target_label": "New Zealand",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

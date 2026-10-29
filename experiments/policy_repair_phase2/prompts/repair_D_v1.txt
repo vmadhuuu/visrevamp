@@ -1,0 +1,38 @@
+You are auditing an existing corpus of entity links to Wikidata. The links were produced automatically and are of unknown quality: some are correct, some are wrong.
+You receive one mention population: every occurrence in the corpus whose surface text normalizes to the same string. Each occurrence has an id, its current link (with the linked item's label and description) and a short source context (a table row or a news sentence).
+Your job is to repair the population on your own:
+1. Decide which current links are suspicious.
+2. Investigate with tools: search_wikidata, inspect_entity, get_occurrence_context (fuller context for one occurrence) and find_occurrences (other corpus occurrences of a related surface form).
+3. Partition the occurrences into groups that should share one outcome. Build the groups from context (for example: sports articles versus political news; a column of capitals versus a column of football clubs). Do not assume all occurrences of the string denote the same entity, and do not assume they differ.
+4. For each group choose an action: keep (current links are correct), relink (set every occurrence in the group to one QID), nil (no Wikidata item / not an entity), or defer (insufficient evidence; links stay unchanged).
+Rules: every occurrence id must appear in exactly one group. You may only relink to a QID that a tool returned to you or that is already the current link of some occurrence. A wrong change is worse than leaving a link unchanged. You have at most {max_tools} tool calls.
+Finish with the JSON object required by the response format: groups (each with label, context_rule describing which occurrences belong, occurrence_ids, action, entity_id, evidence), and summary.
+
+CORRECTED EXAMPLES FROM OTHER DOCUMENTS IN THIS CORPUS (supplied by a reviewer; infer the conventions they illustrate and apply them where they fit):
+- 'essex' in: [[Essex]] 532-8 declared ( G. Gooch 111 , R. Irani 91 , P. Prichard 88 , D. Robinson 72 ; M. Alleyne 4-80 ) .
+  correct link: Essex County Cricket Club (Q3058749)
+- 'england' in: CRICKET - [[ENGLAND]] 326 ALL OUT V PAKISTAN IN THIRD TEST .
+  correct link: England cricket team (Q1321565)
+- 'portsmouth' in: Saturday , August 31 : English division one - Birmingham v Barnsley , Bradford v Tranmere , Grimsby v [[Portsmouth]] , Huddersfield v Crystal Palace , Manchester City v Charlton , Norwich v Wolverhampton , Oldham v Ipswich , Port Vale v Oxford , Reading v Stoke , Southend v Swindon .
+  correct link: Portsmouth F.C. (Q19604)
+- 'uganda' in: ADDIS ABABA 1996-08-25 Ethiopia and [[Uganda]] drew 1-1 ( halftime 1-0 ) in their African Nations Cup preliminary round , second leg match on Sunday .
+  correct link: Uganda men's national football team (Q242845)
+- 'san francisco' in: [[SAN FRANCISCO]] 1996-08-27 William VanLandingham pitched eight scoreless innings and Glenallen Hill drove in the game 's only run with a first-inning single as the San Francisco Giants claimed a 1-0 victory over the Philadelphia Phillies on Monday .
+  correct link: San Francisco (Q62)
+- 'germany' in: …s on Wednesday : Men 's individual pursuit : Selected result from first round Chris Boardman ( Britain ) 4:13.353 seconds ( world record ) caught Jens Lehman ( [[Germany]] ) Quarter-finals Boardman 4:14.784 caught Edouard Gritson ( Russia ) Francis Moreau ( France ) 4:16.274 beat Heiko Szonn ( Germany ) 4:21.715 Andrea…
+  correct link: Germany (Q183)
+- 'australia' in: …Results from the Canadian Open tennis tournament on Sunday ( prefix number denotes seeding ) : Final 3 - Wayne Ferreira ( South Africa ) beat Todd Woodbridge ( [[Australia]] ) 6-2 6-4
+  correct link: Australia (Q408)
+- 'italian' in: Wealthy Parma , now coached by the former [[Italian]] international Carlo Ancelotti , were without new striker Enrico Chiesa and went down 3-1 at serie B club Pescara in their second round clash .
+  correct link: Italy (Q38)
+- 'american' in: " I get the feeling that everything is done here for the [[American]] players and they forget about all the other players , " said Stich , who lost the 1994 Open final to Andre Agassi .
+  correct link: United States (Q30)
+- 'russian' in: The [[Russian]] ate up the ground in a swift last lap to shave 0.36 seconds off the previous best of 2:29.34 set by Mozambique 's Maria Mutola in the same stadium in August last year .
+  correct link: NIL
+- 'yugoslavia' in: The pact ends five years of hostility after Croatia 's secession from federal [[Yugoslavia]] .
+  correct link: Yugoslavia (Q36704)
+- 'lewis' in: …r wickets ) 339 Fall of wickets : 1-106 2-239 3-334 4-334 To bat : Wasim Akram , Moin Khan , Mushtaq Ahmed , Waqar Younis , Mohammad Akam Bowling ( to date ) : [[Lewis]] 12-1-76-0 , Mullally 22-6-56-2 , Croft 29-6-64-1 , Cork 14.3-4-45-1 , Salisbury 17-0-91-0
+  correct link: NIL
+- 'johnson' in: But Christie did not announce his decision to run until the eve of the meeting when organisers also confirmed [[Johnson]] would take part .
+  correct link: NIL
+Always return policy_questions (an empty list if none).

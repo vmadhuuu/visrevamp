@@ -1,0 +1,240 @@
+{
+  "manifest_schema_version": "wikidatatables2024-r2-split-manifest-v2",
+  "protocol_version": "wikidatatables2024-r2-experiment-v1",
+  "status": "TEMPLATE_NOT_EXECUTED",
+  "experiment_contract": {
+    "path": "wikidatatables2024_r2_experiment_contract.md",
+    "sha256": "REQUIRED_BEFORE_EXECUTION",
+    "research_claim": "VisRevamp allocates limited human attention and expensive AI computation to annotations where repair has the greatest expected value."
+  },
+  "created_at_utc": "REQUIRED_BEFORE_EXECUTION",
+  "freeze_timestamp_utc": "REQUIRED_BEFORE_FINAL_TEST_UNLOCK",
+  "dataset": {
+    "name": "WikidataTables2024R2",
+    "version": "2024_R2",
+    "release_date": "2024-11-22",
+    "authoritative_url": "https://zenodo.org/records/14207232",
+    "doi": "10.5281/zenodo.14207232",
+    "knowledge_graph": "Wikidata",
+    "knowledge_graph_snapshot": "REQUIRED",
+    "license": "REQUIRED",
+    "license_artifact_sha256": "REQUIRED",
+    "raw_artifact_sha256": "REQUIRED",
+    "metadata_only_count_audit": {
+      "tables": 78745,
+      "eligible_targets": 1237548,
+      "excluded_targets": 0,
+      "exclusion_reasons_artifact": "REQUIRED",
+      "audit_sha256": "REQUIRED"
+    },
+    "contamination_attestation": {
+      "repository_search_complete": false,
+      "team_attestation_complete": false,
+      "known_prior_exposure_components": [],
+      "excluded_component_ids": [],
+      "notes": "REQUIRED"
+    }
+  },
+  "target_identity": {
+    "format": "dataset_version/table_id/row_index/column_index/task",
+    "task": "CEA_OR_EQUIVALENT_KEY_CELL_ENTITY_LINKING",
+    "coordinate_only_target_artifact_sha256": "85e9f33ce912aaa03766a4630f7e69ac39a97639323fb489b7cb5026ab7e476d",
+    "coordinate_manifest_created_by_independent_steward": false,
+    "coordinate_manifest_contains_gold_uri": false,
+    "uri_normalization_spec_sha256": "REQUIRED",
+    "equivalence_policy_sha256": "REQUIRED",
+    "duplicate_target_count": 0,
+    "missing_identifier_count": 0
+  },
+  "component_construction": {
+    "label_blind": true,
+    "algorithm": "union_find",
+    "normalization": "Unicode-aware casefold; trim and collapse whitespace; preserve row boundaries and numeric values",
+    "edges": [
+      "identical_normalized_table_fingerprint",
+      "same_column_count_and_row_count_ratio_gte_0.80_and_bottom_hash_LSH_candidate_and_cell_set_jaccard_gte_0.80"
+    ],
+    "implementation_commit": "REQUIRED",
+    "component_table_sha256": "REQUIRED",
+    "near_duplicate_report_sha256": "REQUIRED",
+    "component_count": 78604,
+    "largest_component_tables": 5,
+    "cross_split_edge_count": 0,
+    "oversized_padding_buckets_discarded": 14,
+    "informative_oversized_buckets_unresolved": 0,
+    "r1_overlap_artifact_sha256": "afe8f0a0ea5012bcb13b7290e33f0fa5fa9c416892514deb31baf3d6115e298d",
+    "r1_linked_r2_tables_excluded": 51
+  },
+  "split_assignment": {
+    "rng": "PCG64",
+    "seed": 20260917,
+    "target_proportions": {
+      "pilot": 0.10,
+      "development": 0.30,
+      "calibration": 0.30,
+      "final_test": 0.30
+    },
+    "label_blind_balance_fields": [
+      "target_count",
+      "table_count",
+      "source_domain_or_generator_family",
+      "table_size_bin",
+      "normalized_schema_signature_bin"
+    ],
+    "assignment_artifact": "REQUIRED",
+    "assignment_sha256": "REQUIRED",
+    "split_summary": {
+      "pilot": {"components": 1688, "tables": 1688, "targets": 1850, "targeted_terra_calls": 100, "random_terra_calls": 100},
+      "development": {"components": 4638, "tables": 4638, "targets": 5550, "targeted_terra_calls": 300, "random_terra_calls": 300},
+      "calibration": {"components": 4592, "tables": 4592, "targets": 5550, "targeted_terra_calls": 300, "random_terra_calls": 300},
+      "final_test": {"components": 4536, "tables": 4537, "targets": 5550, "targeted_terra_calls": 300, "random_terra_calls": 300}
+    }
+  },
+  "label_access": {
+    "pilot": {
+      "status": "LOCKED_UNTIL_PILOT_PREDICTIONS_HASHED",
+      "authorized_role": "pilot_evaluator",
+      "access_log_sha256": "REQUIRED"
+    },
+    "development": {
+      "status": "LOCKED_UNTIL_PILOT_GATE_PASSED",
+      "authorized_role": "development_analyst",
+      "access_log_sha256": "REQUIRED"
+    },
+    "calibration": {
+      "status": "LOCKED_UNTIL_MODEL_SPECIFICATION_HASHED",
+      "authorized_role": "calibration_analyst",
+      "access_log_sha256": "REQUIRED"
+    },
+    "final_test": {
+      "status": "INACCESSIBLE_UNTIL_FREEZE_OFFICER_SIGNOFF",
+      "custodian": "REQUIRED_INDEPENDENT_STEWARD",
+      "encrypted_artifact_sha256": "REQUIRED",
+      "unlock_timestamp_utc": null,
+      "access_log_sha256": "REQUIRED_AFTER_UNLOCK"
+    }
+  },
+  "base_annotation": {
+    "source_or_model": "gpt-5.6-luna",
+    "model_snapshot": "REQUIRED_IMMUTABLE_RETURNED_IDENTIFIER_FOR_GPT_5_6_LUNA",
+    "sampled_target_count": 18500,
+    "target_complete": true,
+    "planned_logical_requests_independent_target_batches": 1542,
+    "upper_attempts_with_retry_reserve": 1774,
+    "parameters_sha256": "REQUIRED",
+    "prompt_sha256": "REQUIRED_OR_NOT_APPLICABLE",
+    "output_schema_sha256": "REQUIRED",
+    "predictions_sha256": "REQUIRED_BEFORE_REPAIR_CALLS",
+    "official_labels_available_to_process": false
+  },
+  "candidate_retrieval": {
+    "knowledge_graph_snapshot": "REQUIRED",
+    "index_version": "REQUIRED",
+    "index_sha256": "REQUIRED",
+    "retriever_commit": "REQUIRED",
+    "retrieval_parameters_sha256": "REQUIRED",
+    "ranker_parameters_sha256": "REQUIRED",
+    "top_k": null,
+    "gold_candidate_injection": false,
+    "candidate_artifact_sha256": "REQUIRED_BEFORE_MODEL_CALLS"
+  },
+  "model_calls": {
+    "repair": {
+      "provider": "openai",
+      "model": "gpt-5.6-terra",
+      "model_snapshot": "REQUIRED_IMMUTABLE_RETURNED_IDENTIFIER_FOR_GPT_5_6_TERRA",
+      "prompt_sha256": "REQUIRED",
+      "schema_sha256": "REQUIRED",
+      "parameters": {
+        "reasoning_effort": "REQUIRED",
+        "temperature": "REQUIRED_OR_NOT_SUPPORTED",
+        "max_output_tokens": null
+      }
+    },
+    "primary_arm_budgets": {
+      "visrevamp_targeted_terra_calls": 1000,
+      "evaluation_only_random_terra_calls": 1000,
+      "verifier_calls": 0,
+      "arms_disjoint": true,
+      "same_prompt_schema_parameters_candidates_and_retry_rule": true
+    },
+    "verifier": {
+      "primary_experiment_enabled": false,
+      "calls": 0,
+      "status": "OPTIONAL_LATER_ABLATION_REQUIRING_SEPARATE_CONTRACT"
+    },
+    "retry_policy": "One identical retry for transport or schema failure only",
+    "call_allocation_sha256": "REQUIRED",
+    "price_table_sha256": "REQUIRED",
+    "expected_total_usd": 11.3324,
+    "upper_total_usd": 25.8703,
+    "approved_stop_usd": 45.0,
+    "hard_stop_usd": 300.0
+  },
+  "risk_and_sampling": {
+    "risk_contract_sha256": "REQUIRED",
+    "target_to_random_ratio": "1:1",
+    "targeted_calls": 1000,
+    "random_calls": 1000,
+    "random_arm_role": "EVALUATION_ONLY_NOT_DEPLOYED",
+    "random_sampling_rule": "Simple random without replacement from the same eligible corpus after removing targeted IDs solely to keep arms disjoint",
+    "arms_disjoint": true,
+    "official_labels_used": false,
+    "sampling_seed": 20260901,
+    "sampling_artifact_sha256": "REQUIRED",
+    "uses_official_labels": false
+  },
+  "runtime_features": {
+    "contract_path": "runtime_feature_contract.json",
+    "contract_sha256": "REQUIRED",
+    "transformation_pipeline_sha256": "REQUIRED",
+    "feature_table_sha256": "REQUIRED_BEFORE_FINAL_TEST_UNLOCK"
+  },
+  "calibration": {
+    "primary_model": "L2_regularized_multinomial_logistic_regression",
+    "regularization_grid": [0.01, 0.1, 1.0, 10.0],
+    "selection": "component_grouped_development_CV_minimum_log_loss_tie_stronger_regularization",
+    "probability_calibrator": "one_vs_rest_Platt_then_simplex_renormalization",
+    "damage_safety_audit": "binary_Platt_calibration",
+    "original_error_model": "binary_logistic_regression",
+    "isotonic_gate_min_events_per_class": 200,
+    "bootstrap": {
+      "unit": "component",
+      "replicates": 2000,
+      "seed": 20260923,
+      "interval": "percentile_95"
+    },
+    "fitted_model_sha256": "REQUIRED_BEFORE_FINAL_TEST_UNLOCK",
+    "calibrator_sha256": "REQUIRED_BEFORE_FINAL_TEST_UNLOCK"
+  },
+  "primary_evaluation": {
+    "acceptance_rule": "Accept a valid non-abstaining Terra change; otherwise preserve Luna",
+    "metrics": [
+      "errors_repaired",
+      "correct_annotations_damaged",
+      "net_error_reduction",
+      "repair_precision",
+      "cost_per_net_correction",
+      "targeted_minus_random_improvement_under_equal_compute"
+    ],
+    "targeted_actions_sha256": "REQUIRED_BEFORE_FINAL_TEST_UNLOCK",
+    "random_actions_sha256": "REQUIRED_BEFORE_FINAL_TEST_UNLOCK",
+    "optional_verifier_ablation_included": false
+  },
+  "analysis": {
+    "code_commit": "REQUIRED",
+    "environment_lock_sha256": "REQUIRED",
+    "planned_metrics_sha256": "REQUIRED",
+    "planned_tests_sha256": "REQUIRED",
+    "analysis_seed": 20260923,
+    "run_once_output_sha256": "REQUIRED_AFTER_UNLOCK"
+  },
+  "freeze_signoff": {
+    "checklist_path": "freeze_and_leakage_checklist.md",
+    "checklist_sha256": "REQUIRED",
+    "freeze_officer": "REQUIRED",
+    "signed": false,
+    "deviations": [],
+    "deviation_policy": "Any post-unlock method change is separately versioned and labeled exploratory."
+  }
+}

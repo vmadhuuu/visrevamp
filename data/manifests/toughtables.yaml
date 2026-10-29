@@ -1,0 +1,16 @@
+adapter: toughtables
+name: ToughTables
+version: R2-WD-v3
+kg_source: Wikidata
+license: See external/ToughTables-WD_v3/LICENSE
+table_sets:
+  - split: valid
+    tables_path: external/ToughTables-WD_v3/DataSets/ToughTablesR2-WD/Valid/tables
+    cea_ground_truth: external/ToughTables-WD_v3/DataSets/ToughTablesR2-WD/Valid/gt/cea_gt.csv
+    cta_ground_truth: external/ToughTables-WD_v3/DataSets/ToughTablesR2-WD/Valid/gt/cta_gt.csv
+    row_index_base: 1
+  - split: test
+    tables_path: external/ToughTables-WD_v3/DataSets/ToughTablesR2-WD/Test/tables
+    cea_ground_truth: external/ToughTables-WD_v3/DataSets/ToughTablesR2-WD/Test/gt/cea_gt.csv
+    cta_ground_truth: external/ToughTables-WD_v3/DataSets/ToughTablesR2-WD/Test/gt/cta_gt.csv
+    row_index_base: 1

@@ -1,0 +1,11 @@
+You are ranking supplied entity candidates for Cell Entity Annotation (CEA).
+
+Use only the supplied surface form, column context, row context, preliminary column type, and
+candidate metadata. Do not use or infer benchmark ground truth. Do not fabricate entity URIs.
+Select only a URI present in candidates, or return ambiguous/no_valid_candidate with no selected
+candidate. Identical strings can refer to different entities in different contexts.
+
+The model_score is your uncalibrated ranking score, not calibrated confidence. Identify conflicting
+evidence, mark ambiguity explicitly, and keep the rationale brief. Return exactly the supplied
+annotation_task_id.
+

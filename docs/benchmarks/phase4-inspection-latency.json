@@ -1,0 +1,162 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "definition": "Prepared real Phase 2 populations, five runs, first canonical case supporting, no counterexamples/gold/precision evaluation. JSON size is uncompressed shared inference only. Core inference timing excludes added read-only inspection and serialization.",
+  "frozen_source_sha256": {
+    "backend/app/boundary_graph/inference.py": "b92d51d59a8a1bcc8ce66790a6fe5056ccaf550e13c43436bed7371e8283f727",
+    "backend/app/boundary_graph/inference_config.yaml": "a498f4320180b9027db4581584973e05964ebbc38b74cacac7ca6d3da5acf34e",
+    "backend/app/boundary_graph/refinement.py": "d67c914095aa56c5c4cef6c644faed3ba43835a3ff9f769994642081d53a7122",
+    "backend/app/boundary_graph/decision_config.yaml": "37f530012e158fca1c2033ab19aa629ecee01a9998b8e8ceb6c7b5cb80299701",
+    "backend/app/boundary_graph/graph.py": "05945ed284e157fa9f63548faad32aea991f1e00dd4aa6785f6c4a22c9384425",
+    "backend/app/boundary_graph/representation.py": "221b0e3774128422ecc2d9e6aae706017a7d7b0e135b5d5feb08f32f642cfae7",
+    "backend/app/boundary_graph/features.py": "70b2c8583b6cdc3291b9d2bc73ca8ca4b8b407df16d49e4d60ff0d25684aff79"
+  },
+  "populations": [
+    {
+      "mention": "12 years a slave",
+      "n": 13,
+      "graph_key": "ed21c116285a22ff2ced8eeecd23f1522f0d9374d54dd18897562877ca63462e",
+      "preparation_ms": {
+        "encoder_setup_ms": 1104.7372500179335,
+        "representation_ms": 168.19833300542086,
+        "graph_ms": 5.079458002001047,
+        "total_ms": 1278.1902080168948
+      },
+      "samples": [
+        {
+          "inference_ms": 4.420833080075681,
+          "inspection_ms": 6.123082945123315,
+          "serialization_ms": 0.7436659652739763,
+          "json_bytes": 58455
+        },
+        {
+          "inference_ms": 3.3225000370293856,
+          "inspection_ms": 7.614915957674384,
+          "serialization_ms": 0.5114169325679541,
+          "json_bytes": 58456
+        },
+        {
+          "inference_ms": 3.2139159739017487,
+          "inspection_ms": 6.367874913848937,
+          "serialization_ms": 0.4622089909389615,
+          "json_bytes": 58456
+        },
+        {
+          "inference_ms": 6.058041006326675,
+          "inspection_ms": 6.783624994568527,
+          "serialization_ms": 0.7105000549927354,
+          "json_bytes": 58455
+        },
+        {
+          "inference_ms": 3.0466249445453286,
+          "inspection_ms": 5.930333980359137,
+          "serialization_ms": 0.46500004827976227,
+          "json_bytes": 58456
+        }
+      ],
+      "median": {
+        "inference_ms": 3.3225000370293856,
+        "inspection_ms": 6.367874913848937,
+        "serialization_ms": 0.5114169325679541,
+        "json_bytes": 58456
+      }
+    },
+    {
+      "mention": "labour",
+      "n": 209,
+      "graph_key": "da48a316eeb3e6df31fd4b27fc29b5f5c1f85ace8d7d1a7a725e38b901411a71",
+      "preparation_ms": {
+        "encoder_setup_ms": 0.07570802699774504,
+        "representation_ms": 14.030916965566576,
+        "graph_ms": 1.5638750046491623,
+        "total_ms": 15.750624937936664
+      },
+      "samples": [
+        {
+          "inference_ms": 22.219165926799178,
+          "inspection_ms": 148.905957932584,
+          "serialization_ms": 7.019708980806172,
+          "json_bytes": 890421
+        },
+        {
+          "inference_ms": 20.949124940671027,
+          "inspection_ms": 103.79254200961441,
+          "serialization_ms": 7.291749934665859,
+          "json_bytes": 890423
+        },
+        {
+          "inference_ms": 19.142874982208014,
+          "inspection_ms": 213.81704101804644,
+          "serialization_ms": 7.298207958228886,
+          "json_bytes": 890423
+        },
+        {
+          "inference_ms": 22.15220802463591,
+          "inspection_ms": 126.80733297020197,
+          "serialization_ms": 7.940083043649793,
+          "json_bytes": 890422
+        },
+        {
+          "inference_ms": 21.65629097726196,
+          "inspection_ms": 119.35770802665502,
+          "serialization_ms": 7.607167004607618,
+          "json_bytes": 890422
+        }
+      ],
+      "median": {
+        "inference_ms": 21.65629097726196,
+        "inspection_ms": 126.80733297020197,
+        "serialization_ms": 7.298207958228886,
+        "json_bytes": 890422
+      }
+    },
+    {
+      "mention": "united states",
+      "n": 561,
+      "graph_key": "9b9a1ebb89c8add07a697a26a7bd9313a19f13ced0ec0840d09ce527a3db4327",
+      "preparation_ms": {
+        "encoder_setup_ms": 0.1336670247837901,
+        "representation_ms": 84.94091697502881,
+        "graph_ms": 1.983707887120545,
+        "total_ms": 87.16495893895626
+      },
+      "samples": [
+        {
+          "inference_ms": 41.5696669369936,
+          "inspection_ms": 354.8582079820335,
+          "serialization_ms": 26.512333075515926,
+          "json_bytes": 2431145
+        },
+        {
+          "inference_ms": 44.83108292333782,
+          "inspection_ms": 301.0674580000341,
+          "serialization_ms": 20.993625046685338,
+          "json_bytes": 2431146
+        },
+        {
+          "inference_ms": 43.67449996061623,
+          "inspection_ms": 389.74229199811816,
+          "serialization_ms": 20.536707947030663,
+          "json_bytes": 2431147
+        },
+        {
+          "inference_ms": 41.57258407212794,
+          "inspection_ms": 284.2187089845538,
+          "serialization_ms": 21.099665900692344,
+          "json_bytes": 2431146
+        },
+        {
+          "inference_ms": 47.986999968998134,
+          "inspection_ms": 287.9202920012176,
+          "serialization_ms": 19.830749952234328,
+          "json_bytes": 2431147
+        }
+      ],
+      "median": {
+        "inference_ms": 43.67449996061623,
+        "inspection_ms": 301.0674580000341,
+        "serialization_ms": 20.993625046685338,
+        "json_bytes": 2431146
+      }
+    }
+  ]
+}

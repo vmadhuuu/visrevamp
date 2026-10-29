@@ -1,0 +1,17 @@
+{
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "browser": "Playwright default Chromium",
+  "playwright_version": "1.47.2",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fixture": "Explicit UI stress fixture, not a real inference/evaluation population. One measured selection, not a median or latency guarantee.",
+  "samples": [
+    {
+      "population": 561,
+      "selection_to_second_frame_ms": 65.29999995231628,
+      "metric": "Native case click to second animation frame, including coordinated views; UI fixtures only, no inference measurement."
+    }
+  ]
+}

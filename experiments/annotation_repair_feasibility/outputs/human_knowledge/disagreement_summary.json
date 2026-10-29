@@ -1,0 +1,343 @@
+{
+  "aida_rf:dev": {
+    "arbitration": {
+      "all three differ": 61,
+      "both references disagree with model": 621,
+      "model = other reference": 166
+    },
+    "errors": 848,
+    "evidence": {
+      "absent": 104,
+      "in_candidates": 168,
+      "in_prior": 42,
+      "n/a (NIL target)": 534
+    },
+    "kind": {
+      "missed_link": 33,
+      "spurious_link": 534,
+      "wrong_entity": 281
+    },
+    "mentions": 5916,
+    "primary": {
+      "context disambiguation (target available)": 219,
+      "convention-dependent": 351,
+      "external knowledge (target absent)": 51,
+      "other model error (target available)": 43,
+      "reference-disputed": 184
+    },
+    "prior_linker_agrees_with_model_against_reference": 120,
+    "relation": {
+      "demonym/people<->country": 18,
+      "event/season specificity": 16,
+      "geographic granularity": 32,
+      "institution<->place metonymy": 11,
+      "missed_link: named entity": 33,
+      "other": 77,
+      "place<->team metonymy": 53,
+      "same-name homonym": 73,
+      "spurious_link: name match": 302,
+      "spurious_link: other entity": 232,
+      "team granularity": 1
+    },
+    "spurious_link_reference_links_entity_elsewhere": 35,
+    "surface_patterns": {
+      "errors_in_repeated": 445,
+      "max": 11,
+      "patterns": 552
+    }
+  },
+  "aida_rf:test": {
+    "arbitration": {
+      "all three differ": 61,
+      "both references disagree with model": 704,
+      "model = other reference": 134
+    },
+    "errors": 899,
+    "evidence": {
+      "absent": 129,
+      "in_candidates": 166,
+      "in_prior": 46,
+      "n/a (NIL target)": 558
+    },
+    "kind": {
+      "missed_link": 75,
+      "spurious_link": 558,
+      "wrong_entity": 266
+    },
+    "mentions": 5614,
+    "primary": {
+      "context disambiguation (target available)": 206,
+      "convention-dependent": 401,
+      "external knowledge (target absent)": 99,
+      "other model error (target available)": 42,
+      "reference-disputed": 151
+    },
+    "prior_linker_agrees_with_model_against_reference": 87,
+    "relation": {
+      "demonym/people<->country": 17,
+      "event/season specificity": 14,
+      "geographic granularity": 21,
+      "institution<->place metonymy": 5,
+      "missed_link: concept": 1,
+      "missed_link: named entity": 74,
+      "other": 47,
+      "place<->team metonymy": 43,
+      "same-name homonym": 117,
+      "spurious_link: name match": 400,
+      "spurious_link: other entity": 158,
+      "team granularity": 2
+    },
+    "spurious_link_reference_links_entity_elsewhere": 26,
+    "surface_patterns": {
+      "errors_in_repeated": 501,
+      "max": 18,
+      "patterns": 550
+    }
+  },
+  "aidaclean_rf:dev": {
+    "arbitration": {
+      "all three differ": 61,
+      "both references disagree with model": 621,
+      "model = other reference": 106
+    },
+    "errors": 788,
+    "evidence": {
+      "absent": 167,
+      "in_candidates": 203,
+      "in_prior": 46,
+      "n/a (NIL target)": 372
+    },
+    "kind": {
+      "missed_link": 107,
+      "spurious_link": 372,
+      "wrong_entity": 309
+    },
+    "mentions": 5915,
+    "primary": {
+      "context disambiguation (target available)": 198,
+      "convention-dependent": 356,
+      "external knowledge (target absent)": 53,
+      "other model error (target available)": 49,
+      "reference-disputed": 132
+    },
+    "prior_linker_agrees_with_model_against_reference": 115,
+    "relation": {
+      "demonym/people<->country": 26,
+      "event/season specificity": 26,
+      "geographic granularity": 42,
+      "institution<->place metonymy": 12,
+      "missed_link: named entity": 107,
+      "other": 55,
+      "place<->team metonymy": 52,
+      "same-name homonym": 92,
+      "spurious_link: name match": 226,
+      "spurious_link: other entity": 146,
+      "team granularity": 4
+    },
+    "spurious_link_reference_links_entity_elsewhere": 26,
+    "surface_patterns": {
+      "errors_in_repeated": 403,
+      "max": 14,
+      "patterns": 524
+    }
+  },
+  "aidaclean_rf:test": {
+    "arbitration": {
+      "all three differ": 61,
+      "both references disagree with model": 704,
+      "model = other reference": 56
+    },
+    "errors": 821,
+    "evidence": {
+      "absent": 161,
+      "in_candidates": 198,
+      "in_prior": 30,
+      "n/a (NIL target)": 432
+    },
+    "kind": {
+      "missed_link": 114,
+      "spurious_link": 432,
+      "wrong_entity": 275
+    },
+    "mentions": 5608,
+    "primary": {
+      "context disambiguation (target available)": 200,
+      "convention-dependent": 373,
+      "external knowledge (target absent)": 108,
+      "other model error (target available)": 46,
+      "reference-disputed": 94
+    },
+    "prior_linker_agrees_with_model_against_reference": 90,
+    "relation": {
+      "demonym/people<->country": 14,
+      "event/season specificity": 9,
+      "geographic granularity": 29,
+      "institution<->place metonymy": 13,
+      "missed_link: concept": 2,
+      "missed_link: named entity": 112,
+      "other": 34,
+      "place<->team metonymy": 25,
+      "same-name homonym": 147,
+      "spurious_link: name match": 317,
+      "spurious_link: other entity": 115,
+      "team granularity": 4
+    },
+    "spurious_link_reference_links_entity_elsewhere": 38,
+    "surface_patterns": {
+      "errors_in_repeated": 430,
+      "max": 12,
+      "patterns": 534
+    }
+  },
+  "cweb_rf:dev": {
+    "errors": 1006,
+    "evidence": {
+      "absent": 286,
+      "in_candidates": 93,
+      "in_prior": 627
+    },
+    "kind": {
+      "missed_link": 314,
+      "wrong_entity": 692
+    },
+    "mentions": 3792,
+    "primary": {
+      "context disambiguation (target available)": 184,
+      "convention-dependent": 165,
+      "external knowledge (target absent)": 260,
+      "other model error (target available)": 397
+    },
+    "prior_linker_agrees_with_model_against_reference": 175,
+    "relation": {
+      "demonym/people<->country": 29,
+      "event/season specificity": 9,
+      "geographic granularity": 35,
+      "institution<->place metonymy": 8,
+      "missed_link: named entity": 314,
+      "other": 315,
+      "place<->team metonymy": 65,
+      "same-name homonym": 212,
+      "team granularity": 19
+    },
+    "spurious_link_reference_links_entity_elsewhere": 0,
+    "surface_patterns": {
+      "errors_in_repeated": 592,
+      "max": 18,
+      "patterns": 599
+    }
+  },
+  "cweb_rf:test": {
+    "errors": 2057,
+    "evidence": {
+      "absent": 548,
+      "in_candidates": 147,
+      "in_prior": 1362
+    },
+    "kind": {
+      "missed_link": 738,
+      "wrong_entity": 1319
+    },
+    "mentions": 7324,
+    "primary": {
+      "context disambiguation (target available)": 394,
+      "convention-dependent": 276,
+      "external knowledge (target absent)": 510,
+      "other model error (target available)": 877
+    },
+    "prior_linker_agrees_with_model_against_reference": 334,
+    "relation": {
+      "demonym/people<->country": 36,
+      "event/season specificity": 29,
+      "geographic granularity": 78,
+      "institution<->place metonymy": 23,
+      "missed_link: concept": 4,
+      "missed_link: named entity": 734,
+      "other": 582,
+      "place<->team metonymy": 102,
+      "same-name homonym": 465,
+      "team granularity": 4
+    },
+    "spurious_link_reference_links_entity_elsewhere": 0,
+    "surface_patterns": {
+      "errors_in_repeated": 1081,
+      "max": 24,
+      "patterns": 1285
+    }
+  },
+  "wnedwiki_rf:dev": {
+    "errors": 338,
+    "evidence": {
+      "absent": 190,
+      "in_candidates": 11,
+      "in_prior": 137
+    },
+    "kind": {
+      "missed_link": 86,
+      "wrong_entity": 252
+    },
+    "mentions": 1959,
+    "primary": {
+      "context disambiguation (target available)": 53,
+      "convention-dependent": 83,
+      "external knowledge (target absent)": 143,
+      "other model error (target available)": 59
+    },
+    "prior_linker_agrees_with_model_against_reference": 102,
+    "relation": {
+      "demonym/people<->country": 13,
+      "event/season specificity": 44,
+      "geographic granularity": 5,
+      "institution<->place metonymy": 10,
+      "missed_link: concept": 3,
+      "missed_link: named entity": 83,
+      "other": 97,
+      "place<->team metonymy": 7,
+      "same-name homonym": 75,
+      "team granularity": 1
+    },
+    "spurious_link_reference_links_entity_elsewhere": 0,
+    "surface_patterns": {
+      "errors_in_repeated": 45,
+      "max": 7,
+      "patterns": 312
+    }
+  },
+  "wnedwiki_rf:test": {
+    "errors": 789,
+    "evidence": {
+      "absent": 399,
+      "in_candidates": 39,
+      "in_prior": 351
+    },
+    "kind": {
+      "missed_link": 191,
+      "wrong_entity": 598
+    },
+    "mentions": 4806,
+    "primary": {
+      "context disambiguation (target available)": 159,
+      "convention-dependent": 164,
+      "external knowledge (target absent)": 353,
+      "other model error (target available)": 113
+    },
+    "prior_linker_agrees_with_model_against_reference": 174,
+    "relation": {
+      "demonym/people<->country": 26,
+      "event/season specificity": 56,
+      "geographic granularity": 36,
+      "institution<->place metonymy": 1,
+      "missed_link: concept": 24,
+      "missed_link: named entity": 167,
+      "other": 205,
+      "place<->team metonymy": 15,
+      "same-name homonym": 253,
+      "team granularity": 6
+    },
+    "spurious_link_reference_links_entity_elsewhere": 0,
+    "surface_patterns": {
+      "errors_in_repeated": 127,
+      "max": 10,
+      "patterns": 712
+    }
+  }
+}

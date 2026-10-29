@@ -1,0 +1,29 @@
+aida_rf full 11 121.1s
+aida_rf full 23 89.6s
+aida_rf full 37 131.4s
+aida_rf full 41 96.3s
+aida_rf full 53 95.3s
+aida_rf full 61 95.3s
+aida_rf full 67 99.8s
+aida_rf full 71 98.2s
+aida_rf full 79 85.8s
+aida_rf full 83 83.8s
+aida_rf llm 11 50.4s
+aida_rf llm 23 54.5s
+aida_rf llm 37 48.5s
+aida_rf llm 41 46.7s
+aida_rf llm 53 42.5s
+aida_rf llm 61 40.9s
+aida_rf llm 67 40.2s
+aida_rf llm 71 41.7s
+aida_rf llm 79 38.8s
+aida_rf llm 83 38.0s
+{
+ "aida_rf": {
+  "dev_mentions": 4230,
+  "dev_error_rate": 0.1303,
+  "dev_auc": 0.7324,
+  "test_auc_full (diagnostic only)": 0.7265,
+  "test_auc_llm (diagnostic only)": 0.3901
+ }
+}

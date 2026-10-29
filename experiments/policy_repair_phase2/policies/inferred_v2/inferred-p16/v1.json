@@ -1,0 +1,66 @@
+{
+ "policy_id": "inferred-p16",
+ "version": 1,
+ "category": "granularity",
+ "statement": "The sample includes abstract or associated-entity targets for ideological expressions: 'Islamists' links to Islamism, while 'Nazi' modifying gestures links to Nazi Germany. These do not establish a single rule choosing among ideology, adherents, party, regime, and state.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Collective ideological labels",
+  "Ideological adjectives modifying behavior or symbols"
+ ],
+ "exceptions": [
+  "An explicitly named organization or person should not be replaced by a broad ideology merely because it has that affiliation."
+ ],
+ "conflict_resolution": "Record these as narrow observed mappings. For new ideological mentions, determine the semantic referent and seek more reference evidence before choosing a broader associated concept.",
+ "unresolved_choices": [
+  "The sample includes abstract or associated-entity targets for ideological expressions: 'Islamists' links to Islamism, while 'Nazi' modifying gestures links to Nazi Germany. These do not establish a single rule choosing among ideology, adherents, party, regime, and state."
+ ],
+ "source": "inferred",
+ "rule_type": "unresolved",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "weak"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:936:20",
+   "mention": "islamists",
+   "context": "…ps have also voiced protest because they said Palestinian Islamist Hamas as well as the banned Algerian Islamic Salvation Front ( FIS ) are among those radical [[Islamists]] attending the conference .",
+   "target": "Q189746",
+   "target_label": "Islamism",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:765:1",
+   "mention": "nazi",
+   "context": "German police made [[Nazi]] gestures , officials say .",
+   "target": "Q7318",
+   "target_label": "Nazi Germany",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

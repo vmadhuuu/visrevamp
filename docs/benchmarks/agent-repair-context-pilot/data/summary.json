@@ -1,0 +1,664 @@
+{
+ "scorer": "SemTab CEA rule (as in app/evaluation/grasp_published.py): a target is correct when its annotation's QID is in accepted_uris, or the annotation is NIL and the reference is NIL. Every target carries an annotation (GRASP NIL counts as submitted), so precision = recall = F1 = accuracy here. Abstention and invalid outputs keep GRASP's annotation and are scored as GRASP's.",
+ "kg": "live Wikidata API (no benchmark KG snapshot available); proposed QIDs validated to exist at query time",
+ "main": {
+  "c0_grasp_on_c1_targets": {
+   "targets": 200,
+   "accuracy_before": 0.69,
+   "accuracy_after": 0.69,
+   "fixed": 0,
+   "broken": 0,
+   "net": 0,
+   "still_wrong": 62,
+   "proposed_changes": 0,
+   "change_precision": null,
+   "decisions": {
+    "original": 200
+   },
+   "abstention_rate": 0.0,
+   "invalid_or_error_retained": 0,
+   "nil": {
+    "gold_nil": 27,
+    "gold_nil_correct_after": 12,
+    "nil_assigned": 23,
+    "nil_assigned_wrongly": 11
+   },
+   "gold_retrieved_anywhere": 0,
+   "tool_calls": 0,
+   "cost_usd": 0,
+   "latency_s_total": 0,
+   "tokens": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  },
+  "c1_benchmark": {
+   "targets": 200,
+   "accuracy_before": 0.69,
+   "accuracy_after": 0.75,
+   "fixed": 20,
+   "broken": 8,
+   "net": 12,
+   "still_wrong": 50,
+   "proposed_changes": 38,
+   "change_precision": 0.526,
+   "decisions": {
+    "keep": 141,
+    "replace": 38,
+    "nil": 3,
+    "abstain": 18
+   },
+   "abstention_rate": 0.09,
+   "invalid_or_error_retained": 0,
+   "nil": {
+    "gold_nil": 27,
+    "gold_nil_correct_after": 7,
+    "nil_assigned": 10,
+    "nil_assigned_wrongly": 3
+   },
+   "gold_retrieved_anywhere": 147,
+   "tool_calls": 309,
+   "cost_usd": 6.307,
+   "latency_s_total": 2051.7,
+   "tokens": {
+    "input_tokens": 799500,
+    "cached_input_tokens": 464002,
+    "output_tokens": 32985,
+    "reasoning_tokens": 2503
+   }
+  },
+  "paired_context": {
+   "targets_with_source_context": 179,
+   "c0_grasp": {
+    "targets": 179,
+    "accuracy_before": 0.654,
+    "accuracy_after": 0.654,
+    "fixed": 0,
+    "broken": 0,
+    "net": 0,
+    "still_wrong": 62,
+    "proposed_changes": 0,
+    "change_precision": null,
+    "decisions": {
+     "original": 179
+    },
+    "abstention_rate": 0.0,
+    "invalid_or_error_retained": 0,
+    "nil": {
+     "gold_nil": 27,
+     "gold_nil_correct_after": 12,
+     "nil_assigned": 23,
+     "nil_assigned_wrongly": 11
+    },
+    "gold_retrieved_anywhere": 0,
+    "tool_calls": 0,
+    "cost_usd": 0,
+    "latency_s_total": 0,
+    "tokens": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "output_tokens": 0,
+     "reasoning_tokens": 0
+    }
+   },
+   "c1_benchmark": {
+    "targets": 179,
+    "accuracy_before": 0.654,
+    "accuracy_after": 0.721,
+    "fixed": 20,
+    "broken": 8,
+    "net": 12,
+    "still_wrong": 50,
+    "proposed_changes": 38,
+    "change_precision": 0.526,
+    "decisions": {
+     "keep": 120,
+     "abstain": 18,
+     "replace": 38,
+     "nil": 3
+    },
+    "abstention_rate": 0.101,
+    "invalid_or_error_retained": 0,
+    "nil": {
+     "gold_nil": 27,
+     "gold_nil_correct_after": 7,
+     "nil_assigned": 10,
+     "nil_assigned_wrongly": 3
+    },
+    "gold_retrieved_anywhere": 126,
+    "tool_calls": 286,
+    "cost_usd": 5.7268,
+    "latency_s_total": 1865.8,
+    "tokens": {
+     "input_tokens": 738139,
+     "cached_input_tokens": 434824,
+     "output_tokens": 30010,
+     "reasoning_tokens": 2373
+    }
+   },
+   "c2_source_context": {
+    "targets": 179,
+    "accuracy_before": 0.654,
+    "accuracy_after": 0.721,
+    "fixed": 19,
+    "broken": 7,
+    "net": 12,
+    "still_wrong": 50,
+    "proposed_changes": 34,
+    "change_precision": 0.559,
+    "decisions": {
+     "keep": 120,
+     "abstain": 22,
+     "replace": 34,
+     "nil": 3
+    },
+    "abstention_rate": 0.123,
+    "invalid_or_error_retained": 0,
+    "nil": {
+     "gold_nil": 27,
+     "gold_nil_correct_after": 8,
+     "nil_assigned": 13,
+     "nil_assigned_wrongly": 5
+    },
+    "gold_retrieved_anywhere": 125,
+    "tool_calls": 288,
+    "cost_usd": 5.8536,
+    "latency_s_total": 1847.5,
+    "tokens": {
+     "input_tokens": 760817,
+     "cached_input_tokens": 447706,
+     "output_tokens": 29841,
+     "reasoning_tokens": 1917
+    }
+   },
+   "improved_by_context": [
+    "m25-1fd172cac9ed493afb4ce93b",
+    "m25-23bf481a3ca42dfa097d13cb"
+   ],
+   "harmed_by_context": [
+    "m25-6f21c8bbac147f0c225bbf9b",
+    "m25-9ae68aef3bb8a942baf36e66"
+   ],
+   "unchanged_correct": 127,
+   "unchanged_wrong": 48,
+   "same_decision": 172,
+   "added_fields": {
+    "original_column_headers": 175,
+    "original_column_headers|table_caption": 4
+   }
+  }
+ },
+ "diagnostic": {
+  "c0_grasp_on_c1_targets": {
+   "targets": 50,
+   "accuracy_before": 0.06,
+   "accuracy_after": 0.06,
+   "fixed": 0,
+   "broken": 0,
+   "net": 0,
+   "still_wrong": 47,
+   "proposed_changes": 0,
+   "change_precision": null,
+   "decisions": {
+    "original": 50
+   },
+   "abstention_rate": 0.0,
+   "invalid_or_error_retained": 0,
+   "nil": {
+    "gold_nil": 13,
+    "gold_nil_correct_after": 0,
+    "nil_assigned": 15,
+    "nil_assigned_wrongly": 15
+   },
+   "gold_retrieved_anywhere": 0,
+   "tool_calls": 0,
+   "cost_usd": 0,
+   "latency_s_total": 0,
+   "tokens": {
+    "input_tokens": 0,
+    "cached_input_tokens": 0,
+    "output_tokens": 0,
+    "reasoning_tokens": 0
+   }
+  },
+  "c1_benchmark": {
+   "targets": 50,
+   "accuracy_before": 0.06,
+   "accuracy_after": 0.32,
+   "fixed": 13,
+   "broken": 0,
+   "net": 13,
+   "still_wrong": 34,
+   "proposed_changes": 23,
+   "change_precision": 0.565,
+   "decisions": {
+    "replace": 23,
+    "keep": 18,
+    "abstain": 8,
+    "nil": 1
+   },
+   "abstention_rate": 0.16,
+   "invalid_or_error_retained": 0,
+   "nil": {
+    "gold_nil": 13,
+    "gold_nil_correct_after": 0,
+    "nil_assigned": 3,
+    "nil_assigned_wrongly": 3
+   },
+   "gold_retrieved_anywhere": 17,
+   "tool_calls": 111,
+   "cost_usd": 1.7986,
+   "latency_s_total": 602.7,
+   "tokens": {
+    "input_tokens": 265039,
+    "cached_input_tokens": 174106,
+    "output_tokens": 9757,
+    "reasoning_tokens": 1368
+   }
+  },
+  "paired_context": {
+   "targets_with_source_context": 44,
+   "c0_grasp": {
+    "targets": 44,
+    "accuracy_before": 0.068,
+    "accuracy_after": 0.068,
+    "fixed": 0,
+    "broken": 0,
+    "net": 0,
+    "still_wrong": 41,
+    "proposed_changes": 0,
+    "change_precision": null,
+    "decisions": {
+     "original": 44
+    },
+    "abstention_rate": 0.0,
+    "invalid_or_error_retained": 0,
+    "nil": {
+     "gold_nil": 11,
+     "gold_nil_correct_after": 0,
+     "nil_assigned": 12,
+     "nil_assigned_wrongly": 12
+    },
+    "gold_retrieved_anywhere": 0,
+    "tool_calls": 0,
+    "cost_usd": 0,
+    "latency_s_total": 0,
+    "tokens": {
+     "input_tokens": 0,
+     "cached_input_tokens": 0,
+     "output_tokens": 0,
+     "reasoning_tokens": 0
+    }
+   },
+   "c1_benchmark": {
+    "targets": 44,
+    "accuracy_before": 0.068,
+    "accuracy_after": 0.318,
+    "fixed": 11,
+    "broken": 0,
+    "net": 11,
+    "still_wrong": 30,
+    "proposed_changes": 21,
+    "change_precision": 0.524,
+    "decisions": {
+     "keep": 16,
+     "replace": 21,
+     "abstain": 7
+    },
+    "abstention_rate": 0.159,
+    "invalid_or_error_retained": 0,
+    "nil": {
+     "gold_nil": 11,
+     "gold_nil_correct_after": 0,
+     "nil_assigned": 1,
+     "nil_assigned_wrongly": 1
+    },
+    "gold_retrieved_anywhere": 15,
+    "tool_calls": 92,
+    "cost_usd": 1.5599,
+    "latency_s_total": 514.6,
+    "tokens": {
+     "input_tokens": 220734,
+     "cached_input_tokens": 140982,
+     "output_tokens": 8440,
+     "reasoning_tokens": 1247
+    }
+   },
+   "c2_source_context": {
+    "targets": 44,
+    "accuracy_before": 0.068,
+    "accuracy_after": 0.341,
+    "fixed": 12,
+    "broken": 0,
+    "net": 12,
+    "still_wrong": 29,
+    "proposed_changes": 22,
+    "change_precision": 0.545,
+    "decisions": {
+     "keep": 17,
+     "replace": 21,
+     "abstain": 5,
+     "nil": 1
+    },
+    "abstention_rate": 0.114,
+    "invalid_or_error_retained": 0,
+    "nil": {
+     "gold_nil": 11,
+     "gold_nil_correct_after": 1,
+     "nil_assigned": 2,
+     "nil_assigned_wrongly": 1
+    },
+    "gold_retrieved_anywhere": 16,
+    "tool_calls": 85,
+    "cost_usd": 1.5584,
+    "latency_s_total": 462.6,
+    "tokens": {
+     "input_tokens": 219561,
+     "cached_input_tokens": 137786,
+     "output_tokens": 7969,
+     "reasoning_tokens": 678
+    }
+   },
+   "improved_by_context": [
+    "m25-4294bbcd60732a1e1af5da19"
+   ],
+   "harmed_by_context": [],
+   "unchanged_correct": 14,
+   "unchanged_wrong": 29,
+   "same_decision": 43,
+   "added_fields": {
+    "original_column_headers": 44
+   }
+  },
+  "by_stratum": {
+   "gold_nil_grasp_linked": {
+    "c0_grasp": {
+     "targets": 12,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.0,
+     "fixed": 0,
+     "broken": 0,
+     "net": 0,
+     "still_wrong": 12,
+     "proposed_changes": 0,
+     "change_precision": null,
+     "decisions": {
+      "original": 12
+     },
+     "abstention_rate": 0.0,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 12,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 0,
+      "nil_assigned_wrongly": 0
+     },
+     "gold_retrieved_anywhere": 0,
+     "tool_calls": 0,
+     "cost_usd": 0,
+     "latency_s_total": 0,
+     "tokens": {
+      "input_tokens": 0,
+      "cached_input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0
+     }
+    },
+    "c1_benchmark": {
+     "targets": 12,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.0,
+     "fixed": 0,
+     "broken": 0,
+     "net": 0,
+     "still_wrong": 12,
+     "proposed_changes": 4,
+     "change_precision": 0.0,
+     "decisions": {
+      "replace": 4,
+      "keep": 6,
+      "abstain": 2
+     },
+     "abstention_rate": 0.167,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 12,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 0,
+      "nil_assigned_wrongly": 0
+     },
+     "gold_retrieved_anywhere": 0,
+     "tool_calls": 23,
+     "cost_usd": 0.3905,
+     "latency_s_total": 124.0,
+     "tokens": {
+      "input_tokens": 52383,
+      "cached_input_tokens": 31640,
+      "output_tokens": 1991,
+      "reasoning_tokens": 95
+     }
+    }
+   },
+   "grasp_nil_gold_linked": {
+    "c0_grasp": {
+     "targets": 12,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.0,
+     "fixed": 0,
+     "broken": 0,
+     "net": 0,
+     "still_wrong": 12,
+     "proposed_changes": 0,
+     "change_precision": null,
+     "decisions": {
+      "original": 12
+     },
+     "abstention_rate": 0.0,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 0,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 12,
+      "nil_assigned_wrongly": 12
+     },
+     "gold_retrieved_anywhere": 0,
+     "tool_calls": 0,
+     "cost_usd": 0,
+     "latency_s_total": 0,
+     "tokens": {
+      "input_tokens": 0,
+      "cached_input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0
+     }
+    },
+    "c1_benchmark": {
+     "targets": 12,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.417,
+     "fixed": 5,
+     "broken": 0,
+     "net": 5,
+     "still_wrong": 7,
+     "proposed_changes": 9,
+     "change_precision": 0.556,
+     "decisions": {
+      "replace": 9,
+      "nil": 1,
+      "abstain": 2
+     },
+     "abstention_rate": 0.167,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 0,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 3,
+      "nil_assigned_wrongly": 3
+     },
+     "gold_retrieved_anywhere": 5,
+     "tool_calls": 23,
+     "cost_usd": 0.3863,
+     "latency_s_total": 128.1,
+     "tokens": {
+      "input_tokens": 55120,
+      "cached_input_tokens": 35125,
+      "output_tokens": 2024,
+      "reasoning_tokens": 102
+     }
+    }
+   },
+   "grasp_wrong_entity": {
+    "c0_grasp": {
+     "targets": 14,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.0,
+     "fixed": 0,
+     "broken": 0,
+     "net": 0,
+     "still_wrong": 14,
+     "proposed_changes": 0,
+     "change_precision": null,
+     "decisions": {
+      "original": 14
+     },
+     "abstention_rate": 0.0,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 0,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 0,
+      "nil_assigned_wrongly": 0
+     },
+     "gold_retrieved_anywhere": 0,
+     "tool_calls": 0,
+     "cost_usd": 0,
+     "latency_s_total": 0,
+     "tokens": {
+      "input_tokens": 0,
+      "cached_input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0
+     }
+    },
+    "c1_benchmark": {
+     "targets": 14,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.357,
+     "fixed": 5,
+     "broken": 0,
+     "net": 5,
+     "still_wrong": 9,
+     "proposed_changes": 5,
+     "change_precision": 1.0,
+     "decisions": {
+      "keep": 6,
+      "replace": 5,
+      "abstain": 3
+     },
+     "abstention_rate": 0.214,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 0,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 0,
+      "nil_assigned_wrongly": 0
+     },
+     "gold_retrieved_anywhere": 6,
+     "tool_calls": 37,
+     "cost_usd": 0.5712,
+     "latency_s_total": 196.8,
+     "tokens": {
+      "input_tokens": 94111,
+      "cached_input_tokens": 66162,
+      "output_tokens": 3113,
+      "reasoning_tokens": 603
+     }
+    }
+   },
+   "repeated_mention_conflict": {
+    "c0_grasp": {
+     "targets": 12,
+     "accuracy_before": 0.25,
+     "accuracy_after": 0.25,
+     "fixed": 0,
+     "broken": 0,
+     "net": 0,
+     "still_wrong": 9,
+     "proposed_changes": 0,
+     "change_precision": null,
+     "decisions": {
+      "original": 12
+     },
+     "abstention_rate": 0.0,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 1,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 3,
+      "nil_assigned_wrongly": 3
+     },
+     "gold_retrieved_anywhere": 0,
+     "tool_calls": 0,
+     "cost_usd": 0,
+     "latency_s_total": 0,
+     "tokens": {
+      "input_tokens": 0,
+      "cached_input_tokens": 0,
+      "output_tokens": 0,
+      "reasoning_tokens": 0
+     }
+    },
+    "c1_benchmark": {
+     "targets": 12,
+     "accuracy_before": 0.25,
+     "accuracy_after": 0.5,
+     "fixed": 3,
+     "broken": 0,
+     "net": 3,
+     "still_wrong": 6,
+     "proposed_changes": 5,
+     "change_precision": 0.6,
+     "decisions": {
+      "replace": 5,
+      "abstain": 1,
+      "keep": 6
+     },
+     "abstention_rate": 0.083,
+     "invalid_or_error_retained": 0,
+     "nil": {
+      "gold_nil": 1,
+      "gold_nil_correct_after": 0,
+      "nil_assigned": 0,
+      "nil_assigned_wrongly": 0
+     },
+     "gold_retrieved_anywhere": 6,
+     "tool_calls": 28,
+     "cost_usd": 0.4507,
+     "latency_s_total": 153.8,
+     "tokens": {
+      "input_tokens": 63425,
+      "cached_input_tokens": 41179,
+      "output_tokens": 2629,
+      "reasoning_tokens": 568
+     }
+    }
+   }
+  }
+ },
+ "total_cost_usd": 15.5177,
+ "input_audit": {
+  "payloads": 473,
+  "unexpected_sections": 0,
+  "forbidden_terms": {
+   "label_state": 0,
+   "accepted_uris": 0,
+   "ground_truth": 0,
+   "gold": 0,
+   "stratum": 0,
+   "grasp_correct": 0,
+   "is_error": 0
+  }
+ }
+}

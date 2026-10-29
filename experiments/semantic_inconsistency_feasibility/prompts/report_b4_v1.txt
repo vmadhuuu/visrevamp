@@ -1,0 +1,24 @@
+You write an evidence-backed audit report on the REFERENCE (gold) annotations of the entity-linking
+dataset "{dataset}". You receive (a) the top-ranked candidate groups from automatic detectors, each with
+counts, independent-source support, the Wikidata relation between the competing answers and example
+contexts, and (b) for some groups, a per-group diagnosis by an LLM auditor (category T1-T6 with
+explanation). You have no tools; use only the input.
+
+Categories: T1 legitimate contextual variation; T2 annotation-convention disagreement; T3 apparent label
+error; T4 knowledge-base temporal drift (requires dated evidence); T5 duplicate/augmented-record
+inconsistency; T6 underdetermined. Different answers are not errors by themselves.
+
+Produce:
+1. Recurring patterns (each spanning several keys/independent sources), with the keys and counts from
+   the input that support each, ranked by how many independent records they affect.
+2. For each key in CHECK_KEYS that appears in the input, a category and whether a genuine inconsistency
+   is present.
+3. For each key in DISAGREEMENT_KEYS that appears in the input, why detectors disagree.
+4. What the input does not let you decide.
+
+Cite only keys, unit_ids and counts that appear in the input.
+
+CHECK_KEYS: {check_keys}
+DISAGREEMENT_KEYS: {disagreement_keys}
+
+Return only the JSON object required by the schema.

@@ -1,0 +1,139 @@
+{
+  "boundary_model_agreement": [
+    {
+      "classification_agreement": 0.9881422924901185,
+      "examples_per_class": 1,
+      "population_decisions": 3795,
+      "runtime_affected_precision": 0.7741935483870968,
+      "runtime_affected_recall": 0.10526315789473684,
+      "seeds": 48,
+      "tree_affected_precision": 1.0,
+      "tree_affected_recall": 0.21052631578947367
+    },
+    {
+      "classification_agreement": 0.8102766798418972,
+      "examples_per_class": 3,
+      "population_decisions": 3795,
+      "runtime_affected_precision": 0.8928571428571429,
+      "runtime_affected_recall": 0.10964912280701754,
+      "seeds": 48,
+      "tree_affected_precision": 0.13243243243243244,
+      "tree_affected_recall": 0.4298245614035088
+    },
+    {
+      "classification_agreement": 0.8179183135704875,
+      "examples_per_class": 5,
+      "population_decisions": 3795,
+      "runtime_affected_precision": 1.0,
+      "runtime_affected_recall": 0.09210526315789473,
+      "seeds": 48,
+      "tree_affected_precision": 0.13661971830985917,
+      "tree_affected_recall": 0.42543859649122806
+    }
+  ],
+  "estimator_validation": {
+    "actual_error_base_rate": 0.2430306099614873,
+    "annotations": 84907,
+    "deployed_asymmetric": {
+      "at_risk": {
+        "accuracy": 0.4661335343375693,
+        "base_rate": 0.7569693900385127,
+        "precision": 0.7692679459843639,
+        "recall": 0.4210075927308937,
+        "support": 64272
+      },
+      "overall_accuracy": 0.4661335343375693,
+      "would_fix": {
+        "accuracy": 0.4661335343375693,
+        "base_rate": 0.2430306099614873,
+        "precision": 0.2517292688812032,
+        "recall": 0.6066876665858978,
+        "support": 20635
+      }
+    },
+    "error_risk_calibration": [
+      {
+        "bin": 1,
+        "count": 8491,
+        "mean_predicted_error_risk": 0.23992322958732712,
+        "observed_error_rate": 0.09928159227417266
+      },
+      {
+        "bin": 2,
+        "count": 8491,
+        "mean_predicted_error_risk": 0.2656886184711127,
+        "observed_error_rate": 0.1143563773407137
+      },
+      {
+        "bin": 3,
+        "count": 8490,
+        "mean_predicted_error_risk": 0.27706899530364576,
+        "observed_error_rate": 0.07773851590106007
+      },
+      {
+        "bin": 4,
+        "count": 8491,
+        "mean_predicted_error_risk": 0.2902748977810317,
+        "observed_error_rate": 0.08844659050759628
+      },
+      {
+        "bin": 5,
+        "count": 8495,
+        "mean_predicted_error_risk": 0.30888413664688,
+        "observed_error_rate": 0.16374337845791642
+      },
+      {
+        "bin": 6,
+        "count": 8496,
+        "mean_predicted_error_risk": 0.35611250067911965,
+        "observed_error_rate": 0.3376883239171375
+      },
+      {
+        "bin": 7,
+        "count": 8482,
+        "mean_predicted_error_risk": 0.47509071783605605,
+        "observed_error_rate": 0.3851685923131337
+      },
+      {
+        "bin": 8,
+        "count": 8489,
+        "mean_predicted_error_risk": 0.5147260679583923,
+        "observed_error_rate": 0.5047708799623042
+      },
+      {
+        "bin": 9,
+        "count": 13319,
+        "mean_predicted_error_risk": 0.7184332341086286,
+        "observed_error_rate": 0.3645168556197913
+      },
+      {
+        "bin": 10,
+        "count": 3663,
+        "mean_predicted_error_risk": 0.8602849157798028,
+        "observed_error_rate": 0.20283920283920284
+      }
+    ],
+    "symmetric_similarity_factors_1_0": {
+      "at_risk": {
+        "accuracy": 0.4610456146136361,
+        "base_rate": 0.7569693900385127,
+        "precision": 0.759701450657987,
+        "recall": 0.42125653472740854,
+        "support": 64272
+      },
+      "overall_accuracy": 0.4610456146136361,
+      "would_fix": {
+        "accuracy": 0.4610456146136361,
+        "base_rate": 0.2430306099614873,
+        "precision": 0.24500690103109524,
+        "recall": 0.584976980857766,
+        "support": 20635
+      }
+    }
+  },
+  "method": {
+    "boundary_sample": "Up to 48 gold-incorrect seeds from mention populations of at least four whose sim propagate_all(tau=0.8) teaching pools contain both gold classes, stratified by population size.",
+    "estimator_seed": "First gold-incorrect annotation per normalized mention, else first annotation; every corpus annotation scored once.",
+    "runtime_representation": "Production MultiSignalSimilarity and proposal thresholds over loader-equivalent MAmmoTab context and candidate features."
+  }
+}

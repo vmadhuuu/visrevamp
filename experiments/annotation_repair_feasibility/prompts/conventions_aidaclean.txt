@@ -1,0 +1,6 @@
+Annotation conventions of this dataset (CleanCoNLL re-annotation of AIDA CoNLL-YAGO; Reuters news, 1996). Each rule states its scope.
+1. NIL policy (all mentions): link to the Wikipedia article of the referent. Rare entities that had no Wikipedia article when the corpus was annotated (around 2010) are NIL even if an article exists today; this mostly affects minor athletes, local officials, small companies, minor clubs and events. If the only candidate is a different person who merely shares a surname or name, use NIL.
+2. Sports teams (sports reports): a country name or nationality adjective that refers to a national sports team links to that national team's article, not to the country. Use the country only for the nation or place itself (venue, an individual athlete's nationality).
+3. Clubs (sports reports and results tables): a city or region name that refers to a club or franchise links to the club, not the place.
+4. Nationality adjectives (outside rule 2): adjectives such as "German" or "Scottish" describing people, governments or things link to the country.
+5. Leagues, sports events and stock exchanges link to the league, event or exchange article (e.g. a market name used for an exchange links to the exchange).

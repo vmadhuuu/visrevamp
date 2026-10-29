@@ -1,0 +1,78 @@
+{
+ "policy_id": "demonym-nationality",
+ "version": 3,
+ "category": "metonymy",
+ "statement": "A nationality adjective or demonym (e.g. 'Italian', 'Dutchman', 'Kenyan') that refers to a country's government, people, institutions or things links to the country item, not to the language or the ethnic group.",
+ "target_relation": {
+  "from_kind": "language or people",
+  "to_kind": "country",
+  "relation": "demonym for its country"
+ },
+ "applicable_context": [
+  "adjectival or nominal demonyms in news text"
+ ],
+ "exceptions": [
+  "a demonym used as a noun for one specific unnamed individual ('the Russian clocked 2:28') is NIL",
+  "explicit references to the language itself ('speaks Swahili') link the language"
+ ],
+ "conflict_resolution": "If the country cannot be identified unambiguously, keep the current link.",
+ "unresolved_choices": [],
+ "source": "explicit",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train",
+  "statistics": {
+   "russian": "Russia 89, NIL 4 (unnamed athlete)",
+   "british": "United Kingdom 133",
+   "italian": "Italy 31",
+   "american": "United States 36"
+  },
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:712:20",
+   "mention": "american",
+   "context": "Freed [[American]] slaves founded Liberia in 1847 .",
+   "target": "Q30",
+   "target_label": "United States",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:2:13",
+   "mention": "australian",
+   "context": "They included a black lacquer and mother of pearl inlaid box used by Hendrix to store his drugs , which an anonymous [[Australian]] purchaser bought for 5,060 pounds ( $ 7,845 ) .",
+   "target": "Q408",
+   "target_label": "Australia",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:160:21",
+   "mention": "american",
+   "context": "The [[American]] , who finished fourth at the Atlanta Games , was fast out of his blocks and held off Bailey 's late burst in the final 20 metres before heading off for a lap of celebration .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "approved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:59.736689+00:00",
+  "author": "experimenter",
+  "parent_version": 2,
+  "note": "Replaced illustrative 'speaks Turkish' (an evaluation surface) with 'speaks Swahili' before any evaluation run."
+ }
+}

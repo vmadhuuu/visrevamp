@@ -1,0 +1,130 @@
+{
+ "policy_id": "inferred-p01",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "Link genuine geographic references to the place, even in sports or financial articles. Datelines, event locations, newspaper locations, and city headings attached to financial indexes do not automatically denote teams, publishers, or exchanges.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Datelines and geographic jurisdiction statements",
+  "Locative phrases such as 'In New York' and 'run in Berlin'",
+  "Geographic modifiers such as 'Sydney's Daily Telegraph'",
+  "City labels preceding financial index names"
+ ],
+ "exceptions": [
+  "A place name occupying a competitor slot in a fixture, result, or standings table denotes a team instead."
+ ],
+ "conflict_resolution": "Prioritize the mention's grammatical and discourse role over the desk prefix. If city versus larger administrative area remains ambiguous, consult article context rather than applying a universal city preference.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "factual_linking_rule",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:394:2",
+   "mention": "pakistan",
+   "context": "MUZAFFARABAD , [[Pakistan]] 1996-08-25 A bus fell from a mountain road into a river in Pakistan-ruled Azad ( free ) Kashmir on Sunday , killing at least 19 people and injuring 11 , police said .",
+   "target": "Q843",
+   "target_label": "Pakistan",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:535:72",
+   "mention": "sao paulo",
+   "context": "The next year a close friend was struck by a stray bullet while riding home in a car from a soccer game in [[Sao Paulo]] .",
+   "target": "Q174",
+   "target_label": "São Paulo",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:53:49",
+   "mention": "new york",
+   "context": "In [[New York]] , Jason Dickson scattered 10 hits over 6 1/3 innings in his major-league debut and Chili Davis belted a homer from each side of the plate as the California Angels defeated the Yankees 7-1 .",
+   "target": "Q60",
+   "target_label": "New York City",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:47:14",
+   "mention": "sydney",
+   "context": "\" If we lose this one , Tony and I will have to have a good look at giving someone else a go , \" Newcombe was quoted as saying in [[Sydney]] 's Daily Telegraph newspaper .",
+   "target": "Q3130",
+   "target_label": "Sydney",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:898:2",
+   "mention": "boston",
+   "context": "[[BOSTON]] 1996-08-29 Software services company Keane Inc said it had won a year 2000 compliance contract from Life Insurance Co of Georgia and Southland Life Insurance Co , both part of The Netherlands ' ING Group .",
+   "target": "Q100",
+   "target_label": "Boston",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:304:2",
+   "mention": "malta",
+   "context": "VALLETTA 1996-08-24 Police in [[Malta]] said on Saturday they had seized 7.5 tonnes of cannabis concealed in a shipment of chilli sauce on its way from Singapore to Romania .",
+   "target": "Q233",
+   "target_label": "Malta",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:125:24",
+   "mention": "sydney",
+   "context": "…Aug 23/96 ) Tokyo Nikkei average -- 38,915.87 ( Dec 29/89 ) Frankfurt DAX-3O index -- 2,583.49 ( Jul 5/96 ) Paris CAC-40 General index -- 2,355.93 ( Feb 2/94 ) [[Sydney]] Australian All-Ordinaries index -- 2,340.6 ( Feb 3/94 ) Hong Kong Hang Seng index -- 12,201.09 ( Jan 4/94 )",
+   "target": "Q3130",
+   "target_label": "Sydney",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:811:1",
+   "mention": "berlin",
+   "context": "ATHLETICS - CHRISTIE TO RUN IN [[BERLIN]] .",
+   "target": "Q64",
+   "target_label": "Berlin",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:480:0",
+   "mention": "florida",
+   "context": "[[Florida]] boy kills himself before starting new school .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

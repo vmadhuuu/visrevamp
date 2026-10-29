@@ -1,0 +1,321 @@
+{
+  "adjudication_queue": {
+    "items": 60,
+    "suspicion_breakdown_in_test": {
+      "deviates_from_surface_majority": 17,
+      "none": 30,
+      "within_container_conflict": 13
+    },
+    "suspicious": 30
+  },
+  "dataset": "aida",
+  "duplicate_document_texts": {
+    "cross_split_groups": 0,
+    "groups": 0
+  },
+  "splits": {
+    "dev": {
+      "candidate_recall_incl_nil": 0.7765,
+      "conservative_key": null,
+      "containers": 216,
+      "distinct_gold_entities": 1643,
+      "documents": 216,
+      "error_kinds": {
+        "correct": 4284,
+        "missed_link (NIL -> entity)": 1156,
+        "spurious_link (entity -> NIL / out-of-KB)": 51,
+        "wrong_entity (entity -> other entity)": 425
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 565,
+        "heterogeneous_gold_populations_ge2": 137,
+        "max_pattern_size": 16,
+        "mentions": 5916,
+        "mentions_in_populations_ge2": 4230,
+        "pattern_size_hist": {
+          "10": 1,
+          "11": 1,
+          "12": 1,
+          "13": 2,
+          "16": 1,
+          "2": 164,
+          "3": 49,
+          "4": 28,
+          "5": 16,
+          "6": 16,
+          "7": 5,
+          "8": 3,
+          "9": 3
+        },
+        "populations": 2599,
+        "populations_ge2": 913,
+        "populations_ge5": 240,
+        "populations_mixing_wrong_and_right": 129,
+        "repeated_error_patterns": 290,
+        "repeated_error_patterns_cross_doc": 122,
+        "right_links_in_populations_with_errors": 949,
+        "wrong_in_repeated_patterns": 924,
+        "wrong_initial": 1632
+      },
+      "gold_nil_rate": 0.1902,
+      "initial_accuracy": 0.7241,
+      "initial_accuracy_by_source": {
+        "default_nil": {
+          "acc": 0.3906,
+          "n": 1815
+        },
+        "train_prior_exact": {
+          "acc": 0.8717,
+          "n": 4101
+        }
+      },
+      "mentions": 5916,
+      "overlap_with_train": {
+        "documents_shared": 0,
+        "linked_mentions_with_seen_entity": 0.7625,
+        "mentions_with_seen_surface": 0.6932
+      },
+      "type_tags": {
+        "LOC": 1830,
+        "MISC": 913,
+        "ORG": 1341,
+        "PER": 1832
+      }
+    },
+    "test": {
+      "candidate_recall_incl_nil": 0.6413,
+      "conservative_key": null,
+      "containers": 231,
+      "distinct_gold_entities": 1535,
+      "documents": 231,
+      "error_kinds": {
+        "correct": 3397,
+        "missed_link (NIL -> entity)": 1593,
+        "spurious_link (entity -> NIL / out-of-KB)": 51,
+        "wrong_entity (entity -> other entity)": 573
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 621,
+        "heterogeneous_gold_populations_ge2": 125,
+        "max_pattern_size": 23,
+        "mentions": 5614,
+        "mentions_in_populations_ge2": 4112,
+        "pattern_size_hist": {
+          "10": 2,
+          "11": 1,
+          "12": 1,
+          "13": 2,
+          "14": 1,
+          "17": 1,
+          "19": 1,
+          "2": 215,
+          "20": 2,
+          "3": 95,
+          "4": 61,
+          "5": 29,
+          "6": 10,
+          "7": 8,
+          "8": 7,
+          "9": 4
+        },
+        "populations": 2443,
+        "populations_ge2": 941,
+        "populations_ge5": 222,
+        "populations_mixing_wrong_and_right": 84,
+        "repeated_error_patterns": 440,
+        "repeated_error_patterns_cross_doc": 256,
+        "right_links_in_populations_with_errors": 475,
+        "wrong_in_repeated_patterns": 1476,
+        "wrong_initial": 2217
+      },
+      "gold_nil_rate": 0.2015,
+      "initial_accuracy": 0.6051,
+      "initial_accuracy_by_source": {
+        "default_nil": {
+          "acc": 0.3739,
+          "n": 2482
+        },
+        "train_prior_exact": {
+          "acc": 0.7883,
+          "n": 3132
+        }
+      },
+      "mentions": 5614,
+      "overlap_with_train": {
+        "documents_shared": 0,
+        "linked_mentions_with_seen_entity": 0.5867,
+        "mentions_with_seen_surface": 0.5579
+      },
+      "type_tags": {
+        "LOC": 1666,
+        "MISC": 701,
+        "ORG": 1645,
+        "PER": 1602
+      }
+    },
+    "train": {
+      "candidate_recall_incl_nil": 0.9998,
+      "conservative_key": null,
+      "containers": 946,
+      "distinct_gold_entities": 4081,
+      "documents": 946,
+      "error_kinds": {
+        "correct": 22103,
+        "missed_link (NIL -> entity)": 103,
+        "spurious_link (entity -> NIL / out-of-KB)": 107,
+        "wrong_entity (entity -> other entity)": 1080
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 2244,
+        "heterogeneous_gold_populations_ge2": 390,
+        "max_pattern_size": 62,
+        "mentions": 23393,
+        "mentions_in_populations_ge2": 18962,
+        "pattern_size_hist": {
+          "10": 2,
+          "11": 2,
+          "15": 3,
+          "16": 1,
+          "19": 2,
+          "2": 71,
+          "20": 5,
+          "3": 42,
+          "4": 31,
+          "5": 19,
+          "6": 8,
+          "7": 7,
+          "8": 7,
+          "9": 2
+        },
+        "populations": 7549,
+        "populations_ge2": 3118,
+        "populations_ge5": 961,
+        "populations_mixing_wrong_and_right": 390,
+        "repeated_error_patterns": 202,
+        "repeated_error_patterns_cross_doc": 142,
+        "right_links_in_populations_with_errors": 4844,
+        "wrong_in_repeated_patterns": 1004,
+        "wrong_initial": 1290
+      },
+      "gold_nil_rate": 0.2074,
+      "initial_accuracy": 0.9449,
+      "initial_accuracy_by_source": {
+        "train_prior_exact": {
+          "acc": 0.9449,
+          "n": 23393
+        }
+      },
+      "mentions": 23393,
+      "type_tags": {
+        "LOC": 7129,
+        "MISC": 3404,
+        "ORG": 6300,
+        "PER": 6560
+      }
+    }
+  },
+  "untrusted_gold_unmapped": 0,
+  "within_container_gold_conflicts": {
+    "container_surface_groups": 109,
+    "examples": [
+      {
+        "container_id": "aida-doc:1007",
+        "gold": [
+          "NIL",
+          "Q168954"
+        ],
+        "key": "tripoli"
+      },
+      {
+        "container_id": "aida-doc:1012",
+        "gold": [
+          "NIL",
+          "Q1740314"
+        ],
+        "key": "keycorp"
+      },
+      {
+        "container_id": "aida-doc:1028",
+        "gold": [
+          "NIL",
+          "Q775087"
+        ],
+        "key": "al-ram"
+      },
+      {
+        "container_id": "aida-doc:1048",
+        "gold": [
+          "Q1210267",
+          "Q208143"
+        ],
+        "key": "wigan"
+      },
+      {
+        "container_id": "aida-doc:1049",
+        "gold": [
+          "Q180845",
+          "Q651714"
+        ],
+        "key": "bulgaria"
+      },
+      {
+        "container_id": "aida-doc:1049",
+        "gold": [
+          "NIL",
+          "Q46"
+        ],
+        "key": "european"
+      },
+      {
+        "container_id": "aida-doc:1049",
+        "gold": [
+          "Q191406",
+          "Q2277185",
+          "Q801"
+        ],
+        "key": "israel"
+      },
+      {
+        "container_id": "aida-doc:1053",
+        "gold": [
+          "Q200688",
+          "Q4628"
+        ],
+        "key": "faroe islands"
+      },
+      {
+        "container_id": "aida-doc:1054",
+        "gold": [
+          "Q1321565",
+          "Q21"
+        ],
+        "key": "england"
+      },
+      {
+        "container_id": "aida-doc:1056",
+        "gold": [
+          "Q1321565",
+          "Q21"
+        ],
+        "key": "england"
+      },
+      {
+        "container_id": "aida-doc:1058",
+        "gold": [
+          "Q1321565",
+          "Q21"
+        ],
+        "key": "england"
+      },
+      {
+        "container_id": "aida-doc:1059",
+        "gold": [
+          "Q37836",
+          "Q848103"
+        ],
+        "key": "milwaukee"
+      }
+    ],
+    "mentions": 354
+  }
+}

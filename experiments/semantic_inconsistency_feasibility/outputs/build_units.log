@@ -1,0 +1,4 @@
+aida {"units": 34923, "sources": 1393, "families": 1366, "keys": 10344, "hetero_units": 11809, "hetero_keys": 594, "partition_units": {"heldout": 23894, "dev": 11029}}
+toughtables {"units": 667244, "sources": 180, "families": 60, "keys": 68685, "hetero_units": 55320, "hetero_keys": 1551, "partition_units": {"heldout": 510934, "dev": 156310}}
+mammotab {"units": 2585625, "sources": 84024, "families": 84024, "keys": 936283, "hetero_units": 1015559, "hetero_keys": 51357, "partition_units": {"heldout": 1931021, "dev": 654604}}
+../../backend/.venv/bin/python -I src/build_units.py aida toughtables mammota  150.68s user 188.85s system 57% cpu 9:50.27 total

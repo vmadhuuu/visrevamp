@@ -1,0 +1,29 @@
+cweb_rf full 11 118.8s
+cweb_rf full 23 79.8s
+cweb_rf full 37 111.1s
+cweb_rf full 41 94.0s
+cweb_rf full 53 85.4s
+cweb_rf full 61 79.0s
+cweb_rf full 67 86.7s
+cweb_rf full 71 83.3s
+cweb_rf full 79 86.6s
+cweb_rf full 83 73.0s
+cweb_rf llm 11 23.2s
+cweb_rf llm 23 22.2s
+cweb_rf llm 37 22.5s
+cweb_rf llm 41 22.8s
+cweb_rf llm 53 22.8s
+cweb_rf llm 61 22.8s
+cweb_rf llm 67 27.3s
+cweb_rf llm 71 26.7s
+cweb_rf llm 79 24.0s
+cweb_rf llm 83 23.5s
+{
+ "cweb_rf": {
+  "dev_mentions": 2428,
+  "dev_error_rate": 0.2883,
+  "dev_auc": 0.7745,
+  "test_auc_full (diagnostic only)": 0.8037,
+  "test_auc_llm (diagnostic only)": 0.8913
+ }
+}

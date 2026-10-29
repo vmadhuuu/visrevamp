@@ -1,0 +1,6641 @@
+{
+  "scopes": {
+    "mention_corpus": {
+      "still_wrong": 5139,
+      "fixed": 4748,
+      "seeds": 2040,
+      "broken": 2912,
+      "net": 1836,
+      "precision_of_changes": 0.371,
+      "members_in_scope": 12799
+    },
+    "same_header": {
+      "outside_scope_errors": 5460,
+      "still_wrong": 1896,
+      "seeds": 2040,
+      "fixed": 2531,
+      "broken": 193,
+      "net": 2338,
+      "precision_of_changes": 0.548,
+      "members_in_scope": 4620
+    },
+    "same_table": {
+      "outside_scope_errors": 5760,
+      "seeds": 2040,
+      "fixed": 3280,
+      "still_wrong": 847,
+      "broken": 254,
+      "net": 3026,
+      "precision_of_changes": 0.749,
+      "members_in_scope": 4381
+    },
+    "same_table_column": {
+      "outside_scope_errors": 7852,
+      "seeds": 2040,
+      "fixed": 1680,
+      "still_wrong": 355,
+      "broken": 80,
+      "net": 1600,
+      "precision_of_changes": 0.794,
+      "members_in_scope": 2115
+    }
+  },
+  "by_seed_category": {
+    "nil_overlink": {
+      "mention_corpus": {
+        "seeds": 232,
+        "fixed": 752,
+        "broken": 20,
+        "still_wrong": 232
+      },
+      "same_header": {
+        "seeds": 232,
+        "fixed": 463,
+        "broken": 11,
+        "still_wrong": 37
+      },
+      "same_table": {
+        "seeds": 232,
+        "fixed": 473,
+        "broken": 4,
+        "still_wrong": 10
+      },
+      "same_table_column": {
+        "seeds": 232,
+        "fixed": 309,
+        "broken": 1,
+        "still_wrong": 5
+      }
+    },
+    "event/season edition behind a year, code or marker": {
+      "mention_corpus": {
+        "seeds": 188,
+        "fixed": 176,
+        "broken": 93,
+        "still_wrong": 1487
+      },
+      "same_header": {
+        "seeds": 188,
+        "fixed": 159,
+        "broken": 30,
+        "still_wrong": 639
+      },
+      "same_table": {
+        "seeds": 188,
+        "fixed": 86,
+        "broken": 9,
+        "still_wrong": 145
+      },
+      "same_table_column": {
+        "seeds": 188,
+        "fixed": 78,
+        "broken": 2,
+        "still_wrong": 27
+      }
+    },
+    "<seed not trace-covered>": {
+      "mention_corpus": {
+        "seeds": 1077,
+        "fixed": 2317,
+        "broken": 1449,
+        "still_wrong": 2793
+      },
+      "same_header": {
+        "seeds": 1077,
+        "fixed": 1245,
+        "broken": 128,
+        "still_wrong": 889
+      },
+      "same_table": {
+        "seeds": 1077,
+        "fixed": 1645,
+        "broken": 193,
+        "still_wrong": 459
+      },
+      "same_table_column": {
+        "seeds": 1077,
+        "fixed": 838,
+        "broken": 66,
+        "still_wrong": 142
+      }
+    },
+    "related item at a different granularity": {
+      "mention_corpus": {
+        "seeds": 132,
+        "fixed": 284,
+        "broken": 881,
+        "still_wrong": 302
+      },
+      "same_header": {
+        "seeds": 132,
+        "fixed": 145,
+        "broken": 4,
+        "still_wrong": 279
+      },
+      "same_table": {
+        "seeds": 132,
+        "fixed": 184,
+        "broken": 2,
+        "still_wrong": 147
+      },
+      "same_table_column": {
+        "seeds": 132,
+        "fixed": 118,
+        "broken": 1,
+        "still_wrong": 142
+      }
+    },
+    "same-name item": {
+      "mention_corpus": {
+        "seeds": 68,
+        "fixed": 249,
+        "broken": 85,
+        "still_wrong": 2
+      },
+      "same_header": {
+        "seeds": 68,
+        "fixed": 225,
+        "broken": 11,
+        "still_wrong": 0
+      },
+      "same_table": {
+        "seeds": 68,
+        "fixed": 120,
+        "broken": 9,
+        "still_wrong": 0
+      },
+      "same_table_column": {
+        "seeds": 68,
+        "fixed": 108,
+        "broken": 3,
+        "still_wrong": 0
+      }
+    },
+    "other": {
+      "mention_corpus": {
+        "seeds": 122,
+        "fixed": 355,
+        "broken": 179,
+        "still_wrong": 62
+      },
+      "same_header": {
+        "seeds": 122,
+        "fixed": 165,
+        "broken": 1,
+        "still_wrong": 41
+      },
+      "same_table": {
+        "seeds": 122,
+        "fixed": 249,
+        "broken": 7,
+        "still_wrong": 28
+      },
+      "same_table_column": {
+        "seeds": 122,
+        "fixed": 134,
+        "broken": 1,
+        "still_wrong": 28
+      }
+    },
+    "reference label shares no word with the mention": {
+      "mention_corpus": {
+        "seeds": 90,
+        "fixed": 225,
+        "broken": 191,
+        "still_wrong": 177
+      },
+      "same_header": {
+        "seeds": 90,
+        "fixed": 99,
+        "broken": 8,
+        "still_wrong": 11
+      },
+      "same_table": {
+        "seeds": 90,
+        "fixed": 142,
+        "broken": 30,
+        "still_wrong": 55
+      },
+      "same_table_column": {
+        "seeds": 90,
+        "fixed": 67,
+        "broken": 6,
+        "still_wrong": 11
+      }
+    },
+    "execution_failure": {
+      "mention_corpus": {
+        "seeds": 22,
+        "fixed": 39,
+        "broken": 3,
+        "still_wrong": 45
+      },
+      "same_header": {
+        "seeds": 22,
+        "fixed": 29,
+        "broken": 0,
+        "still_wrong": 0
+      },
+      "same_table": {
+        "seeds": 22,
+        "fixed": 36,
+        "broken": 0,
+        "still_wrong": 3
+      },
+      "same_table_column": {
+        "seeds": 22,
+        "fixed": 27,
+        "broken": 0,
+        "still_wrong": 0
+      }
+    },
+    "partial person name (surname only)": {
+      "mention_corpus": {
+        "seeds": 109,
+        "fixed": 351,
+        "broken": 11,
+        "still_wrong": 39
+      },
+      "same_header": {
+        "seeds": 109,
+        "fixed": 1,
+        "broken": 0,
+        "still_wrong": 0
+      },
+      "same_table": {
+        "seeds": 109,
+        "fixed": 345,
+        "broken": 0,
+        "still_wrong": 0
+      },
+      "same_table_column": {
+        "seeds": 109,
+        "fixed": 1,
+        "broken": 0,
+        "still_wrong": 0
+      }
+    }
+  },
+  "context_dependent_examples": [
+    {
+      "mention": "x",
+      "grasp_prediction": "NIL",
+      "cells": 487,
+      "tables": 5,
+      "distinct_reference_answers": 151,
+      "baseline_correct": 337,
+      "top_answers": [
+        [
+          "NIL",
+          337
+        ],
+        [
+          "Q17512174",
+          1
+        ],
+        [
+          "Q17512261",
+          1
+        ],
+        [
+          "Q20312171",
+          1
+        ],
+        [
+          "Q56278816",
+          1
+        ],
+        [
+          "Q17512103",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "",
+          206
+        ],
+        [
+          "74",
+          21
+        ],
+        [
+          "78",
+          21
+        ],
+        [
+          "82",
+          19
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00177e2d4cd4a52aa17eb06e",
+          "table_id": "HUJTJ0TK",
+          "challenge_row_index": 5,
+          "column_index": 5,
+          "authentic_header": "78",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-00767331c03b31c86f671972",
+          "table_id": "3VFZOCUJ",
+          "challenge_row_index": 8,
+          "column_index": 10,
+          "authentic_header": "10",
+          "reference": "Q17512281"
+        },
+        {
+          "target_id": "m25-009c7118ab8a9f3a0139cc5a",
+          "table_id": "N12TCSST",
+          "challenge_row_index": 72,
+          "column_index": 1,
+          "authentic_header": "",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-00dfed70b364329551781351",
+          "table_id": "3VFZOCUJ",
+          "challenge_row_index": 8,
+          "column_index": 3,
+          "authentic_header": "82",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-0108a22471f09d53a6ce4705",
+          "table_id": "7MDWLXLM",
+          "challenge_row_index": 1,
+          "column_index": 11,
+          "authentic_header": "",
+          "reference": "Q23769247"
+        },
+        {
+          "target_id": "m25-01092a2331b14b0f089ec49f",
+          "table_id": "7MDWLXLM",
+          "challenge_row_index": 5,
+          "column_index": 16,
+          "authentic_header": "",
+          "reference": "Q5443105"
+        }
+      ]
+    },
+    {
+      "mention": "→",
+      "grasp_prediction": "NIL",
+      "cells": 178,
+      "tables": 21,
+      "distinct_reference_answers": 52,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q16059166",
+          17
+        ],
+        [
+          "Q6131331",
+          12
+        ],
+        [
+          "Q6264292",
+          9
+        ],
+        [
+          "Q6262630",
+          8
+        ],
+        [
+          "Q16030511",
+          7
+        ],
+        [
+          "Q601187",
+          7
+        ]
+      ],
+      "headers": [
+        [
+          "",
+          84
+        ],
+        [
+          "93",
+          8
+        ],
+        [
+          "91",
+          7
+        ],
+        [
+          "1892",
+          6
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0104b5fd115a4300aff6e9b0",
+          "table_id": "NS30V9EE",
+          "challenge_row_index": 9,
+          "column_index": 6,
+          "authentic_header": "1892",
+          "reference": "Q16059166"
+        },
+        {
+          "target_id": "m25-025b832134747dd289fdd721",
+          "table_id": "DHFH2HV4",
+          "challenge_row_index": 3,
+          "column_index": 3,
+          "authentic_header": "Jan 10",
+          "reference": "Q6264070"
+        },
+        {
+          "target_id": "m25-0311a70e9aebd8717a50f4e8",
+          "table_id": "NS30V9EE",
+          "challenge_row_index": 5,
+          "column_index": 7,
+          "authentic_header": "93",
+          "reference": "Q6131331"
+        },
+        {
+          "target_id": "m25-045f5e22cd7af263262263e6",
+          "table_id": "NS30V9EE",
+          "challenge_row_index": 5,
+          "column_index": 13,
+          "authentic_header": "05",
+          "reference": "Q6131331"
+        },
+        {
+          "target_id": "m25-04c86baece9afd2b0710841e",
+          "table_id": "VEFX3OFM",
+          "challenge_row_index": 3,
+          "column_index": 2,
+          "authentic_header": "86",
+          "reference": "Q6145543"
+        },
+        {
+          "target_id": "m25-04c878dfdf4c46eaae42c37f",
+          "table_id": "RGMDJTNU",
+          "challenge_row_index": 6,
+          "column_index": 12,
+          "authentic_header": "",
+          "reference": "Q15503086"
+        }
+      ]
+    },
+    {
+      "mention": "2018",
+      "grasp_prediction": "Q25291",
+      "cells": 61,
+      "tables": 42,
+      "distinct_reference_answers": 30,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q59640245",
+          11
+        ],
+        [
+          "Q43379479",
+          7
+        ],
+        [
+          "Q45268916",
+          3
+        ],
+        [
+          "Q58808004",
+          3
+        ],
+        [
+          "Q59816132",
+          3
+        ],
+        [
+          "Q55390299",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          41
+        ],
+        [
+          "Season",
+          10
+        ],
+        [
+          "",
+          7
+        ],
+        [
+          "Title",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00f9e6b004425e8e6508c044",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 41,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q59640245"
+        },
+        {
+          "target_id": "m25-026cb5ab13a201eb9a03f659",
+          "table_id": "AFLTH8XU",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q30682522"
+        },
+        {
+          "target_id": "m25-03913a7df1f53c6d234bb822",
+          "table_id": "DBW1R1A7",
+          "challenge_row_index": 46,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q85730465"
+        },
+        {
+          "target_id": "m25-08deb35e6c854f41372f397f",
+          "table_id": "MEUC86N9",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q59816132"
+        },
+        {
+          "target_id": "m25-0d3d60d7af992a2b27830a45",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q59640245"
+        },
+        {
+          "target_id": "m25-0ec8b2f8f21bcf615761fcc3",
+          "table_id": "2H0TZCO7",
+          "challenge_row_index": 3,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q48755077"
+        }
+      ]
+    },
+    {
+      "mention": "2019",
+      "grasp_prediction": "Q25274",
+      "cells": 63,
+      "tables": 48,
+      "distinct_reference_answers": 28,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q63862897",
+          8
+        ],
+        [
+          "Q59773610",
+          6
+        ],
+        [
+          "Q78168244",
+          5
+        ],
+        [
+          "Q18741023",
+          4
+        ],
+        [
+          "Q30173038",
+          4
+        ],
+        [
+          "Q60147008",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          35
+        ],
+        [
+          "Season",
+          17
+        ],
+        [
+          "In constituency   since",
+          4
+        ],
+        [
+          "",
+          4
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-03da3801801006da5d99008b",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 61,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q107548502"
+        },
+        {
+          "target_id": "m25-088ae9051dcfe1a0ab182461",
+          "table_id": "OP1TNLA9",
+          "challenge_row_index": 50,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q63862897"
+        },
+        {
+          "target_id": "m25-0b33feaba4339b0a65bda37e",
+          "table_id": "OP1TNLA9",
+          "challenge_row_index": 54,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q63862897"
+        },
+        {
+          "target_id": "m25-1485cd3e5bb9ac5dac9e7680",
+          "table_id": "BSNPMSP2",
+          "challenge_row_index": 49,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q63862897"
+        },
+        {
+          "target_id": "m25-1542c1045dba6588463c49f8",
+          "table_id": "EKVBWHQ2",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q60526029"
+        },
+        {
+          "target_id": "m25-1a1de9784725a0ddf47aeea8",
+          "table_id": "KJSLJDL8",
+          "challenge_row_index": 3,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q65067674"
+        }
+      ]
+    },
+    {
+      "mention": "2016",
+      "grasp_prediction": "Q25245",
+      "cells": 81,
+      "tables": 45,
+      "distinct_reference_answers": 26,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q28145112",
+          14
+        ],
+        [
+          "Q20160393",
+          13
+        ],
+        [
+          "Q22674184",
+          10
+        ],
+        [
+          "Q21707135",
+          7
+        ],
+        [
+          "Q21707101",
+          4
+        ],
+        [
+          "Q28231796",
+          4
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          43
+        ],
+        [
+          "Season",
+          15
+        ],
+        [
+          "Years",
+          13
+        ],
+        [
+          "",
+          6
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-033f5f87747ed2bb3c2196ac",
+          "table_id": "ZCNKBZ4K",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q21707101"
+        },
+        {
+          "target_id": "m25-0c71e6bd270aae545edf1652",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 123,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q20160393"
+        },
+        {
+          "target_id": "m25-1603a4bc59b17530169c97e5",
+          "table_id": "06UU8SOM",
+          "challenge_row_index": 60,
+          "column_index": 0,
+          "authentic_header": "Title",
+          "reference": "Q15854651"
+        },
+        {
+          "target_id": "m25-16df9f461691aea44ea1096c",
+          "table_id": "OP1TNLA9",
+          "challenge_row_index": 34,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q22674184"
+        },
+        {
+          "target_id": "m25-1a241642a3549429a0652f61",
+          "table_id": "JZJGG9FP",
+          "challenge_row_index": 46,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q20046985"
+        },
+        {
+          "target_id": "m25-1ceb4ef2e922788e75a64141",
+          "table_id": "AFLTH8XU",
+          "challenge_row_index": 13,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q21600622"
+        }
+      ]
+    },
+    {
+      "mention": "2013",
+      "grasp_prediction": "Q1998",
+      "cells": 73,
+      "tables": 33,
+      "distinct_reference_answers": 26,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194934",
+          21
+        ],
+        [
+          "Q15294159",
+          10
+        ],
+        [
+          "Q4516522",
+          8
+        ],
+        [
+          "Q15241224",
+          3
+        ],
+        [
+          "Q15338599",
+          3
+        ],
+        [
+          "Q13365735",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          42
+        ],
+        [
+          "Years",
+          21
+        ],
+        [
+          "",
+          4
+        ],
+        [
+          "Title",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0c3d305f81b0b44d2752c8ea",
+          "table_id": "6C1B0IMG",
+          "challenge_row_index": 32,
+          "column_index": 0,
+          "authentic_header": "Women's medalists",
+          "reference": "Q2472203"
+        },
+        {
+          "target_id": "m25-0f38175d00fbbe4de4f4ae4f",
+          "table_id": "EIKHIEHO",
+          "challenge_row_index": 26,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-0f8b5573268b30c7cac3c059",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 27,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106610621"
+        },
+        {
+          "target_id": "m25-1296f4c01b82ff06afc85322",
+          "table_id": "MEUC86N9",
+          "challenge_row_index": 18,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q15338599"
+        },
+        {
+          "target_id": "m25-12fb84718ce8b98a1535cf94",
+          "table_id": "1IHDFC2Y",
+          "challenge_row_index": 12,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q7987593"
+        },
+        {
+          "target_id": "m25-1918c64aa2d83f463a45a0eb",
+          "table_id": "OEGD38YT",
+          "challenge_row_index": 7,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q13365735"
+        }
+      ]
+    },
+    {
+      "mention": "2015",
+      "grasp_prediction": "Q2002",
+      "cells": 87,
+      "tables": 49,
+      "distinct_reference_answers": 25,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q17498412",
+          17
+        ],
+        [
+          "Q3586935",
+          14
+        ],
+        [
+          "Q28145105",
+          14
+        ],
+        [
+          "Q18702403",
+          9
+        ],
+        [
+          "Q18702256",
+          3
+        ],
+        [
+          "Q18158992",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          40
+        ],
+        [
+          "Years",
+          17
+        ],
+        [
+          "",
+          13
+        ],
+        [
+          "Season",
+          7
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00cf82e02cf1e650aaeadb47",
+          "table_id": "6IUGAEIP",
+          "challenge_row_index": 56,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q20022969"
+        },
+        {
+          "target_id": "m25-07c55f1ce124bc1eb468c837",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 125,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q17498412"
+        },
+        {
+          "target_id": "m25-0d62083da52691f5030466f9",
+          "table_id": "T9QLY6BR",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18158992"
+        },
+        {
+          "target_id": "m25-0f489ee0b5a691f6ca9b525c",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 28,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q28145105"
+        },
+        {
+          "target_id": "m25-0ffd578106f638fa1f028e9e",
+          "table_id": "JCSMAIZS",
+          "challenge_row_index": 13,
+          "column_index": 6,
+          "authentic_header": "",
+          "reference": "Q18701821"
+        },
+        {
+          "target_id": "m25-10b5eb1b14bc6b7dc6d7c12e",
+          "table_id": "KKACTOR8",
+          "challenge_row_index": 42,
+          "column_index": 2,
+          "authentic_header": "",
+          "reference": "Q3586935"
+        }
+      ]
+    },
+    {
+      "mention": "2013",
+      "grasp_prediction": "NIL",
+      "cells": 50,
+      "tables": 30,
+      "distinct_reference_answers": 25,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "Q15294159",
+          10
+        ],
+        [
+          "Q106610621",
+          5
+        ],
+        [
+          "Q15390842",
+          3
+        ],
+        [
+          "Q15338599",
+          3
+        ],
+        [
+          "Q16954105",
+          3
+        ],
+        [
+          "Q13365735",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          37
+        ],
+        [
+          "",
+          8
+        ],
+        [
+          "Season",
+          2
+        ],
+        [
+          "Years",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-026d0e2bd412a135a9d0d6c3",
+          "table_id": "MZETZYUW",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q16954105"
+        },
+        {
+          "target_id": "m25-036a74c4917f91bb36b6e661",
+          "table_id": "OEGD38YT",
+          "challenge_row_index": 8,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q13365735"
+        },
+        {
+          "target_id": "m25-06a5d9ecd178761aaa827a73",
+          "table_id": "YRIR4TPN",
+          "challenge_row_index": 20,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q15294159"
+        },
+        {
+          "target_id": "m25-0cb6e77cf9c536f2d2298add",
+          "table_id": "5VNEHKY7",
+          "challenge_row_index": 18,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q15390842"
+        },
+        {
+          "target_id": "m25-0da8cc1ff1cbb201cb253a04",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 50,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194934"
+        },
+        {
+          "target_id": "m25-14fbb8a5254cf69680868798",
+          "table_id": "OP1TNLA9",
+          "challenge_row_index": 19,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q4516522"
+        }
+      ]
+    },
+    {
+      "mention": "2010",
+      "grasp_prediction": "Q1995",
+      "cells": 96,
+      "tables": 42,
+      "distinct_reference_answers": 24,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194882",
+          18
+        ],
+        [
+          "Q215622",
+          17
+        ],
+        [
+          "Q1188731",
+          12
+        ],
+        [
+          "Q2818808",
+          12
+        ],
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q106742609",
+          5
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          52
+        ],
+        [
+          "Years",
+          18
+        ],
+        [
+          "",
+          9
+        ],
+        [
+          "In constituency   since",
+          7
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00f5993b31ed50c947c9f81e",
+          "table_id": "DZYV9YJN",
+          "challenge_row_index": 49,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-024a622862a5c7f95bfca97a",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 143,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194882"
+        },
+        {
+          "target_id": "m25-03f9df2caa6f83953fbd54b5",
+          "table_id": "B3G4QJDQ",
+          "challenge_row_index": 19,
+          "column_index": 2,
+          "authentic_header": "In constituency   since",
+          "reference": "Q215622"
+        },
+        {
+          "target_id": "m25-0577b04410ee43cb5843e223",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 114,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194882"
+        },
+        {
+          "target_id": "m25-08f5a7617ff10066ee652320",
+          "table_id": "WUS0BVMM",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818808"
+        },
+        {
+          "target_id": "m25-0b2dccd6a3823f15fb476fe6",
+          "table_id": "WUS0BVMM",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818808"
+        }
+      ]
+    },
+    {
+      "mention": "2017",
+      "grasp_prediction": "Q25290",
+      "cells": 74,
+      "tables": 41,
+      "distinct_reference_answers": 24,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q19971930",
+          17
+        ],
+        [
+          "Q47404829",
+          8
+        ],
+        [
+          "Q27545190",
+          7
+        ],
+        [
+          "Q28864577",
+          7
+        ],
+        [
+          "Q16958965",
+          4
+        ],
+        [
+          "Q47287431",
+          4
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          37
+        ],
+        [
+          "Years",
+          17
+        ],
+        [
+          "Season",
+          10
+        ],
+        [
+          "",
+          8
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0079e6a15655bdb17e591235",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 100,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q19971930"
+        },
+        {
+          "target_id": "m25-01581f8d9f79ef3c7f3ff3e9",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 38,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q47404829"
+        },
+        {
+          "target_id": "m25-01815827b7c60beab0547b97",
+          "table_id": "YEALQQSW",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q28128048"
+        },
+        {
+          "target_id": "m25-01ffc907a866ff9faed90996",
+          "table_id": "E4I77FAV",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q85730197"
+        },
+        {
+          "target_id": "m25-0482f842818715644a77491b",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 162,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q19971930"
+        },
+        {
+          "target_id": "m25-0750b981b806678a1e108912",
+          "table_id": "5VNEHKY7",
+          "challenge_row_index": 36,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q47287431"
+        }
+      ]
+    },
+    {
+      "mention": "2014",
+      "grasp_prediction": "Q1999",
+      "cells": 56,
+      "tables": 32,
+      "distinct_reference_answers": 24,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q15901338",
+          12
+        ],
+        [
+          "Q4402196",
+          10
+        ],
+        [
+          "Q15616127",
+          4
+        ],
+        [
+          "Q18575052",
+          4
+        ],
+        [
+          "Q18681651",
+          2
+        ],
+        [
+          "NIL",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          31
+        ],
+        [
+          "Years",
+          10
+        ],
+        [
+          "Season",
+          7
+        ],
+        [
+          "",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-059a4ce21eeb79435acb6709",
+          "table_id": "M4QH6OGT",
+          "challenge_row_index": 6,
+          "column_index": 0,
+          "authentic_header": "Election",
+          "reference": "Q14942753"
+        },
+        {
+          "target_id": "m25-0a63ba1f1fd84dfb266f06c5",
+          "table_id": "GQHZVCDO",
+          "challenge_row_index": 23,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18575052"
+        },
+        {
+          "target_id": "m25-0bf32f013e214a41026be1a1",
+          "table_id": "GQHZVCDO",
+          "challenge_row_index": 26,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18575052"
+        },
+        {
+          "target_id": "m25-0f3eb59f5374cfbee151238a",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 132,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q4402196"
+        },
+        {
+          "target_id": "m25-111b61134db6da7f988735ec",
+          "table_id": "OP1TNLA9",
+          "challenge_row_index": 24,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q15901338"
+        },
+        {
+          "target_id": "m25-1264a54fc8f1b22479f4b152",
+          "table_id": "LTXSM4VK",
+          "challenge_row_index": 5,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q16834861"
+        }
+      ]
+    },
+    {
+      "mention": "2017",
+      "grasp_prediction": "NIL",
+      "cells": 54,
+      "tables": 38,
+      "distinct_reference_answers": 24,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q47404829",
+          7
+        ],
+        [
+          "Q106972841",
+          5
+        ],
+        [
+          "Q28128048",
+          5
+        ],
+        [
+          "Q27545190",
+          4
+        ],
+        [
+          "Q28068809",
+          3
+        ],
+        [
+          "Q28864577",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          37
+        ],
+        [
+          "Season",
+          11
+        ],
+        [
+          "Years",
+          3
+        ],
+        [
+          "",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-046d8be24b63c29f0bbf9f0e",
+          "table_id": "SA733Q77",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q28128048"
+        },
+        {
+          "target_id": "m25-0ff61ce18ebf7d670d5085cd",
+          "table_id": "I5HUUZBI",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q28128048"
+        },
+        {
+          "target_id": "m25-10a63ab979b23edfc3bdda5d",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 46,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106972841"
+        },
+        {
+          "target_id": "m25-11f25e675e48d00a72e23676",
+          "table_id": "T9QLY6BR",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q28128048"
+        },
+        {
+          "target_id": "m25-151b872b67257d151c8840b7",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 37,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q47404829"
+        },
+        {
+          "target_id": "m25-1f1f65d47f5ed09d21414edd",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 186,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q19971930"
+        }
+      ]
+    },
+    {
+      "mention": "2012",
+      "grasp_prediction": "Q1990",
+      "cells": 79,
+      "tables": 33,
+      "distinct_reference_answers": 23,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194869",
+          21
+        ],
+        [
+          "Q797776",
+          15
+        ],
+        [
+          "Q1489519",
+          11
+        ],
+        [
+          "Q105806815",
+          4
+        ],
+        [
+          "NIL",
+          3
+        ],
+        [
+          "Q866981",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          49
+        ],
+        [
+          "Years",
+          21
+        ],
+        [
+          "",
+          5
+        ],
+        [
+          "Title",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00c7a30bb9134df7fe99f75d",
+          "table_id": "DBW1R1A7",
+          "challenge_row_index": 41,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q85729411"
+        },
+        {
+          "target_id": "m25-031d703a7ac7faed79edd6a7",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 204,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194869"
+        },
+        {
+          "target_id": "m25-061d14784267540d0524e865",
+          "table_id": "6IUGAEIP",
+          "challenge_row_index": 54,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q248688"
+        },
+        {
+          "target_id": "m25-093710ed60d5b420fa529372",
+          "table_id": "SGEPUD7X",
+          "challenge_row_index": 28,
+          "column_index": 2,
+          "authentic_header": "Year Honored",
+          "reference": "Q733741"
+        },
+        {
+          "target_id": "m25-0a5bbacbb9294fd2674e20a2",
+          "table_id": "MZETZYUW",
+          "challenge_row_index": 10,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q105806815"
+        },
+        {
+          "target_id": "m25-14d3cada7965b3b73c821fb4",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 176,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194869"
+        }
+      ]
+    },
+    {
+      "mention": "2019",
+      "grasp_prediction": "NIL",
+      "cells": 57,
+      "tables": 37,
+      "distinct_reference_answers": 23,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "Q63862897",
+          7
+        ],
+        [
+          "Q107548502",
+          7
+        ],
+        [
+          "Q56042836",
+          5
+        ],
+        [
+          "Q76026457",
+          5
+        ],
+        [
+          "Q78168244",
+          5
+        ],
+        [
+          "Q58873481",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          37
+        ],
+        [
+          "Season",
+          15
+        ],
+        [
+          "",
+          3
+        ],
+        [
+          "Women's medalists",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0303410408a38d5c53e8fe8b",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 49,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q78168244"
+        },
+        {
+          "target_id": "m25-09151268ffde8ac51a97728b",
+          "table_id": "BSNPMSP2",
+          "challenge_row_index": 46,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q63862897"
+        },
+        {
+          "target_id": "m25-0c0ec57ab3ff313c89341499",
+          "table_id": "SA733Q77",
+          "challenge_row_index": 7,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q56042836"
+        },
+        {
+          "target_id": "m25-13ca5f043288a2c77b277bcd",
+          "table_id": "XMIAXC8Z",
+          "challenge_row_index": 48,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q78168244"
+        },
+        {
+          "target_id": "m25-15f5099dbaa57be3bfaef341",
+          "table_id": "BSNPMSP2",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q63862897"
+        },
+        {
+          "target_id": "m25-1b0394e8aa334815c1c7d86f",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 54,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q107548502"
+        }
+      ]
+    },
+    {
+      "mention": "2000",
+      "grasp_prediction": "Q1985",
+      "cells": 50,
+      "tables": 33,
+      "distinct_reference_answers": 22,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q7094015",
+          9
+        ],
+        [
+          "NIL",
+          8
+        ],
+        [
+          "Q1543087",
+          6
+        ],
+        [
+          "Q164319",
+          4
+        ],
+        [
+          "Q777704",
+          4
+        ],
+        [
+          "Q4597133",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          31
+        ],
+        [
+          "Season",
+          8
+        ],
+        [
+          "",
+          6
+        ],
+        [
+          "Election",
+          3
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-001e6677fb8d31d7b4a10be3",
+          "table_id": "2TVWIW8P",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094015"
+        },
+        {
+          "target_id": "m25-00459c54a69e11c241b4a210",
+          "table_id": "4C2FCCWJ",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4597133"
+        },
+        {
+          "target_id": "m25-07124f24efcc6511fe85c534",
+          "table_id": "L6LFCQIN",
+          "challenge_row_index": 54,
+          "column_index": 0,
+          "authentic_header": "Election",
+          "reference": "Q7893079"
+        },
+        {
+          "target_id": "m25-1152ae5fe6c6b1160f96bb3e",
+          "table_id": "RAAAILMR",
+          "challenge_row_index": 24,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1543087"
+        },
+        {
+          "target_id": "m25-151b44b9312defeac4f03526",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094015"
+        },
+        {
+          "target_id": "m25-179c7fd2345db8a2e91c23c8",
+          "table_id": "B4PJ67HY",
+          "challenge_row_index": 1,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4597732"
+        }
+      ]
+    },
+    {
+      "mention": "2011",
+      "grasp_prediction": "Q1994",
+      "cells": 74,
+      "tables": 35,
+      "distinct_reference_answers": 21,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194876",
+          16
+        ],
+        [
+          "Q765548",
+          14
+        ],
+        [
+          "Q2806873",
+          10
+        ],
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q250415",
+          3
+        ],
+        [
+          "Q7094032",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          48
+        ],
+        [
+          "Years",
+          16
+        ],
+        [
+          "",
+          5
+        ],
+        [
+          "Title",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-004d74119b575d16099132ca",
+          "table_id": "6C1B0IMG",
+          "challenge_row_index": 30,
+          "column_index": 0,
+          "authentic_header": "Women's medalists",
+          "reference": "Q2515892"
+        },
+        {
+          "target_id": "m25-03a2fa911413b4611dcb5b57",
+          "table_id": "MEUC86N9",
+          "challenge_row_index": 11,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q3061691"
+        },
+        {
+          "target_id": "m25-06e52aa6966c67f5b676861f",
+          "table_id": "BXKESFGT",
+          "challenge_row_index": 8,
+          "column_index": 12,
+          "authentic_header": "",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-081ed9245ab3643209d743e9",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 63,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194876"
+        },
+        {
+          "target_id": "m25-0987b40691a1fddf62419fb1",
+          "table_id": "YRIR4TPN",
+          "challenge_row_index": 10,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2806873"
+        },
+        {
+          "target_id": "m25-140feefe79de695abcf39d46",
+          "table_id": "5ZWZPC0O",
+          "challenge_row_index": 12,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q765548"
+        }
+      ]
+    },
+    {
+      "mention": "2015",
+      "grasp_prediction": "NIL",
+      "cells": 54,
+      "tables": 31,
+      "distinct_reference_answers": 21,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "Q18702403",
+          8
+        ],
+        [
+          "Q28145105",
+          6
+        ],
+        [
+          "Q106610691",
+          5
+        ],
+        [
+          "Q18158992",
+          5
+        ],
+        [
+          "Q21578609",
+          4
+        ],
+        [
+          "Q22075206",
+          4
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          43
+        ],
+        [
+          "Season",
+          4
+        ],
+        [
+          "Years",
+          3
+        ],
+        [
+          "Yeae",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-01b9fa80f817536fac4f1372",
+          "table_id": "BSNPMSP2",
+          "challenge_row_index": 23,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18702403"
+        },
+        {
+          "target_id": "m25-0377df8c8a8ccda06ccff838",
+          "table_id": "HWZJ49WT",
+          "challenge_row_index": 4,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q18208578"
+        },
+        {
+          "target_id": "m25-096b67757ac26631de5d32fd",
+          "table_id": "SGEPUD7X",
+          "challenge_row_index": 31,
+          "column_index": 2,
+          "authentic_header": "Year Honored",
+          "reference": "Q13553713"
+        },
+        {
+          "target_id": "m25-0ca0dec5cfca92ed303744b6",
+          "table_id": "5ZWZPC0O",
+          "challenge_row_index": 29,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18702403"
+        },
+        {
+          "target_id": "m25-1b03c4b11ccd955e515980c2",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 48,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q17498412"
+        },
+        {
+          "target_id": "m25-1c9f3f3a3440d067649973a7",
+          "table_id": "VAGPYIQ1",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q18702256"
+        }
+      ]
+    },
+    {
+      "mention": "2020",
+      "grasp_prediction": "Q25337",
+      "cells": 34,
+      "tables": 30,
+      "distinct_reference_answers": 21,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q66107561",
+          6
+        ],
+        [
+          "Q22923830",
+          3
+        ],
+        [
+          "Q86738088",
+          2
+        ],
+        [
+          "Q85734988",
+          2
+        ],
+        [
+          "Q86737792",
+          2
+        ],
+        [
+          "Q63723929",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          19
+        ],
+        [
+          "Season",
+          9
+        ],
+        [
+          "Election",
+          3
+        ],
+        [
+          "",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-02d80f217cb5f2f205a361f6",
+          "table_id": "Q4NISJUA",
+          "challenge_row_index": 4,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q74122169"
+        },
+        {
+          "target_id": "m25-0e8d06a446406009f5fe1df6",
+          "table_id": "0YL5NCZB",
+          "challenge_row_index": 42,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q66658905"
+        },
+        {
+          "target_id": "m25-28861d6cb4333e6c4744ebee",
+          "table_id": "DBW1R1A7",
+          "challenge_row_index": 48,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q85734988"
+        },
+        {
+          "target_id": "m25-305bc84464935479adf6cf07",
+          "table_id": "FMYVACUO",
+          "challenge_row_index": 7,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q66107561"
+        },
+        {
+          "target_id": "m25-35d8563b90e7c269e082aa98",
+          "table_id": "H54NR3YW",
+          "challenge_row_index": 35,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q22923830"
+        },
+        {
+          "target_id": "m25-4ec0ef3408eabaad9b8c6223",
+          "table_id": "AXEXHDF2",
+          "challenge_row_index": 2,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q86738088"
+        }
+      ]
+    },
+    {
+      "mention": "2016",
+      "grasp_prediction": "NIL",
+      "cells": 51,
+      "tables": 32,
+      "distinct_reference_answers": 20,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "Q22674184",
+          8
+        ],
+        [
+          "Q20857781",
+          7
+        ],
+        [
+          "Q20160393",
+          6
+        ],
+        [
+          "Q28145112",
+          6
+        ],
+        [
+          "Q106610730",
+          4
+        ],
+        [
+          "Q22022715",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          37
+        ],
+        [
+          "Years",
+          6
+        ],
+        [
+          "",
+          4
+        ],
+        [
+          "Season",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-01d6d3b7a13c47d680984093",
+          "table_id": "5ZWZPC0O",
+          "challenge_row_index": 37,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q22674184"
+        },
+        {
+          "target_id": "m25-1160b5c9c0720a652f30bd00",
+          "table_id": "2IVNQEDS",
+          "challenge_row_index": 6,
+          "column_index": 2,
+          "authentic_header": "",
+          "reference": "Q22022715"
+        },
+        {
+          "target_id": "m25-1955400b2ad6476d8a75cbcc",
+          "table_id": "6C1B0IMG",
+          "challenge_row_index": 35,
+          "column_index": 0,
+          "authentic_header": "Women's medalists",
+          "reference": "Q23712265"
+        },
+        {
+          "target_id": "m25-1970fe3446d541c5f6d6a36e",
+          "table_id": "JA3UL5D3",
+          "challenge_row_index": 2,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q21707101"
+        },
+        {
+          "target_id": "m25-1f93f36a5f0f0ef63e3f294e",
+          "table_id": "BXKESFGT",
+          "challenge_row_index": 3,
+          "column_index": 15,
+          "authentic_header": "",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-229b562bfde80fa14b83b1a5",
+          "table_id": "5ZWZPC0O",
+          "challenge_row_index": 34,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q22674184"
+        }
+      ]
+    },
+    {
+      "mention": "2001",
+      "grasp_prediction": "Q1988",
+      "cells": 44,
+      "tables": 27,
+      "distinct_reference_answers": 20,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q1527892",
+          9
+        ],
+        [
+          "Q7094016",
+          6
+        ],
+        [
+          "NIL",
+          4
+        ],
+        [
+          "Q2818384",
+          4
+        ],
+        [
+          "Q1661127",
+          4
+        ],
+        [
+          "Q4599209",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          32
+        ],
+        [
+          "Season",
+          7
+        ],
+        [
+          "",
+          4
+        ],
+        [
+          "Women's medalists",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-03563f6953418fa5b579f8f2",
+          "table_id": "NPTKIVN2",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818384"
+        },
+        {
+          "target_id": "m25-04116f3dd3ddce6e7b748c67",
+          "table_id": "DHOSFIPA",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818384"
+        },
+        {
+          "target_id": "m25-0d9338473b038bdb0a4c8128",
+          "table_id": "RAAAILMR",
+          "challenge_row_index": 31,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1527892"
+        },
+        {
+          "target_id": "m25-1117ce8a8f0a423ddd5b6856",
+          "table_id": "Q5KHMOAU",
+          "challenge_row_index": 3,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q107980525"
+        },
+        {
+          "target_id": "m25-15ad1ebfc6eb7200eae442f0",
+          "table_id": "BNAYIK29",
+          "challenge_row_index": 31,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1527892"
+        },
+        {
+          "target_id": "m25-1b9a9e4927fcaac3d6f72cdf",
+          "table_id": "II3RJKQV",
+          "challenge_row_index": 6,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1661127"
+        }
+      ]
+    },
+    {
+      "mention": "1996",
+      "grasp_prediction": "Q2070",
+      "cells": 38,
+      "tables": 27,
+      "distinct_reference_answers": 20,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q1661120",
+          9
+        ],
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q1814922",
+          3
+        ],
+        [
+          "Q1627552",
+          3
+        ],
+        [
+          "Q85727343",
+          2
+        ],
+        [
+          "Q289344",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          28
+        ],
+        [
+          "Season",
+          5
+        ],
+        [
+          "",
+          3
+        ],
+        [
+          "Yeae",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0f9c78777593398f68cb1812",
+          "table_id": "O7UMGXZE",
+          "challenge_row_index": 31,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1627552"
+        },
+        {
+          "target_id": "m25-1496b6cac5ec4a67b452f93a",
+          "table_id": "DKMRDGW2",
+          "challenge_row_index": 31,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1661120"
+        },
+        {
+          "target_id": "m25-243c42ae063a8d5395872080",
+          "table_id": "WHA2VLFX",
+          "challenge_row_index": 45,
+          "column_index": 2,
+          "authentic_header": "Year",
+          "reference": "Q659166"
+        },
+        {
+          "target_id": "m25-316f2b032a8597aaff5752dc",
+          "table_id": "O7UMGXZE",
+          "challenge_row_index": 32,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1627552"
+        },
+        {
+          "target_id": "m25-34c504ae9bafaaf2e9f4adcf",
+          "table_id": "DBW1R1A7",
+          "challenge_row_index": 25,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q85727343"
+        },
+        {
+          "target_id": "m25-34c8705e7af82e07a2677b17",
+          "table_id": "FCX8NGBN",
+          "challenge_row_index": 17,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        }
+      ]
+    },
+    {
+      "mention": "2008",
+      "grasp_prediction": "NIL",
+      "cells": 34,
+      "tables": 22,
+      "distinct_reference_answers": 20,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "Q2807911",
+          5
+        ],
+        [
+          "Q194859",
+          5
+        ],
+        [
+          "Q1338928",
+          4
+        ],
+        [
+          "Q7987591",
+          2
+        ],
+        [
+          "Q648582",
+          2
+        ],
+        [
+          "Q106778715",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          21
+        ],
+        [
+          "",
+          7
+        ],
+        [
+          "Years",
+          5
+        ],
+        [
+          "Election",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00891cfd4e49ba33d7350252",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 82,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194859"
+        },
+        {
+          "target_id": "m25-04004e89b4a5133185e4b46d",
+          "table_id": "M3OW8FUE",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q385614"
+        },
+        {
+          "target_id": "m25-13e33163910e3a763209afe4",
+          "table_id": "Q5KHMOAU",
+          "challenge_row_index": 40,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106778715"
+        },
+        {
+          "target_id": "m25-225dbeeb3b8814348a540cf7",
+          "table_id": "NPTKIVN2",
+          "challenge_row_index": 42,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2807911"
+        },
+        {
+          "target_id": "m25-287594bf4969ff819fe0f201",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 150,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194859"
+        },
+        {
+          "target_id": "m25-3aa4d9944bdfd65c12978f54",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 171,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194859"
+        }
+      ]
+    },
+    {
+      "mention": "mon",
+      "grasp_prediction": "Q235",
+      "cells": 57,
+      "tables": 7,
+      "distinct_reference_answers": 19,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "NIL",
+          38
+        ],
+        [
+          "Q2583650",
+          2
+        ],
+        [
+          "Q2447703",
+          1
+        ],
+        [
+          "Q419434",
+          1
+        ],
+        [
+          "Q173266",
+          1
+        ],
+        [
+          "Q419469",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "1",
+          44
+        ],
+        [
+          "6",
+          7
+        ],
+        [
+          "2",
+          2
+        ],
+        [
+          "5",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-06199e0da13e2c799d6edebc",
+          "table_id": "TWCOVH5N",
+          "challenge_row_index": 14,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-078de68a0a5a6cac0eb97e60",
+          "table_id": "OVRIY1FA",
+          "challenge_row_index": 12,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-16d947069ad74724bd5c44a6",
+          "table_id": "TWCOVH5N",
+          "challenge_row_index": 12,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-16f4f7b47ae480f399a5850a",
+          "table_id": "WLXXQ4QP",
+          "challenge_row_index": 6,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-1b83b6c64dc0f11fcea6f7c2",
+          "table_id": "WLXXQ4QP",
+          "challenge_row_index": 3,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-1dcc42db86ede26f94f2d265",
+          "table_id": "TWCOVH5N",
+          "challenge_row_index": 6,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "NIL"
+        }
+      ]
+    },
+    {
+      "mention": "2018",
+      "grasp_prediction": "NIL",
+      "cells": 53,
+      "tables": 35,
+      "distinct_reference_answers": 19,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q43379479",
+          11
+        ],
+        [
+          "Q39086797",
+          6
+        ],
+        [
+          "Q16958977",
+          6
+        ],
+        [
+          "Q48755077",
+          4
+        ],
+        [
+          "Q59640245",
+          4
+        ],
+        [
+          "Q46572596",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          41
+        ],
+        [
+          "Season",
+          9
+        ],
+        [
+          "",
+          1
+        ],
+        [
+          "Year Honored",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0012514af03ff1af4bf7ae2e",
+          "table_id": "YEALQQSW",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q39086797"
+        },
+        {
+          "target_id": "m25-059a2b36a1179d4f7db075ac",
+          "table_id": "43QWNTYD",
+          "challenge_row_index": 11,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q46572596"
+        },
+        {
+          "target_id": "m25-06c8bede63b25c98c27346c2",
+          "table_id": "I5HUUZBI",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q39086797"
+        },
+        {
+          "target_id": "m25-0d4642906a9a8c8df9e9ba23",
+          "table_id": "5ZWZPC0O",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q43379479"
+        },
+        {
+          "target_id": "m25-148e2217453da1bf064b2da2",
+          "table_id": "FMYVACUO",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q39086797"
+        },
+        {
+          "target_id": "m25-1566ee7a86050da0530f0678",
+          "table_id": "FZ8PFYYG",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q39086797"
+        }
+      ]
+    },
+    {
+      "mention": "2009",
+      "grasp_prediction": "Q1996",
+      "cells": 51,
+      "tables": 26,
+      "distinct_reference_answers": 19,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194914",
+          16
+        ],
+        [
+          "Q7094027",
+          8
+        ],
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q1338932",
+          3
+        ],
+        [
+          "Q4614837",
+          2
+        ],
+        [
+          "Q740433",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          26
+        ],
+        [
+          "Years",
+          16
+        ],
+        [
+          "",
+          5
+        ],
+        [
+          "Season",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0511f13fd85827318396ad24",
+          "table_id": "WLZA8G09",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q3290390"
+        },
+        {
+          "target_id": "m25-056c79c2f295e17f649d3b07",
+          "table_id": "V4Z9MTWU",
+          "challenge_row_index": 46,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1338932"
+        },
+        {
+          "target_id": "m25-15d185128c93fe31f559095f",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 47,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094027"
+        },
+        {
+          "target_id": "m25-18b6e7c4194674fbc6d6406c",
+          "table_id": "M3OW8FUE",
+          "challenge_row_index": 5,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q838981"
+        },
+        {
+          "target_id": "m25-190e82b44ea0d49c33b5e25d",
+          "table_id": "2TVWIW8P",
+          "challenge_row_index": 50,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094027"
+        },
+        {
+          "target_id": "m25-1b605f0981f5681f1b25bf75",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 26,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194914"
+        }
+      ]
+    },
+    {
+      "mention": "2014",
+      "grasp_prediction": "NIL",
+      "cells": 38,
+      "tables": 30,
+      "distinct_reference_answers": 19,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "Q15140440",
+          6
+        ],
+        [
+          "Q15901338",
+          4
+        ],
+        [
+          "Q108123467",
+          4
+        ],
+        [
+          "Q18681651",
+          3
+        ],
+        [
+          "Q15813182",
+          3
+        ],
+        [
+          "Q23023412",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          28
+        ],
+        [
+          "",
+          7
+        ],
+        [
+          "Season",
+          1
+        ],
+        [
+          "Year Honored",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-00379d0393a7f113b4f3c134",
+          "table_id": "5VNEHKY7",
+          "challenge_row_index": 24,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18681651"
+        },
+        {
+          "target_id": "m25-0ecfc856629164e223eece9e",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 29,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q108123467"
+        },
+        {
+          "target_id": "m25-0fc8e25366e54404cbfa20c9",
+          "table_id": "I5HUUZBI",
+          "challenge_row_index": 1,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q15140440"
+        },
+        {
+          "target_id": "m25-10d6e61af44d4d1cf1ebf2cd",
+          "table_id": "5ZWZPC0O",
+          "challenge_row_index": 27,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q15901338"
+        },
+        {
+          "target_id": "m25-10edd6e5e906fabd887e7374",
+          "table_id": "5VNEHKY7",
+          "challenge_row_index": 22,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q18681651"
+        },
+        {
+          "target_id": "m25-148a38a93ee3bc41dc682923",
+          "table_id": "UCPPPNXW",
+          "challenge_row_index": 41,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q23023412"
+        }
+      ]
+    },
+    {
+      "mention": "2004",
+      "grasp_prediction": "Q2014",
+      "cells": 57,
+      "tables": 28,
+      "distinct_reference_answers": 18,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q771761",
+          11
+        ],
+        [
+          "Q7094019",
+          8
+        ],
+        [
+          "NIL",
+          8
+        ],
+        [
+          "Q2806861",
+          8
+        ],
+        [
+          "Q1661131",
+          4
+        ],
+        [
+          "Q106856551",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          46
+        ],
+        [
+          "Season",
+          4
+        ],
+        [
+          "",
+          2
+        ],
+        [
+          "Election",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-02ca1ebaa79435bc48081c92",
+          "table_id": "JCSMAIZS",
+          "challenge_row_index": 12,
+          "column_index": 5,
+          "authentic_header": "",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-058eff56891040f4b4de923b",
+          "table_id": "1ISOMJAI",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4603260"
+        },
+        {
+          "target_id": "m25-09c36cf5902ca32f49317a3d",
+          "table_id": "DHOSFIPA",
+          "challenge_row_index": 13,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2806861"
+        },
+        {
+          "target_id": "m25-0b5b212cb808a92fdeeb5fb7",
+          "table_id": "NPTKIVN2",
+          "challenge_row_index": 17,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2806861"
+        },
+        {
+          "target_id": "m25-1017b80e2ae09c3c85212c4e",
+          "table_id": "EKVBWHQ2",
+          "challenge_row_index": 20,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q4602583"
+        },
+        {
+          "target_id": "m25-1762dbb7736296067ccecc09",
+          "table_id": "DHOSFIPA",
+          "challenge_row_index": 17,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2806861"
+        }
+      ]
+    },
+    {
+      "mention": "2005",
+      "grasp_prediction": "Q2019",
+      "cells": 53,
+      "tables": 30,
+      "distinct_reference_answers": 18,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q7094020",
+          8
+        ],
+        [
+          "Q1231623",
+          7
+        ],
+        [
+          "Q16834041",
+          7
+        ],
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q11188077",
+          4
+        ],
+        [
+          "Q107862936",
+          4
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          39
+        ],
+        [
+          "",
+          8
+        ],
+        [
+          "Season",
+          3
+        ],
+        [
+          "Women's medalists",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-06140bbf3a216f0468f9ccbc",
+          "table_id": "JCSMAIZS",
+          "challenge_row_index": 12,
+          "column_index": 6,
+          "authentic_header": "",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-09b1d56891ff72bf281a98fe",
+          "table_id": "RS1BQ2PI",
+          "challenge_row_index": 2,
+          "column_index": 2,
+          "authentic_header": "",
+          "reference": "Q581759"
+        },
+        {
+          "target_id": "m25-0d839bc5b2745489ec6cb97b",
+          "table_id": "SGEPUD7X",
+          "challenge_row_index": 21,
+          "column_index": 2,
+          "authentic_header": "Year Honored",
+          "reference": "Q742202"
+        },
+        {
+          "target_id": "m25-0d9040089accb0be394021fe",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 30,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094020"
+        },
+        {
+          "target_id": "m25-0fdca82352ba1a05605bbb76",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 26,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094020"
+        },
+        {
+          "target_id": "m25-119e8dd9651dcadb18e9c60e",
+          "table_id": "UCPPPNXW",
+          "challenge_row_index": 32,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        }
+      ]
+    },
+    {
+      "mention": "ita",
+      "grasp_prediction": "Q38",
+      "cells": 45,
+      "tables": 8,
+      "distinct_reference_answers": 18,
+      "baseline_correct": 1,
+      "top_answers": [
+        [
+          "NIL",
+          28
+        ],
+        [
+          "Q38",
+          1
+        ],
+        [
+          "Q362855",
+          1
+        ],
+        [
+          "Q362881",
+          1
+        ],
+        [
+          "Q362914",
+          1
+        ],
+        [
+          "Q362937",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "10",
+          15
+        ],
+        [
+          "14",
+          6
+        ],
+        [
+          "8",
+          5
+        ],
+        [
+          "9",
+          5
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-01efe3e2a5fc7326d6cb2b30",
+          "table_id": "OVRIY1FA",
+          "challenge_row_index": 11,
+          "column_index": 12,
+          "authentic_header": "10",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-079564ee628ea4035892979c",
+          "table_id": "FVEEGJXC",
+          "challenge_row_index": 3,
+          "column_index": 16,
+          "authentic_header": "14",
+          "reference": "Q362914"
+        },
+        {
+          "target_id": "m25-13ca209240198124b184c498",
+          "table_id": "WLXXQ4QP",
+          "challenge_row_index": 6,
+          "column_index": 12,
+          "authentic_header": "10",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-1bd8740a2e1bad880b323e9c",
+          "table_id": "OVRIY1FA",
+          "challenge_row_index": 3,
+          "column_index": 10,
+          "authentic_header": "8",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-1fbb0fc8752d14aa49034340",
+          "table_id": "OVRIY1FA",
+          "challenge_row_index": 9,
+          "column_index": 12,
+          "authentic_header": "10",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-291cb3c128deb0acfb5dbb19",
+          "table_id": "WLXXQ4QP",
+          "challenge_row_index": 13,
+          "column_index": 13,
+          "authentic_header": "11",
+          "reference": "NIL"
+        }
+      ]
+    },
+    {
+      "mention": "gbr",
+      "grasp_prediction": "Q145",
+      "cells": 26,
+      "tables": 6,
+      "distinct_reference_answers": 18,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "NIL",
+          9
+        ],
+        [
+          "Q306984",
+          1
+        ],
+        [
+          "Q307003",
+          1
+        ],
+        [
+          "Q307025",
+          1
+        ],
+        [
+          "Q307034",
+          1
+        ],
+        [
+          "Q307049",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "",
+          5
+        ],
+        [
+          "11",
+          5
+        ],
+        [
+          "12",
+          4
+        ],
+        [
+          "13",
+          4
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-02421fae8d8962da78b09e45",
+          "table_id": "FVEEGJXC",
+          "challenge_row_index": 4,
+          "column_index": 11,
+          "authentic_header": "9",
+          "reference": "Q307034"
+        },
+        {
+          "target_id": "m25-08c2bd3cc92b98718760e1a6",
+          "table_id": "BBXAUND2",
+          "challenge_row_index": 2,
+          "column_index": 15,
+          "authentic_header": "13",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-0f8fa63762d2c67bea7bb106",
+          "table_id": "BBXAUND2",
+          "challenge_row_index": 3,
+          "column_index": 15,
+          "authentic_header": "13",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-2b1d8e46605ab5c30b3762f6",
+          "table_id": "TWCOVH5N",
+          "challenge_row_index": 9,
+          "column_index": 13,
+          "authentic_header": "11",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-31d75d157b4704ed0eb023ec",
+          "table_id": "M3OW8FUE",
+          "challenge_row_index": 10,
+          "column_index": 15,
+          "authentic_header": "13",
+          "reference": "Q18412425"
+        },
+        {
+          "target_id": "m25-36357faa60eab4e6cff4d362",
+          "table_id": "FVEEGJXC",
+          "challenge_row_index": 5,
+          "column_index": 11,
+          "authentic_header": "9",
+          "reference": "Q307049"
+        }
+      ]
+    },
+    {
+      "mention": "aus",
+      "grasp_prediction": "Q408",
+      "cells": 25,
+      "tables": 7,
+      "distinct_reference_answers": 18,
+      "baseline_correct": 3,
+      "top_answers": [
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q408",
+          3
+        ],
+        [
+          "Q15052",
+          1
+        ],
+        [
+          "Q15054",
+          1
+        ],
+        [
+          "Q15055",
+          1
+        ],
+        [
+          "Q15057",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "1",
+          9
+        ],
+        [
+          "10",
+          8
+        ],
+        [
+          "13",
+          2
+        ],
+        [
+          "Country",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0c54a1aceb1348b3d13b0789",
+          "table_id": "UTV19YDL",
+          "challenge_row_index": 3,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "Q15069"
+        },
+        {
+          "target_id": "m25-1d59e709959543aeaf804529",
+          "table_id": "UTV19YDL",
+          "challenge_row_index": 1,
+          "column_index": 5,
+          "authentic_header": "3",
+          "reference": "Q15067"
+        },
+        {
+          "target_id": "m25-1e85f064705e124f817eff53",
+          "table_id": "BBXAUND2",
+          "challenge_row_index": 6,
+          "column_index": 12,
+          "authentic_header": "10",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-1ef8092c02ad49cf04a95fa4",
+          "table_id": "FVEEGJXC",
+          "challenge_row_index": 10,
+          "column_index": 3,
+          "authentic_header": "1",
+          "reference": "Q15064"
+        },
+        {
+          "target_id": "m25-226f8cc2480255611f683942",
+          "table_id": "WLXXQ4QP",
+          "challenge_row_index": 11,
+          "column_index": 12,
+          "authentic_header": "10",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-251f98555627c25679d9c116",
+          "table_id": "NILL1LWO",
+          "challenge_row_index": 1,
+          "column_index": 2,
+          "authentic_header": "Australia",
+          "reference": "Q408"
+        }
+      ]
+    },
+    {
+      "mention": "2002",
+      "grasp_prediction": "Q1987",
+      "cells": 49,
+      "tables": 30,
+      "distinct_reference_answers": 17,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q7094017",
+          9
+        ],
+        [
+          "NIL",
+          9
+        ],
+        [
+          "Q1543601",
+          9
+        ],
+        [
+          "Q2818615",
+          5
+        ],
+        [
+          "Q256550",
+          3
+        ],
+        [
+          "Q4600610",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          37
+        ],
+        [
+          "Season",
+          8
+        ],
+        [
+          "Women's medalists",
+          1
+        ],
+        [
+          "Yeae",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-086d1f94bcb81d57445b68c3",
+          "table_id": "RAAAILMR",
+          "challenge_row_index": 37,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1543601"
+        },
+        {
+          "target_id": "m25-091b92b8d33c324751b8d786",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094017"
+        },
+        {
+          "target_id": "m25-0b3f634e6f723674244c61e1",
+          "table_id": "2UK9Q7IN",
+          "challenge_row_index": 9,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-162fce857e50be0767fe11c4",
+          "table_id": "DHOSFIPA",
+          "challenge_row_index": 6,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818615"
+        },
+        {
+          "target_id": "m25-1d90579a729944f8da9cd0f9",
+          "table_id": "28ADTSDC",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4600610"
+        },
+        {
+          "target_id": "m25-1e419f3ba3b9e92d5e2b07fb",
+          "table_id": "2TVWIW8P",
+          "challenge_row_index": 13,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094017"
+        }
+      ]
+    },
+    {
+      "mention": "1999",
+      "grasp_prediction": "Q2091",
+      "cells": 39,
+      "tables": 28,
+      "distinct_reference_answers": 17,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q225679",
+          14
+        ],
+        [
+          "NIL",
+          6
+        ],
+        [
+          "Q4595086",
+          2
+        ],
+        [
+          "Q4594460",
+          2
+        ],
+        [
+          "Q4594526",
+          2
+        ],
+        [
+          "Q1338852",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          26
+        ],
+        [
+          "Season",
+          10
+        ],
+        [
+          "",
+          2
+        ],
+        [
+          "Yeae",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-07d829b0d6b5228648b85e8c",
+          "table_id": "NFENX25E",
+          "challenge_row_index": 21,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-08d668ad901637cde5650a92",
+          "table_id": "PTYHNON4",
+          "challenge_row_index": 48,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q225679"
+        },
+        {
+          "target_id": "m25-0ec444aacba1317ad820f01b",
+          "table_id": "28ADTSDC",
+          "challenge_row_index": 1,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4595086"
+        },
+        {
+          "target_id": "m25-11f8a4cbdd3e4efcfe30a10b",
+          "table_id": "O7UMGXZE",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1338852"
+        },
+        {
+          "target_id": "m25-12a8fb954c8bcb714c94ac68",
+          "table_id": "HXKB1CCR",
+          "challenge_row_index": 1,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4595217"
+        },
+        {
+          "target_id": "m25-17bd7f7e9ba57a82118df231",
+          "table_id": "PTYHNON4",
+          "challenge_row_index": 47,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q225679"
+        }
+      ]
+    },
+    {
+      "mention": "2004",
+      "grasp_prediction": "NIL",
+      "cells": 25,
+      "tables": 18,
+      "distinct_reference_answers": 17,
+      "baseline_correct": 2,
+      "top_answers": [
+        [
+          "Q2806861",
+          3
+        ],
+        [
+          "Q106856551",
+          3
+        ],
+        [
+          "Q4602824",
+          2
+        ],
+        [
+          "NIL",
+          2
+        ],
+        [
+          "Q1338873",
+          2
+        ],
+        [
+          "Q7094019",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          18
+        ],
+        [
+          "",
+          5
+        ],
+        [
+          "Season",
+          1
+        ],
+        [
+          "Year Honored",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-119b7e331ca3d9c123f964d9",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 21,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094019"
+        },
+        {
+          "target_id": "m25-13339da255a93a0a1b21ee97",
+          "table_id": "3Y3FVZS1",
+          "challenge_row_index": 33,
+          "column_index": 0,
+          "authentic_header": "",
+          "reference": "Q4602824"
+        },
+        {
+          "target_id": "m25-48f13a8a80818fcf87aa750d",
+          "table_id": "UZY4RBZ2",
+          "challenge_row_index": 24,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q16820392"
+        },
+        {
+          "target_id": "m25-519ed5a1c2c67bc81387bd7f",
+          "table_id": "DHOSFIPA",
+          "challenge_row_index": 16,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2806861"
+        },
+        {
+          "target_id": "m25-631952a7bba3b0f85836a356",
+          "table_id": "Q5KHMOAU",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106856551"
+        },
+        {
+          "target_id": "m25-688959574081cc951e76519b",
+          "table_id": "SGEPUD7X",
+          "challenge_row_index": 20,
+          "column_index": 2,
+          "authentic_header": "Year Honored",
+          "reference": "Q643599"
+        }
+      ]
+    },
+    {
+      "mention": "2021",
+      "grasp_prediction": "NIL",
+      "cells": 23,
+      "tables": 23,
+      "distinct_reference_answers": 17,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q102203564",
+          4
+        ],
+        [
+          "Q104876409",
+          2
+        ],
+        [
+          "Q104520608",
+          2
+        ],
+        [
+          "Q104828792",
+          2
+        ],
+        [
+          "Q102261734",
+          1
+        ],
+        [
+          "Q104878481",
+          1
+        ]
+      ],
+      "headers": [
+        [
+          "Season",
+          11
+        ],
+        [
+          "Year",
+          10
+        ],
+        [
+          "",
+          2
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-27ff9c25a39ba7fc09a2b6c8",
+          "table_id": "PTQBN5XT",
+          "challenge_row_index": 29,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q104878450"
+        },
+        {
+          "target_id": "m25-280dfe3753ab813d11393bbd",
+          "table_id": "I5HUUZBI",
+          "challenge_row_index": 8,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q102203564"
+        },
+        {
+          "target_id": "m25-2bbe1bf91706ed4761c1dc7d",
+          "table_id": "WI21K4AP",
+          "challenge_row_index": 3,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q104828792"
+        },
+        {
+          "target_id": "m25-418890d4c0d83df025fbb3d5",
+          "table_id": "UZY4RBZ2",
+          "challenge_row_index": 41,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q104866992"
+        },
+        {
+          "target_id": "m25-42d0500719b84d9e70e62e88",
+          "table_id": "AC33E6KK",
+          "challenge_row_index": 4,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q106391190"
+        },
+        {
+          "target_id": "m25-44edf277519f050472dbbcce",
+          "table_id": "3PTAZIH6",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q104876409"
+        }
+      ]
+    },
+    {
+      "mention": "2008",
+      "grasp_prediction": "Q2004",
+      "cells": 61,
+      "tables": 27,
+      "distinct_reference_answers": 16,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194859",
+          16
+        ],
+        [
+          "Q16960471",
+          10
+        ],
+        [
+          "NIL",
+          7
+        ],
+        [
+          "Q2807911",
+          6
+        ],
+        [
+          "Q4116468",
+          4
+        ],
+        [
+          "Q648582",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          33
+        ],
+        [
+          "Years",
+          16
+        ],
+        [
+          "",
+          6
+        ],
+        [
+          "Election",
+          3
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-05620b26ff5677af3b4ce5e5",
+          "table_id": "FCX8NGBN",
+          "challenge_row_index": 23,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-07f66cf49c8481274790ef40",
+          "table_id": "Q5KHMOAU",
+          "challenge_row_index": 37,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106778715"
+        },
+        {
+          "target_id": "m25-0d944871c3e54ffc5084d92f",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 45,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q16960471"
+        },
+        {
+          "target_id": "m25-11bf42e1b609ae97005dace1",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 126,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194859"
+        },
+        {
+          "target_id": "m25-151dd4286848db25cd540b8c",
+          "table_id": "AA2ZJAMZ",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q800040"
+        },
+        {
+          "target_id": "m25-199900de49488f46dd69c64e",
+          "table_id": "II3RJKQV",
+          "challenge_row_index": 44,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q648582"
+        }
+      ]
+    },
+    {
+      "mention": "2010",
+      "grasp_prediction": "NIL",
+      "cells": 41,
+      "tables": 24,
+      "distinct_reference_answers": 16,
+      "baseline_correct": 3,
+      "top_answers": [
+        [
+          "Q2818808",
+          8
+        ],
+        [
+          "Q106742609",
+          5
+        ],
+        [
+          "Q1188731",
+          4
+        ],
+        [
+          "Q7094029",
+          3
+        ],
+        [
+          "Q215622",
+          3
+        ],
+        [
+          "NIL",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          32
+        ],
+        [
+          "",
+          7
+        ],
+        [
+          "Yeae",
+          1
+        ],
+        [
+          "In constituency   since",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0778b66271e6abbc7fee279e",
+          "table_id": "MEUC86N9",
+          "challenge_row_index": 1,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q13417626"
+        },
+        {
+          "target_id": "m25-0a2fd82facfd212afdd92787",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 6,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106742609"
+        },
+        {
+          "target_id": "m25-10e792714633db3f4d7ffe9c",
+          "table_id": "PLIPLMHI",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q289968"
+        },
+        {
+          "target_id": "m25-11ea0a14f715a035cdf2f4e3",
+          "table_id": "YRIR4TPN",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818808"
+        },
+        {
+          "target_id": "m25-1bfcde2f663bfcb450ca37be",
+          "table_id": "8BXAYFQR",
+          "challenge_row_index": 9,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q106742609"
+        },
+        {
+          "target_id": "m25-1c2382f7b007cba07c448de7",
+          "table_id": "UCPPPNXW",
+          "challenge_row_index": 37,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "NIL"
+        }
+      ]
+    },
+    {
+      "mention": "1997",
+      "grasp_prediction": "Q2088",
+      "cells": 40,
+      "tables": 26,
+      "distinct_reference_answers": 16,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q918503",
+          9
+        ],
+        [
+          "Q1661124",
+          9
+        ],
+        [
+          "NIL",
+          4
+        ],
+        [
+          "Q1112135",
+          4
+        ],
+        [
+          "Q4592542",
+          2
+        ],
+        [
+          "Q1727449",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          23
+        ],
+        [
+          "In constituency since",
+          7
+        ],
+        [
+          "Season",
+          6
+        ],
+        [
+          "",
+          3
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-1e0aba480286d0efad10c10f",
+          "table_id": "BNAYIK29",
+          "challenge_row_index": 6,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1727449"
+        },
+        {
+          "target_id": "m25-249c348a070888b984de1641",
+          "table_id": "DKMRDGW2",
+          "challenge_row_index": 40,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1661124"
+        },
+        {
+          "target_id": "m25-269e9268e7843acff70a4f20",
+          "table_id": "U0DYWU8S",
+          "challenge_row_index": 2,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4009935"
+        },
+        {
+          "target_id": "m25-293035a8e5eb2ae97f059d54",
+          "table_id": "DKMRDGW2",
+          "challenge_row_index": 37,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1661124"
+        },
+        {
+          "target_id": "m25-2dd81aee2a49da6b1fc5bbf2",
+          "table_id": "LYQZQ0T5",
+          "challenge_row_index": 36,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q751940"
+        },
+        {
+          "target_id": "m25-3af263b0f62ae72ca72a1156",
+          "table_id": "PTYHNON4",
+          "challenge_row_index": 36,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1661124"
+        }
+      ]
+    },
+    {
+      "mention": "2012",
+      "grasp_prediction": "NIL",
+      "cells": 40,
+      "tables": 21,
+      "distinct_reference_answers": 16,
+      "baseline_correct": 0,
+      "top_answers": [
+        [
+          "Q194869",
+          6
+        ],
+        [
+          "Q106696869",
+          5
+        ],
+        [
+          "Q797776",
+          5
+        ],
+        [
+          "Q1489519",
+          4
+        ],
+        [
+          "Q194880",
+          4
+        ],
+        [
+          "Q1764658",
+          3
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          28
+        ],
+        [
+          "Years",
+          6
+        ],
+        [
+          "",
+          4
+        ],
+        [
+          "Season",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-09f99bd516857a461ea7daac",
+          "table_id": "LTXSM4VK",
+          "challenge_row_index": 4,
+          "column_index": 1,
+          "authentic_header": "Season",
+          "reference": "Q3807107"
+        },
+        {
+          "target_id": "m25-0c8946d2dfb060fff197fad1",
+          "table_id": "GQHZVCDO",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q194880"
+        },
+        {
+          "target_id": "m25-1537c0700091cf201085aef3",
+          "table_id": "TWGMWTZX",
+          "challenge_row_index": 87,
+          "column_index": 0,
+          "authentic_header": "Years",
+          "reference": "Q194869"
+        },
+        {
+          "target_id": "m25-31068f17fa8e652482660727",
+          "table_id": "AA2ZJAMZ",
+          "challenge_row_index": 7,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q501795"
+        },
+        {
+          "target_id": "m25-320d3ab3f5355187a6f2b1db",
+          "table_id": "XYB1FH77",
+          "challenge_row_index": 15,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q797776"
+        },
+        {
+          "target_id": "m25-356a46dd53dd94570f9cf775",
+          "table_id": "GQHZVCDO",
+          "challenge_row_index": 11,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q194880"
+        }
+      ]
+    },
+    {
+      "mention": "2001",
+      "grasp_prediction": "NIL",
+      "cells": 29,
+      "tables": 22,
+      "distinct_reference_answers": 16,
+      "baseline_correct": 4,
+      "top_answers": [
+        [
+          "Q7094016",
+          4
+        ],
+        [
+          "NIL",
+          4
+        ],
+        [
+          "Q1527892",
+          3
+        ],
+        [
+          "Q107980525",
+          3
+        ],
+        [
+          "Q1338861",
+          3
+        ],
+        [
+          "Q2818384",
+          2
+        ]
+      ],
+      "headers": [
+        [
+          "Year",
+          21
+        ],
+        [
+          "Season",
+          4
+        ],
+        [
+          "",
+          2
+        ],
+        [
+          "Yeae",
+          1
+        ]
+      ],
+      "example_cells": [
+        {
+          "target_id": "m25-0b98303c555d591ca0b1a6dd",
+          "table_id": "EKVBWHQ2",
+          "challenge_row_index": 23,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q4598540"
+        },
+        {
+          "target_id": "m25-0d43d1e885eabbeb6453db4c",
+          "table_id": "PPHQNTKN",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Season",
+          "reference": "Q4598811"
+        },
+        {
+          "target_id": "m25-13727b3783d915deedf62b44",
+          "table_id": "9QN5FSJP",
+          "challenge_row_index": 66,
+          "column_index": 0,
+          "authentic_header": "Yeae",
+          "reference": "NIL"
+        },
+        {
+          "target_id": "m25-2e5c3f0caa87cda1dd13762a",
+          "table_id": "NPTKIVN2",
+          "challenge_row_index": 4,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q2818384"
+        },
+        {
+          "target_id": "m25-4a356901c642ef14dc780f1b",
+          "table_id": "YHDV6ZBD",
+          "challenge_row_index": 9,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q7094016"
+        },
+        {
+          "target_id": "m25-4f359bac8e19fd8a818c2ea9",
+          "table_id": "V4Z9MTWU",
+          "challenge_row_index": 8,
+          "column_index": 0,
+          "authentic_header": "Year",
+          "reference": "Q1338861"
+        }
+      ]
+    }
+  ],
+  "context_dependent_population_count": 261,
+  "within_table_conflicts": [
+    {
+      "table_id": "BHHBF0TI",
+      "mention": "list",
+      "grasp_prediction": "NIL",
+      "cells": 73,
+      "distinct_reference_answers": 21,
+      "cells_by_position": [
+        {
+          "row": 4,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "Q1860932"
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "NIL"
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "NIL"
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "NIL"
+        },
+        {
+          "row": 12,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "Q56746740"
+        },
+        {
+          "row": 13,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "NIL"
+        },
+        {
+          "row": 15,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "Q28668437"
+        },
+        {
+          "row": 16,
+          "column": 1,
+          "header": "List of ambassadors",
+          "reference": "NIL"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q1",
+      "grasp_prediction": "NIL",
+      "cells": 35,
+      "distinct_reference_answers": 18,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 1,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 1,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 1,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 1,
+          "column": 12,
+          "header": "2012",
+          "reference": "Q646576"
+        },
+        {
+          "row": 1,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 1,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "atlanta",
+      "grasp_prediction": "Q461595",
+      "cells": 17,
+      "distinct_reference_answers": 17,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4072120"
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4072121"
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4072122"
+        },
+        {
+          "row": 5,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4593360"
+        },
+        {
+          "row": 6,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4594494"
+        },
+        {
+          "row": 7,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4597172"
+        },
+        {
+          "row": 8,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4598469"
+        },
+        {
+          "row": 9,
+          "column": 4,
+          "header": "NL East",
+          "reference": "Q4599735"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "q1",
+      "grasp_prediction": "NIL",
+      "cells": 21,
+      "distinct_reference_answers": 16,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 1,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "header": "2005",
+          "reference": "Q2253311"
+        },
+        {
+          "row": 1,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 1,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 1,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 1,
+          "column": 17,
+          "header": "2017",
+          "reference": "Q28232480"
+        },
+        {
+          "row": 1,
+          "column": 18,
+          "header": "2018",
+          "reference": "Q43148977"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q2",
+      "grasp_prediction": "NIL",
+      "cells": 26,
+      "distinct_reference_answers": 14,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 1,
+          "column": 5,
+          "header": "2005",
+          "reference": "Q2253311"
+        },
+        {
+          "row": 1,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        },
+        {
+          "row": 1,
+          "column": 14,
+          "header": "2014",
+          "reference": "Q15042925"
+        },
+        {
+          "row": 1,
+          "column": 16,
+          "header": "2016",
+          "reference": "Q24196460"
+        },
+        {
+          "row": 4,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 9,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "qf",
+      "grasp_prediction": "Q11564376",
+      "cells": 20,
+      "distinct_reference_answers": 14,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "header": "2007",
+          "reference": "Q3612041"
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 5,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 5,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 5,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 5,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        },
+        {
+          "row": 5,
+          "column": 16,
+          "header": "2016",
+          "reference": "Q24196460"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "los angeles",
+      "grasp_prediction": "Q334634",
+      "cells": 14,
+      "distinct_reference_answers": 14,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 6,
+          "header": "NL West",
+          "reference": "Q4267103"
+        },
+        {
+          "row": 11,
+          "column": 6,
+          "header": "NL West",
+          "reference": "Q4267107"
+        },
+        {
+          "row": 14,
+          "column": 3,
+          "header": "AL West",
+          "reference": "Q4608799"
+        },
+        {
+          "row": 15,
+          "column": 6,
+          "header": "NL West",
+          "reference": "Q3466317"
+        },
+        {
+          "row": 16,
+          "column": 3,
+          "header": "AL West",
+          "reference": "Q3466470"
+        },
+        {
+          "row": 16,
+          "column": 6,
+          "header": "NL West",
+          "reference": "Q3466480"
+        },
+        {
+          "row": 20,
+          "column": 6,
+          "header": "NL West",
+          "reference": "Q797879"
+        },
+        {
+          "row": 21,
+          "column": 6,
+          "header": "NL West",
+          "reference": "Q15613999"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "new york",
+      "grasp_prediction": "Q213417",
+      "cells": 14,
+      "distinct_reference_answers": 14,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4328322"
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4593857"
+        },
+        {
+          "row": 6,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4594966"
+        },
+        {
+          "row": 7,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4597705"
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4598967"
+        },
+        {
+          "row": 9,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4600341"
+        },
+        {
+          "row": 10,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4601665"
+        },
+        {
+          "row": 11,
+          "column": 1,
+          "header": "AL East",
+          "reference": "Q4328325"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q1",
+      "grasp_prediction": "Q51583683",
+      "cells": 22,
+      "distinct_reference_answers": 13,
+      "cells_by_position": [
+        {
+          "row": 5,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 5,
+          "column": 5,
+          "header": "2005",
+          "reference": "Q2253311"
+        },
+        {
+          "row": 5,
+          "column": 8,
+          "header": "2008",
+          "reference": "Q3612039"
+        },
+        {
+          "row": 5,
+          "column": 19,
+          "header": "2019",
+          "reference": "Q60526611"
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 6,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 6,
+          "column": 8,
+          "header": "2008",
+          "reference": "Q3612039"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "qf",
+      "grasp_prediction": "Q11564376",
+      "cells": 15,
+      "distinct_reference_answers": 11,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 2,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "header": "2005",
+          "reference": "Q2253311"
+        },
+        {
+          "row": 2,
+          "column": 8,
+          "header": "2008",
+          "reference": "Q3612039"
+        },
+        {
+          "row": 2,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 3,
+          "column": 8,
+          "header": "2008",
+          "reference": "Q3612039"
+        },
+        {
+          "row": 3,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 3,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "q2",
+      "grasp_prediction": "NIL",
+      "cells": 14,
+      "distinct_reference_answers": 11,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 1,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 1,
+          "column": 14,
+          "header": "2014",
+          "reference": "Q15042925"
+        },
+        {
+          "row": 1,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        },
+        {
+          "row": 1,
+          "column": 16,
+          "header": "2016",
+          "reference": "Q24196460"
+        },
+        {
+          "row": 1,
+          "column": 19,
+          "header": "2019",
+          "reference": "Q60526611"
+        },
+        {
+          "row": 2,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        },
+        {
+          "row": 5,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "cleveland",
+      "grasp_prediction": "Q642553",
+      "cells": 11,
+      "distinct_reference_answers": 11,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4223516"
+        },
+        {
+          "row": 3,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4223515"
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4223517"
+        },
+        {
+          "row": 5,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4593456"
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4594590"
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4598575"
+        },
+        {
+          "row": 14,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q3466207"
+        },
+        {
+          "row": 23,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q21189273"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "st. louis",
+      "grasp_prediction": "Q504309",
+      "cells": 11,
+      "distinct_reference_answers": 11,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4416313"
+        },
+        {
+          "row": 7,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4597864"
+        },
+        {
+          "row": 9,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4600506"
+        },
+        {
+          "row": 11,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4416317"
+        },
+        {
+          "row": 12,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4416318"
+        },
+        {
+          "row": 13,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4416320"
+        },
+        {
+          "row": 16,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q3466477"
+        },
+        {
+          "row": 20,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4629883"
+        }
+      ]
+    },
+    {
+      "table_id": "VEWH0C9F",
+      "mention": "56",
+      "grasp_prediction": "Q948780",
+      "cells": 11,
+      "distinct_reference_answers": 11,
+      "cells_by_position": [
+        {
+          "row": 8,
+          "column": 2,
+          "header": "",
+          "reference": "Q18661165"
+        },
+        {
+          "row": 8,
+          "column": 3,
+          "header": "",
+          "reference": "Q24230981"
+        },
+        {
+          "row": 8,
+          "column": 4,
+          "header": "",
+          "reference": "Q25403110"
+        },
+        {
+          "row": 8,
+          "column": 5,
+          "header": "",
+          "reference": "Q55780477"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "header": "",
+          "reference": "Q60839375"
+        },
+        {
+          "row": 8,
+          "column": 7,
+          "header": "",
+          "reference": "Q7979956"
+        },
+        {
+          "row": 8,
+          "column": 10,
+          "header": "",
+          "reference": "Q25345078"
+        },
+        {
+          "row": 8,
+          "column": 11,
+          "header": "",
+          "reference": "Q25239321"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q3",
+      "grasp_prediction": "NIL",
+      "cells": 10,
+      "distinct_reference_answers": 10,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 17,
+          "header": "2017",
+          "reference": "Q28232480"
+        },
+        {
+          "row": 2,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 4,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 4,
+          "column": 8,
+          "header": "2008",
+          "reference": "Q3612039"
+        },
+        {
+          "row": 9,
+          "column": 19,
+          "header": "2019",
+          "reference": "Q60526611"
+        },
+        {
+          "row": 10,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 10,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "sf",
+      "grasp_prediction": "Q599999",
+      "cells": 10,
+      "distinct_reference_answers": 10,
+      "cells_by_position": [
+        {
+          "row": 4,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 4,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 5,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 5,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        },
+        {
+          "row": 8,
+          "column": 18,
+          "header": "2018",
+          "reference": "Q43148977"
+        },
+        {
+          "row": 9,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 9,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 9,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        }
+      ]
+    },
+    {
+      "table_id": "UKPP0NKL",
+      "mention": "day",
+      "grasp_prediction": "Q1179250",
+      "cells": 10,
+      "distinct_reference_answers": 10,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 5,
+          "header": "1",
+          "reference": "Q15713119"
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "header": "1",
+          "reference": "Q18891098"
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "header": "1",
+          "reference": "Q23016504"
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "header": "1",
+          "reference": "Q28864485"
+        },
+        {
+          "row": 5,
+          "column": 5,
+          "header": "1",
+          "reference": "Q47168176"
+        },
+        {
+          "row": 6,
+          "column": 5,
+          "header": "1",
+          "reference": "Q60436235"
+        },
+        {
+          "row": 7,
+          "column": 5,
+          "header": "1",
+          "reference": "Q78595532"
+        },
+        {
+          "row": 7,
+          "column": 6,
+          "header": "2",
+          "reference": "Q102413560"
+        }
+      ]
+    },
+    {
+      "table_id": "VEWH0C9F",
+      "mention": "67.5",
+      "grasp_prediction": "NIL",
+      "cells": 10,
+      "distinct_reference_answers": 10,
+      "cells_by_position": [
+        {
+          "row": 6,
+          "column": 1,
+          "header": "",
+          "reference": "Q18420458"
+        },
+        {
+          "row": 6,
+          "column": 2,
+          "header": "",
+          "reference": "Q11886428"
+        },
+        {
+          "row": 6,
+          "column": 3,
+          "header": "",
+          "reference": "Q24230984"
+        },
+        {
+          "row": 6,
+          "column": 6,
+          "header": "",
+          "reference": "Q60839400"
+        },
+        {
+          "row": 6,
+          "column": 7,
+          "header": "",
+          "reference": "Q17104004"
+        },
+        {
+          "row": 6,
+          "column": 8,
+          "header": "",
+          "reference": "Q77538519"
+        },
+        {
+          "row": 6,
+          "column": 9,
+          "header": "",
+          "reference": "Q20035927"
+        },
+        {
+          "row": 6,
+          "column": 10,
+          "header": "",
+          "reference": "Q25345090"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q2",
+      "grasp_prediction": "Q51582037",
+      "cells": 10,
+      "distinct_reference_answers": 10,
+      "cells_by_position": [
+        {
+          "row": 5,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 5,
+          "column": 7,
+          "header": "2007",
+          "reference": "Q3612041"
+        },
+        {
+          "row": 5,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 5,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 5,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        },
+        {
+          "row": 5,
+          "column": 12,
+          "header": "2012",
+          "reference": "Q646576"
+        },
+        {
+          "row": 5,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 5,
+          "column": 14,
+          "header": "2014",
+          "reference": "Q15042925"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "q3",
+      "grasp_prediction": "NIL",
+      "cells": 10,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        },
+        {
+          "row": 1,
+          "column": 12,
+          "header": "2012",
+          "reference": "Q646576"
+        },
+        {
+          "row": 2,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 2,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 2,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        },
+        {
+          "row": 2,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 2,
+          "column": 19,
+          "header": "2019",
+          "reference": "Q60526611"
+        },
+        {
+          "row": 5,
+          "column": 7,
+          "header": "2007",
+          "reference": "Q3612041"
+        }
+      ]
+    },
+    {
+      "table_id": "VEWH0C9F",
+      "mention": "60",
+      "grasp_prediction": "NIL",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 7,
+          "column": 3,
+          "header": "",
+          "reference": "Q24230983"
+        },
+        {
+          "row": 7,
+          "column": 4,
+          "header": "",
+          "reference": "Q25403141"
+        },
+        {
+          "row": 7,
+          "column": 5,
+          "header": "",
+          "reference": "Q55780683"
+        },
+        {
+          "row": 7,
+          "column": 6,
+          "header": "",
+          "reference": "Q60839382"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "header": "",
+          "reference": "Q7979957"
+        },
+        {
+          "row": 7,
+          "column": 8,
+          "header": "",
+          "reference": "Q77538520"
+        },
+        {
+          "row": 7,
+          "column": 9,
+          "header": "",
+          "reference": "Q20035858"
+        },
+        {
+          "row": 7,
+          "column": 11,
+          "header": "",
+          "reference": "Q25239316"
+        }
+      ]
+    },
+    {
+      "table_id": "BXMWQJQI",
+      "mention": "1st",
+      "grasp_prediction": "NIL",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 15,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771527"
+        },
+        {
+          "row": 17,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771479"
+        },
+        {
+          "row": 19,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771359"
+        },
+        {
+          "row": 24,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771441"
+        },
+        {
+          "row": 55,
+          "column": 1,
+          "header": "District",
+          "reference": "Q105729505"
+        },
+        {
+          "row": 71,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771401"
+        },
+        {
+          "row": 73,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771516"
+        },
+        {
+          "row": 76,
+          "column": 1,
+          "header": "District",
+          "reference": "Q66771413"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "q2",
+      "grasp_prediction": "Q2122052",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 8,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 8,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 8,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 8,
+          "column": 12,
+          "header": "2012",
+          "reference": "Q646576"
+        },
+        {
+          "row": 8,
+          "column": 16,
+          "header": "2016",
+          "reference": "Q24196460"
+        },
+        {
+          "row": 8,
+          "column": 19,
+          "header": "2019",
+          "reference": "Q60526611"
+        },
+        {
+          "row": 9,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q2253311"
+        }
+      ]
+    },
+    {
+      "table_id": "UKPP0NKL",
+      "mention": "seb",
+      "grasp_prediction": "Q172883",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 6,
+          "header": "2",
+          "reference": "Q15963957"
+        },
+        {
+          "row": 2,
+          "column": 6,
+          "header": "2",
+          "reference": "Q21161999"
+        },
+        {
+          "row": 4,
+          "column": 6,
+          "header": "2",
+          "reference": "Q28971175"
+        },
+        {
+          "row": 5,
+          "column": 6,
+          "header": "2",
+          "reference": "Q50759679"
+        },
+        {
+          "row": 6,
+          "column": 6,
+          "header": "2",
+          "reference": "Q60848493"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "header": "3",
+          "reference": "Q102413567"
+        },
+        {
+          "row": 7,
+          "column": 15,
+          "header": "11",
+          "reference": "Q80910838"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "header": "2",
+          "reference": "Q106103060"
+        }
+      ]
+    },
+    {
+      "table_id": "YEALQQSW",
+      "mention": "seb",
+      "grasp_prediction": "Q172883",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 6,
+          "header": "2",
+          "reference": "Q21161999"
+        },
+        {
+          "row": 3,
+          "column": 6,
+          "header": "2",
+          "reference": "Q23310058"
+        },
+        {
+          "row": 4,
+          "column": 6,
+          "header": "2",
+          "reference": "Q28971175"
+        },
+        {
+          "row": 5,
+          "column": 6,
+          "header": "2",
+          "reference": "Q50759679"
+        },
+        {
+          "row": 6,
+          "column": 6,
+          "header": "2",
+          "reference": "Q60848493"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "header": "3",
+          "reference": "Q102413567"
+        },
+        {
+          "row": 7,
+          "column": 13,
+          "header": "9",
+          "reference": "Q80910838"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "header": "2",
+          "reference": "Q106103060"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "houston",
+      "grasp_prediction": "Q848117",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 4,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4502707"
+        },
+        {
+          "row": 5,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4593680"
+        },
+        {
+          "row": 6,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4594755"
+        },
+        {
+          "row": 8,
+          "column": 5,
+          "header": "NL Central",
+          "reference": "Q4598754"
+        },
+        {
+          "row": 24,
+          "column": 3,
+          "header": "AL West",
+          "reference": "Q28035225"
+        },
+        {
+          "row": 25,
+          "column": 3,
+          "header": "AL West",
+          "reference": "Q47010507"
+        },
+        {
+          "row": 26,
+          "column": 3,
+          "header": "AL West",
+          "reference": "Q60525852"
+        },
+        {
+          "row": 28,
+          "column": 3,
+          "header": "AL West",
+          "reference": "Q104864481"
+        }
+      ]
+    },
+    {
+      "table_id": "VEWH0C9F",
+      "mention": "90",
+      "grasp_prediction": "Q11570",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 3,
+          "header": "",
+          "reference": "Q24230990"
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "header": "",
+          "reference": "Q25403377"
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "header": "",
+          "reference": "Q55783048"
+        },
+        {
+          "row": 3,
+          "column": 7,
+          "header": "",
+          "reference": "Q7979961"
+        },
+        {
+          "row": 3,
+          "column": 8,
+          "header": "",
+          "reference": "Q77538513"
+        },
+        {
+          "row": 3,
+          "column": 9,
+          "header": "",
+          "reference": "Q20049220"
+        },
+        {
+          "row": 3,
+          "column": 10,
+          "header": "",
+          "reference": "Q77545046"
+        },
+        {
+          "row": 3,
+          "column": 11,
+          "header": "",
+          "reference": "Q77546746"
+        }
+      ]
+    },
+    {
+      "table_id": "VEWH0C9F",
+      "mention": "82.5",
+      "grasp_prediction": "Q11570",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 4,
+          "column": 1,
+          "header": "",
+          "reference": "Q18420459"
+        },
+        {
+          "row": 4,
+          "column": 2,
+          "header": "",
+          "reference": "Q5407096"
+        },
+        {
+          "row": 4,
+          "column": 3,
+          "header": "",
+          "reference": "Q24230987"
+        },
+        {
+          "row": 4,
+          "column": 5,
+          "header": "",
+          "reference": "Q55782861"
+        },
+        {
+          "row": 4,
+          "column": 6,
+          "header": "",
+          "reference": "Q60839433"
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "header": "",
+          "reference": "Q7979960"
+        },
+        {
+          "row": 4,
+          "column": 8,
+          "header": "",
+          "reference": "Q77538515"
+        },
+        {
+          "row": 4,
+          "column": 11,
+          "header": "",
+          "reference": "Q77546745"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q3",
+      "grasp_prediction": "Q2089242",
+      "cells": 9,
+      "distinct_reference_answers": 9,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 3,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 3,
+          "column": 16,
+          "header": "2016",
+          "reference": "Q24196460"
+        },
+        {
+          "row": 3,
+          "column": 19,
+          "header": "2019",
+          "reference": "Q43148977"
+        },
+        {
+          "row": 7,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 7,
+          "column": 5,
+          "header": "2005",
+          "reference": "Q2253311"
+        },
+        {
+          "row": 7,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 7,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q2",
+      "grasp_prediction": "Q51583683",
+      "cells": 12,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 6,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 6,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 6,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 6,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        },
+        {
+          "row": 6,
+          "column": 18,
+          "header": "2018",
+          "reference": "Q43148977"
+        },
+        {
+          "row": 8,
+          "column": 1,
+          "header": "2001",
+          "reference": "Q1952995"
+        },
+        {
+          "row": 8,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 8,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "sf",
+      "grasp_prediction": "Q599999",
+      "cells": 10,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 2,
+          "header": "2002",
+          "reference": "Q2091842"
+        },
+        {
+          "row": 2,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 2,
+          "column": 7,
+          "header": "2007",
+          "reference": "Q3612041"
+        },
+        {
+          "row": 2,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 2,
+          "column": 12,
+          "header": "2012",
+          "reference": "Q646576"
+        },
+        {
+          "row": 2,
+          "column": 14,
+          "header": "2014",
+          "reference": "Q15042925"
+        },
+        {
+          "row": 3,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "header": "2007",
+          "reference": "Q3612041"
+        }
+      ]
+    },
+    {
+      "table_id": "WTDIQMGP",
+      "mention": "q4",
+      "grasp_prediction": "NIL",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 4,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "header": "2007",
+          "reference": "Q3612041"
+        },
+        {
+          "row": 4,
+          "column": 13,
+          "header": "2013",
+          "reference": "Q3612038"
+        },
+        {
+          "row": 5,
+          "column": 6,
+          "header": "2006",
+          "reference": "Q3612042"
+        },
+        {
+          "row": 9,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        },
+        {
+          "row": 9,
+          "column": 16,
+          "header": "2016",
+          "reference": "Q24196460"
+        },
+        {
+          "row": 10,
+          "column": 11,
+          "header": "2011",
+          "reference": "Q3612043"
+        },
+        {
+          "row": 11,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        }
+      ]
+    },
+    {
+      "table_id": "CXWFZJA5",
+      "mention": "q2",
+      "grasp_prediction": "Q11564376",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 3,
+          "header": "2003",
+          "reference": "Q2091849"
+        },
+        {
+          "row": 3,
+          "column": 4,
+          "header": "2004",
+          "reference": "Q2253301"
+        },
+        {
+          "row": 3,
+          "column": 9,
+          "header": "2009",
+          "reference": "Q3612037"
+        },
+        {
+          "row": 3,
+          "column": 10,
+          "header": "2010",
+          "reference": "Q2076389"
+        },
+        {
+          "row": 3,
+          "column": 12,
+          "header": "2012",
+          "reference": "Q646576"
+        },
+        {
+          "row": 3,
+          "column": 14,
+          "header": "2014",
+          "reference": "Q15042925"
+        },
+        {
+          "row": 3,
+          "column": 15,
+          "header": "2015",
+          "reference": "Q18701756"
+        },
+        {
+          "row": 3,
+          "column": 17,
+          "header": "2017",
+          "reference": "Q28232480"
+        }
+      ]
+    },
+    {
+      "table_id": "FZ8PFYYG",
+      "mention": "day",
+      "grasp_prediction": "Q1179250",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 6,
+          "header": "1",
+          "reference": "Q15713119"
+        },
+        {
+          "row": 3,
+          "column": 6,
+          "header": "1",
+          "reference": "Q23016504"
+        },
+        {
+          "row": 5,
+          "column": 6,
+          "header": "1",
+          "reference": "Q47168176"
+        },
+        {
+          "row": 6,
+          "column": 6,
+          "header": "1",
+          "reference": "Q60436235"
+        },
+        {
+          "row": 7,
+          "column": 6,
+          "header": "1",
+          "reference": "Q78595532"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "header": "2",
+          "reference": "Q102413560"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "header": "1",
+          "reference": "Q105044332"
+        },
+        {
+          "row": 9,
+          "column": 6,
+          "header": "1",
+          "reference": "Q110263344"
+        }
+      ]
+    },
+    {
+      "table_id": "SA733Q77",
+      "mention": "day",
+      "grasp_prediction": "Q1179250",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 6,
+          "header": "1",
+          "reference": "Q15713119"
+        },
+        {
+          "row": 2,
+          "column": 6,
+          "header": "1",
+          "reference": "Q18891098"
+        },
+        {
+          "row": 6,
+          "column": 6,
+          "header": "1",
+          "reference": "Q47168176"
+        },
+        {
+          "row": 7,
+          "column": 6,
+          "header": "1",
+          "reference": "Q60436235"
+        },
+        {
+          "row": 8,
+          "column": 6,
+          "header": "1",
+          "reference": "Q78595532"
+        },
+        {
+          "row": 8,
+          "column": 7,
+          "header": "2",
+          "reference": "Q102413560"
+        },
+        {
+          "row": 9,
+          "column": 6,
+          "header": "1",
+          "reference": "Q105044332"
+        },
+        {
+          "row": 10,
+          "column": 6,
+          "header": "1",
+          "reference": "Q110263344"
+        }
+      ]
+    },
+    {
+      "table_id": "T9QLY6BR",
+      "mention": "day",
+      "grasp_prediction": "Q1179250",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 1,
+          "column": 5,
+          "header": "1",
+          "reference": "Q15713119"
+        },
+        {
+          "row": 2,
+          "column": 5,
+          "header": "1",
+          "reference": "Q18891098"
+        },
+        {
+          "row": 3,
+          "column": 5,
+          "header": "1",
+          "reference": "Q23016504"
+        },
+        {
+          "row": 6,
+          "column": 5,
+          "header": "1",
+          "reference": "Q60436235"
+        },
+        {
+          "row": 7,
+          "column": 5,
+          "header": "1",
+          "reference": "Q78595532"
+        },
+        {
+          "row": 7,
+          "column": 6,
+          "header": "2",
+          "reference": "Q102413560"
+        },
+        {
+          "row": 8,
+          "column": 5,
+          "header": "1",
+          "reference": "Q105044332"
+        },
+        {
+          "row": 9,
+          "column": 5,
+          "header": "1",
+          "reference": "Q110263344"
+        }
+      ]
+    },
+    {
+      "table_id": "FZ8PFYYG",
+      "mention": "seb",
+      "grasp_prediction": "Q172883",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 7,
+          "header": "2",
+          "reference": "Q21161999"
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "header": "2",
+          "reference": "Q28971175"
+        },
+        {
+          "row": 5,
+          "column": 7,
+          "header": "2",
+          "reference": "Q50759679"
+        },
+        {
+          "row": 6,
+          "column": 7,
+          "header": "2",
+          "reference": "Q60848493"
+        },
+        {
+          "row": 7,
+          "column": 8,
+          "header": "3",
+          "reference": "Q102413567"
+        },
+        {
+          "row": 7,
+          "column": 14,
+          "header": "9",
+          "reference": "Q80910838"
+        },
+        {
+          "row": 8,
+          "column": 7,
+          "header": "2",
+          "reference": "Q106103060"
+        },
+        {
+          "row": 9,
+          "column": 7,
+          "header": "2",
+          "reference": "Q110263728"
+        }
+      ]
+    },
+    {
+      "table_id": "SA733Q77",
+      "mention": "seb",
+      "grasp_prediction": "Q172883",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 2,
+          "column": 7,
+          "header": "2",
+          "reference": "Q21161999"
+        },
+        {
+          "row": 4,
+          "column": 7,
+          "header": "2",
+          "reference": "Q28971175"
+        },
+        {
+          "row": 6,
+          "column": 7,
+          "header": "2",
+          "reference": "Q50759679"
+        },
+        {
+          "row": 7,
+          "column": 7,
+          "header": "2",
+          "reference": "Q60848493"
+        },
+        {
+          "row": 8,
+          "column": 8,
+          "header": "3",
+          "reference": "Q102413567"
+        },
+        {
+          "row": 8,
+          "column": 14,
+          "header": "9",
+          "reference": "Q80910838"
+        },
+        {
+          "row": 9,
+          "column": 7,
+          "header": "2",
+          "reference": "Q106103060"
+        },
+        {
+          "row": 10,
+          "column": 7,
+          "header": "2",
+          "reference": "Q110263728"
+        }
+      ]
+    },
+    {
+      "table_id": "PTQBN5XT",
+      "mention": "governors'",
+      "grasp_prediction": "Q7118387",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 3,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q4622112"
+        },
+        {
+          "row": 12,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q16958321"
+        },
+        {
+          "row": 15,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q18348822"
+        },
+        {
+          "row": 18,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q24907143"
+        },
+        {
+          "row": 21,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q30589132"
+        },
+        {
+          "row": 24,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q56063527"
+        },
+        {
+          "row": 27,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q74108125"
+        },
+        {
+          "row": 30,
+          "column": 1,
+          "header": "Conference",
+          "reference": "Q109534969"
+        }
+      ]
+    },
+    {
+      "table_id": "SDQMMGHJ",
+      "mention": "minnesota",
+      "grasp_prediction": "Q604879",
+      "cells": 8,
+      "distinct_reference_answers": 8,
+      "cells_by_position": [
+        {
+          "row": 9,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4600269"
+        },
+        {
+          "row": 10,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4601590"
+        },
+        {
+          "row": 11,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4295019"
+        },
+        {
+          "row": 13,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q4295022"
+        },
+        {
+          "row": 16,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q3466503"
+        },
+        {
+          "row": 17,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q3467991"
+        },
+        {
+          "row": 26,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q60525876"
+        },
+        {
+          "row": 27,
+          "column": 2,
+          "header": "AL Central",
+          "reference": "Q73928078"
+        }
+      ]
+    }
+  ],
+  "within_table_conflict_count": 256
+}

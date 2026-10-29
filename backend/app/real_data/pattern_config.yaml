@@ -1,0 +1,30 @@
+feature_version: pattern-case-features-v1
+pattern_label_version: cea-contextual-pattern-labels-v5
+representation_provider: deterministic-tfidf-v1
+algorithm_version: multisignal-connected-components-v1
+similarity:
+  semantic: 0.55
+  lexical: 0.10
+  candidate: 0.05
+  structural: 0.25
+  prediction: 0.05
+clustering:
+  edge_threshold: 0.56
+  nearest_neighbors: 6
+  minimum_pattern_size: 1
+  maximum_patterns: 7
+semantic_map:
+  representation: deterministic-tfidf-v1
+  reduction: truncated-svd
+  dimensions: 2
+  random_state: 0
+  normalized_coordinate_padding: 0.07
+representatives:
+  maximum: 3
+proposal:
+  positive_similarity_threshold: 0.52
+  negative_similarity_threshold: 0.52
+  margin_threshold: 0.18
+  positive_only_threshold: 0.62
+  negative_only_threshold: 0.62
+  algorithm_version: boundary-example-margin-v1

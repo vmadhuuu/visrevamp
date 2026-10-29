@@ -1,0 +1,54 @@
+{
+ "policy_id": "inferred-p12",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "Foreign Ministry refers to a particular government institution in context, but its reference target is the generic class 'foreign affairs ministry'. A single class-level link is insufficient to establish a corpus-wide policy of replacing institutions with their types.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Contextually specific government departments expressed by a generic title"
+ ],
+ "exceptions": [
+  "A genuinely generic discussion of foreign ministries can appropriately target the class."
+ ],
+ "conflict_resolution": "Check which government's ministry is intended and whether the historical reference KB represented it. Flag the instance-versus-class mismatch rather than automatically assigning the generic class to new institutional mentions.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:717:11",
+   "mention": "foreign ministry",
+   "context": "\" The [[Foreign Ministry]] is trying to find out from the Greek embassy why Albanian refugees have been deported from Greece , \" Shehu told Reuters .",
+   "target": "Q20901295",
+   "target_label": "foreign affairs ministry",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

@@ -1,0 +1,29 @@
+cweb full 11 124.4s
+cweb full 23 85.8s
+cweb full 37 119.3s
+cweb full 41 98.4s
+cweb full 53 90.9s
+cweb full 61 87.8s
+cweb full 67 87.9s
+cweb full 71 90.8s
+cweb full 79 85.3s
+cweb full 83 75.7s
+cweb llm 11 25.7s
+cweb llm 23 25.5s
+cweb llm 37 25.9s
+cweb llm 41 28.6s
+cweb llm 53 30.7s
+cweb llm 61 27.1s
+cweb llm 67 26.8s
+cweb llm 71 23.1s
+cweb llm 79 23.7s
+cweb llm 83 24.6s
+{
+ "cweb": {
+  "dev_mentions": 2428,
+  "dev_error_rate": 0.3781,
+  "dev_auc": 0.827,
+  "test_auc_full (diagnostic only)": 0.8408,
+  "test_auc_llm (diagnostic only)": 0.9039
+ }
+}

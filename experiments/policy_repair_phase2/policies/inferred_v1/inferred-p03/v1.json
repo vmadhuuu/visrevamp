@@ -1,0 +1,66 @@
+{
+ "policy_id": "inferred-p03",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "When a country name denotes the side playing an international team match, the sample favors the sport-specific national team over the country.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "An international soccer opponent",
+  "A cricket side winning or losing a match",
+  "Explicit team-action predicates such as 'beat' or 'tie against'"
+ ],
+ "exceptions": [
+  "An athlete's nationality or a club's country of origin is not a national-team mention.",
+  "Country rankings with unclear subject matter cannot be classified solely from the SOCCER desk."
+ ],
+ "conflict_resolution": "Require evidence that the country name occupies a team role and identify the sport from context. Do not transfer this rule to every country name in sports reporting.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:418:29",
+   "mention": "congo",
+   "context": "German-based striker Bachirou Salou returned home to Togo to score the decisive only goal of their tie against [[Congo]] .",
+   "target": "Q330056",
+   "target_label": "Congo men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:686:0",
+   "mention": "sri lanka",
+   "context": "CRICKET - [[SRI LANKA]] BEAT INDIA BY 9 WICKETS IN ONE-DAY MATCH .",
+   "target": "Q203092",
+   "target_label": "Sri Lanka national cricket team",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

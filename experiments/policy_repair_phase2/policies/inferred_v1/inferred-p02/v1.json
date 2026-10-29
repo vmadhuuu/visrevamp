@@ -1,0 +1,131 @@
+{
+ "policy_id": "inferred-p02",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "The dominant sports-table practice is to resolve geographic shorthand used as a club competitor to the club or franchise, rather than its home city or region.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Club match results and standings",
+  "A place-name subject that wins a match or penalty shootout",
+  "Baseball city or regional shorthand"
+ ],
+ "exceptions": [
+  "Literal venues and datelines remain geographic entities.",
+  "The sample contains a city target for Toronto and NIL for St Louis, so this practice is not exceptionless.",
+  "Choosing the club type does not validate a historically incorrect club identity."
+ ],
+ "conflict_resolution": "Use the sport, league, opponent, and article date to identify the club. Review isolated city or NIL references rather than generalizing them into alternate rules.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:44:81",
+   "mention": "vaduz",
+   "context": "[[Vaduz]] won 4-2 on penalties .",
+   "target": "Q216773",
+   "target_label": "FC Vaduz",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:349:57",
+   "mention": "philadelphia",
+   "context": "NEW YORK 1996-08-25 Major League Baseball standings after games played on Saturday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 74 54 .578 - BALTIMORE 68 60 .531 6 BOSTON 65 65 .500 ",
+   "target": "Q650840",
+   "target_label": "Philadelphia Phillies",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:664:19",
+   "mention": "california",
+   "context": "NEW YORK 1996-08-28 Major League Baseball standings after games played on Tuesday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 74 57 .565 - BALTIMORE 70 61 .534 4 BOSTON 68 65 .511 7",
+   "target": "Q743309",
+   "target_label": "Los Angeles Angels",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:263:20",
+   "mention": "seattle",
+   "context": "NEW YORK 1996-08-24 Major League Baseball standings after games played on Friday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 73 54 .575 - BALTIMORE 67 60 .528 6 BOSTON 64 65 .496 10",
+   "target": "Q466586",
+   "target_label": "Seattle Mariners",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:328:21",
+   "mention": "southampton",
+   "context": "LONDON 1996-08-25 Results of English league soccer matches on Sunday : Premier league Manchester United 2 Blackburn 2 Standings ( ( tabulated under played , won , drawn , lost , goals for , against , points ) : Sheffield Wednesday 3 3 0 0 6 2 9 Chelsea 3 2 1 0",
+   "target": "Q18732",
+   "target_label": "Southampton F.C.",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:439:50",
+   "mention": "san francisco",
+   "context": "NEW YORK 1996-08-25 Major League Baseball standings after games played on Sunday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 74 55 .574 - BALTIMORE 68 61 .527 6 BOSTON 66 65 .504 9 ",
+   "target": "Q308966",
+   "target_label": "San Francisco Giants",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:52:23",
+   "mention": "atlanta",
+   "context": "NEW YORK 1996-08-22 Results of Major League Baseball games played on Wednesday ( home team in CAPS ) : American League California 7 NEW YORK 1 DETROIT 7 Chicago 4 Milwaukee 10 MINNESOTA 7 BOSTON 6 Oakland 4 BALTIMORE 10 Seattle 5 Texas 10 CLEVELAND 8 ( in 10 )",
+   "target": "Q461595",
+   "target_label": "Atlanta Braves",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:665:24",
+   "mention": "toronto",
+   "context": "NEW YORK 1996-08-28 Results of Major League Baseball games played on Tuesday ( home team in CAPS ) : National League Philadelphia 3 SAN FRANCISCO 2 Los Angeles 5 MONTREAL 1 PITTSBURGH 3 Atlanta 2 San Diego 4 NEW YORK 3 HOUSTON 6 Chicago 5 Florida 6 ST LOUIS 3 ",
+   "target": "Q172",
+   "target_label": "Toronto",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:146:18",
+   "mention": "st louis",
+   "context": "NEW YORK 1996-08-23 Results of Major League Baseball games played on Thursday ( home team in CAPS ) : American League BOSTON 2 Oakland 1 Seattle 10 BALTIMORE 3 California 12 NEW YORK 3 Toronto 1 CHICAGO 0 ( in 6 1/2 ) Detroit 10 KANSAS CITY 3 Texas 11 MINNESOT",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

@@ -1,0 +1,4 @@
+stage,targets,planned_calls,upper_attempts,model,input_tokens_per_call,output_tokens_per_call,batch_input_usd_per_million,batch_output_usd_per_million,expected_cost_usd,upper_cost_usd,status
+candidate_index_build,1850,0,0,local_wikidata_20240320,0,0,0,0,0.0000,0.0000,"API fee zero; storage/compute and 39 GB source acquisition not priced"
+luna_pilot,1850,155,179,gpt-5.6-luna,10529.299_mean,3534.389_mean,0.10,0.60,0.5681,0.7089,"Provisional only: expected includes 15% attempts; upper uses 14206/4233 p95 tokens; authenticated account price and exact payload tokens unavailable"
+total,1850,155,179,mixed,,,,,0.5681,0.7089,"Below $45 but no spend authorized"

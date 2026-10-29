@@ -1,0 +1,566 @@
+{
+  "dev_sanity_method_c": [
+    {
+      "c_category": "T3",
+      "c_explanation": "The headline's COSTA refers to Jorge Costa, explicitly identified in the same article as the injured Porto defender head-butted by Weah. The article's subsequent surname mention and all shown mentions of the same incident are linked to Q465049. The isolated headline NIL is therefore an apparent annotation error, not a contextual distinction or a duplicate-record inconsistency.",
+      "c_genuine": "yes",
+      "c_subtype": "headline_nil_for_identified_person",
+      "case_id": "dev-aida:004"
+    },
+    {
+      "c_category": "T2",
+      "c_explanation": "All four occurrences use Tunbridge Wells as the location of the Nottinghamshire–Kent cricket match. The references alternate between the named town and a cricket ground within it, reflecting literal-place versus inferred-venue linking. In particular, the Thursday and Friday score reports use the same location-heading construction but receive different labels, so a prose-versus-scoreboard policy ca",
+      "c_genuine": "yes",
+      "c_subtype": "town_vs_cricket_ground",
+      "case_id": "dev-aida:003"
+    },
+    {
+      "c_category": "T3",
+      "c_explanation": "The Serbia label for aida:656:8 appears erroneous: this 1996 report uses Yugoslavia as Partizan's country affiliation, exactly as other basketball records labeled Q36704 do. Nothing in the context distinguishes this occurrence as referring specifically to Serbia rather than Yugoslavia. The historical Wikipedia evidence supports retaining the benchmark's broad Yugoslavia target despite its narrower",
+      "c_genuine": "yes",
+      "c_subtype": "country_replaced_by_successor_state",
+      "case_id": "dev-aida:000"
+    },
+    {
+      "c_category": "T2",
+      "c_explanation": "The occurrences use 'Zairean' as the same national adjective, but one document leaves it unlinked while two others link it to the continuing country, Q974. Particularly close comparisons describe Goma as a Zairean town and Kengo wa Dondo as the Zairean prime minister. No contextual distinction supports different linkability decisions. This is a linked-versus-NIL convention inconsistency, rather th",
+      "c_genuine": "yes",
+      "c_subtype": "national_adjective_nil_vs_linked",
+      "case_id": "dev-aida:001"
+    },
+    {
+      "c_category": "T1",
+      "c_explanation": "Contextual variation explains most of the disagreement: England denotes a geographic country, three distinct national sports teams, or Elizabeth I's historical kingdom. A policy linking the contextually intended entity explains these distinctions. It does not explain the three United Kingdom labels in document 1367: those passages concern playing club rugby in England, with no evident shift to the",
+      "c_genuine": "no",
+      "c_subtype": "country_vs_sport_specific_teams_vs_historical_kingdom",
+      "case_id": "dev-aida:002"
+    },
+    {
+      "c_category": "T1",
+      "c_explanation": "The labels separate two contextual uses of Delaware: the U.S. state in aircraft origin records and the Delaware river system in hydrological sampling records. The disagreement is explained by these distinct roles, not inconsistent labeling of duplicates. The hydrological column names a drainage unit through its river; this does not undermine the clear distinction from the state.",
+      "c_genuine": "no",
+      "c_subtype": "state_vs_river_system",
+      "case_id": "dev-biodivtab:010"
+    },
+    {
+      "c_category": "T1",
+      "c_explanation": "The compound value contains both a year and a month. The column header consistently selects which component is linked: August (Q122) under Month and 2015 (Q2002) under Year. Although the tables contain matching sample records, their target headers differ meaningfully, so the differing labels are explained by context rather than duplicate inconsistency.",
+      "c_genuine": "no",
+      "c_subtype": "header_conditioned_month_vs_year",
+      "case_id": "dev-biodivtab:006"
+    },
+    {
+      "c_category": "T1",
+      "c_explanation": "The labels consistently distinguish two taxonomic ranks sharing the name Actinobacteria. Phylum cells reference Q130914, while class cells reference Q26262282. The column roles explicitly disambiguate the intended taxa, including where both occur in the same row. This is contextual variation, not inconsistent annotation.",
+      "c_genuine": "no",
+      "c_subtype": "phylum_vs_class",
+      "case_id": "dev-biodivtab:008"
+    },
+    {
+      "c_category": "T1",
+      "c_explanation": "The compound date contains both a year and a month. The differing column headers select different components: Month selects September (Q123), while Year selects 2015 (Q2002). A single header-sensitive linking policy explains all 76 annotations. Although the tables contain matching records, their target headers differ meaningfully, so this is not an incompatible duplicate annotation.",
+      "c_genuine": "no",
+      "c_subtype": "month_vs_year_header",
+      "case_id": "dev-biodivtab:007"
+    },
+    {
+      "c_category": "T2",
+      "c_explanation": "Both records use DC-9-30 as an aircraft model, but one is linked to the specific series and the other to the broader DC-9 family. No contextual distinction explains the different granularity. The broader labels are questionable for consistency, not inherently incompatible with the aircraft described; the preferred answer assumes a most-specific-entity policy. This is not duplicate inconsistency: e",
+      "c_genuine": "yes",
+      "c_subtype": "aircraft_family_vs_specific_series",
+      "case_id": "dev-biodivtab:009"
+    },
+    {
+      "c_category": "T3",
+      "c_explanation": "The shown cells consistently name a bacterial gene product, but most reference QIDs identify unrelated entities, including a historical person, geographic coding standards, a company, and disambiguation pages. Differences in bacterial species or accessions cannot explain these assignments. The consecutive QIDs increasing with row number suggest an annotation-generation error, although its mechanis",
+      "c_genuine": "yes",
+      "c_subtype": "unrelated_entities_sequential_qids",
+      "case_id": "dev-biodivtab:005"
+    }
+  ],
+  "llm_cost_usd": {
+    "method_c": 9.9604
+  },
+  "per_dataset": {
+    "aida": {
+      "claude_category": {
+        "T1": 24,
+        "T2": 28,
+        "T3": 17,
+        "T5": 2,
+        "T6": 1
+      },
+      "claude_present": {
+        "no": 25,
+        "unsure": 7,
+        "yes": 40
+      },
+      "detector_negative_yes_rate": {
+        "n": 8,
+        "precision": 0.0,
+        "unsure": 1,
+        "yes": 0
+      },
+      "genuine_by_category": {
+        "T2": 22,
+        "T3": 16,
+        "T5": 2
+      },
+      "genuine_relation_top2": {
+        "different_kind": 11,
+        "nil_vs_linked": 9,
+        "part_whole": 5,
+        "same_kind_distinct": 9,
+        "team_vs_place": 6
+      },
+      "method_c_vs_claude": {
+        "c_abstain": 1,
+        "c_category_counts": {
+          "T1": 29,
+          "T2": 16,
+          "T3": 16,
+          "T5": 3,
+          "T6": 1
+        },
+        "c_precision_vs_claude": 0.971,
+        "c_recall_vs_claude": 0.85,
+        "c_says_genuine": 35,
+        "category_agreement": 0.8,
+        "category_kappa": 0.713,
+        "claude_says_genuine": 40,
+        "genuine_agreement": 0.892,
+        "genuine_kappa": 0.781,
+        "n": 65
+      },
+      "precision_A1_same_container": {
+        "n": 39,
+        "precision": 0.615,
+        "unsure": 3,
+        "yes": 24
+      },
+      "precision_A2_identical_context": {
+        "n": 14,
+        "precision": 0.929,
+        "unsure": 1,
+        "yes": 13
+      },
+      "precision_A3_convention_split": {
+        "n": 33,
+        "precision": 0.697,
+        "unsure": 3,
+        "yes": 23
+      },
+      "precision_B_context_similar": {
+        "n": 41,
+        "precision": 0.732,
+        "unsure": 2,
+        "yes": 30
+      },
+      "precision_any_detector": {
+        "n": 59,
+        "precision": 0.661,
+        "unsure": 5,
+        "yes": 39
+      },
+      "precision_top_A1_same_container": {
+        "n": 12,
+        "precision": 0.5,
+        "unsure": 2,
+        "yes": 6
+      },
+      "precision_top_A2_identical_context": {
+        "n": 12,
+        "precision": 0.917,
+        "unsure": 1,
+        "yes": 11
+      },
+      "precision_top_A3_convention_split": {
+        "n": 12,
+        "precision": 0.833,
+        "unsure": 0,
+        "yes": 10
+      },
+      "precision_top_B_context_similar": {
+        "n": 12,
+        "precision": 0.917,
+        "unsure": 0,
+        "yes": 11
+      },
+      "precision_top_composite": {
+        "n": 10,
+        "precision": 0.7,
+        "unsure": 0,
+        "yes": 7
+      },
+      "precision_top_sql_size": {
+        "n": 8,
+        "precision": 0.375,
+        "unsure": 0,
+        "yes": 3
+      },
+      "random_hetero_prevalence": {
+        "n": 12,
+        "precision": 0.583,
+        "unsure": 1,
+        "yes": 7
+      },
+      "reviewed_cases": 72,
+      "tiers": {
+        "V0_deterministic": 2,
+        "V2_llm_concordant": 32,
+        "V3_single_llm": 12,
+        "not_inconsistent_or_unsure": 26
+      }
+    },
+    "biodivtab": {
+      "claude_category": {
+        "T1": 2
+      },
+      "claude_present": {
+        "no": 2
+      },
+      "detector_negative_yes_rate": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "genuine_by_category": {},
+      "genuine_relation_top2": {},
+      "method_c_vs_claude": {
+        "c_abstain": 0,
+        "c_category_counts": {
+          "T1": 2
+        },
+        "c_precision_vs_claude": null,
+        "c_recall_vs_claude": null,
+        "c_says_genuine": 0,
+        "category_agreement": 1.0,
+        "category_kappa": null,
+        "claude_says_genuine": 0,
+        "genuine_agreement": 1.0,
+        "genuine_kappa": null,
+        "n": 2
+      },
+      "precision_A1_same_container": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_A2_identical_context": {
+        "n": 2,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_A3_convention_split": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_B_context_similar": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_any_detector": {
+        "n": 2,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_A1_same_container": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_A2_identical_context": {
+        "n": 2,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_A3_convention_split": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_B_context_similar": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_composite": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_sql_size": {
+        "n": 0,
+        "precision": null,
+        "unsure": 0,
+        "yes": 0
+      },
+      "random_hetero_prevalence": {
+        "n": 2,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "reviewed_cases": 2,
+      "tiers": {
+        "not_inconsistent_or_unsure": 2
+      }
+    },
+    "mammotab": {
+      "claude_category": {
+        "T1": 31,
+        "T2": 5,
+        "T3": 4,
+        "T5": 1,
+        "T6": 9
+      },
+      "claude_present": {
+        "no": 37,
+        "unsure": 3,
+        "yes": 10
+      },
+      "detector_negative_yes_rate": {
+        "n": 4,
+        "precision": 0.0,
+        "unsure": 1,
+        "yes": 0
+      },
+      "genuine_by_category": {
+        "T2": 5,
+        "T3": 4,
+        "T5": 1
+      },
+      "genuine_relation_top2": {
+        "different_kind": 2,
+        "nil_vs_linked": 3,
+        "same_kind_distinct": 5
+      },
+      "method_c_vs_claude": {
+        "c_abstain": 2,
+        "c_category_counts": {
+          "T1": 35,
+          "T2": 2,
+          "T3": 6,
+          "T5": 2,
+          "T6": 2
+        },
+        "c_precision_vs_claude": 0.75,
+        "c_recall_vs_claude": 0.6,
+        "c_says_genuine": 8,
+        "category_agreement": 0.638,
+        "category_kappa": 0.3,
+        "claude_says_genuine": 10,
+        "genuine_agreement": 0.872,
+        "genuine_kappa": 0.589,
+        "n": 47
+      },
+      "precision_A1_same_container": {
+        "n": 30,
+        "precision": 0.2,
+        "unsure": 0,
+        "yes": 6
+      },
+      "precision_A2_identical_context": {
+        "n": 27,
+        "precision": 0.148,
+        "unsure": 1,
+        "yes": 4
+      },
+      "precision_A3_convention_split": {
+        "n": 27,
+        "precision": 0.185,
+        "unsure": 0,
+        "yes": 5
+      },
+      "precision_B_context_similar": {
+        "n": 28,
+        "precision": 0.214,
+        "unsure": 0,
+        "yes": 6
+      },
+      "precision_any_detector": {
+        "n": 40,
+        "precision": 0.25,
+        "unsure": 1,
+        "yes": 10
+      },
+      "precision_top_A1_same_container": {
+        "n": 6,
+        "precision": 0.667,
+        "unsure": 0,
+        "yes": 4
+      },
+      "precision_top_A2_identical_context": {
+        "n": 6,
+        "precision": 0.167,
+        "unsure": 1,
+        "yes": 1
+      },
+      "precision_top_A3_convention_split": {
+        "n": 5,
+        "precision": 0.4,
+        "unsure": 0,
+        "yes": 2
+      },
+      "precision_top_B_context_similar": {
+        "n": 8,
+        "precision": 0.25,
+        "unsure": 0,
+        "yes": 2
+      },
+      "precision_top_composite": {
+        "n": 8,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_sql_size": {
+        "n": 6,
+        "precision": 0.167,
+        "unsure": 0,
+        "yes": 1
+      },
+      "random_hetero_prevalence": {
+        "n": 6,
+        "precision": 0.0,
+        "unsure": 1,
+        "yes": 0
+      },
+      "reviewed_cases": 50,
+      "tiers": {
+        "V0_deterministic": 1,
+        "V2_llm_concordant": 5,
+        "V3_single_llm": 6,
+        "not_inconsistent_or_unsure": 38
+      }
+    },
+    "toughtables": {
+      "claude_category": {
+        "T1": 37,
+        "T2": 1,
+        "T5": 1,
+        "T6": 1
+      },
+      "claude_present": {
+        "no": 36,
+        "unsure": 3,
+        "yes": 1
+      },
+      "detector_negative_yes_rate": {
+        "n": 3,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "genuine_by_category": {
+        "T5": 1
+      },
+      "genuine_relation_top2": {
+        "same_kind_distinct": 1
+      },
+      "method_c_vs_claude": {
+        "c_abstain": 0,
+        "c_category_counts": {},
+        "c_precision_vs_claude": null,
+        "c_recall_vs_claude": null,
+        "c_says_genuine": 0,
+        "category_agreement": null,
+        "category_kappa": null,
+        "claude_says_genuine": 0,
+        "genuine_agreement": null,
+        "genuine_kappa": null,
+        "n": 0
+      },
+      "precision_A1_same_container": {
+        "n": 27,
+        "precision": 0.037,
+        "unsure": 0,
+        "yes": 1
+      },
+      "precision_A2_identical_context": {
+        "n": 9,
+        "precision": 0.0,
+        "unsure": 2,
+        "yes": 0
+      },
+      "precision_A3_convention_split": {
+        "n": 2,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_B_context_similar": {
+        "n": 14,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_any_detector": {
+        "n": 35,
+        "precision": 0.029,
+        "unsure": 2,
+        "yes": 1
+      },
+      "precision_top_A1_same_container": {
+        "n": 6,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_A2_identical_context": {
+        "n": 6,
+        "precision": 0.0,
+        "unsure": 1,
+        "yes": 0
+      },
+      "precision_top_A3_convention_split": {
+        "n": 2,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_B_context_similar": {
+        "n": 6,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_composite": {
+        "n": 5,
+        "precision": 0.0,
+        "unsure": 0,
+        "yes": 0
+      },
+      "precision_top_sql_size": {
+        "n": 4,
+        "precision": 0.0,
+        "unsure": 1,
+        "yes": 0
+      },
+      "random_hetero_prevalence": {
+        "n": 5,
+        "precision": 0.2,
+        "unsure": 0,
+        "yes": 1
+      },
+      "reviewed_cases": 40,
+      "tiers": {
+        "V3_single_llm": 1,
+        "not_inconsistent_or_unsure": 39
+      }
+    }
+  }
+}

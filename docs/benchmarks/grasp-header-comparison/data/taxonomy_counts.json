@@ -1,0 +1,110 @@
+{
+  "sample": {
+    "errors": 536,
+    "by_category": {
+      "retrieval_failure": 161,
+      "nil_overlink": 91,
+      "selection_failure_nil": 90,
+      "selection_failure": 86,
+      "retrieval_failure_nil": 79,
+      "execution_failure": 29
+    },
+    "by_category_subcategory": {
+      "execution_failure / run stopped without any annotate call": 16,
+      "execution_failure / tool call emitted as text; run ended": 13,
+      "nil_overlink / linked item named differently from the mention": 57,
+      "nil_overlink / linked item's label/alias equals the mention": 34,
+      "retrieval_failure / event/season edition behind a year, code or marker": 81,
+      "retrieval_failure / other": 9,
+      "retrieval_failure / partial person name (surname only)": 31,
+      "retrieval_failure / reference label shares no word with the mention": 12,
+      "retrieval_failure / related item at a different granularity": 22,
+      "retrieval_failure / same-name item": 6,
+      "retrieval_failure_nil / event/season edition behind a year, code or marker": 21,
+      "retrieval_failure_nil / other": 9,
+      "retrieval_failure_nil / partial person name (surname only)": 42,
+      "retrieval_failure_nil / reference label shares no word with the mention": 7,
+      "selection_failure / event/season edition behind a year, code or marker": 12,
+      "selection_failure / other": 30,
+      "selection_failure / partial person name (surname only)": 2,
+      "selection_failure / reference label shares no word with the mention": 25,
+      "selection_failure / related item at a different granularity": 11,
+      "selection_failure / same-name item": 6,
+      "selection_failure_nil / event/season edition behind a year, code or marker": 21,
+      "selection_failure_nil / other": 18,
+      "selection_failure_nil / partial person name (surname only)": 33,
+      "selection_failure_nil / reference label shares no word with the mention": 18
+    },
+    "by_outcome": {
+      "gold_nil_pred_linked": 91,
+      "pred_nil_gold_linked": 198,
+      "wrong_entity": 247
+    },
+    "by_subcategory": {
+      "event/season edition behind a year, code or marker": 135,
+      "partial person name (surname only)": 108,
+      "other": 66,
+      "reference label shares no word with the mention": 62,
+      "linked item named differently from the mention": 57,
+      "linked item's label/alias equals the mention": 34,
+      "related item at a different granularity": 33,
+      "run stopped without any annotate call": 16,
+      "tool call emitted as text; run ended": 13,
+      "same-name item": 12
+    }
+  },
+  "covered": {
+    "errors": 10011,
+    "by_category": {
+      "nil_overlink": 3961,
+      "retrieval_failure": 2666,
+      "selection_failure": 1448,
+      "retrieval_failure_nil": 1197,
+      "selection_failure_nil": 521,
+      "execution_failure": 218
+    },
+    "by_category_subcategory": {
+      "execution_failure / run stopped without any annotate call": 60,
+      "execution_failure / tool call emitted as text; run ended": 158,
+      "nil_overlink / linked item named differently from the mention": 2504,
+      "nil_overlink / linked item's label/alias equals the mention": 1457,
+      "retrieval_failure / event/season edition behind a year, code or marker": 1436,
+      "retrieval_failure / other": 303,
+      "retrieval_failure / partial person name (surname only)": 166,
+      "retrieval_failure / reference label shares no word with the mention": 229,
+      "retrieval_failure / related item at a different granularity": 460,
+      "retrieval_failure / same-name item": 72,
+      "retrieval_failure_nil / event/season edition behind a year, code or marker": 730,
+      "retrieval_failure_nil / other": 149,
+      "retrieval_failure_nil / partial person name (surname only)": 209,
+      "retrieval_failure_nil / reference label shares no word with the mention": 109,
+      "selection_failure / event/season edition behind a year, code or marker": 188,
+      "selection_failure / other": 247,
+      "selection_failure / partial person name (surname only)": 64,
+      "selection_failure / reference label shares no word with the mention": 181,
+      "selection_failure / related item at a different granularity": 426,
+      "selection_failure / same-name item": 342,
+      "selection_failure_nil / event/season edition behind a year, code or marker": 132,
+      "selection_failure_nil / other": 151,
+      "selection_failure_nil / partial person name (surname only)": 111,
+      "selection_failure_nil / reference label shares no word with the mention": 127
+    },
+    "by_outcome": {
+      "wrong_entity": 4114,
+      "gold_nil_pred_linked": 3961,
+      "pred_nil_gold_linked": 1936
+    },
+    "by_subcategory": {
+      "linked item named differently from the mention": 2504,
+      "event/season edition behind a year, code or marker": 2486,
+      "linked item's label/alias equals the mention": 1457,
+      "related item at a different granularity": 886,
+      "other": 850,
+      "reference label shares no word with the mention": 646,
+      "partial person name (surname only)": 550,
+      "same-name item": 414,
+      "tool call emitted as text; run ended": 158,
+      "run stopped without any annotate call": 60
+    }
+  }
+}

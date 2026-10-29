@@ -1,0 +1,57 @@
+{
+ "policy_id": "geopolitical-name-resolution",
+ "version": 1,
+ "category": "historical_entity",
+ "statement": "Link a political or geographic name to the item for the English Wikipedia article that the name itself resolves to; do not pick a period-specific state item because of the article's date. If the name redirects on English Wikipedia to a successor state's article, link the successor.",
+ "target_relation": {
+  "from_kind": "period-specific state",
+  "to_kind": "entity of the Wikipedia article the name resolves to",
+  "relation": "naming convention"
+ },
+ "applicable_context": [
+  "names and adjectives of countries, states and political entities, including dissolved or renamed ones"
+ ],
+ "exceptions": [
+  "explicitly historical references to a clearly delimited period entity, when that entity has its own article under that name"
+ ],
+ "conflict_resolution": "If unsure which article the name resolves to, keep the current link.",
+ "unresolved_choices": [],
+ "source": "explicit",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train",
+  "statistics": {
+   "yugoslavia_1996_reporting": "Yugoslavia (Q36704) 15 of 16",
+   "train_populations": 2
+  },
+  "strength": "weak"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:454:7",
+   "mention": "yugoslavia",
+   "context": "The former Yugoslav national army consumed 90 percent of Zastava 's pre-war output , but like the rest of [[Yugoslavia]] 's economy , the new army of Serbia and Montenegro is crippled by lack of funds .",
+   "target": "Q36704",
+   "target_label": "Yugoslavia",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "approved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:22:04.519968+00:00",
+  "author": "experimenter (from AIDA train evidence only)",
+  "parent_version": null,
+  "note": "Only 2 train populations; weak evidence."
+ }
+}

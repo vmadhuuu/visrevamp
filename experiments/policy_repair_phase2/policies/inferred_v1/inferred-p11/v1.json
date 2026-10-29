@@ -1,0 +1,65 @@
+{
+ "policy_id": "inferred-p11",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "The corpus permits collective labels for adherents or members to link to the associated party or ideology: House Democrats links to the Democratic Party, and Islamists links to Islamism.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Plural party-member labels",
+  "Plural ideological-adherent labels without a single named organization as referent"
+ ],
+ "exceptions": [
+  "This does not justify replacing an explicitly named organization with its ideology.",
+  "The two examples do not establish the preferred treatment of every caucus or political movement."
+ ],
+ "conflict_resolution": "Use a clearly identified party for party members and the ideology for a generic ideological collective. If a separately named group is intended, resolve that group rather than applying this shortcut.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:485:42",
+   "mention": "democrats",
+   "context": "Gephardt , 55 , the son of a milkman from a working class district of St. Louis , is a consummate congressional insider , sufficiently skilled in compromise and the ways of the legislature to manage the often-unruly House [[Democrats]] .",
+   "target": "Q29552",
+   "target_label": "Democratic Party",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:936:20",
+   "mention": "islamists",
+   "context": "British Jewish groups have also voiced protest because they said Palestinian Islamist Hamas as well as the banned Algerian Islamic Salvation Front ( FIS ) are among those radical [[Islamists]] attending the conference .",
+   "target": "Q189746",
+   "target_label": "Islamism",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

@@ -1,0 +1,123 @@
+{
+ "policy_id": "inferred-p04",
+ "version": 1,
+ "category": "granularity",
+ "statement": "Nationality and geographic-affiliation expressions are generally normalized to the associated country or region. This includes nationality adjectives, a demonym referring to an unnamed person, and athletes' country affiliations. An ethnic adjective can instead target the ethnic group.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Italian farmer, American soil, and Russian village",
+  "South African used as an unnamed person's nationality",
+  "European as a continental modifier",
+  "Athlete nationality or national affiliation",
+  "Kurdish as an ethnic modifier"
+ ],
+ "exceptions": [
+  "Do not force stateless ethnic identities into country targets; Kurdish links to Kurds.",
+  "Language senses are not established as part of this convention.",
+  "Explicit national-team competitors follow P03."
+ ],
+ "conflict_resolution": "Determine whether the expression denotes geography, nationality, ethnicity, language, or a team before selecting a target. Do not infer an individual identity from an otherwise unnamed demonym.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:912:20",
+   "mention": "russian",
+   "context": "The only other community is in the [[Russian]] village of Barentsburg .",
+   "target": "Q159",
+   "target_label": "Russia",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:301:0",
+   "mention": "italian",
+   "context": "[[Italian]] farmer says he mutilated four women .",
+   "target": "Q38",
+   "target_label": "Italy",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:200:12",
+   "mention": "american",
+   "context": "\" The statement said the U.S. government \" would do all within its prevailing legal framework to prevent the use of [[American]] soil to perpetrate violence against the democratic government of Sri Lanka \" .",
+   "target": "Q30",
+   "target_label": "United States",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:78:0",
+   "mention": "south african",
+   "context": "[[South African]] answers U.S. message in a bottle .",
+   "target": "Q258",
+   "target_label": "South Africa",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:512:13",
+   "mention": "european",
+   "context": "Tuesday 's patchy showing in London followed a string of records last week , culminating in Friday 's trading high of 3,911 , fuelled by a wave of [[European]] interest rate cuts .",
+   "target": "Q46",
+   "target_label": "Europe",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:156:10",
+   "mention": "mozambique",
+   "context": "The Russian ate up the ground in a swift last lap to shave 0.36 seconds off the previous best of 2:29.34 set by [[Mozambique]] 's Maria Mutola in the same stadium in August last year .",
+   "target": "Q1029",
+   "target_label": "Mozambique",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:802:22",
+   "mention": "netherlands",
+   "context": "1. Rolf Sorensen ( Denmark ) Rabobank 22 minutes 40 seconds 2. Lance Armstrong ( U.S. ) Motorola 1 second behind 3. Vyacheslav Ekimov ( Russia ) Rabobank 29 seconds behind 4. Erik Dekker ( Netherlands ) Rabobank 43 5. Giunluca Gorini ( Italy ) Aki 45 6. Erik B",
+   "target": "Q55",
+   "target_label": "Netherlands",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:12:54",
+   "mention": "kurdish",
+   "context": "Both Iran and Turkey mount air and land strikes at targets in northern Iraq in pursuit of their own [[Kurdish]] rebels .",
+   "target": "Q12223",
+   "target_label": "Kurds",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

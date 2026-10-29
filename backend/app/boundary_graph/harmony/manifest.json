@@ -1,0 +1,15 @@
+{
+  "model": "HarmonyGNN checkpoint (the backend runs the teacher encoder, inference only)",
+  "reference": "reproduce/harmony_gnn.py; arXiv:2504.11699",
+  "framework": "PyTorch",
+  "checked_with_torch": "2.14.0",
+  "in_dim": 392,
+  "channels": 128,
+  "heads": 4,
+  "semantic_dimension": 384,
+  "tau": 0.9,
+  "sha256": {
+    "harmony.pt": "d36dbc3cee9978de16694ac5c7d9db01c93821ced3641694a05fe26eba44769d",
+    "standardiser.pt": "25d6384979a954294ca44903da480e2a676a1e9ca8c09e1915194fa8243bc3d8"
+  }
+}

@@ -1,0 +1,44 @@
+{
+ "policy_id": "event-edition-granularity",
+ "version": 1,
+ "category": "granularity",
+ "statement": "No convention established for a recurring event versus a specific edition (e.g. 'World Cup' linked to the 1998 edition in 8 train cases and to the tournament series in 3; 'Olympic' to the series 20 times and to the 1996 Games 9 times).",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "recurring sports events and their editions"
+ ],
+ "exceptions": [],
+ "conflict_resolution": "Not given to agents; recorded as an unresolved dataset choice.",
+ "unresolved_choices": [],
+ "source": "explicit",
+ "rule_type": "unresolved",
+ "evidence": {
+  "derived_from_split": "aida-train",
+  "statistics": {
+   "populations": 7
+  },
+  "strength": "none"
+ },
+ "supporting_examples": [],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:22:04.519968+00:00",
+  "author": "experimenter (from AIDA train evidence only)",
+  "parent_version": null,
+  "note": ""
+ }
+}

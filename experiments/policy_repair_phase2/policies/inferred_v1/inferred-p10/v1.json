@@ -1,0 +1,74 @@
+{
+ "policy_id": "inferred-p10",
+ "version": 1,
+ "category": "other",
+ "statement": "Resolve surname-only mentions using local discourse, titles, relationships, occupation, and article date rather than choosing the most prominent bearer of the surname.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Mrs. Brady with husband James",
+  "Yeltsin in presidential reporting",
+  "Johnson as the Orioles manager"
+ ],
+ "exceptions": [
+  "An isolated surname without identifying context may remain ambiguous."
+ ],
+ "conflict_resolution": "Prefer explicit relational and occupational evidence. Seek article context if multiple people remain plausible.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "factual_linking_rule",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:617:9",
+   "mention": "brady",
+   "context": "With her husband James sitting in a wheelchair to the side of the podium , Mrs. [[Brady]] called the handgun control bill that a Democratic Congress passed and Clinton signed in 1994 a major step in controlling firearm violence in the United States .",
+   "target": "Q7422126",
+   "target_label": "Sarah Brady",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:457:15",
+   "mention": "yeltsin",
+   "context": "A presidential spokesman said on Monday [[Yeltsin]] was in Moscow but could give no details about his agenda or whether meetings were planned .",
+   "target": "Q34453",
+   "target_label": "Boris Yeltsin",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:50:18",
+   "mention": "johnson",
+   "context": "[[Johnson]] , who played eight seasons in Baltimore , was named Orioles manager in the off-season replacing Phil Regan .",
+   "target": "Q1038597",
+   "target_label": "Davey Johnson",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

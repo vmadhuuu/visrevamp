@@ -1,0 +1,3271 @@
+{
+  "tau_harmony": 0.9,
+  "tau_hero": 0.5,
+  "development_grid": {
+    "0.0": {
+      "harmony": {
+        "populations": 555,
+        "newly_correct": 1908,
+        "broken": 62,
+        "net": 1846,
+        "changed": 1999,
+        "harm_rate": 0.031015507753876938,
+        "precision": 0.9544772386193097,
+        "recall_recoverable": 0.7829298317603611,
+        "f1": 0.7787108247847645
+      },
+      "hero": {
+        "populations": 555,
+        "newly_correct": 1947,
+        "broken": 57,
+        "net": 1890,
+        "changed": 2027,
+        "harm_rate": 0.028120374938332512,
+        "precision": 0.9605328071040947,
+        "recall_recoverable": 0.7989331144850226,
+        "f1": 0.7792290388307207
+      }
+    },
+    "0.5": {
+      "harmony": {
+        "populations": 555,
+        "newly_correct": 1908,
+        "broken": 62,
+        "net": 1846,
+        "changed": 1999,
+        "harm_rate": 0.031015507753876938,
+        "precision": 0.9544772386193097,
+        "recall_recoverable": 0.7829298317603611,
+        "f1": 0.7787108247847645
+      },
+      "hero": {
+        "populations": 555,
+        "newly_correct": 1944,
+        "broken": 0,
+        "net": 1944,
+        "changed": 1944,
+        "harm_rate": 0.0,
+        "precision": 1.0,
+        "recall_recoverable": 0.7977020927369717,
+        "f1": 0.7798650287962123
+      }
+    },
+    "0.7": {
+      "harmony": {
+        "populations": 555,
+        "newly_correct": 1908,
+        "broken": 62,
+        "net": 1846,
+        "changed": 1999,
+        "harm_rate": 0.031015507753876938,
+        "precision": 0.9544772386193097,
+        "recall_recoverable": 0.7829298317603611,
+        "f1": 0.7787108247847645
+      },
+      "hero": {
+        "populations": 555,
+        "newly_correct": 1944,
+        "broken": 0,
+        "net": 1944,
+        "changed": 1944,
+        "harm_rate": 0.0,
+        "precision": 1.0,
+        "recall_recoverable": 0.7977020927369717,
+        "f1": 0.7798650287962123
+      }
+    },
+    "0.9": {
+      "harmony": {
+        "populations": 555,
+        "newly_correct": 1908,
+        "broken": 61,
+        "net": 1847,
+        "changed": 1998,
+        "harm_rate": 0.03053053053053053,
+        "precision": 0.954954954954955,
+        "recall_recoverable": 0.7829298317603611,
+        "f1": 0.7787226023767181
+      },
+      "hero": {
+        "populations": 555,
+        "newly_correct": 1942,
+        "broken": 0,
+        "net": 1942,
+        "changed": 1942,
+        "harm_rate": 0.0,
+        "precision": 1.0,
+        "recall_recoverable": 0.7968814115716044,
+        "f1": 0.7798414736123053
+      }
+    }
+  },
+  "development_reference": {
+    "populations": 555,
+    "newly_correct": 1939,
+    "broken": 74,
+    "net": 1865,
+    "changed": 2037,
+    "harm_rate": 0.03632793323514973,
+    "precision": 0.9518900343642611,
+    "recall_recoverable": 0.7956503898235535,
+    "f1": 0.7789345990318819
+  },
+  "runtime_ms": {
+    "poisson_hybrid": 3.0311306657534693,
+    "harmony_gnn": 3.173336586848524,
+    "hero_filter": 2.563261301158649
+  },
+  "n_development": 555,
+  "n_held_out": 368,
+  "held_out": {
+    "poisson_hybrid": {
+      "populations": 368,
+      "newly_correct": 1140,
+      "broken": 30,
+      "net": 1110,
+      "changed": 1193,
+      "harm_rate": 0.025146689019279127,
+      "precision": 0.9555741827326069,
+      "recall_recoverable": 0.8108108108108109,
+      "f1": 0.7700425171069523
+    },
+    "harmony_gnn": {
+      "populations": 368,
+      "newly_correct": 1146,
+      "broken": 24,
+      "net": 1122,
+      "changed": 1187,
+      "harm_rate": 0.020219039595619208,
+      "precision": 0.9654591406908172,
+      "recall_recoverable": 0.8150782361308677,
+      "f1": 0.7701838482103949
+    },
+    "hero_filter": {
+      "populations": 368,
+      "newly_correct": 1113,
+      "broken": 19,
+      "net": 1094,
+      "changed": 1161,
+      "harm_rate": 0.01636520241171404,
+      "precision": 0.958656330749354,
+      "recall_recoverable": 0.7916073968705548,
+      "f1": 0.7698540756356955
+    }
+  },
+  "strata": {
+    "homogeneous": {
+      "poisson_hybrid": {
+        "populations": 175,
+        "newly_correct": 778,
+        "broken": 0,
+        "net": 778,
+        "changed": 778,
+        "harm_rate": 0.0,
+        "precision": 1.0,
+        "recall_recoverable": 0.9317365269461078,
+        "f1": 0.766132356578374
+      },
+      "harmony_gnn": {
+        "populations": 175,
+        "newly_correct": 778,
+        "broken": 0,
+        "net": 778,
+        "changed": 778,
+        "harm_rate": 0.0,
+        "precision": 1.0,
+        "recall_recoverable": 0.9317365269461078,
+        "f1": 0.766132356578374
+      },
+      "hero_filter": {
+        "populations": 175,
+        "newly_correct": 769,
+        "broken": 0,
+        "net": 769,
+        "changed": 769,
+        "harm_rate": 0.0,
+        "precision": 1.0,
+        "recall_recoverable": 0.9209580838323354,
+        "f1": 0.766026358250792
+      }
+    },
+    "heterogeneous": {
+      "poisson_hybrid": {
+        "populations": 193,
+        "newly_correct": 362,
+        "broken": 30,
+        "net": 332,
+        "changed": 415,
+        "harm_rate": 0.07228915662650602,
+        "precision": 0.8722891566265061,
+        "recall_recoverable": 0.6339754816112084,
+        "f1": 0.760879550567091
+      },
+      "harmony_gnn": {
+        "populations": 193,
+        "newly_correct": 368,
+        "broken": 24,
+        "net": 344,
+        "changed": 409,
+        "harm_rate": 0.05867970660146699,
+        "precision": 0.8997555012224939,
+        "recall_recoverable": 0.6444833625218914,
+        "f1": 0.7610208816705336
+      },
+      "hero_filter": {
+        "populations": 193,
+        "newly_correct": 344,
+        "broken": 19,
+        "net": 325,
+        "changed": 392,
+        "harm_rate": 0.04846938775510204,
+        "precision": 0.8775510204081632,
+        "recall_recoverable": 0.6024518388791593,
+        "f1": 0.7607971074234162
+      }
+    },
+    "one_sided": {
+      "poisson_hybrid": {
+        "populations": 216,
+        "newly_correct": 987,
+        "broken": 24,
+        "net": 963,
+        "changed": 1024,
+        "harm_rate": 0.0234375,
+        "precision": 0.9638671875,
+        "recall_recoverable": 0.9285042333019755,
+        "f1": 0.7683112110897806
+      },
+      "harmony_gnn": {
+        "populations": 216,
+        "newly_correct": 986,
+        "broken": 24,
+        "net": 962,
+        "changed": 1023,
+        "harm_rate": 0.02346041055718475,
+        "precision": 0.9638318670576735,
+        "recall_recoverable": 0.9275634995296331,
+        "f1": 0.768299433497827
+      },
+      "hero_filter": {
+        "populations": 216,
+        "newly_correct": 960,
+        "broken": 18,
+        "net": 942,
+        "changed": 985,
+        "harm_rate": 0.018274111675126905,
+        "precision": 0.9746192893401016,
+        "recall_recoverable": 0.90310442144873,
+        "f1": 0.768063881658756
+      }
+    },
+    "two_sided": {
+      "poisson_hybrid": {
+        "populations": 152,
+        "newly_correct": 153,
+        "broken": 6,
+        "net": 147,
+        "changed": 169,
+        "harm_rate": 0.03550295857988166,
+        "precision": 0.9053254437869822,
+        "recall_recoverable": 0.446064139941691,
+        "f1": 0.7587006960556845
+      },
+      "harmony_gnn": {
+        "populations": 152,
+        "newly_correct": 160,
+        "broken": 0,
+        "net": 160,
+        "changed": 164,
+        "harm_rate": 0.0,
+        "precision": 0.975609756097561,
+        "recall_recoverable": 0.46647230320699706,
+        "f1": 0.7588538047510806
+      },
+      "hero_filter": {
+        "populations": 152,
+        "newly_correct": 153,
+        "broken": 1,
+        "net": 152,
+        "changed": 176,
+        "harm_rate": 0.005681818181818182,
+        "precision": 0.8693181818181818,
+        "recall_recoverable": 0.446064139941691,
+        "f1": 0.7587595840154522
+      }
+    }
+  },
+  "paired": {
+    "harmony_gnn": {
+      "observed": 12.0,
+      "ci95": [
+        -3.0,
+        34.0
+      ],
+      "p_worse": 0.1275,
+      "non_inferior_5pct": true,
+      "non_inferiority_margin": -55.5,
+      "better": 2,
+      "worse": 2,
+      "tied": 364
+    },
+    "hero_filter": {
+      "observed": -16.0,
+      "ci95": [
+        -42.0,
+        7.0
+      ],
+      "p_worse": 0.899,
+      "non_inferior_5pct": true,
+      "non_inferiority_margin": -55.5,
+      "better": 4,
+      "worse": 13,
+      "tied": 351
+    }
+  },
+  "per_population": [
+    {
+      "mention": "x",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "\u2192",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1997",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 6,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "abc",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "indonesia",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "2013",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "germany",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "q2",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "london",
+      "poisson_hybrid": -5,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2000",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "aut",
+      "poisson_hybrid": 12,
+      "harmony_gnn": 12,
+      "hero_filter": 12,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "ulster unionist party",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "oka",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "2006",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "nj",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1998",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1999",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "forward",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "russia",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "buenos aires",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 9,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "queens",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "pet",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "j1 league",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1995",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "gdp",
+      "poisson_hybrid": 10,
+      "harmony_gnn": 10,
+      "hero_filter": 10,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1991",
+      "poisson_hybrid": 15,
+      "harmony_gnn": 15,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "pontiac",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "qf",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "lbh",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "usa",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "barcelona",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "r",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "walgett",
+      "poisson_hybrid": 34,
+      "harmony_gnn": 34,
+      "hero_filter": 34,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "harrah's showroom",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "hdz bih",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "janata dal",
+      "poisson_hybrid": 14,
+      "harmony_gnn": 14,
+      "hero_filter": 14,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "los angeles",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "q4",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "sep",
+      "poisson_hybrid": 21,
+      "harmony_gnn": 21,
+      "hero_filter": 21,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "paris",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "barack obama",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "mih\u00e1ly kert\u00e9sz",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cinema eos system",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "west point",
+      "poisson_hybrid": 32,
+      "harmony_gnn": 32,
+      "hero_filter": 31,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "brh 1",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1979",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "architect",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "osc",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "pdg",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1973",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1st",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "paicv",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "2nd",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "sf",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1985",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "atlanta",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "autodromo internacional de curitiba",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cpnp",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "usma-west point thc",
+      "poisson_hybrid": 14,
+      "harmony_gnn": 14,
+      "hero_filter": 14,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1988",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "hungary",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "philadelphia",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "moscow",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "sofia",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "houston",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "s.p.s.c.",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sac 2",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "brh",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "todd haynes",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1977",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "north down",
+      "poisson_hybrid": 19,
+      "harmony_gnn": 19,
+      "hero_filter": 19,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "n\u00fcr",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1964",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1966",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "defense",
+      "poisson_hybrid": 10,
+      "harmony_gnn": 10,
+      "hero_filter": 10,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "nationalist party",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "nebraska",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "qb",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "rome",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "san francisco",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1962",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "ger",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "south australia",
+      "poisson_hybrid": 14,
+      "harmony_gnn": 14,
+      "hero_filter": 16,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1954",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1971",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "leonardo dicaprio",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "oul 1",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "2014-15",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "cha",
+      "poisson_hybrid": 10,
+      "harmony_gnn": 10,
+      "hero_filter": 10,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "hun",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "lopez",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "santiago sul",
+      "poisson_hybrid": 17,
+      "harmony_gnn": 17,
+      "hero_filter": 17,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sinclair",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1952",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "bel",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "belfast west",
+      "poisson_hybrid": 16,
+      "harmony_gnn": 16,
+      "hero_filter": 16,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "dixon",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "don 1",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sil 2",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "s\u00e1ndor korda",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "tar",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "2016-17",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "autodromo internacional de santa cruz do sul",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "catholicism",
+      "poisson_hybrid": 16,
+      "harmony_gnn": 16,
+      "hero_filter": 16,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cleveland",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "eto",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "labour party (great britain) -- wales -- records and correspondence",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "robertson",
+      "poisson_hybrid": 15,
+      "harmony_gnn": 15,
+      "hero_filter": 15,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "texas",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1950",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "hamilton",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "nintendo",
+      "poisson_hybrid": -4,
+      "harmony_gnn": -4,
+      "hero_filter": -4,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1955",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1958",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2000-01",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "bsb",
+      "poisson_hybrid": 11,
+      "harmony_gnn": 11,
+      "hero_filter": 11,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cyprus",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "eur",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "peter jackson",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "queensland",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "santiago norte",
+      "poisson_hybrid": 14,
+      "harmony_gnn": 14,
+      "hero_filter": 14,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "seoul, south korea",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "suz",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "western australia",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1963",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "iowa",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "s\u00e3o vicente",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "usami",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "w",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1959",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2006-07",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "ariane 5 eca",
+      "poisson_hybrid": 12,
+      "harmony_gnn": 12,
+      "hero_filter": 12,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "atl",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "brh 3",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "john taylor",
+      "poisson_hybrid": 8,
+      "harmony_gnn": 8,
+      "hero_filter": 8,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "jones",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "joseph sternberg",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "malta",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "omori",
+      "poisson_hybrid": 12,
+      "harmony_gnn": 12,
+      "hero_filter": 12,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "panathinaikos basketball club",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "portland",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "williams",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1936",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1997-98",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2004-05",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2nd queens",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "connacht",
+      "poisson_hybrid": 9,
+      "harmony_gnn": 9,
+      "hero_filter": 9,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "cooper",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "hayward",
+      "poisson_hybrid": 10,
+      "harmony_gnn": 10,
+      "hero_filter": 10,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "john turturro",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "karate",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "kaya-iloilo",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "kurata",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "lambton",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "lone",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "palmer",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "silver linings playbook",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1994-95",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2007-08",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "cincinnati",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "cro 1",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cro 2",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cur 1",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "davey",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "deliverance",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "denver",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "dun",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "end\u014d",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "equestrian",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "j. league division 2",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "mal",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "roberts",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "royds",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "somerset",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "steve jobs",
+      "poisson_hybrid": -2,
+      "harmony_gnn": -2,
+      "hero_filter": -2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "the saga of tanya the evil",
+      "poisson_hybrid": 10,
+      "harmony_gnn": 10,
+      "hero_filter": 10,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "vel 1",
+      "poisson_hybrid": 9,
+      "harmony_gnn": 9,
+      "hero_filter": 9,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "vel 2",
+      "poisson_hybrid": 9,
+      "harmony_gnn": 9,
+      "hero_filter": 9,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "warsaw",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "western australia australian rules football",
+      "poisson_hybrid": 10,
+      "harmony_gnn": 10,
+      "hero_filter": 10,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1904",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1940",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "albirex niigata",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "autodromo de brasilia",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "california",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "coaker",
+      "poisson_hybrid": 8,
+      "harmony_gnn": 8,
+      "hero_filter": 8,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "columbia broadcasting system",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "jensen motorsport",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "once upon a time in hollywood",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "parry",
+      "poisson_hybrid": 9,
+      "harmony_gnn": 9,
+      "hero_filter": 9,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "paul johnson",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "philippine",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "phoenix",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "sanneke de neeling",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "stanhope",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "stevenson",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "twigg",
+      "poisson_hybrid": 9,
+      "harmony_gnn": 9,
+      "hero_filter": 9,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "winston churchill",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "\u00fc",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1900",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "77",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "andrew",
+      "poisson_hybrid": 8,
+      "harmony_gnn": 8,
+      "hero_filter": 8,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "arizona",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "bill murray",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "boston college",
+      "poisson_hybrid": 8,
+      "harmony_gnn": 8,
+      "hero_filter": 8,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "buckingham",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "b\u00e9la balogh",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cebu",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "deb",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "hwa racelab",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "jessica chastain",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "john hunt",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "kansas city",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "michael shannon",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "ribeirao preto",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "robson",
+      "poisson_hybrid": 8,
+      "harmony_gnn": 8,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "russell",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "situation comedy",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "the mary tyler moore show",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "thomas roe",
+      "poisson_hybrid": 8,
+      "harmony_gnn": 8,
+      "hero_filter": 8,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "thr 3",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "tulsa",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "william woodbridge",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1832",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "19",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1943",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1946",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "4th",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "62",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "barniville",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "brown",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "chamberlain",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cle",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cook",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "exeter",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "goulding",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "greens",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "jacoby",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "kennedy",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "lynch",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "madagascar",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "mb2 motorsports",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "men's 4 \u00d7 400 metres relay",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "minnesota whitecaps",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "morgan",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "o'toole",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "peter foss",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "providence",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "quinn",
+      "poisson_hybrid": 7,
+      "harmony_gnn": 7,
+      "hero_filter": 7,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sredets",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "tasmania australian rules football",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "united arab list",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "\u00f6",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1860",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1884",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1896",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1949",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1951-52",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1966-67",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1975-76",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1986-87",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1990-91",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1999-00",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "2022-23",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "air force",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "ashmead-bartlett",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "beauce",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "beijing bsu",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "bell",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "carlos",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "cas 1",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "city centre",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "cornwall-meadowbank",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "crean",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cro 3",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "david rose",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "de piero",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "eisenhower",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "gasp\u00e9",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "i",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "ipp",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "j. morris",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "jarvis",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "jon ford",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "keen",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "kent",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "logan",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "lord vere beauclerk",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "mackay",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "mansfield",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "mitchell-thomson",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "molyneaux",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "morton",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "nightcrawler",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "oul 3",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "phillips",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "pol",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "round of 16",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "royle",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sal",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "shefford",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "social credit party",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "socrata",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "thiago",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "thomas",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "trotter",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "unlv",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "venezuelan primera divisi\u00f3n",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "voss",
+      "poisson_hybrid": 6,
+      "harmony_gnn": 6,
+      "hero_filter": 6,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "v\u00e1c",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "windsor",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "women's 75 kg",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "1852",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1868",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1927-28",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1969-70",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1973-74",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "1982-83",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "30 march 1901",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "abt sportsline",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "akamine",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "arnold",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "autodromo internacional de campo grande",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "blenkinsop",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cadillac racing",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "cairns",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "can-am maverick x3",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "darling",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "de eresby",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "dover",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "dublin university",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "dupont",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "f",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "flannery",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "geneva airport",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "gm goodwrench service plus",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "haas-carter motorsports",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "independent spirit awards",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "ktp",
+      "poisson_hybrid": 3,
+      "harmony_gnn": 3,
+      "hero_filter": 3,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "lopes",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "lotbini\u00e8re",
+      "poisson_hybrid": -1,
+      "harmony_gnn": -1,
+      "hero_filter": 0,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "mcconnell",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "men's shot put",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "miami",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "m\u00e9gantic",
+      "poisson_hybrid": -1,
+      "harmony_gnn": -1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "newton",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "osasco",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "p. o'neill",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "pease",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "pointer",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "princes",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "rockhampton",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "san diego chargers",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "sean grassie",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sil 3",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "simon",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "sin",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "smeeth",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "sobel",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "spencer",
+      "poisson_hybrid": 4,
+      "harmony_gnn": 4,
+      "hero_filter": 4,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "stanstead",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "stuart",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    },
+    {
+      "mention": "the girl with the dragon tattoo",
+      "poisson_hybrid": -2,
+      "harmony_gnn": -2,
+      "hero_filter": -2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "unc charlotte",
+      "poisson_hybrid": 5,
+      "harmony_gnn": 5,
+      "hero_filter": 5,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "up",
+      "poisson_hybrid": 2,
+      "harmony_gnn": 2,
+      "hero_filter": 2,
+      "one_sided": true,
+      "heterogeneous": true
+    },
+    {
+      "mention": "ut-03",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": true,
+      "heterogeneous": false
+    },
+    {
+      "mention": "walker",
+      "poisson_hybrid": 1,
+      "harmony_gnn": 1,
+      "hero_filter": 1,
+      "one_sided": false,
+      "heterogeneous": true
+    }
+  ]
+}

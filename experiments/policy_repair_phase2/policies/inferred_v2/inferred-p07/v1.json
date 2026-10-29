@@ -1,0 +1,65 @@
+{
+ "policy_id": "inferred-p07",
+ "version": 1,
+ "category": "historical_entity",
+ "statement": "Some historical links are temporally suspect and do not establish a reliable historical-entity convention. The 1996 Brisbane standings link to Brisbane Lions rather than the Brisbane Bears competing that season; a 1996 Yugoslavia nationality links to an item described as the 1918–1992 country.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Teams undergoing merger or succession",
+  "Country names reused across distinct historical states"
+ ],
+ "exceptions": [
+  "A modern label for the same continuing franchise can be valid.",
+  "A broad historical article may intentionally cover several political incarnations, so the Yugoslavia case is less decisive than a simple date mismatch suggests."
+ ],
+ "conflict_resolution": "Check the entity's historical scope against the article date. Flag these mappings for review rather than inferring universal successor linking or broad historical-name normalization. Seek additional references where an umbrella article may explain the choice.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:344:15",
+   "mention": "brisbane",
+   "context": "8 ( 80 ) [[Brisbane]] 10.11 ( 71 ) Fremantle 10.10 ( 70 ) Played Friday : North Melbourne 14.12 ( 96 ) Geelong 16.13 ( 109 ) Standings ( tabulate under played , won , drawn , lost , points for , against , percentage , total points ) : Brisbane 21 15 1 5 2123 1631 130.2 62 Sydney 21 15 1 5 2067 1687 122.5 62 West Coast …",
+   "target": "Q637601",
+   "target_label": "Brisbane Lions",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:437:184",
+   "mention": "yugoslavia",
+   "context": "…alia ) 6-3 7-5 7-6 ( 7-4 ) Women 's singles Alexandra Fusai ( France ) beat Jill Craybas ( U.S. ) 6-1 2-6 7-5 Naoko Kijimuta ( Japan ) beat Tatyana Jecmenica ( [[Yugoslavia]] ) 6-3 6-2 Nathalie Dechy ( France ) beat Christina Singer ( Germany ) 6-4 6-0 Jane Chi ( U.S. ) beat Maria Antonio Sanchez Lorenzo ( Spain ) 6-4 …",
+   "target": "Q36704",
+   "target_label": "Yugoslavia",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

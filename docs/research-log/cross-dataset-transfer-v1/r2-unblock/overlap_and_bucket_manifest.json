@@ -1,0 +1,42 @@
+{
+  "artifacts": {
+    "bucket_component_assignments": {
+      "bytes": 6425274,
+      "path": "oversized_bucket_component_assignments.csv",
+      "sha256": "7c4d8bb3345f9fba55e76c32a0806a7e6878dd7bc7ba67d7e9ff4e24641064dc"
+    },
+    "bucket_resolutions": {
+      "bytes": 4152,
+      "path": "oversized_bucket_resolutions.csv",
+      "sha256": "8a53f9e5220fb93ea4c2643a7cba7cfac791af4232ca9eec637bb7e4e18b7e87"
+    },
+    "overlap": {
+      "bytes": 9759,
+      "path": "r2_r1_overlap.csv",
+      "sha256": "afe8f0a0ea5012bcb13b7290e33f0fa5fa9c416892514deb31baf3d6115e298d"
+    }
+  },
+  "labels_used": false,
+  "oversized_buckets": {
+    "all_sentinel_noninformative_bucket_count": 14,
+    "previously_skipped_bucket_count": 14,
+    "resolution_rule": "all 14 signatures contain only padding sentinels and therefore assert no shared cell hash; discard them as candidate-generation bands while retaining each table's exact-hash/informative-band component",
+    "unresolved_bucket_count": 0
+  },
+  "r1_archive_expected_md5": "aa0d8dc1dcc6b9e84df15de54f4f8397",
+  "r1_overlap": {
+    "exact_pairs": 45,
+    "labels_used": false,
+    "method": "exact normalized table hash plus informative bottom-hash LSH; small-value tables additionally blocked by shared normalized cell; Jaccard>=0.80 and row ratio>=0.80",
+    "near_pairs": 9,
+    "overlapping_r1_tables": 53,
+    "overlapping_r2_tables": 51,
+    "r1_folds": {
+      "r1_test": 30000,
+      "r1_valid": 500
+    },
+    "r1_tables": 30500,
+    "r2_tables": 78745
+  },
+  "schema_version": "wikidatatables2024-r2-overlap-and-bucket-audit-v1"
+}

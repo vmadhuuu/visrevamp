@@ -1,0 +1,29 @@
+wnedwiki_rf full 11 84.1s
+wnedwiki_rf full 23 38.9s
+wnedwiki_rf full 37 39.5s
+wnedwiki_rf full 41 44.8s
+wnedwiki_rf full 53 56.6s
+wnedwiki_rf full 61 58.8s
+wnedwiki_rf full 67 50.7s
+wnedwiki_rf full 71 44.2s
+wnedwiki_rf full 79 43.5s
+wnedwiki_rf full 83 46.2s
+wnedwiki_rf llm 11 20.7s
+wnedwiki_rf llm 23 21.3s
+wnedwiki_rf llm 37 20.1s
+wnedwiki_rf llm 41 22.0s
+wnedwiki_rf llm 53 21.1s
+wnedwiki_rf llm 61 21.0s
+wnedwiki_rf llm 67 22.3s
+wnedwiki_rf llm 71 21.7s
+wnedwiki_rf llm 79 21.2s
+wnedwiki_rf llm 83 22.1s
+{
+ "wnedwiki_rf": {
+  "dev_mentions": 576,
+  "dev_error_rate": 0.217,
+  "dev_auc": 0.8104,
+  "test_auc_full (diagnostic only)": 0.7604,
+  "test_auc_llm (diagnostic only)": 0.8663
+ }
+}

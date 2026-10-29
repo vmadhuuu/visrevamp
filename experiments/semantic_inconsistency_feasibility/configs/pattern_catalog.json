@@ -1,0 +1,151 @@
+{
+ "_note": "Recurring patterns in the experimenter review (reviews/experimenter_claude.csv), at least 2 reviewed keys each. Written after the AIDA Baseline-3 output had been read (disclosed in 06) and before the MammoTab Baseline-3 and all Baseline-4 outputs were read. A baseline 'covers' a pattern if one of its reported patterns cites >= 2 of the pattern's keys.",
+ "aida": [
+  {
+   "id": "A-nil-vs-linked-same-template",
+   "category": "T2",
+   "keys": [
+    "des moines",
+    "dampier",
+    "panhandle",
+    "reuters",
+    "european",
+    "taibe",
+    "arabs",
+    "kurd",
+    "balkan"
+   ]
+  },
+  {
+   "id": "A-country-vs-team-same-use",
+   "category": "T2",
+   "keys": [
+    "australia",
+    "brazil",
+    "republic of ireland",
+    "romania",
+    "armenia",
+    "azerbaijan",
+    "wales"
+   ]
+  },
+  {
+   "id": "A-disambiguation-page-targets",
+   "category": "T3",
+   "keys": [
+    "gaza",
+    "palestinian",
+    "palestinians"
+   ]
+  },
+  {
+   "id": "A-standings-team-vs-city-or-wrong-team",
+   "category": "T3",
+   "keys": [
+    "los angeles",
+    "vancouver",
+    "hartford",
+    "toronto",
+    "philadelphia",
+    "central division"
+   ]
+  },
+  {
+   "id": "A-wrong-homonymous-club",
+   "category": "T3",
+   "keys": [
+    "hajduk",
+    "sutjeska",
+    "rudar",
+    "dinamo"
+   ]
+  },
+  {
+   "id": "A-anachronistic-successor-in-duplicate-results",
+   "category": "T5",
+   "keys": [
+    "gold coast",
+    "st george"
+   ]
+  },
+  {
+   "id": "A-venue-granularity",
+   "category": "T2",
+   "keys": [
+    "headingley",
+    "weston-super-mare"
+   ]
+  },
+  {
+   "id": "A-ethnic-group-vs-region",
+   "category": "T2",
+   "keys": [
+    "kurd",
+    "kurdish",
+    "arabs"
+   ]
+  },
+  {
+   "id": "A-metonymic-capital",
+   "category": "T2",
+   "keys": [
+    "baghdad",
+    "dhaka",
+    "algiers"
+   ]
+  }
+ ],
+ "mammotab": [
+  {
+   "id": "M-duplicated-row-nil-vs-linked-or-wrong-person",
+   "category": "T5",
+   "keys": [
+    "9 de octubre",
+    "anna li"
+   ]
+  },
+  {
+   "id": "M-position-abbreviation-links",
+   "category": "T2",
+   "keys": [
+    "gk",
+    "mf"
+   ]
+  },
+  {
+   "id": "M-wrong-target-errors",
+   "category": "T3",
+   "keys": [
+    "lpg",
+    "madrid",
+    "anna li",
+    "mf"
+   ]
+  },
+  {
+   "id": "M-party-granularity-or-succession",
+   "category": "T2",
+   "keys": [
+    "labor",
+    "lakas"
+   ]
+  },
+  {
+   "id": "M-piped-link-specificity-underdetermined",
+   "category": "T6",
+   "keys": [
+    "archery",
+    "artistic swimming",
+    "asian games",
+    "commonwealth games",
+    "foil",
+    "swimming",
+    "taekwondo",
+    "men's tournament"
+   ]
+  }
+ ],
+ "biodivtab": [],
+ "toughtables": [],
+ "_correction": "B-compound-cell-month-vs-year removed: the experimenter label was wrong (header-conditioned, legitimate); see reviews/experimenter_claude.csv"
+}

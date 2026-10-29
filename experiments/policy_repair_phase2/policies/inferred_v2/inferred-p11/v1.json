@@ -1,0 +1,56 @@
+{
+ "policy_id": "inferred-p11",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "The Armenia entry shows that a country in a soccer-related numerical ranking can receive a country link. The excerpt does not identify what the ranking measures, so it cannot establish whether such rankings generally denote countries, national teams, or football associations.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Country-name rankings with decimal values but no explanatory heading"
+ ],
+ "exceptions": [
+  "Explicit match participants and clearly identified national-team rankings provide stronger semantic evidence."
+ ],
+ "conflict_resolution": "Recover the ranking heading or surrounding article before deciding. Do not use the SOCCER desk alone or generalize the Armenia annotation to all rankings.",
+ "unresolved_choices": [
+  "The Armenia entry shows that a country in a soccer-related numerical ranking can receive a country link. The excerpt does not identify what the ranking measures, so it cannot establish whether such rankings generally denote countries, national teams, or football associations."
+ ],
+ "source": "inferred",
+ "rule_type": "unresolved",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "weak"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:60:51",
+   "mention": "armenia",
+   "context": "…sia 8.03 33. Romania 8.02 33. Turkey 8.02 35. Hungary 7.98 36. Czech Republic 7.95 37. Greece 7.89 37. Northern Ireland 7.89 39. Italy 7.85 40. Cyprus 7.83 41. [[Armenia]] 7.80 42. Slovenia 7.77 43. Croatia 7.75 44. Bulgaria 7.73 45. Malta 7.40",
+   "target": "Q399",
+   "target_label": "Armenia",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

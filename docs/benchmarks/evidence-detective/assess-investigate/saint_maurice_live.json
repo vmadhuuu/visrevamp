@@ -1,0 +1,508 @@
+{
+ "Saint_Maurice": {
+  "annotation_id": "pilot:m25-fa34b8cc612c213cd3546021#air",
+  "evidence_version": "8f94182871d90b3b",
+  "mode": "ai",
+  "questions": [
+   {
+    "id": "check-1",
+    "headline": "Provincial or federal Saint-Maurice?",
+    "why": "The politician\u2019s recorded position identifies a provincial district, distinguishing it from the federal candidate.",
+    "kind": "external_relationship",
+    "source_facts": [
+     {
+      "column": 0,
+      "relevance": "Names the politician whose electoral district is at issue."
+     },
+     {
+      "column": 2,
+      "relevance": "Records the district name associated with the politician."
+     }
+    ],
+    "source_indices": [
+     0,
+     2
+    ],
+    "relation": "represented",
+    "relation_subject": 0,
+    "candidate_ids": [
+     "Q3462965",
+     "Q3462963"
+    ],
+    "candidate_clues": [
+     {
+      "candidate_id": "Q3462963",
+      "field": "description",
+      "quote": "federal electoral district"
+     }
+    ],
+    "missing_information": null,
+    "inspection": {
+     "kind": "remaining_candidates",
+     "target": "Compare provincial and federal district records"
+    },
+    "verification": "ready_to_decide",
+    "findings": [
+     {
+      "candidate_id": "Q3462963",
+      "status": "contradicted",
+      "reason": "The politician's recorded district is a different provincial entity.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 0,
+        "candidate_id": null,
+        "property": null,
+        "value": "Georges-Isidore Delisle"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q3462963",
+        "property": "instance of",
+        "value": "federal electoral district of Canada [Q17202187]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q274327",
+      "status": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 2,
+        "candidate_id": null,
+        "property": null,
+        "value": "Saint-Maurice"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q274327",
+        "property": "instance of",
+        "value": "commune of France [Q484170]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q21603",
+      "status": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 2,
+        "candidate_id": null,
+        "property": null,
+        "value": "Saint-Maurice"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q21603",
+        "property": "instance of",
+        "value": "commune of France [Q484170]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q1094650",
+      "status": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 2,
+        "candidate_id": null,
+        "property": null,
+        "value": "Saint-Maurice"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q1094650",
+        "property": "instance of",
+        "value": "commune of France [Q484170]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q3462962",
+      "status": "contradicted",
+      "reason": "The politician's record specifies an electoral district, not a municipality.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 0,
+        "candidate_id": null,
+        "property": null,
+        "value": "Georges-Isidore Delisle"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q3462962",
+        "property": "instance of",
+        "value": "parish municipality [Q27676524]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q37311",
+      "status": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 2,
+        "candidate_id": null,
+        "property": null,
+        "value": "Saint-Maurice"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q37311",
+        "property": "instance of",
+        "value": "commune of France [Q484170]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q1331403",
+      "status": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 2,
+        "candidate_id": null,
+        "property": null,
+        "value": "Saint-Maurice"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q1331403",
+        "property": "instance of",
+        "value": "commune of France [Q484170]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q325794",
+      "status": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 2,
+        "candidate_id": null,
+        "property": null,
+        "value": "Saint-Maurice"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q325794",
+        "property": "instance of",
+        "value": "commune of France [Q484170]"
+       }
+      ]
+     },
+     {
+      "candidate_id": "Q3462965",
+      "status": "supported",
+      "reason": "The politician's position record names this provincial electoral district.",
+      "evidence": [
+       {
+        "source": "row_cell",
+        "column": 0,
+        "candidate_id": null,
+        "property": null,
+        "value": "Georges-Isidore Delisle"
+       },
+       {
+        "source": "wikidata",
+        "column": null,
+        "candidate_id": "Q3462965",
+        "property": "instance of",
+        "value": "provincial electoral district of Quebec [Q2973931]"
+       }
+      ]
+     }
+    ],
+    "remaining_candidate_ids": [
+     "Q3462965"
+    ],
+    "sufficiency": "distinguishes",
+    "investigation": {
+     "kind": "related_entity",
+     "column": 0,
+     "queries": [
+      "Georges-Isidore Delisle",
+      "Georges-Isidore Delisle electoral district",
+      "Georges-Isidore Delisle represented riding"
+     ],
+     "why": "A record of Delisle\u2019s district would directly separate the Quebec riding from the other namesakes.",
+     "status": "found",
+     "retrieved": [
+      "Q3102924"
+     ]
+    },
+    "changes": [
+     {
+      "candidate_id": "Q3462963",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The politician's recorded district is a different provincial entity."
+     },
+     {
+      "candidate_id": "Q274327",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune."
+     },
+     {
+      "candidate_id": "Q21603",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune."
+     },
+     {
+      "candidate_id": "Q1094650",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune."
+     },
+     {
+      "candidate_id": "Q3462962",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The politician's record specifies an electoral district, not a municipality."
+     },
+     {
+      "candidate_id": "Q37311",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune."
+     },
+     {
+      "candidate_id": "Q1331403",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune."
+     },
+     {
+      "candidate_id": "Q325794",
+      "before": "unresolved",
+      "after": "contradicted",
+      "reason": "The recorded district is a Quebec electoral district, not this French commune."
+     },
+     {
+      "candidate_id": "Q3462965",
+      "before": "unresolved",
+      "after": "supported",
+      "reason": "The politician's position record names this provincial electoral district."
+     }
+    ],
+    "found_candidates": [
+     {
+      "id": "Q3462965",
+      "label": "Saint-Maurice",
+      "description": "former provincial electoral district in Quebec, Canada",
+      "properties": {
+       "instance of": [
+        "provincial electoral district of Quebec [Q2973931]"
+       ],
+       "country": [
+        "Canada [Q16]"
+       ],
+       "located in": [
+        "Quebec [Q176]"
+       ],
+       "inception": [
+        "1867"
+       ],
+       "dissolved": [
+        "2018"
+       ]
+      },
+      "source": "Wikidata (live)"
+     }
+    ],
+    "related_facts": []
+   }
+  ],
+  "rejected": 0,
+  "regenerated": false,
+  "rejection_reasons": [],
+  "lookup": "done",
+  "searched": "Georges-Isidore Delisle \u00b7 Georges-Isidore Delisle electoral district \u00b7 Georges-Isidore Delisle represented riding",
+  "candidate_facts": {
+   "Q1094650": {
+    "id": "Q1094650",
+    "label": "Saint-Maurice",
+    "description": "commune in Puy-de-D\u00f4me, France",
+    "properties": {
+     "instance of": [
+      "commune of France [Q484170]"
+     ],
+     "country": [
+      "France [Q142]"
+     ],
+     "located in": [
+      "Puy-de-D\u00f4me [Q12694]",
+      "arrondissement of Clermont-Ferrand [Q572094]"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q1331403": {
+    "id": "Q1331403",
+    "label": "Saint-Maurice",
+    "description": "commune in Haute-Marne, France",
+    "properties": {
+     "instance of": [
+      "commune of France [Q484170]"
+     ],
+     "country": [
+      "France [Q142]"
+     ],
+     "located in": [
+      "Haute-Marne [Q12607]",
+      "arrondissement of Langres [Q701396]"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q21603": {
+    "id": "Q21603",
+    "label": "Saint-Maurice",
+    "description": "commune in Bas-Rhin, France",
+    "properties": {
+     "instance of": [
+      "commune of France [Q484170]"
+     ],
+     "country": [
+      "France [Q142]"
+     ],
+     "located in": [
+      "Unterelsa\u00df [Q2150573] (from: 1871-01-01, until: 1920-01-01)",
+      "Bas-Rhin [Q12717] (from: 1920-01-01)",
+      "Bas-Rhin [Q12717] (from: 1790-03-04, until: 1871-01-01)",
+      "arrondissement of S\u00e9lestat-Erstein [Q702573]"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q274327": {
+    "id": "Q274327",
+    "label": "Saint-Maurice",
+    "description": "commune in Val-de-Marne, France",
+    "properties": {
+     "instance of": [
+      "commune of France [Q484170]"
+     ],
+     "country": [
+      "France [Q142]"
+     ],
+     "located in": [
+      "Val-de-Marne [Q12788] (from: 1968-01-01)",
+      "Seine [Q1142326] (from: 1790-03-04, until: 1968-01-01)",
+      "Agglomeration Community of Charenton-le-Pont Saint-Maurice [Q2987488]",
+      "arrondissement of Cr\u00e9teil [Q701072] (until: 2017-02-24)",
+      "arrondissement of Nogent-sur-Marne [Q652833] (from: 2017-02-25)",
+      "Grand Paris [Q16665915]"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q325794": {
+    "id": "Q325794",
+    "label": "Saint-Maurice-de-Gourdans",
+    "description": "commune in Ain, France",
+    "properties": {
+     "instance of": [
+      "commune of France [Q484170]"
+     ],
+     "country": [
+      "France [Q142]"
+     ],
+     "located in": [
+      "Ain [Q3083]",
+      "arrondissement of Belley [Q700647] (from: 2017-01-01)",
+      "arrondissement of Bourg-en-Bresse [Q700721] (from: 1926-01-01, until: 2016-12-31)",
+      "arrondissement of Tr\u00e9voux [Q2864073] (from: 1800-01-01, until: 1926-01-01)"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q3462962": {
+    "id": "Q3462962",
+    "label": "Saint-Maurice",
+    "description": "parish municipality in Quebec, Canada",
+    "properties": {
+     "instance of": [
+      "parish municipality [Q27676524]"
+     ],
+     "country": [
+      "Canada [Q16]"
+     ],
+     "located in": [
+      "Les Chenaux Regional County Municipality [Q1517841]",
+      "Champlain County [Q16543127]"
+     ],
+     "inception": [
+      "1855-07-01"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q3462963": {
+    "id": "Q3462963",
+    "label": "Saint-Maurice",
+    "description": "former federal electoral district in Quebec, Canada (1968\u20132004)",
+    "properties": {
+     "instance of": [
+      "federal electoral district of Canada [Q17202187]",
+      "federal electoral district in Quebec [Q3248048]"
+     ],
+     "country": [
+      "Canada [Q16]"
+     ],
+     "located in": [
+      "Quebec [Q176]"
+     ],
+     "inception": [
+      "1968-04-23"
+     ],
+     "dissolved": [
+      "2004-05-22"
+     ]
+    },
+    "source": "Wikidata (live)"
+   },
+   "Q37311": {
+    "id": "Q37311",
+    "label": "Saint-Maurice",
+    "description": "commune in Ni\u00e8vre, France",
+    "properties": {
+     "instance of": [
+      "commune of France [Q484170]"
+     ],
+     "country": [
+      "France [Q142]"
+     ],
+     "located in": [
+      "canton of Saint-Saulge [Q1540571]",
+      "Ni\u00e8vre [Q12657]",
+      "arrondissement of Nevers [Q263441]"
+     ]
+    },
+    "source": "Wikidata (live)"
+   }
+  }
+ }
+}

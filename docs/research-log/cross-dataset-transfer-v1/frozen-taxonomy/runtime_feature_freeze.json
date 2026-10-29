@@ -1,0 +1,102 @@
+{
+  "features": [
+    {
+      "missing": "false",
+      "name": "mention_is_generic",
+      "source": "raw target value"
+    },
+    {
+      "missing": "false",
+      "name": "mention_is_numeric",
+      "source": "raw target value"
+    },
+    {
+      "missing": "false",
+      "name": "mention_is_acronym",
+      "source": "raw target value"
+    },
+    {
+      "missing": "zero",
+      "name": "mention_punctuation_ratio",
+      "source": "raw target value"
+    },
+    {
+      "missing": "false; missing prediction is a failed request, not NIL",
+      "name": "grasp_is_nil",
+      "source": "frozen Luna initial prediction"
+    },
+    {
+      "missing": "zero plus explicit missing indicator",
+      "name": "surface_entity_similarity",
+      "source": "frozen candidate evidence and Luna prediction"
+    },
+    {
+      "missing": "true",
+      "name": "surface_entity_similarity_missing",
+      "source": "frozen candidate evidence"
+    },
+    {
+      "missing": "one plus explicit missing indicator",
+      "name": "predicted_candidate_rank_fraction",
+      "source": "frozen candidate rank and count"
+    },
+    {
+      "missing": "zero plus explicit missing indicator",
+      "name": "predicted_candidate_margin",
+      "source": "frozen top candidate scores"
+    },
+    {
+      "missing": "true",
+      "name": "predicted_candidate_missing",
+      "source": "frozen candidate evidence and Luna prediction"
+    },
+    {
+      "missing": "zero plus explicit missing indicator",
+      "name": "predicted_context_agreement",
+      "source": "frozen table context and candidate metadata"
+    },
+    {
+      "missing": "true",
+      "name": "predicted_context_agreement_missing",
+      "source": "frozen candidate/context evidence"
+    },
+    {
+      "missing": "zero",
+      "name": "contextual_heterogeneity",
+      "source": "label-blind recurrence component"
+    },
+    {
+      "missing": "one",
+      "name": "candidate_consistency",
+      "source": "Luna predictions within label-blind recurrence component"
+    },
+    {
+      "missing": "zero",
+      "name": "neighbor_context_completeness",
+      "source": "raw table context"
+    },
+    {
+      "missing": "zero",
+      "name": "excluded_boundary_fraction",
+      "source": "label-blind recurrence boundary"
+    }
+  ],
+  "identifier_fields": [
+    "target_id",
+    "table_id",
+    "component_id",
+    "row_index",
+    "column_index"
+  ],
+  "prohibited_features": [
+    "official_label",
+    "original_correctness",
+    "repair_correctness",
+    "repair_or_damage_outcome",
+    "gold_candidate_rank",
+    "retrospective_frontier_membership",
+    "R2-outcome-selected threshold"
+  ],
+  "schema_version": "visrevamp-r2-targeting-runtime-features-v1",
+  "status": "frozen_before_r2_outcomes"
+}

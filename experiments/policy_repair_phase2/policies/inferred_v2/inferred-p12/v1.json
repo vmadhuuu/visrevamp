@@ -1,0 +1,65 @@
+{
+ "policy_id": "inferred-p12",
+ "version": 1,
+ "category": "granularity",
+ "statement": "In the observed summer-sport contexts, 'Olympic' and 'Olympics' link to the Summer Olympic Games series rather than a particular edition, even when the surrounding phrase explicitly identifies 1992 Barcelona.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Olympic performance references in swimming",
+  "Olympics mentions in tennis, including an explicitly dated edition"
+ ],
+ "exceptions": [
+  "The sample provides no evidence for Winter Olympics or a mention span containing the complete edition name.",
+  "This series-level choice does not extend automatically to other competitions."
+ ],
+ "conflict_resolution": "For analogous Olympic or Olympics spans in summer-sport contexts, follow the observed series-level granularity. Seek more reference evidence for full edition-name spans or other Olympic event families.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:421:27",
+   "mention": "olympic",
+   "context": "Vitaly Smirnov , president of the Russian National Olympic Committee , said President Boris Yeltsin had given the swimmer Russia 's top award for his [[Olympic]] performance .",
+   "target": "Q159821",
+   "target_label": "Summer Olympic Games",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:535:60",
+   "mention": "olympics",
+   "context": "Chang blamed breezy conditions for some of the erratic play in his match with Oncins , who had beaten him in the round of 32 at the 1992 Barcelona [[Olympics]] .",
+   "target": "Q159821",
+   "target_label": "Summer Olympic Games",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

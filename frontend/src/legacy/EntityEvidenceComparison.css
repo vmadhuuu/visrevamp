@@ -1,0 +1,52 @@
+.diagnosis-visual { min-width: 0; color: #26354b; }
+.diagnosis-source { display: flex; min-width: 0; align-items: baseline; gap: 5px; padding: 2px 2px 7px; white-space: nowrap; }
+.diagnosis-source-kicker { flex: none; color: #71839b; font-size: 10px; font-weight: 700; letter-spacing: .025em; }
+.diagnosis-source > strong { min-width: 0; overflow: hidden; color: #183e68; font-size: 12px; font-weight: 700; text-overflow: ellipsis; }
+.diagnosis-entities { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: 0 0 5px; }
+.diagnosis-entity-heading { min-width: 0; min-height: 39px; padding: 2px 2px 5px; border: 0; border-bottom: 2px solid #91a8bc; background: transparent; text-align: left; cursor: pointer; }
+.diagnosis-entity-heading:nth-child(2) { border-bottom-color: #3581b5; }
+.diagnosis-entity-heading:hover, .diagnosis-entity-heading:focus-visible { background: #f2f8fc; outline: none; }
+.diagnosis-entity-heading > span { display: block; margin-bottom: 2px; color: #71839b; font-size: 9.5px; font-weight: 700; letter-spacing: .045em; text-transform: uppercase; }
+.diagnosis-entity-heading > strong { display: block; overflow: hidden; color: #25354b; font-size: 11.5px; font-weight: 650; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.diagnosis-empty-entity { display: grid; min-width: 0; align-content: center; padding: 0 2px 5px; border-bottom: 2px dashed #cbd5e1; color: #8290a1; font-size: 10px; line-height: 1.2; }
+.diagnosis-comparison { position: relative; padding: 6px 0 1px; }
+.diagnosis-evidence-row { display: grid; grid-template-columns: minmax(0, 1fr) 76px minmax(0, 1fr); align-items: center; min-height: 37px; }
+.diagnosis-evidence-conflict { margin: 1px 0; padding: 0 3px; background: linear-gradient(90deg, transparent, #fff8f4 25%, #fff8f4 75%, transparent); }
+.diagnosis-axis-fact { display: flex; min-width: 0; flex-direction: column; align-items: center; justify-content: center; padding: 2px 3px; text-align: center; line-height: 1.15; }
+.diagnosis-axis-fact > span { width: 100%; overflow: hidden; color: #52667e; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.diagnosis-axis-fact > strong { width: 100%; overflow: hidden; margin-top: 1px; color: #1d4268; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.diagnosis-evidence-conflict .diagnosis-axis-fact > strong { color: #a84d25; }
+.diagnosis-track { position: relative; display: flex; align-items: center; min-width: 0; min-height: 32px; gap: 0; padding: 0 5px; border: 0; background: transparent; cursor: pointer; }
+.diagnosis-track:hover, .diagnosis-track:focus-visible, .diagnosis-track[aria-pressed="true"] { background: rgba(229, 241, 249, .7); outline: none; }
+.diagnosis-track-line { display: block; flex: 1; min-width: 8px; border-top: 2px solid #4c91b9; }
+.diagnosis-track-end { z-index: 1; display: grid; flex: none; width: 10px; height: 10px; place-items: center; border: 2px solid #4c91b9; border-radius: 50%; background: #4c91b9; color: #ad4926; font-size: 15px; font-weight: 700; line-height: 1; }
+.diagnosis-track-current .diagnosis-track-line { margin-right: -1px; }
+.diagnosis-track-alternative .diagnosis-track-line { margin-left: -1px; }
+.diagnosis-track-conflict .diagnosis-track-line { border-top-color: #d26335; border-top-style: dashed; }
+.diagnosis-track-conflict .diagnosis-track-end { width: 13px; height: 13px; border: 0; background: transparent; }
+.diagnosis-track-unknown .diagnosis-track-line { border-top: 1px dashed #c4cdd6; }
+.diagnosis-track-unknown .diagnosis-track-end { width: 8px; height: 8px; border: 1.5px solid #adb9c5; background: white; }
+.diagnosis-track-shared { opacity: .53; }
+.diagnosis-track-value { position: absolute; bottom: 0; max-width: 58px; overflow: hidden; color: #a94e27; font-size: 10px; font-weight: 700; text-overflow: ellipsis; white-space: nowrap; }
+.diagnosis-track-current .diagnosis-track-value { left: 5px; }
+.diagnosis-track-alternative .diagnosis-track-value { right: 20px; }
+.diagnosis-no-distinction { padding: 5px 2px 3px; color: #7b8a9b; font-size: 10px; text-align: center; }
+.diagnosis-disclosure { display: flex; width: 100%; justify-content: center; gap: 8px; margin-top: 4px; padding: 3px 6px; border: 0; background: transparent; color: #617d96; font-size: 10px; cursor: pointer; }
+.diagnosis-disclosure:hover, .diagnosis-disclosure:focus-visible { color: #176ca6; text-decoration: underline; outline: none; }
+.diagnosis-more-evidence { padding-top: 2px; border-top: 1px solid #edf1f5; }
+.diagnosis-detail { margin: 7px 1px 2px; padding: 8px 9px; border-left: 2px solid #7ba9c5; border-radius: 0 4px 4px 0; background: #f5f9fc; color: #475a71; font-size: 10.5px; line-height: 1.35; }
+.diagnosis-detail-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; color: #244768; }
+.diagnosis-detail-heading button { border: 0; background: transparent; color: #657b90; font-size: 15px; cursor: pointer; }
+.diagnosis-detail > div:not(.diagnosis-detail-heading) { display: grid; grid-template-columns: 42px minmax(0, 1fr); gap: 4px; margin-top: 2px; }
+.diagnosis-detail > div:not(.diagnosis-detail-heading) > span { color: #8394a5; }
+.diagnosis-detail > div:not(.diagnosis-detail-heading) > strong { overflow-wrap: anywhere; font-weight: 600; }
+.diagnosis-detail p { margin: 5px 0 0; }
+.diagnosis-actions { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; padding-top: 9px; border-top: 1px solid #e5ebf0; }
+.diagnosis-actions > button { min-height: 26px; padding: 3px 8px; border: 1px solid #cbd8e2; border-radius: 4px; background: #fff; color: #3c526c; font-size: 10.5px; font-weight: 650; cursor: pointer; }
+.diagnosis-actions > .diagnosis-use { border-color: #176ca6; background: #176ca6; color: #fff; }
+.diagnosis-actions > button:hover:not(:disabled), .diagnosis-actions > button:focus-visible { border-color: #176ca6; box-shadow: 0 0 0 2px #dceefa; outline: none; }
+.diagnosis-actions > button:disabled { cursor: default; opacity: .45; }
+.diagnosis-candidates { display: flex; gap: 5px; overflow-x: auto; margin-top: 7px; padding-bottom: 2px; }
+.diagnosis-candidates > button { max-width: 135px; flex: none; overflow: hidden; padding: 3px 7px; border: 1px solid #d5dfe8; border-radius: 999px; background: #fff; color: #61738a; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.diagnosis-candidates > button[aria-pressed="true"] { border-color: #7fb5d6; background: #edf7fc; color: #176ca6; }
+.diagnosis-candidates > button:hover, .diagnosis-candidates > button:focus-visible { border-color: #176ca6; outline: none; }

@@ -1,0 +1,56 @@
+{
+ "policy_id": "inferred-p19",
+ "version": 1,
+ "category": "granularity",
+ "statement": "Nazi in 'Nazi gestures' links to Nazi Germany, but this singleton cannot establish whether the corpus generally favors the historical regime over Nazism, the Nazi Party, or other related entities.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Nazi used adjectivally for symbols, gestures, or practices"
+ ],
+ "exceptions": [
+  "Explicit references to the historical state, the party, or the ideology should be distinguished by meaning."
+ ],
+ "conflict_resolution": "Treat Q7318 as an observed local choice, not a universal normalization rule. Obtain additional examples or flag ambiguous adjectival cases for review.",
+ "unresolved_choices": [
+  "Nazi in 'Nazi gestures' links to Nazi Germany, but this singleton cannot establish whether the corpus generally favors the historical regime over Nazism, the Nazi Party, or other related entities."
+ ],
+ "source": "inferred",
+ "rule_type": "unresolved",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "weak"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:765:1",
+   "mention": "nazi",
+   "context": "German police made [[Nazi]] gestures , officials say .",
+   "target": "Q7318",
+   "target_label": "Nazi Germany",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "seed": 20261013,
+ "rules": {
+  "main": "tables shuffled with the seed; from each, up to 4 targets drawn at random until 200 targets; no reference labels used",
+  "diagnostic": "tables outside the main sample; strata defined with reference labels (gold NIL but GRASP linked; GRASP NIL but gold linked; GRASP linked to a wrong entity) or by GRASP alone (mention with >=5 occurrences and >=2 distinct GRASP links); strata names are never shown to the agent",
+  "diagnostic_strata_sizes_available": {
+   "gold_nil_grasp_linked": 7747,
+   "grasp_nil_gold_linked": 3670,
+   "grasp_wrong_entity": 7575,
+   "repeated_mention_conflict": 13684
+  }
+ },
+ "main": {
+  "targets": 200,
+  "tables": 51,
+  "distinct_mentions": 184
+ },
+ "diagnostic": {
+  "targets": 50,
+  "tables": 47,
+  "distinct_mentions": 45,
+  "by_stratum": {
+   "gold_nil_grasp_linked": 12,
+   "grasp_nil_gold_linked": 12,
+   "grasp_wrong_entity": 14,
+   "repeated_mention_conflict": 12
+  }
+ }
+}

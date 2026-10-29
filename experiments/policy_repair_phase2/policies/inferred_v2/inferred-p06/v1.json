@@ -1,0 +1,55 @@
+{
+ "policy_id": "inferred-p06",
+ "version": 1,
+ "category": "historical_entity",
+ "statement": "A historical name of a continuing sports franchise can link to the franchise item under its current label. The observed California baseball link uses the Los Angeles Angels item, whose aliases include California Angels.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Historical franchise names or abbreviations that refer to the same continuing franchise"
+ ],
+ "exceptions": [
+  "A merger, replacement, or successor organization is not necessarily the same entity.",
+  "A present-day label alone does not establish historical continuity."
+ ],
+ "conflict_resolution": "Verify identity continuity and historical aliases before accepting a modern-labeled target. Do not generalize this example into a rule that every predecessor links to its successor.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:664:19",
+   "mention": "california",
+   "context": "… 66 66 .500 13 MILWAUKEE 64 69 .481 15 1/2 KANSAS CITY 60 73 .451 19 1/2 WESTERN DIVISION TEXAS 75 57 .568 - SEATTLE 68 63 .519 6 1/2 OAKLAND 63 72 .467 13 1/2 [[CALIFORNIA]] 61 71 .462 14 WEDNESDAY , AUGUST 28TH SCHEDULE CLEVELAND AT DETROIT MILWAUKEE AT CHICAGO OAKLAND AT BALTIMORE MINNESOTA AT TORONTO TEXAS AT KANSA…",
+   "target": "Q743309",
+   "target_label": "Los Angeles Angels",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

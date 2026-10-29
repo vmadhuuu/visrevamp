@@ -1,0 +1,26 @@
+{
+  "schema_version": "wikidatatables2024-r2-label-isolation-v1",
+  "runtime_root": "/private/tmp/wdt-r2-runtime",
+  "runtime_exposes_gold_directory": false,
+  "runtime_tables_link": "/private/tmp/wdt-r2-audit/WikidataTables2024R2/DataSets/Test/tables",
+  "runtime_targets_link": "/private/tmp/wdt-r2-audit/WikidataTables2024R2/DataSets/Test/targets",
+  "vault_root": "/private/tmp/visrevamp-r2-label-vault",
+  "vault_file_count": 6,
+  "ordinary_process_readable_files": 0,
+  "vault_locked": true,
+  "controls": [
+    "R2 gt directory moved out of the annotation dataset root",
+    "R2 source archive moved into the label vault",
+    "Gold and archive files have mode 000",
+    "Runtime root exposes only tables and coordinate-only targets",
+    "prepare_label_blind_study rejects roots containing gt, gold or labels",
+    "No annotation or targeting function accepts a gold-path parameter"
+  ],
+  "known_hashes_before_lock": {
+    "r2_archive_sha256": "cf0f28854b818aa6813736852aecadb815c9d3574c1b2c42906aec4097fca0a9",
+    "cea_gold_sha256": "20de487cd7eb3f3d6620224c4ad415221367ae6df90b5c42b4311560a2803aa1",
+    "cta_gold_sha256": "88529c41bed311365de95cab7d58c7d37611749042fda6bf3559dec38a6a102d",
+    "cpa_gold_sha256": "ac306fdfa74ff0121f47ffc7cd4cc9b7a3c17b20edaa58e8cb934f380e46c25e"
+  },
+  "threat_model_limit": "The lock prevents ordinary same-user annotation and targeting reads; an administrator or deliberate chmod/archive reacquisition can override it and must be recorded as label access."
+}

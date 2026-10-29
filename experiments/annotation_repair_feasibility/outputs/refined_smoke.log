@@ -1,0 +1,16 @@
+Some weights of the model checkpoint at /Users/madhu/Documents/Projects/visrevamp/experiments/annotation_repair_feasibility/data/cache/refined/model_data/roberta-base were not used when initializing RobertaModel: ['lm_head.dense.weight', 'lm_head.decoder.weight', 'lm_head.bias', 'lm_head.layer_norm.weight', 'lm_head.layer_norm.bias', 'lm_head.dense.bias']
+- This IS expected if you are initializing RobertaModel from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing RobertaModel from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+Some weights of the model checkpoint at /Users/madhu/Documents/Projects/visrevamp/experiments/annotation_repair_feasibility/data/cache/refined/model_data/roberta-base were not used when initializing RobertaModel: ['lm_head.dense.weight', 'lm_head.decoder.weight', 'lm_head.bias', 'lm_head.layer_norm.weight', 'lm_head.layer_norm.bias', 'lm_head.dense.bias']
+- This IS expected if you are initializing RobertaModel from the checkpoint of a model trained on another task or with another architecture (e.g. initializing a BertForSequenceClassification model from a BertForPreTraining model).
+- This IS NOT expected if you are initializing RobertaModel from the checkpoint of a model that you expect to be exactly identical (initializing a BertForSequenceClassification model from a BertForSequenceClassification model).
+loaded 9 s
+/Users/madhu/Documents/Projects/visrevamp/experiments/annotation_repair_feasibility/.venv-refined/lib/python3.11/site-packages/refined/inference/processor.py:293: FutureWarning: `torch.cuda.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cuda', args...)` instead.
+  with autocast():
+/Users/madhu/Documents/Projects/visrevamp/experiments/annotation_repair_feasibility/.venv-refined/lib/python3.11/site-packages/torch/cuda/amp/autocast_mode.py:54: UserWarning: CUDA is not available or torch_xla is imported. Disabling autocast.
+  super().__init__(
+doc aida-doc:1000 12 spans -> 12 0.3 s docs total 447
+'Russian' 0 7 Entity(wikidata_entity_id=Q159, wikipedia_entity_title=Russia) 0.9958 MENTION [(Entity(wikidata_entity_id=Q159, wikipedia_entity_title=Russia), 0.9958), (Entity(wikipedia_entity_title=Russia), 0.0019)]
+'MOSCOW' 47 6 Entity(wikidata_entity_id=Q649, wikipedia_entity_title=Moscow) 1.0 MENTION [(Entity(wikidata_entity_id=Q649, wikipedia_entity_title=Moscow), 1.0), (Entity(wikipedia_entity_title=Moscow), 0.0)]
+'Moscow' 67 6 Entity(wikidata_entity_id=Q649, wikipedia_entity_title=Moscow) 1.0 MENTION [(Entity(wikidata_entity_id=Q649, wikipedia_entity_title=Moscow), 1.0), (Entity(wikipedia_entity_title=Moscow), 0.0)]
+'Interfax' 221 8 Entity(wikidata_entity_id=Q379271, wikipedia_entity_title=Interfax) 0.9993 MENTION [(Entity(wikidata_entity_id=Q379271, wikipedia_entity_title=Interfax), 0.9993), (Entity(wikipedia_entity_title=Interfax), 0.0007)]

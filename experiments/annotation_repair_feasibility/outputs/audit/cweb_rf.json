@@ -1,0 +1,234 @@
+{
+  "adjudication_queue": {
+    "items": 60,
+    "suspicion_breakdown_in_test": {
+      "deviates_from_surface_majority": 22,
+      "none": 30,
+      "within_container_conflict": 8
+    },
+    "suspicious": 30
+  },
+  "dataset": "cweb_rf",
+  "splits": {
+    "dev": {
+      "candidate_recall_incl_nil": 0.7347,
+      "conservative_key": null,
+      "containers": 105,
+      "distinct_gold_entities": 1777,
+      "documents": 105,
+      "error_kinds": {
+        "correct": 2786,
+        "missed_link (NIL -> entity)": 314,
+        "wrong_entity (entity -> other entity)": 692
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 280,
+        "heterogeneous_gold_populations_ge2": 53,
+        "max_pattern_size": 18,
+        "mentions": 3792,
+        "mentions_in_populations_ge2": 2428,
+        "pattern_size_hist": {
+          "10": 1,
+          "13": 1,
+          "17": 1,
+          "18": 2,
+          "2": 112,
+          "3": 19,
+          "4": 29,
+          "5": 8,
+          "6": 8,
+          "7": 2,
+          "8": 1,
+          "9": 1
+        },
+        "populations": 2004,
+        "populations_ge2": 640,
+        "populations_ge5": 160,
+        "populations_mixing_wrong_and_right": 83,
+        "repeated_error_patterns": 185,
+        "repeated_error_patterns_cross_doc": 39,
+        "right_links_in_populations_with_errors": 296,
+        "wrong_in_repeated_patterns": 592,
+        "wrong_initial": 1006
+      },
+      "gold_nil_rate": 0.0,
+      "initial_accuracy": 0.7347,
+      "initial_accuracy_by_source": {
+        "refined": {
+          "acc": 0.7347,
+          "n": 3792
+        }
+      },
+      "mentions": 3792,
+      "overlap_with_train": {
+        "mentions_with_seen_surface (ZELDA train)": 0.0
+      },
+      "type_tags": {
+        "mention": 3792
+      }
+    },
+    "test": {
+      "candidate_recall_incl_nil": 0.7191,
+      "conservative_key": null,
+      "containers": 215,
+      "distinct_gold_entities": 3183,
+      "documents": 215,
+      "error_kinds": {
+        "correct": 5267,
+        "missed_link (NIL -> entity)": 738,
+        "wrong_entity (entity -> other entity)": 1319
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 591,
+        "heterogeneous_gold_populations_ge2": 140,
+        "max_pattern_size": 24,
+        "mentions": 7324,
+        "mentions_in_populations_ge2": 4875,
+        "pattern_size_hist": {
+          "10": 1,
+          "11": 4,
+          "12": 2,
+          "13": 1,
+          "14": 1,
+          "15": 1,
+          "2": 166,
+          "20": 1,
+          "3": 52,
+          "4": 28,
+          "5": 16,
+          "6": 11,
+          "7": 12,
+          "8": 10,
+          "9": 3
+        },
+        "populations": 3581,
+        "populations_ge2": 1132,
+        "populations_ge5": 290,
+        "populations_mixing_wrong_and_right": 197,
+        "repeated_error_patterns": 309,
+        "repeated_error_patterns_cross_doc": 77,
+        "right_links_in_populations_with_errors": 1028,
+        "wrong_in_repeated_patterns": 1081,
+        "wrong_initial": 2057
+      },
+      "gold_nil_rate": 0.0,
+      "initial_accuracy": 0.7191,
+      "initial_accuracy_by_source": {
+        "refined": {
+          "acc": 0.7191,
+          "n": 7324
+        }
+      },
+      "mentions": 7324,
+      "overlap_with_train": {
+        "mentions_with_seen_surface (ZELDA train)": 0.0
+      },
+      "type_tags": {
+        "mention": 7324
+      }
+    }
+  },
+  "untrusted_gold_unmapped": 0,
+  "within_container_gold_conflicts": {
+    "container_surface_groups": 14,
+    "examples": [
+      {
+        "container_id": "clueweb12-0500wb-07-28725",
+        "gold": [
+          "W21240",
+          "W21381654"
+        ],
+        "key": "nissan"
+      },
+      {
+        "container_id": "clueweb12-0500wb-30-10322",
+        "gold": [
+          "W1095029",
+          "W72891"
+        ],
+        "key": "warriors"
+      },
+      {
+        "container_id": "clueweb12-0500wb-35-02519",
+        "gold": [
+          "W1270180",
+          "W23886491"
+        ],
+        "key": "langtang"
+      },
+      {
+        "container_id": "clueweb12-0501wb-76-21404",
+        "gold": [
+          "W3434750",
+          "W83759"
+        ],
+        "key": "us"
+      },
+      {
+        "container_id": "clueweb12-0502wb-28-11340",
+        "gold": [
+          "W2249358",
+          "W2565772"
+        ],
+        "key": "nady"
+      },
+      {
+        "container_id": "clueweb12-0502wb-28-36092",
+        "gold": [
+          "W18617829",
+          "W226664"
+        ],
+        "key": "schmidt"
+      },
+      {
+        "container_id": "clueweb12-0502wb-39-22053",
+        "gold": [
+          "W1926056",
+          "W2819201"
+        ],
+        "key": "ccsd"
+      },
+      {
+        "container_id": "clueweb12-0502wb-54-30197",
+        "gold": [
+          "W17168",
+          "W2150953"
+        ],
+        "key": "kathmandu"
+      },
+      {
+        "container_id": "clueweb12-0502wb-61-32124",
+        "gold": [
+          "W18782493",
+          "W30656409"
+        ],
+        "key": "ev"
+      },
+      {
+        "container_id": "clueweb12-0503wb-13-06212",
+        "gold": [
+          "W3434750",
+          "W735314"
+        ],
+        "key": "american"
+      },
+      {
+        "container_id": "clueweb12-0503wb-57-17777",
+        "gold": [
+          "W25964",
+          "W421853"
+        ],
+        "key": "revolution"
+      },
+      {
+        "container_id": "clueweb12-0503wb-69-12537",
+        "gold": [
+          "W10955042",
+          "W6161447"
+        ],
+        "key": "drews"
+      }
+    ],
+    "mentions": 86
+  }
+}

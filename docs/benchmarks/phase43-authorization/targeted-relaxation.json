@@ -1,0 +1,56 @@
+{
+  "frozen": {
+    "helped": 1821,
+    "hurt": 72,
+    "changed": 1912,
+    "net": 1749,
+    "harm_rate": 0.03765690376569038
+  },
+  "cap": 0.03765690376569038,
+  "policies": {
+    "relax_one_sided_only": {
+      "in_sample_pair": [
+        0.0,
+        0.0
+      ],
+      "in_sample": {
+        "helped": 1939,
+        "hurt": 74,
+        "changed": 2037,
+        "net": 1865,
+        "harm_rate": 0.03632793323514973
+      },
+      "out_of_fold": {
+        "net_mean": 1446.2,
+        "net_sd": 115.92698851719847,
+        "hurt_mean": 62.8,
+        "harm_mean": 0.03946847294885888,
+        "harm_sd": 0.002840164089929406,
+        "seeds_feasible": 4,
+        "seeds": 10
+      }
+    },
+    "relax_two_sided_only": {
+      "in_sample_pair": [
+        0.15,
+        0.98
+      ],
+      "in_sample": {
+        "helped": 1882,
+        "hurt": 76,
+        "changed": 2043,
+        "net": 1806,
+        "harm_rate": 0.03720019579050416
+      },
+      "out_of_fold": {
+        "net_mean": 1773.1,
+        "net_sd": 10.785278031753387,
+        "hurt_mean": 88.4,
+        "harm_mean": 0.043388094173096116,
+        "harm_sd": 0.0029193049962276396,
+        "seeds_feasible": 0,
+        "seeds": 10
+      }
+    }
+  }
+}

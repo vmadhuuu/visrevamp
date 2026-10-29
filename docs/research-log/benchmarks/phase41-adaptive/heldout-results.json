@@ -1,0 +1,913 @@
+{
+  "frozen_config": {
+    "alpha": 1.0,
+    "neighbours": 5,
+    "signal": "region"
+  },
+  "k_values": [
+    1,
+    2,
+    3,
+    5,
+    10,
+    25
+  ],
+  "curves": {
+    "static_phase40": {
+      "1": 0.0,
+      "2": 0.0,
+      "3": 0.0,
+      "5": 19.0,
+      "10": 40.0,
+      "25": 107.0
+    },
+    "adaptive": {
+      "1": 0.0,
+      "2": 19.0,
+      "3": 19.0,
+      "5": 19.0,
+      "10": 26.0,
+      "25": 98.0
+    },
+    "size_descending": {
+      "1": 1.0,
+      "2": 3.0,
+      "3": 3.0,
+      "5": 10.0,
+      "10": 14.0,
+      "25": 18.0
+    },
+    "oracle": {
+      "1": 34.0,
+      "2": 66.0,
+      "3": 85.0,
+      "5": 119.0,
+      "10": 195.0,
+      "25": 358.0
+    }
+  },
+  "random": {
+    "1": {
+      "mean": 0.922,
+      "sd": 2.618080054464682,
+      "ci95": [
+        0.0,
+        8.0
+      ]
+    },
+    "2": {
+      "mean": 1.846,
+      "sd": 3.9026784968435284,
+      "ci95": [
+        0.0,
+        12.0
+      ]
+    },
+    "3": {
+      "mean": 2.7085,
+      "sd": 4.493620373599779,
+      "ci95": [
+        0.0,
+        15.0
+      ]
+    },
+    "5": {
+      "mean": 4.7445,
+      "sd": 5.93665239599182,
+      "ci95": [
+        0.0,
+        20.0
+      ]
+    },
+    "10": {
+      "mean": 9.688,
+      "sd": 8.915738959873169,
+      "ci95": [
+        0.0,
+        34.024999999999864
+      ]
+    },
+    "25": {
+      "mean": 23.907,
+      "sd": 13.47472207756189,
+      "ci95": [
+        5.0,
+        57.0
+      ]
+    }
+  },
+  "f1": {
+    "size_descending": {
+      "1": 0.7569811676304663,
+      "2": 0.7570047228143734,
+      "3": 0.7570047228143734,
+      "5": 0.7570871659580483,
+      "10": 0.7571342763258624,
+      "25": 0.7571813866936766
+    },
+    "static_phase40": {
+      "1": 0.7569693900385127,
+      "2": 0.7569693900385127,
+      "3": 0.7569693900385127,
+      "5": 0.7571931642856301,
+      "10": 0.7574404937166547,
+      "25": 0.7582295923775425
+    },
+    "adaptive": {
+      "1": 0.7569693900385127,
+      "2": 0.7571931642856301,
+      "3": 0.7571931642856301,
+      "5": 0.7571931642856301,
+      "10": 0.757275607429305,
+      "25": 0.7581235940499605
+    },
+    "oracle": {
+      "1": 0.7573698281649334,
+      "2": 0.757746711107447,
+      "3": 0.7579704853545645,
+      "5": 0.7583709234809851,
+      "10": 0.7592660204694548,
+      "25": 0.7611857679578833
+    }
+  },
+  "baseline_f1": 0.7569693900385127,
+  "reranking": {
+    "first_divergence_step": 1,
+    "overlap_with_static": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "5": 4,
+      "10": 9,
+      "25": 21
+    }
+  },
+  "sequences": {
+    "static_phase40": [
+      {
+        "mention": "c100 mk ii",
+        "size": 16,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "1d c",
+        "size": 14,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "tolentino",
+        "size": 16,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "north down",
+        "size": 22,
+        "y_net": 19.0,
+        "y_changed": 19,
+        "has_session": true
+      },
+      {
+        "mention": "start",
+        "size": 31,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "marcos",
+        "size": 56,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "lokomotyv kharkiv",
+        "size": 22,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "janata dal",
+        "size": 41,
+        "y_net": 14.0,
+        "y_changed": 14,
+        "has_session": true
+      },
+      {
+        "mention": "oka",
+        "size": 75,
+        "y_net": 2.0,
+        "y_changed": 2,
+        "has_session": true
+      },
+      {
+        "mention": "kurata",
+        "size": 11,
+        "y_net": 5.0,
+        "y_changed": 5,
+        "has_session": true
+      },
+      {
+        "mention": "university of fine arts of hamburg",
+        "size": 14,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "bsb",
+        "size": 14,
+        "y_net": 11.0,
+        "y_changed": 11,
+        "has_session": true
+      },
+      {
+        "mention": "nzd",
+        "size": 19,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "wyong sc",
+        "size": 22,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "the entrance",
+        "size": 19,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "stodart",
+        "size": 8,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "omori",
+        "size": 12,
+        "y_net": 12.0,
+        "y_changed": 12,
+        "has_session": true
+      },
+      {
+        "mention": "vel 1",
+        "size": 10,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "cle",
+        "size": 7,
+        "y_net": 6.0,
+        "y_changed": 6,
+        "has_session": true
+      },
+      {
+        "mention": "usami",
+        "size": 13,
+        "y_net": 7.0,
+        "y_changed": 7,
+        "has_session": true
+      },
+      {
+        "mention": "vel 2",
+        "size": 10,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "goulding",
+        "size": 7,
+        "y_net": 7.0,
+        "y_changed": 7,
+        "has_session": true
+      },
+      {
+        "mention": "cpnp",
+        "size": 27,
+        "y_net": 5.0,
+        "y_changed": 5,
+        "has_session": true
+      },
+      {
+        "mention": "s\u00e1ndor korda",
+        "size": 17,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "kilfoyle",
+        "size": 7,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      }
+    ],
+    "adaptive": [
+      {
+        "mention": "c100 mk ii",
+        "size": 16,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "north down",
+        "size": 22,
+        "y_net": 19.0,
+        "y_changed": 19,
+        "has_session": true
+      },
+      {
+        "mention": "start",
+        "size": 31,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "marcos",
+        "size": 56,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "1d c",
+        "size": 14,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "tolentino",
+        "size": 16,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "lokomotyv kharkiv",
+        "size": 22,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "the entrance",
+        "size": 19,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "oka",
+        "size": 75,
+        "y_net": 2.0,
+        "y_changed": 2,
+        "has_session": true
+      },
+      {
+        "mention": "kurata",
+        "size": 11,
+        "y_net": 5.0,
+        "y_changed": 5,
+        "has_session": true
+      },
+      {
+        "mention": "university of fine arts of hamburg",
+        "size": 14,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "bsb",
+        "size": 14,
+        "y_net": 11.0,
+        "y_changed": 11,
+        "has_session": true
+      },
+      {
+        "mention": "vel 1",
+        "size": 10,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "vel 2",
+        "size": 10,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "nzd",
+        "size": 19,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "stodart",
+        "size": 8,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "brh",
+        "size": 23,
+        "y_net": 6.0,
+        "y_changed": 6,
+        "has_session": true
+      },
+      {
+        "mention": "cle",
+        "size": 7,
+        "y_net": 6.0,
+        "y_changed": 6,
+        "has_session": true
+      },
+      {
+        "mention": "omori",
+        "size": 12,
+        "y_net": 12.0,
+        "y_changed": 12,
+        "has_session": true
+      },
+      {
+        "mention": "lone",
+        "size": 11,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "usami",
+        "size": 13,
+        "y_net": 7.0,
+        "y_changed": 7,
+        "has_session": true
+      },
+      {
+        "mention": "goulding",
+        "size": 7,
+        "y_net": 7.0,
+        "y_changed": 7,
+        "has_session": true
+      },
+      {
+        "mention": "kilfoyle",
+        "size": 7,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "jinestra odesa",
+        "size": 5,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "osc",
+        "size": 30,
+        "y_net": 4.0,
+        "y_changed": 4,
+        "has_session": true
+      }
+    ],
+    "size_descending": [
+      {
+        "mention": "x",
+        "size": 557,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "\u2192",
+        "size": 184,
+        "y_net": 2.0,
+        "y_changed": 8,
+        "has_session": true
+      },
+      {
+        "mention": "likud",
+        "size": 161,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "1997",
+        "size": 144,
+        "y_net": 6.0,
+        "y_changed": 6,
+        "has_session": true
+      },
+      {
+        "mention": "abc",
+        "size": 139,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "indonesia",
+        "size": 131,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "2013",
+        "size": 125,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "germany",
+        "size": 123,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "q2",
+        "size": 96,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "democratic",
+        "size": 91,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "india",
+        "size": 89,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "alliance of independent social democrats",
+        "size": 87,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "republican",
+        "size": 86,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "spain",
+        "size": 83,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "london",
+        "size": 83,
+        "y_net": -5.0,
+        "y_changed": 7,
+        "has_session": true
+      },
+      {
+        "mention": "2000",
+        "size": 82,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "aut",
+        "size": 82,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "2002",
+        "size": 79,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "ulster unionist party",
+        "size": 77,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "oka",
+        "size": 75,
+        "y_net": 2.0,
+        "y_changed": 2,
+        "has_session": true
+      },
+      {
+        "mention": "2006",
+        "size": 72,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "nj",
+        "size": 71,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "1998",
+        "size": 69,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      },
+      {
+        "mention": "fir0002",
+        "size": 69,
+        "y_net": 0.0,
+        "y_changed": 0,
+        "has_session": false
+      },
+      {
+        "mention": "1999",
+        "size": 66,
+        "y_net": 1.0,
+        "y_changed": 1,
+        "has_session": true
+      }
+    ],
+    "oracle": [
+      {
+        "mention": "walgett",
+        "size": 43,
+        "y_net": 34.0,
+        "y_changed": 34,
+        "has_session": true
+      },
+      {
+        "mention": "west point",
+        "size": 32,
+        "y_net": 32.0,
+        "y_changed": 32,
+        "has_session": true
+      },
+      {
+        "mention": "north down",
+        "size": 22,
+        "y_net": 19.0,
+        "y_changed": 19,
+        "has_session": true
+      },
+      {
+        "mention": "sep",
+        "size": 36,
+        "y_net": 17.0,
+        "y_changed": 17,
+        "has_session": true
+      },
+      {
+        "mention": "santiago sul",
+        "size": 18,
+        "y_net": 17.0,
+        "y_changed": 17,
+        "has_session": true
+      },
+      {
+        "mention": "belfast west",
+        "size": 17,
+        "y_net": 16.0,
+        "y_changed": 16,
+        "has_session": true
+      },
+      {
+        "mention": "catholicism",
+        "size": 16,
+        "y_net": 16.0,
+        "y_changed": 16,
+        "has_session": true
+      },
+      {
+        "mention": "1991",
+        "size": 47,
+        "y_net": 15.0,
+        "y_changed": 21,
+        "has_session": true
+      },
+      {
+        "mention": "robertson",
+        "size": 16,
+        "y_net": 15.0,
+        "y_changed": 15,
+        "has_session": true
+      },
+      {
+        "mention": "usma-west point thc",
+        "size": 27,
+        "y_net": 14.0,
+        "y_changed": 14,
+        "has_session": true
+      },
+      {
+        "mention": "santiago norte",
+        "size": 14,
+        "y_net": 14.0,
+        "y_changed": 14,
+        "has_session": true
+      },
+      {
+        "mention": "janata dal",
+        "size": 41,
+        "y_net": 14.0,
+        "y_changed": 14,
+        "has_session": true
+      },
+      {
+        "mention": "south australia",
+        "size": 20,
+        "y_net": 14.0,
+        "y_changed": 18,
+        "has_session": true
+      },
+      {
+        "mention": "ariane 5 eca",
+        "size": 12,
+        "y_net": 12.0,
+        "y_changed": 12,
+        "has_session": true
+      },
+      {
+        "mention": "omori",
+        "size": 12,
+        "y_net": 12.0,
+        "y_changed": 12,
+        "has_session": true
+      },
+      {
+        "mention": "bsb",
+        "size": 14,
+        "y_net": 11.0,
+        "y_changed": 11,
+        "has_session": true
+      },
+      {
+        "mention": "cha",
+        "size": 18,
+        "y_net": 10.0,
+        "y_changed": 10,
+        "has_session": true
+      },
+      {
+        "mention": "defense",
+        "size": 21,
+        "y_net": 10.0,
+        "y_changed": 10,
+        "has_session": true
+      },
+      {
+        "mention": "gdp",
+        "size": 49,
+        "y_net": 10.0,
+        "y_changed": 10,
+        "has_session": true
+      },
+      {
+        "mention": "the saga of tanya the evil",
+        "size": 10,
+        "y_net": 10.0,
+        "y_changed": 10,
+        "has_session": true
+      },
+      {
+        "mention": "western australia australian rules football",
+        "size": 10,
+        "y_net": 10.0,
+        "y_changed": 10,
+        "has_session": true
+      },
+      {
+        "mention": "vel 1",
+        "size": 10,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "vel 2",
+        "size": 10,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "connacht",
+        "size": 11,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      },
+      {
+        "mention": "twigg",
+        "size": 9,
+        "y_net": 9.0,
+        "y_changed": 9,
+        "has_session": true
+      }
+    ]
+  },
+  "subsampling": {
+    "1": {
+      "mean_diff": 0.0,
+      "sd_diff": 0.0,
+      "better": 0,
+      "worse": 0,
+      "tied": 500,
+      "static_mean": 0.076,
+      "adaptive_mean": 0.076
+    },
+    "2": {
+      "mean_diff": 13.756,
+      "sd_diff": 8.501824865998135,
+      "better": 362,
+      "worse": 0,
+      "tied": 138,
+      "static_mean": 1.52,
+      "adaptive_mean": 15.276
+    },
+    "3": {
+      "mean_diff": 7.696,
+      "sd_diff": 9.363489406612018,
+      "better": 203,
+      "worse": 1,
+      "tied": 296,
+      "static_mean": 7.618,
+      "adaptive_mean": 15.314
+    },
+    "5": {
+      "mean_diff": -0.836,
+      "sd_diff": 3.3219232906100333,
+      "better": 13,
+      "worse": 45,
+      "tied": 442,
+      "static_mean": 17.226,
+      "adaptive_mean": 16.39
+    },
+    "10": {
+      "mean_diff": -5.79,
+      "sd_diff": 8.12933405293992,
+      "better": 84,
+      "worse": 343,
+      "tied": 73,
+      "static_mean": 37.942,
+      "adaptive_mean": 32.152
+    },
+    "25": {
+      "mean_diff": -3.168,
+      "sd_diff": 8.745555756553266,
+      "better": 177,
+      "worse": 309,
+      "tied": 14,
+      "static_mean": 104.338,
+      "adaptive_mean": 101.17
+    }
+  },
+  "subsamples": 500,
+  "subsample_fraction": 0.8
+}

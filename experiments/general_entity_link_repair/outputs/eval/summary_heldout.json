@@ -1,0 +1,702 @@
+{
+  "aida": {
+    "boundary_oracle_seed": {
+      "efficiency": {
+        "cached_input_tokens": 6882,
+        "cost_usd": 0.4459,
+        "errors": 0,
+        "input_tokens": 30050,
+        "mean_cost_usd": 0.0892,
+        "mean_latency_s": 10.1,
+        "mean_tool_calls": 0.6,
+        "models": {
+          "gpt-6-astra": 5
+        },
+        "output_tokens": 2988,
+        "reasoning_tokens": 208,
+        "runs": 5,
+        "tool_calls": 3
+      },
+      "pooled_within_dataset": {
+        "blanket": {
+          "broken": 6,
+          "deferred": 0,
+          "fixed": 8,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 9,
+          "micro_f1": 0.6399999999999999,
+          "micro_precision": 0.47058823529411764,
+          "micro_recall": 1.0,
+          "net": 2,
+          "tn": 0,
+          "tp": 8,
+          "wrong_to_wrong": 3
+        },
+        "context_filter": {
+          "broken": 1,
+          "deferred": 0,
+          "fixed": 8,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 2,
+          "micro_f1": 0.888888888888889,
+          "micro_precision": 0.8,
+          "micro_recall": 1.0,
+          "net": 7,
+          "tn": 7,
+          "tp": 8,
+          "wrong_to_wrong": 1
+        },
+        "llm_judge": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 8,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 1,
+          "micro_f1": 0.9411764705882353,
+          "micro_precision": 0.8888888888888888,
+          "micro_recall": 1.0,
+          "net": 8,
+          "tn": 8,
+          "tp": 8,
+          "wrong_to_wrong": 1
+        }
+      },
+      "seeds": 5
+    },
+    "linking_b1": {
+      "accuracy_defer_as_wrong": 0.675,
+      "answered": 39,
+      "b2a_relink_by_b1": {
+        "broken": 4,
+        "final_accuracy": 0.7,
+        "fixed": 3,
+        "net": -1
+      },
+      "candidate_retrieval_coverage_linked": 0.9375,
+      "categories": {
+        "correct": 27,
+        "defer": 1,
+        "linked_for_nil": 5,
+        "wrong_entity": 7
+      },
+      "confidence_vs_correct": {
+        "high": {
+          "false": 11,
+          "true": 27
+        },
+        "medium": {
+          "false": 2
+        }
+      },
+      "efficiency": {
+        "cached_input_tokens": 122320,
+        "cost_usd": 1.486,
+        "errors": 0,
+        "input_tokens": 210224,
+        "mean_cost_usd": 0.0372,
+        "mean_latency_s": 8.1,
+        "mean_tool_calls": 1.57,
+        "models": {
+          "gpt-6-astra": 40
+        },
+        "output_tokens": 5298,
+        "reasoning_tokens": 319,
+        "runs": 40,
+        "tool_calls": 63
+      },
+      "gold_linked_accuracy": 0.7812,
+      "gold_linked_n": 32,
+      "gold_nil_accuracy": 0.25,
+      "gold_nil_n": 8,
+      "initial_linker_accuracy": 0.725,
+      "n": 40,
+      "precision_answered": 0.6923,
+      "semtab_f1": 0.6835
+    },
+    "repair_b2": {
+      "agent_seed_boundaries": {
+        "pooled_within_dataset": {
+          "agent_repair_boundary": {
+            "broken": 4,
+            "deferred": 0,
+            "fixed": 6,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 6,
+            "micro_f1": 0.6666666666666666,
+            "micro_precision": 0.5,
+            "micro_recall": 1.0,
+            "net": 2,
+            "tn": 43,
+            "tp": 6,
+            "wrong_to_wrong": 2
+          },
+          "blanket": {
+            "broken": 32,
+            "deferred": 0,
+            "fixed": 6,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 49,
+            "micro_f1": 0.19672131147540983,
+            "micro_precision": 0.10909090909090909,
+            "micro_recall": 1.0,
+            "net": -26,
+            "tn": 0,
+            "tp": 6,
+            "wrong_to_wrong": 17
+          },
+          "context_filter": {
+            "broken": 11,
+            "deferred": 0,
+            "fixed": 6,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 13,
+            "micro_f1": 0.4799999999999999,
+            "micro_precision": 0.3157894736842105,
+            "micro_recall": 1.0,
+            "net": -5,
+            "tn": 36,
+            "tp": 6,
+            "wrong_to_wrong": 2
+          }
+        },
+        "seeds": 10
+      },
+      "summary": {
+        "all": {
+          "accuracy_after": 0.7805,
+          "accuracy_before": 0.6951,
+          "applied": 10,
+          "broken": 6,
+          "changed": 22,
+          "correct_after": 64,
+          "correct_before": 57,
+          "cost_per_net_repair_usd": 0.1112,
+          "cost_usd": 0.7783,
+          "deferred_occurrences": 0,
+          "fixed": 13,
+          "harmful_change_rate": 0.2727,
+          "net": 7,
+          "occurrences": 82,
+          "populations": 9,
+          "proposals": 10
+        },
+        "challenge": {
+          "accuracy_after": 0.7736,
+          "accuracy_before": 0.5472,
+          "applied": 9,
+          "broken": 1,
+          "changed": 17,
+          "correct_after": 41,
+          "correct_before": 29,
+          "cost_per_net_repair_usd": 0.0477,
+          "cost_usd": 0.572,
+          "deferred_occurrences": 0,
+          "fixed": 13,
+          "harmful_change_rate": 0.0588,
+          "net": 12,
+          "occurrences": 53,
+          "populations": 6,
+          "proposals": 9
+        },
+        "efficiency": {
+          "cached_input_tokens": 54797,
+          "cost_usd": 0.7783,
+          "errors": 0,
+          "input_tokens": 91857,
+          "mean_cost_usd": 0.0865,
+          "mean_latency_s": 16.4,
+          "mean_tool_calls": 3.22,
+          "models": {
+            "gpt-6-astra": 9
+          },
+          "output_tokens": 5205,
+          "reasoning_tokens": 227,
+          "runs": 9,
+          "tool_calls": 29
+        },
+        "random": {
+          "accuracy_after": 0.7931,
+          "accuracy_before": 0.9655,
+          "applied": 1,
+          "broken": 5,
+          "changed": 5,
+          "correct_after": 23,
+          "correct_before": 28,
+          "cost_per_net_repair_usd": null,
+          "cost_usd": 0.2063,
+          "deferred_occurrences": 0,
+          "fixed": 0,
+          "harmful_change_rate": 1.0,
+          "net": -5,
+          "occurrences": 29,
+          "populations": 3,
+          "proposals": 1
+        }
+      }
+    }
+  },
+  "biodivtab": {
+    "boundary_oracle_seed": {
+      "efficiency": {
+        "cached_input_tokens": 27741,
+        "cost_usd": 0.8545,
+        "errors": 0,
+        "input_tokens": 60722,
+        "mean_cost_usd": 0.2136,
+        "mean_latency_s": 22.6,
+        "mean_tool_calls": 1.0,
+        "models": {
+          "gpt-6-astra": 4
+        },
+        "output_tokens": 8290,
+        "reasoning_tokens": 233,
+        "runs": 4,
+        "tool_calls": 4
+      },
+      "pooled_within_dataset": {
+        "blanket": {
+          "broken": 24,
+          "deferred": 0,
+          "fixed": 46,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 52,
+          "micro_f1": 0.6388888888888888,
+          "micro_precision": 0.46938775510204084,
+          "micro_recall": 1.0,
+          "net": 22,
+          "tn": 0,
+          "tp": 46,
+          "wrong_to_wrong": 28
+        },
+        "context_filter": {
+          "broken": 6,
+          "deferred": 0,
+          "fixed": 46,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 34,
+          "micro_f1": 0.7301587301587301,
+          "micro_precision": 0.575,
+          "micro_recall": 1.0,
+          "net": 40,
+          "tn": 18,
+          "tp": 46,
+          "wrong_to_wrong": 28
+        },
+        "llm_judge": {
+          "broken": 6,
+          "deferred": 0,
+          "fixed": 45,
+          "fn_incorrect_exclusions": 1,
+          "fp_incorrect_inclusions": 6,
+          "micro_f1": 0.9278350515463919,
+          "micro_precision": 0.8823529411764706,
+          "micro_recall": 0.9782608695652174,
+          "net": 39,
+          "tn": 46,
+          "tp": 45,
+          "wrong_to_wrong": 0
+        }
+      },
+      "seeds": 4
+    },
+    "linking_b1": {
+      "accuracy_defer_as_wrong": 0.55,
+      "answered": 38,
+      "b2a_relink_by_b1": {
+        "broken": 1,
+        "final_accuracy": 0.55,
+        "fixed": 4,
+        "net": 3
+      },
+      "candidate_retrieval_coverage_linked": 0.7,
+      "categories": {
+        "correct": 22,
+        "defer": 2,
+        "nil_for_linked": 7,
+        "wrong_entity": 9
+      },
+      "confidence_vs_correct": {
+        "high": {
+          "false": 18,
+          "true": 22
+        }
+      },
+      "efficiency": {
+        "cached_input_tokens": 104298,
+        "cost_usd": 1.5216,
+        "errors": 0,
+        "input_tokens": 195565,
+        "mean_cost_usd": 0.038,
+        "mean_latency_s": 7.3,
+        "mean_tool_calls": 1.35,
+        "models": {
+          "gpt-6-astra": 40
+        },
+        "output_tokens": 5530,
+        "reasoning_tokens": 516,
+        "runs": 40,
+        "tool_calls": 54
+      },
+      "gold_linked_accuracy": 0.55,
+      "gold_linked_n": 40,
+      "gold_nil_accuracy": null,
+      "gold_nil_n": 0,
+      "initial_linker_accuracy": 0.475,
+      "n": 40,
+      "precision_answered": 0.5789,
+      "semtab_f1": 0.5641
+    },
+    "repair_b2": {
+      "agent_seed_boundaries": {
+        "pooled_within_dataset": {
+          "agent_repair_boundary": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 17,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 27,
+            "micro_f1": 0.5573770491803279,
+            "micro_precision": 0.38636363636363635,
+            "micro_recall": 1.0,
+            "net": 17,
+            "tn": 18,
+            "tp": 17,
+            "wrong_to_wrong": 27
+          },
+          "blanket": {
+            "broken": 18,
+            "deferred": 0,
+            "fixed": 17,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 45,
+            "micro_f1": 0.430379746835443,
+            "micro_precision": 0.27419354838709675,
+            "micro_recall": 1.0,
+            "net": -1,
+            "tn": 0,
+            "tp": 17,
+            "wrong_to_wrong": 27
+          },
+          "context_filter": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 17,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 27,
+            "micro_f1": 0.5573770491803279,
+            "micro_precision": 0.38636363636363635,
+            "micro_recall": 1.0,
+            "net": 17,
+            "tn": 18,
+            "tp": 17,
+            "wrong_to_wrong": 27
+          }
+        },
+        "seeds": 3
+      },
+      "summary": {
+        "all": {
+          "accuracy_after": 0.3805,
+          "accuracy_before": 0.2124,
+          "applied": 3,
+          "broken": 0,
+          "changed": 47,
+          "correct_after": 43,
+          "correct_before": 24,
+          "cost_per_net_repair_usd": 0.0407,
+          "cost_usd": 0.7738,
+          "deferred_occurrences": 0,
+          "fixed": 19,
+          "harmful_change_rate": 0.0,
+          "net": 19,
+          "occurrences": 113,
+          "populations": 6,
+          "proposals": 3
+        },
+        "challenge": {
+          "accuracy_after": 0.3725,
+          "accuracy_before": 0.2353,
+          "applied": 2,
+          "broken": 0,
+          "changed": 42,
+          "correct_after": 38,
+          "correct_before": 24,
+          "cost_per_net_repair_usd": 0.0464,
+          "cost_usd": 0.6492,
+          "deferred_occurrences": 0,
+          "fixed": 14,
+          "harmful_change_rate": 0.0,
+          "net": 14,
+          "occurrences": 102,
+          "populations": 4,
+          "proposals": 2
+        },
+        "efficiency": {
+          "cached_input_tokens": 54009,
+          "cost_usd": 0.7738,
+          "errors": 0,
+          "input_tokens": 91995,
+          "mean_cost_usd": 0.129,
+          "mean_latency_s": 14.3,
+          "mean_tool_calls": 2.0,
+          "models": {
+            "gpt-6-astra": 6
+          },
+          "output_tokens": 4899,
+          "reasoning_tokens": 85,
+          "runs": 6,
+          "tool_calls": 12
+        },
+        "random": {
+          "accuracy_after": 0.4545,
+          "accuracy_before": 0.0,
+          "applied": 1,
+          "broken": 0,
+          "changed": 5,
+          "correct_after": 5,
+          "correct_before": 0,
+          "cost_per_net_repair_usd": 0.0249,
+          "cost_usd": 0.1246,
+          "deferred_occurrences": 0,
+          "fixed": 5,
+          "harmful_change_rate": 0.0,
+          "net": 5,
+          "occurrences": 11,
+          "populations": 2,
+          "proposals": 1
+        }
+      }
+    }
+  },
+  "toughtables": {
+    "boundary_oracle_seed": {
+      "efficiency": {
+        "cached_input_tokens": 19678,
+        "cost_usd": 0.7259,
+        "errors": 0,
+        "input_tokens": 45433,
+        "mean_cost_usd": 0.121,
+        "mean_latency_s": 14.0,
+        "mean_tool_calls": 1.33,
+        "models": {
+          "gpt-6-astra": 6
+        },
+        "output_tokens": 7685,
+        "reasoning_tokens": 173,
+        "runs": 6,
+        "tool_calls": 8
+      },
+      "pooled_within_dataset": {
+        "blanket": {
+          "broken": 7,
+          "deferred": 0,
+          "fixed": 52,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 56,
+          "micro_f1": 0.65,
+          "micro_precision": 0.48148148148148145,
+          "micro_recall": 1.0,
+          "net": 45,
+          "tn": 0,
+          "tp": 52,
+          "wrong_to_wrong": 49
+        },
+        "context_filter": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 11,
+          "fn_incorrect_exclusions": 41,
+          "fp_incorrect_inclusions": 8,
+          "micro_f1": 0.30985915492957744,
+          "micro_precision": 0.5789473684210527,
+          "micro_recall": 0.21153846153846154,
+          "net": 11,
+          "tn": 48,
+          "tp": 11,
+          "wrong_to_wrong": 8
+        },
+        "llm_judge": {
+          "broken": 0,
+          "deferred": 0,
+          "fixed": 52,
+          "fn_incorrect_exclusions": 0,
+          "fp_incorrect_inclusions": 0,
+          "micro_f1": 1.0,
+          "micro_precision": 1.0,
+          "micro_recall": 1.0,
+          "net": 52,
+          "tn": 56,
+          "tp": 52,
+          "wrong_to_wrong": 0
+        }
+      },
+      "seeds": 6
+    },
+    "linking_b1": {
+      "accuracy_defer_as_wrong": 0.975,
+      "answered": 39,
+      "b2a_relink_by_b1": {
+        "broken": 0,
+        "final_accuracy": 1.0,
+        "fixed": 18,
+        "net": 18
+      },
+      "candidate_retrieval_coverage_linked": 1.0,
+      "categories": {
+        "correct": 39,
+        "defer": 1
+      },
+      "confidence_vs_correct": {
+        "high": {
+          "false": 1,
+          "true": 39
+        }
+      },
+      "efficiency": {
+        "cached_input_tokens": 56397,
+        "cost_usd": 1.2009,
+        "errors": 0,
+        "input_tokens": 126943,
+        "mean_cost_usd": 0.03,
+        "mean_latency_s": 7.5,
+        "mean_tool_calls": 1.55,
+        "models": {
+          "gpt-6-astra": 40
+        },
+        "output_tokens": 5253,
+        "reasoning_tokens": 264,
+        "runs": 40,
+        "tool_calls": 62
+      },
+      "gold_linked_accuracy": 1.0,
+      "gold_linked_n": 39,
+      "gold_nil_accuracy": 0.0,
+      "gold_nil_n": 1,
+      "initial_linker_accuracy": 0.55,
+      "n": 40,
+      "precision_answered": 1.0,
+      "semtab_f1": 0.9873
+    },
+    "repair_b2": {
+      "agent_seed_boundaries": {
+        "pooled_within_dataset": {
+          "agent_repair_boundary": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 107,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 10,
+            "micro_f1": 0.9553571428571429,
+            "micro_precision": 0.9145299145299145,
+            "micro_recall": 1.0,
+            "net": 107,
+            "tn": 158,
+            "tp": 107,
+            "wrong_to_wrong": 10
+          },
+          "blanket": {
+            "broken": 7,
+            "deferred": 0,
+            "fixed": 107,
+            "fn_incorrect_exclusions": 0,
+            "fp_incorrect_inclusions": 168,
+            "micro_f1": 0.5602094240837696,
+            "micro_precision": 0.3890909090909091,
+            "micro_recall": 1.0,
+            "net": 100,
+            "tn": 0,
+            "tp": 107,
+            "wrong_to_wrong": 161
+          },
+          "context_filter": {
+            "broken": 0,
+            "deferred": 0,
+            "fixed": 15,
+            "fn_incorrect_exclusions": 92,
+            "fp_incorrect_inclusions": 31,
+            "micro_f1": 0.196078431372549,
+            "micro_precision": 0.32608695652173914,
+            "micro_recall": 0.14018691588785046,
+            "net": 15,
+            "tn": 137,
+            "tp": 15,
+            "wrong_to_wrong": 31
+          }
+        },
+        "seeds": 16
+      },
+      "summary": {
+        "all": {
+          "accuracy_after": 0.9214,
+          "accuracy_before": 0.05,
+          "applied": 16,
+          "broken": 0,
+          "changed": 133,
+          "correct_after": 129,
+          "correct_before": 7,
+          "cost_per_net_repair_usd": 0.0074,
+          "cost_usd": 0.9075,
+          "deferred_occurrences": 0,
+          "fixed": 122,
+          "harmful_change_rate": 0.0,
+          "net": 122,
+          "occurrences": 140,
+          "populations": 9,
+          "proposals": 16
+        },
+        "challenge": {
+          "accuracy_after": 1.0,
+          "accuracy_before": 0.0614,
+          "applied": 13,
+          "broken": 0,
+          "changed": 107,
+          "correct_after": 114,
+          "correct_before": 7,
+          "cost_per_net_repair_usd": 0.0066,
+          "cost_usd": 0.7105,
+          "deferred_occurrences": 0,
+          "fixed": 107,
+          "harmful_change_rate": 0.0,
+          "net": 107,
+          "occurrences": 114,
+          "populations": 6,
+          "proposals": 13
+        },
+        "efficiency": {
+          "cached_input_tokens": 72516,
+          "cost_usd": 0.9075,
+          "errors": 0,
+          "input_tokens": 114078,
+          "mean_cost_usd": 0.1008,
+          "mean_latency_s": 19.5,
+          "mean_tool_calls": 4.56,
+          "models": {
+            "gpt-6-astra": 9
+          },
+          "output_tokens": 6309,
+          "reasoning_tokens": 251,
+          "runs": 9,
+          "tool_calls": 41
+        },
+        "random": {
+          "accuracy_after": 0.5769,
+          "accuracy_before": 0.0,
+          "applied": 3,
+          "broken": 0,
+          "changed": 26,
+          "correct_after": 15,
+          "correct_before": 0,
+          "cost_per_net_repair_usd": 0.0131,
+          "cost_usd": 0.1969,
+          "deferred_occurrences": 0,
+          "fixed": 15,
+          "harmful_change_rate": 0.0,
+          "net": 15,
+          "occurrences": 26,
+          "populations": 3,
+          "proposals": 3
+        }
+      }
+    }
+  }
+}

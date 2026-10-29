@@ -1,0 +1,55 @@
+{
+ "policy_id": "inferred-p06",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "The Croatia national-team target is inconsistent with its visible role as the country of origin of Varteks Varazdin in a club fixture. It does not support a convention that all soccer country names denote national teams.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Parenthesized countries immediately following club names in international club results"
+ ],
+ "exceptions": [
+  "A country name that is itself a match competitor can denote a national team.",
+  "The Switzerland occurrence may be a similar error, but its target span is absent from the supplied excerpt."
+ ],
+ "conflict_resolution": "Distinguish club-origin labels from opponents. Treat Croatia as a suspect reference; retrieve the full Switzerland occurrence before judging it.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:44:86",
+   "mention": "croatia",
+   "context": "In Luxembourg : US Luxembourg ( Luxembourg ) 0 Varteks Varazdin ( [[Croatia]] ) 3 ( 0-0 ) Scorers : Drazen Beser ( 63rd ) , Miljenko Mumler ( penalty , 78th ) , Jamir Cvetko ( 87th ) Attendance : 800 Varteks Varazdin win 5-1 on aggregate .",
+   "target": "Q134479",
+   "target_label": "Croatia men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

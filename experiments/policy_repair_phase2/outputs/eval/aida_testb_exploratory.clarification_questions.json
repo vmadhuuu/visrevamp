@@ -1,0 +1,163 @@
+[
+ {
+  "population": "pakistan",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1168:0",
+   "aida:1168:5",
+   "aida:1168:7",
+   "aida:1168:72",
+   "aida:1177:26",
+   "aida:1182:33",
+   "aida:1229:0",
+   "aida:1229:4",
+   "aida:1229:6"
+  ],
+  "interpretations": [
+   "Resolve the contextual referent: link all nine cricket-participant mentions to Pakistan national cricket team (Q182538).",
+   "Preserve the named geopolitical entity for country-name metonymy: link these bare Pakistan mentions to Pakistan (Q843), including those described as teams."
+  ],
+  "material": true,
+  "provisional_action": "Defer all affected mentions and leave their current links unchanged pending clarification. The football-team link must ultimately be replaced under either interpretation.",
+  "question": "Should bare country names used as national cricket participants link to the contextual national team or retain the country entity under a country-name metonymy convention?",
+  "n_affected": 9,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "washington",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1186:36"
+  ],
+  "interpretations": [
+   "Treat fixture entries as team identifiers and retain Washington Capitals (Q204627).",
+   "Treat the LOC-tagged home designation as a place mention and link Washington, D.C. (Q61)."
+  ],
+  "material": true,
+  "provisional_action": "Defer; leave the current link unchanged pending the fixture-annotation convention.",
+  "question": "In sports fixtures of the form 'X AT WASHINGTON', should the home-side geographic name link to the team or to the place?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "washington",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1189:7"
+  ],
+  "interpretations": [
+   "Use the continuing franchise, Washington Wizards (Q169165), which includes Washington Bullets as an alias.",
+   "Use the historically bounded Washington Bullets item (Q6018719), dated 1974–1997."
+  ],
+  "material": true,
+  "provisional_action": "Defer despite the demonstrably wrong hockey link; select the replacement after the historical-entity convention is clarified.",
+  "question": "Should a 1996 Washington NBA mention link to the continuing franchise or to the historical Washington Bullets item?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 1,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "washington",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1253:21"
+  ],
+  "interpretations": [
+   "Retain Washington, D.C. (Q61) under a surface-place convention.",
+   "Link the United States or its federal government under an intended-referent convention."
+  ],
+  "material": true,
+  "provisional_action": "Defer; retain the existing city link until the metonymy convention is specified.",
+  "question": "Should metonymic 'Washington' in diplomatic reporting link to the named city or to the political actor whose interests are meant?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "st louis",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1190:31",
+   "aida:1190:34"
+  ],
+  "interpretations": [
+   "Use Q5870467 (St. Louis Rams), matching the team's location and identity in the 1996 source.",
+   "Use Q337377 (Los Angeles Rams), representing the continuing franchise across relocations."
+  ],
+  "material": true,
+  "provisional_action": "Defer both occurrences, leaving their existing links unchanged until the historical-team versus continuing-franchise policy is specified.",
+  "question": "Should references to the Rams during their St. Louis years link to the historical St. Louis team item or the continuing franchise item?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 2,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "england",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1173:35",
+   "aida:1173:43",
+   "aida:1173:51",
+   "aida:1173:53",
+   "aida:1173:59"
+  ],
+  "interpretations": [
+   "Country-of-representation annotation: link these attributive and parenthetical labels to England, Q21.",
+   "Representative-team annotation: retain England’s men’s national rugby union team, Q378628."
+  ],
+  "material": true,
+  "provisional_action": "Defer; preserve the existing Q378628 links.",
+  "question": "Should country names used as rugby players’ international affiliations denote the country represented or the national team?",
+  "n_affected": 5,
+  "A_wrong_on_affected": 5,
+  "C_differs_from_A_on_affected": 4,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "england",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1171:4"
+  ],
+  "interpretations": [
+   "Literal country-component annotation: retain Q21.",
+   "Contextual team annotation: relink to Q204238, England’s national under-21 association football team."
+  ],
+  "material": true,
+  "provisional_action": "Defer; preserve the existing Q21 link.",
+  "question": "When only England is annotated inside 'England under-21 striker', should the link follow the literal country span or the full contextual team affiliation?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "zairean",
+  "category": "historical(exploratory)",
+  "affected_occurrence_ids": [
+   "aida:1241:11",
+   "aida:1241:19",
+   "aida:1241:27",
+   "aida:1241:31",
+   "aida:1241:33"
+  ],
+  "interpretations": [
+   "Country continuity: retain Q974 (Democratic Republic of the Congo), treating 'Zairean' as an adjective for the same continuing country under its former name.",
+   "Historical specificity: relink to Q6500954 (Zaire), matching the political entity and name in use at the report's 1996 date."
+  ],
+  "material": true,
+  "provisional_action": "Defer all five occurrences and leave their Q974 links unchanged until the historical-entity convention is specified.",
+  "question": "Should national adjectives referring to Zaire during 1971–1997 link to the continuing country or to the historical Zaire entity?",
+  "n_affected": 5,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 5,
+  "diagnostic": "unnecessary"
+ }
+]

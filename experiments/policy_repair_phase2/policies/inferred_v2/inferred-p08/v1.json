@@ -1,0 +1,63 @@
+{
+ "policy_id": "inferred-p08",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "The national-team links for Croatia and Switzerland in club-country parentheses appear to be erroneous sports-context overlinking. In these sentences the competing entities are Varteks Varazdin and Sion, not the national teams.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "International club results formatted as 'Club (Country)'"
+ ],
+ "exceptions": [
+  "Country names that themselves occupy national-team competitor positions legitimately link to teams."
+ ],
+ "conflict_resolution": "Do not reproduce a blanket SOCCER-to-national-team mapping. Preserve the distinction between club affiliation and match participant, and flag these reference annotations for adjudication.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:44:86",
+   "mention": "croatia",
+   "context": "In Luxembourg : US Luxembourg ( Luxembourg ) 0 Varteks Varazdin ( [[Croatia]] ) 3 ( 0-0 ) Scorers : Drazen Beser ( 63rd ) , Miljenko Mumler ( penalty , 78th ) , Jamir Cvetko ( 87th ) Attendance : 800 Varteks Varazdin win 5-1 on aggregate .",
+   "target": "Q134479",
+   "target_label": "Croatia men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:44:46",
+   "mention": "switzerland",
+   "context": "…) , Goran Koprinovic ( 82nd ) , Pavlos Markou ( 84th ) Attendance : 5,000 AEK Larnaca win 5-1 on aggregate In Siauliai : Kareda Siauliai ( Lithuania ) 0 Sion ( [[Switzerland]] ) 0 Attendance : 5,000 Sion win 4-2 on agrregate .",
+   "target": "Q165141",
+   "target_label": "Switzerland men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

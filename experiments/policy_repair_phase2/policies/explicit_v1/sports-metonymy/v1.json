@@ -1,0 +1,125 @@
+{
+ "policy_id": "sports-metonymy",
+ "version": 1,
+ "category": "metonymy",
+ "statement": "In sports reporting, a place name (country, county, state or city) that names a competing side denotes that side's team: link the team item for the sport and level the context indicates (the national team in that sport, the county cricket club, the city's club in the league concerned).",
+ "target_relation": {
+  "from_kind": "place",
+  "to_kind": "sports team",
+  "relation": "place name used for the team representing it"
+ },
+ "applicable_context": [
+  "sports articles, results, standings, fixtures and scorecards",
+  "the mention is a side in a match (subject or object of beat/drew/lost/won, follows 'v' or 'against')",
+  "the mention is a row or entry in standings or score listings",
+  "the mention names a squad or side"
+ ],
+ "exceptions": [
+  "datelines such as 'SYDNEY 1996-08-22' denote the place",
+  "nationality designations of individual competitors, e.g. 'Name ( Country )' or 'Name of Country', denote the country",
+  "venues and locations ('in Sydney', 'at the stadium in Moscow') denote the place",
+  "non-sports news denotes the place"
+ ],
+ "conflict_resolution": "If the specific team item for that sport and level cannot be identified with the tools, keep the current link rather than relinking to a different or generic team.",
+ "unresolved_choices": [
+  "'Country <role>' modifiers such as 'Country captain X' or 'Country striker X': training evidence is split (26 team vs 13 country); prefer the team, with low confidence"
+ ],
+ "source": "explicit",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train",
+  "statistics": {
+   "populations": 136,
+   "occurrences": 3428,
+   "dateline_place": "340/341",
+   "parenthetical_place": "106/117 (sports)",
+   "score_team": "251/278 (sports)",
+   "match_team": "87/106 (sports)",
+   "affiliation_team": "26/39 (sports)",
+   "non_sports_place": "593/616"
+  },
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:803:7",
+   "mention": "pakistan",
+   "context": "Scores : [[Pakistan]] 225-5 innings closed ( Saeed Anwar 57 ) , England 226-5 in 46.4 overs ( M. Atherton 65 ) .",
+   "target": "Q182538",
+   "target_label": "Pakistan national cricket team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:680:7",
+   "mention": "cologne",
+   "context": "BONN 1996-08-28 Results of German first division soccer matches on Wednesday : Karlsruhe 4 St Pauli 0 Bayern Munich 4 Bayer Leverkusen 2 [[Cologne]] 0 Hansa Rostock 2 Fortuna Duesseldorf 0 1860 Munich 0 Arminia Bielefeld 1 Duisburg 1 Standings ( tabulated unde",
+   "target": "Q104770",
+   "target_label": "1. FC Köln",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:939:0",
+   "mention": "austria",
+   "context": "SOCCER - [[AUSTRIA]] BEAT SCOTLAND 4-0 IN EUROPEAN UNDER-21 MATCH .",
+   "target": "Q163534",
+   "target_label": "Austria men's national football team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:38:1",
+   "mention": "pakistan",
+   "context": "CRICKET - ENGLAND V [[PAKISTAN]] FINAL TEST SCOREBOARD .",
+   "target": "Q182538",
+   "target_label": "Pakistan national cricket team",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:146:1",
+   "mention": "new york",
+   "context": "[[NEW YORK]] 1996-08-23 Results of Major League Baseball games played on Thursday ( home team in CAPS ) : American League BOSTON 2 Oakland 1 Seattle 10 BALTIMORE 3 California 12 NEW YORK 3 Toronto 1 CHICAGO 0 ( in 6 1/2 ) Detroit 10 KANSAS CITY 3 Texas 11 MINN",
+   "target": "Q60",
+   "target_label": "New York City",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:640:14",
+   "mention": "germany",
+   "context": "2. Johan Capiot ( Belgium ) Collstrop 3. Sven Teutenberg ( [[Germany]] ) U.S. Postal 4. Erik Zabel ( Germany ) Telekom 5. Federico Colonna ( Italy ) Mapei 6. Jans Koerts ( Netherlands ) Palmans 7. Michel Zanoli ( Netherlands ) MX Onda 8 .Giuseppe Citterio ( It",
+   "target": "Q183",
+   "target_label": "Germany",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:239:9",
+   "mention": "ukraine",
+   "context": "COMMACK , New York 1996-08-24 Results from the Waldbaum Hamlet Cup tennis tournament on Saturday ( prefix number denotes seeding ) : Semifinals : Martin Damm ( Czech Republic ) beat Adrian Voinea ( Romania ) 5-7 7-5 7-5 5 - Andrei Medvedev ( [[Ukraine]] ) beat",
+   "target": "Q212",
+   "target_label": "Ukraine",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "approved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:22:04.519968+00:00",
+  "author": "experimenter (from AIDA train evidence only)",
+  "parent_version": null,
+  "note": ""
+ }
+}

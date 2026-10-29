@@ -1,0 +1,29 @@
+aidaclean full 11 141.0s
+aidaclean full 23 130.0s
+aidaclean full 37 136.9s
+aidaclean full 41 116.3s
+aidaclean full 53 114.8s
+aidaclean full 61 116.1s
+aidaclean full 67 113.3s
+aidaclean full 71 100.5s
+aidaclean full 79 107.3s
+aidaclean full 83 99.8s
+aidaclean llm 11 48.7s
+aidaclean llm 23 43.0s
+aidaclean llm 37 43.0s
+aidaclean llm 41 43.6s
+aidaclean llm 53 41.7s
+aidaclean llm 61 42.0s
+aidaclean llm 67 29.9s
+aidaclean llm 71 23.3s
+aidaclean llm 79 20.5s
+aidaclean llm 83 20.2s
+{
+ "aidaclean": {
+  "dev_mentions": 4229,
+  "dev_error_rate": 0.2769,
+  "dev_auc": 0.7812,
+  "test_auc_full (diagnostic only)": 0.7757,
+  "test_auc_llm (diagnostic only)": 0.7403
+ }
+}

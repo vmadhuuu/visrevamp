@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visrevamp/semantic-policy/v1",
+  "title": "Semantic annotation policy",
+  "description": "A reusable, versioned convention that can govern repairs across many mention populations and many target entities. Versions are immutable; edits create a new version with parent_version set.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["policy_id", "version", "category", "statement", "applicable_context", "exceptions", "conflict_resolution", "source", "approval_state", "provenance"],
+  "properties": {
+    "policy_id": {"type": "string", "pattern": "^[a-z0-9_.-]+$"},
+    "version": {"type": "integer", "minimum": 1},
+    "category": {"type": "string", "enum": ["historical_entity", "metonymy", "granularity", "compound_mention", "nil_convention", "reference_inconsistency", "other"]},
+    "statement": {"type": "string", "minLength": 10, "description": "Natural-language rule as given to an agent or a reviewer."},
+    "target_relation": {
+      "type": "object",
+      "description": "Semantic relation between the entity a naive linker picks and the entity the policy prescribes. Not tied to one QID.",
+      "additionalProperties": false,
+      "properties": {
+        "from_kind": {"type": "string"},
+        "to_kind": {"type": "string"},
+        "relation": {"type": "string"}
+      }
+    },
+    "applicable_context": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "exceptions": {"type": "array", "items": {"type": "string"}},
+    "conflict_resolution": {"type": "string"},
+    "unresolved_choices": {"type": "array", "items": {"type": "string"}, "description": "Sub-cases the evidence does not settle."},
+    "source": {"type": "string", "enum": ["inferred", "explicit", "example_derived", "reviewer_supplied"]},
+    "rule_type": {"type": "string", "enum": ["factual_linking_rule", "dataset_convention", "unresolved", "insufficient_reference"]},
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "derived_from_split": {"type": "string"},
+        "statistics": {"type": "object"},
+        "strength": {"type": "string", "enum": ["strong", "moderate", "weak", "none"]}
+      }
+    },
+    "supporting_examples": {"type": "array", "items": {"$ref": "#/$defs/example"}},
+    "contradicting_examples": {"type": "array", "items": {"$ref": "#/$defs/example"}},
+    "approval_state": {"type": "string", "enum": ["draft", "proposed", "approved", "rejected", "superseded", "unresolved"]},
+    "affected_occurrence_ids": {"type": "array", "items": {"type": "string"}},
+    "consequence_summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "populations_affected": {"type": "integer"},
+        "occurrences_changed": {"type": "integer"},
+        "fixed_vs_reference": {"type": "integer"},
+        "broken_vs_reference": {"type": "integer"},
+        "wrong_to_wrong": {"type": "integer"},
+        "computed_on": {"type": "string"}
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["created_at", "author"],
+      "properties": {
+        "created_at": {"type": "string"},
+        "author": {"type": "string"},
+        "parent_version": {"type": ["integer", "null"]},
+        "note": {"type": "string"}
+      }
+    }
+  },
+  "$defs": {
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["occ_id", "mention", "context", "target"],
+      "properties": {
+        "occ_id": {"type": "string"},
+        "mention": {"type": "string"},
+        "context": {"type": "string"},
+        "target": {"type": "string", "description": "QID or NIL"},
+        "target_label": {"type": ["string", "null"]},
+        "rejected_alternative": {"type": ["string", "null"]},
+        "split": {"type": "string"}
+      }
+    }
+  }
+}

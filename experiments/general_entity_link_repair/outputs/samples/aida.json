@@ -1,0 +1,244 @@
+{
+  "availability_restriction": {
+    "available_documents": 59,
+    "random_dev": {
+      "dropped": 3,
+      "kept": 2,
+      "replaced": 3
+    },
+    "random_heldout": {
+      "dropped": 16,
+      "kept": 24,
+      "replaced": 16
+    }
+  },
+  "dataset": "aida",
+  "populations_dev": [
+    {
+      "capped": false,
+      "dropped_unavailable": 2,
+      "full_size": 5,
+      "occ_ids": [
+        "aida:1082:1",
+        "aida:1082:5",
+        "aida:1117:35"
+      ],
+      "population_key": "portugal",
+      "stratum": "challenge"
+    }
+  ],
+  "populations_heldout": [
+    {
+      "capped": false,
+      "dropped_unavailable": 0,
+      "full_size": 11,
+      "occ_ids": [
+        "aida:1168:0",
+        "aida:1168:4",
+        "aida:1168:5",
+        "aida:1168:7",
+        "aida:1168:72",
+        "aida:1177:26",
+        "aida:1182:33",
+        "aida:1229:0",
+        "aida:1229:3",
+        "aida:1229:4",
+        "aida:1229:6"
+      ],
+      "population_key": "pakistan",
+      "stratum": "challenge"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 0,
+      "full_size": 7,
+      "occ_ids": [
+        "aida:1201:12",
+        "aida:1201:2",
+        "aida:1206:13",
+        "aida:1206:18",
+        "aida:1206:24",
+        "aida:1206:25",
+        "aida:1206:26"
+      ],
+      "population_key": "costa",
+      "stratum": "challenge"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 5,
+      "full_size": 14,
+      "occ_ids": [
+        "aida:1186:13",
+        "aida:1186:36",
+        "aida:1189:7",
+        "aida:1190:20",
+        "aida:1190:48",
+        "aida:1253:21",
+        "aida:1283:1",
+        "aida:1303:33",
+        "aida:1310:1"
+      ],
+      "population_key": "washington",
+      "stratum": "challenge"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 2,
+      "full_size": 7,
+      "occ_ids": [
+        "aida:1186:21",
+        "aida:1186:41",
+        "aida:1187:15",
+        "aida:1190:31",
+        "aida:1190:34"
+      ],
+      "population_key": "st louis",
+      "stratum": "challenge"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 1,
+      "full_size": 9,
+      "occ_ids": [
+        "aida:1220:5",
+        "aida:1221:6",
+        "aida:1264:13",
+        "aida:1264:29",
+        "aida:1264:31",
+        "aida:1264:38",
+        "aida:1264:57",
+        "aida:1325:7"
+      ],
+      "population_key": "jakarta",
+      "stratum": "challenge"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 8,
+      "full_size": 21,
+      "occ_ids": [
+        "aida:1164:10",
+        "aida:1164:15",
+        "aida:1164:19",
+        "aida:1171:4",
+        "aida:1173:35",
+        "aida:1173:43",
+        "aida:1173:51",
+        "aida:1173:53",
+        "aida:1173:59",
+        "aida:1210:13",
+        "aida:1211:11",
+        "aida:1211:7",
+        "aida:1225:4"
+      ],
+      "population_key": "england",
+      "stratum": "challenge"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 0,
+      "full_size": 5,
+      "occ_ids": [
+        "aida:1241:11",
+        "aida:1241:19",
+        "aida:1241:27",
+        "aida:1241:31",
+        "aida:1241:33"
+      ],
+      "population_key": "zairean",
+      "stratum": "random"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 0,
+      "full_size": 10,
+      "occ_ids": [
+        "aida:1224:5",
+        "aida:1271:0",
+        "aida:1271:11",
+        "aida:1271:16",
+        "aida:1271:22",
+        "aida:1271:36",
+        "aida:1271:53",
+        "aida:1271:58",
+        "aida:1271:6",
+        "aida:1271:69"
+      ],
+      "population_key": "lebanon",
+      "stratum": "random"
+    },
+    {
+      "capped": false,
+      "dropped_unavailable": 1,
+      "full_size": 15,
+      "occ_ids": [
+        "aida:1194:0",
+        "aida:1194:2",
+        "aida:1199:0",
+        "aida:1199:2",
+        "aida:1208:25",
+        "aida:1208:67",
+        "aida:1216:25",
+        "aida:1264:50",
+        "aida:1291:0",
+        "aida:1291:5",
+        "aida:1291:7",
+        "aida:1299:14",
+        "aida:1320:0",
+        "aida:1320:2"
+      ],
+      "population_key": "german",
+      "stratum": "random"
+    }
+  ],
+  "random_dev": [
+    "aida:1070:34",
+    "aida:1117:9",
+    "aida:1117:30",
+    "aida:1070:32",
+    "aida:1082:6"
+  ],
+  "random_heldout": [
+    "aida:1223:20",
+    "aida:1226:9",
+    "aida:1173:87",
+    "aida:1180:1",
+    "aida:1182:24",
+    "aida:1238:25",
+    "aida:1210:14",
+    "aida:1241:11",
+    "aida:1274:3",
+    "aida:1217:14",
+    "aida:1294:9",
+    "aida:1172:49",
+    "aida:1223:43",
+    "aida:1234:0",
+    "aida:1177:15",
+    "aida:1293:19",
+    "aida:1282:5",
+    "aida:1273:2",
+    "aida:1259:14",
+    "aida:1184:17",
+    "aida:1258:17",
+    "aida:1262:1",
+    "aida:1312:30",
+    "aida:1245:0",
+    "aida:1172:9",
+    "aida:1258:11",
+    "aida:1208:17",
+    "aida:1186:24",
+    "aida:1238:10",
+    "aida:1312:13",
+    "aida:1253:15",
+    "aida:1217:45",
+    "aida:1184:61",
+    "aida:1238:56",
+    "aida:1216:6",
+    "aida:1190:5",
+    "aida:1189:45",
+    "aida:1201:40",
+    "aida:1241:20",
+    "aida:1173:63"
+  ]
+}

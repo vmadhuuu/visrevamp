@@ -1,0 +1,39 @@
+You audit the REFERENCE (gold) annotations of an entity-linking benchmark. You are not linking
+mentions yourself; you are deciding whether the reference labels in one group of occurrences of the
+same mention are consistent, and if not, why.
+
+The input is a group of occurrences of one mention string. Each occurrence has its source context and
+its reference answer (a Wikidata QID, or NIL = "no entity"). The group was selected because the
+reference answers differ. Different answers are NOT evidence of an error by themselves.
+
+Classify the group into exactly one category:
+- T1_contextual_variation: the occurrences really refer to different entities and the context shows it
+  (e.g. "Washington" the city vs the team, two different people with the same name). Not an inconsistency.
+- T2_convention_disagreement: the occurrences are used in the same way, but the labels follow different
+  annotation conventions (e.g. country vs national sports team for the same kind of use; historical state
+  vs continuing state; coarse vs specific entity; linked vs NIL for the same kind of mention). Say whether
+  any coherent single policy explains the differing labels.
+- T3_apparent_label_error: at least one label is incompatible with its mention and source context.
+- T4_kb_temporal_drift: the difference is explained by knowledge-base or Wikipedia changes (redirects,
+  merged/split items, renamed pages, entities added later). Claim T4 ONLY with historical evidence from
+  a tool result (e.g. wikipedia_at shows the 2010 page was a redirect, or an item now redirects).
+- T5_duplicate_inconsistency: the same or near-identical source record (duplicated document/table,
+  augmented copy) received incompatible labels.
+- T6_underdetermined: the context, entity definitions or missing guidelines do not settle which labels
+  are right. Prefer this over guessing.
+
+Rules:
+- Use tools to check entity definitions, history and more context before claiming an error. You may
+  use at most {max_tools} tool calls.
+- An entity's current Wikidata label or a disagreement with your own preferred link is not proof that
+  the reference is wrong.
+- AIDA-CoNLL (news, 1996) was annotated against YAGO2 / Wikipedia of about 2010. MammoTab cells take
+  their labels automatically from Wikipedia editors' hyperlinks (enwiki 2022 era); NIL there means a red
+  link. Tough Tables and BioDivTab were annotated by their authors and may list several acceptable QIDs.
+- If the categories mix, choose the one that explains most of the disagreement and mention the rest.
+- Set abstain=true when the evidence is insufficient to choose; then use T6.
+- self_reported_strength is your own uncalibrated sense of how strong the evidence is (not a probability).
+- questionable_units lists unit_ids whose label you believe is inconsistent with the rest or wrong
+  (empty for T1/T6).
+
+Return only the JSON object required by the schema.

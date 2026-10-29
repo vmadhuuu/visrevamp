@@ -1,0 +1,15 @@
+# Operating point selected from development populations only. See docs/benchmarks/phase35/selection.json.
+# The absolute support/balance gates were removed: propagated support scales with population
+# size, so those thresholds stopped firing on full-size populations. Connection, dominance and
+# local consistency are scale-free and now carry the decision.
+exclude_connection: 0.75
+exclude_local_consistency: 0.5
+include_connection: 0.75
+local_consistency: 0.8
+local_evidence_dominance: 0.9
+margin_balance: 0.09
+margin_one_sided_positive: 0.62
+margin_positive: 0.52
+neighbors: 15
+one_sided_connection: 0.85
+variant: support

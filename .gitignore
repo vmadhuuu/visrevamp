@@ -1,0 +1,59 @@
+# ---- secrets -------------------------------------------------------------------------------
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.claude/settings.local.json
+
+# ---- environments, caches, build output --------------------------------------------------------
+.venv/
+.venv*/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.tsbuildinfo
+.DS_Store
+frontend/node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/
+frontend/vite.config.ts.timestamp-*.mjs
+backend/:memory:*
+
+# ---- databases ---------------------------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+
+# ---- datasets (large, external or licensed; rebuilt from manifests and scripts) ---------------
+backend/data/
+data/manifests/external/
+experiments/*/data/
+
+# ---- model files ------------------------------------------------------------------------------
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.safetensors
+*.onnx
+*.npy
+*.npz
+*.np
+*.lmdb
+*.pkl
+*.pickle
+# Exception: the frozen HarmonyGNN checkpoint (5 MB) behind the published numbers. The backend
+# loads it and checks its SHA-256 (boundary_graph/harmony/manifest.json); reproduce/ scores it.
+!backend/app/boundary_graph/harmony/harmony.pt
+!backend/app/boundary_graph/harmony/standardiser.pt
+!reproduce/artifacts/harmony.pt
+!reproduce/artifacts/standardiser.pt
+
+# ---- large regenerable outputs ----------------------------------------------------------------
+experiments/*/outputs/**/*.parquet
+sim/results/**/decision_log.jsonl

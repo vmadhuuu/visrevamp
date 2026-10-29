@@ -1,0 +1,93 @@
+{
+ "policy_id": "inferred-p19",
+ "version": 1,
+ "category": "nil_convention",
+ "statement": "The NIL annotations for geographic Florida and baseball St Louis are suspicious reference gaps. Neither supports a rule that headline locations, adjectival place names, mixed-case team names, or certain baseball clubs should be NIL.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "'Florida boy' in a nonsports headline",
+  "'St Louis' occupying a baseball score-line competitor position"
+ ],
+ "exceptions": [
+  "The original KB inventory and mapping records are not supplied, so the precise source of each NIL cannot be established.",
+  "Hina's historical coverage status is separately unresolved and should not automatically be treated as the same kind of defect."
+ ],
+ "conflict_resolution": "Flag these NILs for reference-coverage and mapping review. Do not induce formatting-based or entity-class-based NIL rules from them, and do not conflate clear textual identity with verified historical KB availability.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample v2 (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:480:0",
+   "mention": "florida",
+   "context": "[[Florida]] boy kills himself before starting new school .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:146:18",
+   "mention": "st louis",
+   "context": "…nd 1 Seattle 10 BALTIMORE 3 California 12 NEW YORK 3 Toronto 1 CHICAGO 0 ( in 6 1/2 ) Detroit 10 KANSAS CITY 3 Texas 11 MINNESOTA 2 National League COLORADO 10 [[St Louis]] 5 Cincinnati 3 ATLANTA 2 ( in 13 ) Pittsburgh 8 HOUSTON 6 LOS ANGELES 8 Philadelphia 5 Montreal 5 SAN FRANCISCO 4",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [
+  {
+   "occ_id": "aida:78:0",
+   "mention": "south african",
+   "context": "[[South African]] answers U.S. message in a bottle .",
+   "target": "Q258",
+   "target_label": "South Africa",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:52:23",
+   "mention": "atlanta",
+   "context": "…STON 6 Oakland 4 BALTIMORE 10 Seattle 5 Texas 10 CLEVELAND 8 ( in 10 ) Toronto 6 KANSAS CITY 2 National League CHICAGO 8 Florida 3 SAN FRANCISCO 12 New York 11 [[ATLANTA]] 4 Cincinnati 3 Pittsburgh 5 HOUSTON 2 COLORADO 10 St Louis 2 Philadelphia 6 LOS ANGELES 0 SAN DIEGO 7 Montreal 2",
+   "target": "Q461595",
+   "target_label": "Atlanta Braves",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:328:21",
+   "mention": "southampton",
+   "context": "…Forest 3 1 1 1 5 5 4 West Ham 3 1 1 1 3 4 4 Leicester 3 1 1 1 2 3 4 Newcastle 3 1 0 2 3 4 3 Middlesbrough 3 0 2 1 4 5 2 Derby 3 0 2 1 4 6 2 Leeds 2 0 1 1 3 5 1 [[Southampton]] 3 0 1 2 2 4 1 Blackburn 3 0 1 2 2 5 1 Coventry 3 0 1 2 1 6 1 Wimbledon 2 0 0 2 0 5 0 Division one Barnsley 3 Huddersfield 1 Standings : Bolton 3…",
+   "target": "Q18732",
+   "target_label": "Southampton F.C.",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:28:00.027082+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

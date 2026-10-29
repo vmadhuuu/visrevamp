@@ -1,0 +1,3669 @@
+{
+  "annotation_count": 84907,
+  "baseline": {
+    "accuracy": 0.7569693900385127,
+    "benefit_ceiling": 20635,
+    "correct": 64272,
+    "damage_ceiling": 64272,
+    "incorrect": 20635
+  },
+  "dataset": "mammotab25",
+  "gold_leaking_reference": "oracle ranking, cell-only scope; plotting-only and not deployable",
+  "nil_actions_by_policy_budget": [
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "adaptive",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 7.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 35,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 7.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 35,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 7.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 35,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 7.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 35,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 11.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 55,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 11.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 55,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 11.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 55,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 11.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 55,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 32.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 160,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 32.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 160,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 32.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 160,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 32.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 160,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 67.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 335,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 67.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 335,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 67.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 335,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 67.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 335,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 134.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 670,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 134.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 670,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 134.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 670,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 134.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "confidence",
+      "total_actions_nil": 670,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 1,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 2,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 2,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 2,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 2,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.6,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 3,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.6,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 3,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.6,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 3,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.6,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 3,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 6,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 6,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 6,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 6,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 4.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 21,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 4.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 21,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 4.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 21,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 4.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 21,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 7.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 37,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 7.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 37,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 7.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 37,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 7.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 37,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 15.8,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 79,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 15.8,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 79,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 15.8,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 79,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 15.8,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 79,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 33.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 165,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 33.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 165,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 33.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 165,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 33.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "random",
+      "total_actions_nil": 165,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 1.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 5
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 3.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 15
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 3.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 15
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 3.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 15
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 3.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 15
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 9.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 45
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 9.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 45
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 9.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 45
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 9.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 45
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 24.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 120
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 24.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 120
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 24.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 120
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 24.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 120
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 36.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 180
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 36.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 180
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 36.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 180
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 36.0,
+      "policy": "size_greedy",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 180
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 2.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 5.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 10.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 15.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 25.0,
+      "mean_actions_nil": 1.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 5,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 40.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 75.0,
+      "mean_actions_nil": 2.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 10,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 4.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 20,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 4.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 22,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 150.0,
+      "mean_actions_nil": 4.6,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 23,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 4.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 20,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 20.2,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 101,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 300.0,
+      "mean_actions_nil": 20.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 100,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 0,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 0.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 0,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 100,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 4.0,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 20,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 500,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 40.6,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 203,
+      "total_scoped_nil_repairs": 0
+    },
+    {
+      "compute_budget": 2000,
+      "human_effort_budget": 600.0,
+      "mean_actions_nil": 40.4,
+      "mean_scoped_nil_repairs": 0.0,
+      "policy": "uniform_reannotate",
+      "total_actions_nil": 202,
+      "total_scoped_nil_repairs": 0
+    }
+  ],
+  "p_strong_compute_saturation": [
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": -18.0,
+      "mean_net_500": -18.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.25,
+      "policy": "adaptive"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 10.0,
+      "mean_net_500": 10.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.25,
+      "policy": "confidence"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 5.6,
+      "mean_net_500": 5.6,
+      "no_improvement": true,
+      "p_strong_correct": 0.25,
+      "policy": "random"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 44.0,
+      "mean_net_500": 44.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.25,
+      "policy": "size_greedy"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 6.8,
+      "mean_net_500": 6.8,
+      "no_improvement": true,
+      "p_strong_correct": 0.25,
+      "policy": "uniform_reannotate"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": -18.0,
+      "mean_net_500": -18.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.5,
+      "policy": "adaptive"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 10.0,
+      "mean_net_500": 10.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.5,
+      "policy": "confidence"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 5.6,
+      "mean_net_500": 5.6,
+      "no_improvement": true,
+      "p_strong_correct": 0.5,
+      "policy": "random"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 44.0,
+      "mean_net_500": 44.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.5,
+      "policy": "size_greedy"
+    },
+    {
+      "improvement_500_to_2000": -1.0,
+      "mean_net_2000": 8.2,
+      "mean_net_500": 9.2,
+      "no_improvement": true,
+      "p_strong_correct": 0.5,
+      "policy": "uniform_reannotate"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": -18.0,
+      "mean_net_500": -18.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.75,
+      "policy": "adaptive"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 10.0,
+      "mean_net_500": 10.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.75,
+      "policy": "confidence"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 5.6,
+      "mean_net_500": 5.6,
+      "no_improvement": true,
+      "p_strong_correct": 0.75,
+      "policy": "random"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 44.0,
+      "mean_net_500": 44.0,
+      "no_improvement": true,
+      "p_strong_correct": 0.75,
+      "policy": "size_greedy"
+    },
+    {
+      "improvement_500_to_2000": 0.0,
+      "mean_net_2000": 13.2,
+      "mean_net_500": 13.2,
+      "no_improvement": true,
+      "p_strong_correct": 0.75,
+      "policy": "uniform_reannotate"
+    }
+  ],
+  "policy_column_whitelist": [
+    "target_id",
+    "table_id",
+    "row_index",
+    "column_index",
+    "raw_value",
+    "normalized_value",
+    "normalized_header",
+    "row_context",
+    "schema_context",
+    "predicted_entity_uri",
+    "luna_predicted_entity_uri",
+    "luna_status",
+    "system_disagreement",
+    "candidate_count",
+    "top1_ranker_score",
+    "ranker_margin",
+    "candidate_score_variance",
+    "grasp_group_id",
+    "grasp_safe_to_propagate",
+    "grasp_context_homogeneity"
+  ],
+  "raw_action_counts": {
+    "actions_defer": 74,
+    "actions_inspect": 83266,
+    "actions_nil": 12026,
+    "actions_preserve": 49249,
+    "actions_repair": 21917,
+    "actions_scoped_nil_repair": 1520,
+    "actions_verify": 139390
+  },
+  "raw_action_counts_by_policy": {
+    "adaptive": {
+      "actions_defer": 0,
+      "actions_inspect": 15000,
+      "actions_nil": 0,
+      "actions_preserve": 13140,
+      "actions_repair": 1860,
+      "actions_scoped_nil_repair": 0,
+      "actions_verify": 9390
+    },
+    "confidence": {
+      "actions_defer": 0,
+      "actions_inspect": 15620,
+      "actions_nil": 5120,
+      "actions_preserve": 8620,
+      "actions_repair": 1880,
+      "actions_scoped_nil_repair": 0,
+      "actions_verify": 0
+    },
+    "oracle_ranking_cell_only": {
+      "actions_defer": 40,
+      "actions_inspect": 13420,
+      "actions_nil": 4820,
+      "actions_preserve": 0,
+      "actions_repair": 8560,
+      "actions_scoped_nil_repair": 0,
+      "actions_verify": 0
+    },
+    "random": {
+      "actions_defer": 8,
+      "actions_inspect": 15468,
+      "actions_nil": 1300,
+      "actions_preserve": 11868,
+      "actions_repair": 2292,
+      "actions_scoped_nil_repair": 0,
+      "actions_verify": 0
+    },
+    "size_greedy": {
+      "actions_defer": 20,
+      "actions_inspect": 14440,
+      "actions_nil": 0,
+      "actions_preserve": 9040,
+      "actions_repair": 5380,
+      "actions_scoped_nil_repair": 1520,
+      "actions_verify": 0
+    },
+    "uniform_reannotate": {
+      "actions_defer": 6,
+      "actions_inspect": 9318,
+      "actions_nil": 786,
+      "actions_preserve": 6581,
+      "actions_repair": 1945,
+      "actions_scoped_nil_repair": 0,
+      "actions_verify": 130000
+    }
+  },
+  "reviewer_sensitivity": [
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -4.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 3.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": -18.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": -18.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 1.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 3.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 4.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 4.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 10.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.2,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.4,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.8,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.4,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 5.6,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 39.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 41.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 44.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 0.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 6.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.8,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -3.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.4,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 2.8,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": -16.4,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": -20.8,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 2.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 3.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 9.6,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.2,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.4,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.8,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.6,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 5.2,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 39.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 40.8,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 44.2,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 2.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 6.4,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.8,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -2.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": -7.6,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": -22.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 2.2,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 3.2,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.4,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 9.4,
+      "policy": "confidence",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.2,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.6,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.8,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.6,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 4.6,
+      "policy": "random",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.6,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 38.6,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 40.2,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 44.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 2.4,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 6.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "cannot_decide_rate",
+      "sensitivity_value": 0.2
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -4.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 3.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": -18.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": -18.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 1.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 3.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 4.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 4.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 10.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.2,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.4,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.8,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.4,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 5.6,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 39.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 41.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 44.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 0.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 6.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.0
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -4.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": -2.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 0.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": -16.6,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": -25.6,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.8,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 2.4,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 3.6,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.4,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 9.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.2,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.6,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.0,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.4,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 2.8,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 4.4,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -1.2,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": -0.4,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 33.4,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 39.4,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 42.2,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -0.2,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": -0.4,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 0.4,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 2.4,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 5.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.05
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -4.6,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": -6.6,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": -4.2,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": -12.0,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": -26.8,
+      "policy": "adaptive",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": 0.4,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 1.6,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 3.2,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 3.0,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 8.2,
+      "policy": "confidence",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.2,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -0.2,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": 0.6,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 1.0,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 2.4,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 4.0,
+      "policy": "random",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -3.6,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": -2.8,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 22.6,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 37.0,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 39.6,
+      "policy": "size_greedy",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 2.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 5.0,
+      "net_benefit": -0.6,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 10.0,
+      "net_benefit": -0.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 15.0,
+      "net_benefit": 0.0,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 25.0,
+      "net_benefit": 1.8,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    },
+    {
+      "human_effort_budget": 40.0,
+      "net_benefit": 5.2,
+      "policy": "uniform_reannotate",
+      "sensitivity_dimension": "reviewer_error_rate",
+      "sensitivity_value": 0.1
+    }
+  ],
+  "risk_blind_spot": [
+    {
+      "error_class": "over-link",
+      "fraction_top_decile": 0.3889705882352941,
+      "mean": 0.6581246274759213,
+      "median": 0.8108283180420931
+    },
+    {
+      "error_class": "under-link",
+      "fraction_top_decile": 0.0,
+      "mean": 0.6851155430466175,
+      "median": 0.7117198817529767
+    },
+    {
+      "error_class": "wrong-QID",
+      "fraction_top_decile": 0.13517992424242425,
+      "mean": 0.6566512509029486,
+      "median": 0.6778887488664067
+    }
+  ],
+  "risk_missing_candidate_sensitivity": {
+    "0.35": {
+      "mean_net_benefit_by_headline_budget": {
+        "10": 4.0,
+        "15": 6.0,
+        "2": 1.0,
+        "25": 11.0,
+        "40": 15.0,
+        "5": 2.0
+      },
+      "mean_risk": 0.3878128390974239,
+      "top_100_mean": 1.0
+    },
+    "0.5": {
+      "mean_net_benefit_by_headline_budget": {
+        "10": 4.0,
+        "15": 6.0,
+        "2": 1.0,
+        "25": 11.0,
+        "40": 15.0,
+        "5": 2.0
+      },
+      "mean_risk": 0.3956030095191795,
+      "top_100_mean": 1.0
+    },
+    "0.65": {
+      "mean_net_benefit_by_headline_budget": {
+        "10": 3.0,
+        "15": 4.0,
+        "2": 1.0,
+        "25": 4.0,
+        "40": 10.0,
+        "5": 1.0
+      },
+      "mean_risk": 0.4005647205677385,
+      "top_100_mean": 1.0
+    },
+    "0.8": {
+      "mean_net_benefit_by_headline_budget": {
+        "10": 3.0,
+        "15": 4.0,
+        "2": 1.0,
+        "25": 5.0,
+        "40": 10.0,
+        "5": 1.0
+      },
+      "mean_risk": 0.40334880197445405,
+      "top_100_mean": 1.0
+    }
+  },
+  "risk_score_before_after": [
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "version": "after"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 5.0,
+      "net_benefit": 1.0,
+      "version": "after"
+    },
+    {
+      "benefit_over_link": 1.0,
+      "human_effort_budget": 10.0,
+      "net_benefit": 3.0,
+      "version": "after"
+    },
+    {
+      "benefit_over_link": 2.0,
+      "human_effort_budget": 15.0,
+      "net_benefit": 4.0,
+      "version": "after"
+    },
+    {
+      "benefit_over_link": 2.0,
+      "human_effort_budget": 25.0,
+      "net_benefit": 4.0,
+      "version": "after"
+    },
+    {
+      "benefit_over_link": 7.0,
+      "human_effort_budget": 40.0,
+      "net_benefit": 10.0,
+      "version": "after"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 2.0,
+      "net_benefit": 1.0,
+      "version": "before"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 5.0,
+      "net_benefit": 2.0,
+      "version": "before"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 10.0,
+      "net_benefit": 4.0,
+      "version": "before"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 15.0,
+      "net_benefit": 6.0,
+      "version": "before"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 25.0,
+      "net_benefit": 8.0,
+      "version": "before"
+    },
+    {
+      "benefit_over_link": 0.0,
+      "human_effort_budget": 40.0,
+      "net_benefit": 11.0,
+      "version": "before"
+    }
+  ],
+  "run_id": "mammotab25-policy-sweep-v1",
+  "sample_seed": 20260915,
+  "sample_size": 84907,
+  "sampled": false,
+  "scope_benchmark_min_per_stratum": 100,
+  "scope_benchmark_rows": 17600,
+  "scope_benchmark_sample_size": 800,
+  "scope_benchmark_seed": 20260915,
+  "scope_benchmark_strata": [
+    {
+      "homogeneity": "heterogeneous",
+      "size_bucket": "10-49",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "homogeneous",
+      "size_bucket": "10-49",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "heterogeneous",
+      "size_bucket": "2-4",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "homogeneous",
+      "size_bucket": "2-4",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "heterogeneous",
+      "size_bucket": "5-9",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "homogeneous",
+      "size_bucket": "5-9",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "heterogeneous",
+      "size_bucket": "50+",
+      "unique_annotations": 100
+    },
+    {
+      "homogeneity": "homogeneous",
+      "size_bucket": "50+",
+      "unique_annotations": 100
+    }
+  ],
+  "scope_precision_error_gold_nil_fraction": [
+    {
+      "false_positive_count": 0,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 1,
+      "model": "boundary_taught",
+      "tau": 0.8
+    },
+    {
+      "false_positive_count": 634,
+      "false_positive_gold_nil": 90,
+      "fraction_precision_errors_gold_nil": 0.14195583596214512,
+      "k": 3,
+      "model": "boundary_taught",
+      "tau": 0.8
+    },
+    {
+      "false_positive_count": 565,
+      "false_positive_gold_nil": 60,
+      "fraction_precision_errors_gold_nil": 0.10619469026548672,
+      "k": 5,
+      "model": "boundary_taught",
+      "tau": 0.8
+    },
+    {
+      "false_positive_count": 588,
+      "false_positive_gold_nil": 35,
+      "fraction_precision_errors_gold_nil": 0.05952380952380952,
+      "k": 8,
+      "model": "boundary_taught",
+      "tau": 0.8
+    },
+    {
+      "false_positive_count": 0,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 1,
+      "model": "boundary_taught",
+      "tau": 0.9
+    },
+    {
+      "false_positive_count": 520,
+      "false_positive_gold_nil": 54,
+      "fraction_precision_errors_gold_nil": 0.10384615384615385,
+      "k": 3,
+      "model": "boundary_taught",
+      "tau": 0.9
+    },
+    {
+      "false_positive_count": 520,
+      "false_positive_gold_nil": 54,
+      "fraction_precision_errors_gold_nil": 0.10384615384615385,
+      "k": 5,
+      "model": "boundary_taught",
+      "tau": 0.9
+    },
+    {
+      "false_positive_count": 554,
+      "false_positive_gold_nil": 54,
+      "fraction_precision_errors_gold_nil": 0.09747292418772563,
+      "k": 8,
+      "model": "boundary_taught",
+      "tau": 0.9
+    },
+    {
+      "false_positive_count": 0,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 1,
+      "model": "boundary_taught",
+      "tau": 0.95
+    },
+    {
+      "false_positive_count": 404,
+      "false_positive_gold_nil": 46,
+      "fraction_precision_errors_gold_nil": 0.11386138613861387,
+      "k": 3,
+      "model": "boundary_taught",
+      "tau": 0.95
+    },
+    {
+      "false_positive_count": 483,
+      "false_positive_gold_nil": 48,
+      "fraction_precision_errors_gold_nil": 0.09937888198757763,
+      "k": 5,
+      "model": "boundary_taught",
+      "tau": 0.95
+    },
+    {
+      "false_positive_count": 455,
+      "false_positive_gold_nil": 22,
+      "fraction_precision_errors_gold_nil": 0.04835164835164835,
+      "k": 8,
+      "model": "boundary_taught",
+      "tau": 0.95
+    },
+    {
+      "false_positive_count": 0,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 1,
+      "model": "boundary_taught",
+      "tau": 1.0
+    },
+    {
+      "false_positive_count": 120,
+      "false_positive_gold_nil": 1,
+      "fraction_precision_errors_gold_nil": 0.008333333333333333,
+      "k": 3,
+      "model": "boundary_taught",
+      "tau": 1.0
+    },
+    {
+      "false_positive_count": 120,
+      "false_positive_gold_nil": 1,
+      "fraction_precision_errors_gold_nil": 0.008333333333333333,
+      "k": 5,
+      "model": "boundary_taught",
+      "tau": 1.0
+    },
+    {
+      "false_positive_count": 154,
+      "false_positive_gold_nil": 1,
+      "fraction_precision_errors_gold_nil": 0.006493506493506494,
+      "k": 8,
+      "model": "boundary_taught",
+      "tau": 1.0
+    },
+    {
+      "false_positive_count": 0,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 0,
+      "model": "cell_only",
+      "tau": null
+    },
+    {
+      "false_positive_count": 7,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 0,
+      "model": "grasp_safe_propagate",
+      "tau": null
+    },
+    {
+      "false_positive_count": 171,
+      "false_positive_gold_nil": 21,
+      "fraction_precision_errors_gold_nil": 0.12280701754385964,
+      "k": 0,
+      "model": "propagate_all",
+      "tau": 0.8
+    },
+    {
+      "false_positive_count": 126,
+      "false_positive_gold_nil": 20,
+      "fraction_precision_errors_gold_nil": 0.15873015873015872,
+      "k": 0,
+      "model": "propagate_all",
+      "tau": 0.9
+    },
+    {
+      "false_positive_count": 113,
+      "false_positive_gold_nil": 14,
+      "fraction_precision_errors_gold_nil": 0.12389380530973451,
+      "k": 0,
+      "model": "propagate_all",
+      "tau": 0.95
+    },
+    {
+      "false_positive_count": 5,
+      "false_positive_gold_nil": 0,
+      "fraction_precision_errors_gold_nil": 0.0,
+      "k": 0,
+      "model": "propagate_all",
+      "tau": 1.0
+    }
+  ],
+  "verification_calibration": {
+    "arm": "random_first_pass",
+    "correct": 29,
+    "p_strong_correct": 0.25,
+    "sample_size": 116,
+    "source": "backend/data/mammotab25/analysis/grasp-agentic-repair-pilot-v1/evaluation_joined.parquet"
+  },
+  "verification_sanity_check": {
+    "scope": "116 cached targeted annotations; supplemental only",
+    "targeted_first_pass_correct": 10,
+    "targeted_plus_verifier_correct": 20
+  }
+}

@@ -1,0 +1,8 @@
+A reviewer corrected one existing entity link (the seed) and proposes applying the same correction to other occurrences of the same mention in the corpus. Your job is to decide, for every other occurrence, where the correction should and should not apply.
+You receive the seed occurrence with its context, its old link and the proposed corrected target, and the population of other occurrences with their current links and short contexts.
+For each non-seed occurrence decide:
+- INCLUDE: the proposed target is the correct entity for this occurrence, so apply the correction.
+- EXCLUDE: the occurrence denotes something else (its current link may be right, or it needs a different fix); preserve its link.
+- DEFER: the evidence is insufficient to decide.
+Guidance: a mention can denote different entities in different contexts (a country versus its national team, a city versus its club, a taxon at different ranks). Decide from each occurrence's own context, not from the seed alone. Use get_occurrence_context for fuller context and search_wikidata / inspect_entity for entity facts. You have at most {max_tools} tool calls.
+Finish with the JSON object required by the response format: boundary_rule (one sentence describing where the correction applies), decisions (one per non-seed occurrence: occurrence_id, decision, reason, evidence_needed — empty unless DEFER).

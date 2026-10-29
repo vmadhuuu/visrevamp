@@ -1,0 +1,216 @@
+{
+  "adjudication_queue": {
+    "items": 60,
+    "suspicion_breakdown_in_test": {
+      "deviates_from_surface_majority": 14,
+      "none": 30,
+      "within_container_conflict": 16
+    },
+    "suspicious": 30
+  },
+  "dataset": "wnedwiki_rf",
+  "splits": {
+    "dev": {
+      "candidate_recall_incl_nil": 0.8275,
+      "conservative_key": null,
+      "containers": 92,
+      "distinct_gold_entities": 1659,
+      "documents": 92,
+      "error_kinds": {
+        "correct": 1621,
+        "missed_link (NIL -> entity)": 86,
+        "wrong_entity (entity -> other entity)": 252
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 128,
+        "heterogeneous_gold_populations_ge2": 69,
+        "max_pattern_size": 7,
+        "mentions": 1959,
+        "mentions_in_populations_ge2": 576,
+        "pattern_size_hist": {
+          "2": 16,
+          "3": 2,
+          "7": 1
+        },
+        "populations": 1602,
+        "populations_ge2": 219,
+        "populations_ge5": 16,
+        "populations_mixing_wrong_and_right": 33,
+        "repeated_error_patterns": 19,
+        "repeated_error_patterns_cross_doc": 8,
+        "right_links_in_populations_with_errors": 83,
+        "wrong_in_repeated_patterns": 45,
+        "wrong_initial": 338
+      },
+      "gold_nil_rate": 0.0,
+      "initial_accuracy": 0.8275,
+      "initial_accuracy_by_source": {
+        "refined": {
+          "acc": 0.8275,
+          "n": 1959
+        }
+      },
+      "mentions": 1959,
+      "overlap_with_train": {
+        "mentions_with_seen_surface (ZELDA train)": 0.0
+      },
+      "type_tags": {
+        "mention": 1959
+      }
+    },
+    "test": {
+      "candidate_recall_incl_nil": 0.8358,
+      "conservative_key": null,
+      "containers": 227,
+      "distinct_gold_entities": 3884,
+      "documents": 227,
+      "error_kinds": {
+        "correct": 4017,
+        "missed_link (NIL -> entity)": 191,
+        "wrong_entity (entity -> other entity)": 598
+      },
+      "exact_key": {
+        "cross_document_populations_ge2": 355,
+        "heterogeneous_gold_populations_ge2": 233,
+        "max_pattern_size": 10,
+        "mentions": 4806,
+        "mentions_in_populations_ge2": 1610,
+        "pattern_size_hist": {
+          "10": 1,
+          "2": 39,
+          "3": 8,
+          "6": 1,
+          "9": 1
+        },
+        "populations": 3758,
+        "populations_ge2": 562,
+        "populations_ge5": 55,
+        "populations_mixing_wrong_and_right": 112,
+        "repeated_error_patterns": 50,
+        "repeated_error_patterns_cross_doc": 17,
+        "right_links_in_populations_with_errors": 221,
+        "wrong_in_repeated_patterns": 127,
+        "wrong_initial": 789
+      },
+      "gold_nil_rate": 0.0,
+      "initial_accuracy": 0.8358,
+      "initial_accuracy_by_source": {
+        "refined": {
+          "acc": 0.8358,
+          "n": 4806
+        }
+      },
+      "mentions": 4806,
+      "overlap_with_train": {
+        "mentions_with_seen_surface (ZELDA train)": 0.0
+      },
+      "type_tags": {
+        "mention": 4806
+      }
+    }
+  },
+  "untrusted_gold_unmapped": 0,
+  "within_container_gold_conflicts": {
+    "container_surface_groups": 83,
+    "examples": [
+      {
+        "container_id": "1966–68_Liga_Leumit",
+        "gold": [
+          "W2869548",
+          "W319872"
+        ],
+        "key": "haifa"
+      },
+      {
+        "container_id": "1966–68_Liga_Leumit",
+        "gold": [
+          "W2301245",
+          "W861284"
+        ],
+        "key": "tel aviv"
+      },
+      {
+        "container_id": "2009_European_Pairs_Speedway_Championship",
+        "gold": [
+          "W13275",
+          "W18408057"
+        ],
+        "key": "hungary"
+      },
+      {
+        "container_id": "2009_European_Pairs_Speedway_Championship",
+        "gold": [
+          "W20169096",
+          "W27338"
+        ],
+        "key": "slovenia"
+      },
+      {
+        "container_id": "2009_Team_Speedway_Junior_European_Championship",
+        "gold": [
+          "W25008089",
+          "W76972"
+        ],
+        "key": "denmark"
+      },
+      {
+        "container_id": "2009_Team_Speedway_Junior_European_Championship",
+        "gold": [
+          "W11867",
+          "W25124605"
+        ],
+        "key": "germany"
+      },
+      {
+        "container_id": "Andrew_Hele",
+        "gold": [
+          "W3691070",
+          "W8166"
+        ],
+        "key": "devon"
+      },
+      {
+        "container_id": "Arnold_Townsend",
+        "gold": [
+          "W1829984",
+          "W71070"
+        ],
+        "key": "derbyshire"
+      },
+      {
+        "container_id": "Bastille_discography",
+        "gold": [
+          "W37421826",
+          "W38743187"
+        ],
+        "key": "bad blood"
+      },
+      {
+        "container_id": "Beeren_Island",
+        "gold": [
+          "W50559",
+          "W52106"
+        ],
+        "key": "albany"
+      },
+      {
+        "container_id": "Bioneers",
+        "gold": [
+          "W1866009",
+          "W558685",
+          "W9632"
+        ],
+        "key": "environmental"
+      },
+      {
+        "container_id": "Calumet_Region",
+        "gold": [
+          "W112417",
+          "W13745128"
+        ],
+        "key": "hobart"
+      }
+    ],
+    "mentions": 200
+  }
+}

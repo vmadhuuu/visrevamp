@@ -1,0 +1,130 @@
+{
+  "preview_break_even": {
+    "aida_rf:boundary-linker_q": {
+      "D1n_net@50": 85.0,
+      "break_even_check_cost_in_judgments": 0.14,
+      "gain_per_preview_action": 0.2,
+      "marginal_net_per_judgment_20_to_50": 1.5,
+      "preview_actions": 71.0,
+      "preview_lift_gain": 14.5
+    },
+    "aida_rf:random": {
+      "D1n_net@50": 14.5,
+      "break_even_check_cost_in_judgments": 0.89,
+      "gain_per_preview_action": 0.22,
+      "marginal_net_per_judgment_20_to_50": 0.24,
+      "preview_actions": 23.5,
+      "preview_lift_gain": 5.1
+    },
+    "aidaclean_rf:boundary-linker_q": {
+      "D1n_net@50": 80.0,
+      "break_even_check_cost_in_judgments": 0.18,
+      "gain_per_preview_action": 0.26,
+      "marginal_net_per_judgment_20_to_50": 1.43,
+      "preview_actions": 81.7,
+      "preview_lift_gain": 21.6
+    },
+    "aidaclean_rf:random": {
+      "D1n_net@50": 7.9,
+      "break_even_check_cost_in_judgments": 1.81,
+      "gain_per_preview_action": 0.25,
+      "marginal_net_per_judgment_20_to_50": 0.14,
+      "preview_actions": 17.8,
+      "preview_lift_gain": 4.5
+    },
+    "cweb_rf:boundary-linker_q": {
+      "D1n_net@50": 241.0,
+      "break_even_check_cost_in_judgments": 0.16,
+      "gain_per_preview_action": 0.59,
+      "marginal_net_per_judgment_20_to_50": 3.7,
+      "preview_actions": 62.0,
+      "preview_lift_gain": 36.7
+    },
+    "cweb_rf:random": {
+      "D1n_net@50": 43.5,
+      "break_even_check_cost_in_judgments": 0.54,
+      "gain_per_preview_action": 0.46,
+      "marginal_net_per_judgment_20_to_50": 0.84,
+      "preview_actions": 32.2,
+      "preview_lift_gain": 14.7
+    },
+    "wnedwiki_rf:boundary-linker_q": {
+      "D1n_net@50": 44.0,
+      "break_even_check_cost_in_judgments": 0.47,
+      "gain_per_preview_action": 0.41,
+      "marginal_net_per_judgment_20_to_50": 0.87,
+      "preview_actions": 50.8,
+      "preview_lift_gain": 20.9
+    },
+    "wnedwiki_rf:random": {
+      "D1n_net@50": 14.3,
+      "break_even_check_cost_in_judgments": 1.66,
+      "gain_per_preview_action": 0.36,
+      "marginal_net_per_judgment_20_to_50": 0.22,
+      "preview_actions": 25.8,
+      "preview_lift_gain": 9.3
+    }
+  },
+  "reach": {
+    "aida_rf": {
+      "errors": 899,
+      "largest": [
+        18,
+        15,
+        11,
+        10,
+        9
+      ],
+      "patterns": 550,
+      "patterns_for_50pct_of_errors": 127,
+      "share_in_patterns>=2": 0.557,
+      "share_in_patterns>=5": 0.207,
+      "singleton_patterns": 398
+    },
+    "aidaclean_rf": {
+      "errors": 821,
+      "largest": [
+        12,
+        11,
+        9,
+        9,
+        7
+      ],
+      "patterns": 534,
+      "patterns_for_50pct_of_errors": 134,
+      "share_in_patterns>=2": 0.524,
+      "share_in_patterns>=5": 0.138,
+      "singleton_patterns": 391
+    },
+    "cweb_rf": {
+      "errors": 2057,
+      "largest": [
+        24,
+        15,
+        14,
+        13,
+        12
+      ],
+      "patterns": 1285,
+      "patterns_for_50pct_of_errors": 283,
+      "share_in_patterns>=2": 0.526,
+      "share_in_patterns>=5": 0.234,
+      "singleton_patterns": 976
+    },
+    "wnedwiki_rf": {
+      "errors": 789,
+      "largest": [
+        10,
+        9,
+        6,
+        3,
+        3
+      ],
+      "patterns": 712,
+      "patterns_for_50pct_of_errors": 318,
+      "share_in_patterns>=2": 0.161,
+      "share_in_patterns>=5": 0.032,
+      "singleton_patterns": 662
+    }
+  }
+}

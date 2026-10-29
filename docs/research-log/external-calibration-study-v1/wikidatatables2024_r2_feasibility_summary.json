@@ -1,0 +1,73 @@
+{
+  "schema_version": "wikidatatables2024-r2-feasibility-v3",
+  "audit_date": "2026-08-16",
+  "canonical_experiment_contract": "wikidatatables2024_r2_experiment_contract.md",
+  "detailed_checkpoint": "../cross-dataset-transfer-v1/r2_precall_summary.json",
+  "decision": "NO-GO",
+  "dataset": {
+    "name": "WikidataTables2024R2",
+    "doi": "10.5281/zenodo.14207232",
+    "archive_md5": "d8c182519abdc642dd99250cfdf550c6",
+    "table_count": 78745,
+    "cea_target_count": 1237548,
+    "unique_coordinate_count": 1237548,
+    "gold_row_count": 1237548,
+    "target_gold_coordinate_mismatches": 0,
+    "coordinate_order": ["table_id", "row_index", "column_index"],
+    "external_row_basis": "CSV header is row 0; first data row is 1",
+    "external_column_basis": 0,
+    "internal_row_transform": "external_row_index - 1",
+    "target_sha256": "85e9f33ce912aaa03766a4630f7e69ac39a97639323fb489b7cb5026ab7e476d",
+    "license_status": "internal_academic_use_permitted_raw_redistribution_not_cleared"
+  },
+  "sample": {
+    "targets": 18500,
+    "seed": 20260917,
+    "splits": {"pilot": 1850, "development": 5550, "calibration": 5550, "final_test": 5550},
+    "component_cross_split_count": 0
+  },
+  "components": {
+    "count": 78604,
+    "exact_duplicate_groups": 90,
+    "near_duplicate_edges": 148,
+    "largest_component_tables": 5,
+    "oversized_padding_buckets_resolved": 14,
+    "informative_oversized_buckets_unresolved": 0,
+    "mammotab25_exact_or_near_match_tables": 0,
+    "r1_exact_pairs": 45,
+    "r1_near_pairs": 9,
+    "r1_linked_r2_tables_excluded": 51
+  },
+  "primary_experiment": {
+    "luna_targets": 18500,
+    "luna_planned_requests": 1542,
+    "targeted_terra_calls": 1000,
+    "random_evaluation_terra_calls": 1000,
+    "verifier_calls": 0
+  },
+  "cost_usd": {
+    "expected": 11.3324,
+    "conservative_upper": 25.8703,
+    "provisional_stop": 45.0,
+    "research_target": 250.0,
+    "hard_cap": 300.0,
+    "local_candidate_infrastructure_priced": false
+  },
+  "blocking_gates": [
+    "snapshot-faithful candidate evidence and exact Luna payload",
+    "authenticated account-visible price verification",
+    "staged Luna and Terra payload approvals"
+  ],
+  "label_access_disclosure": {
+    "audit_access": "full-file structural reconciliation plus eight leading rows printed for format inspection",
+    "used_for_components_sampling_features_or_policy": false,
+    "prospective_requirement": "gold remains in the mode-000 vault and outside runtime roots until all staged manifests are frozen"
+  },
+  "execution_audit": {
+    "model_or_api_calls": 0,
+    "interface_modified": false,
+    "simulator_built": false,
+    "propagation_added": false,
+    "archive_added_to_repository": false
+  }
+}

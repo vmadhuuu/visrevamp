@@ -1,0 +1,267 @@
+{
+ "toughtables": {
+  "linking_b1": {
+   "n": 40,
+   "accuracy_defer_as_wrong": 0.975,
+   "answered": 39,
+   "precision_answered": 1.0,
+   "semtab_f1": 0.9873,
+   "gold_linked_n": 39,
+   "gold_linked_accuracy": 1.0,
+   "gold_nil_n": 1,
+   "gold_nil_accuracy": 0.0,
+   "candidate_retrieval_coverage_linked": 1.0,
+   "categories": {
+    "correct": 39,
+    "defer": 1
+   },
+   "confidence_vs_correct": {
+    "high": {
+     "true": 39,
+     "false": 1
+    }
+   },
+   "initial_linker_accuracy": 0.55,
+   "b2a_relink_by_b1": {
+    "fixed": 18,
+    "broken": 0,
+    "net": 18,
+    "final_accuracy": 1.0
+   },
+   "efficiency": {
+    "runs": 40,
+    "cost_usd": 1.2009,
+    "mean_cost_usd": 0.03,
+    "input_tokens": 126943,
+    "cached_input_tokens": 56397,
+    "output_tokens": 5253,
+    "reasoning_tokens": 264,
+    "tool_calls": 62,
+    "mean_tool_calls": 1.55,
+    "mean_latency_s": 7.5,
+    "errors": 0,
+    "models": {
+     "gpt-6-astra": 40
+    }
+   }
+  },
+  "repair_b2": {
+   "summary": {
+    "all": {
+     "populations": 9,
+     "occurrences": 140,
+     "correct_before": 7,
+     "correct_after": 129,
+     "accuracy_before": 0.05,
+     "accuracy_after": 0.9214,
+     "fixed": 122,
+     "broken": 0,
+     "net": 122,
+     "changed": 133,
+     "harmful_change_rate": 0.0,
+     "proposals": 16,
+     "applied": 16,
+     "deferred_occurrences": 0,
+     "cost_usd": 0.9075,
+     "cost_per_net_repair_usd": 0.0074
+    },
+    "challenge": {
+     "populations": 6,
+     "occurrences": 114,
+     "correct_before": 7,
+     "correct_after": 114,
+     "accuracy_before": 0.0614,
+     "accuracy_after": 1.0,
+     "fixed": 107,
+     "broken": 0,
+     "net": 107,
+     "changed": 107,
+     "harmful_change_rate": 0.0,
+     "proposals": 13,
+     "applied": 13,
+     "deferred_occurrences": 0,
+     "cost_usd": 0.7105,
+     "cost_per_net_repair_usd": 0.0066
+    },
+    "random": {
+     "populations": 3,
+     "occurrences": 26,
+     "correct_before": 0,
+     "correct_after": 15,
+     "accuracy_before": 0.0,
+     "accuracy_after": 0.5769,
+     "fixed": 15,
+     "broken": 0,
+     "net": 15,
+     "changed": 26,
+     "harmful_change_rate": 0.0,
+     "proposals": 3,
+     "applied": 3,
+     "deferred_occurrences": 0,
+     "cost_usd": 0.1969,
+     "cost_per_net_repair_usd": 0.0131
+    },
+    "efficiency": {
+     "runs": 9,
+     "cost_usd": 0.9075,
+     "mean_cost_usd": 0.1008,
+     "input_tokens": 114078,
+     "cached_input_tokens": 72516,
+     "output_tokens": 6309,
+     "reasoning_tokens": 251,
+     "tool_calls": 41,
+     "mean_tool_calls": 4.56,
+     "mean_latency_s": 19.5,
+     "errors": 0,
+     "models": {
+      "gpt-6-astra": 9
+     }
+    }
+   },
+   "agent_seed_boundaries": {
+    "seeds": 16,
+    "pooled_within_dataset": {
+     "blanket": {
+      "tp": 107,
+      "fp_incorrect_inclusions": 168,
+      "fn_incorrect_exclusions": 0,
+      "tn": 0,
+      "deferred": 0,
+      "fixed": 107,
+      "broken": 7,
+      "wrong_to_wrong": 161,
+      "micro_precision": 0.3890909090909091,
+      "micro_recall": 1.0,
+      "micro_f1": 0.5602094240837696,
+      "net": 100
+     },
+     "context_filter": {
+      "tp": 15,
+      "fp_incorrect_inclusions": 31,
+      "fn_incorrect_exclusions": 92,
+      "tn": 137,
+      "deferred": 0,
+      "fixed": 15,
+      "broken": 0,
+      "wrong_to_wrong": 31,
+      "micro_precision": 0.32608695652173914,
+      "micro_recall": 0.14018691588785046,
+      "micro_f1": 0.196078431372549,
+      "net": 15
+     },
+     "agent_repair_boundary": {
+      "tp": 107,
+      "fp_incorrect_inclusions": 10,
+      "fn_incorrect_exclusions": 0,
+      "tn": 158,
+      "deferred": 0,
+      "fixed": 107,
+      "broken": 0,
+      "wrong_to_wrong": 10,
+      "micro_precision": 0.9145299145299145,
+      "micro_recall": 1.0,
+      "micro_f1": 0.9553571428571429,
+      "net": 107
+     }
+    }
+   }
+  },
+  "boundary_oracle_seed": {
+   "seeds": 6,
+   "pooled_within_dataset": {
+    "blanket": {
+     "tp": 52,
+     "fp_incorrect_inclusions": 56,
+     "fn_incorrect_exclusions": 0,
+     "tn": 0,
+     "deferred": 0,
+     "fixed": 52,
+     "broken": 7,
+     "wrong_to_wrong": 49,
+     "micro_precision": 0.48148148148148145,
+     "micro_recall": 1.0,
+     "micro_f1": 0.65,
+     "net": 45
+    },
+    "context_filter": {
+     "tp": 11,
+     "fp_incorrect_inclusions": 8,
+     "fn_incorrect_exclusions": 41,
+     "tn": 48,
+     "deferred": 0,
+     "fixed": 11,
+     "broken": 0,
+     "wrong_to_wrong": 8,
+     "micro_precision": 0.5789473684210527,
+     "micro_recall": 0.21153846153846154,
+     "micro_f1": 0.30985915492957744,
+     "net": 11
+    },
+    "llm_judge": {
+     "tp": 52,
+     "fp_incorrect_inclusions": 0,
+     "fn_incorrect_exclusions": 0,
+     "tn": 56,
+     "deferred": 0,
+     "fixed": 52,
+     "broken": 0,
+     "wrong_to_wrong": 0,
+     "micro_precision": 1.0,
+     "micro_recall": 1.0,
+     "micro_f1": 1.0,
+     "net": 52
+    },
+    "llm_judge_missing_ids": {
+     "tp": 0,
+     "fp_incorrect_inclusions": 0,
+     "fn_incorrect_exclusions": 52,
+     "tn": 56,
+     "deferred": 0,
+     "fixed": 0,
+     "broken": 0,
+     "wrong_to_wrong": 0,
+     "micro_precision": null,
+     "micro_recall": 0.0,
+     "micro_f1": null,
+     "net": 0
+    }
+   },
+   "efficiency": {
+    "runs": 6,
+    "cost_usd": 0.7259,
+    "mean_cost_usd": 0.121,
+    "input_tokens": 45433,
+    "cached_input_tokens": 19678,
+    "output_tokens": 7685,
+    "reasoning_tokens": 173,
+    "tool_calls": 8,
+    "mean_tool_calls": 1.33,
+    "mean_latency_s": 14.0,
+    "errors": 0,
+    "models": {
+     "gpt-6-astra": 6
+    }
+   }
+  }
+ },
+ "biodivtab": {
+  "linking_b1": {
+   "n": 40,
+   "accuracy_defer_as_wrong": 0.55,
+   "answered": 38,
+   "precision_answered": 0.5789,
+   "semtab_f1": 0.5641,
+   "gold_linked_n": 40,
+   "gold_linked_accuracy": 0.55,
+   "gold_nil_n": 0,
+   "gold_nil_accuracy": null,
+   "candidate_retrieval_coverage_linked": 0.7,
+   "categories": {
+    "correct": 22,
+    "nil_for_linked": 7,
+    "wrong_entity": 9,
+    "defer": 2
+   },
+   "confidence_vs_correct": {
+    "high": {
+     "

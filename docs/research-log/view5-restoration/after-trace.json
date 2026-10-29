@@ -1,0 +1,390 @@
+{
+  "dataset": "BioDivTab",
+  "region": "biodivtab:region:2e3d0a937b9a:da19ea412737c9",
+  "caseCount": 52,
+  "caseDigest": "6fb6fe403233edabce426a233b544af55e4d4da7d9b20b8f79d3cbe8e7db847e",
+  "selected": "biodivtab:ann_4d3e628abae264",
+  "positiveExampleIds": [
+    "biodivtab:ann_4d3e628abae264",
+    "biodivtab:ann_8b04800fc53d4c"
+  ],
+  "target": "http://www.wikidata.org/entity/Q130914",
+  "scope": {
+    "column_header": "phylum"
+  },
+  "proposalCounts": {
+    "likely_include": 26,
+    "likely_exclude": 0,
+    "unresolved": 26
+  },
+  "graph": {
+    "viewBox": "0 0 807.359375 736.28125",
+    "text": "0.950.90.85 gateLayout A · centroid_accession · superkingdom · kingdom · phylum · class · order · family · genus · species · strain_isolate · gene_product · sequence_length_bp · ncbi_definition_line · cluster_count: 26 cells from 2 tables with these columns; the reviewed value is in the “phylum” column. Example row: KF600328.1 · Bacteria · undetermined · “Actinobacteria” · undetermined · Unknown · Bifidobacteriaceae · unknown · Bifidobacterium sp. G7_4_…Acentroid_accessionsuperkingdom · kingdom · phylu…26 cells · 2 tablesLayout B · centroid_accession · superkingdom · kingdom · phylum · class · order · family · genus · species · strain_isolate · gene_product · sequence_length_bp · ncbi_definition_line · cluster_count: 26 cells from 2 tables with these columns; the reviewed value is in the “class” column. Example row: HM534832.1 · Bacteria · undetermined · Actinobacteria · “Actinobacteria” · Bifidobacteriales · Bifidobacteriaceae · Bifidobacterium · Bifid…Bcentroid…superkin…26 cellsevidence path (width = cases relying on it)suspected error · handled (0 of 1)human decided / undecidedneighbourhood agreement (tick = gate)□ supporting · ◇ counterPetal colour: the share of each layout's cells the machine proposes to change, from none (gold, all Review) to all (blue). Badges mark the layouts.PetalsReviewChangeBA",
+    "nodes": [
+      {
+        "id": "biodivtab:ann_0756b422941ef8",
+        "transform": "translate(489.74247022677457 267.0923174867575)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_12baa0da46c790",
+        "transform": "translate(326.57564984962227 631.8930199891445)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_14e6062004f687",
+        "transform": "translate(513.9268492353801 296.6834691350613)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_1714e75c11933b",
+        "transform": "translate(533.8084935509969 352.7242271937805)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_1ab4c04094dc3f",
+        "transform": "translate(370.6501735947284 587.86793846614)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_1b8ffab8e76a33",
+        "transform": "translate(528.7642513259182 335.01859977089407)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_2488b667ecc1a2",
+        "transform": "translate(297.3928707797173 627.6297839431232)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_260e75212f2905",
+        "transform": "translate(486.6214433922816 510.68276918536054)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_2dbd9db75f03d4",
+        "transform": "translate(535.5886429028117 374.1529210409958)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_3887f39f4a6b79",
+        "transform": "translate(268.8549362422646 620.1869304471156)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_4366e2a13c3ae5",
+        "transform": "translate(523.2995766396676 315.6975619264054)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_4c9d954dfd6a97",
+        "transform": "translate(241.30719111606786 609.6545273837554)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_4d3e628abae264",
+        "transform": "translate(350.6802718197635 348.7587770189227)",
+        "suggestion": "likely_include",
+        "teaching": "positive_example",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_4d7f9bc90a7f9f",
+        "transform": "translate(432.84220541395456 548.9033141407232)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_507052ef512a38",
+        "transform": "translate(391.97896276971306 292.5058192466635)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_533f837f6268a0",
+        "transform": "translate(533.1063730905972 437.60771875086164)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_5999b794bcd280",
+        "transform": "translate(523.9091454812033 457.4573333897552)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_5c460d05c00ec6",
+        "transform": "translate(215.08299774343152 596.1600300688665)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_5f42e60a5fa34d",
+        "transform": "translate(413.7436516144548 275.53391044514075)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_5f5ade272b5f82",
+        "transform": "translate(190.4997018267964 579.8667388819354)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_609098d85c3fc6",
+        "transform": "translate(167.8547921468517 560.9718231262585)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_68409c16950443",
+        "transform": "translate(501.8452220817714 494.7089332024429)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_6b99a58453c297",
+        "transform": "translate(501.8058846106667 282.4984177314417)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_6e161e4ee35116",
+        "transform": "translate(147.42230057435842 539.7039350325396)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_7409c4d3076d7b",
+        "transform": "translate(129.4494859400666 516.3204427794911)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_773549edec09da",
+        "transform": "translate(114.15384189207181 491.1043160153745)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_7eba864dfc8af1",
+        "transform": "translate(101.72046494929117 464.36070156957237)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_8076bf7021fc92",
+        "transform": "translate(92.29981460092867 436.4132307924008)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_896be37396f191",
+        "transform": "translate(452.39413795628894 537.8345646022067)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_8b04800fc53d4c",
+        "transform": "translate(350.6802718197635 380.9987770189227)",
+        "suggestion": "likely_include",
+        "teaching": "positive_example",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_8fc44f61bcb2b8",
+        "transform": "translate(86.00589255753312 407.6001032089772)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_939890c90fd054",
+        "transform": "translate(413.1388318146487 563.1766170884358)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_99ba40478bdcd3",
+        "transform": "translate(533.9360128979242 395.82112331554515)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_9a7651b911066d",
+        "transform": "translate(82.91486318700682 378.2699938798676)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_9a8ba609027990",
+        "transform": "translate(83.06413183001813 348.77783399458315)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_9d366591eb6a77",
+        "transform": "translate(86.45189214836257 319.4805157580549)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_ab683466bf8178",
+        "transform": "translate(538.1953093295248 416.1224785339773)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_ae735590702fcd",
+        "transform": "translate(93.0371479839258 290.7325735463562)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_b238774ea98827",
+        "transform": "translate(102.74020946372698 262.88189359512035)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_b2c23238b0f475",
+        "transform": "translate(115.44365734754835 236.26550413880963)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_b7515af2480788",
+        "transform": "translate(130.99376394833266 211.2054969454507)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_bcde1fbf20c054",
+        "transform": "translate(512.8216028554261 476.1511132950168)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_be8512f8b38baf",
+        "transform": "translate(149.20235343042594 188.00512960138497)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_c4e375bedb0aaf",
+        "transform": "translate(472.91013683870017 256.27620888544)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_d4b5a7d7ded857",
+        "transform": "translate(169.8490789737158 166.94515571329526)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_dd5fb3e23e90a0",
+        "transform": "translate(192.68408924712332 148.28042743666717)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_e2e37854fc20d2",
+        "transform": "translate(217.43105192375813 132.23681144437288)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_e61cb432270e50",
+        "transform": "translate(394.9356942915355 583.2303940850951)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_edda1a8bc5bb6a",
+        "transform": "translate(243.79049764941422 119.00845565602263)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_f80e18390efcb9",
+        "transform": "translate(271.4434439981719 108.75543980410448)",
+        "suggestion": "unresolved",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_f848992d49b258",
+        "transform": "translate(470.42778664559654 525.3099343972041)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      },
+      {
+        "id": "biodivtab:ann_fbdbf1dcbafbc9",
+        "transform": "translate(431.40071652398325 278.96304064910714)",
+        "suggestion": "likely_include",
+        "teaching": "none",
+        "authorization": "undecided"
+      }
+    ]
+  }
+}

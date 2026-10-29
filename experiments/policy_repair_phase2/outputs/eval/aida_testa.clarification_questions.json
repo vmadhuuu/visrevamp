@@ -1,0 +1,359 @@
+[
+ {
+  "population": "benin",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1075:8",
+   "aida:1076:1",
+   "aida:1076:5",
+   "aida:1076:7"
+  ],
+  "interpretations": [
+   "Resolve the sporting metonymy: link all four mentions to Q239535, Benin men's national football team.",
+   "Retain the country denoted by the geographical name: link all four mentions to Q962, Benin."
+  ],
+  "material": true,
+  "provisional_action": "Defer all four occurrences and preserve their existing links until the annotation convention is specified.",
+  "question": "Should country names used as international football competitors link to the national team or to the country?",
+  "n_affected": 4,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "montreal",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1095:62",
+   "aida:959:56"
+  ],
+  "interpretations": [
+   "Treat both sides as participating teams: link Montreal to the Montreal Expos (Q1148233).",
+   "Treat the name after 'AT' as a geographic destination: link Montreal to the city (Q340)."
+  ],
+  "material": true,
+  "provisional_action": "Defer both occurrences and leave their current links unchanged pending clarification.",
+  "question": "Should the home-side city name after 'AT' in abbreviated sports schedules be linked to the home team or to the host city?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "sweden",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1085:0",
+   "aida:1085:4"
+  ],
+  "interpretations": [
+   "Country-name convention: link both mentions to Sweden (Q34), retaining the headline link and replacing the body's disambiguation-page link.",
+   "Team-referent convention: link both mentions to Sweden men's national under-21 football team (Q2255267), as specified by the competition context."
+  ],
+  "material": true,
+  "provisional_action": "Defer both occurrences and leave their current links unchanged until the convention is clarified; Q127925698 is not a valid final resolution under either interpretation.",
+  "question": "Should country names used as competing sides in international sports resolve to the country or to the contextually identified national team?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 2,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "czech republic",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1091:14"
+  ],
+  "interpretations": [
+   "Retain Q213 when the surface form is a country name, including its metonymic use in sports.",
+   "Link to the contextual competitor, Q1619760, the Czech Republic Fed Cup team now named the Billie Jean King Cup team."
+  ],
+  "material": true,
+  "provisional_action": "Defer and leave the existing Q213 link unchanged until the annotation policy is clarified.",
+  "question": "Should country names used as national-team competitors link to the country or to the represented team?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 1,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "hong kong",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1039:3",
+   "aida:1039:10",
+   "aida:1141:0",
+   "aida:1141:2"
+  ],
+  "interpretations": [
+   "Use Q8646 for Hong Kong across constitutional changes, including territorial metonymy and modifiers of offices or courts.",
+   "Use Q1054923 for references to Hong Kong's governing and judicial jurisdiction during British rule, while retaining Q8646 for geographic and post-handover references."
+  ],
+  "material": true,
+  "provisional_action": "Defer these occurrences and leave their current Q8646 links unchanged pending clarification.",
+  "question": "Should pre-handover institutional references to Hong Kong use the enduring territorial item or the period-specific colonial jurisdiction?",
+  "n_affected": 4,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "oakland",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1095:18",
+   "aida:959:18",
+   "aida:1095:31",
+   "aida:959:31"
+  ],
+  "interpretations": [
+   "Use Q131926583 for the Oakland Athletics in 1968–2024, retaining the current team links.",
+   "Use Q504339 for the continuing Athletics franchise across locations and names."
+  ],
+  "material": true,
+  "provisional_action": "Leave links unchanged pending clarification; this question applies to schedule mentions only if they are treated as teams.",
+  "question": "Should dated Athletics team mentions link to the Oakland-era team or to the continuing franchise?",
+  "n_affected": 4,
+  "A_wrong_on_affected": 4,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "oakland",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1095:31",
+   "aida:959:31"
+  ],
+  "interpretations": [
+   "Treat schedule entries as competing teams and use the Athletics entity selected by the temporal convention.",
+   "Treat the name after 'AT' as the host location and link to Oakland, California (Q17042)."
+  ],
+  "material": true,
+  "provisional_action": "Defer both schedule occurrences and leave their current links unchanged.",
+  "question": "Should OAKLAND in 'BOSTON AT OAKLAND' denote the home team or the host city?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 2,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "bulgaria",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1049:1",
+   "aida:1049:7"
+  ],
+  "interpretations": [
+   "Retain Q219 (Bulgaria) under a country-name metonymy convention.",
+   "Relink to Q651714 (Bulgaria national under-21 football team) under a contextual team-referent convention."
+  ],
+  "material": true,
+  "provisional_action": "Defer both occurrences and leave their current Q219 links unchanged.",
+  "question": "Should country names used as national-team participants link to the country or to the specific team identified by the sporting context?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "moscow",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:991:23",
+   "aida:992:18",
+   "aida:995:22",
+   "aida:995:23"
+  ],
+  "interpretations": [
+   "Preserve the named geographic vehicle: keep Moscow (Q649).",
+   "Resolve the represented national actor to Russia (Q159).",
+   "Resolve to Government of Russia (Q1140115) where the annotation convention treats the referent as the federal executive, rather than the state broadly."
+  ],
+  "material": true,
+  "provisional_action": "Defer these occurrences and leave their current Q649 links unchanged until the metonymy convention is specified.",
+  "question": "How should capital-name metonyms for national state authority be linked?",
+  "n_affected": 4,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "tunbridge wells",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1060:13",
+   "aida:1070:54"
+  ],
+  "interpretations": [
+   "Link the explicitly named place: Royal Tunbridge Wells (Q665489).",
+   "Resolve the location metonymically to the cricket venue, retaining Nevill Ground (Q2378197) if that venue interpretation is intended."
+  ],
+  "material": true,
+  "provisional_action": "Defer both occurrences and leave their current links unchanged pending policy clarification.",
+  "question": "When a cricket report names a town as the match location, should the link represent the named town or the implied cricket ground?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 1,
+  "C_differs_from_A_on_affected": 2,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "el salvador",
+  "category": "P1_sports_metonymy",
+  "affected_occurrence_ids": [
+   "aida:1094:1",
+   "aida:1094:4",
+   "aida:1094:8"
+  ],
+  "interpretations": [
+   "Resolve the contextual sporting referent to Q188228, El Salvador men's national football team; keep all current links.",
+   "Preserve the country entity for country-name metonyms, linking all three mentions to Q792, El Salvador."
+  ],
+  "material": true,
+  "provisional_action": "Defer all three occurrences and retain their current Q188228 links until the annotation convention is clarified.",
+  "question": "Should country-name mentions used as national-team metonyms link to the participating team or to the country?",
+  "n_affected": 3,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "haitai",
+  "category": "P2_demonym",
+  "affected_occurrence_ids": [
+   "aida:1124:7",
+   "aida:957:12",
+   "aida:957:17",
+   "aida:957:19",
+   "aida:957:9"
+  ],
+  "interpretations": [
+   "Use the period-specific team identity: relink all five occurrences to Q31180851 (Haitai Tigers).",
+   "Normalize historical team names to the continuing franchise: relink all five occurrences to Q490621 (Kia Tigers)."
+  ],
+  "material": true,
+  "provisional_action": "Defer all five occurrences and leave existing links unchanged until the historical-team versus continuing-franchise convention is specified.",
+  "question": "Should historical Haitai baseball mentions link to the dedicated Haitai Tigers item or to the continuing franchise represented by Kia Tigers?",
+  "n_affected": 5,
+  "A_wrong_on_affected": 5,
+  "C_differs_from_A_on_affected": 5,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "libyan",
+  "category": "P2_demonym",
+  "affected_occurrence_ids": [
+   "aida:1013:28"
+  ],
+  "interpretations": [
+   "Ground nationality adjectives to their country: retain Q1016 (Libya).",
+   "Ground nationality adjectives describing people to the corresponding population: relink to Q1432897 (Libyans)."
+  ],
+  "material": true,
+  "provisional_action": "Defer and leave Q1016 unchanged until the annotation convention is specified.",
+  "question": "Should a nationality adjective modifying individuals be grounded to the country or to its population?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "panamanian",
+  "category": "P2_demonym",
+  "affected_occurrence_ids": [
+   "aida:954:14",
+   "aida:954:3"
+  ],
+  "interpretations": [
+   "Normalize national affiliation to the country, retaining Q804.",
+   "Normalize demonyms describing people to the population item Q20747504, while treating institutional affiliation separately.",
+   "Treat nationality adjectives as non-entity modifiers and assign NIL."
+  ],
+  "material": true,
+  "provisional_action": "Defer and preserve the current Q804 links.",
+  "question": "How should attributive nationality adjectives be annotated?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "panamanian",
+  "category": "P2_demonym",
+  "affected_occurrence_ids": [
+   "aida:954:21"
+  ],
+  "interpretations": [
+   "Resolve “the Panamanian” to Roberto Durán and relink to Q471571.",
+   "Apply demonym-to-country normalization and retain Q804.",
+   "Apply demonym-to-population normalization and relink to Q20747504."
+  ],
+  "material": true,
+  "provisional_action": "Defer and preserve the current Q804 link.",
+  "question": "Should a nominal demonym with an explicit personal antecedent link to that person or retain a nationality-based target?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 1,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "rwandan",
+  "category": "P2_demonym",
+  "affected_occurrence_ids": [
+   "aida:1126:0",
+   "aida:1126:18",
+   "aida:1126:19",
+   "aida:1126:2",
+   "aida:1126:23",
+   "aida:1126:8"
+  ],
+  "interpretations": [
+   "Normalize nationality and state-affiliation adjectives to their country: retain Q1037 for all six occurrences.",
+   "Require an independently referring entity mention: mark these adjectival spans NIL."
+  ],
+  "material": true,
+  "provisional_action": "Defer all six occurrences and leave their existing Q1037 links unchanged.",
+  "question": "Should nationality adjectives such as 'Rwandan' link to the associated country, or be NIL because they do not independently name an entity?",
+  "n_affected": 6,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ },
+ {
+  "population": "turkish",
+  "category": "P2_demonym",
+  "affected_occurrence_ids": [
+   "aida:1104:7",
+   "aida:1104:8"
+  ],
+  "interpretations": [
+   "Team-affiliation interpretation: retain Q483856 because these are supporters of Turkey's men's national football team.",
+   "Nationality interpretation: link to Q43 because 'Turkish' describes the spectators' national affiliation, not the team itself."
+  ],
+  "material": true,
+  "provisional_action": "Defer both occurrences and leave their existing links unchanged pending clarification.",
+  "question": "Should national adjectives modifying fans or crowds link to the supported national team or to the country denoted by the nationality?",
+  "n_affected": 2,
+  "A_wrong_on_affected": 2,
+  "C_differs_from_A_on_affected": 2,
+  "diagnostic": "useful"
+ },
+ {
+  "population": "yugoslavia",
+  "category": "P3_historical",
+  "affected_occurrence_ids": [
+   "aida:997:10"
+  ],
+  "interpretations": [
+   "Retain Q36704 for Yugoslavia broadly when no historical regime is explicitly named.",
+   "Use Q83286 for the Socialist Federal Republic of Yugoslavia, the immediate predecessor whose breakup produced the countries discussed."
+  ],
+  "material": true,
+  "provisional_action": "Defer and leave the current Q36704 link unchanged pending clarification.",
+  "question": "Should an unqualified 'former Yugoslavia' reference to the predecessor territory use the broad historical-country item or the specific socialist-state item?",
+  "n_affected": 1,
+  "A_wrong_on_affected": 0,
+  "C_differs_from_A_on_affected": 0,
+  "diagnostic": "unnecessary"
+ }
+]

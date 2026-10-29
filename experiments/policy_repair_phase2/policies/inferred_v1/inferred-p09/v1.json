@@ -1,0 +1,65 @@
+{
+ "policy_id": "inferred-p09",
+ "version": 1,
+ "category": "reference_inconsistency",
+ "statement": "The sample does not establish a reliable policy for collapsing historical predecessors or states into later or broader entities. Brisbane's 1996 match result points to Brisbane Lions rather than the contemporary Brisbane Bears, and a 1996 Yugoslavia affiliation points to an item described as ending in 1992.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Predecessor and successor sports clubs",
+  "Historically changing states with reused names"
+ ],
+ "exceptions": [
+  "Straight renaming of a continuing entity is covered by P08.",
+  "The Yugoslavia mention is absent from its excerpt, so its precise use must be checked."
+ ],
+ "conflict_resolution": "Use the article date and exact organizational or political identity. Flag the Brisbane target and investigate the Yugoslavia mapping; do not infer a general successor-linking or historical-name-collapsing convention from these cases.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "insufficient_reference",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:344:15",
+   "mention": "brisbane",
+   "context": "8 ( 80 ) [[Brisbane]] 10.11 ( 71 ) Fremantle 10.10 ( 70 ) Played Friday : North Melbourne 14.12 ( 96 ) Geelong 16.13 ( 109 ) Standings ( tabulate under played , won , drawn , lost , points for , against , percentage , total points ) : Brisbane 21 15 1 5 2123 1",
+   "target": "Q637601",
+   "target_label": "Brisbane Lions",
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:437:184",
+   "mention": "yugoslavia",
+   "context": "NEW YORK 1996-08-26 Results of first round matches on Monday in the U.S. Open tennis championships at the National Tennis Centre ( prefix denotes seeding ) : Women 's singles 16 - Martina Hingis ( Switzerland ) beat Angeles Montolio ( Spain ) 6-1 6-0 Anne-Gael",
+   "target": "Q36704",
+   "target_label": "Yugoslavia",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "unresolved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

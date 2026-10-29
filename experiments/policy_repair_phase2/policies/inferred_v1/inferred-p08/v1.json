@@ -1,0 +1,56 @@
+{
+ "policy_id": "inferred-p08",
+ "version": 1,
+ "category": "historical_entity",
+ "statement": "An old name can link to an entity carrying a newer preferred label when both names identify the same continuing organization. California in the 1996 baseball standings links to the Angels franchise now labeled Los Angeles Angels.",
+ "target_relation": {
+  "from_kind": "",
+  "to_kind": "",
+  "relation": ""
+ },
+ "applicable_context": [
+  "Historical organization names",
+  "Renamed sports franchises with demonstrated identity continuity"
+ ],
+ "exceptions": [
+  "A merger-created successor or a distinct predecessor is not automatically the same entity.",
+  "A newer label alone is not evidence of an anachronistic link."
+ ],
+ "conflict_resolution": "Check aliases and organizational continuity. Q743309 includes California Angels as an alias; require comparable evidence before applying this reasoning to another organization.",
+ "unresolved_choices": [],
+ "source": "inferred",
+ "rule_type": "factual_linking_rule",
+ "evidence": {
+  "derived_from_split": "aida-train sample (51)",
+  "statistics": {},
+  "strength": "strong"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:664:19",
+   "mention": "california",
+   "context": "NEW YORK 1996-08-28 Major League Baseball standings after games played on Tuesday ( tabulate under won , lost , winning percentage and games behind ) : AMERICAN LEAGUE EASTERN DIVISION W L PCT GB NEW YORK 74 57 .565 - BALTIMORE 70 61 .534 4 BOSTON 68 65 .511 7",
+   "target": "Q743309",
+   "target_label": "Los Angeles Angels",
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "proposed",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:25:21.732860+00:00",
+  "author": "gpt-6-astra (condition B inference)",
+  "parent_version": null,
+  "note": ""
+ }
+}

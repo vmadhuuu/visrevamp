@@ -1,0 +1,874 @@
+{
+  "status": "offline diagnostic; oracle-reviewer simulator outcomes from Phase 47",
+  "weights": {
+    "original": {
+      "recurrence": 0.2,
+      "source_tables": 0.2,
+      "prediction_disagreement": 0.2,
+      "candidate_ambiguity": 0.15,
+      "candidate_coverage_gap": 0.1,
+      "contextual_diversity": 0.1,
+      "existing_risk": 0.05
+    },
+    "gain": {
+      "recurrence": 0.05,
+      "source_tables": 0.0,
+      "prediction_disagreement": 0.4,
+      "candidate_ambiguity": 0.1,
+      "candidate_coverage_gap": 0.05,
+      "contextual_diversity": 0.0,
+      "existing_risk": 0.4
+    }
+  },
+  "development_logistic_coefficients": {
+    "recurrence": 0.493,
+    "source_tables": -0.479,
+    "prediction_disagreement": 3.446,
+    "candidate_ambiguity": 0.609,
+    "candidate_coverage_gap": 0.414,
+    "contextual_diversity": -0.813,
+    "existing_risk": 3.668
+  },
+  "tasks": {
+    "development": 1339,
+    "held_out": 877
+  },
+  "held_out_without_readiness": {
+    "original": {
+      "1": {
+        "judgments": 2,
+        "net": 2,
+        "hurt": 0
+      },
+      "2": {
+        "judgments": 4,
+        "net": 5,
+        "hurt": 0
+      },
+      "3": {
+        "judgments": 6,
+        "net": 6,
+        "hurt": 0
+      },
+      "5": {
+        "judgments": 10,
+        "net": 8,
+        "hurt": 0
+      },
+      "10": {
+        "judgments": 20,
+        "net": 24,
+        "hurt": 0
+      },
+      "17": {
+        "judgments": 34,
+        "net": 52,
+        "hurt": 0
+      },
+      "18": {
+        "judgments": 36,
+        "net": 55,
+        "hurt": 0
+      }
+    },
+    "original_quota6": {
+      "1": {
+        "judgments": 2,
+        "net": 2,
+        "hurt": 0
+      },
+      "2": {
+        "judgments": 4,
+        "net": 5,
+        "hurt": 0
+      },
+      "3": {
+        "judgments": 6,
+        "net": 6,
+        "hurt": 0
+      },
+      "5": {
+        "judgments": 10,
+        "net": 8,
+        "hurt": 0
+      },
+      "10": {
+        "judgments": 20,
+        "net": 22,
+        "hurt": 0
+      },
+      "17": {
+        "judgments": 34,
+        "net": 36,
+        "hurt": 0
+      },
+      "18": {
+        "judgments": 36,
+        "net": 37,
+        "hurt": 0
+      }
+    },
+    "gain": {
+      "1": {
+        "judgments": 2,
+        "net": 1,
+        "hurt": 0
+      },
+      "2": {
+        "judgments": 4,
+        "net": 22,
+        "hurt": 0
+      },
+      "3": {
+        "judgments": 6,
+        "net": 25,
+        "hurt": 0
+      },
+      "5": {
+        "judgments": 10,
+        "net": 38,
+        "hurt": 0
+      },
+      "10": {
+        "judgments": 20,
+        "net": 40,
+        "hurt": 0
+      },
+      "17": {
+        "judgments": 34,
+        "net": 65,
+        "hurt": 0
+      },
+      "18": {
+        "judgments": 36,
+        "net": 69,
+        "hurt": 0
+      }
+    },
+    "gain_quota6": {
+      "1": {
+        "judgments": 2,
+        "net": 1,
+        "hurt": 0
+      },
+      "2": {
+        "judgments": 4,
+        "net": 22,
+        "hurt": 0
+      },
+      "3": {
+        "judgments": 6,
+        "net": 25,
+        "hurt": 0
+      },
+      "5": {
+        "judgments": 10,
+        "net": 38,
+        "hurt": 0
+      },
+      "10": {
+        "judgments": 20,
+        "net": 51,
+        "hurt": 0
+      },
+      "17": {
+        "judgments": 34,
+        "net": 81,
+        "hurt": 0
+      },
+      "18": {
+        "judgments": 36,
+        "net": 81,
+        "hurt": 0
+      }
+    }
+  },
+  "held_out_ready_first": {
+    "original": {
+      "repair_ready_of_top60": 58,
+      "curve": {
+        "1": {
+          "judgments": 2,
+          "net": 2,
+          "hurt": 0
+        },
+        "2": {
+          "judgments": 4,
+          "net": 5,
+          "hurt": 0
+        },
+        "3": {
+          "judgments": 6,
+          "net": 6,
+          "hurt": 0
+        },
+        "5": {
+          "judgments": 10,
+          "net": 8,
+          "hurt": 0
+        },
+        "10": {
+          "judgments": 20,
+          "net": 24,
+          "hurt": 0
+        },
+        "17": {
+          "judgments": 34,
+          "net": 52,
+          "hurt": 0
+        },
+        "18": {
+          "judgments": 36,
+          "net": 53,
+          "hurt": 0
+        }
+      }
+    },
+    "gain": {
+      "repair_ready_of_top60": 49,
+      "curve": {
+        "1": {
+          "judgments": 2,
+          "net": 1,
+          "hurt": 0
+        },
+        "2": {
+          "judgments": 4,
+          "net": 22,
+          "hurt": 0
+        },
+        "3": {
+          "judgments": 6,
+          "net": 23,
+          "hurt": 0
+        },
+        "5": {
+          "judgments": 10,
+          "net": 35,
+          "hurt": 0
+        },
+        "10": {
+          "judgments": 20,
+          "net": 38,
+          "hurt": 0
+        },
+        "17": {
+          "judgments": 34,
+          "net": 64,
+          "hurt": 0
+        },
+        "18": {
+          "judgments": 36,
+          "net": 64,
+          "hurt": 0
+        }
+      }
+    }
+  },
+  "live_recommended": {
+    "original_6_per_type": {
+      "materialized": 18,
+      "visible": 17,
+      "development": {
+        "tasks": 8,
+        "net": 13,
+        "hurt": 0
+      },
+      "held_out": {
+        "tasks": 9,
+        "net": 21,
+        "hurt": 0
+      },
+      "shortlist": [
+        {
+          "mention": "j2 league",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8802,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "abc",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8722,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "j1 league",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.87,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "usa",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8672,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "chicago",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.864,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "los angeles",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8543,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "netherlands",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7833,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "france",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7781,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "germany",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.778,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "indonesia",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7779,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "greece",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7696,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "nbc",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7405,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "wyong sc",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5911,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "fir0002",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5814,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "umina united",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5455,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "omori",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.512,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "dynamo-jinestra odesa",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.505,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "harrah's showroom",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5018,
+          "readiness": "not_repair_ready"
+        }
+      ]
+    },
+    "original_9_per_type": {
+      "materialized": 27,
+      "visible": 24,
+      "development": {
+        "tasks": 11,
+        "net": 16,
+        "hurt": 0
+      },
+      "held_out": {
+        "tasks": 13,
+        "net": 36,
+        "hurt": 0
+      },
+      "shortlist": [
+        {
+          "mention": "j2 league",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8802,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "abc",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8722,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "j1 league",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.87,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "usa",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8672,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "chicago",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.864,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "los angeles",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8543,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "paris",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8468,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "barcelona",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8346,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "aut",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.7961,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "netherlands",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7833,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "france",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7781,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "germany",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.778,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "indonesia",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7779,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "greece",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7696,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "nbc",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7405,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "cbs",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7397,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "poland",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7372,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "hbo",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7212,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "wyong sc",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5911,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "fir0002",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5814,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "umina united",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5455,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "omori",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.512,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "dynamo-jinestra odesa",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.505,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "harrah's showroom",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5018,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "s.p.s.c.",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.5011,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "already done",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.4929,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "philippine",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.4817,
+          "readiness": "repair_ready"
+        }
+      ]
+    },
+    "gain_6_per_type": {
+      "materialized": 18,
+      "visible": 11,
+      "development": {
+        "tasks": 4,
+        "net": 13,
+        "hurt": 0
+      },
+      "held_out": {
+        "tasks": 7,
+        "net": 24,
+        "hurt": 0
+      },
+      "shortlist": [
+        {
+          "mention": "elk",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8701,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "wgl",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8628,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "lbh",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8599,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "sep",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8587,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "oka",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8555,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "ger",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8552,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "konno",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8363,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "abe",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8345,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "yes!",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8296,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "usami",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8214,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "john hunt",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8164,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "sin",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8069,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "wyong sc",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7619,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "noah m. wells",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7537,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "fujiharu",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7194,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "umina united",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7155,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "oul 3",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7118,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "already done",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7114,
+          "readiness": "not_repair_ready"
+        }
+      ]
+    },
+    "gain_9_per_type": {
+      "materialized": 27,
+      "visible": 18,
+      "development": {
+        "tasks": 6,
+        "net": 33,
+        "hurt": 0
+      },
+      "held_out": {
+        "tasks": 12,
+        "net": 58,
+        "hurt": 0
+      },
+      "shortlist": [
+        {
+          "mention": "elk",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8701,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "wgl",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8628,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "lbh",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8599,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "sep",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8587,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "oka",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8555,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "ger",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8552,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "hoc",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8547,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "aut",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8539,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "arg",
+          "review_type": "Conflicting Recurring Link",
+          "priority_score": 0.8529,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "konno",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8363,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "abe",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8345,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "yes!",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8296,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "usami",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8214,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "john hunt",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8164,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "sin",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.8069,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "gdp",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7971,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "cle",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7966,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "ftc",
+          "review_type": "Ambiguous Entity",
+          "priority_score": 0.7906,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "wyong sc",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7619,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "noah m. wells",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7537,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "fujiharu",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7194,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "umina united",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7155,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "oul 3",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7118,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "already done",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7114,
+          "readiness": "not_repair_ready"
+        },
+        {
+          "mention": "women's +75 kg",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.7002,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "omori",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.6992,
+          "readiness": "repair_ready"
+        },
+        {
+          "mention": "azot cherkasy",
+          "review_type": "Missing Candidate / NIL",
+          "priority_score": 0.696,
+          "readiness": "repair_ready"
+        }
+      ]
+    }
+  }
+}

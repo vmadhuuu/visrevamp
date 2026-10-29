@@ -1,0 +1,409 @@
+{
+  "schema_version": "external-calibration-runtime-features-v2",
+  "status": "prospective_design_only",
+  "canonical_experiment": {
+    "contract": "wikidatatables2024_r2_experiment_contract.md",
+    "initial_annotator": "gpt-5.6-luna",
+    "primary_repair_model": "gpt-5.6-terra",
+    "targeted_repair_calls": 1000,
+    "evaluation_only_random_repair_calls": 1000,
+    "verifier_calls": 0,
+    "verifier_fields_primary_eligible": false
+  },
+  "principles": {
+    "availability_cutoff": "Every predictor must be materialized before official evaluation labels are accessible.",
+    "primary_model": "Small interpretable multinomial logistic model; raw identifiers and text are trace fields, not learned representations.",
+    "missingness": "Never fabricate a value. Fit imputations on development components only and add a missing indicator.",
+    "label_boundary": "Runtime features and evaluation-only fields are stored in separate artifacts and namespaces."
+  },
+  "frozen_mammotab_provenance": {
+    "stable_identifier": "target_id",
+    "base_confidence_available": false,
+    "repair_confidence": "Self-reported by the Phase 3 repair model and uncalibrated.",
+    "verifier_confidence": "Self-reported by the Phase 3 verifier and uncalibrated.",
+    "candidate_fields_observed": [
+      "uri",
+      "label",
+      "description",
+      "aliases",
+      "types",
+      "ranker_score",
+      "retrieval_score",
+      "semantic_similarity",
+      "ranker_signals"
+    ],
+    "request_metadata_observed": [
+      "input_tokens",
+      "cached_input_tokens",
+      "output_tokens",
+      "estimated_cost_usd",
+      "model",
+      "reasoning_effort"
+    ]
+  },
+  "fields": [
+    {
+      "name": "target_id",
+      "role": "trace_only",
+      "type": "string",
+      "source": "Dataset adapter from dataset version, table, row, column, and task",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_calls",
+      "leakage_risk": "low",
+      "missing_handling": "Fatal validation error",
+      "primary_model_use": false
+    },
+    {
+      "name": "table_id",
+      "role": "trace_and_group",
+      "type": "string",
+      "source": "External corpus table filename or declared table identifier",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_calls",
+      "leakage_risk": "medium: high-cardinality identifiers can memorize development tables",
+      "missing_handling": "Fatal validation error",
+      "primary_model_use": false
+    },
+    {
+      "name": "row_index",
+      "role": "trace_only",
+      "type": "integer",
+      "source": "External corpus target coordinates",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_calls",
+      "leakage_risk": "low",
+      "missing_handling": "Fatal validation error",
+      "primary_model_use": false
+    },
+    {
+      "name": "column_index",
+      "role": "trace_only",
+      "type": "integer",
+      "source": "External corpus target coordinates",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_calls",
+      "leakage_risk": "low",
+      "missing_handling": "Fatal validation error",
+      "primary_model_use": false
+    },
+    {
+      "name": "component_id",
+      "role": "group_and_feature",
+      "type": "string",
+      "source": "SHA-256 of sorted table IDs in the label-blind duplicate/template component",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_split",
+      "leakage_risk": "medium: use only component size/count summaries as predictors; never one-hot the ID",
+      "missing_handling": "Fatal validation error",
+      "primary_model_use": false
+    },
+    {
+      "name": "original_entity_uri",
+      "role": "trace_and_call_input",
+      "type": ["string", "null"],
+      "source": "Frozen base annotation",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": "Requires a frozen external base annotator",
+      "deployment_availability": "before_repair_call",
+      "leakage_risk": "high if entity identity is learned; URI may correlate with public gold",
+      "missing_handling": "Represent explicit NIL separately",
+      "primary_model_use": false
+    },
+    {
+      "name": "original_is_nil",
+      "role": "predictor",
+      "type": "boolean",
+      "source": "Derived from frozen base annotation without labels",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_repair_call",
+      "leakage_risk": "low",
+      "missing_handling": "Fatal if base prediction is missing rather than NIL",
+      "primary_model_use": true
+    },
+    {
+      "name": "repair_action",
+      "role": "predictor",
+      "type": "enum",
+      "allowed_values": ["retain_original", "select_candidate", "predict_nil", "unresolved", "call_failure"],
+      "source": "Frozen structured first-pass output",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_first_pass",
+      "leakage_risk": "low",
+      "missing_handling": "Use call_failure; never drop the record",
+      "primary_model_use": true
+    },
+    {
+      "name": "repair_proposed_entity_uri",
+      "role": "trace_and_call_input",
+      "type": ["string", "null"],
+      "source": "Frozen structured first-pass output",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_first_pass",
+      "leakage_risk": "high if raw identity is learned",
+      "missing_handling": "Null only for retain, unresolved, or failure",
+      "primary_model_use": false
+    },
+    {
+      "name": "repair_is_change",
+      "role": "predictor",
+      "type": "boolean",
+      "source": "URI-normalized comparison of original and first-pass result",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_first_pass",
+      "leakage_risk": "low",
+      "missing_handling": "False only for explicit retain; otherwise missing indicator",
+      "primary_model_use": true
+    },
+    {
+      "name": "repair_self_reported_confidence",
+      "role": "predictor",
+      "type": ["number", "null"],
+      "range": [0, 1],
+      "source": "Frozen structured first-pass output",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_first_pass",
+      "leakage_risk": "medium: prompt/model dependent and not calibrated",
+      "missing_handling": "Development median plus missing indicator",
+      "primary_model_use": true
+    },
+    {
+      "name": "verifier_action",
+      "role": "predictor",
+      "type": "enum",
+      "allowed_values": ["accept_repair", "retain_original", "predict_nil", "unresolved", "not_called", "call_failure"],
+      "source": "Frozen structured verifier output and call ledger",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_verifier",
+      "leakage_risk": "low",
+      "missing_handling": "Use not_called or call_failure explicitly",
+      "primary_model_use": false,
+      "optional_later_ablation_only": true
+    },
+    {
+      "name": "verifier_entity_uri",
+      "role": "trace_only",
+      "type": ["string", "null"],
+      "source": "Frozen structured verifier output",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_verifier",
+      "leakage_risk": "high if raw identity is learned",
+      "missing_handling": "Null for unresolved, retain, not_called, or failure",
+      "primary_model_use": false,
+      "optional_later_ablation_only": true
+    },
+    {
+      "name": "verifier_self_reported_confidence",
+      "role": "predictor",
+      "type": ["number", "null"],
+      "range": [0, 1],
+      "source": "Frozen structured verifier output",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_verifier",
+      "leakage_risk": "medium: prompt/model dependent and not calibrated",
+      "missing_handling": "Development median plus not_called/missing indicator",
+      "primary_model_use": false,
+      "optional_later_ablation_only": true
+    },
+    {
+      "name": "repair_verifier_agreement",
+      "role": "predictor",
+      "type": "enum",
+      "allowed_values": ["same_changed_entity", "same_preserve", "different_entity", "change_vs_preserve", "any_abstention", "verifier_not_called", "failure"],
+      "source": "Label-free normalized comparison of structured outputs",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_verifier",
+      "leakage_risk": "low",
+      "missing_handling": "Use explicit not_called/failure category",
+      "primary_model_use": false,
+      "optional_later_ablation_only": true
+    },
+    {
+      "name": "candidate_count",
+      "role": "predictor",
+      "type": "integer",
+      "source": "Frozen candidate-evidence artifact supplied to the repair call",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": "Requires frozen external candidate retrieval",
+      "deployment_availability": "before_repair_call",
+      "leakage_risk": "high if gold was injected or used to filter candidates",
+      "missing_handling": "Zero is valid; missing artifact is a separate indicator",
+      "primary_model_use": true
+    },
+    {
+      "name": "proposal_in_candidate_whitelist",
+      "role": "predictor",
+      "type": ["boolean", "null"],
+      "source": "Membership in the exact frozen candidate list supplied to the call",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_first_pass",
+      "leakage_risk": "high if candidate generation used gold; candidate audit is mandatory",
+      "missing_handling": "Null for no proposal; otherwise false is meaningful",
+      "primary_model_use": true
+    },
+    {
+      "name": "proposal_candidate_rank",
+      "role": "predictor",
+      "type": ["integer", "null"],
+      "source": "Rank in frozen candidate-evidence artifact",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": "Requires the same documented ranker fields externally",
+      "deployment_availability": "after_first_pass",
+      "leakage_risk": "medium: ranker provenance may contain label-trained components",
+      "missing_handling": "Set to candidate_count plus one with missing indicator for out-of-list; null for no proposal",
+      "primary_model_use": true
+    },
+    {
+      "name": "proposal_retrieval_score",
+      "role": "predictor",
+      "type": ["number", "null"],
+      "source": "Frozen candidate-evidence artifact",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": "Only if the external retriever emits the same documented score",
+      "deployment_availability": "before_or_after_first_pass",
+      "leakage_risk": "medium: snapshot and score scale drift",
+      "missing_handling": "Development median plus missing indicator; no cross-corpus rescaling from labels",
+      "primary_model_use": true
+    },
+    {
+      "name": "proposal_semantic_score",
+      "role": "predictor",
+      "type": ["number", "null"],
+      "source": "Frozen semantic_similarity/ranker_score field with one canonical choice declared in the manifest",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": "Conditional on external ranker compatibility",
+      "deployment_availability": "before_or_after_first_pass",
+      "leakage_risk": "medium: score may be model- or corpus-specific",
+      "missing_handling": "Development median plus missing indicator",
+      "primary_model_use": true
+    },
+    {
+      "name": "top_two_score_margin",
+      "role": "predictor",
+      "type": ["number", "null"],
+      "source": "Difference between the top two canonical frozen candidate scores",
+      "existed_in_frozen_mammotab": "derivable from stored ranked candidates",
+      "externally_reproducible": "Conditional on at least two comparable candidate scores",
+      "deployment_availability": "before_repair_call",
+      "leakage_risk": "medium: score scales must be frozen",
+      "missing_handling": "Null plus missing indicator when fewer than two scored candidates",
+      "primary_model_use": true
+    },
+    {
+      "name": "context_completeness",
+      "role": "predictor",
+      "type": "object",
+      "subfields": ["has_headers", "has_row_context", "has_column_context", "has_table_context", "nonempty_cell_count_bin"],
+      "source": "Frozen repair request before calls",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_repair_call",
+      "leakage_risk": "low if based only on raw table content",
+      "missing_handling": "Explicit false/unknown indicators",
+      "primary_model_use": true
+    },
+    {
+      "name": "component_recurrence_summary",
+      "role": "predictor",
+      "type": "object",
+      "subfields": ["component_table_count", "surface_recurrence_count", "schema_recurrence_count"],
+      "source": "Label-blind table/component construction",
+      "existed_in_frozen_mammotab": "partially: group/component fields existed",
+      "externally_reproducible": true,
+      "deployment_availability": "before_split",
+      "leakage_risk": "medium: must be calculated inside the corpus without outcome labels",
+      "missing_handling": "Use one for singleton recurrence; missing component is fatal",
+      "primary_model_use": true
+    },
+    {
+      "name": "risk_and_quarantine_reason",
+      "role": "predictor_and_stratifier",
+      "type": "array[string]",
+      "source": "Frozen external label-blind VisRevamp risk-selection contract; historical MAmmoTab labels/scores are not copied",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": "Only after the external risk rule is preregistered",
+      "deployment_availability": "before_repair_call",
+      "leakage_risk": "high if rule design or thresholds inspect final labels",
+      "missing_handling": "Use explicit no_reason category",
+      "primary_model_use": true
+    },
+    {
+      "name": "entity_metadata_summary",
+      "role": "predictor",
+      "type": "object",
+      "subfields": ["description_present", "alias_count_bin", "type_count_bin", "original_proposal_type_overlap_bin"],
+      "source": "Frozen candidate snapshot and exact evidence supplied to calls",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "before_or_after_first_pass",
+      "leakage_risk": "medium: knowledge graph snapshot drift; no gold types may be added",
+      "missing_handling": "Presence/count bins include unknown category",
+      "primary_model_use": true
+    },
+    {
+      "name": "request_usage",
+      "role": "cost_predictor_and_ledger",
+      "type": "object",
+      "subfields": ["model_id", "input_tokens", "cached_input_tokens", "output_tokens", "estimated_cost_usd", "retry_count", "schema_valid"],
+      "source": "Frozen provider response metadata and deterministic price table",
+      "existed_in_frozen_mammotab": true,
+      "externally_reproducible": true,
+      "deployment_availability": "after_each_call",
+      "leakage_risk": "low for cost allocation; model ID can encode run order and must not proxy labels",
+      "missing_handling": "Missing usage remains null and is reconciled to the request ledger",
+      "primary_model_use": false
+    }
+  ],
+  "evaluation_only_exclusions": [
+    {
+      "name": "official_label_uri",
+      "reason": "Ground truth; evaluator-only"
+    },
+    {
+      "name": "original_correct",
+      "reason": "Derived from ground truth"
+    },
+    {
+      "name": "proposal_correct",
+      "reason": "Derived from ground truth"
+    },
+    {
+      "name": "repair_damage_or_other_outcome",
+      "reason": "Evaluation target, never a runtime predictor"
+    },
+    {
+      "name": "gold_candidate_rank_or_gold_in_candidate_set",
+      "reason": "Gold-conditioned retrieval evidence"
+    },
+    {
+      "name": "ground_truth_derived_risk",
+      "reason": "Outcome leakage"
+    },
+    {
+      "name": "retrospective_frontier_membership",
+      "reason": "Computed from held-out outcomes"
+    },
+    {
+      "name": "threshold_selected_from_final_test",
+      "reason": "Post-test policy optimization"
+    },
+    {
+      "name": "feature_added_after_final_label_access",
+      "reason": "Unregistered post-outcome feature"
+    }
+  ]
+}

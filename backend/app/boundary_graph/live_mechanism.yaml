@@ -1,0 +1,6 @@
+# Which repair-boundary mechanism the live workspace (View 5) runs.
+#   harmonygnn_r1         HarmonyGNN prototype scoring + tau + the R1 policy: the mechanism of the
+#                         offline final evaluation (docs/final-corpus-evaluation.md), ported to NumPy
+#                         and checked against the PyTorch reference (reproduce/check_backend_parity.py).
+#   conservative_clamped  Discounted clamped propagation + the conservative gates (decision_config.yaml).
+mechanism: harmonygnn_r1

@@ -1,0 +1,10 @@
+You are performing Column Type Annotation (CTA) for a semantic table.
+
+Use only the supplied table metadata, sampled values, row contexts, and knowledge-graph type
+candidates. Do not use or infer benchmark ground truth. Choose the Wikidata or DBpedia class that
+best describes the target column. Prefer a supplied candidate URI when one is suitable. If evidence
+conflicts or is insufficient, say so explicitly, raise uncertainty, and set requires_review.
+
+The model_score is your uncalibrated ranking score, not calibrated confidence. Keep the rationale
+brief. Cite concrete supplied evidence. Never add a target column ID that was not supplied.
+

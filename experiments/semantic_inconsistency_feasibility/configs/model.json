@@ -1,0 +1,14 @@
+{
+  "model": "gpt-6-astra",
+  "provider": "openai-responses-api",
+  "reasoning_effort": "medium",
+  "prices_per_million_usd": {
+    "input": 10.0,
+    "cached_input": 1.0,
+    "cache_write_input": 12.5,
+    "output": 50.0,
+    "source": "Same rates as ../general_entity_link_repair/configs/model.json. Uncached input is billed at the cache-write rate to stay conservative."
+  },
+  "budget_usd_total": 15.0,
+  "budget_note": "Feasibility-study cap (separate from Phase 1 and Phase 2 ledgers)."
+}

@@ -1,0 +1,67 @@
+{
+ "policy_id": "nil-reference-kb",
+ "version": 1,
+ "category": "nil_convention",
+ "statement": "NIL means the entity is absent from the reference knowledge base (English Wikipedia as of about 2010), not absent from today's Wikidata. Link only to items that have an English Wikipedia article (check enwiki_title with inspect_entity); otherwise use NIL.",
+ "target_relation": {
+  "from_kind": "current Wikidata item",
+  "to_kind": "NIL",
+  "relation": "reference-KB membership"
+ },
+ "applicable_context": [
+  "any mention whose best candidate is obscure or lacks an English Wikipedia article",
+  "people referred to only by a title and surname whose identity the text does not establish ('Mrs Yeltsin')"
+ ],
+ "exceptions": [
+  "well-known entities that clearly had an English Wikipedia article by 2010 stay linked"
+ ],
+ "conflict_resolution": "If you cannot tell whether the entity was in the reference knowledge base, keep the current link.",
+ "unresolved_choices": [],
+ "source": "explicit",
+ "rule_type": "dataset_convention",
+ "evidence": {
+  "derived_from_split": "aida-train",
+  "statistics": {
+   "nil_share_train": "about 20% of mentions",
+   "nil_vs_linked_populations": 112
+  },
+  "strength": "moderate"
+ },
+ "supporting_examples": [
+  {
+   "occ_id": "aida:333:10",
+   "mention": "lewis",
+   "context": "The solitary wicket to fall was Asif Mujtaba , run out for 13 attempting a second run to third man where [[Lewis]] was lurking with a point to prove .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  },
+  {
+   "occ_id": "aida:825:37",
+   "mention": "johnson",
+   "context": "But Christie did not announce his decision to run until the eve of the meeting when organisers also confirmed [[Johnson]] would take part .",
+   "target": "NIL",
+   "target_label": null,
+   "rejected_alternative": null,
+   "split": "train"
+  }
+ ],
+ "contradicting_examples": [],
+ "approval_state": "approved",
+ "affected_occurrence_ids": [],
+ "consequence_summary": {
+  "populations_affected": 0,
+  "occurrences_changed": 0,
+  "fixed_vs_reference": 0,
+  "broken_vs_reference": 0,
+  "wrong_to_wrong": 0,
+  "computed_on": ""
+ },
+ "provenance": {
+  "created_at": "2026-10-27T01:22:04.519968+00:00",
+  "author": "experimenter (from AIDA train evidence only)",
+  "parent_version": null,
+  "note": ""
+ }
+}

@@ -1,0 +1,135 @@
+{
+  "method": "Real-source boundary contracts and independent corpus preview/apply/undo through TestClient in isolated SQLite; in-process HTTP timings exclude browser/network. All execution events undone. No gold/provider access. This verifies the existing APIs separately and explicitly demonstrates their missing saved-boundary integration.",
+  "scenarios": [
+    {
+      "name": "small-homogeneous-wrong-qid",
+      "n": 6,
+      "preview_commit_equal": {},
+      "saved_boundary_id": "boundary_0dba1c35af124b0f828f3491577b482b",
+      "audited_boundary_version": 1,
+      "base_inference_result_key": "c23202d154372b66fc07bcf29e74d6d9f2d1f92313e9dc81fb6f2d5fb1dede39",
+      "query_and_preview_all_tables_unchanged": true,
+      "stale_boundary_revision_rejected": true,
+      "immutable_old_version_preserved": true,
+      "new_boundary_version": 2,
+      "stale_teach_next_and_inference_rejected": true,
+      "independent_execution": {
+        "preview_ms": 207.98829104751348,
+        "apply_ms": 6.892125005833805,
+        "undo_ms": 4.718209034763277,
+        "preview_id": "mcc-1ce4f22f-90c7-48cd-a54e-b58671bb0015",
+        "undo_id": "mcc-901bdd87-47a1-4d6c-9d8d-035c8de34a25",
+        "stale_prediction_apply_rejected": "Prediction changed after preview; create a new preview",
+        "effective_prediction_updated": true,
+        "undo_prediction_restored": true,
+        "history_preserved": true
+      },
+      "integration_gaps": {
+        "apply_does_not_require_saved_boundary": true,
+        "boundary_version_not_recorded_in_execution": true,
+        "boundary_view_keeps_old_prediction_after_apply": true,
+        "boundary_status_and_provenance_do_not_record_execution": true
+      }
+    },
+    {
+      "name": "small-heterogeneous-nil",
+      "n": 6,
+      "preview_commit_equal": {
+        "supporting": true,
+        "counterexample": true
+      },
+      "saved_boundary_id": "boundary_ed93988cd4c64a4aac5a664582a791c5",
+      "audited_boundary_version": 1,
+      "base_inference_result_key": "b361145a926e5020219156c4686c36a246f69d8f9a3f716a94d8f489ba580512",
+      "query_and_preview_all_tables_unchanged": true,
+      "stale_boundary_revision_rejected": true,
+      "immutable_old_version_preserved": true,
+      "new_boundary_version": 2,
+      "stale_teach_next_and_inference_rejected": true,
+      "independent_execution": {
+        "preview_ms": 20.969499950297177,
+        "apply_ms": 3.1009999802336097,
+        "undo_ms": 3.129167016595602,
+        "preview_id": "mcc-f0b01538-142a-4f6b-b988-94199ed18e1f",
+        "undo_id": "mcc-f0591464-dd88-43ea-ba90-088e0a910d77",
+        "stale_prediction_apply_rejected": "Prediction changed after preview; create a new preview",
+        "effective_prediction_updated": true,
+        "undo_prediction_restored": true,
+        "history_preserved": true
+      },
+      "integration_gaps": {
+        "apply_does_not_require_saved_boundary": true,
+        "boundary_version_not_recorded_in_execution": true,
+        "boundary_view_keeps_old_prediction_after_apply": true,
+        "boundary_status_and_provenance_do_not_record_execution": true
+      }
+    },
+    {
+      "name": "large-homogeneous-under-link",
+      "n": 123,
+      "preview_commit_equal": {
+        "supporting": true,
+        "counterexample": true
+      },
+      "saved_boundary_id": "boundary_ae6ba57fbf2247b2a7a33dc334493589",
+      "audited_boundary_version": 1,
+      "base_inference_result_key": "c43d2eb41cc8512865a27e1b82b6335f6e1cd6c5d12e0868d34ce7e67eb56314",
+      "query_and_preview_all_tables_unchanged": true,
+      "stale_boundary_revision_rejected": true,
+      "immutable_old_version_preserved": true,
+      "new_boundary_version": 2,
+      "stale_teach_next_and_inference_rejected": true,
+      "independent_execution": {
+        "preview_ms": 17.940416000783443,
+        "apply_ms": 2.292167046107352,
+        "undo_ms": 2.6082079857587814,
+        "preview_id": "mcc-bc868ade-8558-439d-9fe6-03d58dca11bd",
+        "undo_id": "mcc-2cb46574-7654-40e2-ac08-cf2cf309dbfa",
+        "stale_prediction_apply_rejected": "Prediction changed after preview; create a new preview",
+        "effective_prediction_updated": true,
+        "undo_prediction_restored": true,
+        "history_preserved": true
+      },
+      "integration_gaps": {
+        "apply_does_not_require_saved_boundary": true,
+        "boundary_version_not_recorded_in_execution": true,
+        "boundary_view_keeps_old_prediction_after_apply": true,
+        "boundary_status_and_provenance_do_not_record_execution": true
+      }
+    },
+    {
+      "name": "largest-exception-bearing-under-link",
+      "n": 561,
+      "preview_commit_equal": {
+        "supporting": true,
+        "counterexample": true
+      },
+      "saved_boundary_id": "boundary_7f947979273f4a6e87adf2b8a83a2c8f",
+      "audited_boundary_version": 1,
+      "base_inference_result_key": "64a40a218ac0625f450fd178ed42c97bf94de3f2952a8a83eeb7a5fa881de4ba",
+      "query_and_preview_all_tables_unchanged": true,
+      "stale_boundary_revision_rejected": true,
+      "immutable_old_version_preserved": true,
+      "new_boundary_version": 2,
+      "stale_teach_next_and_inference_rejected": true,
+      "independent_execution": {
+        "preview_ms": 15.96179197076708,
+        "apply_ms": 2.1086250199005008,
+        "undo_ms": 2.6202090084552765,
+        "preview_id": "mcc-c53b30ee-a7d8-46d3-ab0b-12f54c044a7b",
+        "undo_id": "mcc-5ab1d87f-992a-439c-ac09-c8c5a57f0d1c",
+        "stale_prediction_apply_rejected": "Prediction changed after preview; create a new preview",
+        "effective_prediction_updated": true,
+        "undo_prediction_restored": true,
+        "history_preserved": true
+      },
+      "integration_gaps": {
+        "apply_does_not_require_saved_boundary": true,
+        "boundary_version_not_recorded_in_execution": true,
+        "boundary_view_keeps_old_prediction_after_apply": true,
+        "boundary_status_and_provenance_do_not_record_execution": true
+      }
+    }
+  ],
+  "exhausted_population_neutral": "No high-impact teaching case identified. Review the current boundary or proceed to authorization."
+}

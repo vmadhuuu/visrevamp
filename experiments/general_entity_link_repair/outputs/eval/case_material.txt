@@ -1,0 +1,331 @@
+
+######## aida / zairean
+ aida:1241:11 cur=Q974:Democratic Republic of the Congo gold=[('Q974', 'Democratic Republic of the Congo')] grp=topic:NONE|ner:MISC
+     If he decided it was necessary and safe for the aircrew , he would not hesitate to order airdrops of food for the refugees , even against the wishes of the government in Kinshasa and the [[Zairean]] rebels who control much of east
+ aida:1241:19 cur=Q974:Democratic Republic of the Congo gold=[('Q974', 'Democratic Republic of the Congo')] grp=topic:NONE|ner:MISC
+     The rebels do not want the multinational force to deploy on the ground , for fear it might help the [[Zairean]] army regain control of the area .
+ aida:1241:27 cur=Q974:Democratic Republic of the Congo gold=[('Q974', 'Democratic Republic of the Congo')] grp=topic:NONE|ner:MISC
+     Asked if he would disregard the objections of the [[Zairean]] government , he said : " It would have to be in the last resort .
+ aida:1241:31 cur=Q974:Democratic Republic of the Congo gold=[('Q974', 'Democratic Republic of the Congo')] grp=topic:NONE|ner:MISC
+     " I know their ( the [[Zairean]] government 's ) position and I know it 's very delicate and we are very sensitive to their position also , " the general added .
+ aida:1241:33 cur=Q974:Democratic Republic of the Congo gold=[('Q974', 'Democratic Republic of the Congo')] grp=topic:NONE|ner:MISC
+     He denied that his contacts , criticised by Kinshasa , with the [[Zairean]] rebels amounted to negotiations .
+ -- B2 groups:
+    relink Q6500954 5 | Occurrences describing rebels, the army, or the government in the same December 1996 article about eastern Zaire; the adjective denotes the country, not the modified organization. | Full document context establishes the date as 1996-12-06 and repeatedly identifies Zaire and its government in Kinshasa. Inspection confirms Q6500954 is the Republic of Zaire, with capital Kinshasa and existence from 1971 to May 1997. Q974 identifies
+
+######## aida / pakistan
+ aida:1168:0 cur=Q182538:Pakistan national cricket team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:CRICKET|ner:LOC
+     CRICKET - [[PAKISTAN]] V NEW ZEALAND ONE-DAY SCOREBOARD .
+ aida:1168:4 cur=Q182538:Pakistan national cricket team gold=[('Q843', 'Pakistan')] grp=topic:CRICKET|ner:LOC
+     [ CORRECTED 14:06 GMT ] SIALKOT , [[Pakistan]] 1996-12-06 Scoreboard in the second one-day cricket international between Pakistan and New Zealand on Friday : Pakistan Saeed Anwar run out 91 ( corrects from 90 ) Zahoor Elahi b Cair
+ aida:1168:5 cur=Q182538:Pakistan national cricket team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:CRICKET|ner:LOC
+     [ CORRECTED 14:06 GMT ] SIALKOT , Pakistan 1996-12-06 Scoreboard in the second one-day cricket international between [[Pakistan]] and New Zealand on Friday : Pakistan Saeed Anwar run out 91 ( corrects from 90 ) Zahoor Elahi b Cair
+ aida:1168:7 cur=Q182538:Pakistan national cricket team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:CRICKET|ner:LOC
+     [ CORRECTED 14:06 GMT ] SIALKOT , Pakistan 1996-12-06 Scoreboard in the second one-day cricket international between Pakistan and New Zealand on Friday : [[Pakistan]] Saeed Anwar run out 91 ( corrects from 90 ) Zahoor Elahi b Cair
+ aida:1168:72 cur=Q182538:Pakistan national cricket team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:CRICKET|ner:LOC
+     Result : [[Pakistan]] won by 46 runs .
+ aida:1177:26 cur=Q182538:Pakistan national cricket team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:CRICKET|ner:LOC
+     [[Pakistan]] , who arrive in Australia later this month , are the other team competing in the World Series tournament .
+ aida:1182:33 cur=Q182538:Pakistan national cricket team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:CRICKET|ner:LOC
+     [[Pakistan]] , who arrive next week , are the third team in the triangular World Series tournament .
+ aida:1229:0 cur=Q843:Pakistan gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:NONE|ner:LOC
+     Cricket - [[Pakistan]] beat New Zealand by 46 runs .
+ aida:1229:3 cur=Q843:Pakistan gold=[('Q843', 'Pakistan')] grp=topic:NONE|ner:LOC
+     SIALKOT , [[Pakistan]] 1996-12-06 Pakistan beat New Zealand by 46 runs on Friday to take an unbeatable 2-0 lead in the three-match one-day series .
+ aida:1229:4 cur=Q843:Pakistan gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:NONE|ner:LOC
+     SIALKOT , Pakistan 1996-12-06 [[Pakistan]] beat New Zealand by 46 runs on Friday to take an unbeatable 2-0 lead in the three-match one-day series .
+ aida:1229:6 cur=Q390989:Pakistan men's national football team gold=[('Q182538', 'Pakistan national cricket team')] grp=topic:NONE|ner:LOC
+     Scores : [[Pakistan]] 277-9 , New Zealand 231
+ -- B2 groups:
+    keep Q182538 6 | Pakistan denotes a participant in an international cricket match, an innings heading, a match winner, or a team entering the World Series tournament. | These contexts explicitly describe cricket competition or team participation. Entity inspection confirms Q182538 is Pakistan's national cricket team.
+    relink Q182538 3 | Pakistan is the side beating New Zealand by 46 runs or recording a cricket innings score of 277-9. | The headline, match report, and scores identify the national cricket team. Inspection confirms Q182538 represents cricket, whereas Q843 is the country and Q390989 is the national association football team.
+    relink Q843 1 | Pakistan follows SIALKOT in the geographical dateline, rather than naming a match participant. | The marked mention occurs in 'SIALKOT, Pakistan 1996-12-06', identifying the country containing the reporting location. Inspection confirms Q843 is the sovereign state.
+    keep Q843 1 | Pakistan identifies the country in the Sialkot dateline. | The marked mention is the geographical qualifier in 'SIALKOT, Pakistan 1996-12-06', not the subsequent team mention. Q843 is the country.
+ -- B3 rule: Apply the correction where Pakistan denotes the national cricket team in fixtures, tournament participation, innings, scores, or results, but not where it denotes the country in a dateline.
+    aida:1168:0 INCLUDE The cricket scoreboard headline names Pakistan as the team facing New Zealand. 
+    aida:1168:4 EXCLUDE The marked mention is the country in the dateline 'SIALKOT, Pakistan', not the cricket team. 
+    aida:1168:5 INCLUDE Pakistan is identified as a participant in the second one-day cricket international against New Zealand. 
+    aida:1168:7 INCLUDE The mention labels Pakistan's batting innings and player scorecard. 
+    aida:1168:72 INCLUDE Pakistan is the cricket team that won the match by 46 runs. 
+    aida:1177:26 INCLUDE The sentence explicitly identifies Pakistan as a team competing in the cricket World Series tournament. 
+    aida:1182:33 INCLUDE Pakistan is explicitly the third team in the triangular cricket World Series tournament. 
+    aida:1229:3 EXCLUDE The marked mention locates Sialkot within the country of Pakistan in the dateline. 
+    aida:1229:4 INCLUDE Pakistan is the cricket team that beat New Zealand and took a 2–0 one-day series lead. 
+    aida:1229:6 INCLUDE The cricket score of 277–9 identifies Pakistan's national cricket team, not its football team. 
+
+######## aida / england
+ aida:1164:10 cur=Q21:England gold=[('Q378628', 'England men’s national rugby union team')] grp=topic:RUGBY UNION|ner:LOC
+     Cuttitta , who trainer George Coste said was certain to play on Saturday week , was named in a 21-man squad lacking only two of the team beaten 54-21 by [[England]] at Twickenham last month .
+ aida:1164:15 cur=Q21:England gold=[('Q378628', 'England men’s national rugby union team')] grp=topic:RUGBY UNION|ner:LOC
+     Stefano Bordon is out through illness and Coste said he had dropped back row Corrado Covi , who had been recalled for the [[England]] game after five years out of the national team .
+ aida:1164:19 cur=Q21:England gold=[('Q378628', 'England men’s national rugby union team')] grp=topic:RUGBY UNION|ner:LOC
+     Cuttitta announced his retirement after the 1995 World Cup , where he took issue with being dropped from the Italy side that faced [[England]] in the pool stages .
+ aida:1171:4 cur=Q21:England gold=[('Q21', 'England')] grp=topic:SOCCER|ner:LOC
+     LONDON 1996-12-06 Leeds ' [[England]] under-21 striker Lee Bowyer was fined 4,500 pounds ( $ 7,400 ) on Friday for hurling chairs at restaurant staff during a disturbance at a McDonald 's fast-food restaurant .
+ aida:1173:35 cur=Q378628:England men’s national rugby union team gold=[('Q21', 'England')] grp=topic:RUGBY UNION|ner:LOC
+     League duties restricted the Barbarians ' selectorial options but they still boast 13 internationals including [[England]] full-back Tim Stimpson and recalled wing Tony Underwood , plus All Black forwards Ian Jones and Norm Hewitt
+ aida:1173:43 cur=Q378628:England men’s national rugby union team gold=[('Q21', 'England')] grp=topic:RUGBY UNION|ner:LOC
+     Teams : Barbarians - 15 - Tim Stimpson ( [[England]] ) ; 14 - Nigel Walker ( Wales ) , 13 - Allan Bateman ( Wales ) , 12 - Gregor Townsend ( Scotland ) , 11 - Tony Underwood ( England ) ; 10 - Rob Andrew ( England ) , 9 - Rob Howl
+ aida:1173:51 cur=Q378628:England men’s national rugby union team gold=[('Q21', 'England')] grp=topic:RUGBY UNION|ner:LOC
+     Teams : Barbarians - 15 - Tim Stimpson ( England ) ; 14 - Nigel Walker ( Wales ) , 13 - Allan Bateman ( Wales ) , 12 - Gregor Townsend ( Scotland ) , 11 - Tony Underwood ( [[England]] ) ; 10 - Rob Andrew ( England ) , 9 - Rob Howl
+ aida:1173:53 cur=Q378628:England men’s national rugby union team gold=[('Q21', 'England')] grp=topic:RUGBY UNION|ner:LOC
+     Teams : Barbarians - 15 - Tim Stimpson ( England ) ; 14 - Nigel Walker ( Wales ) , 13 - Allan Bateman ( Wales ) , 12 - Gregor Townsend ( Scotland ) , 11 - Tony Underwood ( England ) ; 10 - Rob Andrew ( [[England]] ) , 9 - Rob Howl
+ aida:1173:59 cur=Q378628:England men’s national rugby union team gold=[('Q21', 'England')] grp=topic:RUGBY UNION|ner:LOC
+     Teams : Barbarians - 15 - Tim Stimpson ( England ) ; 14 - Nigel Walker ( Wales ) , 13 - Allan Bateman ( Wales ) , 12 - Gregor Townsend ( Scotland ) , 11 - Tony Underwood ( England ) ; 10 - Rob Andrew ( England ) , 9 - Rob Howley (
+ aida:1210:13 cur=Q21:England gold=[('Q21', 'England')] grp=topic:SQUASH|ner:LOC
+     Top-seeded Eyles now meets titleholder Peter Nicol of Scotland who overcame Simon Parke of [[England]] 15-7 15-12 15-12 .
+ aida:1211:11 cur=Q21:England gold=[('Q21', 'England')] grp=topic:SQUASH|ner:LOC
+     BOMBAY , India 1996-12-06 Results of semifinals in the Mahindra International squash tournament on Friday : Peter Nicol ( Scotland ) beat Simon Parke ( England ) 15-7 15-12 15-12 Rodney Eyles ( Australia ) beat Mark Cairns ( [[Eng
+ aida:1211:7 cur=Q21:England gold=[('Q21', 'England')] grp=topic:SQUASH|ner:LOC
+     BOMBAY , India 1996-12-06 Results of semifinals in the Mahindra International squash tournament on Friday : Peter Nicol ( Scotland ) beat Simon Parke ( [[England]] ) 15-7 15-12 15-12 Rodney Eyles ( Australia ) beat Mark Cairns ( E
+ aida:1225:4 cur=Q21:England gold=[('Q21', 'England')] grp=topic:NONE|ner:LOC
+     The 16-year-old who attended Sale Grammar School in the northern [[England]] city of Manchester died less than a day after becoming ill .
+ -- B2 groups:
+    relink Q378628 3 | England denotes the national side playing Italy in rugby union matches. | The references concern a 54–21 match at Twickenham, selection for that match, and an opponent in the 1995 Rugby World Cup. Inspection confirms Q378628 is England’s men’s national rugby union team.
+    relink Q204238 1 | England identifies the under-21 national football team for which Lee Bowyer plays. | The phrase 'England under-21 striker Lee Bowyer' explicitly identifies an age-level national-team affiliation. Search and inspection confirm Q204238 is the England national under-21 association football team.
+    keep Q378628 5 | England identifies players’ senior rugby international affiliation in the Barbarians preview and lineup. | Full context describes 13 internationals and names England full-back Tim Stimpson. The lineup uses national affiliations for internationals and clubs such as Pontypridd and Leicester for the other players, supporting the existing national rugby-team 
+    keep Q21 3 | England denotes the country represented by an individual competitor in squash singles reporting. | Simon Parke and Mark Cairns are identified by country in individual semifinal results. No England national team is competing in these matches.
+    keep Q21 1 | England is the geographic country containing Manchester. | The phrase 'the northern England city of Manchester' directly denotes the country, not a sports team.
+ -- B3 rule: Apply Q21 where England identifies a country, including a player's country designation, but not where it denotes a national side as a match opponent or an explicitly age-qualified team.
+    aida:1164:10 EXCLUDE England is the rugby union team that defeated Italy 54–21, not the country. 
+    aida:1164:15 EXCLUDE The 'England game' identifies a match against England's rugby union team. 
+    aida:1164:19 EXCLUDE England denotes the opposing rugby union team in the World Cup pool stages. 
+    aida:1171:4 EXCLUDE The explicit 'England under-21 striker' designation identifies Bowyer's membership of the national under-21 football side, rather than merely his country. 
+    aida:1173:43 INCLUDE The parenthetical gives Tim Stimpson's country designation within the Barbarians lineup, consistent with the corrected seed's identification of the same player. 
+    aida:1173:51 INCLUDE England supplies Tony Underwood's country designation in the Barbarians lineup, rather than naming a competing England side. 
+    aida:1173:53 INCLUDE England supplies Rob Andrew's country designation in the Barbarians lineup, parallel to the corrected seed's player-country usage. 
+    aida:1173:59 INCLUDE England supplies Neil Back's country designation in the Barbarians lineup, rather than identifying the team playing this fixture. 
+    aida:1210:13 INCLUDE 'Simon Parke of England' identifies the individual squash player's country. 
+    aida:1211:11 INCLUDE The parenthetical identifies Mark Cairns's country in individual squash results. 
+    aida:1211:7 INCLUDE The parenthetical identifies Simon Parke's country in individual squash results. 
+    aida:1225:4 INCLUDE England is the geographic country containing Manchester. 
+
+######## biodivtab / delaware
+ bd:008851b16aa04124b3a9195676604f35:79:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Lepomis macrochirus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:008851b16aa04124b3a9195676604f35:80:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Luxilus cornutus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:008851b16aa04124b3a9195676604f35:81:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Rhinichthys atratulus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:097c576b688e46eca8583b1de1a84a59:79:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Lepomis macrochirus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:097c576b688e46eca8583b1de1a84a59:81:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Rhinichthys atratulus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:097c576b688e46eca8583b1de1a84a59:83:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus atromaculatus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:0ffeda696bba402284a382ab877bb9e7:79:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Lepomis macrochirus,Lepomis", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.91027
+ bd:0ffeda696bba402284a382ab877bb9e7:82:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Salmo trutta,Salmo", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:2504d3d1356b4e0b85f10170bdbaeaf1:7:12 cur=Q1393:Delaware gold=[('Q1393', 'Delaware')] grp=header:origin_state
+     {"wildlife_number_struck_actual": "227", "effect_impact_to_flight": "Other", "flightdate": "2003-08-17T00:00:00", "effect_indicated_damage": "Caused damage", "aircraft_number_of_engines": "2", "aircraft_airline_operator": "BUSINES
+ bd:41952d192bb044e5bf2172e3e38612f9:80:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Luxilus cornutus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "latitude": "40.712369", "longitude": "-75.910277"}
+ bd:41952d192bb044e5bf2172e3e38612f9:82:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Salmo trutta", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "latitude": "40.712369", "longitude": "-75.910277"}
+ bd:41952d192bb044e5bf2172e3e38612f9:84:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus corporalis", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "latitude": "40.712369", "longitude": "-75.910277"
+ bd:60163f2ce4f14bc3a257ab8ea56c6126:79:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Lepomis macrochirus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:60163f2ce4f14bc3a257ab8ea56c6126:83:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus atromaculatus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:8249f8533f764f6dbd195a872c18fd6d:80:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "L.cornutus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:8249f8533f764f6dbd195a872c18fd6d:81:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "R.atratulus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:b4f794ef33814848af1a75989a554370:79:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Lepomis macrochirus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997/August", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277
+ bd:b4f794ef33814848af1a75989a554370:81:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Rhinichthys atratulus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997/August", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.9102
+ bd:b4f794ef33814848af1a75989a554370:82:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Salmo trutta", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997/August", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:b4f794ef33814848af1a75989a554370:84:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus corporalis", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997/August", "month": "8", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.91027
+ bd:b9b284ef0bd745749d71bb983ba9ace9:7:12 cur=Q1393:Delaware gold=[('Q1393', 'Delaware')] grp=header:origin_state
+     {"wildlife_number_struck_actual": "227", "effect_impact_to_flight": "Other", "flightdate": "2003-08-17T00:00:00", "effect_indicated_damage": "Caused damage", "aircraft_number_of_engines": "2", "aircraft_airline_operator": "BUSINES
+ bd:cdb29eaf5d6145d6978fd9c9d474a11d:80:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Luxilus cornutus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "Aug-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:cdb29eaf5d6145d6978fd9c9d474a11d:81:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Rhinichthys atratulus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "Aug-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.9102
+ bd:cdb29eaf5d6145d6978fd9c9d474a11d:83:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus atromaculatus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "Aug-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.91
+ bd:d25a9ef3b12244ef9028aaf2df7a753d:79:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Lepomis macrochirus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:d25a9ef3b12244ef9028aaf2df7a753d:80:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Luxilus cornutus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:d25a9ef3b12244ef9028aaf2df7a753d:81:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Rhinichthys atratulus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277
+ bd:d25a9ef3b12244ef9028aaf2df7a753d:82:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Salmo trutta", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"}
+ bd:d25a9ef3b12244ef9028aaf2df7a753d:83:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus atromaculatus", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.9102
+ bd:d25a9ef3b12244ef9028aaf2df7a753d:84:2 cur=Q1393:Delaware gold=[('Q143762', 'Delaware River')] grp=header:hucname
+     {"species": "Semotilus corporalis", "state": "PA", "dataset": "MAIA", "station_date": "MAIA97-085_1997_1", "site_id": "MAIA97-085", "year": "1997", "month": "8-1997", "ecoregl3": "67", "lat_dd": "40.712369", "lon_dd": "-75.910277"
+ -- B2 groups:
+    relink Q46514643 28 | Occurrences in the hucname column of MAIA fish-sampling tables for Pennsylvania site MAIA97-085. | Full context identifies huc and bighuc as 204 (HUC 0204, Delaware), while the separate state field is PA. Other hucname values include Susquehanna, Allegheny, and Potomac, confirming a drainage-area classification rather than a state. All grouped row
+    keep Q1393 2 | Occurrences in the origin_state column of aviation wildlife-strike records. | The explicit origin_state column denotes the U.S. state in both aviation records, matching the current item Q1393.
+ -- B3 rule: Apply the correction where 'Delaware' names the Delaware River hydrologic drainage in the MAIA hucname field, but not where it names the U.S. state in origin_state.
+    bd:008851b16aa04124b3a9195676604f35:80:2 INCLUDE The hucname field identifies the Delaware drainage at Pennsylvania site MAIA97-085, matching the seed. 
+    bd:008851b16aa04124b3a9195676604f35:81:2 INCLUDE The hucname field identifies the Delaware drainage at Pennsylvania site MAIA97-085, matching the seed. 
+    bd:097c576b688e46eca8583b1de1a84a59:79:2 INCLUDE The hucname field and Pennsylvania sampling site match the seed's Delaware River drainage context. 
+    bd:097c576b688e46eca8583b1de1a84a59:81:2 INCLUDE The hucname field and Pennsylvania sampling site match the seed's Delaware River drainage context. 
+    bd:097c576b688e46eca8583b1de1a84a59:83:2 INCLUDE The hucname field and Pennsylvania sampling site match the seed's Delaware River drainage context. 
+    bd:0ffeda696bba402284a382ab877bb9e7:79:2 INCLUDE Delaware is the hydrologic name for site MAIA97-085 in Pennsylvania, not the state; species formatting does not change its referent. 
+    bd:0ffeda696bba402284a382ab877bb9e7:82:2 INCLUDE Delaware is the hydrologic name for site MAIA97-085 in Pennsylvania, not the state; species formatting does not change its referent. 
+    bd:2504d3d1356b4e0b85f10170bdbaeaf1:7:12 EXCLUDE The origin_state field in an aviation wildlife-strike record denotes the U.S. state of Delaware, not the river. 
+    bd:41952d192bb044e5bf2172e3e38612f9:80:2 INCLUDE The hucname field, site identifier, and Pennsylvania coordinates match the seed's Delaware River drainage context. 
+    bd:41952d192bb044e5bf2172e3e38612f9:82:2 INCLUDE The hucname field, site identifier, and Pennsylvania coordinates match the seed's Delaware River drainage context. 
+    bd:41952d192bb044e5bf2172e3e38612f9:84:2 INCLUDE The hucname field, site identifier, and Pennsylvania coordinates match the seed's Delaware River drainage context. 
+    bd:60163f2ce4f14bc3a257ab8ea56c6126:79:2 INCLUDE The hucname field identifies the Delaware drainage at Pennsylvania site MAIA97-085, matching the seed. 
+    bd:60163f2ce4f14bc3a257ab8ea56c6126:83:2 INCLUDE The hucname field identifies the Delaware drainage at Pennsylvania site MAIA97-085, matching the seed. 
+    bd:8249f8533f764f6dbd195a872c18fd6d:80:2 INCLUDE The hydrologic field and Pennsylvania site match the seed; the abbreviated species name does not alter the Delaware referent. 
+    bd:8249f8533f764f6dbd195a872c18fd6d:81:2 INCLUDE The hydrologic field and Pennsylvania site match the seed; the abbreviated species name does not alter the Delaware referent. 
+    bd:b4f794ef33814848af1a75989a554370:79:2 INCLUDE The hucname field and site MAIA97-085 identify the same Delaware drainage as the seed despite different date formatting. 
+    bd:b4f794ef33814848af1a75989a554370:81:2 INCLUDE The hucname field and site MAIA97-085 identify the same Delaware drainage as the seed despite different date formatting. 
+    bd:b4f794ef33814848af1a75989a554370:82:2 INCLUDE The hucname field and site MAIA97-085 identify the same Delaware drainage as the seed despite different date formatting. 
+    bd:b4f794ef33814848af1a75989a554370:84:2 INCLUDE The hucname field and site MAIA97-085 identify the same Delaware drainage as the seed despite different date formatting. 
+    bd:b9b284ef0bd745749d71bb983ba9ace9:7:12 EXCLUDE The origin_state field in an aviation wildlife-strike record denotes the U.S. state of Delaware, not the river. 
+    bd:cdb29eaf5d6145d6978fd9c9d474a11d:80:2 INCLUDE The hucname field and Pennsylvania site match the seed's Delaware River drainage context; month formatting is immaterial. 
+    bd:cdb29eaf5d6145d6978fd9c9d474a11d:81:2 INCLUDE The hucname field and Pennsylvania site match the seed's Delaware River drainage context; month formatting is immaterial. 
+    bd:cdb29eaf5d6145d6978fd9c9d474a11d:83:2 INCLUDE The hucname field and Pennsylvania site match the seed's Delaware River drainage context; month formatting is immaterial. 
+    bd:d25a9ef3b12244ef9028aaf2df7a753d:79:2 INCLUDE Delaware names the hydrologic drainage for Pennsylvania site MAIA97-085, matching the seed rather than a state designation. 
+    bd:d25a9ef3b12244ef9028aaf2df7a753d:80:2 INCLUDE Delaware names the hydrologic drainage for Pennsylvania site MAIA97-085, matching the seed rather than a state designation. 
+    bd:d25a9ef3b12244ef9028aaf2df7a753d:81:2 INCLUDE Delaware names the hydrologic drainage for Pennsylvania site MAIA97-085, matching the seed rather than a state designation. 
+    bd:d25a9ef3b12244ef9028aaf2df7a753d:82:2 INCLUDE Delaware names the hydrologic drainage for Pennsylvania site MAIA97-085, matching the seed rather than a state designation. 
+    bd:d25a9ef3b12244ef9028aaf2df7a753d:83:2 INCLUDE Delaware names the hydrologic drainage for Pennsylvania site MAIA97-085, matching the seed rather than a state designation. 
+    bd:d25a9ef3b12244ef9028aaf2df7a753d:84:2 INCLUDE Delaware names the hydrologic drainage for Pennsylvania site MAIA97-085, matching the seed rather than a state designation. 
+
+######## biodivtab / dc-9-30
+ bd:2504d3d1356b4e0b85f10170bdbaeaf1:32:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q15627793', 'Douglas DC-9-30')] grp=header:aircraft_make_model
+     {"record_id": "202076", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "8", "effect_impact_to_flight": "None", "fligh
+ bd:2504d3d1356b4e0b85f10170bdbaeaf1:9:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q221414', 'Douglas DC-9')] grp=header:aircraft_make_model
+     {"record_id": "207369", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "9", "effect_impact_to_flight": "Aborted Take-
+ bd:56adc7a597b74e38905801fd6edc0f5c:32:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q15627793', 'Douglas DC-9-30')] grp=header:aircraft_make_model
+     {"record_id": "202076", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "8", "effect_impact_to_flight": "None", "fligh
+ bd:56adc7a597b74e38905801fd6edc0f5c:9:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q221414', 'Douglas DC-9')] grp=header:aircraft_make_model
+     {"record_id": "207369", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "9", "effect_impact_to_flight": "Aborted Take-
+ bd:b0edc48006d5454dae3ca3e41f33e280:32:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q15627793', 'Douglas DC-9-30')] grp=header:aircraft_make_model
+     {"record_id": "202076", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "8", "effect_impact_to_flight": "None", "fligh
+ bd:b0edc48006d5454dae3ca3e41f33e280:9:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q221414', 'Douglas DC-9')] grp=header:aircraft_make_model
+     {"record_id": "207369", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "9", "effect_impact_to_flight": "Aborted Take-
+ bd:b9b284ef0bd745749d71bb983ba9ace9:32:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q15627793', 'Douglas DC-9-30')] grp=header:aircraft_make_model
+     {"record_id": "202076", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "8", "effect_impact_to_flight": "None", "fligh
+ bd:b9b284ef0bd745749d71bb983ba9ace9:9:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q221414', 'Douglas DC-9')] grp=header:aircraft_make_model
+     {"record_id": "207369", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "9", "effect_impact_to_flight": "Aborted Take-
+ bd:bd00b752eba94953882023490ade0978:32:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q15627793', 'Douglas DC-9-30')] grp=header:aircraft_make_model
+     {"record_id": "202076", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "8", "effect_impact_to_flight": "None", "fligh
+ bd:bd00b752eba94953882023490ade0978:9:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q221414', 'Douglas DC-9')] grp=header:aircraft_make_model
+     {"record_id": "207369", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "9", "effect_impact_to_flight": "Aborted Take-
+ bd:dffeec8c3593402bafa69b50f5920fa5:32:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q15627793', 'Douglas DC-9-30')] grp=header:aircraft_make_model
+     {"record_id": "202076", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL,AIRTRAN AIRWAYS", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "8", "effect_impact_to_flight"
+ bd:dffeec8c3593402bafa69b50f5920fa5:9:4 cur=Q15627793:Douglas DC-9-30 gold=[('Q221414', 'Douglas DC-9')] grp=header:aircraft_make_model
+     {"record_id": "207369", "aircraft_type": "Airplane", "airport_name": "ATLANTA INTL,AIRTRAN AIRWAYS", "altitude_bin": "< 1000 ft", "wildlife_number_struck": "2 to 10", "wildlife_number_struck_actual": "9", "effect_impact_to_flight"
+ -- B2 groups:
+    keep Q15627793 12 | Occurrences of DC-9-30 in the aircraft_make_model column of wildlife-strike records, including duplicated records across tables. | Entity inspection confirms Q15627793 is Douglas DC-9-30, an airliner series with aliases DC9-30 and Douglas DC-9 Series 30, subclass of Douglas DC-9. All supplied contexts explicitly identify an aircraft make/model in airplane wildlife-strike records
+ -- B3 rule: Apply the seed's family-level correction to DC-9-30 entries identifying Douglas DC-9 aircraft in wildlife-strike records, but not to contexts requiring the Series 30 subtype as a distinct entity.
+    bd:2504d3d1356b4e0b85f10170bdbaeaf1:32:4 INCLUDE Record 202076 uses DC-9-30 as the aircraft make/model in the same table as the seed; Series 30 belongs to the Douglas DC-9 family and supports the same family-l 
+    bd:56adc7a597b74e38905801fd6edc0f5c:32:4 INCLUDE This copy of record 202076 identifies a DC-9 Series 30 aircraft in a wildlife-strike record, supporting the seed's Douglas DC-9 family-level mapping. 
+    bd:56adc7a597b74e38905801fd6edc0f5c:9:4 INCLUDE This duplicates the seed's record 207369 and aircraft make/model value, with no change in referent. 
+    bd:b0edc48006d5454dae3ca3e41f33e280:32:4 INCLUDE This copy of record 202076 uses DC-9-30 for the incident aircraft, supporting the same Douglas DC-9 family-level correction. 
+    bd:b0edc48006d5454dae3ca3e41f33e280:9:4 INCLUDE The record ID, incident details, and aircraft make/model match the seed, so the correction applies to the same referent. 
+    bd:b9b284ef0bd745749d71bb983ba9ace9:32:4 INCLUDE Record 202076 identifies a DC-9 Series 30 aircraft in the same make/model usage as the seed, supporting its family-level mapping. 
+    bd:b9b284ef0bd745749d71bb983ba9ace9:9:4 INCLUDE This is another copy of the seed's record 207369 with the identical DC-9-30 make/model value. 
+    bd:bd00b752eba94953882023490ade0978:32:4 INCLUDE This occurrence repeats record 202076's DC-9-30 aircraft identification and supports the same Douglas DC-9 family-level correction. 
+    bd:bd00b752eba94953882023490ade0978:9:4 INCLUDE This duplicates the seed record and its aircraft identification; nothing indicates a different referent. 
+    bd:dffeec8c3593402bafa69b50f5920fa5:32:4 INCLUDE Record 202076 still identifies the incident aircraft as DC-9-30; combining airport and operator text in another field does not change the aircraft referent. 
+    bd:dffeec8c3593402bafa69b50f5920fa5:9:4 INCLUDE This repeats the seed's record 207369 and DC-9-30 value; the combined airport/operator field does not alter the applicability of the correction. 
+
+######## biodivtab / actinobacteria
+ bd:0bc67e05a4d14011a2cf3fca2f869495:10:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KJ638109.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Micrococcales", "family": "Micrococcaceae", "genus": "Nesterenkonia", "species": "Nesterenkonia sp. A
+ bd:0bc67e05a4d14011a2cf3fca2f869495:10:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KJ638109.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Micrococcales", "family": "Micrococcaceae", "genus": "Nesterenkonia", "species": "Nesterenkonia sp. 
+ bd:0bc67e05a4d14011a2cf3fca2f869495:11:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "HM008724.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Micrococcales", "family": "Micrococcaceae", "genus": "Rothia", "species": "uncultured Rothia sp.", "s
+ bd:0bc67e05a4d14011a2cf3fca2f869495:12:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KJ741207.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Propionibacteriales", "family": "Propionibacteriaceae", "genus": "Propionibacterium", "species": "Pro
+ bd:0bc67e05a4d14011a2cf3fca2f869495:13:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600539.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Pseudonocardiales", "family": "Pseudonocardiaceae", "genus": "Goodfellowiella", "species": "Goodfello
+ bd:0bc67e05a4d14011a2cf3fca2f869495:13:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KF600539.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Pseudonocardiales", "family": "Pseudonocardiaceae", "genus": "Goodfellowiella", "species": "Goodfell
+ bd:0bc67e05a4d14011a2cf3fca2f869495:15:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "NR_113155.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Streptosporangiales", "family": "Thermomonosporaceae", "genus": "Actinomadura", "species": "Actinoma
+ bd:0bc67e05a4d14011a2cf3fca2f869495:1:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600225.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Bifidobacteriales", "family": "Bifidobacteriaceae", "genus": "Bifidobacterium", "species": "Bifidobac
+ bd:0bc67e05a4d14011a2cf3fca2f869495:2:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600328.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Bifidobacteriales", "family": "Bifidobacteriaceae", "genus": "Bifidobacterium", "species": "Bifidobac
+ bd:0bc67e05a4d14011a2cf3fca2f869495:2:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KF600328.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Bifidobacteriales", "family": "Bifidobacteriaceae", "genus": "Bifidobacterium", "species": "Bifidoba
+ bd:0bc67e05a4d14011a2cf3fca2f869495:3:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "HM534832.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Bifidobacteriales", "family": "Bifidobacteriaceae", "genus": "Bifidobacterium", "species": "Bifidoba
+ bd:0bc67e05a4d14011a2cf3fca2f869495:5:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600585.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Corynebacteriales", "family": "Corynebacteriaceae", "genus": "Corynebacterium", "species": "Corynebac
+ bd:0bc67e05a4d14011a2cf3fca2f869495:6:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "HM008725.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Corynebacteriales", "family": "Corynebacteriaceae", "genus": "Corynebacterium", "species": "unculture
+ bd:0bc67e05a4d14011a2cf3fca2f869495:6:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "HM008725.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Corynebacteriales", "family": "Corynebacteriaceae", "genus": "Corynebacterium", "species": "uncultur
+ bd:0bc67e05a4d14011a2cf3fca2f869495:7:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KF600425.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Corynebacteriales", "family": "Williamsiaceae", "genus": "Williamsia", "species": "Williamsia sp. B3
+ bd:0bc67e05a4d14011a2cf3fca2f869495:8:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KF600513.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Geodermatophilales", "family": "Geodermatophilaceae", "genus": "Modestobacter", "species": "Modestob
+ bd:1d09a099d3964602aca9425adcde89cd:10:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KJ638109.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Micrococcales", "family": "Unknown", "genus": "Nesterenkonia", "species": "Nesterenkonia sp. AMHSOQ2
+ bd:1d09a099d3964602aca9425adcde89cd:11:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "HM008724.1", "superkingdom": "undetermined", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Unknown", "family": "Micrococcaceae", "genus": "unknown", "species": "uncultured Rothia sp.", "st
+ bd:1d09a099d3964602aca9425adcde89cd:13:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KF600539.1", "superkingdom": "undetermined", "kingdom": "undetermined", "phylum": "undetermined", "order": "Pseudonocardiales", "family": "Unknown", "genus": "Goodfellowiella", "species": "Goodfellowiella c
+ bd:1d09a099d3964602aca9425adcde89cd:14:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600580.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Unknown", "family": "Streptomycetaceae", "genus": "Streptomyces", "species": "Streptomyces atrovirens
+ bd:1d09a099d3964602aca9425adcde89cd:15:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "NR_113155.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "undetermined", "order": "Unknown", "family": "Unknown", "genus": "unknown", "species": "Actinomadura rifamycini", "strain_isol
+ bd:1d09a099d3964602aca9425adcde89cd:1:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600225.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Bifidobacteriales", "family": "Bifidobacteriaceae", "genus": "unknown", "species": "Bifidobacterium s
+ bd:1d09a099d3964602aca9425adcde89cd:2:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600328.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "undetermined", "order": "Unknown", "family": "Bifidobacteriaceae", "genus": "unknown", "species": "Bifidobacterium sp. G7_4_4BCO
+ bd:1d09a099d3964602aca9425adcde89cd:3:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "HM534832.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Unknown", "family": "Bifidobacteriaceae", "genus": "unknown", "species": "Bifidobacterium sp. Tbbto1
+ bd:1d09a099d3964602aca9425adcde89cd:4:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "HM046575.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Unknown", "family": "Bifidobacteriaceae", "genus": "unknown", "species": "uncultured Bifidobacterium 
+ bd:1d09a099d3964602aca9425adcde89cd:4:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "HM046575.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Unknown", "family": "Bifidobacteriaceae", "genus": "unknown", "species": "uncultured Bifidobacterium
+ bd:1d09a099d3964602aca9425adcde89cd:6:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "HM008725.1", "superkingdom": "undetermined", "kingdom": "undetermined", "phylum": "undetermined", "order": "Corynebacteriales", "family": "Unknown", "genus": "Corynebacterium", "species": "uncultured Coryne
+ bd:1d09a099d3964602aca9425adcde89cd:8:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600513.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Geodermatophilales", "family": "Unknown", "genus": "unknown", "species": "Modestobacter sp. 3368O2", 
+ bd:1d09a099d3964602aca9425adcde89cd:8:4 cur=Q130914:Actinobacteria gold=[('Q26262282', 'Actinobacteria')] grp=header:class
+     {"centroid_accession": "KF600513.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "phylum": "Actinobacteria", "order": "Geodermatophilales", "family": "Unknown", "genus": "unknown", "species": "Modestobacter sp. 3368O2",
+ bd:1d09a099d3964602aca9425adcde89cd:9:3 cur=Q130914:Actinobacteria gold=[('Q130914', 'Actinobacteria')] grp=header:phylum
+     {"centroid_accession": "KF600143.1", "superkingdom": "Bacteria", "kingdom": "undetermined", "class": "Actinobacteria", "order": "Micrococcales", "family": "Unknown", "genus": "Georgenia", "species": "Georgenia ferrireducens", "str
+ -- B2 groups:
+    keep Q130914 16 | Occurrences in the phylum column of either taxonomy table. | Inspection confirms that Q130914 has taxon name Actinobacteria and rank phylum. Its obsolete-name/synonym status does not invalidate links from tables using that historical phylum name.
+    relink Q26262282 14 | Occurrences in the class column of either taxonomy table, distinct from the separately recorded phylum. | Search and inspection identify Q26262282 as Actinobacteria with taxon rank class and parent Actinomycetota. The explicit class column establishes this sense; the current Q130914 instead represents the phylum.
+ -- B3 rule: Apply the correction to Q26262282 where Actinobacteria denotes the bacterial class, as explicitly indicated by the class column, but not where it denotes the phylum.
+    bd:0bc67e05a4d14011a2cf3fca2f869495:10:3 EXCLUDE The target is in the phylum column, distinct from the separately recorded class. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:11:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:12:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:13:3 EXCLUDE This is the phylum entry; the same row records the class separately. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:13:4 INCLUDE The class column explicitly denotes Actinobacteria at the rank confirmed for Q26262282. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:15:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:1:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:2:3 EXCLUDE This is the phylum entry; the same row records the class separately. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:2:4 INCLUDE The class column explicitly denotes the bacterial class represented by Q26262282. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:3:4 INCLUDE The class column explicitly denotes the bacterial class represented by Q26262282. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:5:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:6:3 EXCLUDE This is the phylum entry; the same row records the class separately. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:6:4 INCLUDE The class column explicitly denotes the bacterial class represented by Q26262282. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:7:4 INCLUDE The class column explicitly denotes the bacterial class represented by Q26262282. 
+    bd:0bc67e05a4d14011a2cf3fca2f869495:8:4 INCLUDE The class column explicitly denotes the bacterial class represented by Q26262282. 
+    bd:1d09a099d3964602aca9425adcde89cd:10:4 INCLUDE The target is explicitly the class; the unknown family does not obscure its rank. 
+    bd:1d09a099d3964602aca9425adcde89cd:11:3 EXCLUDE Despite missing lineage values, the target is explicitly in the phylum column. 
+    bd:1d09a099d3964602aca9425adcde89cd:13:4 INCLUDE The class column identifies the proposed class despite undetermined higher ranks. 
+    bd:1d09a099d3964602aca9425adcde89cd:14:3 EXCLUDE The target denotes the phylum, with Actinobacteria separately recorded as the class. 
+    bd:1d09a099d3964602aca9425adcde89cd:15:4 INCLUDE The explicit class column resolves the rank despite missing values elsewhere in the lineage. 
+    bd:1d09a099d3964602aca9425adcde89cd:1:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 
+    bd:1d09a099d3964602aca9425adcde89cd:2:3 EXCLUDE The target is explicitly the phylum; an undetermined class does not change that rank. 
+    bd:1d09a099d3964602aca9425adcde89cd:3:4 INCLUDE The explicit class column identifies Q26262282 despite unknown order and genus. 
+    bd:1d09a099d3964602aca9425adcde89cd:4:3 EXCLUDE This is the phylum entry; the same row records the class separately. 
+    bd:1d09a099d3964602aca9425adcde89cd:4:4 INCLUDE The class column explicitly denotes the bacterial class represented by Q26262282. 
+    bd:1d09a099d3964602aca9425adcde89cd:6:4 INCLUDE The class column identifies the proposed class despite undetermined higher ranks. 
+    bd:1d09a099d3964602aca9425adcde89cd:8:3 EXCLUDE This is the phylum entry; the same row records the class separately. 
+    bd:1d09a099d3964602aca9425adcde89cd:8:4 INCLUDE The explicit class column identifies Q26262282 despite unknown family and genus. 
+    bd:1d09a099d3964602aca9425adcde89cd:9:3 EXCLUDE The phylum column identifies a phylum-level taxon, not the proposed class. 

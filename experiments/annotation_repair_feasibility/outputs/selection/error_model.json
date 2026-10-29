@@ -1,0 +1,65 @@
+{
+  "aida": {
+    "dev_auc": 0.8218,
+    "dev_error_rate": 0.239,
+    "dev_mentions": 4230,
+    "test_auc_full (diagnostic only)": 0.7663,
+    "test_auc_llm (diagnostic only)": 0.7973
+  },
+  "aida_rf": {
+    "dev_auc": 0.7324,
+    "dev_error_rate": 0.1303,
+    "dev_mentions": 4230,
+    "test_auc_full (diagnostic only)": 0.7265,
+    "test_auc_llm (diagnostic only)": 0.3901
+  },
+  "aidaclean": {
+    "dev_auc": 0.7812,
+    "dev_error_rate": 0.2769,
+    "dev_mentions": 4229,
+    "test_auc_full (diagnostic only)": 0.7757,
+    "test_auc_llm (diagnostic only)": 0.7403
+  },
+  "aidaclean_rf": {
+    "dev_auc": 0.7771,
+    "dev_error_rate": 0.1189,
+    "dev_mentions": 4229,
+    "test_auc_full (diagnostic only)": 0.7807,
+    "test_auc_llm (diagnostic only)": 0.4022
+  },
+  "cweb": {
+    "dev_auc": 0.827,
+    "dev_error_rate": 0.3781,
+    "dev_mentions": 2428,
+    "test_auc_full (diagnostic only)": 0.8408,
+    "test_auc_llm (diagnostic only)": 0.9039
+  },
+  "cweb_rf": {
+    "dev_auc": 0.7745,
+    "dev_error_rate": 0.2883,
+    "dev_mentions": 2428,
+    "test_auc_full (diagnostic only)": 0.8037,
+    "test_auc_llm (diagnostic only)": 0.8913
+  },
+  "s2abel": {
+    "dev_auc": 0.8151,
+    "dev_error_rate": 0.6507,
+    "dev_mentions": 355,
+    "test_auc_full (diagnostic only)": 0.6366,
+    "test_auc_llm (diagnostic only)": 0.5567
+  },
+  "wnedwiki": {
+    "dev_auc": 0.846,
+    "dev_error_rate": 0.3854,
+    "dev_mentions": 576,
+    "test_auc_full (diagnostic only)": 0.8232,
+    "test_auc_llm (diagnostic only)": 0.9183
+  },
+  "wnedwiki_rf": {
+    "dev_auc": 0.8104,
+    "dev_error_rate": 0.217,
+    "dev_mentions": 576,
+    "test_auc_full (diagnostic only)": 0.7604,
+    "test_auc_llm (diagnostic only)": 0.8663
+  }
+}

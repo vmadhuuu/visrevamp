@@ -1,0 +1,59 @@
+{
+  "schema_version": "wikidatatables2024-r2-precall-unblock-v1",
+  "decision": "NO-GO",
+  "scope": "submit only the 1850-target Luna pilot",
+  "licensing": {
+    "internal_academic_analysis": "permitted with citation, notices and internal controls",
+    "raw_archive_or_table_redistribution": "not cleared",
+    "raw_context_derivative_redistribution": "not cleared",
+    "aggregate_nonreconstructive_artifacts_and_code": "permitted",
+    "wikidata_only_candidate_index": "CC0 with snapshot provenance"
+  },
+  "candidate_source": {
+    "selected": "Wikidata Truthy Dump March 20 2024 v5, DOI 10.5281/zenodo.12588085",
+    "retrieval_version": "visrevamp-wd20240320-lexical-v1",
+    "materialized": false,
+    "source_size_gb": 39.0,
+    "available_local_disk_gb_at_audit": 6.8,
+    "candidate_bearing_payload_blocked": true
+  },
+  "r1_overlap": {
+    "r1_tables_checked": 30500,
+    "exact_pairs": 45,
+    "near_pairs": 9,
+    "overlapping_r2_tables": 51,
+    "overlapping_r1_tables": 53,
+    "sampled_targets_after_exclusion": 0
+  },
+  "oversized_buckets": {
+    "count": 14,
+    "all_sentinel_noninformative": 14,
+    "unresolved": 0,
+    "component_and_split_assignments_recorded": true
+  },
+  "label_isolation": {
+    "runtime_root_has_gold": false,
+    "vault_files": 6,
+    "ordinary_process_readable_vault_files": 0,
+    "prepare_rejects_visible_gold": true
+  },
+  "pilot": {
+    "targets": 1850,
+    "targets_with_context": 1850,
+    "targets_with_coordinate_provenance": 1850,
+    "targets_with_candidate_evidence": 0,
+    "prediction_slots": 1850,
+    "planned_requests_if_unblocked": 155,
+    "executable_requests": 0
+  },
+  "cost_usd": {
+    "public_batch_input_per_million": 0.10,
+    "public_batch_output_per_million": 0.60,
+    "authenticated_account_price_verified": false,
+    "retry_adjusted_expected": 0.5681,
+    "p95_upper": 0.7089,
+    "study_ceiling": 45.0
+  },
+  "primary_blocker": "Materialize and hash the authoritative March 20 2024 Wikidata lexical candidate index, then create and token-count the exact candidate-bearing pilot JSONL.",
+  "secondary_gate": "Verify authenticated account-visible Batch pricing immediately before any separately approved submission."
+}

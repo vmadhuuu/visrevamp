@@ -1,0 +1,65 @@
+{
+  "cap": 0.03765690376569038,
+  "rules": {
+    "R0 frozen Phase 36 (both branches 0.95 / 0.94)": {
+      "helped": 1821,
+      "hurt": 72,
+      "changed": 1912,
+      "net": 1749,
+      "harm_rate": 0.03765690376569038,
+      "within_frozen_harm_rate": true,
+      "rpi_helped": 23,
+      "rpi_hurt": 0
+    },
+    "R1 one-sided: drop BOTH gates; two-sided frozen": {
+      "helped": 1939,
+      "hurt": 74,
+      "changed": 2037,
+      "net": 1865,
+      "harm_rate": 0.03632793323514973,
+      "within_frozen_harm_rate": true,
+      "rpi_helped": 54,
+      "rpi_hurt": 0
+    },
+    "R2 one-sided: drop relative_support only; two-sided frozen": {
+      "helped": 1853,
+      "hurt": 73,
+      "changed": 1947,
+      "net": 1780,
+      "harm_rate": 0.03749357986646122,
+      "within_frozen_harm_rate": true,
+      "rpi_helped": 54,
+      "rpi_hurt": 0
+    },
+    "R3 drop relative_support on BOTH branches": {
+      "helped": 1853,
+      "hurt": 73,
+      "changed": 1947,
+      "net": 1780,
+      "harm_rate": 0.03749357986646122,
+      "within_frozen_harm_rate": true,
+      "rpi_helped": 54,
+      "rpi_hurt": 0
+    },
+    "R4 drop local_consistency on BOTH branches": {
+      "helped": 2001,
+      "hurt": 103,
+      "changed": 2259,
+      "net": 1898,
+      "harm_rate": 0.045595396193005754,
+      "within_frozen_harm_rate": false,
+      "rpi_helped": 23,
+      "rpi_hurt": 0
+    },
+    "R5 drop BOTH gates on BOTH branches": {
+      "helped": 2045,
+      "hurt": 110,
+      "changed": 2333,
+      "net": 1935,
+      "harm_rate": 0.04714959279897128,
+      "within_frozen_harm_rate": false,
+      "rpi_helped": 54,
+      "rpi_hurt": 0
+    }
+  }
+}
