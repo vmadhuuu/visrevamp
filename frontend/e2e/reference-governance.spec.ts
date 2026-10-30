@@ -222,6 +222,8 @@ test("Same interface, another problem (England): pattern → context → correct
 
   // View 2: group the same text by a label-free feature the data carry; View 4 follows (shared grouping).
   await strip.getByTestId("grouping-select").selectOption("feature:desk");
+  // The list shows only the pattern's mentions; show all to count every context group.
+  await strip.getByTestId("elsewhere-filter").getByRole("button", { name: "show all" }).click();
   const view4 = page.getByTestId("repair-scope-region");
   const groups = await strip.locator("[data-testid^='context-group-']:not([data-testid*='differs'])").count();
   await expect(view4.locator("[data-testid^='overlay-petal-']")).toHaveCount(groups);

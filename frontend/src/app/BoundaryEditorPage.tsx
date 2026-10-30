@@ -1465,7 +1465,7 @@ export function BoundaryEditorPage() {
         className={cx(
           // Fractional columns with zero minimums: every view takes its share of the actual
           // window and lays its content out for that width; nothing assumes a large screen.
-          "grid min-h-0 min-w-[1180px] grid-cols-[minmax(0,19fr)_minmax(0,28fr)_minmax(0,53fr)] gap-1.5 overflow-hidden p-1.5 text-slate-900",
+          "grid min-h-0 min-w-[1180px] grid-cols-[minmax(0,19fr)_minmax(0,33fr)_minmax(0,48fr)] gap-1.5 overflow-hidden p-1.5 text-slate-900",
           planCase ? "grid-rows-[auto_minmax(0,1fr)]" : "grid-rows-[minmax(0,1fr)]",
           canvasBackground,
         )}
