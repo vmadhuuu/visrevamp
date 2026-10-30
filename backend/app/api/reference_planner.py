@@ -32,24 +32,24 @@ router = APIRouter(prefix="/api/reference-plans", tags=["reference planner"])
 
 class PreviewRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    draft_decisions: list[DecisionDraft] = Field(default_factory=list)
+    draft_decisions: list[DecisionDraft] = Field(default_factory=list, max_length=50)
     include_saved: bool = True
     """Ignore these saved decisions in the preview (to see the plan without them)."""
-    without_saved_ids: list[str] = Field(default_factory=list)
+    without_saved_ids: list[str] = Field(default_factory=list, max_length=500)
 
 
 class RevisionRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    expected_version: int
+    expected_version: int = Field(ge=1)
     decision: DecisionDraft
-    reason: str = Field(min_length=1)
+    reason: str = Field(min_length=1, max_length=2000)
 
 
 class VersionedAction(BaseModel):
     model_config = ConfigDict(extra="forbid")
-    expected_version: int
-    actor: str = Field(default="reviewer", min_length=1)
-    reason: str = Field(min_length=1)
+    expected_version: int = Field(ge=1)
+    actor: str = Field(default="reviewer", min_length=1, max_length=200)
+    reason: str = Field(min_length=1, max_length=2000)
 
 
 def _case(case_id: str) -> Case:

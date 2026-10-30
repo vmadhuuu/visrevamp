@@ -2623,3 +2623,26 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      appends the previous version. Previews never write. The example cases (OSCE, Wall Street) use
      AIDA dev-split mentions only, with recorded AIDA, CleanCoNLL and ReFinED labels. HarmonyGNN,
      the boundary workflow and the experiment pipelines are unchanged.
+
+221. **Planner resolution is independent of decision order; "current" is the working annotation.**
+     Fixes to the reference planner (entry 220):
+     - **The most specific constraint decides.** Previously the first matching `forbid_label` by
+       decision id decided, so renaming decisions could turn a block into a conflict.
+     - **A contradiction stays a candidate at its own level.** A decision that contradicts a
+       constraint of equal or broader scope can therefore be overridden by a more specific
+       decision instead of forcing a conflict.
+     - **Decisions at the winning level must agree.** They must name the same label, the same
+       missing target, or "unresolved". So a deferral and an explicit label at the same level
+       conflict, and two deferrals do not.
+     - **Ineffective scopes are rejected.** A surface no mention has, a scope with no members, or
+       seeds of another surface is a 422 instead of a silent no-op. Exceptions outside a scope and
+       NIL policies with nothing NIL produce warnings.
+     - **The fingerprint covers the case.** It hashes the planner version and the case content as
+       well as the decisions.
+     - **Size limits.** Free text and id lists are bounded.
+
+     **Terminology.** In the planner, `current` is the working annotation under repair, from the
+     case's `working_reference` (AIDA gold in the fixtures). In the table workspace it is the AI
+     annotation run's output (`current_predicted_entity`). AI predictions are evidence in both and
+     are never the working label unless a decision assigns one. Bridged regions record the working
+     annotation's source explicitly (TECHNICAL_DESIGN.md, "What current means").

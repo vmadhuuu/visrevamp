@@ -127,11 +127,13 @@ export type PlanBlock = {
 export type PlanOutcome = {
   occurrence_id: string;
   status: OutcomeStatus;
+  /** The working annotation under repair (the case's working reference), not an AI prediction. */
   current: PlanLabel;
   proposed: PlanLabel | null;
   reason: string;
   decided_by: string[];
-  conflicting: Array<{ decision_id: string; proposed: PlanLabel | null; reason?: string; contradicted_by?: string }>;
+  /** Decisions at the winning level that disagree, or that a constraint of equal or broader scope forbids. */
+  conflicting: Array<{ decision_id: string; proposed: PlanLabel | null; reason: string; contradicted_by?: string[] }>;
   blocked: PlanBlock[];
   /** Sources (references and predictions) whose label differs from the current one. */
   dispute: Record<string, PlanLabel>;
@@ -143,6 +145,8 @@ export type RepairPlan = {
   decisions: Record<string, number>;
   counts: Record<OutcomeStatus, number>;
   outcomes: PlanOutcome[];
+  /** Decision id → mentions its scope holds: prescribing (`in`), excluded, stopped by a counterexample. */
+  reach: Record<string, { in: number; excluded: number; stopped: number }>;
   warnings: string[];
   fingerprint: string;
   committed: false;

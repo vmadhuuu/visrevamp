@@ -235,3 +235,282 @@ def test_invalid_decisions_are_rejected(client):
     no_reason = {**DRAFT, "scope": {"kind": "corpus", "surface": "OSCE"}}
     assert client.post("/api/reference-plans/cases/osce/preview", json={"draft_decisions": [no_reason]}).status_code == 422
     assert client.get("/api/reference-plans/cases/unknown").status_code == 404
+
+
+# ---- precedence, order independence and validation ----------------------------------------------
+
+
+def _shape(p):
+    """Per-occurrence result without decision ids, to compare plans across id relabelings."""
+    return {o.occurrence_id: (o.status, o.proposed.key() if o.proposed else None,
+                              sorted((b.by, b.would_assign.key()) for b in o.blocked), len(o.conflicting))
+            for o in p.outcomes}
+
+
+def test_constraint_resolution_does_not_depend_on_decision_order_or_ids():
+    from itertools import permutations
+    c = case(occ("a", "d1", NIL, Q_A), occ("b", "d1", NIL, Q_A))
+    specs = [("explicit_label", {"kind": "document", "surface": "Alpha", "document_ids": ["d1"]}, Q_A),
+             ("forbid_label", CORPUS, Q_A),
+             ("forbid_label", {"kind": "annotation", "occurrence_ids": ["a"]}, Q_A)]
+    shapes = []
+    for order in permutations(range(3)):
+        decisions = [decision(f"d{order[i]}", kind, scope, label=label) for i, (kind, scope, label) in enumerate(specs)]
+        shapes.append(_shape(plan(c, list(reversed(decisions)) if order[0] else decisions)))
+    assert all(s == shapes[0] for s in shapes)
+    # The most specific constraint decides: the annotation constraint blocks the document label at
+    # "a"; at "b" only the corpus constraint applies, which the document decision contradicts.
+    assert shapes[0]["a"][0] == "blocked" and shapes[0]["a"][2] == [("constraint", "entity:QA")]
+    assert shapes[0]["b"][0] == "conflicting"
+
+
+def test_a_contradiction_is_reported_with_the_constraint_and_an_accurate_reason():
+    c = case(occ("a", "d1", NIL, Q_A))
+    p = plan(c, [decision("doc", "explicit_label", {"kind": "document", "surface": "Alpha", "document_ids": ["d1"]},
+                          label=Q_A),
+                 decision("forbid", "forbid_label", CORPUS, label=Q_A)])
+    a = status(p, "a")
+    assert a.status == "conflicting" and a.proposed is None
+    assert a.conflicting == [{"decision_id": "doc", "proposed": Label(**Q_A).model_dump(), "reason": "explicit label",
+                              "contradicted_by": ["forbid"]}]
+    assert "same or a broader scope" in a.reason
+
+
+def test_a_more_specific_decision_settles_a_lower_level_contradiction():
+    c = case(occ("a", "d1", NIL, Q_A))
+    p = plan(c, [decision("policy", "select_reference", CORPUS, reference="other"),
+                 decision("forbid", "forbid_label", CORPUS, label=Q_A),
+                 decision("here", "explicit_label", {"kind": "annotation", "occurrence_ids": ["a"]}, label=Q_B)])
+    a = status(p, "a")
+    assert a.status == "changed" and a.proposed.id == "QB" and a.decided_by == ["here"]
+    assert [(b.decision_id, b.by) for b in a.blocked] == [("policy", "more_specific_decision")]
+
+
+def test_fingerprint_covers_case_content_and_ignores_decision_order():
+    d = [decision("x", "select_reference", CORPUS, reference="other"),
+         decision("y", "defer", {"kind": "annotation", "occurrence_ids": ["a"]})]
+    first = plan(case(occ("a", "d1", NIL, Q_A), occ("b", "d1", NIL, Q_A)), d)
+    assert plan(case(occ("a", "d1", NIL, Q_A), occ("b", "d1", NIL, Q_A)), list(reversed(d))).fingerprint == first.fingerprint
+    # Same case id and decisions, regenerated labels: a cached preview must not match.
+    assert plan(case(occ("a", "d1", NIL, Q_A), occ("b", "d1", NIL, Q_B)), d).fingerprint != first.fingerprint
+
+
+def test_scopes_that_would_silently_reach_nothing_are_rejected():
+    c = case(occ("a", "d1", NIL, Q_A), occ("z", "d2", NIL, Q_A, "near the station", surface="Zeta"))
+    with pytest.raises(PlanningError, match="surface 'Alpah'"):
+        plan(c, [decision("x", "select_reference", {**CORPUS, "surface": "Alpah"}, reference="other")])
+    with pytest.raises(PlanningError, match="contains no mention"):
+        plan(c, [decision("x", "select_reference", {"kind": "document", "surface": "Alpha", "document_ids": ["d2"]},
+                          reference="other")])
+    with pytest.raises(PlanningError, match="contains no mention"):
+        plan(c, [decision("x", "forbid_label", {"kind": "subgroup", "surface": "Alpha", "conditions": [
+            {"field": "context", "op": "contains", "value": "nowhere"}]}, label=Q_A)])
+    with pytest.raises(PlanningError, match="seeds"):
+        plan(c, [decision("x", "explicit_label", {"kind": "similar", "surface": "Alpha", "positive_ids": ["z"]},
+                          label=Q_A)])
+
+
+def test_ineffective_parts_of_valid_decisions_are_warned_about():
+    c = case(occ("a", "d1", NIL, Q_A), occ("b", "d1", Q_A, Q_A))
+    p = plan(c, [decision("x", "explicit_label", {"kind": "annotation", "occurrence_ids": ["a"]}, label=Q_B,
+                          exclude_ids=["b"]),
+                 decision("y", "nil_policy", {"kind": "annotation", "occurrence_ids": ["b"]}, nil_policy="keep_nil"),
+                 decision("z", "defer", {"kind": "annotation", "occurrence_ids": ["a"]}, exclude_ids=["a"])])
+    assert any(w.startswith("x: exceptions ['b'] are outside its scope") for w in p.warnings)
+    assert any(w.startswith("y: no mention in its scope is currently NIL") for w in p.warnings)
+    assert any(w.startswith("z: every mention in its scope is excluded") for w in p.warnings)
+
+
+def test_cross_surface_scope_needs_a_justification_and_reaches_other_surfaces():
+    c = case(occ("a", "d1", NIL, Q_A), occ("z", "d1", NIL, Q_B, surface="Zeta"))
+    with pytest.raises(ValidationError):
+        decision("x", "select_reference", {"kind": "document", "document_ids": ["d1"], "cross_surface": True},
+                 reference="other")
+    p = plan(c, [decision("x", "select_reference", {"kind": "document", "document_ids": ["d1"], "cross_surface": True,
+                                                     "justification": "one entity under two names"}, reference="other")])
+    assert {status(p, i).proposed.id for i in ("a", "z")} == {"QA", "QB"}
+
+
+def test_reach_counts_and_exclusions_inside_a_similarity_scope():
+    c = case(occ("seed", "d1", NIL, Q_A, "traders said shares fell"),
+             occ("near", "d1", NIL, Q_A, "traders said shares fell today"),
+             occ("far", "d2", NIL, Q_A, "the parade went down the avenue"))
+    similar = {"kind": "similar", "surface": "Alpha", "positive_ids": ["seed"], "threshold": 0.3}
+    p = plan(c, [decision("spread", "explicit_label", similar, label=Q_A, exclude_ids=["near"])])
+    near = status(p, "near")
+    assert near.status == "blocked" and [b.by for b in near.blocked] == ["exclusion"]
+    assert status(p, "far").status == "retained" and status(p, "seed").status == "changed"
+    assert p.reach == {"spread": {"in": 1, "excluded": 1, "stopped": 0}}
+
+
+# ---- NIL policies, references without labels, same-level agreement ------------------------------
+
+
+def test_nil_policies_follow_source_order_and_keep_nil_overrides_a_broader_link_policy():
+    c = case(occ("a", "d1", NIL, Q_A, predicted=Q_B), occ("b", "d1", NIL, NIL, predicted=Q_B),
+             occ("c", "d2", NIL, NIL, predicted=NIL), occ("linked", "d2", Q_A, NIL))
+    other_first = plan(c, [decision("link", "nil_policy", CORPUS, nil_policy="link_from_sources",
+                                    sources=["other", "model"])])
+    assert status(other_first, "a").proposed.id == "QA"  # the first listed source with an entity wins
+    assert status(other_first, "b").proposed.id == "QB"  # a NIL from the first source falls through
+    assert status(other_first, "c").status == "unresolved" and status(other_first, "c").proposed is None
+    assert status(other_first, "linked").status == "retained"  # linked mentions are not governed
+    model_first = plan(c, [decision("link", "nil_policy", CORPUS, nil_policy="link_from_sources",
+                                    sources=["model", "other"])])
+    assert status(model_first, "a").proposed.id == "QB"
+    keep = plan(c, [decision("link", "nil_policy", CORPUS, nil_policy="link_from_sources", sources=["other", "model"]),
+                    decision("snapshot", "nil_policy", {"kind": "document", "surface": "Alpha", "document_ids": ["d1"]},
+                             nil_policy="keep_nil")])
+    a = status(keep, "a")
+    assert a.status == "blocked" and a.decided_by == ["snapshot"] and a.proposed.kind == "nil"
+    assert [(b.decision_id, b.by) for b in a.blocked] == [("link", "more_specific_decision")]
+    assert status(keep, "c").status == "unresolved"  # d2 is still governed by the link policy
+
+
+def test_a_reference_without_a_label_leaves_the_occurrence_unresolved():
+    c = Case.model_validate({"id": "unit", "title": "unit", "working_reference": "work",
+                             "references": {"work": "working", "other": "competing"},
+                             "occurrences": [{"id": "a", "document_id": "d1", "surface": "Alpha",
+                                              "references": {"work": NIL}}]})
+    out = status(plan(c, [decision("x", "select_reference", CORPUS, reference="other")]), "a")
+    assert out.status == "unresolved" and out.proposed is None and "has no annotation" in out.reason
+
+
+@pytest.mark.parametrize(("first", "second", "expected"), [
+    ({"kind": "confirm_current"}, {"kind": "explicit_label", "label": Q_B}, "conflicting"),
+    ({"kind": "confirm_current"}, {"kind": "explicit_label", "label": Q_A}, "retained"),
+    ({"kind": "defer"}, {"kind": "explicit_label", "label": Q_B}, "conflicting"),
+    ({"kind": "defer"}, {"kind": "explicit_label", "label": {"kind": "missing", "description": "club"}}, "conflicting"),
+    ({"kind": "explicit_label", "label": {"kind": "missing", "description": "club"}},
+     {"kind": "explicit_label", "label": {"kind": "missing", "description": "a different club"}}, "conflicting"),
+    ({"kind": "explicit_label", "label": {"kind": "missing", "description": "club"}},
+     {"kind": "explicit_label", "label": {"kind": "missing", "description": "Club "}}, "unresolved"),
+    ({"kind": "defer"}, {"kind": "defer"}, "unresolved"),
+])
+def test_same_level_decisions_must_agree(first, second, expected):
+    c = case(occ("a", "d1", Q_A, Q_B))
+    here = {"kind": "annotation", "occurrence_ids": ["a"]}
+    p = plan(c, [decision("one", first.pop("kind"), here, **first), decision("two", second.pop("kind"), here, **second)])
+    out = status(p, "a")
+    assert out.status == expected
+    if expected != "conflicting":
+        assert out.decided_by == ["one", "two"] and out.conflicting == []
+
+
+def test_defer_agrees_with_a_reference_that_has_no_label_at_the_same_level():
+    c = Case.model_validate({"id": "unit", "title": "unit", "working_reference": "work",
+                             "references": {"work": "working", "other": "competing"},
+                             "occurrences": [{"id": "a", "document_id": "d1", "surface": "Alpha",
+                                              "references": {"work": NIL}}]})
+    p = plan(c, [decision("x", "select_reference", CORPUS, reference="other"),
+                 decision("y", "defer", CORPUS)])
+    assert status(p, "a").status == "unresolved" and status(p, "a").decided_by == ["x", "y"]
+
+
+def test_fixtures_contain_dev_mentions_only():
+    for case_id in ("osce", "wall-street"):
+        c = load_case(case_id)
+        assert "dev mentions only" in c.provenance["split_policy"]
+        assert {o.features["split"] for o in c.occurrences} == {"dev"}
+        # AIDA CoNLL testa (dev) documents are numbered 947-1162.
+        assert all(947 <= int(o.document_id.split(":")[1]) <= 1162 for o in c.occurrences)
+        assert not any("test" in u.counted_over for u in c.reference_usage)
+
+
+def test_migration_0013_creates_and_drops_the_ledger_tables_idempotently():
+    import importlib.util
+    from pathlib import Path
+
+    from alembic.migration import MigrationContext
+    from alembic.operations import Operations
+    from sqlalchemy import create_engine, inspect
+
+    path = Path(__file__).parents[1] / "migrations/versions/0013_reference_decisions.py"
+    spec = importlib.util.spec_from_file_location("migration_0013", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    engine = create_engine("sqlite://")
+    with engine.begin() as connection, Operations.context(MigrationContext.configure(connection)):
+        module.upgrade()
+        module.upgrade()  # 0001 may already have created them: checkfirst keeps this a no-op
+        tables = set(inspect(connection).get_table_names())
+        assert {"reference_decisions", "reference_decision_versions"} <= tables
+        indexes = {i["name"] for i in inspect(connection).get_indexes("reference_decision_versions")}
+        assert "uq_reference_decision_version" in indexes
+        module.downgrade()
+        assert not {"reference_decisions", "reference_decision_versions"} & set(inspect(connection).get_table_names())
+
+
+# ---- API: preview options, limits, ledger edge cases, concurrency ------------------------------
+
+
+def test_preview_options_select_which_saved_decisions_count(client):
+    did = client.post("/api/reference-plans/cases/osce/decisions", json=DRAFT).json()["id"]
+    url = "/api/reference-plans/cases/osce/preview"
+    assert client.post(url, json={}).json()["counts"]["changed"] == 8
+    assert client.post(url, json={"include_saved": False}).json()["counts"]["changed"] == 0
+    assert client.post(url, json={"without_saved_ids": [did]}).json()["counts"]["changed"] == 0
+    aida = {**DRAFT, "reference": "aida"}
+    replaced = client.post(url, json={"without_saved_ids": [did], "draft_decisions": [aida]}).json()
+    assert replaced["counts"]["changed"] == 0 and set(replaced["decisions"]) == {"draft-1"}
+    assert replaced["reach"] == {"draft-1": {"in": 11, "excluded": 0, "stopped": 0}}
+
+
+def test_preview_rejects_invalid_or_oversized_requests_without_writing(client):
+    before = _rows()
+    url = "/api/reference-plans/cases/osce/preview"
+    typo = {**DRAFT, "scope": {**DRAFT["scope"], "surface": "OSEC"}}
+    assert client.post(url, json={"draft_decisions": [typo]}).status_code == 422
+    assert client.post(url, json={"draft_decisions": [DRAFT] * 51}).status_code == 422
+    assert client.post(url, json={"draft_decisions": [{**DRAFT, "rationale": "x" * 2001}]}).status_code == 422
+    assert _rows() == before
+
+
+def test_ledger_rejects_impossible_transitions(client):
+    base = "/api/reference-plans/decisions"
+    did = client.post("/api/reference-plans/cases/osce/decisions", json=DRAFT).json()["id"]
+    assert client.post(f"{base}/{did}/revert", json={"expected_version": 1, "reason": "undo"}).status_code == 409
+    assert client.post(f"{base}/{did}/retract", json={"expected_version": 1, "reason": "withdraw"}).status_code == 200
+    assert client.post(f"{base}/{did}/retract", json={"expected_version": 2, "reason": "again"}).status_code == 409
+    revise = {"expected_version": 2, "decision": DRAFT, "reason": "edit"}
+    assert client.patch(f"{base}/{did}", json=revise).status_code == 409
+    assert client.post(f"{base}/{did}/revert", json={"expected_version": 1, "reason": "stale"}).status_code == 409
+    for path, method in (("", "patch"), ("/revert", "post"), ("/retract", "post")):
+        body = revise if method == "patch" else {"expected_version": 1, "reason": "x"}
+        assert getattr(client, method)(f"{base}/dec_unknown{path}", json=body).status_code == 404
+    assert client.get(f"{base}/dec_unknown/versions").status_code == 404
+
+
+def test_undoing_a_retraction_reactivates_the_decision_and_keeps_history(client):
+    base = "/api/reference-plans/decisions"
+    did = client.post("/api/reference-plans/cases/osce/decisions", json=DRAFT).json()["id"]
+    client.post(f"{base}/{did}/retract", json={"expected_version": 1, "reason": "withdraw"})
+    assert client.get("/api/reference-plans/cases/osce/plan").json()["counts"]["changed"] == 0
+    undone = client.post(f"{base}/{did}/revert", json={"expected_version": 2, "reason": "undo withdrawal"})
+    assert undone.status_code == 200 and undone.json()["status"] == "active" and undone.json()["version"] == 3
+    assert client.get("/api/reference-plans/cases/osce/plan").json()["counts"]["changed"] == 8
+    history = client.get(f"{base}/{did}/versions").json()
+    assert [(v["action"], v["status"]) for v in history] == [
+        ("created", "active"), ("retracted", "retracted"), ("reverted", "active")]
+
+
+def test_concurrent_writers_on_the_same_version_produce_one_version_and_one_conflict(client):
+    from app.reference_planner.ledger import (
+        DecisionConflictError,
+        create_decision,
+        decision_history,
+        revise_decision,
+    )
+    from app.reference_planner.schemas import DecisionDraft
+
+    draft = DecisionDraft.model_validate(DRAFT)
+    with SessionLocal() as db:
+        did = create_decision(db, "osce", draft).id
+    with SessionLocal() as first, SessionLocal() as second:
+        first.get(ReferenceDecision, did)  # the first writer has read version 1 ...
+        revise_decision(second, did, 1, draft.model_copy(update={"reference": "aida"}), "second writer")
+        with pytest.raises(DecisionConflictError):  # ... and its stale in-memory row loses at insert time
+            revise_decision(first, did, 1, draft, "first writer")
+    with SessionLocal() as db:
+        history = decision_history(db, did)
+    assert [(v["version"], v["reason"]) for v in history] == [(1, DRAFT["rationale"]), (2, "second writer")]

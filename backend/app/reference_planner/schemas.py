@@ -1,8 +1,13 @@
 """Contracts of the reference-aware repair planner (mirrored in frontend/src/types/referencePlan.ts).
 
 Vocabulary
-- Occurrence: one annotated mention, with its working label (`current`), the labels competing
-  references assign, and AI predictions with provenance.
+- Occurrence: one annotated mention, with the labels competing references assign and AI
+  predictions with provenance.
+- Working annotation (`current` everywhere in this package): the label under repair, taken from
+  the case's `working_reference`. In the AIDA fixtures that is the original AIDA reference label,
+  not an AI prediction. AI predictions and the other references are evidence that may dispute it.
+  (The table workspace calls the label under repair `current_predicted_entity` because there it
+  comes from an AI annotation run; see TECHNICAL_DESIGN.md, "What current means".)
 - Decision: a human authority decision with an explicit scope. Kinds:
   select_reference (adopt one reference's labels), nil_policy (how link-vs-NIL disputes are
   settled), explicit_label (a specific target, which may be a missing KB target), confirm_current
@@ -24,13 +29,19 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+# Request size limits: decisions arrive from clients; bound every free-text field and list.
+TEXT = 2000
+NAME = 200
+IDS = 500
+
+
 class Label(Strict):
     """An annotation target. `missing` names a target the KB lacks without inventing an entity id."""
 
     kind: Literal["entity", "nil", "missing"]
-    id: str | None = None
-    title: str | None = None
-    description: str | None = None
+    id: str | None = Field(default=None, max_length=NAME)
+    title: str | None = Field(default=None, max_length=NAME)
+    description: str | None = Field(default=None, max_length=TEXT)
 
     @model_validator(mode="after")
     def _shape(self) -> Label:
@@ -100,7 +111,7 @@ class Case(Strict):
 class Condition(Strict):
     field: Literal["context", "document_title", "surface", "ner"]
     op: Literal["contains", "not_contains", "equals"]
-    value: str
+    value: str = Field(min_length=1, max_length=NAME)
 
 
 class Scope(Strict):
@@ -111,15 +122,15 @@ class Scope(Strict):
     """
 
     kind: Literal["annotation", "document", "subgroup", "similar", "corpus"]
-    occurrence_ids: list[str] = Field(default_factory=list)
-    document_ids: list[str] = Field(default_factory=list)
-    conditions: list[Condition] = Field(default_factory=list)
-    positive_ids: list[str] = Field(default_factory=list)
-    counterexample_ids: list[str] = Field(default_factory=list)
+    occurrence_ids: list[str] = Field(default_factory=list, max_length=IDS)
+    document_ids: list[str] = Field(default_factory=list, max_length=IDS)
+    conditions: list[Condition] = Field(default_factory=list, max_length=20)
+    positive_ids: list[str] = Field(default_factory=list, max_length=IDS)
+    counterexample_ids: list[str] = Field(default_factory=list, max_length=IDS)
     threshold: float = Field(default=0.2, ge=0.0, le=1.0)
-    surface: str | None = None
+    surface: str | None = Field(default=None, max_length=NAME)
     cross_surface: bool = False
-    justification: str | None = None
+    justification: str | None = Field(default=None, max_length=TEXT)
 
     @model_validator(mode="after")
     def _shape(self) -> Scope:
@@ -145,13 +156,14 @@ class DecisionDraft(Strict):
 
     kind: DecisionKind
     scope: Scope
-    reference: str | None = None
+    reference: str | None = Field(default=None, max_length=NAME)
     nil_policy: NilPolicy | None = None
-    sources: list[str] = Field(default_factory=list)
+    sources: list[str] = Field(default_factory=list, max_length=20)
     label: Label | None = None
-    exclude_ids: list[str] = Field(default_factory=list)
-    rationale: str = Field(min_length=1)
-    actor: str = Field(default="reviewer", min_length=1)
+    exclude_ids: list[str] = Field(default_factory=list, max_length=IDS)
+    rationale: str = Field(min_length=1, max_length=TEXT)
+    # Self-asserted: there is no authentication yet (as in the rest of the app).
+    actor: str = Field(default="reviewer", min_length=1, max_length=NAME)
 
     @model_validator(mode="after")
     def _shape(self) -> DecisionDraft:
@@ -166,13 +178,13 @@ class DecisionDraft(Strict):
             raise ValueError(f"{self.kind} needs a label")
         if self.kind not in ("explicit_label", "forbid_label") and self.label is not None:
             raise ValueError("only explicit_label and forbid_label carry a label")
-        if self.kind == "forbid_label" and self.label.kind == "missing":
+        if self.kind == "forbid_label" and self.label is not None and self.label.kind == "missing":
             raise ValueError("forbid_label applies to entity or NIL labels")
         return self
 
 
 class Decision(DecisionDraft):
-    id: str
+    id: str = Field(max_length=NAME)
     version: int = 1
     status: Literal["active", "retracted"] = "active"
     created_at: datetime | None = None
@@ -191,7 +203,7 @@ class Blocked(Strict):
 class Outcome(Strict):
     occurrence_id: str
     status: OutcomeStatus
-    current: Label
+    current: Label  # the working annotation (case.working_reference), not an AI prediction
     proposed: Label | None = None
     reason: str
     decided_by: list[str] = Field(default_factory=list)
@@ -205,6 +217,8 @@ class Plan(Strict):
     decisions: dict[str, int]
     counts: dict[OutcomeStatus, int]
     outcomes: list[Outcome]
+    # decision id -> how many mentions its scope holds: in (prescribing), excluded, stopped
+    reach: dict[str, dict[Literal["in", "excluded", "stopped"], int]] = Field(default_factory=dict)
     warnings: list[str] = Field(default_factory=list)
     fingerprint: str
     committed: Literal[False] = False

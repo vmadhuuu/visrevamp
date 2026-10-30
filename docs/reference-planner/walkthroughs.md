@@ -24,7 +24,7 @@ Reference usage elsewhere: aida links Organization for Security and Co-operation
 
 ### Step 1 · Preview three alternative authorities (nothing is saved)
 
-**A · CleanCoNLL is the authority** → changed 8, retained 3 (fingerprint `25f1d08912dd7a49`, committed: false)
+**A · CleanCoNLL is the authority** → changed 8, retained 3 (fingerprint `dc9ec99d9b200b53`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
@@ -40,7 +40,7 @@ Reference usage elsewhere: aida links Organization for Security and Co-operation
 | `aida:993:17` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
 | `aida:993:19` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
 
-**B · original AIDA is the authority** → retained 11 (fingerprint `dee45b026ecd80ac`, committed: false)
+**B · original AIDA is the authority** → retained 11 (fingerprint `ab7f1a9f43bfc595`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
@@ -56,7 +56,7 @@ Reference usage elsewhere: aida links Organization for Security and Co-operation
 | `aida:993:17` | NIL | **retained** | NIL | authority: aida |
 | `aida:993:19` | NIL | **retained** | NIL | authority: aida |
 
-**C · NIL policy: link what ReFinED links** → changed 11 (fingerprint `3c45c92c4d02c4f1`, committed: false)
+**C · NIL policy: link what ReFinED links** → changed 11 (fingerprint `780b8347730743b3`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
@@ -76,33 +76,33 @@ Reference usage elsewhere: aida links Organization for Security and Co-operation
 
 Two corpus-level decisions disagree exactly where CleanCoNLL keeps NIL. The planner reports them as conflicting instead of picking one.
 
-**A + C** → changed 8, conflicting 3 (fingerprint `4ffadc91f00577fa`, committed: false)
+**A + C** → changed 8, conflicting 3 (fingerprint `d4bb3848881094e3`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
 | `aida:1034:0` | NIL | **conflicting** | — | decisions at the same scope level disagree; conflict: draft-1→NIL, draft-2→Organization for Security and Co-operation in Europe (Q81299) |
-| `aida:1034:6` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
+| `aida:1034:6` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
 | `aida:1034:11` | NIL | **conflicting** | — | decisions at the same scope level disagree; conflict: draft-1→NIL, draft-2→Organization for Security and Co-operation in Europe (Q81299) |
 | `aida:1034:12` | NIL | **conflicting** | — | decisions at the same scope level disagree; conflict: draft-1→NIL, draft-2→Organization for Security and Co-operation in Europe (Q81299) |
-| `aida:1034:19` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
-| `aida:1034:31` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
-| `aida:1034:34` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
-| `aida:1034:35` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
-| `aida:1036:27` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
-| `aida:993:17` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
-| `aida:993:19` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll |
+| `aida:1034:19` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
+| `aida:1034:31` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
+| `aida:1034:34` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
+| `aida:1034:35` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
+| `aida:1036:27` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
+| `aida:993:17` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
+| `aida:993:19` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | authority: cleanconll; NIL policy: link the entity given by refined |
 
 ### Step 3 · Resolve with explicit, scoped decisions and save them
 
 The reviewer saves CleanCoNLL as the corpus authority. Inside the one document where CleanCoNLL both links and leaves NIL, a document-level decision links the remaining mentions, except the headline mention, which is deferred for adjudication (an occurrence-specific exception).
 
-Saved decisions: `dec_2d21dced6a08` (v1), `dec_d0cc981c1088` (v1), `dec_4b553c76846f` (v1).
+Saved decisions: `dec_2e553884f0ad` (v1), `dec_6224906d3c4f` (v1), `dec_efa23ba830bc` (v1).
 
-**Saved plan** → changed 10, unresolved 1 (fingerprint `cc2dacb4a9a7fb5d`, committed: false)
+**Saved plan** → changed 10, unresolved 1 (fingerprint `c801bfab2a3db1bd`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
-| `aida:1034:0` | NIL | **unresolved** | — | deferred by the reviewer; blocked: dec_d0cc981c1088 (exclusion) |
+| `aida:1034:0` | NIL | **unresolved** | — | deferred by the reviewer; blocked: dec_6224906d3c4f (exclusion) |
 | `aida:1034:6` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | NIL policy: link the entity given by cleanconll |
 | `aida:1034:11` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | NIL policy: link the entity given by refined |
 | `aida:1034:12` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | NIL policy: link the entity given by refined |
@@ -121,11 +121,11 @@ Saved decisions: `dec_2d21dced6a08` (v1), `dec_d0cc981c1088` (v1), `dec_4b553c76
 - Undo: HTTP 200, new version **v3** restores the exception (exclude_ids = ['aida:1034:0']).
 - Provenance: v1 created by reviewer (“CleanCoNLL links OSCE five times in this document; its NILs here are inconsistent”) → v2 revised by reviewer (“include the headline after all”) → v3 reverted by reviewer (“undo: keep the exception”).
 
-**Plan after undo (same outcomes as Step 3; new fingerprint because the decision is now v3)** → changed 10, unresolved 1 (fingerprint `6ed322b3fd50e32d`, committed: false)
+**Plan after undo (same outcomes as Step 3; new fingerprint because the decision is now v3)** → changed 10, unresolved 1 (fingerprint `83d743753756369b`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
-| `aida:1034:0` | NIL | **unresolved** | — | deferred by the reviewer; blocked: dec_d0cc981c1088 (exclusion) |
+| `aida:1034:0` | NIL | **unresolved** | — | deferred by the reviewer; blocked: dec_6224906d3c4f (exclusion) |
 | `aida:1034:6` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | NIL policy: link the entity given by cleanconll |
 | `aida:1034:11` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | NIL policy: link the entity given by refined |
 | `aida:1034:12` | NIL | **changed** | Organization for Security and Co-operation in Europe (Q81299) | NIL policy: link the entity given by refined |
@@ -160,7 +160,7 @@ Every mention uses “Wall Street” for the US financial markets. The reference
 
 ### Step 1 · Blanket replacement vs reference authority
 
-**Blanket: every mention → Wall Street (Q11690)** → changed 8, retained 2 (fingerprint `07bcd8523236b239`, committed: false)
+**Blanket: every mention → Wall Street (Q11690)** → changed 8, retained 2 (fingerprint `4ff9b3101cf58a7f`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
@@ -175,7 +175,7 @@ Every mention uses “Wall Street” for the US financial markets. The reference
 | `aida:1031:15` | Wall Street (Q11690) | **retained** | Wall Street (Q11690) | explicit label |
 | `aida:1031:23` | Wall Street (Q11690) | **retained** | Wall Street (Q11690) | explicit label |
 
-**CleanCoNLL authority** → changed 2, retained 8 (fingerprint `a87c43f7913feeca`, committed: false)
+**CleanCoNLL authority** → changed 2, retained 8 (fingerprint `8b8f74f09521072b`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
@@ -196,7 +196,7 @@ Under one authority the same surface receives two different replacements (one to
 
 The reviewer corrects the headline mention to the Wall Street article (positive seed) and confirms one body mention as NYSE (counterexample). The correction may spread only to mentions whose context is closer to the seed than to the counterexample (token Jaccard, threshold 0.05).
 
-**Seed + counterexample** → changed 1, retained 7, blocked 2 (fingerprint `e4ccb3e4c75e54c4`, committed: false)
+**Seed + counterexample** → changed 1, retained 7, blocked 2 (fingerprint `05638dc2e213345a`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|
@@ -217,7 +217,7 @@ Observed: the correction reached 0 mention(s) beyond the seed; the counterexampl
 
 “Wall Street economists” refers to the financial industry's analysts; the reviewer records the intended target as missing rather than inventing an entity. A context constraint forbids the street article wherever the sentence talks about the stock market, so the corpus-level blanket rule cannot reach those mentions.
 
-**Blanket + missing target + context constraint** → changed 3, retained 1, blocked 4, unresolved 2 (fingerprint `c9e218bb01dd447b`, committed: false)
+**Blanket + missing target + context constraint** → changed 3, retained 1, blocked 4, unresolved 2 (fingerprint `8a4c7b4698e9dde0`, committed: false)
 
 | occurrence | current | status | proposed | why |
 |---|---|---|---|---|

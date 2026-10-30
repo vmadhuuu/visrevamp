@@ -100,8 +100,14 @@ def revise_decision(db: Session, decision_id: str, expected_version: int, draft:
 
 
 def revert_decision(db: Session, decision_id: str, expected_version: int, actor: str, reason: str) -> Decision:
-    """Undo the latest change by appending a copy of the previous version (history is kept)."""
+    """Undo the latest change by appending a copy of the previous version (history is kept).
+
+    Undoing a retraction re-activates the decision; undoing an undo re-applies the undone change.
+    """
     row = _row(db, decision_id)
+    if row.current_version != expected_version:
+        raise DecisionConflictError(
+            f"Stale decision version {expected_version}; current version is {row.current_version}")
     if expected_version < 2:
         raise DecisionConflictError("Version 1 has no earlier version to revert to")
     previous = _version(db, decision_id, expected_version - 1)

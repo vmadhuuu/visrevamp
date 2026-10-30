@@ -43,6 +43,28 @@ flowchart LR
 - **Edges are computed, not stored.** Scope membership is computed per plan. The only stored
   graph is the version chain of each decision.
 
+### What "current" means
+
+Three kinds of label meet in one occurrence. Neither the planner nor the workspace may silently
+give "current" a different meaning.
+
+| Term | Planner (`reference_planner/`) | Table workspace (`AnnotationCase`) | Bridged planner regions |
+|---|---|---|---|
+| **Working annotation**: the label under repair | `Outcome.current` = the `working_reference` label (AIDA gold in both fixtures) | `current_predicted_entity`: the output of an AI annotation run | `current_predicted_entity` carries the working reference label; `dataset_metadata.working_annotation_source` names it (`reference:aida`) |
+| **AI prediction**: model output, evidence only | `Occurrence.predictions[]` (ReFinED, prior linker) | candidate scores and search rank | listed as candidates, with the source in `candidate_entities[].source` |
+| **Competing reference**: another annotation authority | `Occurrence.references[name]` (CleanCoNLL) | none | shown in View 2 and View 3 by the governance module |
+
+**Rules:**
+- **The working annotation and an AI prediction are never merged.** A planner outcome compares a
+  decision's label with the working annotation. A prediction counts only when a decision names
+  it as a source (`nil_policy.sources`).
+- **The UI labels the working annotation by its source.** It says "working annotation (AIDA)", not
+  "AI prediction", whenever `working_annotation_source` is not an AI run.
+- **The entity-correction workflow edits the working boundary only.** Keep / Replace / NIL and
+  include / exclude change the working boundary and never touch the reference-decision ledger.
+- **Reference decisions are recorded in the ledger only.** A decision never edits the working
+  boundary.
+
 ## Decision schema
 
 | kind | Required fields | Prescribes, per occurrence in scope |
@@ -72,11 +94,23 @@ flowchart LR
   - its token-Jaccard context similarity to the nearest positive seed is at least the threshold;
   - that similarity is greater than to the nearest counterexample;
   - otherwise it is reported as *stopped*.
-- **Context constraints (`forbid_label`):**
-  - when the constraint is more specific than the prescribing decision, it **blocks** it, so a
-    corpus policy cannot enter a forbidden context;
-  - when it is equally or less specific, the two human decisions **contradict**, and the result
-    is *conflicting*.
+- **Context constraints (`forbid_label`):** the **most specific** matching constraint decides,
+  whatever the decision ids or their order.
+  - When that constraint is more specific than the prescribing decision, it **blocks** it, so a
+    corpus policy cannot enter a forbidden context.
+  - When the prescribing decision is at least as specific, the two human decisions
+    **contradict**. The prescription stays a candidate at its own level, marked
+    `contradicted_by`. If it reaches the winning level the outcome is *conflicting*; a more
+    specific decision can still settle the occurrence.
+- **Scopes that would silently do nothing are rejected** (HTTP 422):
+  - a surface no mention has (e.g. a typo);
+  - a scope that contains no mention of the case;
+  - a similarity seed or counterexample of another surface.
+- **Ineffective parts of valid decisions are warned about** in `Plan.warnings`:
+  - exceptions outside the scope;
+  - a scope in which every mention is excluded or stopped;
+  - a NIL policy where no mention is currently NIL.
+- **`Plan.reach`** gives, per decision, how many mentions are in its scope, excluded or stopped.
 
 ## Consequence computation (per occurrence)
 
@@ -84,8 +118,13 @@ flowchart LR
 2. **Prescriptions.** Compute each in-scope prescription. Drop or flag those hit by a
    `forbid_label`, as above.
 3. **Resolution.** The highest precedence level among the remaining prescriptions wins.
-   - If prescriptions at that level differ, the outcome is **conflicting**: all of them are
-     listed and none is chosen.
+   - Every decision at that level must ask for the same thing: the same label, the same missing
+     target, or "unresolved" (deferral, a reference without a label, a NIL policy without a source
+     entity).
+   - If they differ, or one of them is contradicted by a constraint, the outcome is
+     **conflicting**. All of them are listed and none is chosen.
+   - So a deferral and an explicit label at the same level conflict. Two deferrals agree. A
+     confirmation agrees with an explicit label equal to the working annotation.
 4. **Status:**
    - **changed:** the winning label differs from the current one and can be applied.
    - **retained:** the current label stays and nothing wanted to change it.
@@ -98,9 +137,12 @@ flowchart LR
 5. **Disputes.** Every outcome also lists the `dispute`: the references and predictions that
    disagree with the current label.
 
-**Plan output.** The plan carries `counts`, the decision versions it used and a `fingerprint`
-(sha256 of the case id and decision versions), and `committed: false`. Plans are pure functions
-of their inputs.
+**Plan output.** The plan carries `counts`, `reach`, `warnings`, the decision versions it used, a
+`fingerprint` and `committed: false`.
+- The fingerprint is a sha256 over the planner version, the case id, a digest of the case content
+  and the decision versions. A regenerated fixture therefore never matches an old preview.
+- Plans are pure functions of their inputs. The same decisions give the same plan whatever their
+  order or ids, which tests check over permutations and id relabelings.
 
 ## Versioning and provenance
 
@@ -111,7 +153,15 @@ of their inputs.
 - **Stale writes:** writers send `expected_version`. A stale write gets **409**, and a concurrent
   duplicate version is caught by the unique index.
 - **Undo** appends a copy of the previous version, so history is never rewritten.
-- **Retracted** decisions leave the plan but keep their history.
+  - Undoing a retraction re-activates the decision.
+  - Undoing an undo re-applies the undone change.
+  - Undo on version 1 is a 409.
+- **Retracted** decisions leave the plan but keep their history. They cannot be revised or
+  retracted again (409).
+- **Limits.** Requests are size-limited: at most 50 draft decisions per preview, 500 ids per list,
+  and 2,000 characters per rationale or reason.
+- **`actor` is self-asserted.** There is no authentication, as in the rest of the app, so
+  provenance cannot be trusted across users until there is.
 
 This mirrors the invariants of the existing repair-boundary store (`repair_boundaries/service.py`).
 

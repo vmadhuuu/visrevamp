@@ -3,21 +3,30 @@
 Given a case (occurrences with a working label, competing reference labels and AI predictions)
 and the active human decisions, compute for every occurrence what would happen and why:
 changed, retained, blocked, conflicting or unresolved. Pure: no database, no network, no model
-calls; the same inputs always give the same plan (and fingerprint). Nothing is committed.
+calls; the same inputs always give the same plan (and fingerprint), whatever order the decisions
+are listed in and whatever their ids are. Nothing is committed.
 
 Resolution, per occurrence:
 1. Scope membership of every active decision (surface restriction, exclusions, and for `similar`
    scopes the nearest-seed rule with counterexamples as stopping evidence).
-2. Each in-scope decision's prescription: assign a label, leave unresolved (deferral, missing
-   target, no reference label, no source), or no opinion (e.g. a NIL policy on a linked mention).
-3. `forbid_label` decisions block prescriptions of that label in their scope when the constraint
-   is more specific than the prescribing decision (e.g. a context constraint stops a corpus
-   policy). A prescription at least as specific as the constraint contradicts it; that is
-   reported as conflicting, never resolved silently. A working label that a constraint forbids
-   is never kept silently: unless a decision assigns a permitted label it becomes unresolved.
-4. The most specific scope level wins (annotation > document > subgroup = similar > corpus).
-   Disagreement among decisions at that level is reported as conflicting. Less specific
-   decisions that would have changed the label are recorded as blocked.
+2. Each in-scope decision's prescription: a label, unresolved (deferral, missing target, no
+   reference label, no source), or no opinion (e.g. a NIL policy on a linked mention).
+3. `forbid_label` constraints: the most specific constraint forbidding a prescribed label
+   decides. If it is more specific than the prescribing decision it blocks that prescription
+   (a context constraint stops a corpus policy). If the prescribing decision is at least as
+   specific, the two human decisions contradict each other; the prescription stays a candidate
+   at its own level, marked as contradicted.
+4. The most specific scope level among the candidates wins (annotation > document > subgroup =
+   similar > corpus). Every decision at that level must ask for the same thing (the same label,
+   the same missing target, or "unresolved"); otherwise, or if one of them is contradicted by a
+   constraint, the outcome is conflicting and nothing is chosen. Less specific decisions that
+   would have changed the label are recorded as blocked.
+5. A working label that a constraint forbids is never kept silently: unless a decision assigns a
+   permitted label, the occurrence is unresolved.
+
+Terminology: `current` is the working annotation under repair (the case's `working_reference`
+label), not an AI prediction; predictions and other references are evidence (see
+TECHNICAL_DESIGN.md, "What current means").
 """
 
 from __future__ import annotations
@@ -25,34 +34,39 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from app.annotations.grouping import normalize_surface
 
 from .schemas import Blocked, Case, Condition, Decision, Label, Occurrence, Outcome, Plan
 
+# Bump when resolution semantics change, so fingerprints of earlier previews no longer match.
+PLANNER_VERSION = "2"
 LEVEL = {"annotation": 4, "document": 3, "subgroup": 2, "similar": 2, "corpus": 1}
 STOPWORDS = frozenset(
     "the and for that with from this were was are has have had its not but his her they their said "
     "will would which been into than after over about also more who all one two new".split()
 )
 
+Membership = dict[str, dict[str, tuple[str, str]]]  # decision id -> occurrence id -> (status, detail)
+
 
 class PlanningError(ValueError):
-    """A decision refers to something the case does not contain."""
+    """A decision refers to something the case does not contain, or its scope reaches nothing."""
 
 
 @dataclass(frozen=True)
 class _Prescription:
     decision: Decision
     level: int
-    label: Label | None  # None: leaves the occurrence unresolved
+    label: Label | None  # None: leaves the occurrence unresolved without a target
     reason: str
     unresolved: bool = False
+    contradicted_by: tuple[str, ...] = ()
 
     def key(self) -> str:
-        return f"unresolved:{self.reason}" if self.unresolved and self.label is None else (
-            ("unresolved-" if self.unresolved else "") + self.label.key())
+        """What this decision asks for here; decisions at the winning level must agree on it."""
+        return self.label.key() if self.label is not None else "unresolved"
 
 
 def context_tokens(occurrence: Occurrence) -> frozenset[str]:
@@ -101,11 +115,15 @@ def _membership(decision: Decision, occurrence: Occurrence, tokens: dict[str, fr
         positive = max(jaccard(mine, tokens[s]) for s in scope.positive_ids)
         if positive < scope.threshold:
             return "out", f"context similarity {positive:.2f} below {scope.threshold:.2f}"
-        negatives = [(jaccard(mine, tokens[c]), c) for c in scope.counterexample_ids]
-        nearest = max(negatives, default=(-1.0, ""))
-        if nearest[0] >= positive:
-            return "stopped", f"nearer counterexample {nearest[1]} ({nearest[0]:.2f} ≥ {positive:.2f})"
+        negatives = sorted(((jaccard(mine, tokens[c]), c) for c in scope.counterexample_ids), key=lambda x: (-x[0], x[1]))
+        if negatives and negatives[0][0] >= positive:
+            return "stopped", f"nearer counterexample {negatives[0][1]} ({negatives[0][0]:.2f} ≥ {positive:.2f})"
     return "in", ""
+
+
+def memberships(case: Case, decisions: list[Decision]) -> Membership:
+    tokens = {o.id: context_tokens(o) for o in case.occurrences}
+    return {d.id: {o.id: _membership(d, o, tokens) for o in case.occurrences} for d in decisions}
 
 
 def _source_label(occurrence: Occurrence, source: str) -> Label | None:
@@ -139,7 +157,8 @@ def _prescribe(decision: Decision, occurrence: Occurrence, current: Label) -> _P
                 return make(label, f"NIL policy: link the entity given by {source}")
         return make(None, "NIL policy: no listed source provides an entity", True)
     if decision.kind == "explicit_label":
-        assert decision.label is not None
+        if decision.label is None:  # excluded by the schema; kept explicit for type narrowing
+            raise PlanningError(f"decision {decision.id} has no label")
         if decision.label.kind == "missing":
             return make(decision.label, "target missing from the KB; needs an entity before it can be applied", True)
         return make(decision.label, "explicit label")
@@ -151,58 +170,94 @@ def _prescribe(decision: Decision, occurrence: Occurrence, current: Label) -> _P
 
 
 def validate_decisions(case: Case, decisions: list[Decision]) -> None:
+    """Reject decisions that name things the case lacks or whose scope would silently reach nothing."""
     ids = {o.id for o in case.occurrences}
     documents = {o.document_id for o in case.occurrences}
     sources = set(case.references) | {p.source for o in case.occurrences for p in o.predictions}
+    surfaces = {normalize_surface(o.surface) for o in case.occurrences}
+    by_id = {o.id: o for o in case.occurrences}
     for d in decisions:
-        unknown = (set(d.scope.occurrence_ids) | set(d.scope.positive_ids) | set(d.scope.counterexample_ids)
+        scope = d.scope
+        unknown = (set(scope.occurrence_ids) | set(scope.positive_ids) | set(scope.counterexample_ids)
                    | set(d.exclude_ids)) - ids
         if unknown:
             raise PlanningError(f"decision {d.id} refers to unknown occurrences {sorted(unknown)}")
-        if set(d.scope.document_ids) - documents:
-            raise PlanningError(f"decision {d.id} refers to unknown documents {sorted(set(d.scope.document_ids) - documents)}")
+        if set(scope.document_ids) - documents:
+            raise PlanningError(f"decision {d.id} refers to unknown documents {sorted(set(scope.document_ids) - documents)}")
         if d.kind == "select_reference" and d.reference not in case.references:
             raise PlanningError(f"decision {d.id} selects unknown reference {d.reference!r}")
         if set(d.sources) - sources:
             raise PlanningError(f"decision {d.id} names unknown sources {sorted(set(d.sources) - sources)}")
+        if scope.kind != "annotation" and not scope.cross_surface:
+            surface = normalize_surface(scope.surface or "")
+            if surface not in surfaces:
+                raise PlanningError(f"decision {d.id}: no mention in this case has the surface {scope.surface!r}")
+            off = sorted(i for i in [*scope.positive_ids, *scope.counterexample_ids]
+                         if normalize_surface(by_id[i].surface) != surface)
+            if off:
+                raise PlanningError(f"decision {d.id}: seeds {off} are not mentions of {scope.surface!r}")
+    for d, reach in zip(decisions, memberships(case, decisions).values(), strict=True):
+        if all(status == "out" for status, _ in reach.values()):
+            raise PlanningError(f"decision {d.id}: its scope contains no mention of this case")
+
+
+def _warnings(case: Case, decisions: list[Decision], members: Membership) -> list[str]:
+    warnings = []
+    for d in decisions:
+        reach = members[d.id]
+        outside = sorted(i for i in d.exclude_ids if reach[i][0] == "out")
+        if outside:
+            warnings.append(f"{d.id}: exceptions {outside} are outside its scope and have no effect")
+        if reach and all(status != "in" for status, _ in reach.values()):
+            warnings.append(f"{d.id}: every mention in its scope is excluded or stopped; it has no effect")
+        elif d.kind == "nil_policy" and not any(
+                reach[o.id][0] == "in" and case.current(o).kind == "nil" for o in case.occurrences):
+            warnings.append(f"{d.id}: no mention in its scope is currently NIL; the NIL policy has no effect")
+        if d.kind == "select_reference" and d.scope.kind == "corpus" and d.exclude_ids:
+            warnings.append(f"{d.id}: corpus authority with {len(d.exclude_ids)} occurrence-specific exception(s)")
+    return warnings
 
 
 def fingerprint(case: Case, decisions: list[Decision]) -> str:
-    body = json.dumps([case.id, sorted((d.id, d.version, d.model_dump_json(exclude={"created_at"})) for d in decisions)])
+    """Identifies a plan's inputs: planner semantics, the case content and the decision versions."""
+    case_digest = hashlib.sha256(case.model_dump_json().encode()).hexdigest()
+    body = json.dumps([PLANNER_VERSION, case.id, case_digest,
+                       sorted((d.id, d.version, d.model_dump_json(exclude={"created_at"})) for d in decisions)])
     return hashlib.sha256(body.encode()).hexdigest()[:16]
 
 
 def plan(case: Case, decisions: list[Decision]) -> Plan:
     active = sorted((d for d in decisions if d.status == "active"), key=lambda d: d.id)
     validate_decisions(case, active)
-    tokens = {o.id: context_tokens(o) for o in case.occurrences}
+    members = memberships(case, active)
     prescribing = [d for d in active if d.kind != "forbid_label"]
     forbidding = [d for d in active if d.kind == "forbid_label"]
-    outcomes: list[Outcome] = []
-    warnings: list[str] = []
-    for occurrence in case.occurrences:
-        outcomes.append(_resolve(case, occurrence, prescribing, forbidding, tokens))
+    outcomes = [_resolve(case, o, prescribing, forbidding, members) for o in case.occurrences]
     counts = {status: 0 for status in ("changed", "retained", "blocked", "conflicting", "unresolved")}
     for outcome in outcomes:
         counts[outcome.status] += 1
-    for d in active:
-        if d.kind == "select_reference" and d.scope.kind == "corpus" and d.exclude_ids:
-            warnings.append(f"{d.id}: corpus authority with {len(d.exclude_ids)} occurrence-specific exception(s)")
+    reach = {d.id: {s: sum(1 for status, _ in members[d.id].values() if status == s)
+                    for s in ("in", "excluded", "stopped")} for d in active}
     return Plan(case_id=case.id, decisions={d.id: d.version for d in active}, counts=counts, outcomes=outcomes,
-                warnings=warnings, fingerprint=fingerprint(case, active))
+                reach=reach, warnings=_warnings(case, active, members), fingerprint=fingerprint(case, active))
 
 
 def _resolve(case: Case, occurrence: Occurrence, prescribing: list[Decision], forbidding: list[Decision],
-             tokens: dict[str, frozenset[str]]) -> Outcome:
+             members: Membership) -> Outcome:
     current = case.current(occurrence)
     dispute = {name: label for name, label in occurrence.references.items() if label.key() != current.key()}
     dispute |= {p.source: p.label for p in occurrence.predictions if p.label.key() != current.key()}
     blocked: list[Blocked] = []
     candidates: list[_Prescription] = []
-    forbids = [(d, LEVEL[d.scope.kind]) for d in forbidding if _membership(d, occurrence, tokens)[0] == "in"]
-    contradictions: list[dict] = []
+    forbids = [(d, LEVEL[d.scope.kind]) for d in forbidding if members[d.id][occurrence.id][0] == "in"]
+
+    def forbidding_label(label: Label) -> list[tuple[Decision, int]]:
+        """Constraints in force here that forbid `label`, most specific first (then by id)."""
+        return sorted(((f, lvl) for f, lvl in forbids if f.label is not None and f.label.key() == label.key()),
+                      key=lambda x: (-x[1], x[0].id))
+
     for decision in prescribing:
-        member, detail = _membership(decision, occurrence, tokens)
+        member, detail = members[decision.id][occurrence.id]
         if member == "out":
             continue
         prescription = _prescribe(decision, occurrence, current)
@@ -213,30 +268,23 @@ def _resolve(case: Case, occurrence: Occurrence, prescribing: list[Decision], fo
                 blocked.append(Blocked(decision_id=decision.id, would_assign=prescription.label,
                                        by="exclusion" if member == "excluded" else "counterexample", detail=detail))
             continue
-        hit = next(((f, lvl) for f, lvl in forbids if prescription.label is not None
-                    and f.label is not None and f.label.key() == prescription.label.key()), None)
-        if hit:
-            forbid, forbid_level = hit
-            if forbid_level > prescription.level:  # a more specific constraint protects this context
-                blocked.append(Blocked(decision_id=decision.id, would_assign=prescription.label, by="constraint",
-                                       detail=f"{forbid.id}: {forbid.rationale}"))
-            else:  # an equally or more specific decision asks for what a constraint forbids
-                contradictions.append({"decision_id": decision.id, "proposed": prescription.label.model_dump(),
-                                       "contradicted_by": forbid.id})
+        constraints = forbidding_label(prescription.label) if prescription.label is not None else []
+        if constraints and constraints[0][1] > prescription.level:
+            strongest = [f for f, lvl in constraints if lvl == constraints[0][1]]
+            blocked.append(Blocked(decision_id=decision.id, would_assign=prescription.label, by="constraint",
+                                   detail="; ".join(f"{f.id} ({f.scope.kind}): {f.rationale}" for f in strongest)))
             continue
+        if constraints:  # every matching constraint is equally or less specific than this decision
+            prescription = replace(prescription, contradicted_by=tuple(sorted(f.id for f, _ in constraints)))
         candidates.append(prescription)
 
-    if contradictions:
-        return Outcome(occurrence_id=occurrence.id, status="conflicting", current=current, proposed=None,
-                       reason="a decision assigns a label that an equally or more specific decision forbids",
-                       conflicting=contradictions, blocked=blocked, dispute=dispute)
-    # Keeping the working label is never silent when a constraint forbids that label here.
-    current_forbidden = next((f for f, _ in forbids if f.label is not None and f.label.key() == current.key()), None)
+    current_forbidden = forbidding_label(current)
 
     def keep(reason: str, decided_by: list[str]) -> Outcome:
-        if current_forbidden is not None:
+        if current_forbidden:
+            forbid = current_forbidden[0][0]
             return Outcome(occurrence_id=occurrence.id, status="unresolved", current=current, proposed=None,
-                           reason=f"the working label is forbidden here by {current_forbidden.id}; choose a permitted label",
+                           reason=f"the working label is forbidden here by {forbid.id}; choose a permitted label",
                            decided_by=decided_by, blocked=blocked, dispute=dispute)
         changing = [b for b in blocked if b.would_assign.key() != current.key()]
         return Outcome(occurrence_id=occurrence.id, status="blocked" if changing else "retained", current=current,
@@ -246,28 +294,37 @@ def _resolve(case: Case, occurrence: Occurrence, prescribing: list[Decision], fo
     if not candidates:
         return keep("no decision applies", [])
     top = max(p.level for p in candidates)
-    winners = [p for p in candidates if p.level == top]
-    if len({p.key() for p in winners}) > 1:
-        return Outcome(occurrence_id=occurrence.id, status="conflicting", current=current, proposed=None,
-                       reason="decisions at the same scope level disagree",
-                       conflicting=[{"decision_id": p.decision.id,
-                                     "proposed": p.label.model_dump() if p.label else None, "reason": p.reason}
-                                    for p in winners],
-                       blocked=blocked, decided_by=[p.decision.id for p in winners], dispute=dispute)
-    winner = winners[0]
-    by = ("deferral" if winner.decision.kind == "defer" else
-          "counterexample" if winner.decision.kind == "confirm_current" else "more_specific_decision")
-    for loser in candidates:
-        if loser.level < top and loser.label is not None and loser.key() != winner.key() \
-                and loser.label.key() != current.key():
-            blocked.append(Blocked(decision_id=loser.decision.id, would_assign=loser.label, by=by,
-                                   detail=f"overridden by {winner.decision.id} ({winner.decision.scope.kind})"))
+    winners = sorted((p for p in candidates if p.level == top), key=lambda p: p.decision.id)
     decided_by = [p.decision.id for p in winners]
-    if winner.unresolved:
+    kinds = {p.decision.kind for p in winners}
+    by = "counterexample" if "confirm_current" in kinds else "deferral" if "defer" in kinds else "more_specific_decision"
+    for loser in candidates:
+        if loser.level < top and loser.label is not None and loser.label.key() != current.key() \
+                and loser.key() not in {w.key() for w in winners}:
+            blocked.append(Blocked(decision_id=loser.decision.id, would_assign=loser.label, by=by,
+                                   detail=f"overridden by {', '.join(decided_by)} ({winners[0].decision.scope.kind})"))
+
+    disagree = len({p.key() for p in winners}) > 1
+    contradicted = [p for p in winners if p.contradicted_by]
+    if disagree or contradicted:
+        reasons = []
+        if disagree:
+            reasons.append("decisions at the same scope level disagree")
+        if contradicted:
+            reasons.append("a decision assigns a label that a constraint of the same or a broader scope forbids")
+        return Outcome(occurrence_id=occurrence.id, status="conflicting", current=current, proposed=None,
+                       reason="; ".join(reasons),
+                       conflicting=[{"decision_id": p.decision.id, "proposed": p.label.model_dump() if p.label else None,
+                                     "reason": p.reason, **({"contradicted_by": list(p.contradicted_by)}
+                                                            if p.contradicted_by else {})}
+                                    for p in winners],
+                       blocked=blocked, decided_by=decided_by, dispute=dispute)
+    winner = winners[0]
+    reason = "; ".join(dict.fromkeys(p.reason for p in winners))
+    if winner.unresolved or winner.label is None:
         return Outcome(occurrence_id=occurrence.id, status="unresolved", current=current, proposed=winner.label,
-                       reason=winner.reason, decided_by=decided_by, blocked=blocked, dispute=dispute)
-    assert winner.label is not None
+                       reason=reason, decided_by=decided_by, blocked=blocked, dispute=dispute)
     if winner.label.key() == current.key():
-        return keep(winner.reason, decided_by)
+        return keep(reason, decided_by)
     return Outcome(occurrence_id=occurrence.id, status="changed", current=current, proposed=winner.label,
-                   reason=winner.reason, decided_by=decided_by, blocked=blocked, dispute=dispute)
+                   reason=reason, decided_by=decided_by, blocked=blocked, dispute=dispute)
