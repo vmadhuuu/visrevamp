@@ -10,7 +10,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Response
-from sqlalchemy import or_, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
 from app.annotations.grouping import normalize_surface
@@ -483,18 +483,31 @@ def consequence_projection(
         "corpus_other_authorized_ids": sorted(other_authorized_ids),
         "interaction_events": events,
     }
+    # The region's own cases decide the projection, not the client's dataset selector: a region
+    # opened by URL (e.g. a reference-planner case) may belong to another dataset than the one
+    # selected, which used to send it down the MAmmoTab path and return 404. The MAmmoTab runtime
+    # answers exactly for its own loader ids ("mammotab25:<target>").
     try:
-        if request.dataset_key == "mammotab25":
+        if request.seed_annotation_id.startswith("mammotab25:"):
             return mammotab_consequence(**common)
         records = db.scalars(
             select(AnnotationCaseRecord).where(AnnotationCaseRecord.dataset_id == region.dataset_id)
         ).all()
-        summaries = {item["key"]: item for item in real_dataset_summaries(db)}
-        return runtime_consequence(
-            records=records,
-            corpus_size=int(summaries[request.dataset_key]["annotation_case_count"]),
-            **common,
+        summary = next(
+            (item for item in real_dataset_summaries(db) if item["dataset_id"] == region.dataset_id),
+            None,
         )
+        corpus_size = (
+            int(summary["annotation_case_count"])
+            if summary
+            else db.scalar(
+                select(func.count())
+                .select_from(AnnotationCaseRecord)
+                .where(AnnotationCaseRecord.dataset_id == region.dataset_id)
+            )
+            or 0
+        )
+        return runtime_consequence(records=records, corpus_size=corpus_size, **common)
     except KeyError as exc:
         raise HTTPException(404, str(exc)) from exc
 

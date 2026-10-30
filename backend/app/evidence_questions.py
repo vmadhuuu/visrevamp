@@ -839,6 +839,9 @@ def evidence_questions(request: EvidenceQuestionRequest) -> EvidenceQuestionResp
     canonical = request.model_dump_json(exclude_none=True)
     version = hashlib.sha256(canonical.encode()).hexdigest()[:16]
     result = EvidenceQuestionResponse(annotation_id=request.annotation_id, evidence_version=version, mode="abstained", questions=[])
+    # Reference-planner cases hold licensed Reuters text and must stay deterministic: never sent out.
+    if request.table_id.startswith("reference-plan:"):
+        return result.model_copy(update={"mode": "unavailable"})
     if not (settings.enable_evidence_detective and settings.openai_api_key):
         return result.model_copy(update={"mode": "unavailable"}) if len({candidate.id for candidate in request.candidates}) >= 2 else result
     key = f"detective-hv17:{request.annotation_id}:{version}:{settings.evidence_detective_model}"

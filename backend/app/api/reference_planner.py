@@ -25,7 +25,9 @@ from app.reference_planner.ledger import (
     revise_decision,
 )
 from app.reference_planner.planner import PlanningError, plan
+from app.reference_planner.region_bridge import BridgeDriftError, ensure_region
 from app.reference_planner.schemas import Case, Decision, DecisionDraft, Plan
+from app.repair_boundaries.service import risk_region_dict
 
 router = APIRouter(prefix="/api/reference-plans", tags=["reference planner"])
 
@@ -80,6 +82,16 @@ def list_cases() -> list[dict[str, Any]]:
 @router.get("/cases/{case_id}", response_model=Case)
 def get_case(case_id: str) -> Case:
     return _case(case_id)
+
+
+@router.post("/cases/{case_id}/region")
+def open_case_region(case_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """The case as an ordinary review region (created once; idempotent). Writes the review
+    population only: no repair boundary, no reference decision, no annotation change."""
+    try:
+        return risk_region_dict(db, ensure_region(db, _case(case_id)))
+    except BridgeDriftError as exc:
+        raise HTTPException(409, str(exc)) from exc
 
 
 @router.get("/cases/{case_id}/decisions", response_model=list[Decision])
