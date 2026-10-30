@@ -1,0 +1,42 @@
+{
+ "id": "aida-conll-yago",
+ "name": "AIDA CoNLL-YAGO",
+ "modality": "text",
+ "task": "entity linking in news text",
+ "split": "dev",
+ "status": "prototype",
+ "status_note": "Selected development-split mentions prepared for the reference planner; not the full corpus.",
+ "annotation_versions": [
+  {
+   "source": "aida",
+   "kind": "reference",
+   "label": "AIDA",
+   "description": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)"
+  },
+  {
+   "source": "cleanconll",
+   "kind": "reference",
+   "label": "CleanCoNLL",
+   "description": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)"
+  },
+  {
+   "source": "refined",
+   "kind": "prediction",
+   "label": "ReFinED",
+   "description": "AI entity linker (ReFinED, aida_model)"
+  },
+  {
+   "source": "prior_linker",
+   "kind": "prediction",
+   "label": "Prior linker",
+   "description": "context-free baseline linker (feasibility experiment)"
+  }
+ ],
+ "cases": [
+  "england",
+  "osce",
+  "wall-street",
+  "washington",
+  "world-cup"
+ ]
+}

@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { AnnotationCase } from "../types";
 import { GovernanceContext, occurrenceIdOf, type Governance } from "./context";
 import type { DecisionAction } from "./decisionForm";
@@ -9,6 +9,8 @@ type ProviderProps = {
   caseId: string;
   selectedCase: AnnotationCase | null;
   onSelectOccurrence: (occurrenceId: string) => void;
+  /** Told whether an unsaved draft exists, so leaving the dataset can ask first. */
+  onDraftChange?: (hasDraft: boolean) => void;
   children: ReactNode;
 };
 
@@ -16,8 +18,10 @@ type ProviderProps = {
  * Reference governance for a bridged planner region. Views 1-4 read it with `useGovernance()` and
  * render their governance panels only when it is present, so ordinary regions are unchanged.
  */
-export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, children }: ProviderProps) {
+export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, onDraftChange, children }: ProviderProps) {
   const governance = useReferenceGovernance(caseId);
+  const hasDraft = Boolean(governance.draft);
+  useEffect(() => { onDraftChange?.(hasDraft); }, [hasDraft, onDraftChange]);
   // Until the reviewer picks a grouping, the case's own default (the finest one that fits).
   const [chosenGrouping, setGroupingKey] = useState<string | null>(null);
   const groupingKey = chosenGrouping ?? (governance.caseData ? defaultGrouping(governance.caseData).key : "document");

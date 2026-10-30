@@ -8,6 +8,7 @@ import type {
   DecisionVersion,
   PlanCase,
   PlanCaseSummary,
+  PlanDataset,
   PlanPreviewRequest,
   ReferenceDecision,
   RepairPlan,
@@ -21,6 +22,7 @@ const id = encodeURIComponent;
 
 export const referencePlanApi = {
   cases: () => request<PlanCaseSummary[]>(`${base}/cases`),
+  datasets: () => request<PlanDataset[]>(`${base}/datasets`),
   case: (caseId: string) => request<PlanCase>(`${base}/cases/${id(caseId)}`),
   /** The case as an ordinary review region, created once (idempotent). Writes only the review
    *  population: never a repair boundary or a reference decision. */

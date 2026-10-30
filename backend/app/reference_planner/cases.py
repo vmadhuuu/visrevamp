@@ -21,3 +21,19 @@ def load_case(case_id: str) -> Case:
 
 def case_ids() -> list[str]:
     return sorted(path.stem for path in FIXTURES.glob("*.json"))
+
+
+DATASETS = FIXTURES / "datasets"
+
+
+@cache
+def load_datasets() -> list[dict]:
+    """Dataset manifests (fixtures/datasets/*.json, written by the fixture builder): which corpus
+    each case comes from, its modality and split, its status, and its annotation versions
+    (references) and AI prediction sources. Kept outside the case files, so case digests and
+    bridged regions are unaffected."""
+    return [json.loads(path.read_text()) for path in sorted(DATASETS.glob("*.json"))]
+
+
+def dataset_of(case_id: str) -> str | None:
+    return next((d["id"] for d in load_datasets() if case_id in d.get("cases", [])), None)

@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { CircleSlash, Copy, Search, Split, X, type LucideIcon } from "lucide-react";
 import type { GlobalSemanticMap, RepairOpportunity, ReviewTaskOverview, ReviewType } from "../../types";
 import { MentionHexMap } from "./MentionHexMap";
@@ -21,6 +21,8 @@ type Props = {
   mapLoading?: boolean;
   loading?: boolean;
   error?: string;
+  /** The active dataset's identity line (DatasetStrip), under the header. */
+  datasetStrip?: ReactNode;
 };
 
 /** The review problem each mention raises: a short name, one icon, and a plain definition. */
@@ -35,7 +37,7 @@ function TypeIcon({ type, size = 11 }: { type: ReviewType; size?: number }) {
 }
 
 /** Mention index: what to review, by priority, filterable by the kind of problem. */
-export function OpportunityExplorer({ recommended, discovered, selectedRegionId, selectedTask, onSelect, openingRegionId = null, semanticMap = null, selectedCellIds = [], selectedCaseId = null, onCellSelect, mapLoading = false, loading, error }: Props) {
+export function OpportunityExplorer({ datasetStrip = null, recommended, discovered, selectedRegionId, selectedTask, onSelect, openingRegionId = null, semanticMap = null, selectedCellIds = [], selectedCaseId = null, onCellSelect, mapLoading = false, loading, error }: Props) {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [filter, setFilter] = useState<ReviewType | "all">("all");
@@ -78,6 +80,7 @@ export function OpportunityExplorer({ recommended, discovered, selectedRegionId,
         : <span className="flex items-center gap-1.5"><span className="text-[10px] tabular-nums text-slate-500">{tasks.length}</span>
           <button type="button" aria-label="Search mentions" onClick={() => setSearchOpen(true)} className="grid h-6 w-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-[#176ca6]"><Search size={14} /></button></span>}
     </header>
+    {datasetStrip}
     <div className="border-b border-slate-200 px-2 py-1">
       {types.length > 1 && <div role="group" aria-label="Problem type" className="mb-0.5 flex flex-wrap gap-px">
         {([["all", "All", all.length], ...types.map(([type, count]) => [type, TYPES[type]?.label ?? type, count])] as [ReviewType | "all", string, number][]).map(([key, label, count]) =>

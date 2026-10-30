@@ -212,6 +212,7 @@ test("Same interface, another problem (England): pattern → context → correct
   // View 1: populations and the open population's disagreement patterns; a pattern lights its mentions in View 2.
   const overview = page.getByTestId("governance-overview");
   await expect(overview.locator("[data-testid^='population-']")).toHaveCount(5);
+  await overview.getByText(/Details and disagreement patterns/).click();
   const patterns = overview.getByTestId("disagreement-pattern");
   await expect(patterns.first()).toBeVisible();
   const mentions = Number(await patterns.first().getAttribute("data-mentions"));
@@ -261,17 +262,40 @@ test("Same interface, another problem (England): pattern → context → correct
   await page.screenshot({ path: "test-results/governance-england-saved.png" });
 });
 
-test("Dataset menu: table datasets and text populations, in every workspace", async ({ page }) => {
-  // The menu is there from the first screen (even while a large dataset loads) and offers the text populations.
+test("Dataset first: the menu names real datasets; View 1 lists only the active dataset's opportunities; links keep their dataset", async ({ page }) => {
+  // From any screen (here a large table dataset still loading), choose the text dataset.
   await page.goto("/");
   const selector = page.getByTestId("dataset-selector");
   await expect(selector).toBeVisible();
   await selector.click();
-  await page.getByTestId("dataset-option-governed").click();
-  await expect(page.getByTestId("workflow-guide")).toBeVisible();
-  // Inside a text population the menu is still there, with that entry selected and the table datasets listed.
-  await page.getByTestId("dataset-selector").click();
-  await expect(page.getByTestId("dataset-option-governed")).toHaveAttribute("aria-selected", "true");
-  await expect(page.getByRole("option")).toHaveCount(4);
-  await page.keyboard.press("Escape");
+  await expect(page.getByRole("option", { name: /Text populations/ })).toHaveCount(0);
+  await page.getByTestId("dataset-option-aida-conll-yago").click();
+  // It opens on its top-priority opportunity, with the dataset in the URL.
+  await expect(page).toHaveURL(/[?&]dataset=aida-conll-yago&plan=[\w-]+/);
+  await expect(page.getByTestId("dataset-strip-name")).toHaveText("AIDA CoNLL-YAGO");
+  const overview = page.getByTestId("governance-overview");
+  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(5);
+  await expect(selector).toContainText("AIDA CoNLL-YAGO");
+  // An old opportunity link still opens, and gains its dataset.
+  await page.goto("/?plan=osce");
+  await expect(page.getByTestId("population-osce")).toHaveAttribute("aria-current", "true");
+  await expect(page).toHaveURL(/dataset=aida-conll-yago/);
+  // Back to a table dataset: unavailable ones are disabled with their reason; an available one opens by name.
+  await selector.click();
+  const tables = page.locator("[role='option'][data-testid^='dataset-option-']:not([data-testid='dataset-option-aida-conll-yago'])");
+  const disabled = tables.and(page.locator("[aria-disabled='true']"));
+  for (const option of await disabled.all()) {
+    await expect(option).toHaveText(/unavailable/);
+    await expect(option).toHaveAttribute("title", /.+/);
+  }
+  const available = tables.and(page.locator(":not([aria-disabled='true'])"));
+  if (await available.count()) {
+    const key = await available.first().getAttribute("data-value");
+    await available.first().click();
+    await expect(page).toHaveURL(new RegExp(`[?&]dataset=${key}$`));
+  } else {
+    // The throwaway e2e database ingests no table dataset: all are listed, none can be chosen.
+    expect(await disabled.count()).toBe(await tables.count());
+    await page.keyboard.press("Escape");
+  }
 });

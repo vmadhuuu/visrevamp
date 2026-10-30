@@ -53,6 +53,24 @@ export type PlanCase = {
 export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "working_reference" | "references"> & {
   occurrence_count: number;
   document_count: number;
+  /** The dataset (corpus) this repair opportunity belongs to. */
+  dataset_id?: string | null;
+  prediction_sources?: string[];
+  /** Mentions where a reference or AI prediction disagrees with the working annotation. */
+  disputed_count?: number;
+};
+
+/** A corpus the planner's cases come from; references and AI sources are versions of it, not datasets. */
+export type PlanDataset = {
+  id: string;
+  name: string;
+  modality: "text" | "table";
+  task: string;
+  split: string;
+  status: "integrated" | "prototype";
+  status_note: string;
+  annotation_versions: Array<{ source: string; kind: "reference" | "prediction"; label: string; description: string }>;
+  cases: string[];
 };
 
 export type PlanCondition = {

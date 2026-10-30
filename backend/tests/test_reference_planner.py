@@ -546,3 +546,17 @@ def test_an_ai_prediction_source_can_be_adopted_when_a_dataset_has_one_reference
     assert status(p, "b").status == "unresolved"  # the source says nothing here; nothing is silently kept
     with pytest.raises(PlanningError, match="unknown source"):
         plan(single, [decision("x", "select_reference", CORPUS, reference="nobody")])
+
+
+def test_cases_name_their_dataset_and_its_annotation_versions(client):
+    """Every example case belongs to one dataset; references and AI sources are versions of it, not datasets."""
+    datasets = client.get("/api/reference-plans/datasets").json()
+    assert [d["id"] for d in datasets] == ["aida-conll-yago"]
+    kinds = {v["source"]: v["kind"] for v in datasets[0]["annotation_versions"]}
+    assert kinds == {"aida": "reference", "cleanconll": "reference", "refined": "prediction", "prior_linker": "prediction"}
+    cases = client.get("/api/reference-plans/cases").json()
+    assert {c["dataset_id"] for c in cases} == {"aida-conll-yago"}
+    assert sorted(c["id"] for c in cases) == sorted(datasets[0]["cases"])
+    by_id = {c["id"]: c for c in cases}
+    assert by_id["washington"]["prediction_sources"] == ["refined"] and by_id["washington"]["disputed_count"] == 0
+    assert by_id["osce"]["disputed_count"] == 11

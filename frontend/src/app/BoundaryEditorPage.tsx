@@ -5,7 +5,7 @@ import { api, ApiError } from "../services/api";
 import { referencePlanApi } from "../services/referencePlanApi";
 import { GovernanceScope } from "../governance/GovernanceContext";
 import { WorkflowGuide } from "../governance/WorkflowGuide";
-import { datasetHref, planHref } from "./startRoutes";
+import { datasetHref, governedHref, isTableDatasetKey, topOpportunity } from "./startRoutes";
 import { referencePlanCaseOf } from "../governance/context";
 import type {
   BoundaryHypothesis,
@@ -45,6 +45,7 @@ import { useBoundaryTeaching } from "../views/petal-graph/hooks/useBoundaryTeach
 import { clueCondition, evaluateBoundaryClue, isClueCondition } from "../views/petal-graph/logic/boundaryClue";
 import { ConsequencePreviewPanel } from "../views/consequence-preview/ConsequencePreviewPanel";
 import { ConsequenceDock } from "../views/consequence-preview/ConsequenceDock";
+import { DatasetStrip } from "../views/opportunity-overview/DatasetStrip";
 import type { ImpactOutcome } from "../views/consequence-preview/impactSegments";
 import { useConsequencePreview } from "../views/consequence-preview/useConsequencePreview";
 import { AppBar } from "./AppBar";
@@ -68,13 +69,18 @@ export function BoundaryEditorPage() {
   // ?plan=<case> opens a reference-planner case as a review region, outside
   // the dataset queue, like an explicit fixture region (backend reference_planner/region_bridge.py).
   const planCaseId = params.get("plan") ?? "";
+  // Dataset-first: ?dataset=<id> names a table dataset or a text dataset; ?plan=<opportunity> one of
+  // the text dataset's repair opportunities. A text dataset without an opportunity opens its top one.
+  const datasetParam = params.get("dataset");
+  const pendingTextDataset = Boolean(datasetParam && !isTableDatasetKey(datasetParam) && !planCaseId);
   const initialRegion = params.get("region") ?? (planCaseId ? `reference-plan-${planCaseId}` : "");
   const explicitFixture =
     initialRegion.startsWith("synthetic-") ||
     initialRegion === "fixture-region" ||
-    Boolean(planCaseId);
+    Boolean(planCaseId) ||
+    pendingTextDataset;
   const [datasetKey, setDatasetKey] = useState<RealDatasetKey>(
-    (params.get("dataset") as RealDatasetKey) || "mammotab25",
+    isTableDatasetKey(datasetParam) ? datasetParam : "mammotab25",
   );
   const [regionId, setRegionId] = useState(initialRegion);
   // The workspace temporarily unmounts while loading a region; keep queue exploration intact.
@@ -140,8 +146,26 @@ export function BoundaryEditorPage() {
   const openedRegionRef = useRef("");
   const consequenceSessionStartedAt = useRef(new Date().toISOString());
 
-  // Text populations with reference governance: one more entry in the Dataset menu.
+  // Text datasets with reference governance, and their repair opportunities (for the Dataset menu).
   const planCases = useQuery({ queryKey: ["reference-plan", "cases"], queryFn: () => referencePlanApi.cases(), staleTime: Infinity });
+  const textDatasets = useQuery({ queryKey: ["reference-plan", "datasets"], queryFn: () => referencePlanApi.datasets(), staleTime: Infinity });
+  const activeTextDataset = planCaseId ? planCases.data?.find((item) => item.id === planCaseId)?.dataset_id ?? null : pendingTextDataset ? datasetParam : null;
+  useEffect(() => {
+    // ?dataset=<text dataset> alone: open its top-priority opportunity; unknown ids say so below.
+    if (!pendingTextDataset || !planCases.data) return;
+    const top = topOpportunity(planCases.data, datasetParam!);
+    if (top) window.location.replace(governedHref(datasetParam!, top.id));
+  }, [pendingTextDataset, planCases.data, datasetParam]);
+  useEffect(() => {
+    // Old ?plan=<opportunity> links gain their dataset, so every link names the dataset it belongs to.
+    if (!planCaseId || datasetParam || !activeTextDataset) return;
+    const url = new URL(window.location.href);
+    url.searchParams.set("dataset", activeTextDataset);
+    url.searchParams.set("plan", planCaseId);
+    window.history.replaceState(window.history.state, "", url);
+  }, [planCaseId, datasetParam, activeTextDataset]);
+  // Unsaved governed draft (reported by the governance provider), for the dataset-switch guard.
+  const governedDraftRef = useRef(false);
   const datasets = useQuery({
     queryKey: ["real-boundary-datasets"],
     queryFn: api.realBoundaryDatasets,
@@ -965,16 +989,25 @@ export function BoundaryEditorPage() {
 
   // The Dataset menu, shared by the workspace and its loading / empty / error states, so a reviewer is never
   // stuck in a dataset with nothing to review.
+  // Switching datasets discards unsaved work in this one; ask first. Nothing carries over.
+  const mayLeave = () => !(dirty || governedDraftRef.current)
+    || window.confirm("You have unsaved work in this dataset (a draft decision or boundary changes). Switch datasets and discard it?");
   const datasetMenu = {
-    showDatasetSelector: !explicitFixture || Boolean(planCaseId),
+    showDatasetSelector: !explicitFixture || Boolean(planCaseId) || pendingTextDataset,
     datasets: datasets.data ?? [],
     datasetKey,
-    onDatasetChange: (next: RealDatasetKey) => (planCaseId ? window.location.assign(datasetHref(next)) : switchDataset(next)),
-    governed: planCases.data?.length ? {
-      label: `Text populations (${planCases.data.length})`,
-      selected: Boolean(planCaseId),
-      onSelect: () => { if (!planCaseId) window.location.assign(planHref(planCases.data![0].id)); },
-    } : null,
+    onDatasetChange: (next: RealDatasetKey) => {
+      if (!mayLeave()) return;
+      if (planCaseId || pendingTextDataset) window.location.assign(datasetHref(next));
+      else switchDataset(next);
+    },
+    textDatasets: textDatasets.data ?? [],
+    activeTextDataset,
+    onTextDatasetChange: (id: string) => {
+      if (id === activeTextDataset || !mayLeave()) return;
+      const top = topOpportunity(planCases.data ?? [], id);
+      window.location.assign(top ? governedHref(id, top.id) : datasetHref(id));
+    },
   };
   const withMenu = (body: ReactNode) => (
     <Box className="grid h-dvh w-full grid-rows-[48px_minmax(0,1fr)] overflow-hidden">
@@ -983,7 +1016,14 @@ export function BoundaryEditorPage() {
       {body}
     </Box>
   );
+  if (pendingTextDataset && planCases.data && !topOpportunity(planCases.data, datasetParam!))
+    return withMenu(
+      <Box className="flex min-h-0 items-center justify-center">
+        <Alert severity="info">No dataset or repair opportunity is available as “{datasetParam}”. Choose one from the Dataset menu.</Alert>
+      </Box>,
+    );
   if (
+    pendingTextDataset ||
     (!explicitFixture && (datasets.isLoading || opportunities.isLoading)) ||
     (unknownRegion && restoredTask.isPending) ||
     planRegion.isLoading ||
@@ -1431,9 +1471,14 @@ export function BoundaryEditorPage() {
         )}
       >
         {/* One governance provider (no DOM) spans Views 1-4, so they share the case, the draft, the grouping and highlights. */}
-        <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence}>
+        <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence} onDraftChange={(has) => { governedDraftRef.current = has; }}>
         {planCase && <WorkflowGuide />}
         <OpportunityOverview
+          datasetStrip={(() => {
+            const active = datasets.data?.find((item) => item.key === datasetKey);
+            return active && !planCase ? <DatasetStrip dataset={{ name: active.name, scope: active.scope_label, status: "integrated",
+              working: `AI annotations · ${active.prediction_source}`, references: [], ai: [] }} /> : null;
+          })()}
           recommended={explicitFixture && selectedOpportunity ? [selectedOpportunity] : (opportunities.data ?? [])}
           discovered={exploration.data?.tasks ?? []}
           selectedRegionId={regionId}

@@ -12,9 +12,10 @@ import wallStreetCase from "../../../backend/app/reference_planner/fixtures/wall
 import worldCupCase from "../../../backend/app/reference_planner/fixtures/world-cup.json";
 import englandCase from "../../../backend/app/reference_planner/fixtures/england.json";
 import washingtonCase from "../../../backend/app/reference_planner/fixtures/washington.json";
+import aidaDataset from "../../../backend/app/reference_planner/fixtures/datasets/aida-conll-yago.json";
 import { GovernanceProvider } from "../governance/GovernanceContext";
 import { referencePlanApi } from "../services/referencePlanApi";
-import type { AnnotationCase, DecisionDraft, PlanCase, ReferenceDecision, RepairPlan } from "../types";
+import type { AnnotationCase, DecisionDraft, PlanCase, PlanCaseSummary, PlanDataset, ReferenceDecision, RepairPlan } from "../types";
 import recorded from "./referencePlans.json";
 
 export const cases = {
@@ -32,6 +33,23 @@ export const stressPlans = (recorded as unknown as { stress: Record<StressCase, 
 export const plans = recorded as unknown as Record<
   "wallStreetSaved" | "wallStreetCleanconllPreview" | "osceSavedCleanconll" | "osceNilPolicyConflictPreview" | "wallStreetConstraintPreview", RepairPlan>;
 
+/** The dataset manifest the backend serves (fixtures/datasets): the cases' corpus and its annotation versions. */
+export const dataset = aidaDataset as unknown as PlanDataset;
+
+/** Case summaries as GET /cases returns them (dataset, AI sources, disputed mentions). */
+export function caseSummaries(): PlanCaseSummary[] {
+  return Object.values(cases).map((item) => {
+    const disputed = item.occurrences.filter((o) => {
+      const current = JSON.stringify(o.references[item.working_reference]);
+      return Object.values(o.references).some((label) => JSON.stringify(label) !== current) || o.predictions.some((p) => JSON.stringify(p.label) !== current);
+    }).length;
+    return { id: item.id, title: item.title, description: item.description, working_reference: item.working_reference, references: item.references,
+      occurrence_count: item.occurrences.length, document_count: new Set(item.occurrences.map((o) => o.document_id)).size,
+      dataset_id: dataset.cases.includes(item.id) ? dataset.id : null, prediction_sources: [...new Set(item.occurrences.flatMap((o) => o.predictions.map((p) => p.source)))].sort(),
+      disputed_count: disputed };
+  });
+}
+
 export function savedDecision(draft: DecisionDraft, overrides: Partial<ReferenceDecision> = {}): ReferenceDecision {
   return { ...draft, id: "dec_test", version: 1, status: "active", created_at: "2026-10-30T00:00:00Z", ...overrides } as ReferenceDecision;
 }
@@ -40,9 +58,8 @@ export function savedDecision(draft: DecisionDraft, overrides: Partial<Reference
 export function mockPlannerApi(caseId: keyof typeof cases, saved: RepairPlan, preview: RepairPlan, decisions: ReferenceDecision[] = []) {
   return {
     case: vi.spyOn(referencePlanApi, "case").mockImplementation(async (id) => cases[id as keyof typeof cases] ?? cases[caseId]),
-    list: vi.spyOn(referencePlanApi, "cases").mockResolvedValue(Object.values(cases).map((item) => ({
-      id: item.id, title: item.title, description: item.description, working_reference: item.working_reference, references: item.references,
-      occurrence_count: item.occurrences.length, document_count: new Set(item.occurrences.map((o) => o.document_id)).size }))),
+    list: vi.spyOn(referencePlanApi, "cases").mockResolvedValue(caseSummaries()),
+    datasets: vi.spyOn(referencePlanApi, "datasets").mockResolvedValue([dataset]),
     decisions: vi.spyOn(referencePlanApi, "decisions").mockResolvedValue(decisions),
     preview: vi.spyOn(referencePlanApi, "preview").mockImplementation(async (_id, body) => (body.draft_decisions.length ? preview : saved)),
     create: vi.spyOn(referencePlanApi, "createDecision").mockImplementation(async (_id, draft) => savedDecision(draft)),

@@ -5,13 +5,14 @@ import {
   FormControl,
   IconButton,
   InputLabel,
+  ListSubheader,
   MenuItem,
   Select,
   Stack,
   Tooltip,
 } from "@mui/material";
 import type { api } from "../services/api";
-import type { RealDatasetKey } from "../types";
+import type { PlanDataset, RealDatasetKey } from "../types";
 
 // White-on-blue controls for the app bar (the theme's inputs and chips are styled for white panels).
 const appBarControl = {
@@ -35,7 +36,7 @@ const appBarSelect = {
 } as const;
 
 type DatasetSummaries = Awaited<ReturnType<typeof api.realBoundaryDatasets>>;
-const GOVERNED = "__governed__";
+const TEXT = "text:";
 
 /** App bar: the interface's blue as chrome, white controls, and a display face for the name. */
 export function AppBar({
@@ -43,7 +44,9 @@ export function AppBar({
   datasets,
   datasetKey,
   onDatasetChange,
-  governed = null,
+  textDatasets = [],
+  activeTextDataset = null,
+  onTextDatasetChange,
   reviewMention,
   taskTitle,
   undoDisabled,
@@ -57,8 +60,10 @@ export function AppBar({
   datasets: DatasetSummaries;
   datasetKey: RealDatasetKey;
   onDatasetChange: (next: RealDatasetKey) => void;
-  /** Text populations with reference governance, offered as one more entry; selected while one is open. */
-  governed?: { label: string; selected: boolean; onSelect: () => void } | null;
+  /** Text datasets with reference governance (prototype), and the one open, if any. */
+  textDatasets?: PlanDataset[];
+  activeTextDataset?: string | null;
+  onTextDatasetChange?: (datasetId: string) => void;
   reviewMention: string;
   taskTitle: string;
   undoDisabled: boolean;
@@ -86,21 +91,31 @@ export function AppBar({
           <Select
             data-testid="dataset-selector"
             label="Dataset"
-            value={governed?.selected ? GOVERNED : datasetKey}
-            onChange={(event) =>
-              event.target.value === GOVERNED ? governed?.onSelect() : onDatasetChange(event.target.value as RealDatasetKey)
-            }
+            value={activeTextDataset ? `${TEXT}${activeTextDataset}` : datasetKey}
+            onChange={(event) => {
+              const value = String(event.target.value);
+              if (value.startsWith(TEXT)) onTextDatasetChange?.(value.slice(TEXT.length));
+              else onDatasetChange(value as RealDatasetKey);
+            }}
           >
+            <ListSubheader>Table datasets</ListSubheader>
             {datasets.map((item) => (
               <MenuItem
                 key={item.key}
                 value={item.key}
                 disabled={!item.available}
+                data-testid={`dataset-option-${item.key}`}
+                title={item.available ? item.scope_label : item.unavailable_reason ?? "Not available"}
               >
-                {item.name}
+                {item.name}{!item.available && " · unavailable"}
               </MenuItem>
             ))}
-            {governed && <MenuItem value={GOVERNED} data-testid="dataset-option-governed">{governed.label}</MenuItem>}
+            {textDatasets.length > 0 && <ListSubheader>Text datasets · prototype</ListSubheader>}
+            {textDatasets.map((item) => (
+              <MenuItem key={item.id} value={`${TEXT}${item.id}`} data-testid={`dataset-option-${item.id}`} title={item.status_note}>
+                {item.name} · {item.split}
+              </MenuItem>
+            ))}
           </Select>
         </FormControl>
       )}

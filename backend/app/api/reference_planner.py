@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.reference_planner.cases import case_ids, load_case
+from app.reference_planner.cases import case_ids, dataset_of, load_case, load_datasets
 from app.reference_planner.ledger import (
     DecisionConflictError,
     DecisionNotFoundError,
@@ -72,11 +72,27 @@ def _errors(fn, *args):
         raise HTTPException(422, str(exc)) from exc
 
 
+def _disputed(c) -> int:
+    """Mentions where some reference or AI prediction disagrees with the working annotation."""
+    def disputed(o) -> bool:
+        current = c.current(o).key()
+        return any(label.key() != current for label in o.references.values()) or any(p.label.key() != current for p in o.predictions)
+    return sum(disputed(o) for o in c.occurrences)
+
+
+@router.get("/datasets")
+def list_datasets() -> list[dict[str, Any]]:
+    """The corpora the example cases come from, with their annotation versions and AI sources."""
+    return load_datasets()
+
+
 @router.get("/cases")
 def list_cases() -> list[dict[str, Any]]:
     return [{"id": c.id, "title": c.title, "description": c.description, "working_reference": c.working_reference,
              "references": c.references, "occurrence_count": len(c.occurrences),
-             "document_count": len({o.document_id for o in c.occurrences})} for c in map(load_case, case_ids())]
+             "document_count": len({o.document_id for o in c.occurrences}), "dataset_id": dataset_of(c.id),
+             "prediction_sources": sorted({p.source for o in c.occurrences for p in o.predictions}),
+             "disputed_count": _disputed(c)} for c in map(load_case, case_ids())]
 
 
 @router.get("/cases/{case_id}", response_model=Case)

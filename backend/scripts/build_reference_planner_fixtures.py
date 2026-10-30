@@ -74,6 +74,22 @@ CASES = {
         "predictions": ["refined"],
     },
 }
+DATASET = {
+    "id": "aida-conll-yago",
+    "name": "AIDA CoNLL-YAGO",
+    "modality": "text",
+    "task": "entity linking in news text",
+    "split": "dev",
+    "status": "prototype",
+    "status_note": "Selected development-split mentions prepared for the reference planner; not the full corpus.",
+    "annotation_versions": [
+        {"source": "aida", "kind": "reference", "label": "AIDA", "description": AIDA_REFS["aida"]},
+        {"source": "cleanconll", "kind": "reference", "label": "CleanCoNLL", "description": AIDA_REFS["cleanconll"]},
+        {"source": "refined", "kind": "prediction", "label": "ReFinED", "description": "AI entity linker (ReFinED, aida_model)"},
+        {"source": "prior_linker", "kind": "prediction", "label": "Prior linker", "description": "context-free baseline linker (feasibility experiment)"},
+    ],
+    "cases": sorted(CASES),
+}
 LICENSE_NOTE = (
     "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; "
     "keep this repository private or strip the context fields before publishing."
@@ -178,6 +194,9 @@ def main() -> None:
         }
         (OUT / f"{case_id}.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1) + "\n")
         print(case_id, len(occurrences), "occurrences,", rows.doc_id.nunique(), "documents")
+    # The corpus the cases come from, kept beside them (not inside: case digests stay unchanged).
+    (OUT / "datasets").mkdir(exist_ok=True)
+    (OUT / "datasets" / "aida-conll-yago.json").write_text(json.dumps(DATASET, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":
