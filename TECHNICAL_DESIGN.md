@@ -1,14 +1,21 @@
 # Technical design: reference-aware repair planner
 
-**Status:** backend prototype on branch `reference-planner`. There is no UI yet. It is
-deterministic and makes no LLM or network calls.
+**Status:** prototype on branch `reference-planner`. It has a backend planner and a View 2/3
+slice for the two example cases (`/?plan=osce`, `/?plan=wall-street`). It is deterministic and
+makes no LLM or network calls. Planner cases are never sent to the Enquiry Lens provider.
 
 **Code:**
-- `backend/app/reference_planner/`: `schemas.py`, `planner.py`, `ledger.py`, `cases.py`, `fixtures/`
+- `backend/app/reference_planner/`: `schemas.py`, `planner.py`, `ledger.py`, `cases.py`,
+  `region_bridge.py`, `fixtures/`
 - API: `backend/app/api/reference_planner.py`
 - Migration: `backend/migrations/versions/0013_reference_decisions.py`
-- Tests: `backend/tests/test_reference_planner.py`
+- Tests: `backend/tests/test_reference_planner.py`, `test_reference_plan_bridge.py`
 - TypeScript contracts: `frontend/src/types/referencePlan.ts`, `frontend/src/services/referencePlanApi.ts`
+- Frontend:
+  - `frontend/src/governance/` (hook, context, form rules, outcome vocabulary);
+  - `views/source-context/ReferenceEvidenceStrip.tsx`;
+  - `views/evidence-workbench/AuthorityDecisionPanel.tsx`;
+  - `e2e/reference-governance.spec.ts`.
 - Walkthroughs: [docs/reference-planner/walkthroughs.md](docs/reference-planner/walkthroughs.md)
 
 ## Problem
@@ -51,7 +58,7 @@ give "current" a different meaning.
 | Term | Planner (`reference_planner/`) | Table workspace (`AnnotationCase`) | Bridged planner regions |
 |---|---|---|---|
 | **Working annotation**: the label under repair | `Outcome.current` = the `working_reference` label (AIDA gold in both fixtures) | `current_predicted_entity`: the output of an AI annotation run | `current_predicted_entity` carries the working reference label; `dataset_metadata.working_annotation_source` names it (`reference:aida`) |
-| **AI prediction**: model output, evidence only | `Occurrence.predictions[]` (ReFinED, prior linker) | candidate scores and search rank | listed as candidates, with the source in `candidate_entities[].source` |
+| **AI prediction**: model output, evidence only | `Occurrence.predictions[]` (ReFinED, prior linker) | candidate scores and search rank | listed as candidates; `evidence.sources` names who gives each and `evidence.source_kinds` whether it is a reference or a prediction |
 | **Competing reference**: another annotation authority | `Occurrence.references[name]` (CleanCoNLL) | none | shown in View 2 and View 3 by the governance module |
 
 **Rules:**
@@ -170,6 +177,7 @@ This mirrors the invariants of the existing repair-boundary store (`repair_bound
 | Method | Path | Effect |
 |---|---|---|
 | GET | `/api/reference-plans/cases`, `/cases/{id}` | example cases (read-only fixtures) |
+| POST | `/cases/{id}/region` | the case as an ordinary review region, created once (idempotent; 409 if the stored region came from other fixture content); writes no boundary and no decision |
 | POST | `/cases/{id}/preview` `{draft_decisions, include_saved, without_saved_ids}` | plan of saved and draft decisions; **no writes** |
 | GET | `/cases/{id}/plan`, `/cases/{id}/decisions` | plan of saved decisions; current decision versions |
 | POST | `/cases/{id}/decisions` | create v1 (201) |
@@ -244,16 +252,32 @@ novelty.
 - **No apply path, by design.** Applying an authorised plan transactionally (with undo on the
   annotations themselves) is future work and must reuse the existing apply invariants.
 
-## Integration plan (frontend files to change; no change made yet)
+## Integration into Views 2 and 3 (implemented for the two example cases)
 
-| Step | Files | Change |
+| Piece | Files | What it does |
 |---|---|---|
-| 0. Backend adapter | `backend/app/reference_planner/cases.py`; `real_data/discovery.py` | build a planner `Case` from a `RiskRegion` once datasets carry competing references (new per-case reference table or `dataset_metadata`) |
-| 1. Data hooks | new `frontend/src/views/consequence-preview/useReferencePlan.ts`; `services/referencePlanApi.ts` (exists) | debounced `preview` query keyed by draft decisions; mutations for create, revise, revert and retract with 409 handling |
-| 2. Page state | `app/BoundaryEditorPage.tsx`, `state/` (new `referenceDecisions.ts`) | hold draft decisions next to the working boundary; undo stack; save through the ledger |
-| 3. View 2 | `views/source-context/TableContextView.tsx`, new `views/source-context/ReferenceBadges.tsx` | show each occurrence's reference labels and disputes beside the source row |
-| 4. View 3 | `views/evidence-workbench/EntityDiagnosisView.tsx`, `EntityCandidatesView.tsx`, new `views/evidence-workbench/ReferenceComparison.tsx` | compare references, predictions and `reference_usage`; actions for select reference, NIL policy, explicit or missing target, defer |
-| 5. View 4 | `views/petal-graph/RepairBoundaryView.tsx`, `evidence-field/EvidenceField.tsx`, `styles/semanticColors.ts` | scope picker (annotation, document, subgroup, corpus with justification); outcome status as glyph state; exclusions from the existing Exclude action |
-| 6. Consequence panel | `views/consequence-preview/ConsequencePreviewPanel.tsx`, `RepairImpactBar.tsx`, `impactSegments.ts`, `ConsequenceDiffView.tsx` | segments for changed, retained, blocked, conflicting and unresolved; rows show `reason`, `blocked[]`, `conflicting[]` |
-| 7. History | `components/BoundaryHistoryDrawer.tsx` | list decision versions (`/versions`) with revert |
-| 8. Tests | vitest per hook and view; extend `frontend/e2e/smoke.spec.ts` | preview never commits; 409 handling; conflict display |
+| Region bridge | `backend/app/reference_planner/region_bridge.py`, `POST /cases/{id}/region` | one `AnnotationCase` per occurrence; one "table" per document with rows = its mentions in reading order (Before / Mention / After); working annotation in `current_predicted_entity` with `working_annotation_source`; candidates from every reference and prediction with their sources |
+| Repair Impact routing | `backend/app/api/routes.py` (`/consequence-projections`) | the projection follows the seed's own population (MAmmoTab loader ids → MAmmoTab runtime; anything else → stored runtime population), not the client's dataset key; this removed the 404 for regions opened by URL |
+| Provider guard | `backend/app/evidence_questions.py` | `reference-plan:` tables return `unavailable` without calling the provider (licensed text; no new LLM calls) |
+| Page | `frontend/src/app/BoundaryEditorPage.tsx` | `?plan=<case>` opens the bridged region like an explicit fixture region; `GovernanceScope` wraps Views 2 and 3 |
+| State | `frontend/src/governance/useReferenceGovernance.ts`, `context.ts`, `GovernanceContext.tsx` | case, saved decisions, one draft; debounced preview (POST `/preview`, read-only); save / undo / retract with 409 handling; `planDelta` lists what a draft changes |
+| Form rules | `frontend/src/governance/decisionForm.ts` | form → `DecisionDraft`, mirroring the backend's scope and label rules so errors show before preview |
+| View 2 | `views/source-context/ReferenceEvidenceStrip.tsx` | source sentence; each source's label vs the working annotation; the same text across the case with saved or previewed status |
+| View 3 | `views/evidence-workbench/AuthorityDecisionPanel.tsx`, `EvidenceWorkbench.tsx` (tabs), `EntityDiagnosisView.tsx` (role label) | decision kind, scope, exceptions, rationale, preview, save; versioned ledger with undo, retract, history |
+
+**Separation.**
+- The entity-correction tab is the default and is unchanged.
+- Governance state never calls the working boundary's `commit()`. The boundary actions never call
+  `/api/reference-plans/decisions`.
+- The e2e spec checks both directions.
+
+**Not implemented yet:**
+- **View 4** and the petals show nothing of the plan. The scope picker and outcome glyphs are
+  still proposals.
+- **The Repair Impact panel** still projects the entity correction only. It does not show the
+  planner's five outcome statuses.
+- **There is no apply path.** A saved decision changes no annotation.
+- **Revising a saved decision** (PATCH) is available in the API but not in the panel. The panel
+  saves, undoes and retracts.
+- **Forbid-label constraints** use the label choices of the selected mention only.
+- **Subgroup scopes** offer one "context contains" condition, without NER or title conditions.

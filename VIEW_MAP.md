@@ -54,6 +54,13 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - Filter step and clear.
 - **Interactions:** click a related row; step through or clear a filter; columns light up when
   View 3 inspects evidence.
+- **Reference-planner cases (`?plan=osce`, `?plan=wall-street`):** `ReferenceEvidenceStrip.tsx`
+  sits above the table, read-only. It shows:
+  - the source sentence;
+  - each reference's and prediction's label, marked as agreeing or disagreeing with the working
+    annotation;
+  - every mention of the same text in the case, with its saved or previewed plan status.
+  It reads `useGovernance()` and renders nothing for ordinary regions.
 
 ## View 3 · Evidence & Decision Workbench (UI: "Entity Diagnosis")
 
@@ -85,6 +92,17 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - `onHypothesis`: feeds View 4's boundary clue.
 - **Interactions:** inspect candidates; search entities; ask and answer evidence questions;
   choose Keep / Replace / NIL.
+- **Reference-planner cases:** a second tab, **Reference authority** (`AuthorityDecisionPanel.tsx`),
+  is added; the default tab stays **Entity correction**, unchanged.
+  - **Decisions:** adopt a reference, NIL policy, explicit label, missing target, confirm the
+    working annotation, defer, or forbid a label.
+  - **Scope:** this mention, this document, context contains…, similar contexts, or every mention
+    of the text (which needs a justification). Exceptions and a rationale are given with it.
+  - **Preview:** never saved.
+  - **Ledger:** save, undo and retract, each as a new version.
+  - **Separation:** nothing in this tab edits the working boundary.
+  - **Enquiry Lens:** the backend never sends these cases to the provider; the lens shows
+    "AI unavailable".
 
 ## View 4 · Petal / Graph Visualization (UI: "Repair Boundary")
 
@@ -170,6 +188,8 @@ callbacks; views never talk to each other directly. Numbers below are the badges
 | Glyph drawing, hover cards, brushing, zoom | `views/petal-graph/evidence-field/EvidenceField.tsx` |
 | Boundary teaching / authorization panel | `views/petal-graph/RepairBoundaryView.tsx` |
 | Repair Impact bar or drawer | `views/consequence-preview/*` |
+| Reference governance (planner cases): state, form rules | `governance/useReferenceGovernance.ts`, `governance/decisionForm.ts` |
+| Reference governance panels | `views/source-context/ReferenceEvidenceStrip.tsx`, `views/evidence-workbench/AuthorityDecisionPanel.tsx` |
 | Colours and Tailwind tokens | `styles/semanticColors.ts`, `styles/boundaryUi.ts` |
 | API calls or response types | `services/api.ts`, `types/<domain>.ts` |
 | Inference, propagation, consequences | backend: `app/boundary_graph/`, `app/real_data/`, `app/consequences.py` |

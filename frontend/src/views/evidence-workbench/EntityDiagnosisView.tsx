@@ -34,6 +34,9 @@ export function EntityDiagnosisView({ item, correction, readOnly, onCorrection, 
   const search = useMutation({ mutationFn: (term: string) => api.entities(term) });
   if (!item) return <div className="grid h-full place-items-center text-xs text-slate-500">Select a source cell.</div>;
   const current = item.current_predicted_entity;
+  // A bridged reference-planner case's label under repair is a reference annotation, not an AI
+  // prediction; say which (TECHNICAL_DESIGN.md, "What current means").
+  const currentRole = typeof item.dataset_metadata.working_annotation_label === "string" ? item.dataset_metadata.working_annotation_label : "Current";
   const candidates = item.candidate_entities.filter(candidate => keyOf(candidate) !== keyOf(current));
   const proposed = correction?.proposed_entity;
   const proposedKey = proposed ? keyOf(proposed) : null;
@@ -60,7 +63,7 @@ export function EntityDiagnosisView({ item, correction, readOnly, onCorrection, 
         onSourceFocus={indices => onSourceFocus?.(indices)} onEvidenceFocus={(indices, candidateIds) => onEvidenceFocus?.(indices, candidateIds)} onHypothesis={onHypothesis} />
       <div className="diagnosis-decision" aria-label="Annotation decision">
         <div className="diagnosis-compare">
-          <span className="diagnosis-role"><i className="diagnosis-dot diagnosis-dot-current" aria-hidden="true" />Current</span><strong title={current ? `${labelOf(current)} · ${current.description || "no description"}` : undefined}>{current ? labelOf(current) : "No link"}</strong>
+          <span className="diagnosis-role"><i className="diagnosis-dot diagnosis-dot-current" aria-hidden="true" />{currentRole}</span><strong title={current ? `${labelOf(current)} · ${current.description || "no description"}` : undefined}>{current ? labelOf(current) : "No link"}</strong>
           <span className="diagnosis-role"><i className="diagnosis-dot" aria-hidden="true" />{proposed ? "Intended" : "Compare"}</span>{alternative ? <strong title={`${labelOf(alternative)} · ${"description" in alternative && alternative.description ? alternative.description : "no description"}`}>{labelOf(alternative)}{"description" in alternative && alternative.description && <small> · {alternative.description}</small>}</strong> : <span className="diagnosis-none">Select a candidate above</span>}
           {proposed && seedSupporting && <span className="diagnosis-seed" title={seedNote || undefined}>seed supports</span>}
         </div>

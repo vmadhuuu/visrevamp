@@ -11,6 +11,7 @@ import type {
   PlanPreviewRequest,
   ReferenceDecision,
   RepairPlan,
+  RiskRegion,
 } from "../types";
 import { request } from "./api";
 
@@ -21,6 +22,9 @@ const id = encodeURIComponent;
 export const referencePlanApi = {
   cases: () => request<PlanCaseSummary[]>(`${base}/cases`),
   case: (caseId: string) => request<PlanCase>(`${base}/cases/${id(caseId)}`),
+  /** The case as an ordinary review region, created once (idempotent). Writes only the review
+   *  population: never a repair boundary or a reference decision. */
+  openRegion: (caseId: string) => request<RiskRegion>(`${base}/cases/${id(caseId)}/region`, { method: "POST" }),
   decisions: (caseId: string) => request<ReferenceDecision[]>(`${base}/cases/${id(caseId)}/decisions`),
   /** The plan of the saved, active decisions. */
   plan: (caseId: string) => request<RepairPlan>(`${base}/cases/${id(caseId)}/plan`),

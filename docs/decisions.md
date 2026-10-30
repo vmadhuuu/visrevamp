@@ -2646,3 +2646,20 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      annotation run's output (`current_predicted_entity`). AI predictions are evidence in both and
      are never the working label unless a decision assigns one. Bridged regions record the working
      annotation's source explicitly (TECHNICAL_DESIGN.md, "What current means").
+
+222. **Planner cases open in the existing workspace; governance stays a separate ledger.**
+     `/?plan=osce` and `/?plan=wall-street` bridge a planner case into an ordinary review region.
+     Assumptions that affect behaviour:
+     - **Text as tables.** A text document is shown as a table whose rows are its mentions in
+       reading order, with the columns Before / Mention / After. Neighbour rows are therefore
+       other mentions of the same document, not adjacent sentences.
+     - **The working annotation is AIDA.** The label under repair in these regions is the AIDA
+       reference label, shown as "Working (AIDA)", not as an AI prediction. A NIL working label
+       is shown as "no link", as in the table workspace.
+     - **Two governance surfaces, two ledgers.** Reference decisions (View 3, "Reference
+       authority") and the entity correction (Keep / Replace / NIL, boundary) are separate. They
+       share the selected mention and nothing else, and neither writes the other's ledger.
+     - **The Enquiry Lens never sends planner cases to the provider.** They contain Reuters text,
+       and this slice must make no new LLM calls.
+     - **Repair Impact follows the seed's own population.** It no longer follows the client's
+       dataset selector. Regions opened by URL from another dataset used to return 404.

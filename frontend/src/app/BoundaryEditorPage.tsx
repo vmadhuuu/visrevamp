@@ -2,6 +2,9 @@ import { Alert, Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { api, ApiError } from "../services/api";
+import { referencePlanApi } from "../services/referencePlanApi";
+import { GovernanceScope } from "../governance/GovernanceContext";
+import { referencePlanCaseOf } from "../governance/context";
 import type {
   BoundaryHypothesis,
   BoundaryMembershipDecision,
@@ -59,10 +62,14 @@ const RESTORE_LATEST_BOUNDARY_ON_LOAD = false;
 export function BoundaryEditorPage() {
   const queryClient = useQueryClient();
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
-  const initialRegion = params.get("region") ?? "";
+  // ?plan=<case> opens a reference-planner case (OSCE, Wall Street) as a review region, outside
+  // the dataset queue, like an explicit fixture region (backend reference_planner/region_bridge.py).
+  const planCaseId = params.get("plan") ?? "";
+  const initialRegion = params.get("region") ?? (planCaseId ? `reference-plan-${planCaseId}` : "");
   const explicitFixture =
     initialRegion.startsWith("synthetic-") ||
-    initialRegion === "fixture-region";
+    initialRegion === "fixture-region" ||
+    Boolean(planCaseId);
   const [datasetKey, setDatasetKey] = useState<RealDatasetKey>(
     (params.get("dataset") as RealDatasetKey) || "mammotab25",
   );
@@ -230,6 +237,13 @@ export function BoundaryEditorPage() {
     restoredTask.isError,
   ]);
 
+  const planRegion = useQuery({
+    queryKey: ["reference-plan-region", planCaseId],
+    queryFn: () => referencePlanApi.openRegion(planCaseId),
+    enabled: Boolean(planCaseId),
+    staleTime: Infinity,
+    retry: false,
+  });
   const region = useQuery({
     queryKey: ["risk-region", regionId],
     queryFn: () => api.riskRegion(regionId),
@@ -237,6 +251,7 @@ export function BoundaryEditorPage() {
     placeholderData: keepPreviousData,
     enabled:
       Boolean(regionId) &&
+      (!planCaseId || planRegion.isSuccess) &&
       (explicitFixture ||
         (Boolean(opportunities.data) &&
           (!unknownRegion || Boolean(restoredTask.data)))),
@@ -945,6 +960,7 @@ export function BoundaryEditorPage() {
   if (
     (!explicitFixture && (datasets.isLoading || opportunities.isLoading)) ||
     (unknownRegion && restoredTask.isPending) ||
+    planRegion.isLoading ||
     region.isLoading ||
     (repairReady && boundaryId && directBoundary.isLoading) ||
     (repairReady && !explicitFixture && !boundaryId && latestBoundary.isLoading)
@@ -958,6 +974,7 @@ export function BoundaryEditorPage() {
   if (
     datasets.error ||
     opportunities.error ||
+    planRegion.error ||
     region.error ||
     directBoundary.error ||
     latestBoundary.error
@@ -969,6 +986,7 @@ export function BoundaryEditorPage() {
           {String(
             datasets.error ??
               opportunities.error ??
+              planRegion.error ??
               region.error ??
               directBoundary.error ??
               latestBoundary.error,
@@ -1311,6 +1329,13 @@ export function BoundaryEditorPage() {
     } else setConsequencesExpanded((value) => !value);
   };
 
+  // Reference governance (Views 2 and 3) for a bridged planner region; separate from the boundary.
+  const planCase = referencePlanCaseOf(region.data.metadata);
+  const selectOccurrence = (occurrenceId: string) => {
+    const item = region.data?.cases.find((candidate) => candidate.dataset_metadata.occurrence_id === occurrenceId);
+    if (item) selectCase(item.annotation_id, false);
+  };
+
   const impactQuery = consequenceTaught ? consequence : machinePreview;
   const impactProjection = displayWorking.proposed_correction && !historical ? impactQuery.data ?? null : null;
   const impactPending = impactQuery.isFetching || impactQuery.isPlaceholderData || proposalMutation.isPending;
@@ -1364,6 +1389,7 @@ export function BoundaryEditorPage() {
 
         {/* View 2 has one fixed height for every mention (enough for its neighbour rows and eight rows
             from other tables); View 3 takes the rest. Each scrolls internally. */}
+        <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence}>
         <div aria-busy={regionStale || undefined} className={cx("grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[min(62%,440px)_minmax(220px,1fr)] gap-1.5", regionStale && "pointer-events-none")}>
           <SourceContextExplorer
             selectedCaseId={selectedCaseId}
@@ -1392,6 +1418,7 @@ export function BoundaryEditorPage() {
             onHypothesis={(next) => selectedCase && setHypotheses((current) => JSON.stringify(current[selectedCase.annotation_id] ?? null) === JSON.stringify(next) ? current : { ...current, [selectedCase.annotation_id]: next })}
           />
         </div>
+        </GovernanceScope>
 
         <div data-testid="repair-column" aria-busy={regionStale || undefined} className={cx("relative grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_86px] gap-1.5", regionStale && "pointer-events-none")}>
           <PetalGraphView

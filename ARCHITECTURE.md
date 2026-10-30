@@ -16,7 +16,7 @@ backend/        FastAPI + SQLAlchemy service: data, inference, propagation, cons
   app/boundary_graph/        context graph, HarmonyGNN, gates, inference, inspection, teaching
   app/repair_boundaries/     saved boundaries: versions, transitions, provenance (transactional)
   app/consequences.py        consequence projections (uses sim/ cost and scope models)
-  app/reference_planner/     reference-aware repair planner (prototype, no UI yet; TECHNICAL_DESIGN.md)
+  app/reference_planner/     reference-aware repair planner and its region bridge (TECHNICAL_DESIGN.md)
   app/propagation/           propagation strategies for the table-correction workflow
   app/evidence_questions.py  View 3 Enquiry Lens evidence questions (provider-backed, validated)
   app/annotations/, datasets/ ingestion, annotation runs, corpora (offline preparation)
@@ -55,6 +55,7 @@ views/
     logic/                   boundary clue, pattern evidence
     hooks/                   useBoundaryTeaching (Teach Next / preview requests)
   consequence-preview/     Consequence Preview Panel (impact bar, before→after drawer, query hook)
+governance/              reference governance for planner regions: query/draft hook, context, form rules
 components/              shared presentational components (history drawer, view header)
 hooks/                   shared hooks (useMotion, useSvgSize)
 services/                API client (api.ts) and interaction logging
@@ -118,7 +119,7 @@ unless listed.
 | `consequenceProjection` | `/api/consequence-projections` | `consequences.py` (+ `sim/`) |
 | `createRepairBoundary`, `reviseRepairBoundary`, versions, provenance | `/api/repair-boundaries/*` | `repair_boundaries/service.py` |
 | `recordBoundaryInteraction` | `/api/boundary-interaction-events` | `routes.py` → `db/models.py` |
-| `referencePlanApi.*` (not used by any view yet) | `/api/reference-plans/*` | `api/reference_planner.py` → `reference_planner/` |
+| `referencePlanApi.*` (`governance/`, Views 2–3 on `?plan=` regions) | `/api/reference-plans/*` | `api/reference_planner.py` → `reference_planner/` (`region_bridge.py` for `/cases/{id}/region`) |
 
 ## Data flow of one review
 
@@ -144,6 +145,22 @@ flowchart LR
 - A proposal is advisory: machine suggestions are shown as rings; only explicit reviewer actions
   change membership, and saving records a boundary version without executing any repair.
 
+### Reference governance (planner regions only)
+
+`/?plan=osce` or `/?plan=wall-street` opens a reference-planner case as an ordinary review
+region, created once by `POST /api/reference-plans/cases/{id}/region`.
+- **Bridge.** Each document is a table whose rows are its mentions, with the columns Before /
+  Mention / After.
+- **Unchanged workflow.** The entity-correction flow (Views 1–4, Repair Impact, boundary save)
+  runs as before.
+- **Separate governance state.** `GovernanceScope` wraps Views 2 and 3 and provides a second,
+  separate state through `useGovernance()`: the case, the saved decisions, one draft and its
+  preview.
+- **Two ledgers that never write to each other.**
+  - Reference decisions are written only by Save / Undo / Retract in View 3, to
+    `/api/reference-plans/decisions`.
+  - The working boundary is written only by the existing boundary actions.
+
 ## Checks
 
 ```bash
@@ -152,6 +169,7 @@ cd frontend && npm run lint && npm test && npm run build
 cd frontend && npm run e2e:smoke         # dependable smoke test (own backend + dev server)
 ```
 
+`npx playwright test e2e/reference-governance.spec.ts` covers the planner regions (both cases).
 `npx playwright test` runs every spec. In `e2e/boundary-editor.spec.ts`, 8 tests fail because they
 use selectors from an earlier UI (`semantic-context-map`, `pattern-case-*`, an "Advanced" toggle).
 That spec also writes screenshots into `docs/screenshots/` before failing. The real-data specs

@@ -9,9 +9,9 @@ import type { AnnotationCase, RepairOpportunity, RiskRegion } from "../src/types
  *
  * Test mode ingests no real dataset, so the review queue is empty. Only the three queue-listing
  * reads are stubbed, with tasks that point at real backend regions; region, evidence questions,
- * proposal and consequence requests all hit the backend. The dataset key is "toughtables": any key
- * except "mammotab25" uses the general runtime consequence path (MAmmoTab consequences need the
- * MAmmoTab runtime, which test mode does not load).
+ * proposal and consequence requests all hit the backend. The dataset key is "toughtables" so the
+ * queue reads match the stubs; consequence projections follow the region's own dataset whatever
+ * the key (MAmmoTab consequences need the MAmmoTab runtime, which test mode does not load).
  */
 
 const TEACHING_REGION = "synthetic-boundary-teaching-region";
