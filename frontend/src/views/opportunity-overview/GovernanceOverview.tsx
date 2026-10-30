@@ -49,7 +49,7 @@ export function GovernanceOverview() {
     .sort((a, b) => (sort === "name" ? a.title.localeCompare(b.title) : sort === "size" ? b.occurrence_count - a.occurrence_count : priority(b) - priority(a)) || a.id.localeCompare(b.id));
   const open = (id: string) => {
     if (id === governance.caseId || !dataset) return;
-    if (governance.draft && !window.confirm("You have an unsaved draft decision. Open another opportunity and discard it?")) return;
+    if ((governance.draft || governance.formDirty) && !window.confirm("You have an unsaved draft decision. Open another opportunity and discard it?")) return;
     window.location.assign(governedHref(dataset.id, id));
   };
   const choosePattern = (ids: string[], label: string) => {

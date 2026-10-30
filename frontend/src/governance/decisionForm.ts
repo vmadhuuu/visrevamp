@@ -19,19 +19,35 @@ export type ScopeChoice = "annotation" | "document" | "group" | "context" | "sim
 export type DecisionAction = "correct" | "policy" | "exception" | "scope" | "defer";
 
 export const ACTIONS: Array<{ id: DecisionAction; label: string; help: string }> = [
-  { id: "correct", label: "Confirm / Correct", help: "This annotation is right, or should be another target (an ordinary correction; no policy needed)." },
-  { id: "policy", label: "Policy / Authority", help: "Which source, NIL policy or forbidden label governs this text." },
-  { id: "exception", label: "Exception", help: "This mention is an exception to a broader decision." },
-  { id: "scope", label: "Authorize scope", help: "How far the current decision may apply: this mention, a context group, similar contexts, every mention." },
-  { id: "defer", label: "Defer", help: "Decide later; nothing changes and the mentions stay unresolved." },
+  { id: "correct", label: "Confirm / Correct", help: "Keep the current annotation, replace it with another entity, or mark it NIL. For this mention only." },
+  { id: "policy", label: "Choose policy / authority", help: "Decide which source, NIL rule or forbidden entity governs this text." },
+  { id: "exception", label: "Add exception", help: "Make this mention an exception to a broader saved decision." },
+  { id: "scope", label: "Authorize scope", help: "Choose how far a decision applies: this mention, a document, a context group, or every mention." },
+  { id: "defer", label: "Defer", help: "Decide later. Nothing changes and the mention stays unresolved." },
 ];
 
-/** Decision kinds offered under each action ("missing" is an explicit label without a KB id). */
-export const ACTION_KINDS: Record<DecisionAction, string[]> = {
-  correct: ["confirm_current", "explicit_label", "missing"],
+/**
+ * The choices the form offers. "nil" is an explicit NIL label shown as its own choice; a target
+ * missing from the KB is offered inside "Replace entity". Both are explicit_label underneath.
+ */
+export type KindId = DecisionKind | "nil";
+
+export const KIND_CHOICE: Record<KindId, string> = {
+  confirm_current: "Keep current",
+  explicit_label: "Replace entity",
+  nil: "Mark NIL",
+  select_reference: "Adopt a source",
+  nil_policy: "NIL policy",
+  forbid_label: "Forbid an entity",
+  defer: "Defer",
+};
+
+/** Choices offered under each action. */
+export const ACTION_KINDS: Record<DecisionAction, KindId[]> = {
+  correct: ["confirm_current", "explicit_label", "nil"],
   policy: ["select_reference", "nil_policy", "forbid_label"],
-  exception: ["confirm_current", "explicit_label"],
-  scope: ["select_reference", "nil_policy", "explicit_label", "missing", "confirm_current", "defer", "forbid_label"],
+  exception: ["confirm_current", "explicit_label", "nil"],
+  scope: ["confirm_current", "explicit_label", "nil", "select_reference", "nil_policy", "forbid_label", "defer"],
   defer: ["defer"],
 };
 
@@ -54,17 +70,17 @@ export type DecisionForm = {
   rationale: string;
 };
 
-export const KIND_LABEL: Record<DecisionKind, string> = {
-  select_reference: "Adopt a reference",
-  nil_policy: "NIL policy",
-  explicit_label: "Explicit label",
-  confirm_current: "Confirm working",
-  defer: "Defer",
-  forbid_label: "Forbid label",
-};
-
-/** The form offers a missing (not-in-KB) target as its own choice; it is an explicit_label underneath. */
+/** A target missing from the KB, chosen inside "Replace entity"; it is an explicit_label underneath. */
 export const MISSING = "missing";
+export const NIL_KEY = "nil:";
+
+export const kindIdOf = (form: DecisionForm): KindId => (form.kind === "explicit_label" && form.labelKey === NIL_KEY ? "nil" : form.kind);
+
+/** The form with another choice made; a label chosen for one kind never silently carries into NIL or back. */
+export function withKind(form: DecisionForm, id: KindId): DecisionForm {
+  if (id === "nil") return { ...form, kind: "explicit_label", labelKey: NIL_KEY };
+  return { ...form, kind: id, labelKey: kindIdOf(form) === "nil" ? "" : form.labelKey };
+}
 
 export const emptyForm = (caseData?: PlanCase): DecisionForm => ({
   kind: "select_reference",
@@ -224,15 +240,16 @@ export function defaultAction(caseData: PlanCase, occurrence: PlanOccurrence): D
   return contested ? "policy" : "correct";
 }
 
-/** The form after choosing an action: the action's first kind, and a scope that suits it. */
+/**
+ * The form after choosing an action: the choice is kept if the action offers it, otherwise the
+ * action's usual one. Narrow actions (correct, exception, defer) apply to this mention only; a wider
+ * scope is set under "Authorize scope".
+ */
 export function applyAction(form: DecisionForm, action: DecisionAction, group: GroupScope | null): DecisionForm {
-  const kindId = form.kind === "explicit_label" && form.labelKey === MISSING ? "missing" : form.kind;
-  const keepKind = ACTION_KINDS[action].includes(kindId);
-  const first = ACTION_KINDS[action][0];
-  const kind = (keepKind ? form.kind : first === "missing" ? "explicit_label" : first) as DecisionKind;
-  const next: DecisionForm = { ...form, kind, labelKey: keepKind ? form.labelKey : action === "correct" ? "" : form.labelKey === MISSING ? "" : form.labelKey };
-  if (action === "correct" && !keepKind) next.kind = "explicit_label";
-  if (action === "correct" || action === "exception") return { ...next, scope: "annotation", exceptions: [] };
-  if (action === "scope" && next.scope === "annotation") return { ...next, scope: group ? "group" : "document" };
+  const kinds = ACTION_KINDS[action];
+  const next = kinds.includes(kindIdOf(form)) ? form
+    : withKind({ ...form, labelKey: action === "correct" || form.labelKey === MISSING ? "" : form.labelKey }, action === "correct" ? "explicit_label" : kinds[0]);
+  if (action === "correct" || action === "exception" || action === "defer") return { ...next, scope: "annotation", exceptions: [] };
+  if (action === "scope" && next.scope === "annotation") return { ...next, scope: group?.feature ? "group" : "document" };
   return next;
 }

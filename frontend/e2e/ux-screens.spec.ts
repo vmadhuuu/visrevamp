@@ -41,3 +41,16 @@ test("exception to a saved broader decision", async ({ page, request }) => {
 
 // The table dataset (MAmmoTab25) is captured from the running dev server, which has the real data;
 // the throwaway e2e backend has no ingested table dataset.
+
+test("ordinary correction, previewed (not saved)", async ({ page }) => {
+  await page.goto("/?plan=washington");
+  const panel = page.getByTestId("authority-decision-panel");
+  await panel.getByRole("button", { name: "Replace entity" }).click();
+  const select = panel.getByRole("combobox", { name: "Replace with" });
+  const values = await select.locator("option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter((value) => value && value !== "missing"));
+  await select.selectOption(values[values.length - 1]);
+  await panel.getByLabel("Rationale").fill("the context names another entity");
+  await panel.getByTestId("preview-reference-decision").click();
+  await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();
+  await views(page, "ordinary-previewed");
+});

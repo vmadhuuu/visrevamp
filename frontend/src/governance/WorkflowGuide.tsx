@@ -24,7 +24,7 @@ export function WorkflowGuide() {
     { id: "preview", view: 4, title: "Preview", detail: plan ? `${previewing ? "Draft" : "Saved plan"}: ${counts}` : "—", done: Boolean(draft) || saved > 0 },
   ];
   const next = !occurrence ? "Select a mention in View 2, or a disagreement pattern in View 1."
-    : !draft && !saved ? "Choose an action in View 3: confirm or correct this mention, or set a policy, exception, scope or deferral."
+    : !draft && !saved ? "Choose an action in View 3, make the one choice it needs, then Preview decision."
     : draft ? "Check what the draft would change (View 4 and Planned consequences), then Save decision in View 3, or adjust it."
     : "Saved decisions define the plan; they do not change annotations (applying repairs is not available yet). Review another mention or pattern.";
   return (

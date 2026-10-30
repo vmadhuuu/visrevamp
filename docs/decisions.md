@@ -2731,3 +2731,38 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      - **One consequence dock:** "Governance plan" and "Machine boundary" are never shown or counted
        together. The dock follows the latest action. "Apply repairs" is visible but disabled.
 
+
+226. **Dataset-first navigation and a simpler Views 1-3 (supersedes the View 3 parts of 225).**
+     Behaviour that changed:
+     - **The Dataset menu lists datasets, not populations.**
+       - Table datasets are listed; any that are unavailable are disabled and say why.
+       - AIDA CoNLL-YAGO (dev) is listed as a prototype text dataset.
+       - AIDA and CleanCoNLL are annotation versions of that corpus. ReFinED and the prior linker are
+         AI prediction sources.
+       - All of this comes from a dataset manifest (`fixtures/datasets/*.json`, `GET
+         /api/reference-plans/datasets`). The case fixtures are unchanged, so case digests do not
+         drift.
+     - **Links name the dataset.** URLs are `?dataset=<id>&plan=<case>`, and old `?plan=` links gain
+       their dataset. Switching dataset or opportunity is a page navigation, so no state or draft
+       carries across. It asks first if there is an unsaved draft or typed decision text.
+     - **View 1** lists only the active dataset's opportunities: name, size and one issue summary.
+       Disagreement patterns are behind a "Details" expander under the selected one.
+     - **View 2** leads with the document text. Sources, AI candidates and "same text elsewhere" are
+       expanders. A pattern highlight opens the last one, filtered to its mentions.
+     - **View 3 has one decision menu and no tabs.**
+       - The form shows only the chosen action's controls.
+       - Confirm / Correct offers Keep current, Replace entity (including "not in the knowledge
+         base") and Mark NIL (an explicit NIL label).
+       - Correct, exception and defer apply to this mention. Any wider scope is chosen under
+         Authorize scope, where per-mention exclusions sit behind an expander.
+       - The rationale stays visible because the backend requires it.
+       - Entity correction with graph propagation opens from a link and replaces the form until
+         "Back to decision".
+     - **Preview is an explicit step.**
+       - Nothing is previewed until "Preview decision", and any later edit withdraws the preview.
+       - "Save decision" is enabled only for the decision currently previewed, so a save is always
+         exactly what was previewed.
+       - The Draft / Saved / Applied boxes are gone. One status reads "Draft · incomplete", "Draft ·
+         not previewed" or "Previewed · not saved".
+       - A note under the buttons says saving never changes an annotation and applying repairs is
+         not available.

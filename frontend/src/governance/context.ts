@@ -13,6 +13,9 @@ export type Governance = ReferenceGovernance & {
   /** The decision action chosen in View 3's menu; null until the reviewer picks one. */
   action: DecisionAction | null;
   setAction: (action: DecisionAction | null) => void;
+  /** True while View 3's form holds typed text that is not saved (previewed or not). */
+  formDirty: boolean;
+  setFormDirty: (dirty: boolean) => void;
   /** Occurrences emphasised across views (e.g. a problem pattern chosen in View 1). */
   highlight: { label: string; ids: string[] } | null;
   setHighlight: (highlight: { label: string; ids: string[] } | null) => void;

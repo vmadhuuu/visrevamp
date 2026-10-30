@@ -20,7 +20,8 @@ type ProviderProps = {
  */
 export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, onDraftChange, children }: ProviderProps) {
   const governance = useReferenceGovernance(caseId);
-  const hasDraft = Boolean(governance.draft);
+  const [formDirty, setFormDirty] = useState(false);
+  const hasDraft = Boolean(governance.draft) || formDirty;
   useEffect(() => { onDraftChange?.(hasDraft); }, [hasDraft, onDraftChange]);
   // Until the reviewer picks a grouping, the case's own default (the finest one that fits).
   const [chosenGrouping, setGroupingKey] = useState<string | null>(null);
@@ -29,7 +30,7 @@ export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, o
   const [highlight, setHighlight] = useState<Governance["highlight"]>(null);
   return (
     <GovernanceContext.Provider value={{ ...governance, selectedOccurrenceId: occurrenceIdOf(selectedCase), selectOccurrence: onSelectOccurrence,
-      groupingKey, setGroupingKey, action, setAction, highlight, setHighlight }}>
+      groupingKey, setGroupingKey, action, setAction, formDirty, setFormDirty, highlight, setHighlight }}>
       {children}
     </GovernanceContext.Provider>
   );

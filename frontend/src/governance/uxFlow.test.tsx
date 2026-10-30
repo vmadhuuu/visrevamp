@@ -84,11 +84,13 @@ describe.each(["england", "washington"] as const)("review workflow presentation 
     expect(screen.queryByTestId("selected-source-cell")).toBeNull();
   });
 
-  it("says whether a decision is a draft, saved, or applied — and applying is not available", async () => {
+  it("says whether a decision is a draft, previewed or saved — and applying is not available", async () => {
     mockPlannerApi(id, plans.saved, plans.correct);
-    renderGoverned(<><SetDraft draft={draftFor(id)} /><DecisionMenu /><AuthorityDecisionPanel /></>, id, planCase.occurrences[0].id);
-    expect(await screen.findByTestId("decision-state-applied")).toHaveTextContent("not available");
-    expect(screen.getByTestId("decision-state-saved")).not.toHaveAttribute("data-active");
+    renderGoverned(<><DecisionMenu /><AuthorityDecisionPanel /></>, id, planCase.occurrences[0].id);
+    expect(await screen.findByTestId("decision-stage")).toHaveTextContent(/^Draft · /);
+    expect(screen.getByTestId("save-reference-decision")).toBeDisabled();
+    expect(screen.getByTestId("decision-status-note")).toHaveTextContent("applying repairs is not available");
+    expect(screen.queryByText(/^Applied/)).toBeNull();
   });
 
   it("shows one kind of consequence at a time, following the latest action, with Apply disabled", async () => {

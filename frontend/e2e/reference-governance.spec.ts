@@ -25,9 +25,7 @@ function trackWrites(page: Page) {
 }
 
 async function openAuthorityTab(page: Page) {
-  const workbench = page.getByTestId("entity-diagnosis-panel");
-  await workbench.getByRole("tab", { name: "Governed decision" }).click();
-  return workbench.getByTestId("authority-decision-panel");
+  return page.getByTestId("entity-diagnosis-panel").getByTestId("authority-decision-panel");
 }
 
 test("Wall Street: identical text, different targets; preview, save, retract and undo a reference decision", async ({ page, request }) => {
@@ -47,12 +45,15 @@ test("Wall Street: identical text, different targets; preview, save, retract and
 
   // View 3: adopt CleanCoNLL for every "Wall Street" mention. The corpus scope needs a justification.
   const panel = await openAuthorityTab(page);
+  await panel.getByRole("button", { name: "Authorize a wider scope" }).click();
   await panel.getByRole("radio", { name: "Every “Wall Street”" }).click();
   await panel.getByLabel("Rationale").fill("CleanCoNLL re-annotation governs this surface");
   await expect(panel.getByTestId("decision-form-errors")).toContainText("needs a written justification");
   await expect(panel.getByTestId("save-reference-decision")).toBeDisabled();
   await panel.getByLabel("Justification for applying to every mention").fill("one expert reference for the surface");
   await expect(panel.getByTestId("decision-form-errors")).toHaveCount(0);
+  await expect(panel.getByTestId("save-reference-decision")).toBeDisabled();
+  await panel.getByTestId("preview-reference-decision").click();
 
   // Preview: two changes, to two different targets, from the same text. Nothing is written.
   await expect(panel.getByTestId("preview-counts-changed")).toHaveAttribute("data-count", "2");
@@ -89,7 +90,7 @@ test("Wall Street: identical text, different targets; preview, save, retract and
   // Keep (the working annotation here is an entity) still defines a correction and its preview,
   // and creates no reference decision.
   const workbench = page.getByTestId("entity-diagnosis-panel");
-  await workbench.getByRole("tab", { name: "Entity correction" }).click();
+  await workbench.getByTestId("open-entity-correction").click();
   await expect(workbench.getByText("Working (AIDA)")).toBeVisible();
   const projection = page.waitForResponse((r) => r.url().endsWith("/api/consequence-projections") && r.request().method() === "POST");
   await workbench.getByRole("button", { name: "Keep current" }).click();
@@ -119,6 +120,7 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
   await panel.getByLabel("Rationale").fill("link what ReFinED links");
 
   // Scope validation: a context scope needs its text.
+  await page.getByTestId("decision-action-scope").click();
   await panel.getByRole("radio", { name: "Context contains…" }).click();
   await expect(panel.getByTestId("decision-form-errors")).toContainText("context text");
   await expect(panel.getByTestId("save-reference-decision")).toBeDisabled();
@@ -126,6 +128,7 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
   // At corpus level the NIL policy contradicts the saved authority exactly where CleanCoNLL keeps NIL.
   await panel.getByRole("radio", { name: "Every “OSCE”" }).click();
   await panel.getByLabel("Justification for applying to every mention").fill("one organisation; one policy");
+  await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("preview-counts-conflicting")).toHaveAttribute("data-count", "3");
   await expect(panel.getByTestId("preview-conflicts")).toContainText("wants");
   await expect(page.getByTestId("reference-evidence").locator("[data-testid^='plan-status-'][data-status='conflicting']")).toHaveCount(3);
@@ -133,7 +136,7 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
 
   // The entity-correction workflow is the default tab and works as before, without touching the ledger.
   const workbench = page.getByTestId("entity-diagnosis-panel");
-  await workbench.getByRole("tab", { name: "Entity correction" }).click();
+  await workbench.getByTestId("open-entity-correction").click();
   await expect(workbench.getByText("Working (AIDA)")).toBeVisible();
   // Replace: the backend proposes a boundary (HarmonyGNN) and projects consequences (Repair Impact).
   const proposal = page.waitForResponse((r) => r.url().endsWith("/api/boundary-proposals") && r.request().method() === "POST");
@@ -177,8 +180,10 @@ test("View 4 consequence overlay: conflicts on stable positions, A/B comparison,
   await panel.getByRole("button", { name: "NIL policy" }).click();
   await panel.getByRole("button", { name: "refined" }).click();
   await panel.getByLabel("Rationale").fill("link what ReFinED links");
+  await page.getByTestId("decision-action-scope").click();
   await panel.getByRole("radio", { name: "Every “OSCE”" }).click();
   await panel.getByLabel("Justification for applying to every mention").fill("one organisation; one policy");
+  await panel.getByTestId("preview-reference-decision").click();
   await expect(overlay.getByTestId("overlay-count-conflicting")).toHaveAttribute("data-count", "3");
   const conflicts = overlay.locator("[data-testid^='overlay-case-'][data-status='conflicting']");
   await expect(conflicts).toHaveCount(3);
@@ -231,13 +236,14 @@ test("Same interface, another problem (England): pattern → context → correct
   // View 3: an ordinary correction on this mention, then authorize it for the mention's context group.
   await page.getByTestId("decision-action-correct").click();
   const panel = page.getByTestId("authority-decision-panel");
-  await panel.getByRole("button", { name: "Explicit label" }).click();
-  const labels = panel.getByRole("combobox", { name: "Label" });
-  const values = await labels.locator("option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter(Boolean));
+  await panel.getByRole("button", { name: "Replace entity" }).click();
+  const labels = panel.getByRole("combobox", { name: "Replace with" });
+  const values = await labels.locator("option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter((value) => value && value !== "missing"));
   await labels.selectOption(values[1] ?? values[0]);
   await panel.getByLabel("Rationale").fill("this context names a team");
   await page.getByTestId("decision-action-scope").click();
   await panel.getByRole("radio", { name: /^This Desk:/ }).click();
+  await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("preview-counts")).toBeVisible();
 
   // Consequences: the panel and View 4 show the same preview; nothing is written yet.

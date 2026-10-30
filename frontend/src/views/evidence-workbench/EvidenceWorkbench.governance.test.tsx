@@ -19,18 +19,22 @@ describe("View 3 workflows", () => {
     expect(screen.getByRole("button", { name: "Keep current" })).toBeEnabled();
   });
 
-  it("opens on the governed decision; entity correction stays a separate, unchanged tab", async () => {
+  it("opens on the decision menu and form; entity correction opens from a link and is unchanged", async () => {
     vi.spyOn(api, "evidenceQuestions").mockReturnValue(new Promise(() => undefined));
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     const item = { ...developmentRegion.cases[0], dataset_metadata: { occurrence_id: "aida:1008:0", working_annotation_label: "Working (AIDA)" } };
     renderGoverned(<EvidenceWorkbench item={item} {...props} />, "wall-street", "aida:1008:0");
-    expect(screen.getByRole("tab", { name: "Governed decision" })).toHaveAttribute("aria-selected", "true");
-    await userEvent.click(screen.getByRole("tab", { name: "Entity correction" }));
+    expect(screen.queryByRole("tablist")).toBeNull();
+    expect(await screen.findByTestId("decision-menu")).toBeInTheDocument();
+    expect(await screen.findByTestId("authority-decision-panel")).toBeInTheDocument();
+    await userEvent.click(screen.getByTestId("open-entity-correction"));
     expect(screen.getByText("Working (AIDA)")).toBeInTheDocument();
+    expect(screen.queryByTestId("authority-decision-panel")).toBeNull();
     await userEvent.click(screen.getByRole("button", { name: "Keep current" }));
     expect(props.onCorrection).toHaveBeenCalledWith("keep", expect.anything(), "current");
-    await userEvent.click(screen.getByRole("tab", { name: "Governed decision" }));
+    // Any action in the menu returns to the decision form.
+    await userEvent.click(screen.getByTestId("decision-action-defer"));
     expect(await screen.findByTestId("authority-decision-panel")).toBeInTheDocument();
-    expect(screen.queryByRole("button", { name: "Keep current" })).toBeNull();
+    expect(screen.queryByText("Working (AIDA)")).toBeNull();
   });
 });

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cases } from "../test/referencePlanFixtures";
-import { buildDraft, emptyForm, labelKey, labelOptions, MISSING, scopeOf, sourceNames } from "./decisionForm";
+import { applyAction, buildDraft, emptyForm, kindIdOf, labelKey, labelOptions, MISSING, NIL_KEY, scopeOf, sourceNames, withKind } from "./decisionForm";
 
 const wallStreet = cases["wall-street"];
 const seed = wallStreet.occurrences.find((item) => item.id === "aida:1008:0")!;
@@ -52,5 +52,19 @@ describe("reference decision form", () => {
     expect(labelKey({ kind: "missing", description: "  Club " })).toBe("missing:club");
     expect(labelKey({ kind: "nil" })).toBe("nil:");
     expect(labelKey(null)).toBe("unresolved");
+  });
+
+  it("offers Mark NIL as its own choice and keeps narrow actions to this mention", () => {
+    const nil = withKind(form({}), "nil");
+    expect(nil).toMatchObject({ kind: "explicit_label", labelKey: NIL_KEY });
+    expect(kindIdOf(nil)).toBe("nil");
+    expect(buildDraft(nil, wallStreet, seed).draft?.label).toEqual({ kind: "nil" });
+    expect(withKind(nil, "explicit_label").labelKey).toBe(""); // NIL never carries into "Replace entity"
+    const wide = form({ scope: "corpus", justification: "x", exceptions: ["aida:1:0"] });
+    for (const action of ["correct", "exception", "defer"] as const) expect(applyAction(wide, action, null)).toMatchObject({ scope: "annotation", exceptions: [] });
+    expect(applyAction(form({}), "correct", null)).toMatchObject({ kind: "explicit_label", labelKey: "" });
+    expect(applyAction(form({ kind: "explicit_label", labelKey: MISSING }), "policy", null)).toMatchObject({ kind: "select_reference", labelKey: "" });
+    // Widening without a grouping feature means this document.
+    expect(applyAction(form({}), "scope", { feature: null, value: "d", label: "Document: d", grouping: "document" }).scope).toBe("document");
   });
 });

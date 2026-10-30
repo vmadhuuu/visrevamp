@@ -19,7 +19,7 @@ import { GovernanceOverview } from "../views/opportunity-overview/GovernanceOver
 import { ConsequenceOverlay } from "../views/petal-graph/consequence/ConsequenceOverlay";
 import { ReferenceEvidenceStrip } from "../views/source-context/ReferenceEvidenceStrip";
 import { useGovernance } from "./context";
-import { ACTION_KINDS, defaultAction, labelKey, labelOptions } from "./decisionForm";
+import { ACTION_KINDS, defaultAction, KIND_CHOICE, labelKey, labelOptions, MISSING } from "./decisionForm";
 import { groupingOptions, interpretations, MAX_PETALS, problemPatterns, sourceRoles } from "./model";
 
 afterEach(() => vi.restoreAllMocks());
@@ -30,11 +30,6 @@ const STRESS: Array<{ id: StressCase; problem: string }> = [
   { id: "england", problem: "multi-target interpretation" },
   { id: "washington", problem: "ordinary corrections, one AI source, no reference" },
 ];
-
-const KIND_BUTTON: Record<string, string> = {
-  select_reference: "Adopt a source", nil_policy: "NIL policy", explicit_label: "Explicit label", missing: "Missing target",
-  confirm_current: "Confirm working", defer: "Defer", forbid_label: "Forbid label",
-};
 
 /** A mention with something to choose between: more than one label option, else the first. */
 const pick = (planCase: PlanCase): PlanOccurrence => planCase.occurrences.find((item) => labelOptions(planCase, item).length > 2) ?? planCase.occurrences[0];
@@ -81,20 +76,24 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
     const expected = defaultAction(planCase, occurrence);
     expect(await screen.findByTestId(`decision-action-${expected}`)).toHaveAttribute("aria-pressed", "true");
     const kinds = () => within(screen.getByRole("group", { name: "Decision kind" })).getAllByRole("button").map((button) => button.textContent);
-    for (const action of ["correct", "policy", "exception", "defer"] as const) {
+    for (const action of ["correct", "policy", "exception", "scope"] as const) {
       await user.click(screen.getByTestId(`decision-action-${action}`));
-      expect(kinds()).toEqual(ACTION_KINDS[action].map((kind) => KIND_BUTTON[kind]));
+      expect(kinds()).toEqual(ACTION_KINDS[action].map((kind) => KIND_CHOICE[kind]));
     }
+    await user.click(screen.getByTestId("decision-action-defer"));
+    expect(screen.queryByRole("group", { name: "Decision kind" })).toBeNull(); // one choice: nothing to pick
 
     // Confirm / Correct: an ordinary correction on this mention, to a label a source or candidate offers.
     await user.click(screen.getByTestId("decision-action-correct"));
-    await user.click(screen.getByRole("button", { name: "Explicit label" }));
+    await user.click(screen.getByRole("button", { name: "Replace entity" }));
     expect(screen.getByTestId("scope-this-mention")).toBeInTheDocument();
-    const select = screen.getByRole("combobox", { name: "Label" }) as HTMLSelectElement;
+    const select = screen.getByRole("combobox", { name: "Replace with" }) as HTMLSelectElement;
     const current = labelKey(occurrence.references[planCase.working_reference]);
-    const target = [...select.options].map((option) => option.value).find((value) => value && value !== current)!;
+    const target = [...select.options].map((option) => option.value).find((value) => value && value !== current && value !== MISSING)!;
     await user.selectOptions(select, target);
     await user.type(screen.getByLabelText("Rationale"), "reviewed");
+    expect(lastDraft(api.preview)).toBeUndefined(); // nothing is previewed until asked
+    await user.click(screen.getByTestId("preview-reference-decision"));
     await waitFor(() => expect(lastDraft(api.preview)).toMatchObject({ kind: "explicit_label", scope: { kind: "annotation", occurrence_ids: [occurrence.id] } }));
     expect(labelKey(lastDraft(api.preview)!.label)).toBe(target);
 
@@ -104,6 +103,7 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
       fireEvent.change(screen.getByTestId("grouping-select"), { target: { value: feature.key } });
       await user.click(screen.getByTestId("decision-action-scope"));
       await user.click(screen.getByRole("radio", { name: new RegExp(`^This ${feature.label}:`) }));
+      await user.click(screen.getByTestId("preview-reference-decision"));
       await waitFor(() => expect(lastDraft(api.preview)?.scope).toMatchObject({
         kind: "subgroup", conditions: [{ field: "feature", key: feature.feature, op: "equals", value: occurrence.features[feature.feature!] }] }));
       expect(lastDraft(api.preview)?.kind).toBe("explicit_label");
@@ -111,6 +111,7 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
 
     // Defer: a deferral, never a change.
     await user.click(screen.getByTestId("decision-action-defer"));
+    await user.click(screen.getByTestId("preview-reference-decision"));
     await waitFor(() => expect(lastDraft(api.preview)?.kind).toBe("defer"));
     expect(api.create).not.toHaveBeenCalled();
     expect(api.revert).not.toHaveBeenCalled();
