@@ -51,7 +51,8 @@ Each item is a design proposal. Status for all items: **proposed, not implemente
      HarmonyGNN after evaluation.
    - Must ship with tests for every boundary change (AGENTS.md).
    - *Evidence:* W1b (D1n).
-3. **Human decisions about annotation authority and reference policy** (proposed).
+3. **Human decisions about annotation authority and reference policy** (proposed; backend
+   prototype on branch `reference-planner`, no UI. See [TECHNICAL_DESIGN.md](TECHNICAL_DESIGN.md)).
    - Make "which reference / KB snapshot / NIL policy governs" a first-class, versioned review
      object, separate from per-cell corrections, with its scope and provenance.
    - *Would touch:* a new backend model and API, and View 3 / View 4 decision surfaces.

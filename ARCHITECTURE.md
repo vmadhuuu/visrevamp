@@ -16,6 +16,7 @@ backend/        FastAPI + SQLAlchemy service: data, inference, propagation, cons
   app/boundary_graph/        context graph, HarmonyGNN, gates, inference, inspection, teaching
   app/repair_boundaries/     saved boundaries: versions, transitions, provenance (transactional)
   app/consequences.py        consequence projections (uses sim/ cost and scope models)
+  app/reference_planner/     reference-aware repair planner (prototype, no UI yet; TECHNICAL_DESIGN.md)
   app/propagation/           propagation strategies for the table-correction workflow
   app/evidence_questions.py  View 3 Enquiry Lens evidence questions (provider-backed, validated)
   app/annotations/, datasets/ ingestion, annotation runs, corpora (offline preparation)
@@ -117,6 +118,7 @@ unless listed.
 | `consequenceProjection` | `/api/consequence-projections` | `consequences.py` (+ `sim/`) |
 | `createRepairBoundary`, `reviseRepairBoundary`, versions, provenance | `/api/repair-boundaries/*` | `repair_boundaries/service.py` |
 | `recordBoundaryInteraction` | `/api/boundary-interaction-events` | `routes.py` → `db/models.py` |
+| `referencePlanApi.*` (not used by any view yet) | `/api/reference-plans/*` | `api/reference_planner.py` → `reference_planner/` |
 
 ## Data flow of one review
 
@@ -147,5 +149,10 @@ flowchart LR
 ```bash
 cd backend && .venv/bin/ruff check app tests && .venv/bin/pytest -q
 cd frontend && npm run lint && npm test && npm run build
-cd frontend && npx playwright test        # starts its own backend + dev server
+cd frontend && npm run e2e:smoke         # dependable smoke test (own backend + dev server)
 ```
+
+`npx playwright test` runs every spec. In `e2e/boundary-editor.spec.ts`, 8 tests fail because they
+use selectors from an earlier UI (`semantic-context-map`, `pattern-case-*`, an "Advanced" toggle).
+That spec also writes screenshots into `docs/screenshots/` before failing. The real-data specs
+skip unless their environment flags are set.

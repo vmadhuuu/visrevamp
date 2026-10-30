@@ -1,0 +1,2414 @@
+{
+ "id": "wall-street",
+ "title": "Wall Street: the street or the exchange?",
+ "description": "The two references assign Wall Street and the New York Stock Exchange differently across, and within, documents; ReFinED mostly predicts the street.",
+ "working_reference": "aida",
+ "references": {
+  "aida": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)",
+  "cleanconll": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)"
+ },
+ "occurrences": [
+  {
+   "id": "aida:1008:0",
+   "document_id": "aida-doc:1008",
+   "document_title": "Twilight zone for Wall Street as political race heats up .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "Twilight zone for ",
+    "right": " as political race heats up . Pierre Belec NEW YORK 1996-08-30 For Wall Street , this is the season to be cautious as the presidential conte"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q11690",
+     "title": "Wall Street"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9991,
+     "margin": 0.9985,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9991
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1008:3",
+   "document_id": "aida-doc:1008",
+   "document_title": "Twilight zone for Wall Street as political race heats up .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "Twilight zone for Wall Street as political race heats up . Pierre Belec NEW YORK 1996-08-30 For ",
+    "right": " , this is the season to be cautious as the presidential contest puts the stock market in the twilight zone . President Clinton , Bob Dole a"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9991,
+     "margin": 0.9985,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9991
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1008:12",
+   "document_id": "aida-doc:1008",
+   "document_title": "Twilight zone for Wall Street as political race heats up .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "de shots in the middle of the ring with one-upmanship , \" said Hugh Johnson , chief investment officer at First Albany Corp. \" That 's when ",
+    "right": " will need to worry . \" He said that the bond market would be the first to react if the \" bidding \" intensifies and stocks would quickly dro"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9991,
+     "margin": 0.9985,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9991
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1008:18",
+   "document_id": "aida-doc:1008",
+   "document_title": "Twilight zone for Wall Street as political race heats up .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "here are some unusual risks for the market from this year 's political season because the rush to promise tax cuts to win votes could upset ",
+    "right": " 's expectations that Washington will balance the budget . \" The stock market will have to edit the promises and then do a probability study"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9991,
+     "margin": 0.9985,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9991
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1008:28",
+   "document_id": "aida-doc:1008",
+   "document_title": "Twilight zone for Wall Street as political race heats up .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "inton won in 1992 with a promise to fatten workers ' paychecks . The trick , they said , will be for the candidates to continue to convince ",
+    "right": " that the Treasury 's 30-year bond -- the most closely-watched interest rate -- will fall to between 4 percent and 5 percent by the end of t"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.991,
+     "margin": 0.985,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.991
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1008:39",
+   "document_id": "aida-doc:1008",
+   "document_title": "Twilight zone for Wall Street as political race heats up .",
+   "surface": "Wall Street",
+   "context": {
+    "left": " upset the presidency , it could throw the political and , to some extent the economic , process into chaos , \" Geraghty said . Right now , ",
+    "right": " is pondering the candidates . \" We have an election where there are so many unknown variables that most people will probably want to hold f"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9939,
+     "margin": 0.9899,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9939
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1009:11",
+   "document_id": "aida-doc:1009",
+   "document_title": "Brisk economic reports rattle markets anew .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "antly slower track at this point , \" said economist Lynn Reaser of Barnett Banks Inc. in Jacksonville , Fla . The reports fanned worries on ",
+    "right": " that the Fed , the nation 's central bank , would raise rates next month in a bid to ward off inflation , driving stock and bond prices sha"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9965,
+     "margin": 0.9943,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9965
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1030:5",
+   "document_id": "aida-doc:1030",
+   "document_title": "Consumer spending , incomes edge up in July .",
+   "surface": "Wall Street",
+   "context": {
+    "left": "gories . Orders increased 1.8 percent to a seasonally adjusted $ 317.6 billion , significantly stronger than the 1 percent rise forecast by ",
+    "right": " economists . That followed a revised 0.7 percent decline in June orders . Commerce said previously that spending at retail stores was up on"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9991,
+     "margin": 0.9985,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9991
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1031:15",
+   "document_id": "aida-doc:1031",
+   "document_title": "World Markets Overnight Summary - Aug 30 .",
+   "surface": "Wall Street",
+   "context": {
+    "left": " points lower in the Dow , \" he said . \" I 'm telling clients things are dicey going into next Friday ( Sept . 6 ) so let 's be careful . \" ",
+    "right": " on Sept . 6 faces the key monthly employment report , which has been known to cause dramatic swings in stock prices . \" We had two very str"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q11690",
+     "title": "Wall Street"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q11690",
+     "title": "Wall Street"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": 0.9194,
+     "margin": 0.8543,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.9194
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.0044
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0002
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1031:23",
+   "document_id": "aida-doc:1031",
+   "document_title": "World Markets Overnight Summary - Aug 30 .",
+   "surface": "Wall Street",
+   "context": {
+    "left": " reported he engaged in a yearlong affair with a prostitute , with whom he allegedly shared confidential campaign documents . Analysts said ",
+    "right": " had grown accustomed to a moderate Republican in the form of Democratic President Clinton . Morris ' departure raised fears that Clinton wo"
+   },
+   "features": {
+    "ner": "LOC",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "entity",
+     "id": "Q11690",
+     "title": "Wall Street"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q13677",
+     "title": "New York Stock Exchange"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q11690",
+      "title": "Wall Street"
+     },
+     "score": 0.9986,
+     "margin": 0.9977,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11690",
+        "title": "Wall Street"
+       },
+       "score": 0.9986
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7191690",
+        "title": "Pier 11/Wall Street"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5389221",
+        "title": "Erin Street & Wall Street"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2611956",
+        "title": "Wall Street station (IRT Broadway–Seventh Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2183775",
+        "title": "Wall Street station (IRT Lexington Avenue Line)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q27984323",
+        "title": "Wall Street, Missouri"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1050048",
+        "title": "Financial District, Manhattan"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962615",
+        "title": "Wall Street Historic District (Norwalk, Connecticut)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q13677",
+        "title": "New York Stock Exchange"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19398525",
+        "title": "Wall Street (Wig Wam album)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q208697",
+        "title": "Financial market"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18164707",
+        "title": "Wall Street (soundtrack)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q621319",
+        "title": "PowerBook G3"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q97356940",
+        "title": "Wall Street (video game)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q55611650",
+        "title": "Financial services in the United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43015",
+        "title": "Finance"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q332348",
+        "title": "Wall Street (1987 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3886106",
+        "title": "Wall Street (1929 film)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q326526",
+        "title": "Wall Street: Money Never Sleeps"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1416279",
+        "title": "Financial analyst"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7962610",
+        "title": "Wall Street (photograph)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4906718",
+        "title": "Big business"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "entity",
+      "id": "Q13677",
+      "title": "New York Stock Exchange"
+     },
+     "score": null,
+     "margin": 0.6429,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  }
+ ],
+ "reference_usage": [
+  {
+   "reference": "aida",
+   "entity_id": "Q11690",
+   "title": "Wall Street",
+   "counted_over": "train+dev",
+   "linked_mentions": 7
+  },
+  {
+   "reference": "aida",
+   "entity_id": "Q13677",
+   "title": "New York Stock Exchange",
+   "counted_over": "train+dev",
+   "linked_mentions": 22
+  },
+  {
+   "reference": "cleanconll",
+   "entity_id": "Q11690",
+   "title": "Wall Street",
+   "counted_over": "dev",
+   "linked_mentions": 2
+  },
+  {
+   "reference": "cleanconll",
+   "entity_id": "Q13677",
+   "title": "New York Stock Exchange",
+   "counted_over": "dev",
+   "linked_mentions": 10
+  }
+ ],
+ "provenance": {
+  "generator": "backend/scripts/build_reference_planner_fixtures.py",
+  "split_policy": "dev mentions only; test-split mentions and labels are never read for this case",
+  "excluded_test_mentions": 2,
+  "sources": {
+   "mentions": {
+    "path": "experiments/annotation_repair_feasibility/data/corpus/aida_rf/mentions.parquet",
+    "sha256_16": "d5256e24e177072a"
+   },
+   "prior_linker": {
+    "path": "experiments/annotation_repair_feasibility/data/corpus/aida/mentions.parquet",
+    "sha256_16": "d80a27e7e59352ba"
+   },
+   "aida_gold": {
+    "path": "experiments/annotation_repair_feasibility/data/gold/aida_rf/gold.parquet",
+    "sha256_16": "c936c9359c10fa38"
+   },
+   "cleanconll_gold": {
+    "path": "experiments/annotation_repair_feasibility/data/gold/aidaclean_rf/gold.parquet",
+    "sha256_16": "c7ae427134d0309b"
+   },
+   "refined": {
+    "path": "experiments/annotation_repair_feasibility/data/cache/refined/aida.parquet",
+    "sha256_16": "1af5797cb7721ff9"
+   },
+   "types": {
+    "path": "experiments/annotation_repair_feasibility/data/cache/refined/types.parquet",
+    "sha256_16": "d1d31fdc6d9ed6da"
+   }
+  },
+  "license_note": "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; keep this repository private or strip the context fields before publishing."
+ }
+}

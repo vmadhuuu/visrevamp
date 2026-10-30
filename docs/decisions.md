@@ -2604,3 +2604,22 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      selected mention's own cells are drawn at their projected positions, with a short collision
      pass so near-identical contexts do not hide one another; clicking a point opens that cell in
      Views 2–4. Clicking a hexagon still narrows the list to its mentions.
+
+220. **Reference-aware repair planning reports disagreements; it never resolves them silently.**
+     A standalone backend planner (`backend/app/reference_planner/`, `TECHNICAL_DESIGN.md`) plans
+     the consequences of human authority decisions over competing references and AI predictions:
+     select a reference, set a NIL / KB policy, give an explicit label (which may be a target missing
+     from the KB, never an invented entity), confirm the current label (a counterexample), defer, or
+     forbid a label in a context. Assumptions that shape its behaviour:
+     - the most specific scope wins: annotation > document > subgroup = similar > corpus;
+     - decisions that disagree at the same level are reported as conflicting;
+     - a constraint stops a broader decision but contradicts an equally specific one (conflict);
+     - a working label that a constraint forbids becomes unresolved, never silently retained;
+     - every scope except a single annotation is limited to one surface, and corpus-wide or
+       cross-surface scopes need a written justification;
+     - similarity scopes use lexical context overlap with counterexamples as stopping evidence
+       (deterministic, no embeddings, no LLM).
+     Decisions are append-only versions with an expected-version check (409 on stale writes); undo
+     appends the previous version. Previews never write. The example cases (OSCE, Wall Street) use
+     AIDA dev-split mentions only, with recorded AIDA, CleanCoNLL and ReFinED labels. HarmonyGNN,
+     the boundary workflow and the experiment pipelines are unchanged.

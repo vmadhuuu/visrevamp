@@ -1,0 +1,210 @@
+"""Contracts of the reference-aware repair planner (mirrored in frontend/src/types/referencePlan.ts).
+
+Vocabulary
+- Occurrence: one annotated mention, with its working label (`current`), the labels competing
+  references assign, and AI predictions with provenance.
+- Decision: a human authority decision with an explicit scope. Kinds:
+  select_reference (adopt one reference's labels), nil_policy (how link-vs-NIL disputes are
+  settled), explicit_label (a specific target, which may be a missing KB target), confirm_current
+  (a counterexample: the working label is right here), defer (decide later), forbid_label (a
+  standing constraint: a label may not be assigned in this scope, e.g. an incompatible context).
+- Plan: the deterministic consequence of the active decisions for every occurrence; computing it
+  never commits anything.
+"""
+
+from __future__ import annotations
+
+from datetime import datetime
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+
+class Label(Strict):
+    """An annotation target. `missing` names a target the KB lacks without inventing an entity id."""
+
+    kind: Literal["entity", "nil", "missing"]
+    id: str | None = None
+    title: str | None = None
+    description: str | None = None
+
+    @model_validator(mode="after")
+    def _shape(self) -> Label:
+        if self.kind == "entity" and not self.id:
+            raise ValueError("an entity label needs a KB id")
+        if self.kind != "entity" and self.id:
+            raise ValueError(f"a {self.kind} label must not carry a KB id")
+        if self.kind == "missing" and not (self.description or self.title):
+            raise ValueError("a missing target must be described")
+        return self
+
+    def key(self) -> str:
+        return f"entity:{self.id}" if self.kind == "entity" else f"{self.kind}:{(self.description or self.title or '').strip().lower()}"
+
+
+class Prediction(Strict):
+    source: str
+    label: Label
+    score: float | None = None
+    margin: float | None = None
+    candidates: list[dict] = Field(default_factory=list)
+    provenance: dict = Field(default_factory=dict)
+
+
+class Occurrence(Strict):
+    id: str
+    document_id: str
+    document_title: str = ""
+    surface: str
+    context: dict[str, str] = Field(default_factory=dict)
+    features: dict[str, str] = Field(default_factory=dict)
+    references: dict[str, Label]
+    predictions: list[Prediction] = Field(default_factory=list)
+
+
+class ReferenceUsage(Strict):
+    reference: str
+    entity_id: str
+    title: str
+    counted_over: str
+    linked_mentions: int
+
+
+class Case(Strict):
+    """A population of occurrences under review; `working_reference` supplies the current labels."""
+
+    id: str
+    title: str
+    description: str = ""
+    working_reference: str
+    references: dict[str, str]
+    occurrences: list[Occurrence]
+    reference_usage: list[ReferenceUsage] = Field(default_factory=list)
+    provenance: dict = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _working_labels(self) -> Case:
+        missing = [o.id for o in self.occurrences if self.working_reference not in o.references]
+        if missing:
+            raise ValueError(f"occurrences without a working ({self.working_reference}) label: {missing}")
+        return self
+
+    def current(self, occurrence: Occurrence) -> Label:
+        return occurrence.references[self.working_reference]
+
+
+class Condition(Strict):
+    field: Literal["context", "document_title", "surface", "ner"]
+    op: Literal["contains", "not_contains", "equals"]
+    value: str
+
+
+class Scope(Strict):
+    """Where a decision applies. Precedence: annotation > document > subgroup = similar > corpus.
+
+    Every scope except `annotation` is limited to `surface` (normalised) unless `cross_surface`;
+    `corpus` and `cross_surface` both require a written justification.
+    """
+
+    kind: Literal["annotation", "document", "subgroup", "similar", "corpus"]
+    occurrence_ids: list[str] = Field(default_factory=list)
+    document_ids: list[str] = Field(default_factory=list)
+    conditions: list[Condition] = Field(default_factory=list)
+    positive_ids: list[str] = Field(default_factory=list)
+    counterexample_ids: list[str] = Field(default_factory=list)
+    threshold: float = Field(default=0.2, ge=0.0, le=1.0)
+    surface: str | None = None
+    cross_surface: bool = False
+    justification: str | None = None
+
+    @model_validator(mode="after")
+    def _shape(self) -> Scope:
+        need = {"annotation": self.occurrence_ids, "document": self.document_ids,
+                "subgroup": self.conditions, "similar": self.positive_ids}
+        if self.kind in need and not need[self.kind]:
+            raise ValueError(f"a {self.kind} scope needs its members or conditions")
+        if self.kind != "annotation" and not self.surface and not self.cross_surface:
+            raise ValueError("non-annotation scopes must name a surface or set cross_surface")
+        if (self.kind == "corpus" or self.cross_surface) and not (self.justification or "").strip():
+            raise ValueError("corpus-wide or cross-surface scope requires a justification")
+        if set(self.positive_ids) & set(self.counterexample_ids):
+            raise ValueError("an occurrence cannot be both a positive seed and a counterexample")
+        return self
+
+
+DecisionKind = Literal["select_reference", "nil_policy", "explicit_label", "confirm_current", "defer", "forbid_label"]
+NilPolicy = Literal["keep_nil", "link_from_sources"]
+
+
+class DecisionDraft(Strict):
+    """What a reviewer submits. The ledger adds id, version, status and timestamps."""
+
+    kind: DecisionKind
+    scope: Scope
+    reference: str | None = None
+    nil_policy: NilPolicy | None = None
+    sources: list[str] = Field(default_factory=list)
+    label: Label | None = None
+    exclude_ids: list[str] = Field(default_factory=list)
+    rationale: str = Field(min_length=1)
+    actor: str = Field(default="reviewer", min_length=1)
+
+    @model_validator(mode="after")
+    def _shape(self) -> DecisionDraft:
+        if self.kind == "select_reference" and not self.reference:
+            raise ValueError("select_reference needs a reference")
+        if self.kind == "nil_policy":
+            if not self.nil_policy:
+                raise ValueError("nil_policy needs a policy")
+            if self.nil_policy == "link_from_sources" and not self.sources:
+                raise ValueError("link_from_sources needs ordered sources (references or prediction sources)")
+        if self.kind in ("explicit_label", "forbid_label") and self.label is None:
+            raise ValueError(f"{self.kind} needs a label")
+        if self.kind not in ("explicit_label", "forbid_label") and self.label is not None:
+            raise ValueError("only explicit_label and forbid_label carry a label")
+        if self.kind == "forbid_label" and self.label.kind == "missing":
+            raise ValueError("forbid_label applies to entity or NIL labels")
+        return self
+
+
+class Decision(DecisionDraft):
+    id: str
+    version: int = 1
+    status: Literal["active", "retracted"] = "active"
+    created_at: datetime | None = None
+
+
+OutcomeStatus = Literal["changed", "retained", "blocked", "conflicting", "unresolved"]
+
+
+class Blocked(Strict):
+    decision_id: str
+    would_assign: Label
+    by: Literal["exclusion", "counterexample", "more_specific_decision", "constraint", "deferral"]
+    detail: str
+
+
+class Outcome(Strict):
+    occurrence_id: str
+    status: OutcomeStatus
+    current: Label
+    proposed: Label | None = None
+    reason: str
+    decided_by: list[str] = Field(default_factory=list)
+    conflicting: list[dict] = Field(default_factory=list)
+    blocked: list[Blocked] = Field(default_factory=list)
+    dispute: dict[str, Label] = Field(default_factory=dict)
+
+
+class Plan(Strict):
+    case_id: str
+    decisions: dict[str, int]
+    counts: dict[OutcomeStatus, int]
+    outcomes: list[Outcome]
+    warnings: list[str] = Field(default_factory=list)
+    fingerprint: str
+    committed: Literal[False] = False

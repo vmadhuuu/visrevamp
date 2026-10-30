@@ -613,3 +613,32 @@ class AnnotationHistory(Base):
     annotation_id: Mapped[str] = mapped_column(index=True)
     before_state: Mapped[dict[str, Any]] = mapped_column(JSON)
     after_state: Mapped[dict[str, Any]] = mapped_column(JSON)
+
+
+class ReferenceDecision(Base):
+    """A human authority decision of the reference-aware repair planner (see reference_planner)."""
+
+    __tablename__ = "reference_decisions"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    case_id: Mapped[str] = mapped_column(index=True)
+    current_version: Mapped[int] = mapped_column(Integer, default=1)
+    status: Mapped[str] = mapped_column(default="active", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ReferenceDecisionVersion(Base):
+    """Immutable snapshot of one decision version; the version list is its provenance."""
+
+    __tablename__ = "reference_decision_versions"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    decision_id: Mapped[str] = mapped_column(ForeignKey("reference_decisions.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    status: Mapped[str]
+    action: Mapped[str]
+    actor: Mapped[str]
+    reason: Mapped[str]
+    based_on_version: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    __table_args__ = (Index("uq_reference_decision_version", "decision_id", "version", unique=True),)

@@ -1,0 +1,912 @@
+{
+ "id": "osce",
+ "title": "OSCE: linked or NIL?",
+ "description": "ReFinED links every OSCE mention; original AIDA leaves all of them NIL; CleanCoNLL links most but leaves some NIL, including inside a document where it links others.",
+ "working_reference": "aida",
+ "references": {
+  "aida": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)",
+  "cleanconll": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)"
+ },
+ "occurrences": [
+  {
+   "id": "aida:1034:0",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": "",
+    "right": " defends record over Chechnya peace mission . BONN 1996-08-30 The head of an international mediating mission defended its record on Friday i"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "nil"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:6",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": " was doing its best to bring peace to the region . Flavio Cotti , the chairman of the Organisation for Security and Cooperation in Europe ( ",
+    "right": " ) , told German radio the Vienna-based body viewed the conflict in Chechnya as an internal Russian problem . \" The OSCE is completely invol"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:11",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": "eration in Europe ( OSCE ) , told German radio the Vienna-based body viewed the conflict in Chechnya as an internal Russian problem . \" The ",
+    "right": " is completely involved . But one must not forget that the OSCE only has limited powers there , \" said Cotti , who is also the Swiss foreign"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "nil"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:12",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": " body viewed the conflict in Chechnya as an internal Russian problem . \" The OSCE is completely involved . But one must not forget that the ",
+    "right": " only has limited powers there , \" said Cotti , who is also the Swiss foreign minister . \" Our mission in Chechnya has done all it can withi"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "nil"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:19",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": "all it can within the given limitations . \" Pro-Moscow leaders in Chechnya have criticised Tim Guldimann , the Swiss diplomat who heads the ",
+    "right": " Chechnya mission , saying he was biased toward Zelimkhan Yandarbiyev , president of the self-declared separatist government . Russian peace"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:31",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": " to the conflict would be to accord the region maximum autonomy within Russia 's borders . \" There is no doubt that Chechnya , according to ",
+    "right": " principles , belongs to a state called Russia , \" he said , pointing out that Russia was an OSCE member and it was not the organisation 's "
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:34",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": "e is no doubt that Chechnya , according to OSCE principles , belongs to a state called Russia , \" he said , pointing out that Russia was an ",
+    "right": " member and it was not the organisation 's policy to challenge members ' sovereignty . He added that the OSCE was the only international bod"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1034:35",
+   "document_id": "aida-doc:1034",
+   "document_title": "OSCE defends record over Chechnya peace mission .",
+   "surface": "OSCE",
+   "context": {
+    "left": "ointing out that Russia was an OSCE member and it was not the organisation 's policy to challenge members ' sovereignty . He added that the ",
+    "right": " was the only international body which has been allowed into the Chechnya to monitor the human rights situation there , but that its means w"
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:1036:27",
+   "document_id": "aida-doc:1036",
+   "document_title": "Armenians , Azeris hold peace talks in Germany .",
+   "surface": "OSCE",
+   "context": {
+    "left": "fax said the discussions were being held in parallel with peace talks mediated by the Organisation for Security and Cooperation in Europe ( ",
+    "right": " ) and the broad-based Minsk Group of countries led by Russia and Finland ."
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:993:17",
+   "document_id": "aida-doc:993",
+   "document_title": "Ruling Moslem party ends vote boycott .",
+   "surface": "OSCE",
+   "context": {
+    "left": "g because of voter registration irregularities , especially among Serb refugees . The Organisation for Security and Cooperation in Europe ( ",
+    "right": " ) postponed municipal elections as a result of the irregularities but decided to proceed with voting for higher offices . The SDA , joined "
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  },
+  {
+   "id": "aida:993:19",
+   "document_id": "aida-doc:993",
+   "document_title": "Ruling Moslem party ends vote boycott .",
+   "surface": "OSCE",
+   "context": {
+    "left": " the irregularities but decided to proceed with voting for higher offices . The SDA , joined by two other parties , has been demanding that ",
+    "right": " prohibit refugees voting from any place other than their pre-war place of residence as a means to prevent the elections from ratifying the "
+   },
+   "features": {
+    "ner": "ORG",
+    "split": "dev"
+   },
+   "references": {
+    "aida": {
+     "kind": "nil"
+    },
+    "cleanconll": {
+     "kind": "entity",
+     "id": "Q81299",
+     "title": "Organization for Security and Co-operation in Europe"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q81299",
+      "title": "Organization for Security and Co-operation in Europe"
+     },
+     "score": 0.9987,
+     "margin": 0.9975,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81299",
+        "title": "Organization for Security and Co-operation in Europe"
+       },
+       "score": 0.9987
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2268915",
+        "title": "OSCE Minsk Group"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11237593",
+        "title": "Objective structured clinical examination"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model",
+      "entity_set": "wikipedia"
+     }
+    },
+    {
+     "source": "prior_linker",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": 1.0,
+     "candidates": [],
+     "provenance": {
+      "model": "context-free prior linker (feasibility experiment)"
+     }
+    }
+   ]
+  }
+ ],
+ "reference_usage": [
+  {
+   "reference": "aida",
+   "entity_id": "Q81299",
+   "title": "Organization for Security and Co-operation in Europe",
+   "counted_over": "train+dev",
+   "linked_mentions": 0
+  },
+  {
+   "reference": "cleanconll",
+   "entity_id": "Q81299",
+   "title": "Organization for Security and Co-operation in Europe",
+   "counted_over": "dev",
+   "linked_mentions": 11
+  }
+ ],
+ "provenance": {
+  "generator": "backend/scripts/build_reference_planner_fixtures.py",
+  "split_policy": "dev mentions only; test-split mentions and labels are never read for this case",
+  "excluded_test_mentions": 0,
+  "sources": {
+   "mentions": {
+    "path": "experiments/annotation_repair_feasibility/data/corpus/aida_rf/mentions.parquet",
+    "sha256_16": "d5256e24e177072a"
+   },
+   "prior_linker": {
+    "path": "experiments/annotation_repair_feasibility/data/corpus/aida/mentions.parquet",
+    "sha256_16": "d80a27e7e59352ba"
+   },
+   "aida_gold": {
+    "path": "experiments/annotation_repair_feasibility/data/gold/aida_rf/gold.parquet",
+    "sha256_16": "c936c9359c10fa38"
+   },
+   "cleanconll_gold": {
+    "path": "experiments/annotation_repair_feasibility/data/gold/aidaclean_rf/gold.parquet",
+    "sha256_16": "c7ae427134d0309b"
+   },
+   "refined": {
+    "path": "experiments/annotation_repair_feasibility/data/cache/refined/aida.parquet",
+    "sha256_16": "1af5797cb7721ff9"
+   },
+   "types": {
+    "path": "experiments/annotation_repair_feasibility/data/cache/refined/types.parquet",
+    "sha256_16": "d1d31fdc6d9ed6da"
+   }
+  },
+  "license_note": "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; keep this repository private or strip the context fields before publishing."
+ }
+}

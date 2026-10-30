@@ -1,0 +1,209 @@
+# Technical design: reference-aware repair planner
+
+**Status:** backend prototype on branch `reference-planner`. There is no UI yet. It is
+deterministic and makes no LLM or network calls.
+
+**Code:**
+- `backend/app/reference_planner/`: `schemas.py`, `planner.py`, `ledger.py`, `cases.py`, `fixtures/`
+- API: `backend/app/api/reference_planner.py`
+- Migration: `backend/migrations/versions/0013_reference_decisions.py`
+- Tests: `backend/tests/test_reference_planner.py`
+- TypeScript contracts: `frontend/src/types/referencePlan.ts`, `frontend/src/services/referencePlanApi.ts`
+- Walkthroughs: [docs/reference-planner/walkthroughs.md](docs/reference-planner/walkthroughs.md)
+
+## Problem
+
+AI linkers, reference annotations and annotation policies disagree. Track A found that the largest
+class of residual disagreement on AIDA is a matter of *policy and authority*, such as which KB
+snapshot governs NIL or which expert reference to follow, rather than a model error. The planner
+lets a human state such decisions with an explicit scope. It then computes, before anything is
+committed, what each decision would change, retain, block, leave in conflict or leave unresolved.
+
+## Entities and relationships
+
+```mermaid
+flowchart LR
+  O[Occurrence<br/>mention + context] -- "labelled by" --> R1[Reference A label]
+  O -- "labelled by" --> R2[Reference B label]
+  O -- "predicted by" --> P[AI prediction<br/>score, margin, top-k, provenance]
+  D[Decision vN] -- "scope ∋" --> O
+  D -- "prescribes" --> L[Label: entity / NIL / missing]
+  C[forbid_label decision] -- "blocks / contradicts" --> D
+  X[counterexample] -- "stops" --> D
+  D -- "supersedes" --> D0[Decision vN-1]
+```
+
+- **Case:** a population of occurrences. `working_reference` supplies each occurrence's
+  **current** label, i.e. the annotation being repaired.
+- **Label:** one of three kinds.
+  - `entity` must carry a KB id.
+  - `nil`.
+  - `missing` is a target the human can describe but the KB lacks. It is forbidden from carrying
+    an id, so no entity is ever invented.
+- **Edges are computed, not stored.** Scope membership is computed per plan. The only stored
+  graph is the version chain of each decision.
+
+## Decision schema
+
+| kind | Required fields | Prescribes, per occurrence in scope |
+|---|---|---|
+| `select_reference` | `reference` | that reference's label, or *unresolved* if it has none |
+| `nil_policy` | `keep_nil`, or `link_from_sources` + ordered `sources` | only for currently-NIL occurrences: keep NIL, or the first entity a listed reference/prediction gives (*unresolved* if none) |
+| `explicit_label` | `label` | that label; a `missing` label is *unresolved* (no entity to apply) |
+| `confirm_current` | none | the current label; this is a counterexample / stopping constraint |
+| `defer` | none | *unresolved* |
+| `forbid_label` | `label` | nothing; it constrains other decisions in its scope |
+
+**Fields on every decision:**
+- `scope`, `exclude_ids` (occurrence-specific exceptions), `rationale` and `actor`;
+- stored by the ledger: `id`, `version`, `status` (`active` / `retracted`) and `created_at`.
+
+## Scope and constraints
+
+- **Scope kinds and precedence:** `annotation` (4) > `document` (3) > `subgroup` (2, all
+  conditions on context, title, surface or NER) = `similar` (2) > `corpus` (1).
+- **Unauthorised propagation is invalid by construction** (schema errors, HTTP 422):
+  - every scope except `annotation` is limited to one normalised `surface`, unless `cross_surface`
+    is set;
+  - `corpus` and `cross_surface` scopes require a written `justification`;
+  - references, sources, occurrences and documents must exist in the case.
+- **Exceptions:** an occurrence in a decision's `exclude_ids` is never touched by it.
+- **Similarity scope (counterexample-aware):** an occurrence joins only if all of these hold:
+  - its token-Jaccard context similarity to the nearest positive seed is at least the threshold;
+  - that similarity is greater than to the nearest counterexample;
+  - otherwise it is reported as *stopped*.
+- **Context constraints (`forbid_label`):**
+  - when the constraint is more specific than the prescribing decision, it **blocks** it, so a
+    corpus policy cannot enter a forbidden context;
+  - when it is equally or less specific, the two human decisions **contradict**, and the result
+    is *conflicting*.
+
+## Consequence computation (per occurrence)
+
+1. **Membership.** Evaluate every active decision's membership: in, out, excluded or stopped.
+2. **Prescriptions.** Compute each in-scope prescription. Drop or flag those hit by a
+   `forbid_label`, as above.
+3. **Resolution.** The highest precedence level among the remaining prescriptions wins.
+   - If prescriptions at that level differ, the outcome is **conflicting**: all of them are
+     listed and none is chosen.
+4. **Status:**
+   - **changed:** the winning label differs from the current one and can be applied.
+   - **retained:** the current label stays and nothing wanted to change it.
+   - **blocked:** the current label stays, but at least one decision would have changed it and was
+     stopped. Each stop records `decision_id`, `would_assign` and `by`, which is one of
+     `exclusion | counterexample | more_specific_decision | constraint | deferral`.
+   - **conflicting:** human decisions disagree at the same level, or contradict a constraint.
+   - **unresolved:** deferred, a missing KB target, no reference label, no source entity, or a
+     working label that a constraint forbids. Such a label is never silently retained.
+5. **Disputes.** Every outcome also lists the `dispute`: the references and predictions that
+   disagree with the current label.
+
+**Plan output.** The plan carries `counts`, the decision versions it used and a `fingerprint`
+(sha256 of the case id and decision versions), and `committed: false`. Plans are pure functions
+of their inputs.
+
+## Versioning and provenance
+
+`reference_decisions` and `reference_decision_versions` form an append-only ledger.
+
+- **Actions:** each create, revise, revert (undo) or retract writes an immutable version with
+  `action`, `actor`, `reason` and `based_on_version`.
+- **Stale writes:** writers send `expected_version`. A stale write gets **409**, and a concurrent
+  duplicate version is caught by the unique index.
+- **Undo** appends a copy of the previous version, so history is never rewritten.
+- **Retracted** decisions leave the plan but keep their history.
+
+This mirrors the invariants of the existing repair-boundary store (`repair_boundaries/service.py`).
+
+## API
+
+| Method | Path | Effect |
+|---|---|---|
+| GET | `/api/reference-plans/cases`, `/cases/{id}` | example cases (read-only fixtures) |
+| POST | `/cases/{id}/preview` `{draft_decisions, include_saved, without_saved_ids}` | plan of saved and draft decisions; **no writes** |
+| GET | `/cases/{id}/plan`, `/cases/{id}/decisions` | plan of saved decisions; current decision versions |
+| POST | `/cases/{id}/decisions` | create v1 (201) |
+| PATCH | `/decisions/{id}` `{expected_version, decision, reason}` | new version, or 409 |
+| POST | `/decisions/{id}/revert`, `/retract` `{expected_version, reason}` | undo or retract as a new version, or 409 |
+| GET | `/decisions/{id}/versions` | provenance |
+
+## Example cases (real data)
+
+The cases are generated by `backend/scripts/build_reference_planner_fixtures.py` from the
+feasibility experiment's recorded data:
+- AIDA CoNLL **dev** mentions only, so no test labels are read;
+- the original AIDA and CleanCoNLL labels;
+- ReFinED and prior-linker predictions with scores and top-k;
+- reference-usage counts.
+
+The context snippets are Reuters text (licensed): keep this repository private or strip them
+before publishing.
+
+**OSCE** (11 mentions, 3 documents):
+- CleanCoNLL authority: 8 changed, 3 retained.
+- AIDA authority: 0 changed.
+- "Link what ReFinED links" NIL policy: 11 changed.
+- CleanCoNLL authority plus that NIL policy: **3 conflicting**, exactly the mentions where
+  CleanCoNLL keeps NIL.
+- A document-level decision, with one deferred headline exception, settles them: 10 changed,
+  1 unresolved.
+
+**Wall Street** (10 mentions, 4 documents):
+- The naive "same text, same target" rule changes 8.
+- CleanCoNLL authority changes only 2, to **different** targets (Wall Street and NYSE).
+- A seed plus a counterexample stops 2 mentions and spreads to none.
+- A context constraint blocks the blanket rule in 4 stock-market sentences; one mention's working
+  label is itself forbidden, so it becomes unresolved; a missing target is recorded without an id.
+
+## What is new and what is reused
+
+**Reused or established:**
+- **Versioning and stale-write checks** copy the repair-boundary ledger pattern.
+- **"Most specific rule wins"** is the standard specificity ordering of rule and policy systems.
+- **`forbid_label`** is a cannot-link / denial constraint, as in constrained clustering and
+  data-cleaning systems with integrity constraints.
+- **The similarity scope** is nearest-seed label propagation with negative seeds: the D1n rule
+  from the feasibility experiments, made lexical and deterministic.
+- **Competing references** resemble truth discovery, but the planner does **not** estimate truth.
+
+**New here, for this project:**
+1. **Reference authority and NIL/KB policy as first-class, scoped, versioned human decisions**,
+   separate from per-cell corrections.
+2. **A `missing` label kind**, so an intended target can be recorded without fabricating a KB
+   entity.
+3. **Contradictions between human decisions surface as `conflicting`**, never resolved by
+   recency or priority.
+4. **A five-way consequence model with blocking provenance:** for every untouched occurrence,
+   which decision would have changed it and what stopped it.
+5. **Safety rules:** surface-limited scopes and a justification requirement for corpus or
+   cross-surface scope.
+
+The algorithmic machinery is deliberately simple. The research contribution would rest on the
+*governance interaction* (who decides authority, with what preview), not on the planner's
+novelty.
+
+## Limitations
+
+- **Two fixture cases** (21 mentions), not connected to the live `RiskRegion` / `AnnotationCase`
+  data. Real datasets do not yet store competing references per case.
+- **Lexical similarity is weak.** In the Wall Street walkthrough it spread nothing beyond the
+  seed. Embedding similarity (as in W1b) would need the experiment embeddings in the backend.
+- **The default similarity threshold (0.2) is arbitrary.** It has not been calibrated.
+- **`keep_nil` is a label-level policy.** It does not consult a real KB-snapshot inventory, which
+  the human would have to supply.
+- **No apply path, by design.** Applying an authorised plan transactionally (with undo on the
+  annotations themselves) is future work and must reuse the existing apply invariants.
+
+## Integration plan (frontend files to change; no change made yet)
+
+| Step | Files | Change |
+|---|---|---|
+| 0. Backend adapter | `backend/app/reference_planner/cases.py`; `real_data/discovery.py` | build a planner `Case` from a `RiskRegion` once datasets carry competing references (new per-case reference table or `dataset_metadata`) |
+| 1. Data hooks | new `frontend/src/views/consequence-preview/useReferencePlan.ts`; `services/referencePlanApi.ts` (exists) | debounced `preview` query keyed by draft decisions; mutations for create, revise, revert and retract with 409 handling |
+| 2. Page state | `app/BoundaryEditorPage.tsx`, `state/` (new `referenceDecisions.ts`) | hold draft decisions next to the working boundary; undo stack; save through the ledger |
+| 3. View 2 | `views/source-context/TableContextView.tsx`, new `views/source-context/ReferenceBadges.tsx` | show each occurrence's reference labels and disputes beside the source row |
+| 4. View 3 | `views/evidence-workbench/EntityDiagnosisView.tsx`, `EntityCandidatesView.tsx`, new `views/evidence-workbench/ReferenceComparison.tsx` | compare references, predictions and `reference_usage`; actions for select reference, NIL policy, explicit or missing target, defer |
+| 5. View 4 | `views/petal-graph/RepairBoundaryView.tsx`, `evidence-field/EvidenceField.tsx`, `styles/semanticColors.ts` | scope picker (annotation, document, subgroup, corpus with justification); outcome status as glyph state; exclusions from the existing Exclude action |
+| 6. Consequence panel | `views/consequence-preview/ConsequencePreviewPanel.tsx`, `RepairImpactBar.tsx`, `impactSegments.ts`, `ConsequenceDiffView.tsx` | segments for changed, retained, blocked, conflicting and unresolved; rows show `reason`, `blocked[]`, `conflicting[]` |
+| 7. History | `components/BoundaryHistoryDrawer.tsx` | list decision versions (`/versions`) with revert |
+| 8. Tests | vitest per hook and view; extend `frontend/e2e/smoke.spec.ts` | preview never commits; 409 handling; conflict display |

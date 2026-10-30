@@ -1,0 +1,39 @@
+/**
+ * Client for the reference-aware repair planner (/api/reference-plans). Previews are read-only;
+ * decisions change only through the version-checked create / revise / revert / retract calls
+ * (a stale `expected_version` fails with ApiError status 409).
+ */
+import type {
+  DecisionDraft,
+  DecisionVersion,
+  PlanCase,
+  PlanCaseSummary,
+  PlanPreviewRequest,
+  ReferenceDecision,
+  RepairPlan,
+} from "../types";
+import { request } from "./api";
+
+const base = "/api/reference-plans";
+const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) });
+const id = encodeURIComponent;
+
+export const referencePlanApi = {
+  cases: () => request<PlanCaseSummary[]>(`${base}/cases`),
+  case: (caseId: string) => request<PlanCase>(`${base}/cases/${id(caseId)}`),
+  decisions: (caseId: string) => request<ReferenceDecision[]>(`${base}/cases/${id(caseId)}/decisions`),
+  /** The plan of the saved, active decisions. */
+  plan: (caseId: string) => request<RepairPlan>(`${base}/cases/${id(caseId)}/plan`),
+  /** Saved decisions plus drafts; never stores or applies anything. */
+  preview: (caseId: string, body: PlanPreviewRequest) =>
+    request<RepairPlan>(`${base}/cases/${id(caseId)}/preview`, json("POST", body)),
+  createDecision: (caseId: string, draft: DecisionDraft) =>
+    request<ReferenceDecision>(`${base}/cases/${id(caseId)}/decisions`, json("POST", draft)),
+  reviseDecision: (decisionId: string, body: { expected_version: number; decision: DecisionDraft; reason: string }) =>
+    request<ReferenceDecision>(`${base}/decisions/${id(decisionId)}`, json("PATCH", body)),
+  revertDecision: (decisionId: string, body: { expected_version: number; reason: string; actor?: string }) =>
+    request<ReferenceDecision>(`${base}/decisions/${id(decisionId)}/revert`, json("POST", body)),
+  retractDecision: (decisionId: string, body: { expected_version: number; reason: string; actor?: string }) =>
+    request<ReferenceDecision>(`${base}/decisions/${id(decisionId)}/retract`, json("POST", body)),
+  versions: (decisionId: string) => request<DecisionVersion[]>(`${base}/decisions/${id(decisionId)}/versions`),
+};

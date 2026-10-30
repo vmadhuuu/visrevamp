@@ -6,3 +6,4 @@ export type * from "./proposal";
 export type * from "./consequence";
 export type * from "./boundary";
 export type * from "./corpus";
+export type * from "./referencePlan";

@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 
+from app.api.reference_planner import router as reference_planner_router
 from app.api.routes import router
 from app.core.config import get_settings
 from app.datasets.benchmarks import migrate_legacy_references
@@ -36,3 +37,4 @@ app.add_middleware(
     allow_headers=["*"],
 )
 app.include_router(router)
+app.include_router(reference_planner_router)

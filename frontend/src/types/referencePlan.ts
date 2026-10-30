@@ -1,0 +1,155 @@
+/**
+ * Reference-aware repair planner contracts (backend/app/reference_planner/schemas.py, API
+ * /api/reference-plans). Not yet used by any view; see TECHNICAL_DESIGN.md → Integration plan.
+ */
+
+/** An annotation target. `missing` describes a target the KB lacks; it never carries an id. */
+export type PlanLabel =
+  | { kind: "entity"; id: string; title?: string | null; description?: string | null }
+  | { kind: "nil"; id?: null; title?: string | null; description?: string | null }
+  | { kind: "missing"; id?: null; title?: string | null; description?: string | null };
+
+export type PlanPrediction = {
+  source: string;
+  label: PlanLabel;
+  score: number | null;
+  margin: number | null;
+  candidates: Array<{ label: PlanLabel; score: number }>;
+  provenance: Record<string, unknown>;
+};
+
+export type PlanOccurrence = {
+  id: string;
+  document_id: string;
+  document_title: string;
+  surface: string;
+  context: { left?: string; right?: string };
+  features: Record<string, string>;
+  /** Labels from each reference; the working reference supplies the current label. */
+  references: Record<string, PlanLabel>;
+  predictions: PlanPrediction[];
+};
+
+export type ReferenceUsage = {
+  reference: string;
+  entity_id: string;
+  title: string;
+  counted_over: string;
+  linked_mentions: number;
+};
+
+export type PlanCase = {
+  id: string;
+  title: string;
+  description: string;
+  working_reference: string;
+  references: Record<string, string>;
+  occurrences: PlanOccurrence[];
+  reference_usage: ReferenceUsage[];
+  provenance: Record<string, unknown>;
+};
+
+export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "working_reference" | "references"> & {
+  occurrence_count: number;
+  document_count: number;
+};
+
+export type PlanCondition = {
+  field: "context" | "document_title" | "surface" | "ner";
+  op: "contains" | "not_contains" | "equals";
+  value: string;
+};
+
+/** Precedence: annotation > document > subgroup = similar > corpus. */
+export type PlanScope = {
+  kind: "annotation" | "document" | "subgroup" | "similar" | "corpus";
+  occurrence_ids?: string[];
+  document_ids?: string[];
+  conditions?: PlanCondition[];
+  positive_ids?: string[];
+  counterexample_ids?: string[];
+  threshold?: number;
+  /** Required for every scope except `annotation`, unless `cross_surface`. */
+  surface?: string | null;
+  cross_surface?: boolean;
+  /** Required for `corpus` and `cross_surface`. */
+  justification?: string | null;
+};
+
+export type DecisionKind =
+  | "select_reference"
+  | "nil_policy"
+  | "explicit_label"
+  | "confirm_current"
+  | "defer"
+  | "forbid_label";
+
+export type DecisionDraft = {
+  kind: DecisionKind;
+  scope: PlanScope;
+  reference?: string | null;
+  nil_policy?: "keep_nil" | "link_from_sources" | null;
+  sources?: string[];
+  label?: PlanLabel | null;
+  exclude_ids?: string[];
+  rationale: string;
+  actor?: string;
+};
+
+export type ReferenceDecision = DecisionDraft & {
+  id: string;
+  version: number;
+  status: "active" | "retracted";
+  created_at: string | null;
+};
+
+export type DecisionVersion = {
+  decision_id: string;
+  version: number;
+  action: "created" | "revised" | "reverted" | "retracted";
+  status: "active" | "retracted";
+  actor: string;
+  reason: string;
+  based_on_version: number | null;
+  created_at: string;
+  decision: DecisionDraft;
+};
+
+export type OutcomeStatus = "changed" | "retained" | "blocked" | "conflicting" | "unresolved";
+
+export type PlanBlock = {
+  decision_id: string;
+  would_assign: PlanLabel;
+  by: "exclusion" | "counterexample" | "more_specific_decision" | "constraint" | "deferral";
+  detail: string;
+};
+
+export type PlanOutcome = {
+  occurrence_id: string;
+  status: OutcomeStatus;
+  current: PlanLabel;
+  proposed: PlanLabel | null;
+  reason: string;
+  decided_by: string[];
+  conflicting: Array<{ decision_id: string; proposed: PlanLabel | null; reason?: string; contradicted_by?: string }>;
+  blocked: PlanBlock[];
+  /** Sources (references and predictions) whose label differs from the current one. */
+  dispute: Record<string, PlanLabel>;
+};
+
+export type RepairPlan = {
+  case_id: string;
+  /** Active decision id → version the plan was computed from. */
+  decisions: Record<string, number>;
+  counts: Record<OutcomeStatus, number>;
+  outcomes: PlanOutcome[];
+  warnings: string[];
+  fingerprint: string;
+  committed: false;
+};
+
+export type PlanPreviewRequest = {
+  draft_decisions: DecisionDraft[];
+  include_saved?: boolean;
+  without_saved_ids?: string[];
+};
