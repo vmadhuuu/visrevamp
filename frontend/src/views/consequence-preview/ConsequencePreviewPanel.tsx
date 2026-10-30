@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { X } from "lucide-react";
 import { cx, panelSurface } from "../../styles/boundaryUi";
 import { ConsequenceDiffView } from "./ConsequenceDiffView";
@@ -20,7 +20,10 @@ export function ConsequencePreviewPanel({
   drawerMounted,
   impact,
   diff,
+  switcher = null,
 }: {
+  /** In a governed region: the switch between this (machine boundary) and the governance plan. */
+  switcher?: ReactNode;
   /** The projection is the reviewer's own scope (true) or the machine proposal's (false). */
   taught: boolean;
   saveDisabled: boolean;
@@ -37,7 +40,7 @@ export function ConsequencePreviewPanel({
     <>
       <section data-testid="consequence-diff-panel" aria-label="Repair impact" className={cx(panelSurface, "!rounded-md !shadow-none relative z-20 grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)] gap-1 px-3 py-1.5")}>
         <header className="flex min-w-0 items-center justify-between gap-3">
-          <div className="flex min-w-0 items-baseline gap-2"><h2 className="m-0 shrink-0 text-[13px] font-semibold text-slate-900">Repair Impact</h2><span className="truncate text-[10px] text-slate-500">{taught ? "Your reviewed scope · nothing executed" : "If the machine proposal were approved · none authorized"}</span></div>
+          <div className="flex min-w-0 items-baseline gap-2">{switcher}<h2 className="m-0 shrink-0 text-[13px] font-semibold text-slate-900">Repair Impact</h2><span className="truncate text-[10px] text-slate-500">{taught ? "Your reviewed scope · nothing executed" : "If the machine proposal were approved · none authorized"}</span></div>
           <div className="flex shrink-0 items-center gap-2">
             <button type="button" aria-label="Save boundary version" disabled={saveDisabled} onClick={onSave} className="rounded border border-slate-300 px-2 py-0.5 text-[10px] font-semibold text-slate-700 disabled:opacity-40">{saving ? "Saving…" : "Save boundary"}</button>
             <button type="button" aria-expanded={expanded} aria-controls="consequence-drawer" onClick={onToggle} className="rounded border border-[#a6cce4] bg-[#edf6fc] px-2 py-0.5 text-[10px] font-semibold text-[#176ca6]">{expanded ? "Collapse" : "Inspect consequences"}</button>

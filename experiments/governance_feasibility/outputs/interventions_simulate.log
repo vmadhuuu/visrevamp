@@ -1,0 +1,183 @@
+aida_rf 11
+aida_rf 23
+aida_rf 37
+aida_rf 41
+aida_rf 53
+aida_rf 61
+aida_rf 67
+aida_rf 71
+aida_rf 79
+aida_rf 83
+aidaclean_rf 11
+aidaclean_rf 23
+aidaclean_rf 37
+aidaclean_rf 41
+aidaclean_rf 53
+aidaclean_rf 61
+aidaclean_rf 67
+aidaclean_rf 71
+aidaclean_rf 79
+aidaclean_rf 83
+cweb_rf 11
+cweb_rf 23
+cweb_rf 37
+cweb_rf 41
+cweb_rf 53
+cweb_rf 61
+cweb_rf 67
+cweb_rf 71
+cweb_rf 79
+cweb_rf 83
+wnedwiki_rf 11
+wnedwiki_rf 23
+wnedwiki_rf 37
+wnedwiki_rf 41
+wnedwiki_rf 53
+wnedwiki_rf 61
+wnedwiki_rf 67
+wnedwiki_rf 71
+wnedwiki_rf 79
+wnedwiki_rf 83
+{
+ "m25_drift": {
+  "gold_max_qid": 112072677,
+  "gold_qid_p99": 96754376,
+  "grasp_links_newer_than_every_gold_entity_overall": 459,
+  "nil_cells": 14820,
+  "nil_cells_grasp_links": 8160,
+  "of_which_above_gold_p99": 870,
+  "of_which_newer_than_every_gold_entity": 355
+ },
+ "nil_inventory": [
+  {
+   "rule": "named-like-mention",
+   "combined_with": "nothing (1 decision)",
+   "reach": 1774,
+   "scored_against": "AIDA",
+   "fixed": 350,
+   "damaged": 1287,
+   "net": -937
+  },
+  {
+   "rule": "named-like-mention",
+   "combined_with": "nothing (1 decision)",
+   "reach": 1774,
+   "scored_against": "CleanCoNLL",
+   "fixed": 288,
+   "damaged": 1350,
+   "net": -1062
+  },
+  {
+   "rule": "any entity outside the inventory",
+   "combined_with": "nothing (1 decision)",
+   "reach": 2096,
+   "scored_against": "AIDA",
+   "fixed": 487,
+   "damaged": 1446,
+   "net": -959
+  },
+  {
+   "rule": "any entity outside the inventory",
+   "combined_with": "nothing (1 decision)",
+   "reach": 2096,
+   "scored_against": "CleanCoNLL",
+   "fixed": 389,
+   "damaged": 1539,
+   "net": -1150
+  },
+  {
+   "rule": "named-like-mention",
+   "combined_with": "D1n @20",
+   "reach": 1774,
+   "scored_against": "AIDA",
+   "D1n_net_mean": 40.0,
+   "policy_increment_mean": -946.0
+  },
+  {
+   "rule": "named-like-mention",
+   "combined_with": "D1n @20",
+   "reach": 1774,
+   "scored_against": "CleanCoNLL",
+   "D1n_net_mean": 34.0,
+   "policy_increment_mean": -1066.0
+  },
+  {
+   "rule": "named-like-mention",
+   "combined_with": "D1n @50",
+   "reach": 1774,
+   "scored_against": "AIDA",
+   "D1n_net_mean": 85.0,
+   "policy_increment_mean": -957.0
+  },
+  {
+   "rule": "named-like-mention",
+   "combined_with": "D1n @50",
+   "reach": 1774,
+   "scored_against": "CleanCoNLL",
+   "D1n_net_mean": 76.0,
+   "policy_increment_mean": -1077.0
+  }
+ ],
+ "preview_breakeven": [
+  {
+   "D1n+context@50": 83.0,
+   "D1n+context_damage": 6.0,
+   "D1n+document@50": 86.0,
+   "D1n@50": 85.0,
+   "D1n_damage": 11.0,
+   "breakeven_cost_of_one_check_in_judgments": 0.14,
+   "dataset": "aida_rf",
+   "extra_actions": 71.0,
+   "lift_with_preview_net": 99.5,
+   "lift_without_preview_damage": 707.0,
+   "lift_without_preview_net": -502.0,
+   "marginal_net_per_judgment_20_to_50": 1.5,
+   "preview_increment": 14.5
+  },
+  {
+   "D1n+context@50": 74.0,
+   "D1n+context_damage": 2.0,
+   "D1n+document@50": 93.0,
+   "D1n@50": 80.0,
+   "D1n_damage": 2.0,
+   "breakeven_cost_of_one_check_in_judgments": 0.18,
+   "dataset": "aidaclean_rf",
+   "extra_actions": 81.7,
+   "lift_with_preview_net": 101.6,
+   "lift_without_preview_damage": 668.0,
+   "lift_without_preview_net": -503.0,
+   "marginal_net_per_judgment_20_to_50": 1.43,
+   "preview_increment": 21.6
+  },
+  {
+   "D1n+context@50": 241.0,
+   "D1n+context_damage": 0.0,
+   "D1n+document@50": 261.0,
+   "D1n@50": 241.0,
+   "D1n_damage": 0.0,
+   "breakeven_cost_of_one_check_in_judgments": 0.16,
+   "dataset": "cweb_rf",
+   "extra_actions": 62.0,
+   "lift_with_preview_net": 277.7,
+   "lift_without_preview_damage": 488.0,
+   "lift_without_preview_net": -144.0,
+   "marginal_net_per_judgment_20_to_50": 3.7,
+   "preview_increment": 36.7
+  },
+  {
+   "D1n+context@50": 44.0,
+   "D1n+context_damage": 8.0,
+   "D1n+document@50": 44.0,
+   "D1n@50": 44.0,
+   "D1n_damage": 8.0,
+   "breakeven_cost_of_one_check_in_judgments": 0.47,
+   "dataset": "wnedwiki_rf",
+   "extra_actions": 50.8,
+   "lift_with_preview_net": 64.9,
+   "lift_without_preview_damage": 171.0,
+   "lift_without_preview_net": -113.0,
+   "marginal_net_per_judgment_20_to_50": 0.87,
+   "preview_increment": 20.9
+  }
+ ]
+}

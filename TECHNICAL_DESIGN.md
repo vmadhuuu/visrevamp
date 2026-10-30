@@ -76,7 +76,7 @@ give "current" a different meaning.
 
 | kind | Required fields | Prescribes, per occurrence in scope |
 |---|---|---|
-| `select_reference` | `reference` | that reference's label, or *unresolved* if it has none |
+| `select_reference` | `reference` (a reference **or an AI prediction source**) | that source's label, or *unresolved* if it has none |
 | `nil_policy` | `keep_nil`, or `link_from_sources` + ordered `sources` | only for currently-NIL occurrences: keep NIL, or the first entity a listed reference/prediction gives (*unresolved* if none) |
 | `explicit_label` | `label` | that label; a `missing` label is *unresolved* (no entity to apply) |
 | `confirm_current` | none | the current label; this is a counterexample / stopping constraint |
@@ -90,7 +90,11 @@ give "current" a different meaning.
 ## Scope and constraints
 
 - **Scope kinds and precedence:** `annotation` (4) > `document` (3) > `subgroup` (2, all
-  conditions on context, title, surface or NER) = `similar` (2) > `corpus` (1).
+  conditions on context, title, surface, NER, or any occurrence feature via
+  `{field: "feature", key}`) = `similar` (2) > `corpus` (1).
+- **Context groups are data:** occurrences may carry any label-free `features` (for example a
+  newswire desk or a table layout). The UI offers each one with 2–12 values as a grouping, and a
+  feature condition scopes a decision to one group.
 - **Unauthorised propagation is invalid by construction** (schema errors, HTTP 422):
   - every scope except `annotation` is limited to one normalised `surface`, unless `cross_surface`
     is set;

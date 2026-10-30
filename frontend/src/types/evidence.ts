@@ -87,6 +87,8 @@ export type EvidenceQuestionResponse = {
   annotation_id: string;
   evidence_version: string;
   mode: "ai" | "abstained" | "unavailable";
+  /** policy: this source is never sent to a provider; not_configured: no provider set up; failed: retry may help. */
+  unavailable_reason?: "policy" | "not_configured" | "failed" | null;
   questions: EvidenceQuestion[];
   rejected: number;
   regenerated?: boolean;

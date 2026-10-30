@@ -51,6 +51,21 @@ def _entity(label: Label) -> dict[str, Any] | None:
             "kg_source": "Wikidata", "description": label.description}
 
 
+def _prediction_sources(case: Case) -> set[str]:
+    return {p.source for o in case.occurrences for p in o.predictions}
+
+
+def working_source(case: Case) -> str:
+    """`prediction:<source>` when the label under repair is an AI run's output, else `reference:<name>`."""
+    kind = "prediction" if case.working_reference in _prediction_sources(case) else "reference"
+    return f"{kind}:{case.working_reference}"
+
+
+def working_label(case: Case) -> str:
+    working = case.working_reference
+    return f"Working (AI: {working})" if working_source(case).startswith("prediction:") else f"Working ({working.upper()})"
+
+
 def _candidates(case: Case, occurrence: Occurrence) -> list[dict[str, Any]]:
     """Every entity a reference or a prediction gives, once, with the sources that give it."""
     found: dict[str, dict[str, Any]] = {}
@@ -63,7 +78,7 @@ def _candidates(case: Case, occurrence: Occurrence) -> list[dict[str, Any]]:
             "sources": [], "source_kinds": {}, "prediction_scores": {}}})
         if source not in item["evidence"]["sources"]:
             item["evidence"]["sources"].append(source)
-            item["evidence"]["source_kinds"][source] = "reference" if source in case.references else "prediction"
+            item["evidence"]["source_kinds"][source] = "prediction" if source in _prediction_sources(case) else "reference"
         if score is not None:  # model scores as recorded; not calibrated probabilities
             item["evidence"]["prediction_scores"][source] = score
 
@@ -87,7 +102,6 @@ def annotation_cases(case: Case) -> list[AnnotationCase]:
         by_document.setdefault(occurrence.document_id, []).append(occurrence)
     for items in by_document.values():  # reading order: the mention's position in its document
         items.sort(key=lambda o: (int(o.id.rsplit(":", 1)[-1]) if o.id.rsplit(":", 1)[-1].isdigit() else 0, o.id))
-    working = case.working_reference
     out = []
     for occurrence in case.occurrences:
         siblings = by_document[occurrence.document_id]
@@ -116,8 +130,8 @@ def annotation_cases(case: Case) -> list[AnnotationCase]:
                 "task": "entity linking in text",
                 "reference_plan_case": case.id,
                 "occurrence_id": occurrence.id,
-                "working_annotation_source": f"reference:{working}",
-                "working_annotation_label": f"Working ({working.upper()})",
+                "working_annotation_source": working_source(case),
+                "working_annotation_label": working_label(case),
                 "split": occurrence.features.get("split", ""),
             },
         ))
@@ -156,7 +170,7 @@ def ensure_region(db: Session, case: Case) -> RiskRegion:
                 related_region_ids=[],
                 metadata={"reference_plan_case": case.id, "case_digest": case_digest(case),
                           "working_reference": case.working_reference,
-                          "working_annotation_source": f"reference:{case.working_reference}",
+                          "working_annotation_source": working_source(case),
                           "primary_case_id": first_disputed})
         except (BoundaryConflictError, IntegrityError):  # a concurrent request created it first
             db.rollback()

@@ -9,7 +9,8 @@ Vocabulary
   (The table workspace calls the label under repair `current_predicted_entity` because there it
   comes from an AI annotation run; see TECHNICAL_DESIGN.md, "What current means".)
 - Decision: a human authority decision with an explicit scope. Kinds:
-  select_reference (adopt one reference's labels), nil_policy (how link-vs-NIL disputes are
+  select_reference (adopt one source's labels: a reference, or an AI prediction source when a
+  dataset has no second reference), nil_policy (how link-vs-NIL disputes are
   settled), explicit_label (a specific target, which may be a missing KB target), confirm_current
   (a counterexample: the working label is right here), defer (decide later), forbid_label (a
   standing constraint: a label may not be assigned in this scope, e.g. an incompatible context).
@@ -109,9 +110,19 @@ class Case(Strict):
 
 
 class Condition(Strict):
-    field: Literal["context", "document_title", "surface", "ner"]
+    """One test on an occurrence. `feature` reads `Occurrence.features[key]`, so any label-free
+    grouping a dataset provides (a desk, a table layout, a section) can bound a scope."""
+
+    field: Literal["context", "document_title", "surface", "ner", "feature"]
+    key: str | None = Field(default=None, max_length=NAME)
     op: Literal["contains", "not_contains", "equals"]
     value: str = Field(min_length=1, max_length=NAME)
+
+    @model_validator(mode="after")
+    def _shape(self) -> Condition:
+        if (self.field == "feature") != bool(self.key):
+            raise ValueError("a feature condition needs the feature key, and only a feature condition takes one")
+        return self
 
 
 class Scope(Strict):

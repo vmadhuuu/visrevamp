@@ -19,16 +19,17 @@ describe("View 3 workflows", () => {
     expect(screen.getByRole("button", { name: "Keep current" })).toBeEnabled();
   });
 
-  it("keeps entity correction as the default tab and reference authority as a separate one", async () => {
+  it("opens on the governed decision; entity correction stays a separate, unchanged tab", async () => {
     vi.spyOn(api, "evidenceQuestions").mockReturnValue(new Promise(() => undefined));
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     const item = { ...developmentRegion.cases[0], dataset_metadata: { occurrence_id: "aida:1008:0", working_annotation_label: "Working (AIDA)" } };
     renderGoverned(<EvidenceWorkbench item={item} {...props} />, "wall-street", "aida:1008:0");
-    expect(screen.getByRole("tab", { name: "Entity correction" })).toHaveAttribute("aria-selected", "true");
+    expect(screen.getByRole("tab", { name: "Governed decision" })).toHaveAttribute("aria-selected", "true");
+    await userEvent.click(screen.getByRole("tab", { name: "Entity correction" }));
     expect(screen.getByText("Working (AIDA)")).toBeInTheDocument();
     await userEvent.click(screen.getByRole("button", { name: "Keep current" }));
     expect(props.onCorrection).toHaveBeenCalledWith("keep", expect.anything(), "current");
-    await userEvent.click(screen.getByRole("tab", { name: "Reference authority" }));
+    await userEvent.click(screen.getByRole("tab", { name: "Governed decision" }));
     expect(await screen.findByTestId("authority-decision-panel")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Keep current" })).toBeNull();
   });

@@ -1,0 +1,29 @@
+{
+  "full_mentions": {
+    "dev": 71062,
+    "test": 70405,
+    "train": 211029
+  },
+  "full_spans_dropped_by_st21pv": {
+    "dev": 30177,
+    "test": 30248,
+    "train": 88787
+  },
+  "prior_linker": "normalised surface -> most frequent train st21pv CUI; unseen -> NIL",
+  "prior_linker_accuracy": {
+    "dev": 0.4729,
+    "test": 0.4787
+  },
+  "source_commit": "14578232bb6cdf290fea9dd7fee60a3e01ee6fd5",
+  "st21pv_mentions": {
+    "dev": 40884,
+    "test": 40157,
+    "train": 122241
+  },
+  "st21pv_spans_absent_from_full": 0,
+  "st21pv_spans_with_a_different_full_cui": {
+    "dev": 0,
+    "test": 1,
+    "train": 7
+  }
+}

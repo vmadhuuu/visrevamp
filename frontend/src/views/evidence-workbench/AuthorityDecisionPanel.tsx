@@ -1,25 +1,33 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useState } from "react";
 import {
+  ACTION_KINDS,
+  ACTIONS,
+  applyAction,
   buildDraft,
+  defaultAction,
   describeDecision,
   emptyForm,
   KIND_LABEL,
+  labelKey,
   labelOptions,
   labelText,
   MISSING,
   sourceNames,
+  type DecisionAction,
   type DecisionForm,
+  type GroupScope,
   type ScopeChoice,
 } from "../../governance/decisionForm";
 import { useGovernance } from "../../governance/context";
+import { candidateLabels, groupingByKey, groupOf, sourceRoles } from "../../governance/model";
 import { OUTCOME, OUTCOME_ORDER } from "../../governance/outcomeStatus";
 import { referencePlanApi } from "../../services/referencePlanApi";
 import type { DecisionKind, PlanCase, PlanOccurrence, ReferenceDecision, RepairPlan } from "../../types";
 import { cx, scrollThin } from "../../styles/boundaryUi";
 
 const KINDS: Array<{ id: string; kind: DecisionKind; missing?: boolean; label: string }> = [
-  { id: "select_reference", kind: "select_reference", label: KIND_LABEL.select_reference },
+  { id: "select_reference", kind: "select_reference", label: "Adopt a source" },
   { id: "nil_policy", kind: "nil_policy", label: KIND_LABEL.nil_policy },
   { id: "explicit_label", kind: "explicit_label", label: KIND_LABEL.explicit_label },
   { id: "missing", kind: "explicit_label", missing: true, label: "Missing target" },
@@ -48,38 +56,82 @@ function History({ decision }: { decision: ReferenceDecision }) {
   </ol>;
 }
 
+/**
+ * View 3's compact decision menu: always available for a governed region. It sets the action the
+ * decision form shows controls for; it decides nothing by itself.
+ */
+export function DecisionMenu({ onChoose }: { onChoose?: (action: DecisionAction) => void }) {
+  const governance = useGovernance();
+  if (!governance?.caseData) return null;
+  const occurrence = governance.caseData.occurrences.find((item) => item.id === governance.selectedOccurrenceId);
+  const active = governance.action ?? (occurrence ? defaultAction(governance.caseData, occurrence) : null);
+  return <div role="toolbar" aria-label="Decision" data-testid="decision-menu" className="flex flex-wrap gap-1 border-b border-slate-200 px-2 py-1">
+    {ACTIONS.map((item) => <button key={item.id} type="button" title={item.help} aria-pressed={active === item.id} data-testid={`decision-action-${item.id}`}
+      className={toggle(active === item.id)} onClick={() => { governance.setAction(item.id); onChoose?.(item.id); }}>{item.label}</button>)}
+  </div>;
+}
+
 function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence: PlanOccurrence }) {
   const governance = useGovernance()!;
-  const [form, setForm] = useState<DecisionForm>(() => emptyForm(caseData));
+  const action = governance.action ?? defaultAction(caseData, occurrence);
+  // Memoised: a fresh grouping each render would rebuild the draft and loop through setDraft.
+  const grouping = useMemo(() => groupingByKey(caseData, governance.groupingKey), [caseData, governance.groupingKey]);
+  const group: GroupScope | null = useMemo(() => {
+    const value = groupOf(grouping, occurrence);
+    return { feature: grouping.feature, value: value.value, label: `${grouping.label}: ${value.label}`, grouping: grouping.key };
+  }, [grouping, occurrence]);
+  const [form, setForm] = useState<DecisionForm>(() => applyAction(emptyForm(caseData), action, group));
+  const [formAction, setFormAction] = useState(action);
+  if (formAction !== action) { setFormAction(action); setForm((current) => applyAction(current, action, group)); }
   const update = (patch: Partial<DecisionForm>) => setForm((current) => ({ ...current, ...patch }));
-  const options = useMemo(() => labelOptions(caseData, occurrence), [caseData, occurrence]);
+  const candidates = useMemo(() => {
+    const own = new Set(labelOptions(caseData, occurrence).map((option) => option.key));
+    // AI candidates beyond the sources' own labels: the targets an ordinary correction can pick.
+    return candidateLabels(occurrence).filter((candidate) => !own.has(labelKey(candidate.label)))
+      .map((candidate) => ({ key: labelKey(candidate.label), label: candidate.label, sources: [`${candidate.source} candidate ${candidate.score.toFixed(2)}`] }));
+  }, [caseData, occurrence]);
+  const options = useMemo(() => [...labelOptions(caseData, occurrence), ...candidates], [caseData, occurrence, candidates]);
   const sources = useMemo(() => sourceNames(caseData), [caseData]);
-  const { draft, errors } = useMemo(() => buildDraft(form, caseData, occurrence), [form, caseData, occurrence]);
+  const roles = useMemo(() => new Map(sourceRoles(caseData).map((role) => [role.name, role])), [caseData]);
+  const { draft, errors } = useMemo(() => buildDraft(form, caseData, occurrence, "reviewer", group, candidates), [form, caseData, occurrence, group, candidates]);
   const { setDraft } = governance;
   useEffect(() => { setDraft(draft); }, [draft, setDraft]);
   useEffect(() => () => setDraft(null), [setDraft]);
+  const narrow = action === "correct" || action === "exception";
   const scopeChoices: Array<{ id: ScopeChoice; label: string }> = [
     { id: "annotation", label: "This mention" },
     { id: "document", label: "This document" },
+    ...(group.feature ? [{ id: "group" as const, label: `This ${group.label}` }] : []),
     { id: "context", label: "Context contains…" },
     { id: "similar", label: "Similar contexts" },
     { id: "corpus", label: `Every “${occurrence.surface}”` },
   ];
+  const reaching = (governance.savedPlan?.outcomes.find((outcome) => outcome.occurrence_id === occurrence.id));
+  const broader = [...new Set([...(reaching?.decided_by ?? []), ...(reaching?.blocked.map((block) => block.decision_id) ?? [])])]
+    .map((id) => governance.decisions.find((decision) => decision.id === id && decision.status === "active"))
+    .filter((decision): decision is ReferenceDecision => Boolean(decision) && decision!.scope.kind !== "annotation");
   const sameSurface = caseData.occurrences.filter((item) => item.surface.trim().toLowerCase() === occurrence.surface.trim().toLowerCase()
-    && (form.scope !== "document" || item.document_id === occurrence.document_id));
+    && (form.scope !== "document" || item.document_id === occurrence.document_id)
+    && (form.scope !== "group" || groupOf(grouping, item).value === group.value));
   const missing = form.kind === "explicit_label" && form.labelKey === MISSING;
   const kindId = missing ? "missing" : form.kind;
   const { delta, previewPending, previewError, plan, save } = governance;
   const conflicts = (plan?.outcomes ?? []).filter((outcome) => outcome.status === "conflicting");
   return <div data-testid="authority-decision-form">
-    <p className={sectionTitle}>Decision</p>
-    <div className="mt-0.5 flex flex-wrap gap-1" role="group" aria-label="Decision kind">
-      {KINDS.map((item) => <button key={item.id} type="button" aria-pressed={kindId === item.id} className={toggle(kindId === item.id)}
+    <p className={sectionTitle}>{ACTIONS.find((item) => item.id === action)?.label}</p>
+    <p className="m-0 text-[9.5px] text-slate-500">{ACTIONS.find((item) => item.id === action)?.help}</p>
+    {action === "exception" && <div data-testid="exception-context" className="mt-1 text-[10px] text-slate-600">
+      {broader.length
+        ? <>Exception to: {broader.map((decision) => <span key={decision.id} className="mr-1 inline-block rounded bg-slate-100 px-1">{decision.id} · {describeDecision(decision, caseData)}</span>)}</>
+        : <span className="text-slate-500">No broader saved decision reaches this mention; an exception matters once one does.</span>}
+    </div>}
+    <div className="mt-1 flex flex-wrap gap-1" role="group" aria-label="Decision kind">
+      {ACTION_KINDS[action].map((id) => KINDS.find((item) => item.id === id)!).map((item) => <button key={item.id} type="button" aria-pressed={kindId === item.id} className={toggle(kindId === item.id)}
         onClick={() => update({ kind: item.kind, labelKey: item.missing ? MISSING : form.labelKey === MISSING ? "" : form.labelKey })}>{item.label}</button>)}
     </div>
-    {form.kind === "select_reference" && <label className="mt-1 block text-[10px] text-slate-600">Reference that governs
-      <select aria-label="Reference that governs" className={field} value={form.reference} onChange={(event) => update({ reference: event.target.value })}>
-        {Object.entries(caseData.references).map(([name, description]) => <option key={name} value={name}>{name}{name === caseData.working_reference ? " (working)" : ""} — {description}</option>)}
+    {form.kind === "select_reference" && <label className="mt-1 block text-[10px] text-slate-600">Source that governs
+      <select aria-label="Source that governs" className={field} value={form.reference} onChange={(event) => update({ reference: event.target.value })}>
+        {sources.map((name) => { const role = roles.get(name); return <option key={name} value={name}>{name}{role?.kind === "working" ? " (working)" : role?.ai ? " (AI predictions)" : " (reference)"}{role?.description ? ` — ${role.description}` : ""}</option>; })}
       </select></label>}
     {form.kind === "nil_policy" && <div className="mt-1 text-[10px] text-slate-600">
       <div className="flex gap-1" role="radiogroup" aria-label="NIL policy">
@@ -98,23 +150,25 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
         {options.map((option) => <option key={option.key} value={option.key}>{labelText(option.label)}{option.sources.length ? ` · ${option.sources.join(", ")}` : ""}</option>)}
       </select></label>}
     {missing && <label className="mt-1 block text-[10px] text-slate-600">Target missing from the KB (no id is created)
-      <input aria-label="Describe the missing target" className={field} value={form.missingDescription} onChange={(event) => update({ missingDescription: event.target.value })} placeholder="e.g. the street in Lower Manhattan, as a place" /></label>}
+      <input aria-label="Describe the missing target" className={field} value={form.missingDescription} onChange={(event) => update({ missingDescription: event.target.value })} placeholder="describe the intended target, which the KB lacks" /></label>}
     {form.kind === "confirm_current" && <p className="m-0 mt-1 text-[10px] text-slate-500">The working annotation ({labelText(occurrence.references[caseData.working_reference])}) is right in this scope; it stops broader decisions (a counterexample).</p>}
 
     <p className={sectionTitle}>Scope</p>
+    {narrow && form.scope === "annotation" ? <p data-testid="scope-this-mention" className="m-0 text-[10px] text-slate-600">This mention only. <button type="button" className="text-[#155d8d] underline" onClick={() => governance.setAction("scope")}>Authorize a wider scope</button></p> : <>
     <div className="mt-0.5 flex flex-wrap gap-1" role="radiogroup" aria-label="Scope">
       {scopeChoices.map((choice) => <button key={choice.id} type="button" role="radio" aria-checked={form.scope === choice.id} className={toggle(form.scope === choice.id)} onClick={() => update({ scope: choice.id, exceptions: [] })}>{choice.label}</button>)}
     </div>
-    {form.scope === "context" && <input aria-label="Context text" className={cx(field, "mt-1")} value={form.contextText} onChange={(event) => update({ contextText: event.target.value })} placeholder="text that must appear around the mention, e.g. stock" />}
+    {form.scope === "context" && <input aria-label="Context text" className={cx(field, "mt-1")} value={form.contextText} onChange={(event) => update({ contextText: event.target.value })} placeholder="text that must appear around the mention" />}
     {form.scope === "corpus" && <textarea aria-label="Justification for applying to every mention" className={cx(field, "mt-1")} rows={2} value={form.justification} onChange={(event) => update({ justification: event.target.value })} placeholder={`Why one decision should govern every “${occurrence.surface}” mention`} />}
     {form.scope !== "annotation" && <div className="mt-1 flex flex-wrap items-center gap-1 text-[9.5px] text-slate-500" aria-label="Exceptions">
       <span>Except:</span>
       {sameSurface.map((item) => { const on = form.exceptions.includes(item.id); return <button key={item.id} type="button" aria-pressed={on} className={toggle(on)}
         onClick={() => update({ exceptions: on ? form.exceptions.filter((id) => id !== item.id) : [...form.exceptions, item.id] })}>{item.id.split(":").slice(1).join(":")}</button>; })}
     </div>}
+    </>}
 
     <p className={sectionTitle}>Rationale</p>
-    <textarea aria-label="Rationale" className={field} rows={2} value={form.rationale} onChange={(event) => update({ rationale: event.target.value })} placeholder="Why this authority or policy holds here" />
+    <textarea aria-label="Rationale" className={field} rows={2} value={form.rationale} onChange={(event) => update({ rationale: event.target.value })} placeholder={action === "exception" && broader.length ? `Why this mention is an exception to ${broader[0].id}` : "Why this decision holds here"} />
 
     {errors.length > 0 && <ul data-testid="decision-form-errors" className="m-0 mt-1 list-disc pl-4 text-[10px] text-[#6b5004]">{errors.map((error) => <li key={error}>{error}</li>)}</ul>}
 
@@ -162,7 +216,17 @@ export function AuthorityDecisionPanel() {
   if (error) return <p role="alert" className="p-3 text-[11px] text-red-700">Reference planner unavailable: {String(error)}</p>;
   if (!caseData) return <p className="p-3 text-[11px] text-slate-500">Loading reference planner…</p>;
   const occurrence = caseData.occurrences.find((item) => item.id === selectedOccurrenceId);
+  const active = decisions.filter((decision) => decision.status === "active").length;
+  const step = (testId: string, on: boolean, title: string, detail: string, muted = false) =>
+    <li data-testid={testId} data-active={on || undefined} className={cx("min-w-0 flex-1 rounded border px-1.5 py-0.5", muted ? "border-dashed border-slate-300 text-slate-400" : on ? "border-[#1f5fb0] bg-[#f0f7fc] text-slate-800" : "border-slate-200 text-slate-500")}>
+      <span className="block text-[9.5px] font-bold">{title}</span><span className="block truncate text-[9px]" title={detail}>{detail}</span>
+    </li>;
   return <div data-testid="authority-decision-panel" className={cx("h-full min-h-0 overflow-auto px-2.5 pb-2 pt-1", scrollThin)}>
+    <ol aria-label="Decision state" className="m-0 mb-1 flex list-none gap-1 p-0">
+      {step("decision-state-draft", Boolean(governance.draft), "1 · Draft", governance.draft ? "previewed below; not saved" : "none yet")}
+      {step("decision-state-saved", active > 0, `2 · Saved · ${active}`, "versioned; undo or retract any time")}
+      {step("decision-state-applied", false, "3 · Applied", "not available: saved decisions do not change annotations", true)}
+    </ol>
     {occurrence ? <DecisionForm key={occurrence.id} caseData={caseData} occurrence={occurrence} /> : <p className="text-[11px] text-slate-500">Select a mention.</p>}
     {notice && <p role="status" data-testid="governance-notice" className="m-0 mt-1.5 rounded bg-slate-100 px-1.5 py-0.5 text-[10px] text-slate-700">{notice} <button type="button" className="text-[#155d8d] underline" onClick={clearNotice}>dismiss</button></p>}
     <p className={sectionTitle}>Saved decisions · versioned</p>

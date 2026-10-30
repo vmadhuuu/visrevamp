@@ -103,3 +103,14 @@ def test_bridged_cases_never_reach_the_enquiry_lens_provider(client, monkeypatch
         "values": ["a", "Wall Street", "c"], "candidates": [{"id": "Q11690", "label": "Wall Street"},
                                                             {"id": "Q13677", "label": "New York Stock Exchange"}]})
     assert response.status_code == 200 and response.json()["mode"] == "unavailable"
+    assert response.json()["unavailable_reason"] == "policy"  # intentional: the UI shows a quiet note, not Retry
+
+
+def test_an_ai_run_as_the_working_annotation_is_labelled_as_a_prediction():
+    """A case with one AI source and no reference (Washington): the label under repair is ReFinED's."""
+    case = load_case("washington")
+    assert list(case.references) == ["refined"]
+    first = annotation_cases(case)[0]
+    assert first.dataset_metadata["working_annotation_source"] == "prediction:refined"
+    assert first.dataset_metadata["working_annotation_label"] == "Working (AI: refined)"
+    assert all(kind == "prediction" for c in first.candidate_entities for kind in c.evidence["source_kinds"].values())

@@ -2,7 +2,7 @@ import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { mockPlannerApi, plans, renderGoverned, savedDecision } from "../../test/referencePlanFixtures";
-import { AuthorityDecisionPanel } from "./AuthorityDecisionPanel";
+import { AuthorityDecisionPanel, DecisionMenu } from "./AuthorityDecisionPanel";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -31,8 +31,12 @@ describe("View 3 reference authority decisions", () => {
     const saved = savedDecision({ kind: "select_reference", reference: "cleanconll", rationale: "CleanCoNLL governs OSCE",
       scope: { kind: "corpus", surface: "OSCE", justification: "one organisation; one policy" } }, { id: "dec_saved" });
     const api = mockPlannerApi("osce", plans.osceSavedCleanconll, plans.osceNilPolicyConflictPreview, [saved]);
-    renderGoverned(<AuthorityDecisionPanel />, "osce", "aida:1034:0");
+    renderGoverned(<><DecisionMenu /><AuthorityDecisionPanel /></>, "osce", "aida:1034:0");
     const user = userEvent.setup();
+    // Both references agree here (only the AI disagrees), so the menu opens on Confirm / Correct;
+    // a NIL policy is a deliberate Policy / Authority choice.
+    expect(await screen.findByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
+    await user.click(screen.getByTestId("decision-action-policy"));
     await user.click(await screen.findByRole("button", { name: "NIL policy" }));
     await user.click(screen.getByRole("button", { name: "refined" }));
     await user.type(screen.getByLabelText("Rationale"), "link what ReFinED links");

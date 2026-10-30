@@ -1,3 +1,4 @@
+import { StepTag } from "../../components/StepTag";
 import { useState } from "react";
 import { Info } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
@@ -10,6 +11,8 @@ import "./EntityDiagnosisView.css";
 
 type LinkedEntity = RuntimeEntity | RuntimeCandidate | Entity;
 type Props = {
+  /** Inside a governed region's View 3 the panel already has a header; omit this one. */
+  headerless?: boolean;
   item: AnnotationCase | null;
   correction: BoundaryCorrection | null | undefined;
   readOnly: boolean;
@@ -26,7 +29,7 @@ type Props = {
 const keyOf = (entity: { uri?: string | null; entity_id?: string } | null | undefined) => entity?.uri || entity?.entity_id || "NIL";
 const labelOf = (entity: { label?: string | null; text?: string; uri?: string | null; entity_id?: string } | null | undefined) => entity?.label || entity?.text || keyOf(entity).match(/Q\d+$/)?.[0] || keyOf(entity);
 
-export function EntityDiagnosisView({ item, correction, readOnly, onCorrection, onSourceFocus, onEvidenceFocus, onHypothesis, highlightedCandidateIds = [], linkedCells, seedSupporting = false, seedNote = null }: Props) {
+export function EntityDiagnosisView({ headerless = false, item, correction, readOnly, onCorrection, onSourceFocus, onEvidenceFocus, onHypothesis, highlightedCandidateIds = [], linkedCells, seedSupporting = false, seedNote = null }: Props) {
   const [query, setQuery] = useState("");
   const [searchOpen, setSearchOpen] = useState(false);
   const [details, setDetails] = useState(false);
@@ -56,7 +59,7 @@ export function EntityDiagnosisView({ item, correction, readOnly, onCorrection, 
     if (source === "search") setSearchOpen(false);
   };
   return <section data-testid="entity-diagnosis" data-selected-case-id={item.annotation_id} className="flex h-full min-h-0 flex-col overflow-hidden bg-white">
-    <header className="flex items-center justify-between border-b border-slate-200 px-3 py-2"><h2 className="m-0 text-[13px] font-semibold text-slate-900"><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">3</span>Entity Diagnosis</h2></header>
+    {!headerless && <header className="flex items-center justify-between border-b border-slate-200 px-3 py-2"><h2 className="m-0 text-[13px] font-semibold text-slate-900"><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">3</span>Entity Diagnosis<StepTag>Decide</StepTag></h2></header>}
     <div className="min-h-0 flex-1 overflow-auto px-2.5 pb-2 pt-2">
       <EntityEvidenceCanvas key={item.annotation_id} item={item} inspectedId={alternative ? candidateKey({ entity_id: keyOf(alternative) }) : null} highlightedCandidateIds={highlightedCandidateIds} linkedCells={linkedCells}
         onInspect={candidate => { const listed = item.candidate_entities.find(source => keyOf(source) === keyOf(candidate)); inspect(listed ?? candidate, listed ? "candidate" : "search"); }}

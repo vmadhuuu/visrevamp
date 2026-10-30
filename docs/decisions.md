@@ -2663,3 +2663,71 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        and this slice must make no new LLM calls.
      - **Repair Impact follows the seed's own population.** It no longer follows the client's
        dataset selector. Regions opened by URL from another dataset used to return 404.
+
+223. **View 4 gets a Consequences mode for planner regions; the boundary field is unchanged.**
+     Assumptions that affect behaviour (design: docs/reference-planner/consequence-overlay.md):
+     - **Boundary stays the default.** The Boundary / Consequences switch appears only for bridged
+       planner regions; `?view4=consequences` opens in Consequences. Ordinary regions render
+       exactly as before, and the teaching and authorization panel stays in both modes.
+     - **Positions never depend on a decision.** Petals are source documents; the radius is
+       1 − token-Jaccard context similarity to the selected mention (the planner's `similar`
+       measure). No plan, reference label, prediction or evaluation outcome is a layout input, so
+       candidates A and B are drawn on identical positions. With short context windows most
+       mentions sit near the rim: the radius is weak information for these cases.
+     - **Encoding.** The core is the current working annotation; the ring is the planned outcome
+       (colour plus stroke pattern); chips show the target(s) the outcome points to, one per
+       competing target for a conflict; a dashed amber halo marks an A/B difference.
+     - **Read-only.** The overlay only calls POST /preview. A is the saved plan or a pinned draft;
+       B is the draft in View 3. One governance provider now spans Views 2–4, so all three share one
+       draft; it adds no DOM.
+     - **Not yet.** Multi-target (partitioned) decisions, apply, and HarmonyGNN-based positions for
+       planner regions.
+
+224. **The governance UI is dataset-agnostic; the planner cases are stress tests, not designs.**
+     Assumptions that affect behaviour:
+     - **General model** (`frontend/src/governance/model.ts`). One working annotation is
+       required. Competing references are optional. AI predictions may be the only other source,
+       or the working annotation itself (`working_annotation_source: prediction:<source>`).
+     - **Context groups come from data.** Petals and groups are the source document, or any
+       occurrence feature with 2–12 distinct values. The UI names no grouping; the AIDA fixtures
+       carry a label-free `desk` feature (a recurring headline prefix).
+     - **Planner contract extensions (backend):**
+       - a scope condition `field: "feature", key` bounds a decision to such a group;
+       - `select_reference` may name an AI prediction source, so a dataset without a second
+         reference can still choose an authority.
+     - **View 3 decision menu:** Confirm / Correct, Policy / Authority, Exception, Authorize scope,
+       Defer.
+       - It opens on Policy / Authority only when a competing *reference* disagrees with the
+         working annotation; otherwise on Confirm / Correct.
+       - Ordinary errors never force a policy decision. Choosing a policy where only AI sources
+         disagree is one deliberate click.
+     - **Exceptions** are mention-scoped decisions, which outrank broader ones by precedence. The
+       panel names the broader saved decisions they are exceptions to.
+     - **Mentions marked as exceptions in View 4** are those whose planned outcome differs from a
+       ≥60% majority of their group (groups of ≥3).
+     - **Stress cases** (dev-only fixtures): World Cup (granularity), England (multi-target),
+       Washington (one AI source, no reference), OSCE (NIL / reference disagreement). The suite
+       `governance/stressCases.test.tsx` runs the same interactions on each, and checks that none
+       of their names, surfaces, entities, sources or feature values appears in the governance UI
+       code.
+
+225. **Interface clarity pass: one review progression, one consequence at a time.**
+     Behaviour that changed:
+     - **Workflow guide** (governed regions): Discover → Inspect → Decide → Preview, with each
+       step's state and the next action in words.
+     - **View 2 reads text as text.** When a governed case's occurrences carry a context window, a
+       document reader replaces the synthetic Before / Mention / After table. Ordinary table regions
+       keep the table renderer.
+     - **View 3 opens on "Governed decision"** in governed regions. A decision-state strip says
+       Draft → Saved → Applied (*not available*: a saved decision never changes an annotation).
+     - **AI assistant disabled on purpose.** The evidence API now says why the AI is unavailable
+       (`unavailable_reason`: policy | not_configured | failed). The UI shows a quiet note for the
+       first two and keeps Retry only for real failures.
+     - **View 4 Consequences opens on the finest label-free grouping that fits** (2–8 petals), and
+       folds larger groupings into one "other" petal.
+       - A petal click inspects its mentions in View 2.
+       - The machine-boundary teaching panel is shown only in Boundary mode.
+       - Statuses and counts appear once, in the legend.
+     - **One consequence dock:** "Governance plan" and "Machine boundary" are never shown or counted
+       together. The dock follows the latest action. "Apply repairs" is visible but disabled.
+

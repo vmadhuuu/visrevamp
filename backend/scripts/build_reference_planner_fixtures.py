@@ -1,4 +1,10 @@
-"""Build the reference-planner example cases (OSCE, Wall Street) from recorded experiment data.
+"""Build the reference-planner example cases from recorded experiment data.
+
+The cases are development stress tests for a dataset-agnostic interface, not special cases of it:
+OSCE (NIL / reference disagreement), Wall Street (tutorial), World Cup (granularity ambiguity),
+England (multi-target interpretation) and Washington (ordinary corrections with ONE AI source and
+no reference: the working annotation is ReFinED's output and there is nothing to compare it with
+but its own candidates).
 
 Every value is copied from files produced by experiments/annotation_repair_feasibility; nothing is
 written by hand:
@@ -29,6 +35,10 @@ ROOT = Path(__file__).resolve().parents[2]
 EXP = ROOT / "experiments" / "annotation_repair_feasibility" / "data"
 OUT = ROOT / "backend" / "app" / "reference_planner" / "fixtures"
 CONTEXT_CHARS = 140
+AIDA_REFS = {
+    "aida": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)",
+    "cleanconll": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)",
+}
 CASES = {
     "osce": {
         "key": "osce",
@@ -42,11 +52,42 @@ CASES = {
         "description": "The two references assign Wall Street and the New York Stock Exchange "
         "differently across, and within, documents; ReFinED mostly predicts the street.",
     },
+    "world-cup": {
+        "key": "world cup",
+        "title": "World Cup: which competition, and which edition?",
+        "description": "Mentions of a World Cup across sports reports; sources differ on the competition "
+        "and on edition vs series.",
+    },
+    "england": {
+        "key": "england",
+        "title": "England: the country or a national team?",
+        "description": "England across cricket, soccer, golf and news reports; the same text names the "
+        "country or a sport's national team depending on context.",
+    },
+    "washington": {
+        "key": "washington",
+        "title": "Washington: AI links under review",
+        "description": "ReFinED's links for Washington, reviewed without any reference annotation; "
+        "corrections come from the linker's own candidates.",
+        "working": "refined",
+        "references": {"refined": "ReFinED (aida_model) links: the AI annotation under repair"},
+        "predictions": ["refined"],
+    },
 }
 LICENSE_NOTE = (
     "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; "
     "keep this repository private or strip the context fields before publishing."
 )
+
+
+def desk_classes(m: pd.DataFrame, min_docs: int = 5) -> pd.Series:
+    """Label-free context class per mention: the headline prefix before a dash ("SOCCER -",
+    "ALPINE SKIING-") when it recurs in at least `min_docs` documents; otherwise "NEWS". It reads
+    document titles only, never a label."""
+    prefix = m.doc_title.str.extract(r"^([A-Z][A-Z .'&/]{1,30}?)\s*-")[0].str.strip()
+    counts = prefix.groupby(m.doc_id).first().value_counts()
+    recurring = set(counts[counts >= min_docs].index)
+    return pd.Series(prefix.where(prefix.isin(recurring)).fillna("NEWS").to_numpy(), index=m.mention_id)
 
 
 def _digest(path: Path) -> str:
@@ -69,6 +110,7 @@ def main() -> None:
         "cleanconll": pd.read_parquet(files["cleanconll_gold"]).set_index("mention_id").gold,
     }
     refined = pd.read_parquet(files["refined"]).set_index("mention_id")
+    desks = desk_classes(m)
     titles = pd.read_parquet(files["types"]).set_index("qid").title.to_dict()
     # train + dev only: mentions of the test split never contribute evidence
     test_ids = set(m[m.split == "test"].mention_id)
@@ -86,7 +128,9 @@ def main() -> None:
         for r in rows.itertuples():
             rf = refined.loc[r.mention_id]
             top_k = [{"label": label(q), "score": round(float(s), 4)} for q, _t, s in json.loads(rf.top_k) if q]
-            refs = {name: label(g.get(r.mention_id)) for name, g in gold.items()}
+            working = spec.get("working", "aida")
+            refs = ({name: label(g.get(r.mention_id)) for name, g in gold.items()} if working == "aida"
+                    else {working: label(r.initial)})
             entities |= {lab["id"] for lab in refs.values() if lab["kind"] == "entity"}
             preds = [
                 {"source": "refined", "label": label(r.initial), "score": round(float(rf.score), 4),
@@ -96,6 +140,7 @@ def main() -> None:
                  "margin": round(float(prior.initial_margin.get(r.mention_id, 0.0)), 4), "candidates": [],
                  "provenance": {"model": "context-free prior linker (feasibility experiment)"}},
             ]
+            preds = [p for p in preds if p["source"] in spec.get("predictions", ["refined", "prior_linker"])]
             entities |= {p["label"]["id"] for p in preds if p["label"]["kind"] == "entity"}
             occurrences.append({
                 "id": r.mention_id,
@@ -103,12 +148,12 @@ def main() -> None:
                 "document_title": r.doc_title,
                 "surface": r.mention,
                 "context": {"left": r.left_context[-CONTEXT_CHARS:], "right": r.right_context[:CONTEXT_CHARS]},
-                "features": {"ner": r.type_tag, "split": r.split},
+                "features": {"ner": r.type_tag, "desk": desks[r.mention_id], "split": r.split},
                 "references": refs,
                 "predictions": preds,
             })
         usage = []
-        for name, g in gold.items():
+        for name, g in (gold.items() if spec.get("working", "aida") == "aida" else []):
             # CleanCoNLL re-annotated (and our copy aligns) only dev/test; its train labels are AIDA's.
             scope = "train+dev" if name == "aida" else "dev"
             allowed = g[g.index.isin(dev_ids) | (scope == "train+dev") & ~g.index.isin(test_ids | dev_ids)]
@@ -119,11 +164,8 @@ def main() -> None:
             "id": case_id,
             "title": spec["title"],
             "description": spec["description"],
-            "working_reference": "aida",
-            "references": {
-                "aida": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)",
-                "cleanconll": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)",
-            },
+            "working_reference": spec.get("working", "aida"),
+            "references": spec.get("references", AIDA_REFS),
             "occurrences": occurrences,
             "reference_usage": usage,
             "provenance": {

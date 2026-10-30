@@ -1,6 +1,7 @@
 /**
  * Reference-aware repair planner contracts (backend/app/reference_planner/schemas.py, API
- * /api/reference-plans). Not yet used by any view; see TECHNICAL_DESIGN.md → Integration plan.
+ * /api/reference-plans). The governance UI (src/governance) reads cases through these types and
+ * nothing dataset-specific: references are optional, AI predictions may be the only source.
  */
 
 /** An annotation target. `missing` describes a target the KB lacks; it never carries an id. */
@@ -55,7 +56,9 @@ export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "w
 };
 
 export type PlanCondition = {
-  field: "context" | "document_title" | "surface" | "ner";
+  /** `feature` reads `PlanOccurrence.features[key]`: any label-free grouping a dataset provides. */
+  field: "context" | "document_title" | "surface" | "ner" | "feature";
+  key?: string;
   op: "contains" | "not_contains" | "equals";
   value: string;
 };

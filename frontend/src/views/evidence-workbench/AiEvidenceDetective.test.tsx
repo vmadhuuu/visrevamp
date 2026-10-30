@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../../services/api";
@@ -248,6 +248,16 @@ describe("Categorical evidence matrix", () => {
     expect(await screen.findByRole("button", { name: "Retry" }, { timeout: 3000 })).toBeInTheDocument();
     expect(screen.getByRole("status")).toHaveTextContent("AI unavailable");
     expect(screen.getByLabelText("Evidence status")).toHaveTextContent("Recorded checks shown.");
+  });
+
+  it("shows an intentionally disabled AI as a quiet note, without Retry", async () => {
+    for (const reason of ["policy", "not_configured"] as const) {
+      renderLens({ mode: "unavailable", unavailable_reason: reason });
+      expect(await screen.findByTestId("ai-off-note", {}, { timeout: 3000 })).toHaveTextContent(reason === "policy" ? "not sent to a provider" : "not configured");
+      expect(screen.queryByRole("button", { name: "Retry" })).toBeNull();
+      expect(screen.getByLabelText("Evidence status")).toHaveTextContent("Recorded checks shown.");
+      cleanup();
+    }
   });
 
   it("reports the validated boundary hypothesis for View 4 without showing another panel", async () => {

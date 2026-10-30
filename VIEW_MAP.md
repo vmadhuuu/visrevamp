@@ -28,6 +28,11 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - `OpportunityOverview.tsx`: primary; the panel.
   - `OpportunityExplorer.tsx`: queue lists and task summary.
   - `MentionHexMap.tsx`: d3-hexbin map of mentions.
+  - `GovernanceOverview.tsx`: governed regions only (replaces the queue). It shows populations
+    ranked by disputed mentions × contexts, and the open population's recurring disagreement
+    patterns ("working X → a source proposes Y"). Badges flag *recurring*, *context-dependent* and
+    *unsupported reach* (mentions a blanket fix would change with no source proposing it).
+    Clicking a pattern highlights its mentions in Views 2 and 4.
 - **Inputs:**
   - opportunities (`api.realBoundaryOpportunities`), explored tasks (`api.reviewExploration`) and
     the semantic map (`api.globalSemanticMap`), all fetched by the page;
@@ -54,13 +59,15 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - Filter step and clear.
 - **Interactions:** click a related row; step through or clear a filter; columns light up when
   View 3 inspects evidence.
-- **Reference-planner cases (`?plan=osce`, `?plan=wall-street`):** `ReferenceEvidenceStrip.tsx`
-  sits above the table, read-only. It shows:
+- **Governed regions (`?plan=<case>`):** `ReferenceEvidenceStrip.tsx` sits above the table,
+  read-only. It shows:
   - the source sentence;
-  - each reference's and prediction's label, marked as agreeing or disagreeing with the working
-    annotation;
-  - every mention of the same text in the case, with its saved or previewed plan status.
-  It reads `useGovernance()` and renders nothing for ordinary regions.
+  - what every source says, labelled by role: the working annotation (marked when it is an AI
+    run), optional references, and AI predictions with scores, plus further AI candidates;
+  - the same text grouped by the shared context grouping (`Group by`): per group, the working
+    labels and how many each source disagrees with; per mention, its plan status.
+  It works with one AI source and no reference, reads `useGovernance()` and renders nothing for
+  ordinary regions.
 
 ## View 3 · Evidence & Decision Workbench (UI: "Entity Diagnosis")
 
@@ -92,12 +99,21 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - `onHypothesis`: feeds View 4's boundary clue.
 - **Interactions:** inspect candidates; search entities; ask and answer evidence questions;
   choose Keep / Replace / NIL.
-- **Reference-planner cases:** a second tab, **Reference authority** (`AuthorityDecisionPanel.tsx`),
-  is added; the default tab stays **Entity correction**, unchanged.
-  - **Decisions:** adopt a reference, NIL policy, explicit label, missing target, confirm the
-    working annotation, defer, or forbid a label.
-  - **Scope:** this mention, this document, context contains…, similar contexts, or every mention
-    of the text (which needs a justification). Exceptions and a rationale are given with it.
+- **Governed regions:** a compact **decision menu** above the tabs is always available:
+  - Confirm / Correct, Policy / Authority, Exception, Authorize scope, Defer;
+  - choosing an action opens the **Governed decision** tab (`AuthorityDecisionPanel.tsx`) with
+    only that action's controls.
+
+  The default tab stays **Entity correction**, unchanged.
+  - **Default action:** Policy / Authority only when a competing reference disagrees; otherwise
+    Confirm / Correct, so ordinary errors need no policy.
+  - **Decisions:** adopt a source (a reference or an AI source), NIL policy, explicit label (from
+    any source or AI candidate), missing target, confirm the working annotation, defer, or forbid
+    a label.
+  - **Scope:** this mention, this document, this context group (the shared grouping),
+    context contains…, similar contexts, or every mention of the text (which needs a
+    justification). Exceptions and a rationale are given with it. An exception names the
+    broader saved decisions it overrides.
   - **Preview:** never saved.
   - **Ledger:** save, undo and retract, each as a new version.
   - **Separation:** nothing in this tab edits the working boundary.
@@ -150,6 +166,21 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - scope to a clue.
 - **Algorithms (backend, not here):** context graph, HarmonyGNN embedding and connection gates
   (`backend/app/boundary_graph/`).
+- **Reference-planner cases: a Consequences mode** (`consequence/`, switch in the View 4 header;
+  Boundary is the default and is unchanged).
+  - **Field:** the same radial layout (`computeFieldLayout`), with petals = the shared context
+    grouping (`Petals` selector: document or any label-free feature) and the pole = the selected
+    mention. The radius is context distance; no plan or label is a layout input.
+  - **Glyphs:** the core is the current annotation, the ring the planned outcome, and chips the
+    target(s). A dashed halo marks an A/B difference; ◇ marks a mention whose outcome departs from
+    its petal's majority; a View 1 pattern dims the rest.
+  - **Petal bands:** two thin arcs per petal give the distribution of outcome statuses and of
+    resulting targets in that context group.
+  - **Candidates:** A is the saved plan or a pinned draft, B is View 3's draft. Both come from
+    POST /preview only.
+  - **Files:** `ConsequenceOverlay.tsx` (container), `ConsequenceField.tsx` (SVG),
+    `consequenceModel.ts` (contract, legend, A/B comparison), `consequenceLayout.ts` (stable
+    geometry). Design: `docs/reference-planner/consequence-overlay.md`.
 
 ## Consequence Preview Panel (UI: "Repair Impact")
 
@@ -170,6 +201,23 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - Selecting a row selects the occurrence.
 - **Interactions:** inspect segments; open or close the drawer (Escape closes); save. Undo,
   revert and history are in the app bar.
+
+## Workflow guide (governed regions)
+
+`frontend/src/governance/WorkflowGuide.tsx`, above the views: Discover → Inspect → Decide →
+Preview, each step's state, and the next action.
+
+## Planned consequences panel (governed regions)
+
+- **Purpose:** the planner's exact outcome counts (changed, retained, blocked, conflicting,
+  unresolved) for the draft's preview, or the saved plan when there is no draft. For each status
+  it lists the affected context groups and every mention with its reason and decisions.
+- **Files:**
+  - `frontend/src/views/consequence-preview/PlanConsequencePanel.tsx`;
+  - its dock `ConsequenceDock.tsx`: "Governance plan" or "Machine boundary" (Repair Impact), one at
+    a time and never mixed; it follows the latest action.
+- **"Apply repairs"** is shown disabled: saving a decision never changes an annotation.
+- **Never saves.** Save, undo and retract are View 3's ledger actions, each a new version.
 
 ## Which file to edit
 

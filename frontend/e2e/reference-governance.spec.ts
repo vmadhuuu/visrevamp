@@ -26,7 +26,7 @@ function trackWrites(page: Page) {
 
 async function openAuthorityTab(page: Page) {
   const workbench = page.getByTestId("entity-diagnosis-panel");
-  await workbench.getByRole("tab", { name: "Reference authority" }).click();
+  await workbench.getByRole("tab", { name: "Governed decision" }).click();
   return workbench.getByTestId("authority-decision-panel");
 }
 
@@ -40,8 +40,10 @@ test("Wall Street: identical text, different targets; preview, save, retract and
   await expect(strip.getByTestId("reference-label-aida")).toContainText("New York Stock Exchange (Q13677)");
   await expect(strip.getByTestId("reference-label-cleanconll")).toHaveAttribute("data-disagrees", "true");
   await expect(strip.locator("[data-testid^='reference-occurrence-']")).toHaveCount(10);
-  // The table context (existing View 2) is still shown below.
-  await expect(page.getByTestId("selected-source-cell")).toContainText("Wall Street");
+  // Text sources are read as text: a document reader, not a synthetic table.
+  await expect(page.getByTestId("source-diagnosis")).toHaveAttribute("data-source-kind", "text");
+  await expect(page.getByTestId("document-reader")).toContainText("Wall Street");
+  await expect(page.getByTestId("selected-source-cell")).toHaveCount(0);
 
   // View 3: adopt CleanCoNLL for every "Wall Street" mention. The corpus scope needs a justification.
   const panel = await openAuthorityTab(page);
@@ -111,6 +113,7 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
 
   const panel = await openAuthorityTab(page);
   await expect(panel.getByTestId("saved-counts-changed")).toHaveAttribute("data-count", "8");
+  await page.getByTestId("decision-action-policy").click();
   await panel.getByRole("button", { name: "NIL policy" }).click();
   await panel.getByRole("button", { name: "refined" }).click();
   await panel.getByLabel("Rationale").fill("link what ReFinED links");
@@ -147,4 +150,128 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
   await expect(page.getByTestId("impact-bar")).toBeVisible();
   expect(writes).toEqual([]);
   expect((await decisions(request, "osce")).length).toBe(Math.max(before.length, 1));
+});
+
+test("View 4 consequence overlay: conflicts on stable positions, A/B comparison, preview only (OSCE)", async ({ page, request }) => {
+  const before = await decisions(request, "osce");
+  if (!before.some((item) => item.reference === "cleanconll" && item.status === "active")) {
+    const created = await request.post("/api/reference-plans/cases/osce/decisions", { data: {
+      kind: "select_reference", reference: "cleanconll", rationale: "CleanCoNLL governs OSCE",
+      scope: { kind: "corpus", surface: "OSCE", justification: "one organisation; one policy" } } });
+    expect(created.status()).toBe(201);
+  }
+  const count = (await decisions(request, "osce")).length;
+  const writes = trackWrites(page);
+  await page.goto("/?plan=osce");
+  const view4 = page.getByTestId("repair-scope-region");
+  // Boundary mode stays the default; Consequences is a separate mode.
+  await expect(view4).toHaveAttribute("data-view4-mode", "boundary");
+  await view4.getByTestId("view4-mode-consequences").click();
+  const overlay = view4.getByTestId("consequence-overlay");
+  await expect(overlay.locator("[data-testid^='overlay-case-']")).toHaveCount(11);
+  await expect(overlay.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", "8");
+
+  // Draft a NIL policy in View 3; View 4 shows its conflicts with the saved authority as candidate B.
+  const panel = await openAuthorityTab(page);
+  await page.getByTestId("decision-action-policy").click();
+  await panel.getByRole("button", { name: "NIL policy" }).click();
+  await panel.getByRole("button", { name: "refined" }).click();
+  await panel.getByLabel("Rationale").fill("link what ReFinED links");
+  await panel.getByRole("radio", { name: "Every “OSCE”" }).click();
+  await panel.getByLabel("Justification for applying to every mention").fill("one organisation; one policy");
+  await expect(overlay.getByTestId("overlay-count-conflicting")).toHaveAttribute("data-count", "3");
+  const conflicts = overlay.locator("[data-testid^='overlay-case-'][data-status='conflicting']");
+  await expect(conflicts).toHaveCount(3);
+  await expect(overlay.getByTestId("overlay-diffs")).toContainText("3 occurrences differ between A and B");
+  await page.screenshot({ path: "test-results/consequence-overlay-osce.png" });
+
+  // Switching candidates repaints outcomes only: every occurrence keeps its position.
+  const positions = async () => overlay.locator("[data-testid^='overlay-case-']").evaluateAll((nodes) => nodes.map((node) => `${node.getAttribute("data-case-id")}@${node.getAttribute("transform")}`).sort());
+  const onB = await positions();
+  await overlay.getByTestId("overlay-show-A").click();
+  await expect(overlay.locator("[data-testid^='overlay-case-'][data-status='conflicting']")).toHaveCount(0);
+  expect(await positions()).toEqual(onB);
+
+  // Inspection names the competing decisions.
+  await overlay.getByTestId("overlay-show-B").click();
+  await conflicts.first().hover();
+  await expect(overlay.getByTestId("overlay-card")).toContainText("Conflict:");
+
+  // Nothing was written, and the boundary field is back on switching mode.
+  expect(writes).toEqual([]);
+  expect((await decisions(request, "osce")).length).toBe(count);
+  await view4.getByTestId("view4-mode-boundary").click();
+  await expect(view4).toHaveAttribute("data-view4-mode", "boundary");
+});
+
+test("Same interface, another problem (England): pattern → context → correct → authorize a context-group scope → consequences → save → undo", async ({ page, request }) => {
+  const before = (await decisions(request, "england")).length;
+  const writes = trackWrites(page);
+  await page.goto("/?plan=england&view4=consequences");
+
+  // View 1: populations and the open population's disagreement patterns; a pattern lights its mentions in View 2.
+  const overview = page.getByTestId("governance-overview");
+  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(5);
+  const patterns = overview.getByTestId("disagreement-pattern");
+  await expect(patterns.first()).toBeVisible();
+  const mentions = Number(await patterns.first().getAttribute("data-mentions"));
+  await patterns.first().getByRole("button").click();
+  const strip = page.getByTestId("reference-evidence");
+  await expect(strip.locator("[data-testid^='reference-occurrence-'][data-highlighted]")).toHaveCount(mentions);
+
+  // View 2: group the same text by a label-free feature the data carry; View 4 follows (shared grouping).
+  await strip.getByTestId("grouping-select").selectOption("feature:desk");
+  const view4 = page.getByTestId("repair-scope-region");
+  const groups = await strip.locator("[data-testid^='context-group-']:not([data-testid*='differs'])").count();
+  await expect(view4.locator("[data-testid^='overlay-petal-']")).toHaveCount(groups);
+
+  // View 3: an ordinary correction on this mention, then authorize it for the mention's context group.
+  await page.getByTestId("decision-action-correct").click();
+  const panel = page.getByTestId("authority-decision-panel");
+  await panel.getByRole("button", { name: "Explicit label" }).click();
+  const labels = panel.getByRole("combobox", { name: "Label" });
+  const values = await labels.locator("option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter(Boolean));
+  await labels.selectOption(values[1] ?? values[0]);
+  await panel.getByLabel("Rationale").fill("this context names a team");
+  await page.getByTestId("decision-action-scope").click();
+  await panel.getByRole("radio", { name: /^This Desk:/ }).click();
+  await expect(panel.getByTestId("preview-counts")).toBeVisible();
+
+  // Consequences: the panel and View 4 show the same preview; nothing is written yet.
+  const impact = page.getByTestId("plan-impact");
+  await expect(impact).toHaveAttribute("data-state", "preview");
+  const changed = await impact.getByTestId("plan-impact-count-changed").getAttribute("data-count");
+  await expect(view4.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", changed!);
+  await page.screenshot({ path: "test-results/governance-england-preview.png" });
+  expect(writes).toEqual([]);
+
+  // Save is a versioned ledger write; the panel now shows the saved plan; undo needs a later version.
+  await panel.getByTestId("save-reference-decision").click();
+  await expect(impact).toHaveAttribute("data-state", "saved");
+  await expect(impact.getByTestId("plan-impact-count-changed")).toHaveAttribute("data-count", changed!);
+  const saved = panel.locator("[data-testid^='saved-decision-']").last();
+  await expect(saved).toHaveAttribute("data-version", "1");
+  await saved.getByRole("button", { name: /^Retract/ }).click();
+  await expect(impact.getByTestId("plan-impact-count-changed")).toHaveAttribute("data-count", "0");
+  await saved.getByRole("button", { name: /^Undo/ }).click();
+  await expect(saved).toHaveAttribute("data-version", "3");
+  await expect(impact.getByTestId("plan-impact-count-changed")).toHaveAttribute("data-count", changed!);
+  expect((await decisions(request, "england")).length).toBe(before + 1);
+  expect(writes.every((write) => write.includes("/api/reference-plans/"))).toBe(true);
+  await page.screenshot({ path: "test-results/governance-england-saved.png" });
+});
+
+test("Dataset menu: table datasets and text populations, in every workspace", async ({ page }) => {
+  // The menu is there from the first screen (even while a large dataset loads) and offers the text populations.
+  await page.goto("/");
+  const selector = page.getByTestId("dataset-selector");
+  await expect(selector).toBeVisible();
+  await selector.click();
+  await page.getByTestId("dataset-option-governed").click();
+  await expect(page.getByTestId("workflow-guide")).toBeVisible();
+  // Inside a text population the menu is still there, with that entry selected and the table datasets listed.
+  await page.getByTestId("dataset-selector").click();
+  await expect(page.getByTestId("dataset-option-governed")).toHaveAttribute("aria-selected", "true");
+  await expect(page.getByRole("option")).toHaveCount(4);
+  await page.keyboard.press("Escape");
 });

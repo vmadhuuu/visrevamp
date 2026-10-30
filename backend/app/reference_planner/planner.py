@@ -84,6 +84,7 @@ def _holds(condition: Condition, occurrence: Occurrence) -> bool:
         "document_title": occurrence.document_title,
         "surface": occurrence.surface,
         "ner": occurrence.features.get("ner", ""),
+        "feature": occurrence.features.get(condition.key or "", ""),
     }[condition.field].casefold()
     target = condition.value.casefold()
     if condition.op == "equals":
@@ -142,7 +143,7 @@ def _prescribe(decision: Decision, occurrence: Occurrence, current: Label) -> _P
         return _Prescription(decision, level, label, reason, unresolved)
 
     if decision.kind == "select_reference":
-        label = occurrence.references.get(decision.reference or "")
+        label = _source_label(occurrence, decision.reference or "")
         if label is None:
             return make(None, f"{decision.reference} has no annotation here", True)
         return make(label, f"authority: {decision.reference}")
@@ -184,8 +185,8 @@ def validate_decisions(case: Case, decisions: list[Decision]) -> None:
             raise PlanningError(f"decision {d.id} refers to unknown occurrences {sorted(unknown)}")
         if set(scope.document_ids) - documents:
             raise PlanningError(f"decision {d.id} refers to unknown documents {sorted(set(scope.document_ids) - documents)}")
-        if d.kind == "select_reference" and d.reference not in case.references:
-            raise PlanningError(f"decision {d.id} selects unknown reference {d.reference!r}")
+        if d.kind == "select_reference" and d.reference not in sources:
+            raise PlanningError(f"decision {d.id} selects unknown source {d.reference!r}")
         if set(d.sources) - sources:
             raise PlanningError(f"decision {d.id} names unknown sources {sorted(set(d.sources) - sources)}")
         if scope.kind != "annotation" and not scope.cross_surface:

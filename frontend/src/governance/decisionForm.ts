@@ -13,7 +13,30 @@ import type {
   ReferenceDecision,
 } from "../types";
 
-export type ScopeChoice = "annotation" | "document" | "context" | "similar" | "corpus";
+export type ScopeChoice = "annotation" | "document" | "group" | "context" | "similar" | "corpus";
+
+/** The reviewer's intent, chosen in View 3's decision menu; it decides which controls are shown. */
+export type DecisionAction = "correct" | "policy" | "exception" | "scope" | "defer";
+
+export const ACTIONS: Array<{ id: DecisionAction; label: string; help: string }> = [
+  { id: "correct", label: "Confirm / Correct", help: "This annotation is right, or should be another target (an ordinary correction; no policy needed)." },
+  { id: "policy", label: "Policy / Authority", help: "Which source, NIL policy or forbidden label governs this text." },
+  { id: "exception", label: "Exception", help: "This mention is an exception to a broader decision." },
+  { id: "scope", label: "Authorize scope", help: "How far the current decision may apply: this mention, a context group, similar contexts, every mention." },
+  { id: "defer", label: "Defer", help: "Decide later; nothing changes and the mentions stay unresolved." },
+];
+
+/** Decision kinds offered under each action ("missing" is an explicit label without a KB id). */
+export const ACTION_KINDS: Record<DecisionAction, string[]> = {
+  correct: ["confirm_current", "explicit_label", "missing"],
+  policy: ["select_reference", "nil_policy", "forbid_label"],
+  exception: ["confirm_current", "explicit_label"],
+  scope: ["select_reference", "nil_policy", "explicit_label", "missing", "confirm_current", "defer", "forbid_label"],
+  defer: ["defer"],
+};
+
+/** A context group the selected mention belongs to, for a "this context group" scope. */
+export type GroupScope = { feature: string | null; value: string; label: string; grouping: string };
 
 export type DecisionForm = {
   kind: DecisionKind;
@@ -45,7 +68,7 @@ export const MISSING = "missing";
 
 export const emptyForm = (caseData?: PlanCase): DecisionForm => ({
   kind: "select_reference",
-  reference: Object.keys(caseData?.references ?? {}).find((name) => name !== caseData?.working_reference) ?? "",
+  reference: (caseData ? sourceNames(caseData) : []).find((name) => name !== caseData?.working_reference) ?? "",
   nilPolicy: "link_from_sources",
   sources: [],
   labelKey: "",
@@ -97,10 +120,13 @@ export function sourceNames(caseData: PlanCase) {
   return [...Object.keys(caseData.references), ...[...predictions].filter((name) => !(name in caseData.references))];
 }
 
-export function scopeOf(form: DecisionForm, occurrence: PlanOccurrence): PlanScope {
+export function scopeOf(form: DecisionForm, occurrence: PlanOccurrence, group?: GroupScope | null): PlanScope {
   const surface = occurrence.surface;
   switch (form.scope) {
     case "annotation": return { kind: "annotation", occurrence_ids: [occurrence.id] };
+    case "group":
+      if (group?.feature) return { kind: "subgroup", surface, conditions: [{ field: "feature", key: group.feature, op: "equals", value: group.value }] };
+      return { kind: "document", document_ids: [occurrence.document_id], surface };
     case "document": return { kind: "document", document_ids: [occurrence.document_id], surface };
     case "context": return { kind: "subgroup", surface, conditions: [{ field: "context", op: "contains", value: form.contextText.trim() }] };
     case "similar": return { kind: "similar", surface, positive_ids: [occurrence.id] };
@@ -116,7 +142,7 @@ export function scopeText(scope: PlanScope, caseData?: PlanCase) {
       const titles = (scope.document_ids ?? []).map((id) => caseData?.occurrences.find((o) => o.document_id === id)?.document_title || id);
       return `${surface} in ${titles.join(", ")}`;
     }
-    case "subgroup": return `${surface} where ${(scope.conditions ?? []).map((c) => `${c.field} ${c.op.replace("_", " ")} “${c.value}”`).join(" and ")}`;
+    case "subgroup": return `${surface} where ${(scope.conditions ?? []).map((c) => `${c.field === "feature" ? c.key : c.field} ${c.op.replace("_", " ")} “${c.value}”`).join(" and ")}`;
     case "similar": return `${surface} in contexts similar to ${(scope.positive_ids ?? []).join(", ")}`;
     case "corpus": return `every ${surface} mention`;
   }
@@ -143,18 +169,21 @@ export function buildDraft(
   caseData: PlanCase,
   occurrence: PlanOccurrence,
   actor = "reviewer",
+  group: GroupScope | null = null,
+  /** Further valid targets, e.g. an AI linker's candidates for this mention. */
+  extraOptions: LabelOption[] = [],
 ): { draft: DecisionDraft | null; errors: string[] } {
   const errors: string[] = [];
-  const options = labelOptions(caseData, occurrence);
+  const options = [...labelOptions(caseData, occurrence), ...extraOptions];
   const draft: DecisionDraft = {
     kind: form.kind,
-    scope: scopeOf(form, occurrence),
+    scope: scopeOf(form, occurrence, group),
     rationale: form.rationale.trim(),
     actor,
     exclude_ids: form.scope === "annotation" ? [] : form.exceptions,
   };
   if (form.kind === "select_reference") {
-    if (!form.reference) errors.push("Choose the reference that governs.");
+    if (!form.reference) errors.push("Choose the source that governs.");
     draft.reference = form.reference;
   }
   if (form.kind === "nil_policy") {
@@ -178,6 +207,32 @@ export function buildDraft(
   if (form.scope === "corpus" && !form.justification.trim())
     errors.push(`Applying to every “${occurrence.surface}” mention needs a written justification.`);
   if (form.scope === "context" && !form.contextText.trim()) errors.push("Give the context text that selects the mentions.");
+  if (form.scope === "group" && !group) errors.push("This mention has no context group under the current grouping.");
   if (!draft.rationale) errors.push("Give a rationale.");
   return { draft: errors.length ? null : draft, errors };
+}
+
+/**
+ * The action a reviewer most likely needs for this mention, from its evidence only: a competing
+ * *reference* disagreeing with the working annotation is an authority question; anything else
+ * (AI disagreement, or none) starts as an ordinary confirm / correct, so ordinary errors never
+ * force a policy decision.
+ */
+export function defaultAction(caseData: PlanCase, occurrence: PlanOccurrence): DecisionAction {
+  const current = labelKey(occurrence.references[caseData.working_reference]);
+  const contested = Object.entries(occurrence.references).some(([name, label]) => name !== caseData.working_reference && labelKey(label) !== current);
+  return contested ? "policy" : "correct";
+}
+
+/** The form after choosing an action: the action's first kind, and a scope that suits it. */
+export function applyAction(form: DecisionForm, action: DecisionAction, group: GroupScope | null): DecisionForm {
+  const kindId = form.kind === "explicit_label" && form.labelKey === MISSING ? "missing" : form.kind;
+  const keepKind = ACTION_KINDS[action].includes(kindId);
+  const first = ACTION_KINDS[action][0];
+  const kind = (keepKind ? form.kind : first === "missing" ? "explicit_label" : first) as DecisionKind;
+  const next: DecisionForm = { ...form, kind, labelKey: keepKind ? form.labelKey : action === "correct" ? "" : form.labelKey === MISSING ? "" : form.labelKey };
+  if (action === "correct" && !keepKind) next.kind = "explicit_label";
+  if (action === "correct" || action === "exception") return { ...next, scope: "annotation", exceptions: [] };
+  if (action === "scope" && next.scope === "annotation") return { ...next, scope: group ? "group" : "document" };
+  return next;
 }

@@ -22,8 +22,8 @@ describe("View 2 reference evidence (Wall Street)", () => {
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     const onSelect = vi.fn();
     renderGoverned(<ReferenceEvidenceStrip />, "wall-street", "aida:1008:0", onSelect);
-    const table = await screen.findByRole("table", { name: "The same text in this case" });
-    const rows = within(table).getAllByRole("row").slice(1) as HTMLTableRowElement[];
+    const table = await screen.findByRole("table", { name: "The same text, grouped by context" });
+    const rows = within(table).getAllByTestId(/^reference-occurrence-/) as HTMLTableRowElement[];
     expect(rows).toHaveLength(10);
     const cleanTargets = new Set(rows.map((row) => row.cells[2].textContent));
     expect(cleanTargets).toEqual(new Set(["Wall Street (Q11690)", "New York Stock Exchange (Q13677)"]));

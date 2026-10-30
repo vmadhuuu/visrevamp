@@ -374,6 +374,9 @@ class EvidenceQuestionResponse(BaseModel):
     # ai: validated questions; abstained: the model (or the validator) found nothing useful;
     # unavailable: no model configured or the call failed. There is no rule-based substitute.
     mode: Literal["ai", "abstained", "unavailable"]
+    # Why the AI is unavailable: policy (this source is never sent to a provider), not_configured
+    # (no provider is set up), failed (the call failed; a retry may help). None unless unavailable.
+    unavailable_reason: Literal["policy", "not_configured", "failed"] | None = None
     questions: list[EvidenceQuestion]
     rejected: int = 0
     regenerated: bool = False
@@ -841,9 +844,9 @@ def evidence_questions(request: EvidenceQuestionRequest) -> EvidenceQuestionResp
     result = EvidenceQuestionResponse(annotation_id=request.annotation_id, evidence_version=version, mode="abstained", questions=[])
     # Reference-planner cases hold licensed Reuters text and must stay deterministic: never sent out.
     if request.table_id.startswith("reference-plan:"):
-        return result.model_copy(update={"mode": "unavailable"})
+        return result.model_copy(update={"mode": "unavailable", "unavailable_reason": "policy"})
     if not (settings.enable_evidence_detective and settings.openai_api_key):
-        return result.model_copy(update={"mode": "unavailable"}) if len({candidate.id for candidate in request.candidates}) >= 2 else result
+        return result.model_copy(update={"mode": "unavailable", "unavailable_reason": "not_configured"}) if len({candidate.id for candidate in request.candidates}) >= 2 else result
     key = f"detective-hv17:{request.annotation_id}:{version}:{settings.evidence_detective_model}"
     with _cache_lock:
         cached = _cache.get(key)
@@ -925,7 +928,7 @@ def _investigate(request: EvidenceQuestionRequest, key: str, result: EvidenceQue
     except Exception as exc:
         # Not cached, so a transient provider error can be retried.
         _logger.warning("Enquiry Lens model unavailable (%s)", type(exc).__name__, exc_info=True)
-        return result.model_copy(update={"mode": "unavailable"})
+        return result.model_copy(update={"mode": "unavailable", "unavailable_reason": "failed"})
     if reasons:
         _logger.info("Enquiry Lens rejected drafts: %s", reasons)
     shown = {candidate_id for question in questions for candidate_id in [*question.candidate_ids, *question.remaining_candidate_ids,

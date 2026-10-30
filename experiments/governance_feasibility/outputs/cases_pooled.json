@@ -1,0 +1,4126 @@
+{
+  "aida": {
+    "median_eta2_doc": 0.59,
+    "mentions": 11523,
+    "populations_n>=10_petals>=3": 37,
+    "sources": [
+      "aida",
+      "cleanconll",
+      "refined",
+      "prior_linker"
+    ],
+    "top": [
+      {
+        "A": "aida",
+        "B": "cleanconll",
+        "contested_share": 1.0,
+        "dataset": "aida",
+        "differ": 9,
+        "eta2_alt": 0.63,
+        "eta2_doc": 1.0,
+        "interpretations": 2,
+        "key": "turkey",
+        "median_petal_size": 2.0,
+        "n": 19,
+        "petals": 7,
+        "petals_alt": 3,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "aida": "Turkey national football team\u00d75",
+              "alt": "SOCCER",
+              "cleanconll": "Turkey national football team\u00d75",
+              "n": 5,
+              "petal": "aida-doc:1104",
+              "prior_linker": "NIL\u00d75",
+              "refined": "Turkey national football team\u00d75"
+            },
+            {
+              "aida": "NIL\u00d75",
+              "alt": "NEWS",
+              "cleanconll": "Turkey\u00d75",
+              "n": 5,
+              "petal": "aida-doc:1304",
+              "prior_linker": "NIL\u00d75",
+              "refined": "Turkey\u00d75"
+            },
+            {
+              "aida": "Turkey national football team\u00d73",
+              "alt": "SOCCER",
+              "cleanconll": "Turkey national football team\u00d73",
+              "n": 3,
+              "petal": "aida-doc:1107",
+              "prior_linker": "NIL\u00d73",
+              "refined": "Turkey national football team\u00d73"
+            },
+            {
+              "aida": "NIL\u00d72",
+              "alt": "BASKETBALL",
+              "cleanconll": "Turkey\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1172",
+              "prior_linker": "NIL\u00d72",
+              "refined": "Turkey\u00d72"
+            },
+            {
+              "aida": "NIL\u00d72",
+              "alt": "NEWS",
+              "cleanconll": "NIL\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1305",
+              "prior_linker": "NIL\u00d72",
+              "refined": "Turkey\u00d72"
+            },
+            {
+              "aida": "NIL\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Turkey\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1143",
+              "prior_linker": "NIL\u00d71",
+              "refined": "Turkey\u00d71"
+            },
+            {
+              "aida": "NIL\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Turkey\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1318",
+              "prior_linker": "NIL\u00d71",
+              "refined": "Turkey\u00d71"
+            }
+          ],
+          "sources": {
+            "aida": {
+              "NIL": 11,
+              "Turkey national football team": 8
+            },
+            "cleanconll": {
+              "NIL": 2,
+              "Turkey": 9,
+              "Turkey national football team": 8
+            },
+            "prior_linker": {
+              "NIL": 19
+            },
+            "refined": {
+              "Turkey": 11,
+              "Turkey national football team": 8
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.58,
+        "score": 13.25,
+        "test_mentions": 10,
+        "working_distinct": 2
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "aida",
+        "differ": 5,
+        "eta2_alt": 0.0,
+        "eta2_doc": 1.0,
+        "interpretations": 4,
+        "key": "los angeles",
+        "median_petal_size": 1.0,
+        "n": 16,
+        "petals": 11,
+        "petals_alt": 4,
+        "petals_differ": 3,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "aida": "Los Angeles Angels\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1095",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "Los Angeles Dodgers\u00d72"
+            },
+            {
+              "aida": "Los Angeles Dodgers\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Dodgers\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1097",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "Los Angeles Dodgers\u00d72"
+            },
+            {
+              "aida": "Los Angeles\u00d72",
+              "alt": "NEWS",
+              "cleanconll": "Los Angeles\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1309",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "Los Angeles\u00d72"
+            },
+            {
+              "aida": "Los Angeles Kings\u00d72",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "Los Angeles Kings\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1385",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "Los Angeles Kings\u00d72"
+            },
+            {
+              "aida": "Los Angeles Angels\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d72",
+              "n": 2,
+              "petal": "aida-doc:959",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "Los Angeles Dodgers\u00d71; Los Angeles\u00d71"
+            },
+            {
+              "aida": "Los Angeles\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Los Angeles\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1011",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "Los Angeles\u00d71"
+            },
+            {
+              "aida": "Los Angeles\u00d71",
+              "alt": "SOCCER",
+              "cleanconll": "Los Angeles\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1094",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "Los Angeles\u00d71"
+            },
+            {
+              "aida": "Los Angeles Dodgers\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Dodgers\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1096",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "Los Angeles Dodgers\u00d71"
+            },
+            {
+              "aida": "Los Angeles\u00d71",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "Los Angeles Kings\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1186",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "Los Angeles Kings\u00d71"
+            },
+            {
+              "aida": "Los Angeles Kings\u00d71",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "Los Angeles Kings\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1187",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "Los Angeles Kings\u00d71"
+            },
+            {
+              "aida": "Los Angeles Dodgers\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Dodgers\u00d71",
+              "n": 1,
+              "petal": "aida-doc:960",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "Los Angeles Dodgers\u00d71"
+            }
+          ],
+          "sources": {
+            "aida": {
+              "Los Angeles": 5,
+              "Los Angeles Angels": 4,
+              "Los Angeles Dodgers": 4,
+              "Los Angeles Kings": 3
+            },
+            "cleanconll": {
+              "Los Angeles": 4,
+              "Los Angeles Angels": 4,
+              "Los Angeles Dodgers": 4,
+              "Los Angeles Kings": 4
+            },
+            "prior_linker": {
+              "Los Angeles Angels": 16
+            },
+            "refined": {
+              "Los Angeles": 5,
+              "Los Angeles Dodgers": 7,
+              "Los Angeles Kings": 4
+            }
+          }
+        },
+        "purity_alt": 0.69,
+        "purity_doc": 1.0,
+        "purity_population": 0.31,
+        "score": 9.3,
+        "test_mentions": 6,
+        "working_distinct": 4
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "aida",
+        "differ": 6,
+        "eta2_alt": 0.69,
+        "eta2_doc": 1.0,
+        "interpretations": 2,
+        "key": "california",
+        "median_petal_size": 1.0,
+        "n": 12,
+        "petals": 8,
+        "petals_alt": 2,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "aida": "California\u00d73",
+              "alt": "NEWS",
+              "cleanconll": "California\u00d73",
+              "n": 3,
+              "petal": "aida-doc:1010",
+              "prior_linker": "Los Angeles Angels\u00d73",
+              "refined": "California\u00d73"
+            },
+            {
+              "aida": "Los Angeles Angels\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1095",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "California\u00d72"
+            },
+            {
+              "aida": "Los Angeles Angels\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d72",
+              "n": 2,
+              "petal": "aida-doc:959",
+              "prior_linker": "Los Angeles Angels\u00d72",
+              "refined": "California\u00d72"
+            },
+            {
+              "aida": "California\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1059",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "California\u00d71"
+            },
+            {
+              "aida": "Los Angeles Angels\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1096",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "California\u00d71"
+            },
+            {
+              "aida": "California\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "California\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1150",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "California\u00d71"
+            },
+            {
+              "aida": "California\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "California\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1238",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "California\u00d71"
+            },
+            {
+              "aida": "Los Angeles Angels\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "Los Angeles Angels\u00d71",
+              "n": 1,
+              "petal": "aida-doc:960",
+              "prior_linker": "Los Angeles Angels\u00d71",
+              "refined": "California\u00d71"
+            }
+          ],
+          "sources": {
+            "aida": {
+              "California": 6,
+              "Los Angeles Angels": 6
+            },
+            "cleanconll": {
+              "California": 5,
+              "Los Angeles Angels": 7
+            },
+            "prior_linker": {
+              "Los Angeles Angels": 12
+            },
+            "refined": {
+              "California": 12
+            }
+          }
+        },
+        "purity_alt": 0.92,
+        "purity_doc": 1.0,
+        "purity_population": 0.5,
+        "score": 9.13,
+        "test_mentions": 1,
+        "working_distinct": 2
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "aida",
+        "differ": 7,
+        "eta2_alt": 0.73,
+        "eta2_doc": 0.63,
+        "interpretations": 3,
+        "key": "st louis",
+        "median_petal_size": 1.5,
+        "n": 15,
+        "petals": 10,
+        "petals_alt": 3,
+        "petals_differ": 5,
+        "petals_mixed": 1,
+        "profile": {
+          "petals": [
+            {
+              "aida": "NIL\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "St. Louis Cardinals\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1095",
+              "prior_linker": "NIL\u00d72",
+              "refined": "St. Louis Cardinals\u00d72"
+            },
+            {
+              "aida": "St. Louis\u00d71; NIL\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "St. Louis\u00d71; St. Louis Cardinals\u00d71",
+              "n": 2,
+              "petal": "aida-doc:1097",
+              "prior_linker": "NIL\u00d72",
+              "refined": "St. Louis\u00d71; St. Louis Cardinals\u00d71"
+            },
+            {
+              "aida": "St. Louis Blues\u00d72",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "St. Louis Blues\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1186",
+              "prior_linker": "NIL\u00d72",
+              "refined": "St. Louis Blues\u00d72"
+            },
+            {
+              "aida": "NIL\u00d72",
+              "alt": "NEWS",
+              "cleanconll": "St. Louis Cardinals\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1190",
+              "prior_linker": "NIL\u00d72",
+              "refined": "NIL\u00d72"
+            },
+            {
+              "aida": "NIL\u00d72",
+              "alt": "BASEBALL",
+              "cleanconll": "St. Louis Cardinals\u00d72",
+              "n": 2,
+              "petal": "aida-doc:959",
+              "prior_linker": "NIL\u00d72",
+              "refined": "St. Louis Cardinals\u00d72"
+            },
+            {
+              "aida": "NIL\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "St. Louis Cardinals\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1096",
+              "prior_linker": "NIL\u00d71",
+              "refined": "St. Louis Cardinals\u00d71"
+            },
+            {
+              "aida": "St. Louis Blues\u00d71",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "St. Louis Blues\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1187",
+              "prior_linker": "NIL\u00d71",
+              "refined": "St. Louis Blues\u00d71"
+            },
+            {
+              "aida": "St. Louis Blues\u00d71",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "St. Louis Blues\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1385",
+              "prior_linker": "NIL\u00d71",
+              "refined": "St. Louis Blues\u00d71"
+            },
+            {
+              "aida": "St. Louis Blues\u00d71",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "St. Louis Blues\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1386",
+              "prior_linker": "NIL\u00d71",
+              "refined": "St. Louis Blues\u00d71"
+            },
+            {
+              "aida": "NIL\u00d71",
+              "alt": "BASEBALL",
+              "cleanconll": "St. Louis Cardinals\u00d71",
+              "n": 1,
+              "petal": "aida-doc:960",
+              "prior_linker": "NIL\u00d71",
+              "refined": "St. Louis Cardinals\u00d71"
+            }
+          ],
+          "sources": {
+            "aida": {
+              "NIL": 9,
+              "St. Louis": 1,
+              "St. Louis Blues": 5
+            },
+            "cleanconll": {
+              "St. Louis": 1,
+              "St. Louis Blues": 5,
+              "St. Louis Cardinals": 9
+            },
+            "prior_linker": {
+              "NIL": 15
+            },
+            "refined": {
+              "NIL": 2,
+              "St. Louis": 1,
+              "St. Louis Blues": 5,
+              "St. Louis Cardinals": 7
+            }
+          }
+        },
+        "purity_alt": 0.93,
+        "purity_doc": 0.93,
+        "purity_population": 0.6,
+        "score": 8.1,
+        "test_mentions": 7,
+        "working_distinct": 3
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.6,
+        "dataset": "aida",
+        "differ": 10,
+        "eta2_alt": 0.36,
+        "eta2_doc": 0.66,
+        "interpretations": 7,
+        "key": "washington",
+        "median_petal_size": 1.0,
+        "n": 30,
+        "petals": 19,
+        "petals_alt": 3,
+        "petals_differ": 7,
+        "petals_mixed": 1,
+        "profile": {
+          "petals": [
+            {
+              "aida": "MaliVai Washington\u00d76; NIL\u00d71",
+              "alt": "TENNIS",
+              "cleanconll": "MaliVai Washington\u00d77",
+              "n": 7,
+              "petal": "aida-doc:961",
+              "prior_linker": "Washington, D.C.\u00d77",
+              "refined": "MaliVai Washington\u00d77"
+            },
+            {
+              "aida": "Washington, D.C.\u00d72",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1013",
+              "prior_linker": "Washington, D.C.\u00d72",
+              "refined": "Washington, D.C.\u00d72"
+            },
+            {
+              "aida": "Washington Capitals\u00d72",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "Washington Capitals\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1186",
+              "prior_linker": "Washington, D.C.\u00d72",
+              "refined": "NIL\u00d71; Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington Football Team\u00d72",
+              "alt": "NEWS",
+              "cleanconll": "Washington Football Team\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1190",
+              "prior_linker": "Washington, D.C.\u00d72",
+              "refined": "Washington Football Team\u00d72"
+            },
+            {
+              "aida": "Washington Wizards\u00d72",
+              "alt": "NEWS",
+              "cleanconll": "Washington Wizards\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1383",
+              "prior_linker": "Washington, D.C.\u00d72",
+              "refined": "Washington Huskies men's basketball\u00d71; NIL\u00d71"
+            },
+            {
+              "aida": "Washington Capitals\u00d72",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "Washington Capitals\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1385",
+              "prior_linker": "Washington, D.C.\u00d72",
+              "refined": "NIL\u00d72"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1008",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1009",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1010",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1025",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1030",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1122",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1153",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington Wizards\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington Wizards\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1189",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington Huskies men's basketball\u00d71"
+            },
+            {
+              "aida": "United States\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "United States\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1253",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1283",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1303",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington, D.C.\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Washington, D.C.\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1310",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "Washington, D.C.\u00d71"
+            },
+            {
+              "aida": "Washington Capitals\u00d71",
+              "alt": "NHL ICE HOCKEY",
+              "cleanconll": "Washington Capitals\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1386",
+              "prior_linker": "Washington, D.C.\u00d71",
+              "refined": "NIL\u00d71"
+            }
+          ],
+          "sources": {
+            "aida": {
+              "MaliVai Washington": 6,
+              "NIL": 1,
+              "United States": 1,
+              "Washington Capitals": 5,
+              "Washington Football Team": 2,
+              "Washington Wizards": 3,
+              "Washington, D.C.": 12
+            },
+            "cleanconll": {
+              "MaliVai Washington": 7,
+              "United States": 1,
+              "Washington Capitals": 5,
+              "Washington Football Team": 2,
+              "Washington Wizards": 3,
+              "Washington, D.C.": 12
+            },
+            "prior_linker": {
+              "Washington, D.C.": 30
+            },
+            "refined": {
+              "MaliVai Washington": 7,
+              "NIL": 5,
+              "Washington Football Team": 2,
+              "Washington Huskies men's basketball": 2,
+              "Washington, D.C.": 14
+            }
+          }
+        },
+        "purity_alt": 0.77,
+        "purity_doc": 0.97,
+        "purity_population": 0.4,
+        "score": 7.49,
+        "test_mentions": 14,
+        "working_distinct": 7
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.71,
+        "dataset": "aida",
+        "differ": 7,
+        "eta2_alt": 0.07,
+        "eta2_doc": 0.45,
+        "interpretations": 8,
+        "key": "england",
+        "median_petal_size": 2.0,
+        "n": 58,
+        "petals": 25,
+        "petals_alt": 6,
+        "petals_differ": 5,
+        "petals_mixed": 3,
+        "profile": {
+          "petals": [
+            {
+              "aida": "England cricket team\u00d75; England\u00d71",
+              "alt": "CRICKET",
+              "cleanconll": "England cricket team\u00d75; England\u00d71",
+              "n": 6,
+              "petal": "aida-doc:1058",
+              "prior_linker": "England\u00d76",
+              "refined": "England cricket team\u00d75; England\u00d71"
+            },
+            {
+              "aida": "England\u00d75",
+              "alt": "RUGBY UNION",
+              "cleanconll": "England\u00d74; England national rugby union team\u00d71",
+              "n": 5,
+              "petal": "aida-doc:1173",
+              "prior_linker": "England\u00d75",
+              "refined": "England\u00d74; England national rugby union team\u00d71"
+            },
+            {
+              "aida": "England cricket team\u00d73; England\u00d71",
+              "alt": "CRICKET",
+              "cleanconll": "England cricket team\u00d73; England\u00d71",
+              "n": 4,
+              "petal": "aida-doc:1054",
+              "prior_linker": "England\u00d74",
+              "refined": "England cricket team\u00d73; England\u00d71"
+            },
+            {
+              "aida": "England cricket team\u00d73; England\u00d71",
+              "alt": "CRICKET",
+              "cleanconll": "England cricket team\u00d73; England\u00d71",
+              "n": 4,
+              "petal": "aida-doc:1056",
+              "prior_linker": "England\u00d74",
+              "refined": "England cricket team\u00d73; England\u00d71"
+            },
+            {
+              "aida": "England cricket team\u00d74",
+              "alt": "CRICKET",
+              "cleanconll": "England cricket team\u00d74",
+              "n": 4,
+              "petal": "aida-doc:947",
+              "prior_linker": "England\u00d74",
+              "refined": "England cricket team\u00d74"
+            },
+            {
+              "aida": "England national football team\u00d72; England\u00d71",
+              "alt": "SOCCER",
+              "cleanconll": "England national football team\u00d73",
+              "n": 3,
+              "petal": "aida-doc:1078",
+              "prior_linker": "England\u00d73",
+              "refined": "England national football team\u00d73"
+            },
+            {
+              "aida": "England national rugby union team\u00d73",
+              "alt": "RUGBY UNION",
+              "cleanconll": "England national rugby union team\u00d73",
+              "n": 3,
+              "petal": "aida-doc:1164",
+              "prior_linker": "England\u00d73",
+              "refined": "England national rugby union team\u00d73"
+            },
+            {
+              "aida": "England cricket team\u00d73",
+              "alt": "CRICKET",
+              "cleanconll": "England cricket team\u00d73",
+              "n": 3,
+              "petal": "aida-doc:1356",
+              "prior_linker": "England\u00d73",
+              "refined": "England cricket team\u00d73"
+            },
+            {
+              "aida": "United Kingdom\u00d73",
+              "alt": "RUGBY UNION",
+              "cleanconll": "United Kingdom\u00d73",
+              "n": 3,
+              "petal": "aida-doc:1367",
+              "prior_linker": "England\u00d73",
+              "refined": "England\u00d72; England national rugby union team\u00d71"
+            },
+            {
+              "aida": "England national football team\u00d73",
+              "alt": "SOCCER",
+              "cleanconll": "England national football team\u00d73",
+              "n": 3,
+              "petal": "aida-doc:950",
+              "prior_linker": "England\u00d73",
+              "refined": "England national football team\u00d73"
+            },
+            {
+              "aida": "England national rugby union team\u00d72",
+              "alt": "RUGBY UNION",
+              "cleanconll": "England national rugby union team\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1065",
+              "prior_linker": "England\u00d72",
+              "refined": "England national rugby union team\u00d72"
+            },
+            {
+              "aida": "England national football team\u00d72",
+              "alt": "SOCCER",
+              "cleanconll": "England national football team\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1087",
+              "prior_linker": "England\u00d72",
+              "refined": "England national football team\u00d71; England national under-21 football team\u00d71"
+            },
+            {
+              "aida": "England\u00d72",
+              "alt": "SQUASH",
+              "cleanconll": "England\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1211",
+              "prior_linker": "England\u00d72",
+              "refined": "England\u00d72"
+            },
+            {
+              "aida": "England national football team\u00d72",
+              "alt": "SOCCER",
+              "cleanconll": "England national football team\u00d72",
+              "n": 2,
+              "petal": "aida-doc:1393",
+              "prior_linker": "England\u00d72",
+              "refined": "England national football team\u00d72"
+            },
+            {
+              "aida": "England\u00d72",
+              "alt": "SQUASH",
+              "cleanconll": "England\u00d72",
+              "n": 2,
+              "petal": "aida-doc:955",
+              "prior_linker": "England\u00d72",
+              "refined": "England\u00d72"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1048",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "GOLF",
+              "cleanconll": "England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1052",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1057",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "SOCCER",
+              "cleanconll": "England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1113",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "Kingdom of England\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "Kingdom of England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1117",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1118",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "SOCCER",
+              "cleanconll": "England national football team\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1171",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "SQUASH",
+              "cleanconll": "England men's national squash team\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1210",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England\u00d71",
+              "alt": "NEWS",
+              "cleanconll": "England\u00d71",
+              "n": 1,
+              "petal": "aida-doc:1225",
+              "prior_linker": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "aida": "England cricket team\u00d71",
+              "alt": "CRICKET",
+              "cleanconll": "England cricket team\u00d71",
+              "n": 1,
+              "petal": "aida-doc:949",
+              "prior_linker": "England\u00d71",
+              "refined": "England cricket team\u00d71"
+            }
+          ],
+          "sources": {
+            "aida": {
+              "England": 21,
+              "England cricket team": 19,
+              "England national football team": 9,
+              "England national rugby union team": 5,
+              "Kingdom of England": 1,
+              "United Kingdom": 3
+            },
+            "cleanconll": {
+              "England": 17,
+              "England cricket team": 19,
+              "England men's national squash team": 1,
+              "England national football team": 11,
+              "England national rugby union team": 6,
+              "Kingdom of England": 1,
+              "United Kingdom": 3
+            },
+            "prior_linker": {
+              "England": 58
+            },
+            "refined": {
+              "England": 22,
+              "England cricket team": 19,
+              "England national football team": 9,
+              "England national rugby union team": 7,
+              "England national under-21 football team": 1
+            }
+          }
+        },
+        "purity_alt": 0.74,
+        "purity_doc": 0.93,
+        "purity_population": 0.36,
+        "score": 7.21,
+        "test_mentions": 21,
+        "working_distinct": 6
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.66,
+        "dataset": "aida",
+        "differ": 25,
+        "eta2_alt": 0.05,
+        "eta2_doc": 0.0,
+        "interpretations": 9,
+        "key": "world cup",
+        "median_petal_size": 2.0,
+        "n": 77,
+        "petals": 41,
+        "petals_alt": 4,
+        "petals_differ": 22,
+        "petals_mixed": 16,
+        "purity_alt": 0.57,
+        "purity_doc": 0.82,
+        "purity_population": 0.34,
+        "score": 7.19,
+        "test_mentions": 45,
+        "working_distinct": 9
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.63,
+        "dataset": "aida",
+        "differ": 5,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 4,
+        "key": "colorado",
+        "median_petal_size": 1.0,
+        "n": 19,
+        "petals": 15,
+        "petals_alt": 3,
+        "petals_differ": 3,
+        "petals_mixed": 0,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.37,
+        "score": 6.24,
+        "test_mentions": 12,
+        "working_distinct": 3
+      },
+      {
+        "A": "aida",
+        "B": "cleanconll",
+        "contested_share": 0.74,
+        "dataset": "aida",
+        "differ": 14,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.75,
+        "interpretations": 1,
+        "key": "wang",
+        "median_petal_size": 6.0,
+        "n": 19,
+        "petals": 3,
+        "petals_alt": 1,
+        "petals_differ": 3,
+        "petals_mixed": 1,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 1.0,
+        "score": 6.06,
+        "test_mentions": 0,
+        "working_distinct": 1
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.62,
+        "dataset": "aida",
+        "differ": 5,
+        "eta2_alt": 0.71,
+        "eta2_doc": 1.0,
+        "interpretations": 5,
+        "key": "boston",
+        "median_petal_size": 1.0,
+        "n": 16,
+        "petals": 12,
+        "petals_alt": 4,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "purity_alt": 0.94,
+        "purity_doc": 1.0,
+        "purity_population": 0.38,
+        "score": 5.81,
+        "test_mentions": 9,
+        "working_distinct": 5
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.76,
+        "dataset": "aida",
+        "differ": 5,
+        "eta2_alt": 0.47,
+        "eta2_doc": 0.62,
+        "interpretations": 5,
+        "key": "toronto",
+        "median_petal_size": 2.0,
+        "n": 17,
+        "petals": 11,
+        "petals_alt": 3,
+        "petals_differ": 3,
+        "petals_mixed": 1,
+        "purity_alt": 0.65,
+        "purity_doc": 0.88,
+        "purity_population": 0.35,
+        "score": 5.43,
+        "test_mentions": 10,
+        "working_distinct": 4
+      },
+      {
+        "A": "aida",
+        "B": "refined",
+        "contested_share": 0.69,
+        "dataset": "aida",
+        "differ": 9,
+        "eta2_alt": 0.12,
+        "eta2_doc": 1.0,
+        "interpretations": 5,
+        "key": "vancouver",
+        "median_petal_size": 1.5,
+        "n": 13,
+        "petals": 8,
+        "petals_alt": 2,
+        "petals_differ": 6,
+        "petals_mixed": 0,
+        "purity_alt": 0.54,
+        "purity_doc": 1.0,
+        "purity_population": 0.38,
+        "score": 5.33,
+        "test_mentions": 10,
+        "working_distinct": 4
+      }
+    ],
+    "with_petal_structure_eta2>=0.5": 21
+  },
+  "cweb": {
+    "median_eta2_doc": 1.0,
+    "mentions": 11116,
+    "populations_n>=10_petals>=3": 43,
+    "sources": [
+      "reference",
+      "refined",
+      "prior_linker"
+    ],
+    "top": [
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.77,
+        "dataset": "cweb",
+        "differ": 24,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 5,
+        "key": "florida",
+        "median_petal_size": 2.0,
+        "n": 39,
+        "petals": 14,
+        "petals_alt": 14,
+        "petals_differ": 6,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "clueweb12-0501wb-71-01322",
+              "n": 6,
+              "petal": "clueweb12-0501wb-71-01322",
+              "prior_linker": "Florida\u00d76",
+              "reference": "Florida Gators football\u00d76",
+              "refined": "Florida Gators football\u00d76"
+            },
+            {
+              "alt": "clueweb12-0501wb-05-17155",
+              "n": 5,
+              "petal": "clueweb12-0501wb-05-17155",
+              "prior_linker": "Florida\u00d75",
+              "reference": "Florida\u00d75",
+              "refined": "Florida Gators men's basketball\u00d73; Florida Gators football\u00d71; NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-33-16523",
+              "n": 5,
+              "petal": "clueweb12-0501wb-33-16523",
+              "prior_linker": "Florida\u00d75",
+              "reference": "Florida\u00d75",
+              "refined": "Florida Gators men's basketball\u00d73; Florida Gators football\u00d71; NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-24-10471",
+              "n": 5,
+              "petal": "clueweb12-0502wb-24-10471",
+              "prior_linker": "Florida\u00d75",
+              "reference": "Florida\u00d75",
+              "refined": "Florida Gators men's basketball\u00d73; Florida Gators football\u00d71; NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-65-07334",
+              "n": 5,
+              "petal": "clueweb12-0502wb-65-07334",
+              "prior_linker": "Florida\u00d75",
+              "reference": "Florida\u00d75",
+              "refined": "Florida Gators men's basketball\u00d73; Florida Gators football\u00d71; NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-39-13394",
+              "n": 3,
+              "petal": "clueweb12-0503wb-39-13394",
+              "prior_linker": "Florida\u00d73",
+              "reference": "South Florida\u00d73",
+              "refined": "Florida\u00d73"
+            },
+            {
+              "alt": "clueweb12-0502wb-39-31620",
+              "n": 2,
+              "petal": "clueweb12-0502wb-39-31620",
+              "prior_linker": "Florida\u00d72",
+              "reference": "Florida\u00d72",
+              "refined": "Florida\u00d72"
+            },
+            {
+              "alt": "clueweb12-0502wb-87-26082",
+              "n": 2,
+              "petal": "clueweb12-0502wb-87-26082",
+              "prior_linker": "Florida\u00d72",
+              "reference": "Florida\u00d72",
+              "refined": "Florida\u00d72"
+            },
+            {
+              "alt": "clueweb12-0501wb-05-16863",
+              "n": 1,
+              "petal": "clueweb12-0501wb-05-16863",
+              "prior_linker": "Florida\u00d71",
+              "reference": "Florida\u00d71",
+              "refined": "Florida\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-76-21404",
+              "n": 1,
+              "petal": "clueweb12-0501wb-76-21404",
+              "prior_linker": "Florida\u00d71",
+              "reference": "Florida\u00d71",
+              "refined": "Florida\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-83-28640",
+              "n": 1,
+              "petal": "clueweb12-0502wb-83-28640",
+              "prior_linker": "Florida\u00d71",
+              "reference": "Florida\u00d71",
+              "refined": "Florida\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-05-29884",
+              "n": 1,
+              "petal": "clueweb12-0503wb-05-29884",
+              "prior_linker": "Florida\u00d71",
+              "reference": "Florida\u00d71",
+              "refined": "Florida\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-23-34273",
+              "n": 1,
+              "petal": "clueweb12-0503wb-23-34273",
+              "prior_linker": "Florida\u00d71",
+              "reference": "Florida\u00d71",
+              "refined": "Florida\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-59-02552",
+              "n": 1,
+              "petal": "clueweb12-0503wb-59-02552",
+              "prior_linker": "Florida\u00d71",
+              "reference": "Central Florida\u00d71",
+              "refined": "Florida\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Florida": 39
+            },
+            "reference": {
+              "Central Florida": 1,
+              "Florida": 29,
+              "Florida Gators football": 6,
+              "South Florida": 3
+            },
+            "refined": {
+              "Florida": 13,
+              "Florida Gators football": 10,
+              "Florida Gators men's basketball": 12,
+              "NIL": 4
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.74,
+        "score": 16.37,
+        "test_mentions": 22,
+        "working_distinct": 4
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 16,
+        "eta2_alt": 0.53,
+        "eta2_doc": 0.53,
+        "interpretations": 4,
+        "key": "new york",
+        "median_petal_size": 2.0,
+        "n": 50,
+        "petals": 27,
+        "petals_alt": 27,
+        "petals_differ": 10,
+        "petals_mixed": 4,
+        "profile": {
+          "petals": [
+            {
+              "alt": "clueweb12-0500wb-77-31039",
+              "n": 4,
+              "petal": "clueweb12-0500wb-77-31039",
+              "prior_linker": "New York (state)\u00d74",
+              "reference": "New York City\u00d74",
+              "refined": "New York (state)\u00d73; New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0500wb-74-15300",
+              "n": 3,
+              "petal": "clueweb12-0500wb-74-15300",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "New York City\u00d73",
+              "refined": "New York City\u00d73"
+            },
+            {
+              "alt": "clueweb12-0501wb-73-35834",
+              "n": 3,
+              "petal": "clueweb12-0501wb-73-35834",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "New York City\u00d73",
+              "refined": "New York City\u00d73"
+            },
+            {
+              "alt": "clueweb12-0501wb-80-04105",
+              "n": 3,
+              "petal": "clueweb12-0501wb-80-04105",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "New York City\u00d73",
+              "refined": "New York City\u00d73"
+            },
+            {
+              "alt": "clueweb12-0502wb-07-00626",
+              "n": 3,
+              "petal": "clueweb12-0502wb-07-00626",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "New York City\u00d73",
+              "refined": "New York City\u00d73"
+            },
+            {
+              "alt": "clueweb12-0502wb-23-20364",
+              "n": 3,
+              "petal": "clueweb12-0502wb-23-20364",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "W673381\u00d73",
+              "refined": "New York (state)\u00d73"
+            },
+            {
+              "alt": "clueweb12-0503wb-07-25927",
+              "n": 3,
+              "petal": "clueweb12-0503wb-07-25927",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "New York City\u00d73",
+              "refined": "New York (state)\u00d72; New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-91-03655",
+              "n": 3,
+              "petal": "clueweb12-0503wb-91-03655",
+              "prior_linker": "New York (state)\u00d73",
+              "reference": "New York City\u00d73",
+              "refined": "New York City\u00d73"
+            },
+            {
+              "alt": "clueweb12-0501wb-21-13304",
+              "n": 2,
+              "petal": "clueweb12-0501wb-21-13304",
+              "prior_linker": "New York (state)\u00d72",
+              "reference": "New York City\u00d72",
+              "refined": "New York City\u00d72"
+            },
+            {
+              "alt": "clueweb12-0501wb-76-21404",
+              "n": 2,
+              "petal": "clueweb12-0501wb-76-21404",
+              "prior_linker": "New York (state)\u00d72",
+              "reference": "New York City\u00d72",
+              "refined": "New York (state)\u00d71; New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-23-20374",
+              "n": 2,
+              "petal": "clueweb12-0502wb-23-20374",
+              "prior_linker": "New York (state)\u00d72",
+              "reference": "New York City\u00d72",
+              "refined": "New York (state)\u00d72"
+            },
+            {
+              "alt": "clueweb12-0502wb-32-21133",
+              "n": 2,
+              "petal": "clueweb12-0502wb-32-21133",
+              "prior_linker": "New York (state)\u00d72",
+              "reference": "New York City\u00d72",
+              "refined": "New York City\u00d71; NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-16-28606",
+              "n": 2,
+              "petal": "clueweb12-0503wb-16-28606",
+              "prior_linker": "New York (state)\u00d72",
+              "reference": "New York City\u00d72",
+              "refined": "New York City\u00d72"
+            },
+            {
+              "alt": "clueweb12-0503wb-70-06937",
+              "n": 2,
+              "petal": "clueweb12-0503wb-70-06937",
+              "prior_linker": "New York (state)\u00d72",
+              "reference": "New York City\u00d72",
+              "refined": "New York City\u00d72"
+            },
+            {
+              "alt": "clueweb12-0501wb-16-00982",
+              "n": 1,
+              "petal": "clueweb12-0501wb-16-00982",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-31-16772",
+              "n": 1,
+              "petal": "clueweb12-0501wb-31-16772",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-52-32516",
+              "n": 1,
+              "petal": "clueweb12-0501wb-52-32516",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-65-12193",
+              "n": 1,
+              "petal": "clueweb12-0501wb-65-12193",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-98-00398",
+              "n": 1,
+              "petal": "clueweb12-0501wb-98-00398",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-27-22535",
+              "n": 1,
+              "petal": "clueweb12-0502wb-27-22535",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York (state)\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-28-36092",
+              "n": 1,
+              "petal": "clueweb12-0502wb-28-36092",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-32-04277",
+              "n": 1,
+              "petal": "clueweb12-0502wb-32-04277",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-62-18382",
+              "n": 1,
+              "petal": "clueweb12-0502wb-62-18382",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York Knicks\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-87-26082",
+              "n": 1,
+              "petal": "clueweb12-0502wb-87-26082",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-00-04603",
+              "n": 1,
+              "petal": "clueweb12-0503wb-00-04603",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York (state)\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-54-06811",
+              "n": 1,
+              "petal": "clueweb12-0503wb-54-06811",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-77-13425",
+              "n": 1,
+              "petal": "clueweb12-0503wb-77-13425",
+              "prior_linker": "New York (state)\u00d71",
+              "reference": "New York City\u00d71",
+              "refined": "New York City\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "New York (state)": 50
+            },
+            "reference": {
+              "New York City": 47,
+              "W673381": 3
+            },
+            "refined": {
+              "NIL": 2,
+              "New York (state)": 13,
+              "New York City": 34,
+              "New York Knicks": 1
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.94,
+        "score": 16.12,
+        "test_mentions": 37,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 8,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 8,
+        "key": "green",
+        "median_petal_size": 2.0,
+        "n": 34,
+        "petals": 12,
+        "petals_alt": 12,
+        "petals_differ": 6,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "clueweb12-0501wb-05-17155",
+              "n": 5,
+              "petal": "clueweb12-0501wb-05-17155",
+              "prior_linker": "Green\u00d75",
+              "reference": "JaMychal Green\u00d75",
+              "refined": "JaMychal Green\u00d75"
+            },
+            {
+              "alt": "clueweb12-0501wb-33-16523",
+              "n": 5,
+              "petal": "clueweb12-0501wb-33-16523",
+              "prior_linker": "Green\u00d75",
+              "reference": "JaMychal Green\u00d75",
+              "refined": "JaMychal Green\u00d75"
+            },
+            {
+              "alt": "clueweb12-0502wb-24-10471",
+              "n": 5,
+              "petal": "clueweb12-0502wb-24-10471",
+              "prior_linker": "Green\u00d75",
+              "reference": "JaMychal Green\u00d75",
+              "refined": "JaMychal Green\u00d75"
+            },
+            {
+              "alt": "clueweb12-0502wb-65-07334",
+              "n": 5,
+              "petal": "clueweb12-0502wb-65-07334",
+              "prior_linker": "Green\u00d75",
+              "reference": "JaMychal Green\u00d75",
+              "refined": "JaMychal Green\u00d75"
+            },
+            {
+              "alt": "clueweb12-0500wb-62-19286",
+              "n": 4,
+              "petal": "clueweb12-0500wb-62-19286",
+              "prior_linker": "Green\u00d74",
+              "reference": "JaMychal Green\u00d74",
+              "refined": "JaMychal Green\u00d74"
+            },
+            {
+              "alt": "clueweb12-0500wb-31-14123",
+              "n": 2,
+              "petal": "clueweb12-0500wb-31-14123",
+              "prior_linker": "Green\u00d72",
+              "reference": "Golf course\u00d72",
+              "refined": "Green County, Kentucky\u00d72"
+            },
+            {
+              "alt": "clueweb12-0501wb-80-17824",
+              "n": 2,
+              "petal": "clueweb12-0501wb-80-17824",
+              "prior_linker": "Green\u00d72",
+              "reference": "A. J. Green\u00d72",
+              "refined": "A. J. Green\u00d72"
+            },
+            {
+              "alt": "clueweb12-0503wb-54-06811",
+              "n": 2,
+              "petal": "clueweb12-0503wb-54-06811",
+              "prior_linker": "Green\u00d72",
+              "reference": "Golf course\u00d72",
+              "refined": "NIL\u00d71; Environmentalism\u00d71"
+            },
+            {
+              "alt": "clueweb12-0500wb-16-19356",
+              "n": 1,
+              "petal": "clueweb12-0500wb-16-19356",
+              "prior_linker": "Green\u00d71",
+              "reference": "Golf course\u00d71",
+              "refined": "NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-09-02801",
+              "n": 1,
+              "petal": "clueweb12-0502wb-09-02801",
+              "prior_linker": "Green\u00d71",
+              "reference": "Golf course\u00d71",
+              "refined": "Environmentally friendly\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-48-27650",
+              "n": 1,
+              "petal": "clueweb12-0502wb-48-27650",
+              "prior_linker": "Green\u00d71",
+              "reference": "Golf course\u00d71",
+              "refined": "Green\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-29-03440",
+              "n": 1,
+              "petal": "clueweb12-0503wb-29-03440",
+              "prior_linker": "Green\u00d71",
+              "reference": "Golf course\u00d71",
+              "refined": "Peter Shaw Green\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Green": 34
+            },
+            "reference": {
+              "A. J. Green": 2,
+              "Golf course": 8,
+              "JaMychal Green": 24
+            },
+            "refined": {
+              "A. J. Green": 2,
+              "Environmentalism": 1,
+              "Environmentally friendly": 1,
+              "Green": 1,
+              "Green County, Kentucky": 2,
+              "JaMychal Green": 24,
+              "NIL": 2,
+              "Peter Shaw Green": 1
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.71,
+        "score": 14.96,
+        "test_mentions": 27,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 6,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 3,
+        "key": "australian",
+        "median_petal_size": 2.0,
+        "n": 36,
+        "petals": 15,
+        "petals_alt": 15,
+        "petals_differ": 3,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "clueweb12-0500wb-37-00364",
+              "n": 7,
+              "petal": "clueweb12-0500wb-37-00364",
+              "prior_linker": "Australians\u00d77",
+              "reference": "Australia\u00d77",
+              "refined": "Australia\u00d77"
+            },
+            {
+              "alt": "clueweb12-0501wb-27-33204",
+              "n": 6,
+              "petal": "clueweb12-0501wb-27-33204",
+              "prior_linker": "Australians\u00d76",
+              "reference": "Australia\u00d76",
+              "refined": "Australia\u00d76"
+            },
+            {
+              "alt": "clueweb12-0500wb-70-20598",
+              "n": 4,
+              "petal": "clueweb12-0500wb-70-20598",
+              "prior_linker": "Australians\u00d74",
+              "reference": "Australia\u00d74",
+              "refined": "Australia\u00d74"
+            },
+            {
+              "alt": "clueweb12-0500wb-07-08673",
+              "n": 3,
+              "petal": "clueweb12-0500wb-07-08673",
+              "prior_linker": "Australians\u00d73",
+              "reference": "Australia\u00d73",
+              "refined": "Australia national cricket team\u00d73"
+            },
+            {
+              "alt": "clueweb12-0500wb-07-08677",
+              "n": 2,
+              "petal": "clueweb12-0500wb-07-08677",
+              "prior_linker": "Australians\u00d72",
+              "reference": "Australia\u00d72",
+              "refined": "Australia\u00d72"
+            },
+            {
+              "alt": "clueweb12-0500wb-35-21293",
+              "n": 2,
+              "petal": "clueweb12-0500wb-35-21293",
+              "prior_linker": "Australians\u00d72",
+              "reference": "Australia\u00d72",
+              "refined": "Australia national cricket team\u00d72"
+            },
+            {
+              "alt": "clueweb12-0502wb-35-07067",
+              "n": 2,
+              "petal": "clueweb12-0502wb-35-07067",
+              "prior_linker": "Australians\u00d72",
+              "reference": "Australia\u00d72",
+              "refined": "Australia\u00d72"
+            },
+            {
+              "alt": "clueweb12-0502wb-35-35928",
+              "n": 2,
+              "petal": "clueweb12-0502wb-35-35928",
+              "prior_linker": "Australians\u00d72",
+              "reference": "Australia\u00d72",
+              "refined": "Australia\u00d72"
+            },
+            {
+              "alt": "clueweb12-0503wb-40-01750",
+              "n": 2,
+              "petal": "clueweb12-0503wb-40-01750",
+              "prior_linker": "Australians\u00d72",
+              "reference": "Australia\u00d72",
+              "refined": "Australia\u00d72"
+            },
+            {
+              "alt": "clueweb12-0500wb-30-10322",
+              "n": 1,
+              "petal": "clueweb12-0500wb-30-10322",
+              "prior_linker": "Australians\u00d71",
+              "reference": "Australia\u00d71",
+              "refined": "Australia\u00d71"
+            },
+            {
+              "alt": "clueweb12-0500wb-31-03359",
+              "n": 1,
+              "petal": "clueweb12-0500wb-31-03359",
+              "prior_linker": "Australians\u00d71",
+              "reference": "Australia\u00d71",
+              "refined": "Australia\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-40-22301",
+              "n": 1,
+              "petal": "clueweb12-0501wb-40-22301",
+              "prior_linker": "Australians\u00d71",
+              "reference": "Australia\u00d71",
+              "refined": "Australia\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-98-27096",
+              "n": 1,
+              "petal": "clueweb12-0501wb-98-27096",
+              "prior_linker": "Australians\u00d71",
+              "reference": "Australia\u00d71",
+              "refined": "Australia\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-00-07839",
+              "n": 1,
+              "petal": "clueweb12-0503wb-00-07839",
+              "prior_linker": "Australians\u00d71",
+              "reference": "Australia\u00d71",
+              "refined": "Australia\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-71-15780",
+              "n": 1,
+              "petal": "clueweb12-0503wb-71-15780",
+              "prior_linker": "Australians\u00d71",
+              "reference": "Australia\u00d71",
+              "refined": "Australia national cricket team\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Australians": 36
+            },
+            "reference": {
+              "Australia": 36
+            },
+            "refined": {
+              "Australia": 30,
+              "Australia national cricket team": 6
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 1.0,
+        "score": 13.17,
+        "test_mentions": 27,
+        "working_distinct": 1
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 9,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 3,
+        "key": "black",
+        "median_petal_size": 2.0,
+        "n": 18,
+        "petals": 6,
+        "petals_alt": 6,
+        "petals_differ": 5,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "clueweb12-0500wb-68-30102",
+              "n": 9,
+              "petal": "clueweb12-0500wb-68-30102",
+              "prior_linker": "African Americans\u00d79",
+              "reference": "White and Black in chess\u00d79",
+              "refined": "White and Black in chess\u00d79"
+            },
+            {
+              "alt": "clueweb12-0501wb-80-27834",
+              "n": 3,
+              "petal": "clueweb12-0501wb-80-27834",
+              "prior_linker": "African Americans\u00d73",
+              "reference": "Race and ethnicity in the United States census\u00d73",
+              "refined": "NIL\u00d73"
+            },
+            {
+              "alt": "clueweb12-0501wb-87-14877",
+              "n": 3,
+              "petal": "clueweb12-0501wb-87-14877",
+              "prior_linker": "African Americans\u00d73",
+              "reference": "Race and ethnicity in the United States census\u00d73",
+              "refined": "NIL\u00d73"
+            },
+            {
+              "alt": "clueweb12-0503wb-32-03304",
+              "n": 1,
+              "petal": "clueweb12-0503wb-32-03304",
+              "prior_linker": "African Americans\u00d71",
+              "reference": "Race and ethnicity in the United States census\u00d71",
+              "refined": "NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-96-05351",
+              "n": 1,
+              "petal": "clueweb12-0503wb-96-05351",
+              "prior_linker": "African Americans\u00d71",
+              "reference": "Race and ethnicity in the United States census\u00d71",
+              "refined": "NIL\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-97-01049",
+              "n": 1,
+              "petal": "clueweb12-0503wb-97-01049",
+              "prior_linker": "African Americans\u00d71",
+              "reference": "Race and ethnicity in the United States census\u00d71",
+              "refined": "NIL\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "African Americans": 18
+            },
+            "reference": {
+              "Race and ethnicity in the United States census": 9,
+              "White and Black in chess": 9
+            },
+            "refined": {
+              "NIL": 9,
+              "White and Black in chess": 9
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.5,
+        "score": 13.01,
+        "test_mentions": 12,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 5,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 4,
+        "key": "indian",
+        "median_petal_size": 1.0,
+        "n": 18,
+        "petals": 9,
+        "petals_alt": 9,
+        "petals_differ": 2,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "clueweb12-0501wb-85-11282",
+              "n": 5,
+              "petal": "clueweb12-0501wb-85-11282",
+              "prior_linker": "Native Americans in the United States\u00d75",
+              "reference": "India\u00d75",
+              "refined": "India\u00d75"
+            },
+            {
+              "alt": "clueweb12-0503wb-17-12889",
+              "n": 4,
+              "petal": "clueweb12-0503wb-17-12889",
+              "prior_linker": "Native Americans in the United States\u00d74",
+              "reference": "India\u00d74",
+              "refined": "India national cricket team\u00d74"
+            },
+            {
+              "alt": "clueweb12-0500wb-07-08677",
+              "n": 3,
+              "petal": "clueweb12-0500wb-07-08677",
+              "prior_linker": "Native Americans in the United States\u00d73",
+              "reference": "India\u00d73",
+              "refined": "India\u00d73"
+            },
+            {
+              "alt": "clueweb12-0500wb-35-21293",
+              "n": 1,
+              "petal": "clueweb12-0500wb-35-21293",
+              "prior_linker": "Native Americans in the United States\u00d71",
+              "reference": "India\u00d71",
+              "refined": "India\u00d71"
+            },
+            {
+              "alt": "clueweb12-0500wb-39-21685",
+              "n": 1,
+              "petal": "clueweb12-0500wb-39-21685",
+              "prior_linker": "Native Americans in the United States\u00d71",
+              "reference": "India\u00d71",
+              "refined": "India\u00d71"
+            },
+            {
+              "alt": "clueweb12-0500wb-96-14121",
+              "n": 1,
+              "petal": "clueweb12-0500wb-96-14121",
+              "prior_linker": "Native Americans in the United States\u00d71",
+              "reference": "India\u00d71",
+              "refined": "India\u00d71"
+            },
+            {
+              "alt": "clueweb12-0501wb-42-25891",
+              "n": 1,
+              "petal": "clueweb12-0501wb-42-25891",
+              "prior_linker": "Native Americans in the United States\u00d71",
+              "reference": "Indian subcontinent\u00d71",
+              "refined": "India\u00d71"
+            },
+            {
+              "alt": "clueweb12-0502wb-52-07233",
+              "n": 1,
+              "petal": "clueweb12-0502wb-52-07233",
+              "prior_linker": "Native Americans in the United States\u00d71",
+              "reference": "India\u00d71",
+              "refined": "India\u00d71"
+            },
+            {
+              "alt": "clueweb12-0503wb-61-23674",
+              "n": 1,
+              "petal": "clueweb12-0503wb-61-23674",
+              "prior_linker": "Native Americans in the United States\u00d71",
+              "reference": "India\u00d71",
+              "refined": "India\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Native Americans in the United States": 18
+            },
+            "reference": {
+              "India": 17,
+              "Indian subcontinent": 1
+            },
+            "refined": {
+              "India": 14,
+              "India national cricket team": 4
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.94,
+        "score": 9.69,
+        "test_mentions": 17,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 5,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 4,
+        "key": "african",
+        "median_petal_size": 1.0,
+        "n": 17,
+        "petals": 7,
+        "petals_alt": 7,
+        "petals_differ": 2,
+        "petals_mixed": 0,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.71,
+        "score": 9.5,
+        "test_mentions": 15,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 3,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 3,
+        "key": "ireland",
+        "median_petal_size": 2.0,
+        "n": 24,
+        "petals": 8,
+        "petals_alt": 8,
+        "petals_differ": 3,
+        "petals_mixed": 0,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.92,
+        "score": 8.26,
+        "test_mentions": 22,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.6,
+        "dataset": "cweb",
+        "differ": 10,
+        "eta2_alt": 0.81,
+        "eta2_doc": 0.81,
+        "interpretations": 5,
+        "key": "georgia",
+        "median_petal_size": 2.0,
+        "n": 25,
+        "petals": 11,
+        "petals_alt": 11,
+        "petals_differ": 2,
+        "petals_mixed": 1,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.48,
+        "score": 8.0,
+        "test_mentions": 18,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.34,
+        "dataset": "cweb",
+        "differ": 18,
+        "eta2_alt": 0.85,
+        "eta2_doc": 0.85,
+        "interpretations": 2,
+        "key": "american",
+        "median_petal_size": 1.0,
+        "n": 53,
+        "petals": 26,
+        "petals_alt": 26,
+        "petals_differ": 1,
+        "petals_mixed": 1,
+        "purity_alt": 0.98,
+        "purity_doc": 0.98,
+        "purity_population": 0.66,
+        "score": 7.72,
+        "test_mentions": 24,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.7,
+        "dataset": "cweb",
+        "differ": 14,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 2,
+        "key": "christmas",
+        "median_petal_size": 1.0,
+        "n": 20,
+        "petals": 6,
+        "petals_alt": 6,
+        "petals_differ": 1,
+        "petals_mixed": 0,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.7,
+        "score": 7.7,
+        "test_mentions": 19,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "cweb",
+        "differ": 3,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 3,
+        "key": "turkish",
+        "median_petal_size": 3.0,
+        "n": 12,
+        "petals": 5,
+        "petals_alt": 5,
+        "petals_differ": 1,
+        "petals_mixed": 0,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.75,
+        "score": 6.46,
+        "test_mentions": 12,
+        "working_distinct": 2
+      }
+    ],
+    "with_petal_structure_eta2>=0.5": 31
+  },
+  "s2abel": {
+    "median_eta2_doc": 1.0,
+    "mentions": 3494,
+    "populations_n>=10_petals>=3": 9,
+    "sources": [
+      "reference",
+      "prior_linker"
+    ],
+    "top": [
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.55,
+        "dataset": "s2abel",
+        "differ": 11,
+        "eta2_alt": 0.75,
+        "eta2_doc": 1.0,
+        "interpretations": 1,
+        "key": "swb",
+        "median_petal_size": 1.0,
+        "n": 20,
+        "petals": 11,
+        "petals_alt": 7,
+        "petals_differ": 7,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "swb",
+              "n": 5,
+              "petal": "1505.05899v1/table_06.csv",
+              "prior_linker": "NIL\u00d75",
+              "reference": "2000-hub5-english\u00d75"
+            },
+            {
+              "alt": "wer (%)",
+              "n": 4,
+              "petal": "1610.05256v2/table_02.csv",
+              "prior_linker": "NIL\u00d74",
+              "reference": "NIL\u00d74"
+            },
+            {
+              "alt": "n-gram lm",
+              "n": 2,
+              "petal": "1609.03528v2/table_04.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "wer (%)",
+              "n": 2,
+              "petal": "1610.05256v2/table_01.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "swb",
+              "n": 1,
+              "petal": "1412.5567v2/table_03.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "swb",
+              "n": 1,
+              "petal": "1703.02136v1/table_06.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "NIL\u00d71"
+            },
+            {
+              "alt": "swb",
+              "n": 1,
+              "petal": "1703.02136v1/table_08.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "wer [%]",
+              "n": 1,
+              "petal": "1703.02136v1/table_09.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "swb",
+              "n": 1,
+              "petal": "1703.02136v1/table_10.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "wer[%]",
+              "n": 1,
+              "petal": "1805.03294v1/table_02.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "swb",
+              "n": 1,
+              "petal": "1904.03288v1/table_07.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "NIL": 20
+            },
+            "reference": {
+              "2000-hub5-english": 11,
+              "NIL": 9
+            }
+          }
+        },
+        "purity_alt": 0.95,
+        "purity_doc": 1.0,
+        "purity_population": 0.55,
+        "score": 7.41,
+        "test_mentions": 20,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.93,
+        "dataset": "s2abel",
+        "differ": 26,
+        "eta2_alt": 0.0,
+        "eta2_doc": 1.0,
+        "interpretations": 7,
+        "key": "dev",
+        "median_petal_size": 2.0,
+        "n": 28,
+        "petals": 17,
+        "petals_alt": 14,
+        "petals_differ": 16,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "en\u2192de",
+              "n": 2,
+              "petal": "1606.02891v2/table_02.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "wmt-2015\u00d72"
+            },
+            {
+              "alt": "en\u2192cs",
+              "n": 2,
+              "petal": "1606.02891v2/table_03.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "wmt-2016\u00d72"
+            },
+            {
+              "alt": "en\u2192ro",
+              "n": 2,
+              "petal": "1606.02891v2/table_05.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "en\u2192ru",
+              "n": 2,
+              "petal": "1606.02891v2/table_06.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "german\u2192english",
+              "n": 2,
+              "petal": "1606.02892v2/table_04.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "german\u2192english",
+              "n": 2,
+              "petal": "1606.02892v2/table_05.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "dev",
+              "n": 2,
+              "petal": "1709.02755v5/table_02.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "squad\u00d72"
+            },
+            {
+              "alt": "wer[%]",
+              "n": 2,
+              "petal": "1805.03294v1/table_03.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "librispeech\u00d72"
+            },
+            {
+              "alt": "dev",
+              "n": 2,
+              "petal": "1904.03288v1/table_02.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "librispeech\u00d72"
+            },
+            {
+              "alt": "dev",
+              "n": 2,
+              "petal": "1904.03288v1/table_03.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "librispeech\u00d72"
+            },
+            {
+              "alt": "dev",
+              "n": 2,
+              "petal": "1904.03288v1/table_04.csv",
+              "prior_linker": "squad\u00d72",
+              "reference": "librispeech\u00d72"
+            },
+            {
+              "alt": "bleu",
+              "n": 1,
+              "petal": "1406.1078v3/table_01.csv",
+              "prior_linker": "squad\u00d71",
+              "reference": "wmt-2014\u00d71"
+            },
+            {
+              "alt": "dev",
+              "n": 1,
+              "petal": "1506.07503v1/table_01.csv",
+              "prior_linker": "squad\u00d71",
+              "reference": "timit\u00d71"
+            },
+            {
+              "alt": "dev",
+              "n": 1,
+              "petal": "1509.06664v4/table_01.csv",
+              "prior_linker": "squad\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "dev",
+              "n": 1,
+              "petal": "1512.08849v2/table_01.csv",
+              "prior_linker": "squad\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "dev",
+              "n": 1,
+              "petal": "1607.04315v3/table_05.csv",
+              "prior_linker": "squad\u00d71",
+              "reference": "NIL\u00d71"
+            },
+            {
+              "alt": "nli",
+              "n": 1,
+              "petal": "1705.02364v5/table_03.csv",
+              "prior_linker": "squad\u00d71",
+              "reference": "snli\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "squad": 28
+            },
+            "reference": {
+              "NIL": 9,
+              "librispeech": 8,
+              "snli": 3,
+              "squad": 2,
+              "timit": 1,
+              "wmt-2014": 1,
+              "wmt-2015": 2,
+              "wmt-2016": 2
+            }
+          }
+        },
+        "purity_alt": 0.79,
+        "purity_doc": 1.0,
+        "purity_population": 0.32,
+        "score": 6.56,
+        "test_mentions": 13,
+        "working_distinct": 8
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.44,
+        "dataset": "s2abel",
+        "differ": 7,
+        "eta2_alt": 0.68,
+        "eta2_doc": 1.0,
+        "interpretations": 1,
+        "key": "ch",
+        "median_petal_size": 1.0,
+        "n": 16,
+        "petals": 11,
+        "petals_alt": 6,
+        "petals_differ": 7,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "wer (%)",
+              "n": 4,
+              "petal": "1610.05256v2/table_02.csv",
+              "prior_linker": "NIL\u00d74",
+              "reference": "NIL\u00d74"
+            },
+            {
+              "alt": "n-gram lm",
+              "n": 2,
+              "petal": "1609.03528v2/table_04.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "wer (%)",
+              "n": 2,
+              "petal": "1610.05256v2/table_01.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "ch",
+              "n": 1,
+              "petal": "1406.7806v2/table_02.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "ch",
+              "n": 1,
+              "petal": "1412.5567v2/table_03.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "ch",
+              "n": 1,
+              "petal": "1505.05899v1/table_06.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "ch",
+              "n": 1,
+              "petal": "1703.02136v1/table_06.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "NIL\u00d71"
+            },
+            {
+              "alt": "ch",
+              "n": 1,
+              "petal": "1703.02136v1/table_08.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "wer [%]",
+              "n": 1,
+              "petal": "1703.02136v1/table_09.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "ch",
+              "n": 1,
+              "petal": "1703.02136v1/table_10.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            },
+            {
+              "alt": "wer[%]",
+              "n": 1,
+              "petal": "1805.03294v1/table_02.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "2000-hub5-english\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "NIL": 16
+            },
+            "reference": {
+              "2000-hub5-english": 7,
+              "NIL": 9
+            }
+          }
+        },
+        "purity_alt": 0.94,
+        "purity_doc": 1.0,
+        "purity_population": 0.56,
+        "score": 4.81,
+        "test_mentions": 16,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.96,
+        "dataset": "s2abel",
+        "differ": 23,
+        "eta2_alt": 0.0,
+        "eta2_doc": 1.0,
+        "interpretations": 6,
+        "key": "train",
+        "median_petal_size": 1.0,
+        "n": 24,
+        "petals": 23,
+        "petals_alt": 5,
+        "petals_differ": 22,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "snli",
+              "n": 2,
+              "petal": "1508.05326v1/table_05.csv",
+              "prior_linker": "pascal-voc-2007\u00d72",
+              "reference": "snli\u00d71; sick\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1412.7062v4/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1506.04579v2/table_06.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1508.05326v1/table_06.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1509.06664v4/table_01.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1511.07122v3/table_02.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1512.08849v2/table_01.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1605.05573v2/table_02.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1605.06885v1/table_02.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1605.06885v1/table_04.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "cityscapes\u00d71"
+            },
+            {
+              "alt": "running time",
+              "n": 1,
+              "petal": "1607.01759v3/table_05.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "yfcc100m\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1607.04315v3/table_01.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1607.04315v3/table_05.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "NIL\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1609.06038v3/table_01.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1611.06612v3/table_05.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1612.01105v2/table_06.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1612.01105v2/table_08.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "cityscapes\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1707.02968v2/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc-2007\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1801.00102v2/table_01.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "accuracy",
+              "n": 1,
+              "petal": "1802.05577v2/table_02.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1803.08904v1/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1809.02794v1/table_04.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "snli\u00d71"
+            },
+            {
+              "alt": "train",
+              "n": 1,
+              "petal": "1809.02983v3/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "cityscapes\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "pascal-voc-2007": 24
+            },
+            "reference": {
+              "NIL": 1,
+              "cityscapes": 3,
+              "pascal-voc": 7,
+              "pascal-voc-2007": 1,
+              "sick": 1,
+              "snli": 10,
+              "yfcc100m": 1
+            }
+          }
+        },
+        "purity_alt": 0.5,
+        "purity_doc": 0.96,
+        "purity_population": 0.42,
+        "score": 4.57,
+        "test_mentions": 24,
+        "working_distinct": 7
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.7,
+        "dataset": "s2abel",
+        "differ": 7,
+        "eta2_alt": 0.36,
+        "eta2_doc": 1.0,
+        "interpretations": 2,
+        "key": "en-de",
+        "median_petal_size": 1.0,
+        "n": 10,
+        "petals": 7,
+        "petals_alt": 5,
+        "petals_differ": 5,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "bleu",
+              "n": 2,
+              "petal": "1706.03762v5/table_02.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "NIL\u00d72"
+            },
+            {
+              "alt": "wmt-14",
+              "n": 2,
+              "petal": "1809.01272v1/table_01.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "wmt-2014\u00d71; wmt-2016\u00d71"
+            },
+            {
+              "alt": "wmt-14",
+              "n": 2,
+              "petal": "1809.01272v1/table_02.csv",
+              "prior_linker": "NIL\u00d72",
+              "reference": "wmt-2016\u00d72"
+            },
+            {
+              "alt": "en-de",
+              "n": 1,
+              "petal": "1710.11041v2/table_01.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "wmt-2014\u00d71"
+            },
+            {
+              "alt": "en-de",
+              "n": 1,
+              "petal": "1804.07755v2/table_02.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "wmt-2016\u00d71"
+            },
+            {
+              "alt": "en-de",
+              "n": 1,
+              "petal": "1804.09057v1/table_02.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "wmt-2016\u00d71"
+            },
+            {
+              "alt": "en-de",
+              "n": 1,
+              "petal": "1808.03867v3/table_03.csv",
+              "prior_linker": "NIL\u00d71",
+              "reference": "NIL\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "NIL": 10
+            },
+            "reference": {
+              "NIL": 3,
+              "wmt-2014": 2,
+              "wmt-2016": 5
+            }
+          }
+        },
+        "purity_alt": 0.7,
+        "purity_doc": 0.9,
+        "purity_population": 0.5,
+        "score": 4.19,
+        "test_mentions": 0,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.93,
+        "dataset": "s2abel",
+        "differ": 14,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 4,
+        "key": "car",
+        "median_petal_size": 1.0,
+        "n": 15,
+        "petals": 15,
+        "petals_alt": 1,
+        "petals_differ": 14,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1412.7062v4/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1506.04579v2/table_06.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1511.07053v3/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "camvid\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1511.07122v3/table_02.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1605.06885v1/table_02.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1605.06885v1/table_04.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "cityscapes\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1606.02147v1/table_06.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "camvid\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1611.06612v3/table_05.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1611.09326v3/table_05.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "camvid\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1612.01105v2/table_06.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1612.01105v2/table_08.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "cityscapes\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1707.02968v2/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc-2007\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1803.08904v1/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "pascal-voc\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1808.00897v1/table_08.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "camvid\u00d71"
+            },
+            {
+              "alt": "car",
+              "n": 1,
+              "petal": "1809.02983v3/table_03.csv",
+              "prior_linker": "pascal-voc-2007\u00d71",
+              "reference": "cityscapes\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "pascal-voc-2007": 15
+            },
+            "reference": {
+              "camvid": 4,
+              "cityscapes": 3,
+              "pascal-voc": 7,
+              "pascal-voc-2007": 1
+            }
+          }
+        },
+        "purity_alt": 0.47,
+        "purity_doc": 1.0,
+        "purity_population": 0.47,
+        "score": 1.26,
+        "test_mentions": 15,
+        "working_distinct": 4
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.92,
+        "dataset": "s2abel",
+        "differ": 11,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 3,
+        "key": "bus",
+        "median_petal_size": 1.0,
+        "n": 12,
+        "petals": 12,
+        "petals_alt": 1,
+        "petals_differ": 11,
+        "petals_mixed": 0,
+        "purity_alt": 0.58,
+        "purity_doc": 1.0,
+        "purity_population": 0.58,
+        "score": 1.14,
+        "test_mentions": 12,
+        "working_distinct": 4
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.36,
+        "dataset": "s2abel",
+        "differ": 4,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 3,
+        "key": "person",
+        "median_petal_size": 1.0,
+        "n": 11,
+        "petals": 11,
+        "petals_alt": 1,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "purity_alt": 0.64,
+        "purity_doc": 1.0,
+        "purity_population": 0.64,
+        "score": 0.87,
+        "test_mentions": 11,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "prior_linker",
+        "contested_share": 0.31,
+        "dataset": "s2abel",
+        "differ": 4,
+        "eta2_alt": 0.04,
+        "eta2_doc": 0.0,
+        "interpretations": 1,
+        "key": "baseline",
+        "median_petal_size": 1.0,
+        "n": 13,
+        "petals": 13,
+        "petals_alt": 7,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "purity_alt": 0.85,
+        "purity_doc": 1.0,
+        "purity_population": 0.69,
+        "score": 0.79,
+        "test_mentions": 6,
+        "working_distinct": 2
+      }
+    ],
+    "with_petal_structure_eta2>=0.5": 5
+  },
+  "wnedwiki": {
+    "median_eta2_doc": 0.0,
+    "mentions": 6765,
+    "populations_n>=10_petals>=3": 8,
+    "sources": [
+      "reference",
+      "refined",
+      "prior_linker"
+    ],
+    "top": [
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.95,
+        "dataset": "wnedwiki",
+        "differ": 18,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 3,
+        "key": "english",
+        "median_petal_size": 1.0,
+        "n": 40,
+        "petals": 40,
+        "petals_alt": 40,
+        "petals_differ": 18,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "Aaron_Thomas_(cricketer)",
+              "n": 1,
+              "petal": "Aaron_Thomas_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Andrew_Carter_(cricketer)",
+              "n": 1,
+              "petal": "Andrew_Carter_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Andrew_Hele",
+              "n": 1,
+              "petal": "Andrew_Hele",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Andrew_Procter_(cricketer)",
+              "n": 1,
+              "petal": "Andrew_Procter_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Arnold_Townsend",
+              "n": 1,
+              "petal": "Arnold_Townsend",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Arthur_Keegan",
+              "n": 1,
+              "petal": "Arthur_Keegan",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Atiq-ul-Rehman",
+              "n": 1,
+              "petal": "Atiq-ul-Rehman",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Beeren_Island",
+              "n": 1,
+              "petal": "Beeren_Island",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Bob_Coverdale",
+              "n": 1,
+              "petal": "Bob_Coverdale",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Chippenham_United_F.C.",
+              "n": 1,
+              "petal": "Chippenham_United_F.C.",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Chris_Rushworth",
+              "n": 1,
+              "petal": "Chris_Rushworth",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Christine_(name)",
+              "n": 1,
+              "petal": "Christine_(name)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English language\u00d71"
+            },
+            {
+              "alt": "Darren_Shadford",
+              "n": 1,
+              "petal": "Darren_Shadford",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Derek_Morgan_(cricketer)",
+              "n": 1,
+              "petal": "Derek_Morgan_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Derrick_Schofield",
+              "n": 1,
+              "petal": "Derrick_Schofield",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Doug_Insole",
+              "n": 1,
+              "petal": "Doug_Insole",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Frank_Mortimer",
+              "n": 1,
+              "petal": "Frank_Mortimer",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Gemaal_Hussain",
+              "n": 1,
+              "petal": "Gemaal_Hussain",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "George_Clifford_Wilson",
+              "n": 1,
+              "petal": "George_Clifford_Wilson",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Harry_Taylor_(rugby_league)",
+              "n": 1,
+              "petal": "Harry_Taylor_(rugby_league)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "James_Barrow",
+              "n": 1,
+              "petal": "James_Barrow",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "John_Moore_(cricketer,_born_1943)",
+              "n": 1,
+              "petal": "John_Moore_(cricketer,_born_1943)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Joseph_Smith_(cricketer)",
+              "n": 1,
+              "petal": "Joseph_Smith_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Larry_Worrell",
+              "n": 1,
+              "petal": "Larry_Worrell",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Maneer_Mirza",
+              "n": 1,
+              "petal": "Maneer_Mirza",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Michael_Youll",
+              "n": 1,
+              "petal": "Michael_Youll",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Paul_New",
+              "n": 1,
+              "petal": "Paul_New",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Peter_Rochford",
+              "n": 1,
+              "petal": "Peter_Rochford",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Peter_Scott_(cricketer)",
+              "n": 1,
+              "petal": "Peter_Scott_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Philip_Threlfall",
+              "n": 1,
+              "petal": "Philip_Threlfall",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "R._F._Bayford",
+              "n": 1,
+              "petal": "R._F._Bayford",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Roger_Clitheroe",
+              "n": 1,
+              "petal": "Roger_Clitheroe",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Rogier_Koordes",
+              "n": 1,
+              "petal": "Rogier_Koordes",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Ron_Ryder",
+              "n": 1,
+              "petal": "Ron_Ryder",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Scotch_and_Soda",
+              "n": 1,
+              "petal": "Scotch_and_Soda",
+              "prior_linker": "English language\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "St._Michael_the_Archangel_Church_(Cleveland,_Ohio)",
+              "n": 1,
+              "petal": "St._Michael_the_Archangel_Church_(Cleveland,_Ohio)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English language\u00d71",
+              "refined": "English language\u00d71"
+            },
+            {
+              "alt": "Stewart_Hutton",
+              "n": 1,
+              "petal": "Stewart_Hutton",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Thomas_Pearsall_(cricketer)",
+              "n": 1,
+              "petal": "Thomas_Pearsall_(cricketer)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Tom_Baxter_(footballer_born_1903)",
+              "n": 1,
+              "petal": "Tom_Baxter_(footballer_born_1903)",
+              "prior_linker": "English language\u00d71",
+              "reference": "English people\u00d71",
+              "refined": "English people\u00d71"
+            },
+            {
+              "alt": "Wijnand_van_der_Sanden",
+              "n": 1,
+              "petal": "Wijnand_van_der_Sanden",
+              "prior_linker": "English language\u00d71",
+              "reference": "English language\u00d71",
+              "refined": "English language\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "English language": 40
+            },
+            "reference": {
+              "England": 11,
+              "English language": 2,
+              "English people": 27
+            },
+            "refined": {
+              "England": 28,
+              "English language": 3,
+              "English people": 9
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.68,
+        "score": 7.43,
+        "test_mentions": 29,
+        "working_distinct": 3
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.86,
+        "dataset": "wnedwiki",
+        "differ": 4,
+        "eta2_alt": 0.29,
+        "eta2_doc": 0.29,
+        "interpretations": 8,
+        "key": "england",
+        "median_petal_size": 1.0,
+        "n": 22,
+        "petals": 16,
+        "petals_alt": 16,
+        "petals_differ": 3,
+        "petals_mixed": 1,
+        "profile": {
+          "petals": [
+            {
+              "alt": "Hugh_Waddell_(rugby_union)",
+              "n": 3,
+              "petal": "Hugh_Waddell_(rugby_union)",
+              "prior_linker": "England\u00d73",
+              "reference": "England national rugby league team\u00d73",
+              "refined": "England national rugby league team\u00d71; England\u00d71; England national rugby union team\u00d71"
+            },
+            {
+              "alt": "Arthur_Keegan",
+              "n": 2,
+              "petal": "Arthur_Keegan",
+              "prior_linker": "England\u00d72",
+              "reference": "England national rugby league team\u00d72",
+              "refined": "England national rugby league team\u00d72"
+            },
+            {
+              "alt": "Derrick_Schofield",
+              "n": 2,
+              "petal": "Derrick_Schofield",
+              "prior_linker": "England\u00d72",
+              "reference": "England national rugby league team\u00d72",
+              "refined": "England national rugby league team\u00d72"
+            },
+            {
+              "alt": "Harry_Taylor_(rugby_league)",
+              "n": 2,
+              "petal": "Harry_Taylor_(rugby_league)",
+              "prior_linker": "England\u00d72",
+              "reference": "England national rugby league team\u00d72",
+              "refined": "England national rugby league team\u00d72"
+            },
+            {
+              "alt": "Ron_Ryder",
+              "n": 2,
+              "petal": "Ron_Ryder",
+              "prior_linker": "England\u00d72",
+              "reference": "England national rugby league team\u00d72",
+              "refined": "England national rugby league team\u00d72"
+            },
+            {
+              "alt": "Cecelia_Joyce",
+              "n": 1,
+              "petal": "Cecelia_Joyce",
+              "prior_linker": "England\u00d71",
+              "reference": "England cricket team\u00d71",
+              "refined": "England cricket team\u00d71"
+            },
+            {
+              "alt": "Davit_Kubriashvili",
+              "n": 1,
+              "petal": "Davit_Kubriashvili",
+              "prior_linker": "England\u00d71",
+              "reference": "England national rugby union team\u00d71",
+              "refined": "England national rugby union team\u00d71"
+            },
+            {
+              "alt": "Doug_Insole",
+              "n": 1,
+              "petal": "Doug_Insole",
+              "prior_linker": "England\u00d71",
+              "reference": "England cricket team\u00d71",
+              "refined": "England cricket team\u00d71"
+            },
+            {
+              "alt": "Green_Lane_railway_station",
+              "n": 1,
+              "petal": "Green_Lane_railway_station",
+              "prior_linker": "England\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Jimmy_Rooney",
+              "n": 1,
+              "petal": "Jimmy_Rooney",
+              "prior_linker": "England\u00d71",
+              "reference": "The Football Association\u00d71",
+              "refined": "England national football team\u00d71"
+            },
+            {
+              "alt": "John_Burton_(political_agent)",
+              "n": 1,
+              "petal": "John_Burton_(political_agent)",
+              "prior_linker": "England\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Krasi,_Thalassa_Kai_T'_Agori_Mou",
+              "n": 1,
+              "petal": "Krasi,_Thalassa_Kai_T'_Agori_Mou",
+              "prior_linker": "England\u00d71",
+              "reference": "England\u00d71",
+              "refined": "England\u00d71"
+            },
+            {
+              "alt": "Leighton_Hodges",
+              "n": 1,
+              "petal": "Leighton_Hodges",
+              "prior_linker": "England\u00d71",
+              "reference": "England national under-20 rugby union team\u00d71",
+              "refined": "England national under-20 rugby union team\u00d71"
+            },
+            {
+              "alt": "Noel_Purcell_(water_polo)",
+              "n": 1,
+              "petal": "Noel_Purcell_(water_polo)",
+              "prior_linker": "England\u00d71",
+              "reference": "England national rugby union team\u00d71",
+              "refined": "England men's national field hockey team\u00d71"
+            },
+            {
+              "alt": "Robert_Alexander_(rugby_union_and_cricket)",
+              "n": 1,
+              "petal": "Robert_Alexander_(rugby_union_and_cricket)",
+              "prior_linker": "England\u00d71",
+              "reference": "England national rugby union team\u00d71",
+              "refined": "England national rugby union team\u00d71"
+            },
+            {
+              "alt": "Tommy_Cairns",
+              "n": 1,
+              "petal": "Tommy_Cairns",
+              "prior_linker": "England\u00d71",
+              "reference": "England national football team\u00d71",
+              "refined": "England national football team\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "England": 22
+            },
+            "reference": {
+              "England": 3,
+              "England cricket team": 2,
+              "England national football team": 1,
+              "England national rugby league team": 11,
+              "England national rugby union team": 3,
+              "England national under-20 rugby union team": 1,
+              "The Football Association": 1
+            },
+            "refined": {
+              "England": 4,
+              "England cricket team": 2,
+              "England men's national field hockey team": 1,
+              "England national football team": 2,
+              "England national rugby league team": 9,
+              "England national rugby union team": 3,
+              "England national under-20 rugby union team": 1
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.5,
+        "score": 4.22,
+        "test_mentions": 12,
+        "working_distinct": 7
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.91,
+        "dataset": "wnedwiki",
+        "differ": 10,
+        "eta2_alt": 1.0,
+        "eta2_doc": 1.0,
+        "interpretations": 8,
+        "key": "new orleans",
+        "median_petal_size": 1.0,
+        "n": 11,
+        "petals": 3,
+        "petals_alt": 3,
+        "petals_differ": 2,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "David_West_(basketball)",
+              "n": 9,
+              "petal": "David_West_(basketball)",
+              "prior_linker": "New Orleans\u00d79",
+              "reference": "2003\u201304 New Orleans Hornets season\u00d72; 2007\u201308 New Orleans Hornets season\u00d72; 2008\u201309 New Orleans Hornets season\u00d72; 2004\u201305 New Orleans Hornets season\u00d71; 2009\u201310 New Orleans Hornets season\u00d71; 2010\u201311 New Orleans Hornets season\u00d71",
+              "refined": "New Orleans\u00d79"
+            },
+            {
+              "alt": "Country_blues",
+              "n": 1,
+              "petal": "Country_blues",
+              "prior_linker": "New Orleans\u00d71",
+              "reference": "New Orleans blues\u00d71",
+              "refined": "New Orleans\u00d71"
+            },
+            {
+              "alt": "June_Preisser",
+              "n": 1,
+              "petal": "June_Preisser",
+              "prior_linker": "New Orleans\u00d71",
+              "reference": "New Orleans\u00d71",
+              "refined": "New Orleans\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "New Orleans": 11
+            },
+            "reference": {
+              "2003\u201304 New Orleans Hornets season": 2,
+              "2004\u201305 New Orleans Hornets season": 1,
+              "2007\u201308 New Orleans Hornets season": 2,
+              "2008\u201309 New Orleans Hornets season": 2,
+              "2009\u201310 New Orleans Hornets season": 1,
+              "2010\u201311 New Orleans Hornets season": 1,
+              "New Orleans": 1,
+              "New Orleans blues": 1
+            },
+            "refined": {
+              "New Orleans": 11
+            }
+          }
+        },
+        "purity_alt": 0.36,
+        "purity_doc": 0.36,
+        "purity_population": 0.18,
+        "score": 3.27,
+        "test_mentions": 2,
+        "working_distinct": 8
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.9,
+        "dataset": "wnedwiki",
+        "differ": 5,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 8,
+        "key": "ireland",
+        "median_petal_size": 1.0,
+        "n": 10,
+        "petals": 5,
+        "petals_alt": 5,
+        "petals_differ": 3,
+        "petals_mixed": 2,
+        "profile": {
+          "petals": [
+            {
+              "alt": "Noel_Purcell_(water_polo)",
+              "n": 4,
+              "petal": "Noel_Purcell_(water_polo)",
+              "prior_linker": "Ireland\u00d74",
+              "reference": "Ireland national rugby union team\u00d72; Ireland at the 1924 Summer Olympics\u00d71; Ireland men's national water polo team\u00d71",
+              "refined": "Ireland\u00d72; Ireland national rugby union team\u00d71; Ireland cricket team\u00d71"
+            },
+            {
+              "alt": "Robert_Alexander_(rugby_union_and_cricket)",
+              "n": 3,
+              "petal": "Robert_Alexander_(rugby_union_and_cricket)",
+              "prior_linker": "Ireland\u00d73",
+              "reference": "Northern Ireland\u00d71; Ireland national rugby union team\u00d71; Ireland cricket team\u00d71",
+              "refined": "Republic of Ireland\u00d71; Ireland national rugby union team\u00d71; Ireland cricket team\u00d71"
+            },
+            {
+              "alt": "Alexander_MacDonnell,_3rd_Earl_of_Antrim",
+              "n": 1,
+              "petal": "Alexander_MacDonnell,_3rd_Earl_of_Antrim",
+              "prior_linker": "Ireland\u00d71",
+              "reference": "Ireland\u00d71",
+              "refined": "Ireland\u00d71"
+            },
+            {
+              "alt": "Bastille_discography",
+              "n": 1,
+              "petal": "Bastille_discography",
+              "prior_linker": "Ireland\u00d71",
+              "reference": "Irish Singles Chart\u00d71",
+              "refined": "Republic of Ireland\u00d71"
+            },
+            {
+              "alt": "River_Bride",
+              "n": 1,
+              "petal": "River_Bride",
+              "prior_linker": "Ireland\u00d71",
+              "reference": "Republic of Ireland\u00d71",
+              "refined": "Republic of Ireland\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Ireland": 10
+            },
+            "reference": {
+              "Ireland": 1,
+              "Ireland at the 1924 Summer Olympics": 1,
+              "Ireland cricket team": 1,
+              "Ireland men's national water polo team": 1,
+              "Ireland national rugby union team": 3,
+              "Irish Singles Chart": 1,
+              "Northern Ireland": 1,
+              "Republic of Ireland": 1
+            },
+            "refined": {
+              "Ireland": 3,
+              "Ireland cricket team": 2,
+              "Ireland national rugby union team": 2,
+              "Republic of Ireland": 3
+            }
+          }
+        },
+        "purity_alt": 0.6,
+        "purity_doc": 0.6,
+        "purity_population": 0.3,
+        "score": 2.32,
+        "test_mentions": 2,
+        "working_distinct": 8
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 1.0,
+        "dataset": "wnedwiki",
+        "differ": 4,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 3,
+        "key": "average",
+        "median_petal_size": 1.0,
+        "n": 10,
+        "petals": 10,
+        "petals_alt": 10,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "profile": {
+          "petals": [
+            {
+              "alt": "Darren_Shadford",
+              "n": 1,
+              "petal": "Darren_Shadford",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Bowling average\u00d71",
+              "refined": "Bowling average\u00d71"
+            },
+            {
+              "alt": "George_Clifford_Wilson",
+              "n": 1,
+              "petal": "George_Clifford_Wilson",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Bowling average\u00d71",
+              "refined": "Bowling average\u00d71"
+            },
+            {
+              "alt": "Jeffris_Hopkins",
+              "n": 1,
+              "petal": "Jeffris_Hopkins",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Batting average\u00d71",
+              "refined": "Batting average (cricket)\u00d71"
+            },
+            {
+              "alt": "John_Moore_(cricketer,_born_1943)",
+              "n": 1,
+              "petal": "John_Moore_(cricketer,_born_1943)",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Batting average\u00d71",
+              "refined": "Batting average (cricket)\u00d71"
+            },
+            {
+              "alt": "Joseph_Smith_(cricketer)",
+              "n": 1,
+              "petal": "Joseph_Smith_(cricketer)",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Bowling average\u00d71",
+              "refined": "Bowling average\u00d71"
+            },
+            {
+              "alt": "Larry_Worrell",
+              "n": 1,
+              "petal": "Larry_Worrell",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Bowling average\u00d71",
+              "refined": "Bowling average\u00d71"
+            },
+            {
+              "alt": "Michael_Youll",
+              "n": 1,
+              "petal": "Michael_Youll",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Bowling average\u00d71",
+              "refined": "Bowling average\u00d71"
+            },
+            {
+              "alt": "Philip_Threlfall",
+              "n": 1,
+              "petal": "Philip_Threlfall",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Bowling average\u00d71",
+              "refined": "Bowling average\u00d71"
+            },
+            {
+              "alt": "Stewart_Hutton",
+              "n": 1,
+              "petal": "Stewart_Hutton",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Batting average\u00d71",
+              "refined": "Batting average (cricket)\u00d71"
+            },
+            {
+              "alt": "Thomas_Pearsall_(cricketer)",
+              "n": 1,
+              "petal": "Thomas_Pearsall_(cricketer)",
+              "prior_linker": "Batting average (cricket)\u00d71",
+              "reference": "Batting average\u00d71",
+              "refined": "Batting average (cricket)\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Batting average (cricket)": 10
+            },
+            "reference": {
+              "Batting average": 4,
+              "Bowling average": 6
+            },
+            "refined": {
+              "Batting average (cricket)": 4,
+              "Bowling average": 6
+            }
+          }
+        },
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.6,
+        "score": 2.3,
+        "test_mentions": 6,
+        "working_distinct": 2
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.9,
+        "dataset": "wnedwiki",
+        "differ": 3,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 7,
+        "key": "scotland",
+        "median_petal_size": 1.0,
+        "n": 10,
+        "petals": 8,
+        "petals_alt": 8,
+        "petals_differ": 3,
+        "petals_mixed": 1,
+        "profile": {
+          "petals": [
+            {
+              "alt": "Hugh_Waddell_(rugby_union)",
+              "n": 2,
+              "petal": "Hugh_Waddell_(rugby_union)",
+              "prior_linker": "Scotland\u00d72",
+              "reference": "Scotland national rugby league team\u00d72",
+              "refined": "Scotland national rugby league team\u00d71; Scotland national rugby union team\u00d71"
+            },
+            {
+              "alt": "Hughie_Wilson",
+              "n": 2,
+              "petal": "Hughie_Wilson",
+              "prior_linker": "Scotland\u00d72",
+              "reference": "Scotland\u00d71; Scotland national football team\u00d71",
+              "refined": "Scotland\u00d71; Scotland national football team\u00d71"
+            },
+            {
+              "alt": "Bastille_discography",
+              "n": 1,
+              "petal": "Bastille_discography",
+              "prior_linker": "Scotland\u00d71",
+              "reference": "Scottish Singles and Albums Charts\u00d71",
+              "refined": "Scotland\u00d71"
+            },
+            {
+              "alt": "Cecelia_Joyce",
+              "n": 1,
+              "petal": "Cecelia_Joyce",
+              "prior_linker": "Scotland\u00d71",
+              "reference": "Scotland women's national cricket team\u00d71",
+              "refined": "Scotland women's national cricket team\u00d71"
+            },
+            {
+              "alt": "Leighton_Hodges",
+              "n": 1,
+              "petal": "Leighton_Hodges",
+              "prior_linker": "Scotland\u00d71",
+              "reference": "Scotland national under-20 rugby union team\u00d71",
+              "refined": "Scotland national under-20 rugby union team\u00d71"
+            },
+            {
+              "alt": "Noel_Purcell_(water_polo)",
+              "n": 1,
+              "petal": "Noel_Purcell_(water_polo)",
+              "prior_linker": "Scotland\u00d71",
+              "reference": "Scotland national rugby union team\u00d71",
+              "refined": "Scotland\u00d71"
+            },
+            {
+              "alt": "Robert_Alexander_(rugby_union_and_cricket)",
+              "n": 1,
+              "petal": "Robert_Alexander_(rugby_union_and_cricket)",
+              "prior_linker": "Scotland\u00d71",
+              "reference": "Scotland national rugby union team\u00d71",
+              "refined": "Scotland national rugby union team\u00d71"
+            },
+            {
+              "alt": "Tommy_Cairns",
+              "n": 1,
+              "petal": "Tommy_Cairns",
+              "prior_linker": "Scotland\u00d71",
+              "reference": "Scotland national football team\u00d71",
+              "refined": "Scotland national football team\u00d71"
+            }
+          ],
+          "sources": {
+            "prior_linker": {
+              "Scotland": 10
+            },
+            "reference": {
+              "Scotland": 1,
+              "Scotland national football team": 2,
+              "Scotland national rugby league team": 2,
+              "Scotland national rugby union team": 2,
+              "Scotland national under-20 rugby union team": 1,
+              "Scotland women's national cricket team": 1,
+              "Scottish Singles and Albums Charts": 1
+            },
+            "refined": {
+              "Scotland": 3,
+              "Scotland national football team": 2,
+              "Scotland national rugby league team": 1,
+              "Scotland national rugby union team": 2,
+              "Scotland national under-20 rugby union team": 1,
+              "Scotland women's national cricket team": 1
+            }
+          }
+        },
+        "purity_alt": 0.9,
+        "purity_doc": 0.9,
+        "purity_population": 0.2,
+        "score": 1.79,
+        "test_mentions": 6,
+        "working_distinct": 7
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.6,
+        "dataset": "wnedwiki",
+        "differ": 4,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 7,
+        "key": "france",
+        "median_petal_size": 1.0,
+        "n": 10,
+        "petals": 10,
+        "petals_alt": 10,
+        "petals_differ": 4,
+        "petals_mixed": 0,
+        "purity_alt": 1.0,
+        "purity_doc": 1.0,
+        "purity_population": 0.4,
+        "score": 1.38,
+        "test_mentions": 4,
+        "working_distinct": 6
+      },
+      {
+        "A": "reference",
+        "B": "refined",
+        "contested_share": 0.4,
+        "dataset": "wnedwiki",
+        "differ": 3,
+        "eta2_alt": 0.0,
+        "eta2_doc": 0.0,
+        "interpretations": 5,
+        "key": "germany",
+        "median_petal_size": 1.0,
+        "n": 10,
+        "petals": 8,
+        "petals_alt": 8,
+        "petals_differ": 3,
+        "petals_mixed": 1,
+        "purity_alt": 0.9,
+        "purity_doc": 0.9,
+        "purity_population": 0.6,
+        "score": 0.8,
+        "test_mentions": 7,
+        "working_distinct": 5
+      }
+    ],
+    "with_petal_structure_eta2>=0.5": 1
+  }
+}

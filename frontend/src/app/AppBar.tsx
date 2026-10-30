@@ -35,6 +35,7 @@ const appBarSelect = {
 } as const;
 
 type DatasetSummaries = Awaited<ReturnType<typeof api.realBoundaryDatasets>>;
+const GOVERNED = "__governed__";
 
 /** App bar: the interface's blue as chrome, white controls, and a display face for the name. */
 export function AppBar({
@@ -42,6 +43,7 @@ export function AppBar({
   datasets,
   datasetKey,
   onDatasetChange,
+  governed = null,
   reviewMention,
   taskTitle,
   undoDisabled,
@@ -55,6 +57,8 @@ export function AppBar({
   datasets: DatasetSummaries;
   datasetKey: RealDatasetKey;
   onDatasetChange: (next: RealDatasetKey) => void;
+  /** Text populations with reference governance, offered as one more entry; selected while one is open. */
+  governed?: { label: string; selected: boolean; onSelect: () => void } | null;
   reviewMention: string;
   taskTitle: string;
   undoDisabled: boolean;
@@ -82,9 +86,9 @@ export function AppBar({
           <Select
             data-testid="dataset-selector"
             label="Dataset"
-            value={datasetKey}
+            value={governed?.selected ? GOVERNED : datasetKey}
             onChange={(event) =>
-              onDatasetChange(event.target.value as RealDatasetKey)
+              event.target.value === GOVERNED ? governed?.onSelect() : onDatasetChange(event.target.value as RealDatasetKey)
             }
           >
             {datasets.map((item) => (
@@ -96,6 +100,7 @@ export function AppBar({
                 {item.name}
               </MenuItem>
             ))}
+            {governed && <MenuItem value={GOVERNED} data-testid="dataset-option-governed">{governed.label}</MenuItem>}
           </Select>
         </FormControl>
       )}

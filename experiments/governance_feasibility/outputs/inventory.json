@@ -1,0 +1,161 @@
+{
+  "AIDA CoNLL-YAGO": {
+    "candidates_or_scores": "ReFinED top-k with scores; Wikipedia anchor prior",
+    "context": "full Reuters articles (licensed)",
+    "predictions": {
+      "REL (pilot documents)": 129,
+      "ReFinED aida_model": 11530,
+      "context-free prior linker": 34923
+    },
+    "reference": 34923,
+    "reports": [
+      "experiments/annotation_repair_feasibility/track_a_human_knowledge.md",
+      "experiments/annotation_repair_feasibility/w1b_refined.md",
+      "experiments/policy_repair_phase2/visrevamp_reframing_recommendation.md"
+    ],
+    "reports_present": {
+      "experiments/annotation_repair_feasibility/track_a_human_knowledge.md": true,
+      "experiments/annotation_repair_feasibility/w1b_refined.md": true,
+      "experiments/policy_repair_phase2/visrevamp_reframing_recommendation.md": true
+    },
+    "second_reference": "CleanCoNLL (dev+test aligned)",
+    "source_records": 11530
+  },
+  "BioDivTab": {
+    "candidates_or_scores": "stored for the 211 interactive predictions only",
+    "context": "real headers; 13 source tables, 37 augmented copies",
+    "predictions": {
+      "context-free Wikidata lookup (pilot sample only)": 187,
+      "interactive Codex session (not reproducible)": 211
+    },
+    "reference": 31468,
+    "reports": [
+      "experiments/general_entity_link_repair/research_recommendation.md",
+      "docs/research-log/biodivtab-scenario-qualification/README.md"
+    ],
+    "reports_present": {
+      "docs/research-log/biodivtab-scenario-qualification/README.md": true,
+      "experiments/general_entity_link_repair/research_recommendation.md": true
+    },
+    "second_reference": null,
+    "source_records": 31468
+  },
+  "CleanCoNLL": {
+    "aligned_mentions": 11318,
+    "note": "a second reference for the AIDA mentions, not an independent dataset",
+    "reference": 34923,
+    "reports": [
+      "experiments/annotation_repair_feasibility/dataset_feasibility.md#3b"
+    ],
+    "reports_present": {
+      "experiments/annotation_repair_feasibility/dataset_feasibility.md#3b": true
+    }
+  },
+  "MAmmoTab25": {
+    "candidates_or_scores": "none published (empty candidate lists, no confidence)",
+    "context": "table rows; headers anonymised (col0..), no captions or source pages",
+    "predictions": {
+      "GRASP (Qwen3-Next-80B, published SemTab 2025)": 84907
+    },
+    "reference": 84907,
+    "reports": [
+      "docs/final-corpus-evaluation.md",
+      "docs/research-log/repair-ceiling-error-decomposition.md",
+      "experiments/semantic_inconsistency_feasibility/EXECUTIVE_SUMMARY.md",
+      "docs/research-log/cross-dataset-transfer-v1/cross_dataset_transfer_report.md"
+    ],
+    "reports_present": {
+      "docs/final-corpus-evaluation.md": true,
+      "docs/research-log/cross-dataset-transfer-v1/cross_dataset_transfer_report.md": true,
+      "docs/research-log/repair-ceiling-error-decomposition.md": true,
+      "experiments/semantic_inconsistency_feasibility/EXECUTIVE_SUMMARY.md": true
+    },
+    "second_reference": null,
+    "source_records": 84907
+  },
+  "MedMentions": {
+    "candidates_or_scores": "none; no biomedical linker run (needs UMLS-derived indexes)",
+    "context": "PubMed abstracts",
+    "predictions": {
+      "context-free prior linker (built here)": 203282
+    },
+    "reference": 203282,
+    "reports": [
+      "experiments/governance_feasibility (this study; first look)"
+    ],
+    "reports_present": {
+      "experiments/governance_feasibility (this study; first look)": true
+    },
+    "second_reference": "full vs st21pv: one team's annotations under two policies",
+    "source_records": 203282
+  },
+  "S2abEL": {
+    "candidates_or_scores": "prior-linker candidates; no strong linker run (PwC KB, not Wikipedia)",
+    "context": "table cells, headers; no paper text",
+    "predictions": {
+      "context-free prior linker (frozen)": 8429
+    },
+    "reference": 8429,
+    "reports": [
+      "experiments/annotation_repair_feasibility/research_decision.md",
+      "experiments/annotation_repair_feasibility/w1a_selection.md"
+    ],
+    "reports_present": {
+      "experiments/annotation_repair_feasibility/research_decision.md": true,
+      "experiments/annotation_repair_feasibility/w1a_selection.md": true
+    },
+    "second_reference": null,
+    "source_records": 8429
+  },
+  "Tough Tables": {
+    "candidates_or_scores": "none at scale",
+    "context": "real rows; headers anonymised, recovered for 124/180 tables",
+    "predictions": {
+      "DreamTeam submission bundled with the benchmark": 7,
+      "context-free Wikidata lookup (pilot sample only)": 193
+    },
+    "reference": 667244,
+    "reports": [
+      "experiments/general_entity_link_repair/research_recommendation.md",
+      "experiments/semantic_inconsistency_feasibility/08_go_no_go_recommendation.md"
+    ],
+    "reports_present": {
+      "experiments/general_entity_link_repair/research_recommendation.md": true,
+      "experiments/semantic_inconsistency_feasibility/08_go_no_go_recommendation.md": true
+    },
+    "second_reference": null,
+    "source_records": 667244
+  },
+  "WNED-CWEB": {
+    "candidates_or_scores": "ReFinED top-k; Wikipedia prior",
+    "context": "ClueWeb page text (licensed)",
+    "predictions": {
+      "ReFinED aida_model (general model not run: disk)": 11116
+    },
+    "reference": 11116,
+    "reports": [
+      "experiments/annotation_repair_feasibility/track_a_human_knowledge.md"
+    ],
+    "reports_present": {
+      "experiments/annotation_repair_feasibility/track_a_human_knowledge.md": true
+    },
+    "second_reference": null,
+    "source_records": 11116
+  },
+  "WNED-WIKI": {
+    "candidates_or_scores": "ReFinED top-k; Wikipedia prior",
+    "context": "Wikipedia article text",
+    "predictions": {
+      "ReFinED aida_model": 6765
+    },
+    "reference": 6765,
+    "reports": [
+      "experiments/annotation_repair_feasibility/track_a_human_knowledge.md"
+    ],
+    "reports_present": {
+      "experiments/annotation_repair_feasibility/track_a_human_knowledge.md": true
+    },
+    "second_reference": null,
+    "source_records": 6765
+  }
+}

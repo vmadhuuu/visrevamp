@@ -1,0 +1,564 @@
+{
+  "eligible_populations": {
+    "development": 381,
+    "held_out": 238
+  },
+  "labor_liberal": [
+    {
+      "actions": 0,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 0,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "grasp",
+      "n": 167,
+      "net": 0,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 0,
+      "authorised": NaN,
+      "damaged": 37,
+      "fixed": 0,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "single_consensus",
+      "n": 167,
+      "net": -37,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 7
+    },
+    {
+      "actions": 1,
+      "authorised": NaN,
+      "damaged": 22,
+      "fixed": 38,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "single_reviewed",
+      "n": 167,
+      "net": 16,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 90
+    },
+    {
+      "actions": 1,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 117,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "table_resolver",
+      "n": 167,
+      "net": 117,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 6,
+      "authorised": true,
+      "damaged": 0,
+      "fixed": 117,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "table_resolver+preview",
+      "n": 167,
+      "net": 117,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 8,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 117,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "table_resolver+arm_checks",
+      "n": 167,
+      "net": 117,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 10,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 128,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "table_reviewed",
+      "n": 167,
+      "net": 128,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 13,
+      "authorised": NaN,
+      "damaged": 10,
+      "fixed": 120,
+      "gold_multi_target": true,
+      "key": "labor",
+      "method": "petal_reviewed",
+      "n": 167,
+      "net": 110,
+      "split": "development",
+      "tables": 10,
+      "wrong_to_wrong": 8
+    },
+    {
+      "actions": 0,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 0,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "grasp",
+      "n": 322,
+      "net": 0,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 0,
+      "authorised": NaN,
+      "damaged": 107,
+      "fixed": 4,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "single_consensus",
+      "n": 322,
+      "net": -103,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 27
+    },
+    {
+      "actions": 1,
+      "authorised": NaN,
+      "damaged": 107,
+      "fixed": 4,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "single_reviewed",
+      "n": 322,
+      "net": -103,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 27
+    },
+    {
+      "actions": 1,
+      "authorised": NaN,
+      "damaged": 18,
+      "fixed": 35,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "table_resolver",
+      "n": 322,
+      "net": 17,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 4
+    },
+    {
+      "actions": 6,
+      "authorised": true,
+      "damaged": 18,
+      "fixed": 36,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "table_resolver+preview",
+      "n": 322,
+      "net": 18,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 3
+    },
+    {
+      "actions": 11,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 36,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "table_resolver+arm_checks",
+      "n": 322,
+      "net": 36,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 14,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 85,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "table_reviewed",
+      "n": 322,
+      "net": 85,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 0
+    },
+    {
+      "actions": 17,
+      "authorised": NaN,
+      "damaged": 0,
+      "fixed": 85,
+      "gold_multi_target": true,
+      "key": "liberal",
+      "method": "petal_reviewed",
+      "n": 322,
+      "net": 85,
+      "split": "development",
+      "tables": 14,
+      "wrong_to_wrong": 0
+    }
+  ],
+  "llm_rules": {
+    "estimate": "held-out eligible populations x 1 call; at Track A / research_decision E-arm rates ($0.01-0.02 per judgment-equivalent, $0.18-0.43 per 20-population run) this is roughly $0.01-0.03 per population before table context; see report",
+    "status": "not run (paid calls need approval)"
+  },
+  "preview_authorised": {
+    "development": "58 of 381",
+    "held_out": "27 of 238"
+  },
+  "share_of_eligible_cells_held_out_gold_multi_target": 81.4,
+  "split_check": {
+    "assigned_differently": [],
+    "heldout_csv_populations_found": 1105,
+    "n_mismatched": 0
+  },
+  "summary": {
+    "development": {
+      "all eligible": {
+        "cells": 9562,
+        "methods": [
+          {
+            "actions": 0,
+            "damaged": 0,
+            "fixed": 0,
+            "method": "grasp",
+            "net": 0,
+            "net_per_action": null,
+            "wrong_to_wrong": 0
+          },
+          {
+            "actions": 2432,
+            "damaged": 252,
+            "fixed": 3616,
+            "method": "petal_reviewed",
+            "net": 3364,
+            "net_per_action": 1.38,
+            "wrong_to_wrong": 1710
+          },
+          {
+            "actions": 0,
+            "damaged": 1127,
+            "fixed": 237,
+            "method": "single_consensus",
+            "net": -890,
+            "net_per_action": null,
+            "wrong_to_wrong": 2136
+          },
+          {
+            "actions": 381,
+            "damaged": 910,
+            "fixed": 1610,
+            "method": "single_reviewed",
+            "net": 700,
+            "net_per_action": 1.84,
+            "wrong_to_wrong": 3540
+          },
+          {
+            "actions": 381,
+            "damaged": 330,
+            "fixed": 349,
+            "method": "table_resolver",
+            "net": 19,
+            "net_per_action": 0.05,
+            "wrong_to_wrong": 997
+          },
+          {
+            "actions": 993,
+            "damaged": 3,
+            "fixed": 730,
+            "method": "table_resolver+arm_checks",
+            "net": 727,
+            "net_per_action": 0.73,
+            "wrong_to_wrong": 3
+          },
+          {
+            "actions": 1057,
+            "damaged": 19,
+            "fixed": 688,
+            "method": "table_resolver+preview",
+            "net": 669,
+            "net_per_action": 0.63,
+            "wrong_to_wrong": 3
+          },
+          {
+            "actions": 3296,
+            "damaged": 83,
+            "fixed": 4671,
+            "method": "table_reviewed",
+            "net": 4588,
+            "net_per_action": 1.39,
+            "wrong_to_wrong": 685
+          }
+        ],
+        "populations": 381
+      },
+      "gold multi-target (analysis only)": {
+        "cells": 7998,
+        "methods": [
+          {
+            "actions": 0,
+            "damaged": 0,
+            "fixed": 0,
+            "method": "grasp",
+            "net": 0,
+            "net_per_action": null,
+            "wrong_to_wrong": 0
+          },
+          {
+            "actions": 2045,
+            "damaged": 252,
+            "fixed": 3061,
+            "method": "petal_reviewed",
+            "net": 2809,
+            "net_per_action": 1.37,
+            "wrong_to_wrong": 1710
+          },
+          {
+            "actions": 0,
+            "damaged": 992,
+            "fixed": 81,
+            "method": "single_consensus",
+            "net": -911,
+            "net_per_action": null,
+            "wrong_to_wrong": 2038
+          },
+          {
+            "actions": 293,
+            "damaged": 903,
+            "fixed": 1080,
+            "method": "single_reviewed",
+            "net": 177,
+            "net_per_action": 0.6,
+            "wrong_to_wrong": 3515
+          },
+          {
+            "actions": 293,
+            "damaged": 187,
+            "fixed": 247,
+            "method": "table_resolver",
+            "net": 60,
+            "net_per_action": 0.2,
+            "wrong_to_wrong": 903
+          },
+          {
+            "actions": 782,
+            "damaged": 3,
+            "fixed": 596,
+            "method": "table_resolver+arm_checks",
+            "net": 593,
+            "net_per_action": 0.76,
+            "wrong_to_wrong": 3
+          },
+          {
+            "actions": 758,
+            "damaged": 19,
+            "fixed": 531,
+            "method": "table_resolver+preview",
+            "net": 512,
+            "net_per_action": 0.68,
+            "wrong_to_wrong": 3
+          },
+          {
+            "actions": 2959,
+            "damaged": 83,
+            "fixed": 4116,
+            "method": "table_reviewed",
+            "net": 4033,
+            "net_per_action": 1.36,
+            "wrong_to_wrong": 685
+          }
+        ],
+        "populations": 293
+      }
+    },
+    "held_out": {
+      "all eligible": {
+        "cells": 5109,
+        "methods": [
+          {
+            "actions": 0,
+            "damaged": 0,
+            "fixed": 0,
+            "method": "grasp",
+            "net": 0,
+            "net_per_action": null,
+            "wrong_to_wrong": 0
+          },
+          {
+            "actions": 1566,
+            "damaged": 151,
+            "fixed": 1876,
+            "method": "petal_reviewed",
+            "net": 1725,
+            "net_per_action": 1.1,
+            "wrong_to_wrong": 971
+          },
+          {
+            "actions": 0,
+            "damaged": 837,
+            "fixed": 173,
+            "method": "single_consensus",
+            "net": -664,
+            "net_per_action": null,
+            "wrong_to_wrong": 1486
+          },
+          {
+            "actions": 238,
+            "damaged": 421,
+            "fixed": 854,
+            "method": "single_reviewed",
+            "net": 433,
+            "net_per_action": 1.82,
+            "wrong_to_wrong": 1740
+          },
+          {
+            "actions": 238,
+            "damaged": 370,
+            "fixed": 139,
+            "method": "table_resolver",
+            "net": -231,
+            "net_per_action": -0.97,
+            "wrong_to_wrong": 899
+          },
+          {
+            "actions": 567,
+            "damaged": 0,
+            "fixed": 348,
+            "method": "table_resolver+arm_checks",
+            "net": 348,
+            "net_per_action": 0.61,
+            "wrong_to_wrong": 0
+          },
+          {
+            "actions": 684,
+            "damaged": 0,
+            "fixed": 389,
+            "method": "table_resolver+preview",
+            "net": 389,
+            "net_per_action": 0.57,
+            "wrong_to_wrong": 3
+          },
+          {
+            "actions": 1762,
+            "damaged": 177,
+            "fixed": 2033,
+            "method": "table_reviewed",
+            "net": 1856,
+            "net_per_action": 1.05,
+            "wrong_to_wrong": 806
+          }
+        ],
+        "populations": 238
+      },
+      "gold multi-target (analysis only)": {
+        "cells": 4157,
+        "methods": [
+          {
+            "actions": 0,
+            "damaged": 0,
+            "fixed": 0,
+            "method": "grasp",
+            "net": 0,
+            "net_per_action": null,
+            "wrong_to_wrong": 0
+          },
+          {
+            "actions": 1289,
+            "damaged": 149,
+            "fixed": 1435,
+            "method": "petal_reviewed",
+            "net": 1286,
+            "net_per_action": 1.0,
+            "wrong_to_wrong": 965
+          },
+          {
+            "actions": 0,
+            "damaged": 745,
+            "fixed": 52,
+            "method": "single_consensus",
+            "net": -693,
+            "net_per_action": null,
+            "wrong_to_wrong": 1345
+          },
+          {
+            "actions": 178,
+            "damaged": 418,
+            "fixed": 431,
+            "method": "single_reviewed",
+            "net": 13,
+            "net_per_action": 0.07,
+            "wrong_to_wrong": 1720
+          },
+          {
+            "actions": 178,
+            "damaged": 287,
+            "fixed": 53,
+            "method": "table_resolver",
+            "net": -234,
+            "net_per_action": -1.31,
+            "wrong_to_wrong": 770
+          },
+          {
+            "actions": 402,
+            "damaged": 0,
+            "fixed": 221,
+            "method": "table_resolver+arm_checks",
+            "net": 221,
+            "net_per_action": 0.55,
+            "wrong_to_wrong": 0
+          },
+          {
+            "actions": 448,
+            "damaged": 0,
+            "fixed": 243,
+            "method": "table_resolver+preview",
+            "net": 243,
+            "net_per_action": 0.54,
+            "wrong_to_wrong": 3
+          },
+          {
+            "actions": 1540,
+            "damaged": 175,
+            "fixed": 1598,
+            "method": "table_reviewed",
+            "net": 1423,
+            "net_per_action": 0.92,
+            "wrong_to_wrong": 795
+          }
+        ],
+        "populations": 178
+      }
+    }
+  }
+}

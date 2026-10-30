@@ -514,3 +514,35 @@ def test_concurrent_writers_on_the_same_version_produce_one_version_and_one_conf
     with SessionLocal() as db:
         history = decision_history(db, did)
     assert [(v["version"], v["reason"]) for v in history] == [(1, DRAFT["rationale"]), (2, "second writer")]
+
+
+# ---- dataset-agnostic scopes and sources ------------------------------------------------------
+
+
+def test_feature_condition_scopes_a_decision_to_a_label_free_context_group():
+    """Any grouping a dataset provides in `features` can bound a scope, not only the fixed fields."""
+    c = case({**occ("a", "d1", NIL, Q_A), "features": {"desk": "SOCCER"}},
+             {**occ("b", "d2", NIL, Q_A), "features": {"desk": "NEWS"}},
+             {**occ("c", "d3", NIL, Q_A), "features": {}})
+    scope = {"kind": "subgroup", "surface": "Alpha", "conditions": [{"field": "feature", "key": "desk", "op": "equals", "value": "soccer"}]}
+    p = plan(c, [decision("x", "explicit_label", scope, label=Q_B)])
+    assert [status(p, o).status for o in "abc"] == ["changed", "retained", "retained"]
+    assert p.reach["x"]["in"] == 1
+    with pytest.raises(ValidationError, match="feature key"):
+        decision("y", "explicit_label", {**scope, "conditions": [{"field": "feature", "op": "equals", "value": "x"}]}, label=Q_B)
+    with pytest.raises(ValidationError, match="feature key"):
+        decision("y", "explicit_label", {**scope, "conditions": [{"field": "context", "key": "desk", "op": "contains", "value": "x"}]}, label=Q_B)
+
+
+def test_an_ai_prediction_source_can_be_adopted_when_a_dataset_has_one_reference():
+    """select_reference names a source: a reference or a prediction source; unknown names are 422."""
+    single = Case.model_validate({"id": "unit", "title": "unit", "working_reference": "work", "references": {"work": "working labels"},
+                                  "occurrences": [{"id": "a", "document_id": "d1", "surface": "Alpha", "references": {"work": NIL},
+                                                   "predictions": [{"source": "model", "label": Q_A}]},
+                                                  {"id": "b", "document_id": "d1", "surface": "Alpha", "references": {"work": Q_B},
+                                                   "predictions": []}]})
+    p = plan(single, [decision("x", "select_reference", CORPUS, reference="model")])
+    assert status(p, "a").status == "changed" and status(p, "a").reason == "authority: model"
+    assert status(p, "b").status == "unresolved"  # the source says nothing here; nothing is silently kept
+    with pytest.raises(PlanningError, match="unknown source"):
+        plan(single, [decision("x", "select_reference", CORPUS, reference="nobody")])

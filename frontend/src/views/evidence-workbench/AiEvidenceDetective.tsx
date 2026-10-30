@@ -313,7 +313,10 @@ export function AiEvidenceDetective({ item, candidates, inspectedId, onInspect, 
     {(searching || phase === "failed") && <div className="inv-mode">
       <span className="inv-status" data-phase={phase} role="status">
         {searching ? <><i className="inv-spinner" aria-hidden="true" />Investigating{phase === "investigating" && elapsed > 0 ? ` · ${elapsed}s` : ""}</>
-          : <>AI unavailable<button type="button" onClick={() => void refetch()}><RefreshCw size={13} />Retry</button></>}
+          : data?.unavailable_reason === "policy" || data?.unavailable_reason === "not_configured"
+            // Intentionally off: a quiet note, not an error with a Retry that cannot succeed.
+            ? <span data-testid="ai-off-note" className="font-normal text-slate-500">{data.unavailable_reason === "policy" ? "AI assistant off for this source (not sent to a provider)" : "AI assistant not configured"}</span>
+            : <>AI unavailable<button type="button" onClick={() => void refetch()}><RefreshCw size={13} />Retry</button></>}
       </span>
     </div>}
     {challenge && <div className="inv-revised">Revised after your challenge <button type="button" onClick={() => { setChallenge(null); setChosenId(null); setSelection(null); onFocus([], []); }}>Back to original</button></div>}

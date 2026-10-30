@@ -1,6 +1,8 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { AnnotationCase } from "../types";
-import { GovernanceContext, occurrenceIdOf } from "./context";
+import { GovernanceContext, occurrenceIdOf, type Governance } from "./context";
+import type { DecisionAction } from "./decisionForm";
+import { defaultGrouping } from "./model";
 import { useReferenceGovernance } from "./useReferenceGovernance";
 
 type ProviderProps = {
@@ -11,13 +13,19 @@ type ProviderProps = {
 };
 
 /**
- * Reference governance for a bridged planner region. Views 2 and 3 read it with `useGovernance()`
- * and render their governance panels only when it is present, so ordinary regions are unchanged.
+ * Reference governance for a bridged planner region. Views 1-4 read it with `useGovernance()` and
+ * render their governance panels only when it is present, so ordinary regions are unchanged.
  */
 export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, children }: ProviderProps) {
   const governance = useReferenceGovernance(caseId);
+  // Until the reviewer picks a grouping, the case's own default (the finest one that fits).
+  const [chosenGrouping, setGroupingKey] = useState<string | null>(null);
+  const groupingKey = chosenGrouping ?? (governance.caseData ? defaultGrouping(governance.caseData).key : "document");
+  const [action, setAction] = useState<DecisionAction | null>(null);
+  const [highlight, setHighlight] = useState<Governance["highlight"]>(null);
   return (
-    <GovernanceContext.Provider value={{ ...governance, selectedOccurrenceId: occurrenceIdOf(selectedCase), selectOccurrence: onSelectOccurrence }}>
+    <GovernanceContext.Provider value={{ ...governance, selectedOccurrenceId: occurrenceIdOf(selectedCase), selectOccurrence: onSelectOccurrence,
+      groupingKey, setGroupingKey, action, setAction, highlight, setHighlight }}>
       {children}
     </GovernanceContext.Provider>
   );

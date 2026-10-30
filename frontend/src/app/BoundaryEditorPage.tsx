@@ -1,9 +1,11 @@
 import { Alert, Box, CircularProgress, Stack, Typography } from "@mui/material";
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError } from "../services/api";
 import { referencePlanApi } from "../services/referencePlanApi";
 import { GovernanceScope } from "../governance/GovernanceContext";
+import { WorkflowGuide } from "../governance/WorkflowGuide";
+import { datasetHref, planHref } from "./startRoutes";
 import { referencePlanCaseOf } from "../governance/context";
 import type {
   BoundaryHypothesis,
@@ -42,6 +44,7 @@ import type { ProposalDelta } from "../views/petal-graph/ProposalDeltaBar";
 import { useBoundaryTeaching } from "../views/petal-graph/hooks/useBoundaryTeaching";
 import { clueCondition, evaluateBoundaryClue, isClueCondition } from "../views/petal-graph/logic/boundaryClue";
 import { ConsequencePreviewPanel } from "../views/consequence-preview/ConsequencePreviewPanel";
+import { ConsequenceDock } from "../views/consequence-preview/ConsequenceDock";
 import type { ImpactOutcome } from "../views/consequence-preview/impactSegments";
 import { useConsequencePreview } from "../views/consequence-preview/useConsequencePreview";
 import { AppBar } from "./AppBar";
@@ -62,7 +65,7 @@ const RESTORE_LATEST_BOUNDARY_ON_LOAD = false;
 export function BoundaryEditorPage() {
   const queryClient = useQueryClient();
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
-  // ?plan=<case> opens a reference-planner case (OSCE, Wall Street) as a review region, outside
+  // ?plan=<case> opens a reference-planner case as a review region, outside
   // the dataset queue, like an explicit fixture region (backend reference_planner/region_bridge.py).
   const planCaseId = params.get("plan") ?? "";
   const initialRegion = params.get("region") ?? (planCaseId ? `reference-plan-${planCaseId}` : "");
@@ -137,10 +140,13 @@ export function BoundaryEditorPage() {
   const openedRegionRef = useRef("");
   const consequenceSessionStartedAt = useRef(new Date().toISOString());
 
+  // Text populations with reference governance: one more entry in the Dataset menu.
+  const planCases = useQuery({ queryKey: ["reference-plan", "cases"], queryFn: () => referencePlanApi.cases(), staleTime: Infinity });
   const datasets = useQuery({
     queryKey: ["real-boundary-datasets"],
     queryFn: api.realBoundaryDatasets,
-    enabled: !explicitFixture,
+    // Also in planner mode, where the Dataset menu lets the reviewer leave for a table dataset.
+    enabled: !explicitFixture || Boolean(planCaseId),
     retry: false,
   });
   const opportunities = useQuery({
@@ -957,6 +963,26 @@ export function BoundaryEditorPage() {
     openExploreTask.mutate({ dataset: datasetKey, id, token });
   };
 
+  // The Dataset menu, shared by the workspace and its loading / empty / error states, so a reviewer is never
+  // stuck in a dataset with nothing to review.
+  const datasetMenu = {
+    showDatasetSelector: !explicitFixture || Boolean(planCaseId),
+    datasets: datasets.data ?? [],
+    datasetKey,
+    onDatasetChange: (next: RealDatasetKey) => (planCaseId ? window.location.assign(datasetHref(next)) : switchDataset(next)),
+    governed: planCases.data?.length ? {
+      label: `Text populations (${planCases.data.length})`,
+      selected: Boolean(planCaseId),
+      onSelect: () => { if (!planCaseId) window.location.assign(planHref(planCases.data![0].id)); },
+    } : null,
+  };
+  const withMenu = (body: ReactNode) => (
+    <Box className="grid h-dvh w-full grid-rows-[48px_minmax(0,1fr)] overflow-hidden">
+      <AppBar {...datasetMenu} reviewMention="" taskTitle="No review task open" undoDisabled onUndo={() => undefined}
+        revertDisabled onRevert={() => undefined} historyDisabled onOpenHistory={() => undefined} />
+      {body}
+    </Box>
+  );
   if (
     (!explicitFixture && (datasets.isLoading || opportunities.isLoading)) ||
     (unknownRegion && restoredTask.isPending) ||
@@ -965,11 +991,11 @@ export function BoundaryEditorPage() {
     (repairReady && boundaryId && directBoundary.isLoading) ||
     (repairReady && !explicitFixture && !boundaryId && latestBoundary.isLoading)
   )
-    return (
-      <Stack className="h-dvh" alignItems="center" justifyContent="center">
+    return withMenu(
+      <Stack className="min-h-0" alignItems="center" justifyContent="center">
         <CircularProgress />
         <Typography>Loading entity-linking review patterns…</Typography>
-      </Stack>
+      </Stack>,
     );
   if (
     datasets.error ||
@@ -979,8 +1005,8 @@ export function BoundaryEditorPage() {
     directBoundary.error ||
     latestBoundary.error
   )
-    return (
-      <Box className="flex h-dvh items-center justify-center bg-slate-100 p-8">
+    return withMenu(
+      <Box className="flex min-h-0 items-center justify-center bg-slate-100 p-8">
         <Alert severity="error">
           Could not open the workspace.{" "}
           {String(
@@ -992,16 +1018,16 @@ export function BoundaryEditorPage() {
               latestBoundary.error,
           )}
         </Alert>
-      </Box>
+      </Box>,
     );
   if (!region.data)
-    return (
-      <Box className="flex h-dvh items-center justify-center">
+    return withMenu(
+      <Box className="flex min-h-0 items-center justify-center">
         <Alert severity="info">
           No actionable entity-linking review pattern is available for this
-          dataset.
+          dataset. Choose another from the Dataset menu.
         </Alert>
-      </Box>
+      </Box>,
     );
 
   const patterns: ProvisionalPattern[] = region.data.patterns?.length
@@ -1340,6 +1366,41 @@ export function BoundaryEditorPage() {
   const impactProjection = displayWorking.proposed_correction && !historical ? impactQuery.data ?? null : null;
   const impactPending = impactQuery.isFetching || impactQuery.isPlaceholderData || proposalMutation.isPending;
 
+  // The machine-boundary Repair Impact panel; in a governed region it sits in the consequence dock.
+  const machinePanel = (switcher: ReactNode) => (
+    <ConsequencePreviewPanel
+      switcher={switcher}
+      taught={consequenceTaught}
+      saveDisabled={!dirty || save.isPending || Boolean(historical) || !working.proposed_correction}
+      saving={save.isPending}
+      onSave={() => save.mutate()}
+      expanded={consequencesExpanded}
+      onToggle={() => openImpact()}
+      onClose={() => setConsequencesExpanded(false)}
+      drawerMounted={drawerMounted}
+      impact={{
+        projection: impactProjection,
+        hypothetical: !consequenceTaught,
+        pending: impactPending,
+        resetKey: JSON.stringify([regionId, displayWorking.proposed_correction?.target_case_id, displayWorking.proposed_correction?.decision, displayWorking.proposed_correction?.proposed_entity?.uri ?? displayWorking.proposed_correction?.proposed_entity?.entity_id]),
+        hasCorrection: Boolean(displayWorking.proposed_correction),
+        active: impactOutcome,
+        expanded: consequencesExpanded,
+        onSegment: openImpact,
+      }}
+      diff={{
+        cases: mapCases,
+        correction: displayWorking.proposed_correction,
+        projection: impactProjection,
+        hypothetical: !consequenceTaught,
+        selectedCaseId,
+        onCaseSelect: (caseId) => selectCase(caseId, false),
+        active: impactOutcome,
+        onActiveChange: setImpactOutcome,
+      }}
+    />
+  );
+
   return (
     <Box
       className={cx(
@@ -1348,10 +1409,7 @@ export function BoundaryEditorPage() {
       )}
     >
       <AppBar
-        showDatasetSelector={!explicitFixture}
-        datasets={datasets.data ?? []}
-        datasetKey={datasetKey}
-        onDatasetChange={switchDataset}
+        {...datasetMenu}
         reviewMention={reviewMention}
         taskTitle={selectedOpportunity?.title ?? region.data.name}
         undoDisabled={!undoStack.length || Boolean(historical)}
@@ -1367,10 +1425,14 @@ export function BoundaryEditorPage() {
         className={cx(
           // Fractional columns with zero minimums: every view takes its share of the actual
           // window and lays its content out for that width; nothing assumes a large screen.
-          "grid min-h-0 min-w-[1180px] grid-cols-[minmax(0,19fr)_minmax(0,28fr)_minmax(0,53fr)] grid-rows-[minmax(0,1fr)] gap-1.5 overflow-hidden p-1.5 text-slate-900",
+          "grid min-h-0 min-w-[1180px] grid-cols-[minmax(0,19fr)_minmax(0,28fr)_minmax(0,53fr)] gap-1.5 overflow-hidden p-1.5 text-slate-900",
+          planCase ? "grid-rows-[auto_minmax(0,1fr)]" : "grid-rows-[minmax(0,1fr)]",
           canvasBackground,
         )}
       >
+        {/* One governance provider (no DOM) spans Views 1-4, so they share the case, the draft, the grouping and highlights. */}
+        <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence}>
+        {planCase && <WorkflowGuide />}
         <OpportunityOverview
           recommended={explicitFixture && selectedOpportunity ? [selectedOpportunity] : (opportunities.data ?? [])}
           discovered={exploration.data?.tasks ?? []}
@@ -1389,7 +1451,6 @@ export function BoundaryEditorPage() {
 
         {/* View 2 has one fixed height for every mention (enough for its neighbour rows and eight rows
             from other tables); View 3 takes the rest. Each scrolls internally. */}
-        <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence}>
         <div aria-busy={regionStale || undefined} className={cx("grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[min(62%,440px)_minmax(220px,1fr)] gap-1.5", regionStale && "pointer-events-none")}>
           <SourceContextExplorer
             selectedCaseId={selectedCaseId}
@@ -1418,9 +1479,8 @@ export function BoundaryEditorPage() {
             onHypothesis={(next) => selectedCase && setHypotheses((current) => JSON.stringify(current[selectedCase.annotation_id] ?? null) === JSON.stringify(next) ? current : { ...current, [selectedCase.annotation_id]: next })}
           />
         </div>
-        </GovernanceScope>
 
-        <div data-testid="repair-column" aria-busy={regionStale || undefined} className={cx("relative grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)_86px] gap-1.5", regionStale && "pointer-events-none")}>
+        <div data-testid="repair-column" aria-busy={regionStale || undefined} className={cx("relative grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5", planCase ? "grid-rows-[minmax(0,1fr)_auto]" : "grid-rows-[minmax(0,1fr)_86px]", regionStale && "pointer-events-none")}>
           <PetalGraphView
             proposalDelta={proposalDelta}
             onFilter={filterBoundaryCases}
@@ -1491,37 +1551,12 @@ export function BoundaryEditorPage() {
             }}
           />
 
-          <ConsequencePreviewPanel
-            taught={consequenceTaught}
-            saveDisabled={!dirty || save.isPending || Boolean(historical) || !working.proposed_correction}
-            saving={save.isPending}
-            onSave={() => save.mutate()}
-            expanded={consequencesExpanded}
-            onToggle={() => openImpact()}
-            onClose={() => setConsequencesExpanded(false)}
-            drawerMounted={drawerMounted}
-            impact={{
-              projection: impactProjection,
-              hypothetical: !consequenceTaught,
-              pending: impactPending,
-              resetKey: JSON.stringify([regionId, displayWorking.proposed_correction?.target_case_id, displayWorking.proposed_correction?.decision, displayWorking.proposed_correction?.proposed_entity?.uri ?? displayWorking.proposed_correction?.proposed_entity?.entity_id]),
-              hasCorrection: Boolean(displayWorking.proposed_correction),
-              active: impactOutcome,
-              expanded: consequencesExpanded,
-              onSegment: openImpact,
-            }}
-            diff={{
-              cases: mapCases,
-              correction: displayWorking.proposed_correction,
-              projection: impactProjection,
-              hypothetical: !consequenceTaught,
-              selectedCaseId,
-              onCaseSelect: (caseId) => selectCase(caseId, false),
-              active: impactOutcome,
-              onActiveChange: setImpactOutcome,
-            }}
-          />
+          {planCase
+            ? <ConsequenceDock renderMachine={machinePanel} correctionKey={showingOpeningPreview || !displayWorking.proposed_correction ? null
+              : JSON.stringify([displayWorking.proposed_correction.target_case_id, displayWorking.proposed_correction.decision, displayWorking.proposed_correction.proposed_entity?.uri ?? displayWorking.proposed_correction.proposed_entity?.entity_id])} />
+            : machinePanel(null)}
         </div>
+        </GovernanceScope>
       </main>
 
       <BoundaryHistoryDrawer
