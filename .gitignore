@@ -57,3 +57,8 @@ experiments/*/data/
 # ---- large regenerable outputs ----------------------------------------------------------------
 experiments/*/outputs/**/*.parquet
 sim/results/**/decision_log.jsonl
+
+# ---- restricted material (docs/security/history-audit.md) -----------------------------------
+# Reviewer answer keys live outside the repository; a re-run of the adjudication export must not
+# re-add them. (Already-tracked copies stay tracked until removed with `git rm --cached`.)
+*_DO_NOT_SHOW_REVIEWERS.jsonl
