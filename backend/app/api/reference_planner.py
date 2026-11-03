@@ -92,7 +92,9 @@ def list_cases() -> list[dict[str, Any]]:
              "references": c.references, "occurrence_count": len(c.occurrences),
              "document_count": len({o.document_id for o in c.occurrences}), "dataset_id": dataset_of(c.id),
              "prediction_sources": sorted({p.source for o in c.occurrences for p in o.predictions}),
-             "disputed_count": _disputed(c)} for c in map(load_case, case_ids())]
+             "disputed_count": _disputed(c),
+             "annotator_split_count": sum(1 for o in c.occurrences if o.panel and o.panel.disagreement != "none")}
+            for c in map(load_case, case_ids())]
 
 
 @router.get("/cases/{case_id}", response_model=Case)

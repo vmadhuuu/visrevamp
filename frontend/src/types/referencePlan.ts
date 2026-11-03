@@ -19,6 +19,17 @@ export type PlanPrediction = {
   provenance: Record<string, unknown>;
 };
 
+/** How many anonymous annotators marked a span with a label (who chose what is not published). */
+export type AnnotatorVote = { label: PlanLabel; annotators: number; surface: string; start?: number | null; end?: number | null };
+
+/** Anonymous multi-annotator evidence for one mention; `disagreement` describes the split, not who is right. */
+export type AnnotatorPanel = {
+  size: number;
+  votes: AnnotatorVote[];
+  marked_by: number;
+  disagreement: "none" | "entity" | "boundary" | "detection" | "mixed";
+};
+
 export type PlanOccurrence = {
   id: string;
   document_id: string;
@@ -26,9 +37,10 @@ export type PlanOccurrence = {
   surface: string;
   context: { left?: string; right?: string };
   features: Record<string, string>;
-  /** Labels from each reference; the working reference supplies the current label. */
+  /** Labels from each human reference the dataset has (possibly none, possibly not every mention). */
   references: Record<string, PlanLabel>;
   predictions: PlanPrediction[];
+  panel?: AnnotatorPanel;
 };
 
 export type ReferenceUsage = {
@@ -58,6 +70,8 @@ export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "w
   prediction_sources?: string[];
   /** Mentions where a reference or AI prediction disagrees with the working annotation. */
   disputed_count?: number;
+  /** Mentions whose annotator panel was not unanimous (mention, span or entity). */
+  annotator_split_count?: number;
 };
 
 /** A corpus the planner's cases come from; references and AI sources are versions of it, not datasets. */
@@ -70,6 +84,8 @@ export type PlanDataset = {
   status: "integrated" | "prototype";
   status_note: string;
   annotation_versions: Array<{ source: string; kind: "reference" | "prediction"; label: string; description: string }>;
+  /** Anonymous annotator panel the dataset publishes, if any. */
+  annotator_panel?: { size: number; description: string } | null;
   cases: string[];
 };
 

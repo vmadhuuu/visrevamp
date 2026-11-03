@@ -14,6 +14,7 @@ import englandCase from "../../../backend/app/reference_planner/fixtures/england
 import washingtonCase from "../../../backend/app/reference_planner/fixtures/washington.json";
 import aidaDataset from "../../../backend/app/reference_planner/fixtures/datasets/aida-conll-yago.json";
 import { GovernanceProvider } from "../governance/GovernanceContext";
+import { currentLabel } from "../governance/model";
 import { referencePlanApi } from "../services/referencePlanApi";
 import type { AnnotationCase, DecisionDraft, PlanCase, PlanCaseSummary, PlanDataset, ReferenceDecision, RepairPlan } from "../types";
 import recorded from "./referencePlans.json";
@@ -40,7 +41,7 @@ export const dataset = aidaDataset as unknown as PlanDataset;
 export function caseSummaries(): PlanCaseSummary[] {
   return Object.values(cases).map((item) => {
     const disputed = item.occurrences.filter((o) => {
-      const current = JSON.stringify(o.references[item.working_reference]);
+      const current = JSON.stringify(currentLabel(item, o));
       return Object.values(o.references).some((label) => JSON.stringify(label) !== current) || o.predictions.some((p) => JSON.stringify(p.label) !== current);
     }).length;
     return { id: item.id, title: item.title, description: item.description, working_reference: item.working_reference, references: item.references,

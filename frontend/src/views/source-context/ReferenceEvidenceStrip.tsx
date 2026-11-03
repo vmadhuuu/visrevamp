@@ -3,9 +3,9 @@ import { Tooltip } from "@mui/material";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { labelKey, labelText } from "../../governance/decisionForm";
 import { useGovernance } from "../../governance/context";
-import { candidateLabels, evidenceRows, groupingByKey, groupingOptions, groupOf, interpretations, sourceRoles } from "../../governance/model";
+import { candidateLabels, currentLabel, evidenceRows, groupingByKey, groupingOptions, groupOf, interpretations, sourceRoles } from "../../governance/model";
 import { OUTCOME } from "../../governance/outcomeStatus";
-import type { PlanLabel, PlanOutcome } from "../../types";
+import type { AnnotatorPanel, PlanLabel, PlanOutcome } from "../../types";
 import { cx, scrollThin } from "../../styles/boundaryUi";
 
 function StatusChip({ outcome, testId }: { outcome?: PlanOutcome; testId?: string }) {
@@ -19,6 +19,32 @@ function StatusChip({ outcome, testId }: { outcome?: PlanOutcome; testId?: strin
 }
 
 const KIND_WORD = { working: "under review", reference: "reference", prediction: "AI prediction" } as const;
+
+const SPLIT: Record<AnnotatorPanel["disagreement"], string> = {
+  none: "all agree",
+  entity: "they chose different entities",
+  boundary: "they marked spans of different extent",
+  detection: "not all of them marked a mention here",
+  mixed: "they differ on the span and the entity",
+};
+
+/** Anonymous annotator agreement, as the dataset publishes it: counts, never who chose what. */
+function PanelEvidence({ panel, surface }: { panel: AnnotatorPanel; surface: string }) {
+  return (
+    <div data-testid="annotator-panel" data-disagreement={panel.disagreement} className="mt-1 border-t border-slate-200 pt-1">
+      <p className="m-0"><span className="text-slate-500">Annotators: </span>{panel.marked_by} of {panel.size} marked a mention here; {SPLIT[panel.disagreement]}.</p>
+      <ul className="m-0 list-none p-0">
+        {panel.votes.map((vote, index) => (
+          <li key={`${labelKey(vote.label)}|${vote.surface}|${index}`} data-testid="annotator-vote" className="m-0">
+            <span className="tabular-nums text-slate-500">{vote.annotators} of {panel.size}: </span>{labelText(vote.label)}
+            {vote.surface !== surface && <span className="text-slate-500"> on “{vote.surface}”</span>}
+          </li>
+        ))}
+      </ul>
+      <p className="m-0 text-[11px] text-slate-500">Counts only: the dataset does not say which annotator chose what.</p>
+    </div>
+  );
+}
 const section = "border-t border-slate-200 py-1.5";
 const summaryText = "cursor-pointer select-none text-[12px] font-semibold text-slate-700 hover:text-[#155d8d]";
 
@@ -97,6 +123,7 @@ export function ReferenceEvidenceStrip() {
         ))}
         {proposals.size === 0 && <p className="m-0 text-slate-500">{others.length ? "No other source disagrees." : "No other source to compare with; corrections can come from the AI's candidates."}</p>}
         {agreeing.length > 0 && <p data-testid="evidence-agree" className="m-0 text-slate-500">Agree: {agreeing.join(", ")}</p>}
+        {occurrence.panel && <PanelEvidence panel={occurrence.panel} surface={occurrence.surface} />}
       </section>
 
       <details data-testid="reference-sources-details" className={cx(section, "mt-3")}>
@@ -149,7 +176,7 @@ export function ReferenceEvidenceStrip() {
                   return <tr key={member.id} data-testid={`reference-occurrence-${member.id}`} data-highlighted={lit.has(member.id) || undefined} aria-current={selected || undefined}
                     className={cx("cursor-pointer border-t border-slate-100 hover:bg-slate-50", selected && "bg-[#f0f7fc]", lit.has(member.id) && !selected && "bg-[#fff7ed]")} onClick={() => selectOccurrence(member.id)}>
                     <td className="py-1 pr-1"><button type="button" className="text-left font-semibold text-[#155d8d]" onClick={(event) => { event.stopPropagation(); selectOccurrence(member.id); }}>{member.id.split(":").slice(1).join(":")}</button></td>
-                    <td className="py-1 pr-1 text-slate-700">{labelText(member.references[working])}</td>
+                    <td className="py-1 pr-1 text-slate-700">{labelText(currentLabel(caseData, member))}</td>
                     {others.map((role) => { const row = evidence.get(role.name); return <td key={role.name} className={cx("py-1 pr-1", row?.differs ? "font-semibold text-[#6b5004]" : "text-slate-600")}>{row ? labelText(row.label) : "—"}</td>; })}
                     <td className="py-1 text-right"><StatusChip outcome={outcomes.get(member.id)} /></td>
                   </tr>;

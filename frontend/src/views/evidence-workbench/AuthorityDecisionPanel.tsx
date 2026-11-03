@@ -25,7 +25,7 @@ import {
   type ScopeChoice,
 } from "../../governance/decisionForm";
 import { useGovernance } from "../../governance/context";
-import { candidateLabels, groupingByKey, groupOf, sourceRoles } from "../../governance/model";
+import { candidateLabels, currentLabel, groupingByKey, groupOf, sourceRoles } from "../../governance/model";
 import { OUTCOME, OUTCOME_ORDER } from "../../governance/outcomeStatus";
 import { referencePlanApi } from "../../services/referencePlanApi";
 import type { PlanCase, PlanOccurrence, ReferenceDecision, RepairPlan } from "../../types";
@@ -131,7 +131,7 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
     && (form.scope !== "document" || item.document_id === occurrence.document_id)
     && (form.scope !== "group" || groupOf(grouping, item).value === group.value));
   const kindId = kindIdOf(form);
-  const working = labelText(occurrence.references[caseData.working_reference]);
+  const working = labelText(currentLabel(caseData, occurrence));
   const conflicts = (plan?.outcomes ?? []).filter((outcome) => outcome.status === "conflicting");
   const showErrors = attempted || dirty;
   const stage = !previewed ? (candidate ? "ready" : "incomplete") : previewPending ? "previewing" : previewError ? "error" : "previewed";

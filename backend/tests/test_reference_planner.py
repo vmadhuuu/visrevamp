@@ -560,3 +560,65 @@ def test_cases_name_their_dataset_and_its_annotation_versions(client):
     by_id = {c["id"]: c for c in cases}
     assert by_id["washington"]["prediction_sources"] == ["refined"] and by_id["washington"]["disputed_count"] == 0
     assert by_id["osce"]["disputed_count"] == 11
+
+
+# ---- generality: one AI source, optional references, anonymous annotator panels ----------------
+
+def ai_case(*occurrences, references=None) -> Case:
+    """Synthetic: the working labels are an AI run's ('model'); human references are optional."""
+    return Case.model_validate({"id": "ai-unit", "title": "ai", "working_reference": "model",
+                                "references": references or {}, "occurrences": list(occurrences)})
+
+
+def ai_occ(oid, doc, predicted, candidates=(), references=None, panel=None):
+    item = {"id": oid, "document_id": doc, "surface": "Alpha", "context": {"left": "", "right": ""},
+            "predictions": [{"source": "model", "label": predicted,
+                             "candidates": [{"label": c, "score": 0.1} for c in candidates]}]}
+    if references is not None:
+        item["references"] = references
+    if panel is not None:
+        item["panel"] = panel
+    return item
+
+
+def test_a_case_needs_no_reference_and_invents_no_disagreement():
+    c = ai_case(ai_occ("a", "d1", Q_A, [Q_B]), ai_occ("b", "d2", Q_A))
+    assert c.references == {} and c.current(c.occurrences[0]) == Label(**Q_A)
+    p = plan(c, [])
+    assert p.counts["retained"] == 2 and all(o.dispute == {} for o in p.outcomes)
+    # Ordinary correction and a scoped policy work with the AI run as the only source.
+    fix = decision("d1", "explicit_label", {"kind": "annotation", "occurrence_ids": ["a"]}, label=Q_B)
+    keep = decision("d2", "confirm_current", {"kind": "document", "document_ids": ["d2"], "surface": "Alpha"})
+    p = plan(c, [fix, keep])
+    assert status(p, "a").status == "changed" and status(p, "a").proposed == Label(**Q_B)
+    assert status(p, "b").status == "retained" and status(p, "b").decided_by == ["d2"]
+
+
+def test_a_working_source_must_label_every_mention_but_references_may_skip_some():
+    with pytest.raises(ValidationError, match="without a working"):
+        Case.model_validate({"id": "x", "title": "x", "working_reference": "other-model", "references": {},
+                             "occurrences": [ai_occ("a", "d1", Q_A)]})
+    c = ai_case(ai_occ("a", "d1", Q_A, references={"human": Q_B}), ai_occ("b", "d1", Q_A),
+                references={"human": "a partial human reference"})
+    adopt = decision("d1", "select_reference", {"kind": "corpus", "surface": "Alpha", "justification": "j"}, reference="human")
+    p = plan(c, [adopt])
+    assert status(p, "a").status == "changed" and status(p, "a").dispute == {"human": Label(**Q_B)}
+    assert status(p, "b").status == "unresolved" and "has no annotation here" in status(p, "b").reason
+
+
+def test_an_annotator_panel_is_evidence_and_is_left_out_of_digests_when_absent():
+    vote = lambda label, n, surface="Alpha": {"label": label, "annotators": n, "surface": surface}  # noqa: E731
+    split = {"size": 3, "marked_by": 3, "disagreement": "entity", "votes": [vote(Q_B, 2), vote(Q_A, 1)]}
+    c = ai_case(ai_occ("a", "d1", Q_A, references={"majority": Q_B}, panel=split), references={"majority": "2+ of 3 annotators"})
+    assert c.occurrences[0].panel.votes[0].annotators == 2
+    assert '"panel"' in c.model_dump_json() and '"panel"' not in ai_case(ai_occ("b", "d1", Q_A)).model_dump_json()
+    with pytest.raises(ValidationError):  # a panel without votes says nothing
+        ai_case(ai_occ("a", "d1", Q_A, panel={**split, "votes": []}))
+
+
+def test_the_recorded_aida_cases_keep_their_digests():
+    """Bridged regions are drift-checked by digest; schema generalisation must not move them."""
+    from app.reference_planner.region_bridge import case_digest
+    assert {c: case_digest(load_case(c)) for c in ("england", "osce", "wall-street", "washington", "world-cup")} == {
+        "england": "381f2bd3e213e0d2", "osce": "9ae1b419da99e00e", "wall-street": "2f80cb49007cad8c",
+        "washington": "b0b785814a9927f5", "world-cup": "429e7e871f4cb0a7"}

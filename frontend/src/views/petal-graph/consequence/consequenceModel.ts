@@ -1,4 +1,5 @@
 import { labelKey, labelText } from "../../../governance/decisionForm";
+import { currentLabel } from "../../../governance/model";
 import type { OutcomeStatus, PlanBlock, PlanCase, PlanLabel, PlanOutcome, RepairPlan } from "../../../types";
 
 /**
@@ -33,7 +34,7 @@ export function targetLegend(planCase: PlanCase, extra: PlanLabel[] = []): Map<s
     if (label && !seen.has(key)) seen.set(key, label);
   };
   for (const occurrence of planCase.occurrences) {
-    add(occurrence.references[planCase.working_reference]);
+    add(currentLabel(planCase, occurrence));
     Object.keys(planCase.references).sort().forEach((name) => add(occurrence.references[name]));
     occurrence.predictions.forEach((prediction) => add(prediction.label));
   }

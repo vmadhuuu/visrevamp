@@ -14,9 +14,12 @@ const badge = "rounded-sm border px-1 text-[10px] font-semibold";
 
 const issueSummary = (item: PlanCaseSummary) => {
   const disputed = item.disputed_count ?? 0;
-  const ai = item.prediction_sources?.includes(item.working_reference);
-  if (!disputed) return ai ? "AI links; no other source to compare" : "No source disagrees";
-  return `${disputed} of ${item.occurrence_count} disputed by another source`;
+  const splits = item.annotator_split_count ?? 0;
+  const ai = Boolean(item.prediction_sources?.includes(item.working_reference));
+  const others = [...Object.keys(item.references), ...(item.prediction_sources ?? [])].filter((source) => source !== item.working_reference).length;
+  const split = splits ? `${splits} annotator ${splits === 1 ? "split" : "splits"}` : "";
+  if (!disputed) return [others || !ai ? "No source disagrees" : "AI links; no other source to compare", split].filter(Boolean).join(" · ");
+  return [`${disputed} of ${item.occurrence_count} disputed by another source`, split].filter(Boolean).join(" · ");
 };
 
 /** Labels from the dataset manifest, falling back to the raw source name. */

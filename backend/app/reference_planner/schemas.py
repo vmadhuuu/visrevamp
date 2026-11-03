@@ -1,11 +1,14 @@
 """Contracts of the reference-aware repair planner (mirrored in frontend/src/types/referencePlan.ts).
 
 Vocabulary
-- Occurrence: one annotated mention, with the labels competing references assign and AI
-  predictions with provenance.
-- Working annotation (`current` everywhere in this package): the label under repair, taken from
-  the case's `working_reference`. In the AIDA fixtures that is the original AIDA reference label,
-  not an AI prediction. AI predictions and the other references are evidence that may dispute it.
+- Occurrence: one annotated mention in its source context, with whatever evidence the dataset
+  has: AI predictions with candidates and provenance (at least the working source's), optional
+  human references, and an optional anonymous annotator panel. No dataset needs a second
+  reference; none is invented when it has none.
+- Working annotation (`current` everywhere in this package): the label under repair, read from the
+  source named by the case's `working_reference`. That source may be a human reference (the AIDA
+  fixtures repair the AIDA annotation) or an AI prediction source (an AI annotation run under
+  repair, with or without references). Every other source is evidence that may dispute it.
   (The table workspace calls the label under repair `current_predicted_entity` because there it
   comes from an AI annotation run; see TECHNICAL_DESIGN.md, "What current means".)
 - Decision: a human authority decision with an explicit scope. Kinds:
@@ -16,6 +19,9 @@ Vocabulary
   standing constraint: a label may not be assigned in this scope, e.g. an incompatible context).
 - Plan: the deterministic consequence of the active decisions for every occurrence; computing it
   never commits anything.
+
+Optional fields added after the first fixtures are left out of serialisation when empty, so the
+digests of cases bridged earlier (region_bridge.case_digest) do not change.
 """
 
 from __future__ import annotations
@@ -67,6 +73,29 @@ class Prediction(Strict):
     provenance: dict = Field(default_factory=dict)
 
 
+class AnnotatorVote(Strict):
+    """How many anonymous annotators marked `surface` (at `start`..`end` in the source text) with `label`."""
+
+    label: Label
+    annotators: int = Field(ge=1)
+    surface: str
+    start: int | None = None
+    end: int | None = None
+
+
+class AnnotatorPanel(Strict):
+    """Anonymous multi-annotator evidence for one mention, as a dataset publishes it: who chose what is
+    unknown, only how many did. `disagreement` describes the split, never which side is right:
+    none (all `size` annotators marked the same span with the same entity), entity (same span,
+    different entities), boundary (overlapping spans of different extent), detection (fewer than
+    `size` annotators marked any span here), or mixed (more than one of these)."""
+
+    size: int = Field(ge=1)
+    votes: list[AnnotatorVote] = Field(min_length=1)
+    marked_by: int = Field(ge=0)
+    disagreement: Literal["none", "entity", "boundary", "detection", "mixed"]
+
+
 class Occurrence(Strict):
     id: str
     document_id: str
@@ -74,8 +103,10 @@ class Occurrence(Strict):
     surface: str
     context: dict[str, str] = Field(default_factory=dict)
     features: dict[str, str] = Field(default_factory=dict)
-    references: dict[str, Label]
+    # Optional: a dataset may have no human reference at all; a reference may skip some mentions.
+    references: dict[str, Label] = Field(default_factory=dict)
     predictions: list[Prediction] = Field(default_factory=list)
+    panel: AnnotatorPanel | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ReferenceUsage(Strict):
@@ -87,7 +118,9 @@ class ReferenceUsage(Strict):
 
 
 class Case(Strict):
-    """A population of occurrences under review; `working_reference` supplies the current labels."""
+    """A population of occurrences under review. `working_reference` names the source of the labels
+    under repair: one of `references`, or an AI prediction source. `references` describes the human
+    reference sources the case has, which may be none."""
 
     id: str
     title: str
@@ -100,13 +133,20 @@ class Case(Strict):
 
     @model_validator(mode="after")
     def _working_labels(self) -> Case:
-        missing = [o.id for o in self.occurrences if self.working_reference not in o.references]
+        missing = [o.id for o in self.occurrences if self._working(o) is None]
         if missing:
             raise ValueError(f"occurrences without a working ({self.working_reference}) label: {missing}")
         return self
 
+    def _working(self, occurrence: Occurrence) -> Label | None:
+        if self.working_reference in occurrence.references:
+            return occurrence.references[self.working_reference]
+        return next((p.label for p in occurrence.predictions if p.source == self.working_reference), None)
+
     def current(self, occurrence: Occurrence) -> Label:
-        return occurrence.references[self.working_reference]
+        label = self._working(occurrence)
+        assert label is not None  # guaranteed by _working_labels
+        return label
 
 
 class Condition(Strict):

@@ -35,5 +35,10 @@ def load_datasets() -> list[dict]:
     return [json.loads(path.read_text()) for path in sorted(DATASETS.glob("*.json"))]
 
 
+def dataset_manifest(case_id: str) -> dict | None:
+    return next((d for d in load_datasets() if case_id in d.get("cases", [])), None)
+
+
 def dataset_of(case_id: str) -> str | None:
-    return next((d["id"] for d in load_datasets() if case_id in d.get("cases", [])), None)
+    manifest = dataset_manifest(case_id)
+    return manifest["id"] if manifest else None

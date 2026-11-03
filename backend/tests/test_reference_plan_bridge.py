@@ -10,7 +10,7 @@ import app.evidence_questions as evidence_questions
 from app.db.models import AnnotationCaseRecord, ReferenceDecision, RepairBoundary, RiskRegion
 from app.db.session import SessionLocal
 from app.reference_planner.cases import load_case
-from app.reference_planner.region_bridge import DATASET_ID, annotation_cases, region_id
+from app.reference_planner.region_bridge import annotation_cases, region_id
 
 
 def _count(model) -> int:
@@ -21,7 +21,7 @@ def _count(model) -> int:
 def test_occurrences_become_cases_with_the_working_annotation_and_sourced_candidates():
     case = load_case("wall-street")
     cases = {c.annotation_id: c for c in annotation_cases(case)}
-    assert len(cases) == 10 and {c.dataset_id for c in cases.values()} == {DATASET_ID}
+    assert len(cases) == 10 and {c.dataset_id for c in cases.values()} == {"reference-planner-aida-dev"}
     first = cases["reference-plan:aida:1008:0"]
     # current_predicted_entity carries the working annotation (the AIDA reference), and says so.
     assert first.current_predicted_entity.entity_id == case.occurrences[0].references["aida"].id == "Q13677"
@@ -112,5 +112,5 @@ def test_an_ai_run_as_the_working_annotation_is_labelled_as_a_prediction():
     assert list(case.references) == ["refined"]
     first = annotation_cases(case)[0]
     assert first.dataset_metadata["working_annotation_source"] == "prediction:refined"
-    assert first.dataset_metadata["working_annotation_label"] == "Working (AI: refined)"
+    assert first.dataset_metadata["working_annotation_label"] == "Working (AI: ReFinED)"
     assert all(kind == "prediction" for c in first.candidate_entities for kind in c.evidence["source_kinds"].values())

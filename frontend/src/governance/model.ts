@@ -14,6 +14,28 @@ import { labelKey } from "./decisionForm";
  *   human decisions + applicability constraints → planner → consequences (RepairPlan)
  */
 
+/**
+ * The label under repair: from the working source, a human reference or an AI prediction source.
+ * The backend guarantees every occurrence has one (schemas.Case._working_labels).
+ */
+export function currentLabel(caseData: PlanCase, occurrence: PlanOccurrence): PlanLabel {
+  const working = caseData.working_reference;
+  return occurrence.references[working] ?? occurrence.predictions.find((item) => item.source === working)!.label;
+}
+
+/** True when the working source is an AI prediction run rather than a human reference. */
+export const workingIsAi = (caseData: PlanCase) => !(caseData.working_reference in caseData.references);
+
+/**
+ * Whether human sources disagree with one another on this mention: two references, or the working
+ * human annotation against a reference. Only that is an authority question by default; an AI or a
+ * single reference disputing the working label, or a split annotator panel, starts as an ordinary
+ * correction (a panel split is not assumed to be a policy difference).
+ */
+export function humansDisagree(caseData: PlanCase, occurrence: PlanOccurrence) {
+  return new Set(Object.keys(caseData.references).flatMap((name) => (occurrence.references[name] ? [labelKey(occurrence.references[name])] : []))).size > 1;
+}
+
 export type SourceKind = "working" | "reference" | "prediction";
 export type SourceRole = { name: string; kind: SourceKind; ai: boolean; description: string };
 
@@ -21,7 +43,7 @@ export type SourceRole = { name: string; kind: SourceKind; ai: boolean; descript
 export function sourceRoles(caseData: PlanCase): SourceRole[] {
   const predictions = new Set(caseData.occurrences.flatMap((item) => item.predictions.map((prediction) => prediction.source)));
   const working = caseData.working_reference;
-  const roles: SourceRole[] = [{ name: working, kind: "working", ai: predictions.has(working), description: caseData.references[working] ?? "" }];
+  const roles: SourceRole[] = [{ name: working, kind: "working", ai: workingIsAi(caseData), description: caseData.references[working] ?? "AI annotation under review" }];
   for (const [name, description] of Object.entries(caseData.references)) if (name !== working) roles.push({ name, kind: "reference", ai: false, description });
   for (const name of [...predictions].sort()) if (name !== working && !(name in caseData.references)) roles.push({ name, kind: "prediction", ai: true, description: "AI prediction" });
   return roles;
@@ -31,7 +53,7 @@ export type EvidenceRow = { source: string; kind: SourceKind; ai: boolean; label
 
 /** What each source says about one occurrence, against the working annotation. */
 export function evidenceRows(caseData: PlanCase, occurrence: PlanOccurrence): EvidenceRow[] {
-  const current = occurrence.references[caseData.working_reference];
+  const current = currentLabel(caseData, occurrence);
   return sourceRoles(caseData).flatMap((role) => {
     const prediction = occurrence.predictions.find((item) => item.source === role.name);
     const label = role.kind === "prediction" ? prediction?.label : occurrence.references[role.name] ?? prediction?.label;
@@ -122,7 +144,7 @@ export function interpretations(caseData: PlanCase, grouping: Grouping): Context
       value,
       label: group.label,
       occurrences: group.occurrences,
-      working: countLabels(group.occurrences.map((item) => item.references[caseData.working_reference])),
+      working: countLabels(group.occurrences.map((item) => currentLabel(caseData, item))),
       sources: roles.map((role) => {
         const pairs = group.occurrences.flatMap((item) => {
           const label = evidenceRows(caseData, item).find((row) => row.source === role.name);
@@ -155,9 +177,9 @@ export type ProblemPattern = {
  */
 export function problemPatterns(caseData: PlanCase, grouping: Grouping): ProblemPattern[] {
   const patterns = new Map<string, ProblemPattern>();
-  const workingKey = (item: PlanOccurrence) => labelKey(item.references[caseData.working_reference]);
+  const workingKey = (item: PlanOccurrence) => labelKey(currentLabel(caseData, item));
   for (const occurrence of caseData.occurrences) {
-    const current = occurrence.references[caseData.working_reference];
+    const current = currentLabel(caseData, occurrence);
     for (const row of evidenceRows(caseData, occurrence)) {
       if (!row.differs) continue;
       const id = `${labelKey(current)}→${labelKey(row.label)}`;

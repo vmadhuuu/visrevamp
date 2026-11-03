@@ -94,6 +94,10 @@ LICENSE_NOTE = (
     "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; "
     "keep this repository private or strip the context fields before publishing."
 )
+# Workspace identity (region_bridge): AIDA keeps the dataset id its regions were first created with.
+DATASET |= {"workspace_dataset_id": "reference-planner-aida-dev",
+            "document_source": "AIDA CoNLL dev document (Reuters); one row per mention",
+            "license_note": LICENSE_NOTE}
 
 
 def desk_classes(m: pd.DataFrame, min_docs: int = 5) -> pd.Series:

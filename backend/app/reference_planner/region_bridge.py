@@ -7,9 +7,12 @@ unchanged. Reference decisions stay in their own ledger; this module writes only
 population (dataset, region, cases) and never a repair boundary or a decision.
 
 Terminology (TECHNICAL_DESIGN.md, "What current means"): `current_predicted_entity` carries the
-case's working annotation, the `working_reference` label, which is not an AI prediction here;
-`dataset_metadata.working_annotation_source` says so. AI predictions and competing references
-appear as candidates with their sources in `evidence.sources`.
+case's working annotation, from the `working_reference` source, which may be a human reference or
+an AI prediction source; `dataset_metadata.working_annotation_source` says which. Other
+predictions and references appear as candidates with their sources in `evidence.sources`.
+
+Each dataset's workspace identity (dataset id, name, what a document is, licence note) comes from
+its manifest (fixtures/datasets/*.json), not from this module.
 """
 
 from __future__ import annotations
@@ -24,9 +27,9 @@ from app.db.models import Dataset, RiskRegion
 from app.repair_boundaries.service import BoundaryConflictError, create_risk_region
 from app.schemas import AnnotationCase
 
+from .cases import dataset_manifest
 from .schemas import Case, Label, Occurrence
 
-DATASET_ID = "reference-planner-aida-dev"
 PREFIX = "reference-plan:"  # annotation and table ids; also marks cases the Enquiry Lens must not send out
 HEADERS = ["Before", "Mention", "After"]
 NEIGHBOURS = 2  # rows shown above and below the selected mention, as for tables
@@ -40,15 +43,33 @@ def region_id(case_id: str) -> str:
     return f"reference-plan-{case_id}"
 
 
+def _manifest(case: Case) -> dict[str, Any]:
+    return dataset_manifest(case.id) or {"id": "cases", "name": "Reference-planner cases"}
+
+
+def workspace_dataset_id(case: Case) -> str:
+    """The workspace dataset a case's region belongs to; a manifest may pin it (AIDA keeps the id
+    its regions were created with)."""
+    manifest = _manifest(case)
+    return manifest.get("workspace_dataset_id") or f"reference-planner-{manifest['id']}"
+
+
+def _source_name(case: Case, source: str) -> str:
+    versions = _manifest(case).get("annotation_versions", [])
+    return next((v["label"] for v in versions if v.get("source") == source), source)
+
+
 def case_digest(case: Case) -> str:
     return hashlib.sha256(case.model_dump_json().encode()).hexdigest()[:16]
 
 
 def _entity(label: Label) -> dict[str, Any] | None:
-    if label.kind != "entity":
+    if label.kind != "entity" or not label.id:
         return None  # the workspace shows a NIL working label as "no link"
-    return {"entity_id": label.id, "uri": f"http://www.wikidata.org/entity/{label.id}", "label": label.title or label.id,
-            "kg_source": "Wikidata", "description": label.description}
+    wikidata = label.id[:1] == "Q" and label.id[1:].isdigit()
+    uri = f"http://www.wikidata.org/entity/{label.id}" if wikidata else f"https://en.wikipedia.org/wiki/{(label.title or label.id).replace(' ', '_')}"
+    return {"entity_id": label.id, "uri": uri, "label": label.title or label.id,
+            "kg_source": "Wikidata" if wikidata else "Wikipedia", "description": label.description}
 
 
 def _prediction_sources(case: Case) -> set[str]:
@@ -62,8 +83,8 @@ def working_source(case: Case) -> str:
 
 
 def working_label(case: Case) -> str:
-    working = case.working_reference
-    return f"Working (AI: {working})" if working_source(case).startswith("prediction:") else f"Working ({working.upper()})"
+    name = _source_name(case, case.working_reference)
+    return f"Working (AI: {name})" if working_source(case).startswith("prediction:") else f"Working ({name})"
 
 
 def _candidates(case: Case, occurrence: Occurrence) -> list[dict[str, Any]]:
@@ -97,6 +118,8 @@ def _row(occurrence: Occurrence) -> list[str]:
 
 
 def annotation_cases(case: Case) -> list[AnnotationCase]:
+    dataset_id = workspace_dataset_id(case)
+    document_source = _manifest(case).get("document_source", "source document; one row per mention")
     by_document: dict[str, list[Occurrence]] = {}
     for occurrence in case.occurrences:
         by_document.setdefault(occurrence.document_id, []).append(occurrence)
@@ -112,7 +135,7 @@ def annotation_cases(case: Case) -> list[AnnotationCase]:
                            | {p.source for p in occurrence.predictions if p.label.key() != current.key()})
         out.append(AnnotationCase(
             annotation_id=f"{PREFIX}{occurrence.id}",
-            dataset_id=DATASET_ID,
+            dataset_id=dataset_id,
             table_id=f"{PREFIX}{occurrence.document_id}",
             row_index=index,
             column_index=1,
@@ -123,11 +146,11 @@ def annotation_cases(case: Case) -> list[AnnotationCase]:
                          "target_row_offset": window.index(occurrence)},
             column_context={"header": "Mention", "position": 1},
             table_context={"headers": HEADERS, "caption": occurrence.document_title,
-                           "source": "AIDA CoNLL dev document (Reuters); one row per mention"},
+                           "source": document_source},
             risk_signals={"reference_disagreement": bool(disputing), "disputing_sources": disputing},
             review_status="flagged" if disputing else "unreviewed",
             dataset_metadata={
-                "task": "entity linking in text",
+                "task": _manifest(case).get("task", "entity linking in text"),
                 "reference_plan_case": case.id,
                 "occurrence_id": occurrence.id,
                 "working_annotation_source": working_source(case),
@@ -138,15 +161,16 @@ def annotation_cases(case: Case) -> list[AnnotationCase]:
     return out
 
 
-def _ensure_dataset(db: Session) -> None:
-    if db.get(Dataset, DATASET_ID):
+def _ensure_dataset(db: Session, case: Case) -> None:
+    dataset_id = workspace_dataset_id(case)
+    if db.get(Dataset, dataset_id):
         return
+    manifest = _manifest(case)
     db.add(Dataset(
-        id=DATASET_ID, name="AIDA CoNLL dev · reference-planner examples", version="fixtures",
-        source="backend/app/reference_planner/fixtures (recorded experiment data)", manifest_path=None,
-        raw_parquet_location=None,
-        metadata_json={"reference_planner": True, "evaluation_labels_used": False, "split": "dev",
-                       "licence_note": "contains Reuters text from AIDA CoNLL; do not redistribute"}))
+        id=dataset_id, name=f"{manifest['name']} · reference-planner cases", version="fixtures",
+        source="backend/app/reference_planner/fixtures", manifest_path=None, raw_parquet_location=None,
+        metadata_json={"reference_planner": True, "evaluation_labels_used": False, "split": manifest.get("split", ""),
+                       "licence_note": manifest.get("license_note", "")}))
     try:
         db.commit()
     except IntegrityError:  # created concurrently
@@ -158,13 +182,13 @@ def ensure_region(db: Session, case: Case) -> RiskRegion:
     rid = region_id(case.id)
     existing = db.get(RiskRegion, rid)
     if existing is None:
-        _ensure_dataset(db)
+        _ensure_dataset(db, case)
         cases = annotation_cases(case)
         first_disputed = next((c.annotation_id for c in cases if c.risk_signals["reference_disagreement"]),
                               cases[0].annotation_id)
         try:
             return create_risk_region(
-                db, region_id=rid, dataset_id=DATASET_ID, name=case.title, description=case.description,
+                db, region_id=rid, dataset_id=workspace_dataset_id(case), name=case.title, description=case.description,
                 cases=cases, risk_signals={"source": "reference_planner",
                                            "disputed_mentions": sum(c.risk_signals["reference_disagreement"] for c in cases)},
                 related_region_ids=[],

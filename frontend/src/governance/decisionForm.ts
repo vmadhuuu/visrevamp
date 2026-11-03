@@ -3,6 +3,7 @@
  * with the same rules the backend enforces (backend/app/reference_planner/schemas.py), so mistakes
  * show before a preview is requested. Nothing here talks to the server.
  */
+import { humansDisagree } from "./model";
 import type {
   DecisionDraft,
   DecisionKind,
@@ -229,15 +230,13 @@ export function buildDraft(
 }
 
 /**
- * The action a reviewer most likely needs for this mention, from its evidence only: a competing
- * *reference* disagreeing with the working annotation is an authority question; anything else
- * (AI disagreement, or none) starts as an ordinary confirm / correct, so ordinary errors never
- * force a policy decision.
+ * The action a reviewer most likely needs for this mention, from its evidence only: human sources
+ * disagreeing with one another (e.g. two references) is an authority question; anything else (an
+ * AI or a single reference disputing the working label, a split annotator panel, or nothing)
+ * starts as an ordinary confirm / correct, so ordinary errors never force a policy decision.
  */
 export function defaultAction(caseData: PlanCase, occurrence: PlanOccurrence): DecisionAction {
-  const current = labelKey(occurrence.references[caseData.working_reference]);
-  const contested = Object.entries(occurrence.references).some(([name, label]) => name !== caseData.working_reference && labelKey(label) !== current);
-  return contested ? "policy" : "correct";
+  return humansDisagree(caseData, occurrence) ? "policy" : "correct";
 }
 
 /**
