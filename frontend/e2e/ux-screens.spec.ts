@@ -66,3 +66,39 @@ test("annotator-panel text dataset", async ({ page }) => {
   await expect(page.getByTestId("annotator-panel")).toBeVisible();
   await views(page, "reddit");
 });
+
+// Scenarios for the first-time-reviewer pass: MSNBC ordinary correction, AIDA competing reference,
+// Reddit entity disagreement (a mention found from the fixtures, not named here).
+const FIXTURES = new URL("../../backend/app/reference_planner/fixtures/", import.meta.url);
+
+test("scenario: MSNBC ordinary correction", async ({ page }) => {
+  await page.goto("/?dataset=msnbc");
+  await expect(page.getByTestId("document-reader")).toBeVisible();
+  await views(page, "msnbc-ordinary");
+});
+
+test("scenario: AIDA competing reference", async ({ page }) => {
+  await page.goto("/?dataset=aida-conll-yago&plan=wall-street");
+  await expect(page.getByTestId("document-reader")).toBeVisible();
+  await views(page, "aida-policy");
+});
+
+test("scenario: Reddit entity disagreement", async ({ page }) => {
+  const { readFileSync } = await import("node:fs");
+  const manifest = JSON.parse(readFileSync(new URL("datasets/reddit-el.json", FIXTURES), "utf8")) as { cases: string[] };
+  let target: { caseId: string; occurrence: string } | null = null;
+  for (const caseId of manifest.cases) {
+    const data = JSON.parse(readFileSync(new URL(`${caseId}.json`, FIXTURES), "utf8")) as { occurrences: Array<{ id: string; panel?: { disagreement: string } }> };
+    const hit = data.occurrences.find((item) => item.panel?.disagreement === "entity");
+    if (hit) { target = { caseId, occurrence: hit.id }; break; }
+  }
+  expect(target).toBeTruthy();
+  await page.goto(`/?dataset=reddit-el&plan=${target!.caseId}`);
+  await expect(page.getByTestId("document-reader")).toBeVisible();
+  const elsewhere = page.getByTestId("reference-across-contexts");
+  await elsewhere.locator("summary").click();
+  await elsewhere.getByTestId(`reference-occurrence-${target!.occurrence}`).click();
+  await expect(page.getByTestId("annotator-panel")).toHaveAttribute("data-disagreement", "entity");
+  await elsewhere.locator("summary").click();
+  await views(page, "reddit-entity");
+});

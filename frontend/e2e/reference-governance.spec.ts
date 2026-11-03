@@ -217,7 +217,7 @@ test("Same interface, another problem (England): pattern → context → correct
   // View 1: populations and the open population's disagreement patterns; a pattern lights its mentions in View 2.
   const overview = page.getByTestId("governance-overview");
   await expect(overview.locator("[data-testid^='population-']")).toHaveCount(5);
-  await overview.getByText(/Details and disagreement patterns/).click();
+  await overview.getByTestId("opportunity-details").locator("summary").click();
   const patterns = overview.getByTestId("disagreement-pattern");
   await expect(patterns.first()).toBeVisible();
   const mentions = Number(await patterns.first().getAttribute("data-mentions"));

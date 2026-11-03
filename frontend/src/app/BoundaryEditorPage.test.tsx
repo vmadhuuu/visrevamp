@@ -65,7 +65,7 @@ describe("coordinated repair workspace", () => {
     expect(screen.queryByTestId("semantic-context-map")).not.toBeInTheDocument();
     expect(screen.queryByTestId("consequence-progress-panel")).not.toBeInTheDocument();
     expect(screen.getByTestId("source-context-table")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /1 Repair Opportunities/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /1 Review queue/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /2 Table Context/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /3 Entity Diagnosis/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /4 Repair Boundary/ })).toBeInTheDocument();

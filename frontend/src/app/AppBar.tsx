@@ -124,7 +124,7 @@ export function AppBar({
           Current task
         </p>
         <p className="m-0 truncate text-[13px] font-semibold text-white">
-          “{reviewMention}” · {taskTitle}
+          “{reviewMention}”{taskTitle.replace(/[“”"]/g, "").trim().toLowerCase() === reviewMention.trim().toLowerCase() ? "" : ` · ${taskTitle}`}
         </p>
       </Box>
       <Stack direction="row" spacing={0.75} alignItems="center">

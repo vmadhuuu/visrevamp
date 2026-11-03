@@ -84,7 +84,7 @@ test("Annotator-panel dataset: counts per label, the split named, and no policy 
   await expect(page.getByTestId("dataset-strip")).toContainText(`${paneled!.annotator_panel!.size} anonymous annotators per text`);
   const overview = page.getByTestId("governance-overview");
   await expect(overview.locator("[data-testid^='population-']")).toHaveCount(paneled!.cases.length);
-  await expect(overview.locator("[aria-current='true']")).toContainText(/annotator split/);
+  await expect(overview.locator("[aria-current='true']")).toContainText(/annotators differ on \d+/);
 
   // View 2: the selected mention's panel, as counts per label and span.
   const evidence = page.getByTestId("annotator-panel");

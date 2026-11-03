@@ -20,32 +20,36 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe("View 1: repair opportunities of the active dataset", () => {
-  it("shows the dataset, then only its opportunities, each with a name, a size and one issue summary", async () => {
+describe("View 1: the review queue of the active dataset", () => {
+  it("shows the dataset in plain words, says the queue is a precomputed subset, then only its items, each with a name, a size and one issue summary", async () => {
     mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
     // An opportunity of another dataset must not appear.
     vi.spyOn(referencePlanApi, "cases").mockResolvedValue([...caseSummaries(), { ...caseSummaries()[0], id: "elsewhere", title: "Another corpus", dataset_id: "other-dataset" }]);
     renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
     expect(await screen.findByTestId("dataset-strip-name")).toHaveTextContent(dataset.name);
     expect(screen.getByTestId("dataset-strip")).toHaveTextContent("prototype");
-    expect(screen.getByTestId("dataset-strip-working")).toHaveTextContent("AIDA");
-    expect(screen.getByTestId("dataset-strip")).toHaveTextContent("References: CleanCoNLL");
-    expect(screen.getByTestId("dataset-strip")).toHaveTextContent("AI: ReFinED, Prior linker");
+    expect(screen.getByTestId("dataset-strip-working")).toHaveTextContent("the AIDA annotation");
+    expect(screen.getByTestId("dataset-strip-compared")).toHaveTextContent("human reference: CleanCoNLL · AI models: ReFinED, Prior linker");
+    expect(screen.getByTestId("dataset-strip-subset")).toHaveTextContent(`A precomputed selection of ${dataset.cases.length} review items from this dataset, not the whole corpus.`);
+    // Source descriptions are on demand, by role first.
+    const about = screen.getByTestId("dataset-strip-about");
+    expect(about).not.toHaveAttribute("open");
+    expect(about).toHaveTextContent("Human reference: CleanCoNLL");
     const items = await screen.findAllByTestId(/^population-/);
     expect(items.map((item) => item.getAttribute("data-testid")).sort()).toEqual(dataset.cases.map((id) => `population-${id}`).sort());
     const selected = screen.getByTestId("population-england");
     expect(selected).toHaveAttribute("aria-current", "true");
-    expect(selected).toHaveTextContent(/disputed by another source/);
-    expect(screen.getByTestId("population-washington")).toHaveTextContent("AI links; no other source to compare");
+    expect(selected).toHaveTextContent(/Sources disagree on \d+ of \d+/);
+    expect(screen.getByTestId("population-washington")).toHaveTextContent("AI links only; nothing to compare with");
   });
 
-  it("keeps details and disagreement patterns behind one expander under the selected opportunity", async () => {
+  it("keeps details and recurring disagreements behind one expander under the selected item", async () => {
     mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
     renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
     const details = await screen.findByTestId("opportunity-details");
     expect(details).not.toHaveAttribute("open");
     expect(within(screen.getByTestId("population-osce")).queryByTestId("opportunity-details")).toBeNull();
-    fireEvent.click(within(details).getByText(/Details and disagreement patterns/));
+    fireEvent.click(within(details).getByText(/^Details/));
     expect(details).toHaveAttribute("open");
     expect(within(details).getAllByTestId("disagreement-pattern").length).toBeGreaterThan(0);
   });
@@ -60,10 +64,10 @@ describe("View 1: repair opportunities of the active dataset", () => {
     }
     renderGoverned(<><WithDraft /><GovernanceOverview /></>, "england", "aida:1054:0");
     await screen.findAllByTestId(/^population-/);
-    await user.type(screen.getByRole("searchbox", { name: "Search opportunities" }), "wall");
+    await user.type(screen.getByRole("searchbox", { name: "Search review items" }), "wall");
     expect(screen.getAllByTestId(/^population-/).map((item) => item.getAttribute("data-testid"))).toEqual(["population-wall-street"]);
-    await user.clear(screen.getByRole("searchbox", { name: "Search opportunities" }));
-    await user.selectOptions(screen.getByRole("combobox", { name: "Sort opportunities" }), "name");
+    await user.clear(screen.getByRole("searchbox", { name: "Search review items" }));
+    await user.selectOptions(screen.getByRole("combobox", { name: "Sort review items" }), "name");
     const titles = screen.getAllByTestId(/^population-/).map((item) => item.textContent ?? "");
     expect(titles).toEqual([...titles].sort((a, b) => a.localeCompare(b)));
     const confirm = vi.spyOn(window, "confirm").mockReturnValue(false);

@@ -1477,7 +1477,7 @@ export function BoundaryEditorPage() {
           datasetStrip={(() => {
             const active = datasets.data?.find((item) => item.key === datasetKey);
             return active && !planCase ? <DatasetStrip dataset={{ name: active.name, scope: active.scope_label, status: "integrated",
-              working: `AI annotations · ${active.prediction_source}`, references: [], ai: [] }} /> : null;
+              working: `AI annotations (${active.prediction_source})`, references: [], ai: [] }} /> : null;
           })()}
           recommended={explicitFixture && selectedOpportunity ? [selectedOpportunity] : (opportunities.data ?? [])}
           discovered={exploration.data?.tasks ?? []}
