@@ -32,9 +32,10 @@ describe("View 1: the review queue of the active dataset", () => {
     expect(screen.getByTestId("dataset-strip-compared")).toHaveTextContent("human reference: CleanCoNLL · AI models: ReFinED, Prior linker");
     expect(screen.getByTestId("dataset-strip-subset")).toHaveTextContent(`A precomputed selection of ${dataset.cases.length} review items from this dataset, not the whole corpus.`);
     // Source descriptions are on demand, by role first.
-    const about = screen.getByTestId("dataset-strip-about");
-    expect(about).not.toHaveAttribute("open");
-    expect(about).toHaveTextContent("Human reference: CleanCoNLL");
+    // Metadata does not dominate: one line by default, the rest under "About".
+    expect(screen.getByTestId("dataset-strip")).not.toHaveAttribute("open");
+    expect(screen.getByTestId("dataset-strip")).toHaveTextContent(`${dataset.cases.length} precomputed items`);
+    expect(screen.getByTestId("dataset-strip-about")).toHaveTextContent("Human reference: CleanCoNLL");
     const items = await screen.findAllByTestId(/^population-/);
     expect(items.map((item) => item.getAttribute("data-testid")).sort()).toEqual(dataset.cases.map((id) => `population-${id}`).sort());
     const selected = screen.getByTestId("population-england");

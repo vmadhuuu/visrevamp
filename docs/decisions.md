@@ -2843,3 +2843,42 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        is saved.
      - **Plain outcome in View 2.** View 2 states a plan's effect on the selected mention in words;
        the planner's own reason is shown on hover.
+
+229. **Views 1-3 redesigned as visual analytics views (research-informed; View 4 unchanged).**
+     The three-column layout stays: Views 2 and 3 stacked in the middle.
+     - **View 2: close reading (Jigsaw's document view, NEREx close reading).**
+       - The real text is shown at reading size, with the sentence holding the mention in focus.
+       - Every mention of the population is marked in the text: selected, same text, or sources
+         disagree. Hovering a mention shows its interpretations; clicking selects it everywhere.
+       - Windows of a document that overlap verbatim are joined. Text the dataset lacks is shown
+         as a gap, never filled.
+     - **View 2: interpretations by proposed target (after AnnoXplorer's aligned annotator
+       comparison).**
+       - There is one card per target, listing the sources that choose it. Source kind is the
+         mark's shape (circle = human, diamond = AI), and annotators are pips.
+       - Target colour and letter are shared with View 4's legend.
+       - Annotator panels answer "is this a mention?" apart from "which entity?". Agreement is
+         stated as support, not correctness.
+     - **View 2: distant reading on demand ("Same text elsewhere").**
+       - Keyword-in-context lines are aligned on the mention and grouped by a label-free feature.
+       - From six mentions up, a word tree (Wattenberg & Viégas) of the literal words before or
+         after the mention is available, with target shares and disagreement marks.
+       - Branches highlight their mentions in Views 2 and 4. No clustering is involved.
+     - **View 3: a decision canvas.**
+       - Keep current and Change entity are the primary choices, with Policy, Exception, Scope and
+         Defer labelled beside them.
+       - The default follows the evidence: human sources disagreeing with each other → policy;
+         another source disputing → change; otherwise keep. A new `keep` action holds
+         confirm_current; `correct` is now Change entity.
+       - Candidate cards carry View 2's marks.
+       - A governance decision is shown as one sentence, with scope chips that state each scope's
+         reach, a call-out for broad decisions (10 or more mentions) and a link to highlight them.
+       - There is one sticky action line (state, Preview, then Save decision). History stays
+         collapsed. Saving never applies repairs.
+     - **View 1: a visual review queue.**
+       - Each row has thin bars for the share of mentions where sources disagree (amber) or
+         annotators differ (slate), with filter chips that double as the legend.
+       - The dataset shows as one line, with sources, status and notes under "About".
+       - Table datasets keep their hexmap.
+     - **Shared:** a larger type scale (source 15.5px, body 14px, secondary 12.5px), fewer
+       borders, and semantic colour only where it means something.

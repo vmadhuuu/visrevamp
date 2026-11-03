@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from "react";
 import { CircleSlash, Copy, Search, Split, X, type LucideIcon } from "lucide-react";
 import type { GlobalSemanticMap, RepairOpportunity, ReviewTaskOverview, ReviewType } from "../../types";
+import { ui } from "../../governance/ui";
 import { MentionHexMap } from "./MentionHexMap";
 
 type Props = {
@@ -70,7 +71,7 @@ export function OpportunityExplorer({ datasetStrip = null, recommended, discover
   const closeSearch = () => { setSearchOpen(false); setQuery(""); };
   const largestCount = Math.max(1, ...recommended.map(task => task.occurrence_count), ...discovered.map(task => task.occurrence_count), selectedTask?.occurrence_count ?? 0);
   return <section data-testid="opportunity-explorer" className="flex min-h-[155px] min-w-0 flex-1 flex-col bg-white">
-    <header className="flex items-center justify-between border-b border-slate-200 px-3 py-2"><h2 className="m-0 text-[13px] font-semibold text-slate-900"><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">1</span>Review queue</h2>
+    <header className={ui.viewHeader}><h2 className={ui.viewTitle}><span className={ui.viewNumber}>1</span>Review queue</h2>
       {searchOpen
         ? <span className="ml-2 flex min-w-0 flex-1 items-center gap-1 rounded border border-slate-300 bg-white px-1.5 focus-within:border-[#176ca6]">
           <Search size={12} className="shrink-0 text-slate-400" aria-hidden="true" />
