@@ -3,7 +3,7 @@
  * with the same rules the backend enforces (backend/app/reference_planner/schemas.py), so mistakes
  * show before a preview is requested. Nothing here talks to the server.
  */
-import { humansDisagree } from "./model";
+import { evidenceRows, humansDisagree } from "./model";
 import type {
   DecisionDraft,
   DecisionKind,
@@ -16,13 +16,15 @@ import type {
 
 export type ScopeChoice = "annotation" | "document" | "group" | "context" | "similar" | "corpus";
 
-/** The reviewer's intent, chosen in View 3's decision menu; it decides which controls are shown. */
-export type DecisionAction = "correct" | "policy" | "exception" | "scope" | "defer";
+/** The reviewer's intent, chosen in View 3's decision bar; it decides which controls are shown.
+ *  "keep" and "correct" (change the entity) are the two ordinary corrections. */
+export type DecisionAction = "keep" | "correct" | "policy" | "exception" | "scope" | "defer";
 
 export const ACTIONS: Array<{ id: DecisionAction; label: string; help: string }> = [
-  { id: "correct", label: "Confirm / Correct", help: "Keep the current annotation, replace it with another entity, or mark it NIL. For this mention only." },
-  { id: "policy", label: "Choose policy / authority", help: "Set a rule for this text: follow one source, decide what happens to mentions with no entity (NIL), or rule out an entity." },
-  { id: "exception", label: "Add exception", help: "Make this mention an exception to a broader saved decision." },
+  { id: "keep", label: "Keep current", help: "The annotation under review is right for this mention." },
+  { id: "correct", label: "Change entity", help: "Choose the entity this mention refers to, or mark it NIL." },
+  { id: "policy", label: "Policy / authority", help: "Set a rule for this text: follow one source, decide what happens to mentions with no entity (NIL), or rule out an entity." },
+  { id: "exception", label: "Exception", help: "Make this mention an exception to a broader saved decision." },
   { id: "scope", label: "Authorize scope", help: "Choose how far a decision applies: this mention, a document, a context group, or every mention." },
   { id: "defer", label: "Defer", help: "Decide later. Nothing changes and the mention stays unresolved." },
 ];
@@ -52,7 +54,8 @@ export const KIND_HELP: Partial<Record<KindId, string>> = {
 
 /** Choices offered under each action (before checking what the evidence supports; see actionKinds). */
 export const ACTION_KINDS: Record<DecisionAction, KindId[]> = {
-  correct: ["confirm_current", "explicit_label", "nil"],
+  keep: ["confirm_current"],
+  correct: ["explicit_label", "nil"],
   policy: ["select_reference", "nil_policy", "forbid_label"],
   exception: ["confirm_current", "explicit_label", "nil"],
   scope: ["confirm_current", "explicit_label", "nil", "select_reference", "nil_policy", "forbid_label", "defer"],
@@ -250,23 +253,24 @@ export function buildDraft(
 
 /**
  * The action a reviewer most likely needs for this mention, from its evidence only: human sources
- * disagreeing with one another (e.g. two references) is an authority question; anything else (an
- * AI or a single reference disputing the working label, a split annotator panel, or nothing)
- * starts as an ordinary confirm / correct, so ordinary errors never force a policy decision.
+ * disagreeing with one another (e.g. two references) is an authority question; another source
+ * disputing the working label (an AI or a single reference) suggests changing the entity; with no
+ * dispute, keeping it. A split annotator panel is not assumed to be a policy difference.
  */
 export function defaultAction(caseData: PlanCase, occurrence: PlanOccurrence): DecisionAction {
-  return humansDisagree(caseData, occurrence) ? "policy" : "correct";
+  if (humansDisagree(caseData, occurrence)) return "policy";
+  return evidenceRows(caseData, occurrence).some((row) => row.differs) ? "correct" : "keep";
 }
 
 /**
  * The form after choosing an action: the choice is kept if the action offers it, otherwise the
- * action's usual one. Narrow actions (correct, exception, defer) apply to this mention only; a wider
+ * action's usual one. Narrow actions (keep, correct, exception, defer) apply to this mention only; a wider
  * scope is set under "Authorize scope".
  */
 export function applyAction(form: DecisionForm, action: DecisionAction, group: GroupScope | null, kinds: KindId[] = ACTION_KINDS[action]): DecisionForm {
   const next = kinds.includes(kindIdOf(form)) ? form
-    : withKind({ ...form, labelKey: action === "correct" || form.labelKey === MISSING ? "" : form.labelKey }, action === "correct" ? "explicit_label" : kinds[0]);
-  if (action === "correct" || action === "exception" || action === "defer") return { ...next, scope: "annotation", exceptions: [] };
+    : withKind({ ...form, labelKey: action === "correct" || form.labelKey === MISSING ? "" : form.labelKey }, kinds[0]);
+  if (action === "keep" || action === "correct" || action === "exception" || action === "defer") return { ...next, scope: "annotation", exceptions: [] };
   if (action === "scope" && next.scope === "annotation") return { ...next, scope: group?.feature ? "group" : "document" };
   return next;
 }

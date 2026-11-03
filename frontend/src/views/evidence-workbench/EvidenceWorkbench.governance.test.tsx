@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../../services/api";
@@ -30,7 +30,8 @@ describe("View 3 workflows", () => {
     await userEvent.click(screen.getByTestId("open-entity-correction"));
     expect(screen.getByText("Working (AIDA)")).toBeInTheDocument();
     expect(screen.queryByTestId("authority-decision-panel")).toBeNull();
-    await userEvent.click(screen.getByRole("button", { name: "Keep current" }));
+    // The entity-correction view's own Keep current (the decision bar has one too).
+    await userEvent.click(within(screen.getByTestId("entity-diagnosis")).getByRole("button", { name: "Keep current" }));
     expect(props.onCorrection).toHaveBeenCalledWith("keep", expect.anything(), "current");
     // Any action in the menu returns to the decision form.
     await userEvent.click(screen.getByTestId("decision-action-defer"));

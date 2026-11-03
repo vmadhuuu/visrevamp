@@ -45,7 +45,6 @@ test("Wall Street: identical text, different targets; preview, save, retract and
 
   // View 3: adopt CleanCoNLL for every "Wall Street" mention. The corpus scope needs a justification.
   const panel = await openAuthorityTab(page);
-  await panel.getByRole("button", { name: "Authorize a wider scope" }).click();
   await panel.getByRole("radio", { name: "Every “Wall Street”" }).click();
   await panel.getByLabel("Rationale").fill("CleanCoNLL re-annotation governs this surface");
   await expect(panel.getByTestId("decision-form-errors")).toContainText("needs a written justification");
@@ -93,7 +92,7 @@ test("Wall Street: identical text, different targets; preview, save, retract and
   await workbench.getByTestId("open-entity-correction").click();
   await expect(workbench.getByText("Working (AIDA)")).toBeVisible();
   const projection = page.waitForResponse((r) => r.url().endsWith("/api/consequence-projections") && r.request().method() === "POST");
-  await workbench.getByRole("button", { name: "Keep current" }).click();
+  await workbench.getByTestId("entity-diagnosis").getByRole("button", { name: "Keep current" }).click();
   expect((await projection).status()).toBe(200);
   await expect(workbench.getByText("Intended: New York Stock Exchange")).toBeAttached();
   expect(await decisions(request, "wall-street")).toHaveLength(1);
@@ -236,10 +235,9 @@ test("Same interface, another problem (England): pattern → context → correct
   // View 3: an ordinary correction on this mention, then authorize it for the mention's context group.
   await page.getByTestId("decision-action-correct").click();
   const panel = page.getByTestId("authority-decision-panel");
-  await panel.getByRole("button", { name: "Replace entity" }).click();
-  const labels = panel.getByRole("combobox", { name: "Replace with" });
-  const values = await labels.locator("option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter((value) => value && value !== "missing"));
-  await labels.selectOption(values[1] ?? values[0]);
+  // Change entity: a candidate card other than NIL.
+  const cards = panel.getByRole("radiogroup", { name: "Change to" }).locator("[data-testid='candidate-card']:not([data-key='nil:'])");
+  await cards.nth((await cards.count()) > 1 ? 1 : 0).click();
   await panel.getByLabel("Rationale").fill("this context names a team");
   await page.getByTestId("decision-action-scope").click();
   await panel.getByRole("radio", { name: /^This Desk:/ }).click();

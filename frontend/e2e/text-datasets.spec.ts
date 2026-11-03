@@ -49,10 +49,10 @@ test("Single-reference dataset: choose it, see only its opportunities, correct a
   // View 3: an ordinary correction by default (no policy question with one reference).
   await expect(page.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
   const panel = page.getByTestId("authority-decision-panel");
-  await panel.getByRole("button", { name: "Replace entity" }).click();
-  const target = panel.getByRole("combobox", { name: "Replace with" });
-  const option = target.locator("option").filter({ hasText: referenceSays });
-  await target.selectOption((await option.first().getAttribute("value"))!);
+  // The reference's entity is a candidate card, with the reference as its support.
+  const card = panel.getByTestId("candidate-card").filter({ hasText: referenceSays }).first();
+  await expect(card).toContainText(single!.annotation_versions.find((v) => v.kind === "reference")!.label);
+  await card.click();
   await panel.getByLabel("Rationale").fill("the reference names the entity this text means");
   await panel.getByRole("button", { name: "Authorize a wider scope" }).click();
   await panel.getByRole("radio", { name: "This document" }).click();
@@ -94,6 +94,6 @@ test("Annotator-panel dataset: counts per label, the split named, and no policy 
   const votes = page.getByTestId("annotator-vote");
   expect(await votes.count()).toBeGreaterThan(0);
   for (const text of await votes.allTextContents()) expect(text).toMatch(new RegExp(`^\\d of ${paneled!.annotator_panel!.size} annotators`));
-  // A split never opens on a policy decision by itself; correcting stays the default.
-  await expect(page.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
+  // A split never opens on a policy decision by itself.
+  await expect(page.getByTestId("decision-action-policy")).toHaveAttribute("aria-pressed", "false");
 });

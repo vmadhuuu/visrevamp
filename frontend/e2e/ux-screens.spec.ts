@@ -48,10 +48,8 @@ test("exception to a saved broader decision", async ({ page, request }) => {
 test("ordinary correction, previewed (not saved)", async ({ page }) => {
   await page.goto("/?plan=washington");
   const panel = page.getByTestId("authority-decision-panel");
-  await panel.getByRole("button", { name: "Replace entity" }).click();
-  const select = panel.getByRole("combobox", { name: "Replace with" });
-  const values = await select.locator("option").evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value).filter((value) => value && value !== "missing"));
-  await select.selectOption(values[values.length - 1]);
+  await page.getByTestId("decision-action-correct").click();
+  await panel.getByTestId("candidate-card").first().click();
   await panel.getByLabel("Rationale").fill("the context names another entity");
   await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();
@@ -111,9 +109,8 @@ test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
   await page.goto("/?dataset=msnbc");
   const panel = page.getByTestId("authority-decision-panel");
   const referenceSays = (await page.locator("[data-testid='interpretation-target']:not([data-current])").first().locator("strong").textContent())!;
-  await panel.getByRole("button", { name: "Replace entity" }).click();
-  const target = panel.getByRole("combobox", { name: "Replace with" });
-  await target.selectOption((await target.locator("option").filter({ hasText: referenceSays }).first().getAttribute("value"))!);
+  await page.getByTestId("decision-action-correct").click();
+  await panel.getByTestId("candidate-card").filter({ hasText: referenceSays }).first().click();
   await panel.getByLabel("Rationale").fill("the reference names the entity this text means");
   await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();

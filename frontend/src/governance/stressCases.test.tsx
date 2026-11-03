@@ -19,8 +19,9 @@ import { GovernanceOverview } from "../views/opportunity-overview/GovernanceOver
 import { ConsequenceOverlay } from "../views/petal-graph/consequence/ConsequenceOverlay";
 import { ReferenceEvidenceStrip } from "../views/source-context/ReferenceEvidenceStrip";
 import { useGovernance } from "./context";
-import { actionKinds, defaultAction, KIND_CHOICE, labelKey, labelOptions, MISSING } from "./decisionForm";
-import { groupingOptions, interpretations, MAX_PETALS, problemPatterns, sourceRoles } from "./model";
+import { actionKinds, defaultAction, KIND_CHOICE, labelKey, labelOptions } from "./decisionForm";
+import { currentLabel, groupingOptions, interpretations, MAX_PETALS, problemPatterns, sourceRoles } from "./model";
+import { entityName } from "./vocabulary";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -76,21 +77,28 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
     const expected = defaultAction(planCase, occurrence);
     expect(await screen.findByTestId(`decision-action-${expected}`)).toHaveAttribute("aria-pressed", "true");
     const kinds = () => within(screen.getByRole("group", { name: "Decision kind" })).getAllByRole("button").map((button) => button.textContent);
-    for (const action of ["correct", "policy", "exception", "scope"] as const) {
+    for (const action of ["policy", "exception"] as const) {
       await user.click(screen.getByTestId(`decision-action-${action}`));
       expect(kinds()).toEqual(actionKinds(action, planCase).map((kind) => KIND_CHOICE[kind])); // only what the evidence supports
     }
+    await user.click(screen.getByTestId("decision-action-scope"));
+    const authorizable = screen.getByRole("combobox", { name: "Decision kind to authorize" }) as HTMLSelectElement;
+    expect([...authorizable.options].map((option) => option.textContent)).toEqual(actionKinds("scope", planCase).map((kind) => KIND_CHOICE[kind]));
     await user.click(screen.getByTestId("decision-action-defer"));
     expect(screen.queryByRole("group", { name: "Decision kind" })).toBeNull(); // one choice: nothing to pick
+    await user.click(screen.getByTestId("decision-action-keep"));
+    expect(screen.getByTestId("keep-summary")).toHaveTextContent(entityName(currentLabel(planCase, occurrence)));
 
-    // Confirm / Correct: an ordinary correction on this mention, to a label a source or candidate offers.
+    // Change entity: an ordinary correction on this mention, to an entity a source or the AI's candidates offer.
     await user.click(screen.getByTestId("decision-action-correct"));
-    await user.click(screen.getByRole("button", { name: "Replace entity" }));
+    const current = labelKey(currentLabel(planCase, occurrence));
+    const cards = within(screen.getByRole("radiogroup", { name: "Change to" })).getAllByTestId("candidate-card");
+    expect(cards.map((card) => card.getAttribute("data-key"))).not.toContain(current); // the current entity is not offered as a change
+    const card = cards.find((item) => item.getAttribute("data-key") !== "nil:")!;
+    const target = card.getAttribute("data-key")!;
+    await user.click(card);
+    expect(card).toHaveAttribute("aria-checked", "true");
     expect(screen.getByTestId("scope-this-mention")).toBeInTheDocument();
-    const select = screen.getByRole("combobox", { name: "Replace with" }) as HTMLSelectElement;
-    const current = labelKey(occurrence.references[planCase.working_reference]);
-    const target = [...select.options].map((option) => option.value).find((value) => value && value !== current && value !== MISSING)!;
-    await user.selectOptions(select, target);
     await user.type(screen.getByLabelText("Rationale"), "reviewed");
     expect(lastDraft(api.preview)).toBeUndefined(); // nothing is previewed until asked
     await user.click(screen.getByTestId("preview-reference-decision"));

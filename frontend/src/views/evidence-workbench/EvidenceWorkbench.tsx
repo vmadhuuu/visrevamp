@@ -1,6 +1,6 @@
 import { useState, type ComponentProps } from "react";
 import { useGovernance } from "../../governance/context";
-import { StepTag } from "../../components/StepTag";
+import { ui } from "../../governance/ui";
 import { cx, panelSurface, scrollThin } from "../../styles/boundaryUi";
 import { AuthorityDecisionPanel, DecisionMenu } from "./AuthorityDecisionPanel";
 import { EntityDiagnosisView } from "./EntityDiagnosisView";
@@ -10,9 +10,9 @@ import { EntityDiagnosisView } from "./EntityDiagnosisView";
  * Enquiry Lens evidence comparison, and the Keep / Replace / NIL decision that defines the seed
  * correction. Nothing here authorizes a repair.
  *
- * For a governed region (a bridged planner case) one decision menu sits at the top and is always
- * visible: Confirm / Correct, Choose policy / authority, Add exception, Authorize scope, Defer. The
- * form below shows only the chosen action's controls (AuthorityDecisionPanel). The entity
+ * For a governed region (a bridged planner case) one decision bar sits at the top and is always
+ * visible: Keep current and Change entity, then Policy / authority, Exception, Authorize scope and
+ * Defer. The form below shows only the chosen action's controls (AuthorityDecisionPanel). The entity
  * correction with graph propagation (machine boundary) opens from a link at the bottom and replaces
  * the form until the reviewer goes back; the two never write to each other's ledger.
  */
@@ -27,9 +27,8 @@ export function EvidenceWorkbench(props: ComponentProps<typeof EntityDiagnosisVi
     );
   return (
     <section data-testid="entity-diagnosis-panel" data-mode={mode} className={cx(panelSurface, "!rounded-md !shadow-none grid min-h-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_auto_minmax(0,1fr)]")}>
-      <header className="flex items-center gap-2 border-b border-slate-200 px-3 py-1.5">
-        <h2 className="m-0 shrink-0 text-[13px] font-semibold"><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">3</span>Decision<StepTag>Decide</StepTag></h2>
-        <span className="truncate text-[11px] text-slate-500">What should happen to the selected mention?</span>
+      <header className={ui.viewHeader}>
+        <h2 className={ui.viewTitle}><span className={ui.viewNumber}>3</span>Decision</h2>
       </header>
       <DecisionMenu onChoose={() => setMode("decision")} />
       {mode === "correction" ? (
@@ -41,9 +40,9 @@ export function EvidenceWorkbench(props: ComponentProps<typeof EntityDiagnosisVi
           <EntityDiagnosisView key={props.item?.annotation_id} {...props} headerless />
         </div>
       ) : (
-        <div className={cx("min-h-0 overflow-auto px-3 pb-3", scrollThin)}>
+        <div className={cx("min-h-0 overflow-auto px-4 pb-3", scrollThin)}>
           <AuthorityDecisionPanel />
-          <p className="m-0 mt-3 border-t border-slate-200 pt-2 text-[11.5px] text-slate-500">
+          <p className="m-0 mt-2 text-[12.5px] text-slate-500">
             Advanced:{" "}
             <button type="button" data-testid="open-entity-correction" className="font-semibold text-[#155d8d] underline underline-offset-2" onClick={() => setMode("correction")}>correct this entity and spread it to similar mentions</button>
           </p>

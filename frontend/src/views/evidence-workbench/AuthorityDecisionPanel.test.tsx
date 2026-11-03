@@ -11,9 +11,11 @@ describe("View 3 reference authority decisions", () => {
     const api = mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     renderGoverned(<AuthorityDecisionPanel />, "wall-street", "aida:1008:0");
     const user = userEvent.setup();
-    // A wider scope is authorized explicitly, from the one-line scope summary.
-    await user.click(await screen.findByRole("button", { name: "Authorize a wider scope" }));
+    // References disagree here, so the panel opens on a policy, with where it applies as scope chips and their reach.
     await user.click(await screen.findByRole("radio", { name: "Every “Wall Street”" }));
+    expect(screen.getByTestId("scope-reach")).toHaveAttribute("data-reach", "10");
+    expect(screen.getByTestId("scope-reach")).toHaveAttribute("data-broad", "true"); // called out before saving
+    expect(screen.getByTestId("decision-sentence")).toHaveTextContent("Follow");
     await user.type(screen.getByLabelText("Rationale"), "CleanCoNLL governs this surface");
     expect(screen.getByTestId("decision-form-errors")).toHaveTextContent("needs a written justification");
     expect(screen.getByTestId("preview-reference-decision")).toBeDisabled();
@@ -54,32 +56,47 @@ describe("View 3 reference authority decisions", () => {
     expect(api.create).not.toHaveBeenCalled();
   });
 
-  it("keeps an ordinary correction short: Keep current, Replace entity or Mark NIL, for this mention", async () => {
+  it("keeps an ordinary correction short: Keep current or Change entity, with candidate cards, for this mention", async () => {
     const api = mockPlannerApi("osce", plans.osceSavedCleanconll, plans.osceNilPolicyConflictPreview);
     renderGoverned(<><DecisionMenu /><AuthorityDecisionPanel /></>, "osce", "aida:1034:0");
     const user = userEvent.setup();
+    // Only the AI disagrees here: the bar opens on Change entity; the governance actions sit labelled beside it.
     expect(await screen.findByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
-    const kinds = within(screen.getByRole("group", { name: "Decision kind" })).getAllByRole("button").map((button) => button.textContent);
-    expect(kinds).toEqual(["Keep current", "Replace entity", "Mark NIL"]);
+    for (const id of ["keep", "policy", "exception", "scope", "defer"]) expect(screen.getByTestId(`decision-action-${id}`)).toBeVisible();
+    expect(screen.getByRole("button", { name: "Choose policy / authority" })).toBeInTheDocument();
+    expect(screen.queryByLabelText("Rationale")).toBeNull(); // asked once the entity is chosen
+    const cards = within(screen.getByRole("radiogroup", { name: "Change to" })).getAllByTestId("candidate-card");
+    await user.click(cards[0]);
+    expect(cards[0]).toHaveAttribute("aria-checked", "true");
     expect(screen.getByTestId("scope-this-mention")).toBeInTheDocument();
     expect(screen.queryByRole("radiogroup", { name: "Scope" })).toBeNull();
-    await user.click(screen.getByRole("button", { name: "Mark NIL" }));
-    expect(screen.queryByRole("combobox", { name: "Replace with" })).toBeNull();
-    await user.type(screen.getByLabelText("Rationale"), "no KB entity");
+    await user.type(screen.getByLabelText("Rationale"), "the context names it");
     await user.click(screen.getByTestId("preview-reference-decision"));
     await waitFor(() => expect(api.preview).toHaveBeenLastCalledWith("osce", { draft_decisions: [expect.objectContaining({
-      kind: "explicit_label", label: { kind: "nil" }, scope: { kind: "annotation", occurrence_ids: ["aida:1034:0"] } })] }));
+      kind: "explicit_label", scope: { kind: "annotation", occurrence_ids: ["aida:1034:0"] } })] }));
     await waitFor(() => expect(screen.getByTestId("save-reference-decision")).toBeEnabled());
     expect(screen.getByTestId("decision-stage")).toHaveTextContent("Previewed · not saved");
+    expect(screen.getByTestId("preview-delta-count")).toHaveTextContent(/would change/);
     // Any edit withdraws the preview: Save always saves exactly what was previewed.
-    await user.click(screen.getByRole("button", { name: "Replace entity" }));
+    await user.click(screen.getByTestId("candidate-missing"));
     expect(screen.getByTestId("save-reference-decision")).toBeDisabled();
     expect(screen.queryByTestId("reference-preview")).toBeNull();
-    const select = screen.getByRole("combobox", { name: "Replace with" }) as HTMLSelectElement;
-    expect([...select.options].map((option) => option.value)).not.toContain("nil:");
-    expect(select.options[select.options.length - 1].value).toBe("missing");
+    expect(screen.getByLabelText("Describe the missing target")).toBeInTheDocument();
     expect(screen.getByTestId("decision-status-note")).toHaveTextContent("applying repairs is not available");
     expect(api.create).not.toHaveBeenCalled();
+  });
+
+  it("marks NIL as a mention with no entity, not a removal", async () => {
+    const api = mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
+    renderGoverned(<><DecisionMenu /><AuthorityDecisionPanel /></>, "wall-street", "aida:1008:0");
+    const user = userEvent.setup();
+    await user.click(await screen.findByTestId("decision-action-correct"));
+    const nil = within(screen.getByRole("radiogroup", { name: "Change to" })).getAllByTestId("candidate-card").find((card) => card.getAttribute("data-key") === "nil:")!;
+    await user.click(nil);
+    expect(screen.getByTestId("nil-meaning")).toHaveTextContent("does not remove the mention");
+    await user.type(screen.getByLabelText("Rationale"), "no entity");
+    await user.click(screen.getByTestId("preview-reference-decision"));
+    await waitFor(() => expect(api.preview).toHaveBeenLastCalledWith("wall-street", { draft_decisions: [expect.objectContaining({ kind: "explicit_label", label: { kind: "nil" } })] }));
   });
 
   it("undoes and retracts saved decisions as new versions; version 1 cannot be undone", async () => {

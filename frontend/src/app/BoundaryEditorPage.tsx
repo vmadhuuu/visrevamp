@@ -1498,7 +1498,7 @@ export function BoundaryEditorPage() {
             from other tables); View 3 takes the rest. Each scrolls internally. */}
         <div aria-busy={regionStale || undefined} className={cx("grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5",
           // A governed text case: the document takes what it needs (up to half), the decision the rest.
-          planCase ? "grid-rows-[fit-content(50%)_minmax(260px,1fr)]" : "grid-rows-[min(62%,440px)_minmax(220px,1fr)]", regionStale && "pointer-events-none")}>
+          planCase ? "grid-rows-[fit-content(46%)_minmax(300px,1fr)]" : "grid-rows-[min(62%,440px)_minmax(220px,1fr)]", regionStale && "pointer-events-none")}>
           <SourceContextExplorer
             selectedCaseId={selectedCaseId}
             filter={boundaryFilter && filterIds.length > 0 ? { label: boundaryFilter.label, count: filterIds.length, position: filterPosition } : null}

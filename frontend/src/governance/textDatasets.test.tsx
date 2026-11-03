@@ -71,7 +71,7 @@ describe("datasets with an AI working annotation", () => {
 
     it("never opens on a policy decision without two disagreeing human sources", () => {
       for (const planCase of cases)
-        for (const occurrence of planCase.occurrences) expect(defaultAction(planCase, occurrence)).toBe("correct");
+        for (const occurrence of planCase.occurrences) expect(["keep", "correct"]).toContain(defaultAction(planCase, occurrence));
     });
 
     it("compares by role and name, and shows annotator evidence as separate questions, only where the dataset has it", async () => {
@@ -79,7 +79,7 @@ describe("datasets with an AI working annotation", () => {
       const occurrence = planCase.occurrences.find((item) => item.panel && item.panel.disagreement !== "none") ?? planCase.occurrences[0];
       renderCase(planCase, occurrence.id);
       expect(await screen.findByTestId("document-reader")).toBeInTheDocument();
-      expect(screen.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
+      expect(screen.getByTestId("decision-action-policy")).toHaveAttribute("aria-pressed", "false");
       // The AI annotation is named by role, then by the manifest's name for it.
       const working = dataset.annotation_versions.find((v) => v.source === planCase.working_reference)!;
       const current = screen.getAllByTestId("interpretation-target").find((row) => row.hasAttribute("data-current"))!;
@@ -107,9 +107,11 @@ describe("datasets with an AI working annotation", () => {
       const kinds = within(screen.getByRole("group", { name: "Decision kind" })).getAllByRole("button").map((button) => button.textContent);
       expect(kinds).toEqual(["Follow a source", "NIL policy", "Rule out an entity"]);
       // The source to follow defaults to the first source other than the one under review.
-      const select = screen.getByRole("combobox", { name: "Source to follow" }) as HTMLSelectElement;
-      expect(select.value).toBe(references[0].source);
-      await waitFor(() => expect([...select.options].find((o) => o.value === references[0].source)!.textContent).toBe(`Human reference: ${references[0].label}`));
+      const chips = screen.getByRole("radiogroup", { name: "Source to follow" });
+      const chosen = within(chips).getByRole("radio", { checked: true });
+      expect(chosen).toHaveAttribute("data-testid", `source-chip-${references[0].source}`);
+      await waitFor(() => expect(chosen).toHaveTextContent(references[0].label));
+      expect(screen.getByTestId("decision-sentence")).toHaveTextContent("Follow");
       await user.type(screen.getByLabelText("Rationale"), "the reference is the authority here");
       await user.click(screen.getByTestId("preview-reference-decision"));
       await waitFor(() => expect(referencePlanApi.preview).toHaveBeenLastCalledWith(planCase.id, { draft_decisions: [expect.objectContaining({ kind: "select_reference", reference: references[0].source })] }));
