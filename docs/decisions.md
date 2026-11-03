@@ -2766,3 +2766,62 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
          not previewed" or "Previewed · not saved".
        - A note under the buttons says saving never changes an annotation and applying repairs is
          not available.
+
+227. **Two references are optional evidence, not a requirement; two more text datasets.**
+     Behaviour that changed:
+     - **Planner contract.**
+       - A case's working labels may come from an AI prediction source (`working_reference` names
+         any source).
+       - Human references are optional, and may skip mentions. No disagreement is invented where a
+         dataset has no other source.
+       - Occurrences may carry an anonymous annotator panel: counts per label and span, plus the
+         kind of split (none / entity / boundary / detection / mixed).
+       - New optional fields are left out of serialisation when empty, so AIDA case digests (bridged
+         regions) are unchanged. A test pins them.
+     - **Default action.** Choose policy opens by default only when *human* sources disagree with
+       each other. An AI or a single reference disputing the working label, or a split annotator
+       panel, opens on Confirm / Correct. A split is not assumed to be a policy difference.
+     - **Generic pipeline** (`backend/scripts/`):
+       1. `text_dataset_bundle.py`: the dataset adapters, the only dataset-specific code.
+       2. `link_text_dataset.py`: ReFinED `aida_model` linking the dataset's own spans, run locally;
+          Wikipedia titles resolved to Wikidata ids by an exact offline match, then the free
+          Wikipedia API. Unresolved titles are kept as given and marked.
+       3. `build_text_dataset_fixtures.py`: opportunities by normalised surface (at least 3
+          mentions), ranked by (disputed + entity/boundary splits) × log2(1 + documents), top 15.
+     - **MSNBC (single reference)**, chosen over AQUAINT. Both are reachable from ReFinED's public
+       bucket; AQUAINT's text is LDC-licensed newswire. MSNBC's named-entity annotation suits
+       ReFinED, and its repeated mentions form populations.
+       - 20 documents, 739 mentions, 83 gold NIL; all 290 gold titles resolved.
+       - ReFinED disagrees with the gold on 101 mentions. 11 opportunities.
+       - The news text is copyrighted: the fixtures are listed in `docs/security/restricted-paths.tsv`.
+     - **Reddit Entity Linking (three annotators, Zenodo 3970806, CC BY 4.0).**
+       - The files publish agreement tiers only (gold 3/3, silver 2/3, bronze 1/3), not annotator
+         ids, so per-annotator provenance cannot be recovered and none is invented.
+       - Overlapping spans in a post or comment are aligned into one mention: 8,999 mentions from
+         1,862 texts; every annotation offset matched the text.
+       - The 2-of-3 label (the dataset's gold + silver) is the optional reference
+         `annotator-majority`.
+       - ReFinED disagrees with it on 840 mentions. 15 opportunities.
+       - Two titles are unresolved (deleted pages). Copied-URL suffixes ("?wprov=") and doubled
+         quotes are stripped before resolving.
+     - **What Reddit's disagreement is about** (indicators, not verdicts):
+
+       | Split | Mentions |
+       |---|---|
+       | Unanimous | 1,313 |
+       | Mention detection only | 6,060 |
+       | Entity only | 292 |
+       | Boundary only | 77 |
+       | Mixed (boundary+entity 498, entity+detection 439, all three 238, boundary+detection 82) | 1,257 |
+
+       - Detection-split spans are 74% lowercase-initial, against 46% of unanimous ones. They recur
+         across threads ("people", "he", "money"): annotators differ on linking common nouns and
+         pronouns, which suggests a convention difference.
+       - Entity splits mix genuine identity questions with links to disambiguation pages or page
+         sections, some of which are likely annotator errors.
+       - Detection-only splits are shown as evidence but do not rank opportunities.
+     - **Region bridge.** The workspace dataset, names and document description come from each
+       dataset's manifest. AIDA keeps `reference-planner-aida-dev`.
+     - **Not established.** The AI working annotation is entity disambiguation on human-proposed
+       spans; ReFinED's own mention detection is not evaluated. No claim is made that any decision
+       improves annotations: nothing is applied, and no independent evaluation was run.

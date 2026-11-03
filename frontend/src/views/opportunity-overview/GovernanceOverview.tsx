@@ -75,6 +75,7 @@ export function GovernanceOverview() {
         working: `${sourceLabel(dataset, working)}${workingIsAi ? " (AI links)" : ""}`,
         references: versions.filter((version) => version.kind === "reference" && version.source !== working && caseData && version.source in caseData.references).map((version) => version.label),
         ai: versions.filter((version) => version.kind === "prediction" && version.source !== working && current?.prediction_sources?.includes(version.source)).map((version) => version.label),
+        panel: dataset.annotator_panel ? `${dataset.annotator_panel.size} anonymous annotators per text` : null,
       }} />}
       <div className="flex items-center gap-1.5 px-3 py-1.5">
         <input type="search" aria-label="Search opportunities" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search"

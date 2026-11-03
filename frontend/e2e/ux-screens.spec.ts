@@ -54,3 +54,15 @@ test("ordinary correction, previewed (not saved)", async ({ page }) => {
   await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();
   await views(page, "ordinary-previewed");
 });
+
+test("single-reference text dataset", async ({ page }) => {
+  await page.goto("/?dataset=msnbc");
+  await expect(page.getByTestId("document-reader")).toBeVisible();
+  await views(page, "msnbc");
+});
+
+test("annotator-panel text dataset", async ({ page }) => {
+  await page.goto("/?dataset=reddit-el");
+  await expect(page.getByTestId("annotator-panel")).toBeVisible();
+  await views(page, "reddit");
+});

@@ -72,6 +72,8 @@ export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "w
   disputed_count?: number;
   /** Mentions whose annotator panel was not unanimous (mention, span or entity). */
   annotator_split_count?: number;
+  /** The same splits by kind (entity, boundary, detection, mixed). */
+  annotator_splits?: Partial<Record<"entity" | "boundary" | "detection" | "mixed", number>>;
 };
 
 /** A corpus the planner's cases come from; references and AI sources are versions of it, not datasets. */

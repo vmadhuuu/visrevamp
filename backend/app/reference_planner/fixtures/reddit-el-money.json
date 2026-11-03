@@ -1,0 +1,3209 @@
+{
+ "id": "reddit-el-money",
+ "title": "“money”",
+ "description": "ReFinED's links for “money” in 23 documents under review against Annotator majority (2 of 3): 3 disputed, 25 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:dsir4x9:7",
+   "document_id": "reddit:comment:dsir4x9",
+   "document_title": "Vermont Senate legalizes recreational pot ",
+   "surface": "money",
+   "context": {
+    "left": "So that's Vermont, Mass, Maine. A lot of folks are going to be passing through Connecticut. If only there was some way to get them to stop in Connecticut and spend their ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "7poiui"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.8398,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.8398
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0037
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0034
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0032
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0032
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0025
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.001
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 170,
+      "end": 175
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dsq0b2i:3",
+   "document_id": "reddit:comment:dsq0b2i",
+   "document_title": "Leaked documents showing they're using AI to change video games DURING gameplay to force micro-transactions ",
+   "surface": "money",
+   "context": {
+    "left": "Holy shit, it looks like they put more work into scamming us out of ",
+    "right": " than they do on the actual game. "
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "7qky8p"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.7053,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.7053
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0262
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0067
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0056
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0047
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0019
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 68,
+      "end": 73
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dt4guyy:3",
+   "document_id": "reddit:comment:dt4guyy",
+   "document_title": "Wealthy millennials are saving their money instead of investing it ",
+   "surface": "money",
+   "context": {
+    "left": "The generation that came of age around the same time as the financial meltdown has a lower preference for putting ",
+    "right": " in investments? Well, ya. "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "7sfxao"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.895,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.895
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0058
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0026
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0023
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0011
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0007
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 114,
+      "end": 119
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dt4h0id:5",
+   "document_id": "reddit:comment:dt4h0id",
+   "document_title": "Wealthy millennials are saving their money instead of investing it ",
+   "surface": "money",
+   "context": {
+    "left": "What's interesting is what they(I guess we, I'm a college student) do put their ",
+    "right": " into. Millennials apparently invest in the relatively volatile big tech companies, apple, facebook, amazon, tesla, netflix, snapchat, and twitter. "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "7sfxao"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.5479,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.5479
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0753
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0091
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0076
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0049
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0047
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0047
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0038
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16953146",
+        "title": "Money"
+       },
+       "score": 0.0025
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 80,
+      "end": 85
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtf9ao0:2",
+   "document_id": "reddit:comment:dtf9ao0",
+   "document_title": "ELI5: Colombia still produces hundreds of tons of cocaine each year, why aren't there cartels in the country like when the Cali and Medellin were big in the 80's and 90's? And if there aren't big cartels, who is moving all those drugs out of the country? ",
+   "surface": "money",
+   "context": {
+    "left": "I know that the US gives Colombia a lot of ",
+    "right": " to shut down cartels before they become powerful...and they are pushed out of major cities and into the jungle. Its kind of like a win win. They get major cities back for tourism and the production of drugs is out of"
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "comment",
+    "thread": "7tu49j"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.6478,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.6478
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0242
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0138
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0133
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0053
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0039
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0028
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.0021
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 43,
+      "end": 48
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtmraiy:6",
+   "document_id": "reddit:comment:dtmraiy",
+   "document_title": "ELI5: How do companies who operate at a loss like Tesla and Netflix afford to pay their staff? ",
+   "surface": "money",
+   "context": {
+    "left": "they raise capital by selling shares of ownership in their company, or by selling bonds in the form of debt. Tesla has gone to the well to get more ",
+    "right": " several times in the past year or 2. Works fine as long as investors believe theres a path to profitability. "
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "comment",
+    "thread": "7usi8u"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.3941,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Q1368"
+       },
+       "score": 0.3749
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Q6899099"
+       },
+       "score": 0.1606
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Q3860773"
+       },
+       "score": 0.0133
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Q18161929"
+       },
+       "score": 0.0093
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Q4917"
+       },
+       "score": 0.0042
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Q8146"
+       },
+       "score": 0.0041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Q199471"
+       },
+       "score": 0.0041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Q318204"
+       },
+       "score": 0.0034
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Q10424479"
+       },
+       "score": 0.0033
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 149,
+      "end": 154
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtmtg7e:0",
+   "document_id": "reddit:comment:dtmtg7e",
+   "document_title": "ELI5: How do companies who operate at a loss like Tesla and Netflix afford to pay their staff? ",
+   "surface": "money",
+   "context": {
+    "left": "They'll either fail and lose tons of ",
+    "right": " or keep going until they make a profit. "
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "comment",
+    "thread": "7usi8u"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.9397,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.9397
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0016
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0004
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 37,
+      "end": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duhv3ln:3",
+   "document_id": "reddit:comment:duhv3ln",
+   "document_title": "Box Office Week: Black Panther smashes at #1 with $201M, making it the 2nd best MCU opening ever and the 5th best domestic opening overall. The film is also expected to gross $235M for the four-day weekend. Meanwhile, Early Man (#7, $3.1M) and Samson (#10, $1.9M) flop. ",
+   "surface": "money",
+   "context": {
+    "left": "In 4 days, Black Panther is going to make more ",
+    "right": " than Justice League made in its entire run. Who would have believed that could happen a year ago. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "comment",
+    "thread": "7yntae"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.7989,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.7989
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0066
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0043
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0028
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899101",
+        "title": "Money"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.0014
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 47,
+      "end": 52
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duof683:1",
+   "document_id": "reddit:comment:duof683",
+   "document_title": "Paul Manafort and Rick Gates indicted on 32-counts ",
+   "surface": "money",
+   "context": {
+    "left": "He wasn’t planning on 45 winning. This was meant to be his big play to make a lot of ",
+    "right": " to pay back Deripaska and the other oligarchs he owes millions to. But he (45) accidentally won, and now Manafort’s fucked. For more information, check out the article “the plot against America” and the Fresh Air"
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "7zirmy"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.6423,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.6423
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0367
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0071
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0066
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0061
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0024
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.002
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 85,
+      "end": 90
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duwo7ml:6",
+   "document_id": "reddit:comment:duwo7ml",
+   "document_title": "NRA refuses to answer senator’s questions about funding from Russia ",
+   "surface": "money",
+   "context": {
+    "left": "core of NRA culture. Like they wave an American Flag... but only caring about 1 amendment and only as a consolation prize because they would prefer no government and no constitution at all. Therefore using Russian ",
+    "right": " to keep your hands on your guns is intellectually consistent with that single issue, unpatriotic mentality. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "80n01b"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q4917",
+      "title": "United States dollar"
+     },
+     "score": 0.5297,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "United States dollar"
+       },
+       "score": 0.5297
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "United States dollar"
+       },
+       "score": 0.0856
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "United States dollar"
+       },
+       "score": 0.0784
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "United States dollar"
+       },
+       "score": 0.078
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "United States dollar"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q838973",
+        "title": "United States dollar"
+       },
+       "score": 0.003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q57751044",
+        "title": "United States dollar"
+       },
+       "score": 0.0028
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899092",
+        "title": "United States dollar"
+       },
+       "score": 0.0027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2641113",
+        "title": "United States dollar"
+       },
+       "score": 0.0027
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 325,
+      "end": 330
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duxrip2:2",
+   "document_id": "reddit:comment:duxrip2",
+   "document_title": "Trump’s Tax Cuts in Hand, Companies Spend More on Themselves Than on Wages ",
+   "surface": "money",
+   "context": {
+    "left": "The argument was always that businesses would use the ",
+    "right": " to hire workers or [pay their current workers more](http://www.washingtonexaminer.com/white-house-heralds-trump-bonus-trump-pay-raise-from-gop-tax-reform/article/2645170). It was also argued that the wealthy and"
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "80ovfg"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.6873,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.6873
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0333
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0065
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0057
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0026
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0017
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 54,
+      "end": 59
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dv4n67m:3",
+   "document_id": "reddit:comment:dv4n67m",
+   "document_title": "Donald Trump's decision to impose tariffs on steel and aluminum is the most significant set of U.S. import restrictions in nearly half a century. It will have huge consequences for the global trading order. ",
+   "surface": "money",
+   "context": {
+    "left": "I still can't believe this is happening. So much for failed ideas and problems that economists considered \"solved\" long time ago. Next maybe why not try to pay off the national debt by printing ",
+    "right": "? "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "81r6vp"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q4917",
+      "title": "United States dollar"
+     },
+     "score": 0.436,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "United States dollar"
+       },
+       "score": 0.436
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "United States dollar"
+       },
+       "score": 0.1059
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "United States dollar"
+       },
+       "score": 0.0189
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "United States dollar"
+       },
+       "score": 0.0115
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "United States dollar"
+       },
+       "score": 0.0114
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "United States dollar"
+       },
+       "score": 0.0085
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "United States dollar"
+       },
+       "score": 0.0072
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "United States dollar"
+       },
+       "score": 0.0057
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16953146",
+        "title": "United States dollar"
+       },
+       "score": 0.005
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 194,
+      "end": 199
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q13576850",
+       "title": "Money creation"
+      },
+      "annotators": 1,
+      "surface": "printing money",
+      "start": 185,
+      "end": 199
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dxbri5w:15",
+   "document_id": "reddit:comment:dxbri5w",
+   "document_title": "America's Sinking Public Pension Plans Are Now $1.4 Trillion Underwater ",
+   "surface": "money",
+   "context": {
+    "left": "ends meet Get shit on by kids, parents, administration, and politicians Can’t save for retirement That’s okay. Get a pension. Work at a job for 45 yrs with little respect Retire on pension Society says lol jk, no more ",
+    "right": " Eat cat food for dinner "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "8c1sqy"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.8636,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.8636
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.007
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0038
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0009
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 337,
+      "end": 342
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:e5p99xg:0",
+   "document_id": "reddit:comment:e5p99xg",
+   "document_title": "OxyContin creator being sued for 'significant role in causing opioid epidemic' ",
+   "surface": "money",
+   "context": {
+    "left": "No ",
+    "right": " to be readily made right now with it. The FDA is just as culpable in that regard as well. They are pushing a lot of bunk science about Kratom hoping the DEA will schedule it. "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "9ei17m"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.7993,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.7993
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0099
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0067
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0066
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0064
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0033
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0029
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.0012
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 3,
+      "end": 8
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:eb8azva:6",
+   "document_id": "reddit:comment:eb8azva",
+   "document_title": "China is holding 800k Muslims in internment camps ",
+   "surface": "money",
+   "context": {
+    "left": "them or about Tibet because China is simply too rich for business. China is the elephant in the room we all know they are fucked up and are becoming super powerful but nobody wants to be the first to say No to their ",
+    "right": " "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "a3q6hw"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.8899,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.8899
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0049
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0025
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0011
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16953146",
+        "title": "Money"
+       },
+       "score": 0.0008
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 246,
+      "end": 251
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:eerfrxf:3",
+   "document_id": "reddit:comment:eerfrxf",
+   "document_title": "Bryan Singer Hit With Fresh Allegations of Sex With Underage Boys ",
+   "surface": "money",
+   "context": {
+    "left": "He’ll end up paying the ultimate price. Disgraced by Hollywood and will end up living out his life in a mansion with tons of ",
+    "right": ", horrible. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "comment",
+    "thread": "aiz4o1"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.9523,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.9523
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0003
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 125,
+      "end": 130
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ehet5km:0",
+   "document_id": "reddit:comment:ehet5km",
+   "document_title": "Cancer Complications: Confusing Bills, Maddening Errors And Endless Phone Calls - More than 42% of 9.5M people with cancer drained life's assets within 2 years ",
+   "surface": "money",
+   "context": {
+    "left": "But then where do we get all the ",
+    "right": " we need for bombs and subsidizing rich people?? "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "avfo94"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q4917",
+      "title": "United States dollar"
+     },
+     "score": 0.4772,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "United States dollar"
+       },
+       "score": 0.4772
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "United States dollar"
+       },
+       "score": 0.0954
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "United States dollar"
+       },
+       "score": 0.0655
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "United States dollar"
+       },
+       "score": 0.0588
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "United States dollar"
+       },
+       "score": 0.0092
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "United States dollar"
+       },
+       "score": 0.0037
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "United States dollar"
+       },
+       "score": 0.0032
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "United States dollar"
+       },
+       "score": 0.0028
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899087",
+        "title": "United States dollar"
+       },
+       "score": 0.0028
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 33,
+      "end": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:emucu61:0",
+   "document_id": "reddit:comment:emucu61",
+   "document_title": "Schiff Introduces Constitutional Amendment to Overturn Citizens United ",
+   "surface": "money",
+   "context": {
+    "left": "There is no way this will pass - we do not have the power that the big ",
+    "right": " has. edit: I should also note that it seems very inappropriate that corporations can have a say in whether or not corporations can have a say in politics, and politicians get to decide whether or not politicians get"
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "bm7364"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.8321,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.8321
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0155
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0044
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0037
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0011
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0009
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 71,
+      "end": 76
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q6663608",
+       "title": "Lobbying in the United States"
+      },
+      "annotators": 1,
+      "surface": "big money",
+      "start": 67,
+      "end": 76
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:emucu61:8",
+   "document_id": "reddit:comment:emucu61",
+   "document_title": "Schiff Introduces Constitutional Amendment to Overturn Citizens United ",
+   "surface": "money",
+   "context": {
+    "left": "I should also note that it seems very inappropriate that corporations can have a say in whether or not corporations can have a say in politics, and politicians get to decide whether or not politicians get to take the ",
+    "right": ". conflict of interest what's that? "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "bm7364"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.9422,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.9422
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0016
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0004
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 306,
+      "end": 311
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:evg0ba8:5",
+   "document_id": "reddit:comment:evg0ba8",
+   "document_title": "Bosses pocket Trump tax windfall as workers see job promises vanish ",
+   "surface": "money",
+   "context": {
+    "left": "Its almost like employment is entirely a product of demand, and not of excess capital at the top? So strange business owners and corporations didn’t just give ",
+    "right": " to their employees for no reason and hire people just because they were given free money. Who could have possibly guessed it would work out this way? "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "cjs3cp"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.9438,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.9438
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0004
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 160,
+      "end": 165
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:evg0ba8:8",
+   "document_id": "reddit:comment:evg0ba8",
+   "document_title": "Bosses pocket Trump tax windfall as workers see job promises vanish ",
+   "surface": "money",
+   "context": {
+    "left": "entirely a product of demand, and not of excess capital at the top? So strange business owners and corporations didn’t just give money to their employees for no reason and hire people just because they were given free ",
+    "right": ". Who could have possibly guessed it would work out this way? "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "cjs3cp"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.8693,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.8693
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0033
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0011
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0011
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q318204",
+        "title": "Money"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0008
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 249,
+      "end": 254
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:exouzr5:1",
+   "document_id": "reddit:comment:exouzr5",
+   "document_title": "With deficit rising, worries grow the U.S. may be out of tools if recession hits ",
+   "surface": "money",
+   "context": {
+    "left": "Ive been thinking about this. The only real options may be a much more extreme quantitative easing (printing more ",
+    "right": ") or maybe some kind of large tax on billionaires so they fund the recovery, because the rates don't have much left to be cut. Knowing Republicans, they're going to implement austerity on the social safety net and if"
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "ctw8wl"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.5846,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.5846
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0326
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0151
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.01
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0068
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0066
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0057
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Money"
+       },
+       "score": 0.0027
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 115,
+      "end": 120
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7sfxao:3",
+   "document_id": "reddit:post:7sfxao",
+   "document_title": "Wealthy millennials are saving their money instead of investing it ",
+   "surface": "money",
+   "context": {
+    "left": "Wealthy millennials are saving their ",
+    "right": " instead of investing it "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "post",
+    "thread": "7sfxao"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q1368",
+      "title": "Money"
+     },
+     "score": 0.4163,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Money"
+       },
+       "score": 0.4163
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Money"
+       },
+       "score": 0.0631
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Money"
+       },
+       "score": 0.0484
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Money"
+       },
+       "score": 0.0169
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Money"
+       },
+       "score": 0.0167
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Money"
+       },
+       "score": 0.0086
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Money"
+       },
+       "score": 0.0083
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10424479",
+        "title": "Money"
+       },
+       "score": 0.0054
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16953146",
+        "title": "Money"
+       },
+       "score": 0.0036
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "money",
+      "start": 37,
+      "end": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7zq953:2",
+   "document_id": "reddit:post:7zq953",
+   "document_title": "FBI ‘investigating whether Russian money went to NRA’s campaign to help elect Donald Trump’ ",
+   "surface": "money",
+   "context": {
+    "left": "FBI ‘investigating whether Russian ",
+    "right": " went to NRA’s campaign to help elect Donald Trump’ "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "7zq953"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4115,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Q4917"
+       },
+       "score": 0.253
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Q6899099"
+       },
+       "score": 0.0466
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Q8146"
+       },
+       "score": 0.041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Q199471"
+       },
+       "score": 0.0387
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Q1368"
+       },
+       "score": 0.0292
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q838973",
+        "title": "Q838973"
+       },
+       "score": 0.0135
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1804373",
+        "title": "Q1804373"
+       },
+       "score": 0.0128
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q10588089",
+        "title": "Q10588089"
+       },
+       "score": 0.0124
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q57751044",
+        "title": "Q57751044"
+       },
+       "score": 0.0123
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 1,
+      "surface": "money",
+      "start": 35,
+      "end": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8eboxa:4",
+   "document_id": "reddit:post:8eboxa",
+   "document_title": "Kamala Harris Now Says She Won’t Accept Corporate PAC Money ",
+   "surface": "Money",
+   "context": {
+    "left": "Kamala Harris Now Says She Won’t Accept Corporate PAC ",
+    "right": " "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "post",
+    "thread": "8eboxa"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1368",
+     "title": "Money"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.5269,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1368",
+        "title": "Q1368"
+       },
+       "score": 0.1668
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899099",
+        "title": "Q6899099"
+       },
+       "score": 0.0896
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4917",
+        "title": "Q4917"
+       },
+       "score": 0.0819
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q8146",
+        "title": "Q8146"
+       },
+       "score": 0.0207
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q199471",
+        "title": "Q199471"
+       },
+       "score": 0.0205
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3860773",
+        "title": "Q3860773"
+       },
+       "score": 0.014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q18161929",
+        "title": "Q18161929"
+       },
+       "score": 0.0081
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q825316",
+        "title": "Q825316"
+       },
+       "score": 0.0054
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6899087",
+        "title": "Q6899087"
+       },
+       "score": 0.0054
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1368",
+       "title": "Money"
+      },
+      "annotators": 2,
+      "surface": "Money",
+      "start": 54,
+      "end": 59
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

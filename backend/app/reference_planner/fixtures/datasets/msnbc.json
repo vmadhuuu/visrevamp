@@ -1,0 +1,39 @@
+{
+ "id": "msnbc",
+ "name": "MSNBC",
+ "modality": "text",
+ "task": "entity linking in news text",
+ "split": "test",
+ "status": "prototype",
+ "status_note": "All 20 documents; AI links on the dataset's mention spans. One human reference.",
+ "annotation_versions": [
+  {
+   "source": "msnbc",
+   "kind": "reference",
+   "label": "MSNBC gold",
+   "description": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
+  },
+  {
+   "source": "refined",
+   "kind": "prediction",
+   "label": "ReFinED",
+   "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
+  }
+ ],
+ "annotator_panel": null,
+ "document_source": "MSNBC news article; one row per mention",
+ "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private.",
+ "cases": [
+  "msnbc-alabama",
+  "msnbc-diaz",
+  "msnbc-lsu",
+  "msnbc-miami",
+  "msnbc-new-york",
+  "msnbc-pfeiffer",
+  "msnbc-rohling",
+  "msnbc-saban",
+  "msnbc-shehadeh",
+  "msnbc-tide",
+  "msnbc-washington"
+ ]
+}

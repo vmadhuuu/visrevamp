@@ -1,0 +1,1567 @@
+{
+ "id": "reddit-el-film",
+ "title": "“film”",
+ "description": "ReFinED's links for “film” in 12 documents under review against Annotator majority (2 of 3): 8 disputed, 10 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:dt427nz:2",
+   "document_id": "reddit:comment:dt427nz",
+   "document_title": "Full List of 2018 Oscar Nominations - Updating Live ",
+   "surface": "film",
+   "context": {
+    "left": "Oscar nominated ",
+    "right": " \"Boss Baby\". That sounds...surreal. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "comment",
+    "thread": "7seby1"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1706835",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 1,
+      "surface": "film",
+      "start": 16,
+      "end": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dwksv5x:2",
+   "document_id": "reddit:comment:dwksv5x",
+   "document_title": "Dear People Who Won't Shut Up In Movie Theaters: You're The Worst ",
+   "surface": "film",
+   "context": {
+    "left": "When I went to see The Last Jedi just as the theater got dark and the ",
+    "right": " was about to begin, and everyone got quiet, the guy behind me spoke up and said, \"okay guys I only see one movie a year so everyone shut the fuck up.\" I agreed with him in his sentiments and did my part by shutting"
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "comment",
+    "thread": "88ht9o"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9985,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9985
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 2,
+      "surface": "film",
+      "start": 70,
+      "end": 74
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:e1hwyip:3",
+   "document_id": "reddit:comment:e1hwyip",
+   "document_title": "First poster for the upcoming film \"Glass\" ",
+   "surface": "film",
+   "context": {
+    "left": "Really gutted I never saw Unbreakable before Split. I was always meaning to and I saw a few clips of the ",
+    "right": " that showed Bruce Willis and had the main theme in it. I saw Split, thought the music in the ending sounded familiar and then when Bruce Willis appeared I was just completely shocked. It had an effect on me but it"
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "comment",
+    "thread": "8ut00l"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.7738,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.7738
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0685
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0267
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.0264
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5448903",
+        "title": "/Film"
+       },
+       "score": 0.0016
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1706835",
+        "title": "/Film"
+       },
+       "score": 0.0012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0009
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 1,
+      "surface": "film",
+      "start": 105,
+      "end": 109
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ee5jptg:8",
+   "document_id": "reddit:comment:ee5jptg",
+   "document_title": "M. Night Shyamalan personally financed the entire $20 million budget of \"Glass\", like he had done with \"Split\" and \"The Visit\" ",
+   "surface": "film",
+   "context": {
+    "left": "to Universal and BVI as a \"negative pickup\", meaning the studios agreed to pay a certain amount once he delivered the completed ",
+    "right": ". The arrangement is risky for the filmmaker, because if he goes over budget the pre-arranged fee from the studios may not cover the production cost. On the other hand he has complete creative freedom to make the film"
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "comment",
+    "thread": "age8z7"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9997,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9997
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 1,
+      "surface": "film",
+      "start": 297,
+      "end": 301
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7yntae:5",
+   "document_id": "reddit:post:7yntae",
+   "document_title": "Box Office Week: Black Panther smashes at #1 with $201M, making it the 2nd best MCU opening ever and the 5th best domestic opening overall. The film is also expected to gross $235M for the four-day weekend. Meanwhile, Early Man (#7, $3.1M) and Samson (#10, $1.9M) flop. ",
+   "surface": "film",
+   "context": {
+    "left": "Box Office Week: Black Panther smashes at #1 with $201M, making it the 2nd best MCU opening ever and the 5th best domestic opening overall. The ",
+    "right": " is also expected to gross $235M for the four-day weekend. Meanwhile, Early Man (#7, $3.1M) and Samson (#10, $1.9M) flop. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "7yntae"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9367,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9367
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0056
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0044
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.0036
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0023
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0007
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0007
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0007
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5448903",
+        "title": "/Film"
+       },
+       "score": 0.0007
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "none",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 3,
+      "surface": "film",
+      "start": 144,
+      "end": 148
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:871udr:3",
+   "document_id": "reddit:post:871udr",
+   "document_title": "Black Panther has become domestically the highest grossing superhero film of all time with $630 million, beating previous record holder The Avengers ",
+   "surface": "film",
+   "context": {
+    "left": "Black Panther has become domestically the highest grossing superhero ",
+    "right": " of all time with $630 million, beating previous record holder The Avengers "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "871udr"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.8035,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.8035
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q130232",
+        "title": "/Film"
+       },
+       "score": 0.0493
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q471839",
+        "title": "/Film"
+       },
+       "score": 0.0023
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q93196",
+        "title": "/Film"
+       },
+       "score": 0.002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q200092",
+        "title": "/Film"
+       },
+       "score": 0.002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492264",
+        "title": "/Film"
+       },
+       "score": 0.0018
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5448903",
+        "title": "/Film"
+       },
+       "score": 0.0014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0013
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 2,
+      "surface": "film",
+      "start": 69,
+      "end": 73
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8gsknb:0",
+   "document_id": "reddit:post:8gsknb",
+   "document_title": "Film Academy Expels Bill Cosby and Roman Polanski From Membership ",
+   "surface": "Film",
+   "context": {
+    "left": "",
+    "right": " Academy Expels Bill Cosby and Roman Polanski From Membership "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "8gsknb"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.8978,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1415395",
+        "title": "Q1415395"
+       },
+       "score": 0.0661
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "Q573998"
+       },
+       "score": 0.0036
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q375336",
+        "title": "Q375336"
+       },
+       "score": 0.0023
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3442456",
+        "title": "Q3442456"
+       },
+       "score": 0.0023
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1706835",
+        "title": "Q1706835"
+       },
+       "score": 0.0018
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q24869",
+        "title": "Q24869"
+       },
+       "score": 0.0017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6293",
+        "title": "Q6293"
+       },
+       "score": 0.0017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11424",
+        "title": "Q11424"
+       },
+       "score": 0.0016
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1745370",
+        "title": "Q1745370"
+       },
+       "score": 0.0016
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 2,
+      "surface": "Film",
+      "start": 0,
+      "end": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8h08gh:3",
+   "document_id": "reddit:post:8h08gh",
+   "document_title": "Ryan Reynolds Confirms TJ Miller Will Not Return For 'X-Force' Film ",
+   "surface": "Film",
+   "context": {
+    "left": "Ryan Reynolds Confirms TJ Miller Will Not Return For 'X-Force' ",
+    "right": " "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "8h08gh"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.7363,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.7363
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0559
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.039
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.03
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0028
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5448903",
+        "title": "/Film"
+       },
+       "score": 0.0018
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1706835",
+        "title": "/Film"
+       },
+       "score": 0.0012
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 2,
+      "surface": "Film",
+      "start": 63,
+      "end": 67
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8ut00l:2",
+   "document_id": "reddit:post:8ut00l",
+   "document_title": "First poster for the upcoming film \"Glass\" ",
+   "surface": "film",
+   "context": {
+    "left": "First poster for the upcoming ",
+    "right": " \"Glass\" "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "8ut00l"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9997,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9997
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "none",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 3,
+      "surface": "film",
+      "start": 30,
+      "end": 34
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:b52864:5",
+   "document_id": "reddit:post:b52864",
+   "document_title": "Ridley Scott's 'Alien' has spawned an academic industry that remains unsurpassed. No other film in history, not even 'The Godfather' or 'Psycho', has generated quite the amount of academic research, talks, and papers that 'Alien' has, from biology to post-humanism. ",
+   "surface": "film",
+   "context": {
+    "left": "Ridley Scott's 'Alien' has spawned an academic industry that remains unsurpassed. No other ",
+    "right": " in history, not even 'The Godfather' or 'Psycho', has generated quite the amount of academic research, talks, and papers that 'Alien' has, from biology to post-humanism. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "b52864"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1706835",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 2,
+      "surface": "film",
+      "start": 91,
+      "end": 95
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:b9b8i1:6",
+   "document_id": "reddit:post:b9b8i1",
+   "document_title": "After 20 years, the childlike innocence of Brad Bird's directorial debut 'The Iron Giant' still resonates. The film perfectly delivers on the notions of friendship & heroism, showing us a moving convergence between childhood and adult responsibility. ",
+   "surface": "film",
+   "context": {
+    "left": "After 20 years, the childlike innocence of Brad Bird's directorial debut 'The Iron Giant' still resonates. The ",
+    "right": " perfectly delivers on the notions of friendship & heroism, showing us a moving convergence between childhood and adult responsibility. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "b9b8i1"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q11424",
+     "title": "Film"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9995,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9995
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1414297",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 2,
+      "surface": "film",
+      "start": 111,
+      "end": 115
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:bhdw17:4",
+   "document_id": "reddit:post:bhdw17",
+   "document_title": "Former actor Corey Feldman has completed a documentary about abuse in Hollywood. The film, titled 'Truth: The Rape of Two Coreys', has been rejected by a number of studios and networks, including Lifetime, which aired 'Surviving R. Kelly'. ",
+   "surface": "film",
+   "context": {
+    "left": "Former actor Corey Feldman has completed a documentary about abuse in Hollywood. The ",
+    "right": ", titled 'Truth: The Rape of Two Coreys', has been rejected by a number of studios and networks, including Lifetime, which aired 'Surviving R. Kelly'. "
+   },
+   "features": {
+    "subreddit": "movies",
+    "kind": "post",
+    "thread": "bhdw17"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q573998",
+      "title": "/Film"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q573998",
+        "title": "/Film"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q380675",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q328799",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q646116",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2973157",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q932586",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181086",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1156648",
+        "title": "/Film"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1706835",
+        "title": "/Film"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q11424",
+       "title": "Film"
+      },
+      "annotators": 1,
+      "surface": "film",
+      "start": 85,
+      "end": 89
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

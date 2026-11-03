@@ -1,0 +1,1328 @@
+{
+ "id": "reddit-el-guns",
+ "title": "“guns”",
+ "description": "ReFinED's links for “guns” in 8 documents under review against Annotator majority (2 of 3): 4 disputed, 8 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:duvffa5:6",
+   "document_id": "reddit:comment:duvffa5",
+   "document_title": "Dems introduce assault weapons ban ",
+   "surface": "guns",
+   "context": {
+    "left": "So funny. I was complaining to my Trump-loving father the other day about having to get an FAA license for a 300g drone. He's like well we have to be careful about these things. I'm like what about ",
+    "right": "? He didn't want to discuss guns. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "80giac"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.7768,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.7768
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.0427
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.0262
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0092
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0082
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0044
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0043
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0043
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0043
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 201,
+      "end": 205
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q12796",
+       "title": "Firearm"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 201,
+      "end": 205
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duvffa5:7",
+   "document_id": "reddit:comment:duvffa5",
+   "document_title": "Dems introduce assault weapons ban ",
+   "surface": "guns",
+   "context": {
+    "left": "complaining to my Trump-loving father the other day about having to get an FAA license for a 300g drone. He's like well we have to be careful about these things. I'm like what about guns? He didn't want to discuss ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "80giac"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.7722,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.7722
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.0426
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.0261
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0097
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0087
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30595077",
+        "title": "Firearm"
+       },
+       "score": 0.0045
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 234,
+      "end": 238
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q12796",
+       "title": "Firearm"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 234,
+      "end": 238
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dwfwpqp:2",
+   "document_id": "reddit:comment:dwfwpqp",
+   "document_title": "Donations to the NRA tripled after the Parkland shooting ",
+   "surface": "guns",
+   "context": {
+    "left": "Don't forget the 4th amendment though. Remember when Tump said they should grab ",
+    "right": " first and find a reason later? That had folks spitting coffee on all sides. "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "87vnah"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.4622,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.4622
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.1769
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.049
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0188
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0162
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0095
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0094
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0094
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0093
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 81,
+      "end": 85
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5y0m0:3",
+   "document_id": "reddit:comment:dy5y0m0",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "guns",
+   "context": {
+    "left": "The NRA has been *very* clear that the safety of people in any given area increases in line with the amount of ",
+    "right": " in that area, with \"gun-free zones\" being a dastardly ploy to make it easier for terrorists and criminals to kill people. Keeping that in mind, there is only one *reasonable* explanation for why the NRA would do"
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.5976,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.5976
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.1503
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.0381
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0117
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0105
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0056
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0056
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0055
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0055
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 111,
+      "end": 115
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5ycfr:1",
+   "document_id": "reddit:comment:dy5ycfr",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "guns",
+   "context": {
+    "left": "Gun free zones only work when they're enforced by people with ",
+    "right": ". A sign politely asking people not to carry a gun won't do anything to stop a mass shooting. While this event will be heavily guarded. The only time a gun free zone works, is when enforced by people with guns. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1194773",
+     "title": "Gun"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.6901,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.6901
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.0821
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.0362
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0111
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0099
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0052
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0052
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0052
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0052
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 2,
+      "surface": "guns",
+      "start": 62,
+      "end": 66
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5ycfr:6",
+   "document_id": "reddit:comment:dy5ycfr",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "guns",
+   "context": {
+    "left": "with guns. A sign politely asking people not to carry a gun won't do anything to stop a mass shooting. While this event will be heavily guarded. The only time a gun free zone works, is when enforced by people with ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.6755,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.6755
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.075
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.034
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0138
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0122
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0063
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0063
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0062
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0062
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 271,
+      "end": 275
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7xyggy:3",
+   "document_id": "reddit:post:7xyggy",
+   "document_title": "Kentucky governor blames violent video games, movies, not guns for school shootings ",
+   "surface": "guns",
+   "context": {
+    "left": "Kentucky governor blames violent video games, movies, not ",
+    "right": " for school shootings "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "post",
+    "thread": "7xyggy"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1194773",
+     "title": "Gun"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.4473,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.4473
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.077
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0388
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.0367
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.034
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0162
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0161
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.016
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.016
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "none",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 3,
+      "surface": "guns",
+      "start": 58,
+      "end": 62
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:83a7ww:0",
+   "document_id": "reddit:post:83a7ww",
+   "document_title": "Guns Vs. Videogames - This took me 10 minutes to investigate. Guessing the debate will continue anyway.. ",
+   "surface": "Guns",
+   "context": {
+    "left": "",
+    "right": " Vs. Videogames - This took me 10 minutes to investigate. Guessing the debate will continue anyway.. "
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "post",
+    "thread": "83a7ww"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1194773",
+     "title": "Gun"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.2721,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Q12796"
+       },
+       "score": 0.2351
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Q1194773"
+       },
+       "score": 0.067
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Q81103"
+       },
+       "score": 0.053
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Q64418"
+       },
+       "score": 0.0448
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Q1132216"
+       },
+       "score": 0.0419
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Q2936446"
+       },
+       "score": 0.0206
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Q19870444"
+       },
+       "score": 0.0202
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Q4028740"
+       },
+       "score": 0.0201
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Q20008132"
+       },
+       "score": 0.02
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "none",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 3,
+      "surface": "Guns",
+      "start": 0,
+      "end": 4
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:88ymwv:2",
+   "document_id": "reddit:post:88ymwv",
+   "document_title": "New York passes bill to strip all guns from domestic abusers ",
+   "surface": "guns",
+   "context": {
+    "left": "New York passes bill to strip all ",
+    "right": " from domestic abusers "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "post",
+    "thread": "88ymwv"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1194773",
+     "title": "Gun"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.5204,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.5204
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.0621
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0343
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q64418",
+        "title": "Firearm"
+       },
+       "score": 0.0317
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0298
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0143
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.0142
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0142
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0142
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 2,
+      "surface": "guns",
+      "start": 34,
+      "end": 38
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q12796",
+       "title": "Firearm"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 34,
+      "end": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8frsx2:3",
+   "document_id": "reddit:post:8frsx2",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "guns",
+   "context": {
+    "left": "Parkland shooting survivors cry hypocrisy after NRA bans ",
+    "right": " during Pence speech "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "post",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q12796",
+      "title": "Firearm"
+     },
+     "score": 0.5978,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12796",
+        "title": "Firearm"
+       },
+       "score": 0.5978
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q81103",
+        "title": "Firearm"
+       },
+       "score": 0.0403
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1132216",
+        "title": "Firearm"
+       },
+       "score": 0.0362
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1194773",
+        "title": "Firearm"
+       },
+       "score": 0.0219
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19870444",
+        "title": "Firearm"
+       },
+       "score": 0.0151
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4028740",
+        "title": "Firearm"
+       },
+       "score": 0.015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2936446",
+        "title": "Firearm"
+       },
+       "score": 0.0149
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q20008132",
+        "title": "Firearm"
+       },
+       "score": 0.0149
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30595077",
+        "title": "Firearm"
+       },
+       "score": 0.0149
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1194773",
+       "title": "Gun"
+      },
+      "annotators": 1,
+      "surface": "guns",
+      "start": 57,
+      "end": 61
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

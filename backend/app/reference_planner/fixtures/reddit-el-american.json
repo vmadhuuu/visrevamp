@@ -1,0 +1,1886 @@
+{
+ "id": "reddit-el-american",
+ "title": "“American”",
+ "description": "ReFinED's links for “American” in 13 documents under review against Annotator majority (2 of 3): 4 disputed, 14 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:duco82i:2",
+   "document_id": "reddit:comment:duco82i",
+   "document_title": "Thirteen Russians criminally charged for interfering in US election, Mueller announces ",
+   "surface": "American",
+   "context": {
+    "left": "So can someone explain what actually happens when the FBI indicts Russians? They're not on ",
+    "right": " ground I assume, so can they actually carry out the arrests? What is Putin's likely response to this? "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "7y0phb"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q30",
+     "title": "United States"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q30",
+       "title": "United States"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 91,
+      "end": 99
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q846570",
+       "title": "Americans"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 91,
+      "end": 99
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ducohl6:2",
+   "document_id": "reddit:comment:ducohl6",
+   "document_title": "Thirteen Russians criminally charged for interfering in US election, Mueller announces ",
+   "surface": "American",
+   "context": {
+    "left": "Putin can’t do much. Russia has no leverage over us and are already feeling huge pressure from ",
+    "right": " and EU sanctions (one big reason Putin threw his hat in with Trump and the GOP, to try and lift those sanctions). One purpose for releasing these indictments could be Mueller rattling some cages. Getting Putin"
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "7y0phb"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q30",
+     "title": "United States"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q30",
+       "title": "United States"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 95,
+      "end": 103
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q846570",
+       "title": "Americans"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 95,
+      "end": 103
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duq1yqr:3",
+   "document_id": "reddit:comment:duq1yqr",
+   "document_title": "German foreign Office release wholesome travel advisory for Germans in Canada after amazing semi-final victory ",
+   "surface": "American",
+   "context": {
+    "left": "...they did. That’s where the word came from, England specifically. They’ve only called it football since the 80’s or so. On a side note - as an ",
+    "right": " I was told to never call it soccer when I visited England, so I’d constantly call it football out of respect. Every single time the reply would be “you mean soccer?” Edit: so I don’t have to reply to anymore angry and"
+   },
+   "features": {
+    "subreddit": "sports",
+    "kind": "comment",
+    "thread": "7zqme4"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9982,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9982
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 147,
+      "end": 155
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q846570",
+       "title": "Americans"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 147,
+      "end": 155
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:duwo7ml:2",
+   "document_id": "reddit:comment:duwo7ml",
+   "document_title": "NRA refuses to answer senator’s questions about funding from Russia ",
+   "surface": "American",
+   "context": {
+    "left": "This is annecdotal, based on my own online arguments, but there is something extremely unpatriotic at the core of NRA culture. Like they wave an ",
+    "right": " Flag... but only caring about 1 amendment and only as a consolation prize because they would prefer no government and no constitution at all. Therefore using Russian money to keep your hands on your guns is"
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "80n01b"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9965,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9965
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q42537",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1044835",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2267955",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 147,
+      "end": 155
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dvxzpbj:2",
+   "document_id": "reddit:comment:dvxzpbj",
+   "document_title": "[The Upshot] Sons of Rich Black Families Fare No Better Than Sons of Working-Class Whites ",
+   "surface": "American",
+   "context": {
+    "left": "interesting to me that the black/white gap they measured doesn't exist in the same way for black and white women as it does for black men. I believe there are other studies that have similar findings. Also, the Asian-",
+    "right": " achievement gap (over other racial groups) appears to be almost entirely driven by immigrants. Asian Americans with US-born parents do not perform noticeably better than whites as a group, but when you add in Asians"
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "85k0sr"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6522,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "Q846570"
+       },
+       "score": 0.0627
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "Q30"
+       },
+       "score": 0.0348
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15133865",
+        "title": "Q15133865"
+       },
+       "score": 0.0263
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "Q4745454"
+       },
+       "score": 0.0235
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1114502",
+        "title": "Q1114502"
+       },
+       "score": 0.0203
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "Q32396"
+       },
+       "score": 0.0167
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11220",
+        "title": "Q11220"
+       },
+       "score": 0.0146
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "Q11211"
+       },
+       "score": 0.0142
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q9212",
+        "title": "Q9212"
+       },
+       "score": 0.0123
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 229,
+      "end": 237
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy7b1dn:7",
+   "document_id": "reddit:comment:dy7b1dn",
+   "document_title": "ELI5: How do countries get rid of nuclear warheads when they decide they no longer want/need them? ",
+   "surface": "American",
+   "context": {
+    "left": "They take them apart and mix the plutonium with a ceramic forming a fuel pellet. These pellets are then shipped to the correct type of nuclear reactor and used as nuclear fuel. A lot of Soviet and ",
+    "right": " warheads dismantled due to treaties ended up as fuel in Canadian nuclear reactors as the two powers didn't trust each other. "
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "comment",
+    "thread": "8fxb3s"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 200,
+      "end": 208
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q30",
+       "title": "United States"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 200,
+      "end": 208
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:e2bqfdv:0",
+   "document_id": "reddit:comment:e2bqfdv",
+   "document_title": "Special counsel Mueller charges 12 Russian intelligence officers with hacking Democrats during 2016 election ",
+   "surface": "American",
+   "context": {
+    "left": "Yep, he is making sure everyone knows that this boat is going to keep chugging, and every ",
+    "right": " is welcome back on board at any time. "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "8yl8ls"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9998,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9998
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 90,
+      "end": 98
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ehbnm2x:3",
+   "document_id": "reddit:comment:ehbnm2x",
+   "document_title": "Remember when Satoru Iwata cut his salary by 50% for 5 months due to the commercial failure of the Wii U, instead of firing people...these companies should take note. ",
+   "surface": "American",
+   "context": {
+    "left": "This isn't actually that strange, and is normal for a lot of Japanese companies. CEO's in Japan make significantly less than their ",
+    "right": " counterparts. American CEO salaries are usually 300x that of the average worker in the company. Japanese CEO salaries are closer to 15x. That info might be out of date now, last I checked Western influence was"
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "av04ew"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q463180",
+     "title": "American"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 131,
+      "end": 139
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ehbnm2x:5",
+   "document_id": "reddit:comment:ehbnm2x",
+   "document_title": "Remember when Satoru Iwata cut his salary by 50% for 5 months due to the commercial failure of the Wii U, instead of firing people...these companies should take note. ",
+   "surface": "American",
+   "context": {
+    "left": "This isn't actually that strange, and is normal for a lot of Japanese companies. CEO's in Japan make significantly less than their American counterparts. ",
+    "right": " CEO salaries are usually 300x that of the average worker in the company. Japanese CEO salaries are closer to 15x. That info might be out of date now, last I checked Western influence was creeping in, but fundamentally"
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "av04ew"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 154,
+      "end": 162
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:emuauks:1",
+   "document_id": "reddit:comment:emuauks",
+   "document_title": "Schiff Introduces Constitutional Amendment to Overturn Citizens United ",
+   "surface": "American",
+   "context": {
+    "left": "This is the prerequisite to returning ",
+    "right": " to a basic level of sanity. Until we can actually regulate the money in politics, it will continue to rule politics. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "bm7364"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q30",
+     "title": "United States"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q30",
+       "title": "United States"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 38,
+      "end": 46
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 38,
+      "end": 46
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7potxw:1",
+   "document_id": "reddit:post:7potxw",
+   "document_title": "Trump breaks with American tradition, refuses to visit US troops in combat zones. ",
+   "surface": "American",
+   "context": {
+    "left": "Trump breaks with ",
+    "right": " tradition, refuses to visit US troops in combat zones. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "post",
+    "thread": "7potxw"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q463180",
+     "title": "American"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 18,
+      "end": 26
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q4745551",
+       "title": "American tradition"
+      },
+      "annotators": 1,
+      "surface": "American tradition",
+      "start": 18,
+      "end": 36
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q82821",
+       "title": "Tradition"
+      },
+      "annotators": 1,
+      "surface": "tradition",
+      "start": 27,
+      "end": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7yxd7m:2",
+   "document_id": "reddit:post:7yxd7m",
+   "document_title": "Facebook’s next project: American inequality - A Stanford economist is using the company's vast store of personal data to study why so many in the U.S. are stuck in place economically. ",
+   "surface": "American",
+   "context": {
+    "left": "Facebook’s next project: ",
+    "right": " inequality - A Stanford economist is using the company's vast store of personal data to study why so many in the U.S. are stuck in place economically. "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "post",
+    "thread": "7yxd7m"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q463180",
+     "title": "American"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q463180",
+       "title": "American"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 25,
+      "end": 33
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:b1s0un:6",
+   "document_id": "reddit:post:b1s0un",
+   "document_title": "At least 13 civilians, including 9 children and a village's lone doctor, were killed in an American airstrike in Naser Khil in eastern Afghanistan ",
+   "surface": "American",
+   "context": {
+    "left": "At least 13 civilians, including 9 children and a village's lone doctor, were killed in an ",
+    "right": " airstrike in Naser Khil in eastern Afghanistan "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "b1s0un"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q30",
+       "title": "United States"
+      },
+      "annotators": 1,
+      "surface": "American",
+      "start": 91,
+      "end": 99
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:cixk9r:6",
+   "document_id": "reddit:post:cixk9r",
+   "document_title": "Trump Fed pick’s push for gold troubles lawmakers - Prominent economists agree that a return to a gold-linked dollar would not be better for the average American. ",
+   "surface": "American",
+   "context": {
+    "left": "Trump Fed pick’s push for gold troubles lawmakers - Prominent economists agree that a return to a gold-linked dollar would not be better for the average ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "post",
+    "thread": "cixk9r"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q846570",
+     "title": "Americans"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30",
+      "title": "United States"
+     },
+     "score": 0.9999,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30",
+        "title": "United States"
+       },
+       "score": 0.9999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q828",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q11211",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q466699",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q846570",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q32396",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q550678",
+        "title": "United States"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4745454",
+        "title": "United States"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q846570",
+       "title": "Americans"
+      },
+      "annotators": 2,
+      "surface": "American",
+      "start": 153,
+      "end": 161
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

@@ -1,0 +1,1141 @@
+{
+ "id": "reddit-el-investigation",
+ "title": "“investigation”",
+ "description": "ReFinED's links for “investigation” in 8 documents under review against Annotator majority (2 of 3): 2 disputed, 8 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:dt90thr:1",
+   "document_id": "reddit:comment:dt90thr",
+   "document_title": "Trump Ordered Mueller Fired, but Backed Off When White House Counsel Threatened to Quit ",
+   "surface": "investigation",
+   "context": {
+    "left": "Last June? Wtf that was even before the ",
+    "right": " had begun in full swing..not a good sign "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "7t12e6"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4035,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q146071",
+        "title": "Q146071"
+       },
+       "score": 0.0743
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q495304",
+        "title": "Q495304"
+       },
+       "score": 0.0632
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Q842782"
+       },
+       "score": 0.0517
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Q1127717"
+       },
+       "score": 0.039
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1058617",
+        "title": "Q1058617"
+       },
+       "score": 0.031
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1964968",
+        "title": "Q1964968"
+       },
+       "score": 0.0256
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2031150",
+        "title": "Q2031150"
+       },
+       "score": 0.0218
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q42240",
+        "title": "Q42240"
+       },
+       "score": 0.0214
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q25669",
+        "title": "Q25669"
+       },
+       "score": 0.0212
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1964968",
+       "title": "Criminal investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 40,
+      "end": 53
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q30682397",
+       "title": "Special Counsel investigation (2017–2019)"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 40,
+      "end": 53
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ef3jizl:3",
+   "document_id": "reddit:comment:ef3jizl",
+   "document_title": "Undercover footage that appears to show extremely sick cows being smuggled into a Polish slaughterhouse and sold on with little or no veterinary inspection has raised alarm about standards in one of the EU’s largest meat exporters. ",
+   "surface": "investigation",
+   "context": {
+    "left": "and it's not even the first time this has happened. I hope the Polish government is able to get on this and do something about it. But there is good here, this is real journalism that harkens back to a long-gone age of ",
+    "right": ". It is beautiful to see that people are doing this type of reporting to help the people stay aware. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "akc2ci"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q495304",
+      "title": "Forensic science"
+     },
+     "score": 0.3453,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q495304",
+        "title": "Forensic science"
+       },
+       "score": 0.3453
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1964968",
+        "title": "Forensic science"
+       },
+       "score": 0.0998
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q146071",
+        "title": "Forensic science"
+       },
+       "score": 0.0471
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Forensic science"
+       },
+       "score": 0.0404
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q42240",
+        "title": "Forensic science"
+       },
+       "score": 0.0224
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q25669",
+        "title": "Forensic science"
+       },
+       "score": 0.0176
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2493120",
+        "title": "Forensic science"
+       },
+       "score": 0.0175
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q21004260",
+        "title": "Forensic science"
+       },
+       "score": 0.0173
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30612",
+        "title": "Forensic science"
+       },
+       "score": 0.0172
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q345847",
+       "title": "Investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 289,
+      "end": 302
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:efw8zzm:5",
+   "document_id": "reddit:comment:efw8zzm",
+   "document_title": "U.S. House Intelligence Committee announces sweeping investigation into Trump's finances and Foreign Influence ",
+   "surface": "investigation",
+   "context": {
+    "left": "*Schiff said that the committee will probe whether anyone, “foreign or domestic,” sought to “impede, obstruct and/or mislead” the intelligence committee’s ",
+    "right": " or any others. And that, he said, includes “those in the Congress.”* That sure sounds like he's referring to Devin Nunes. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "anukln"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.2929,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q146071",
+        "title": "Q146071"
+       },
+       "score": 0.1418
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q25669",
+        "title": "Q25669"
+       },
+       "score": 0.054
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q42240",
+        "title": "Q42240"
+       },
+       "score": 0.0522
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30612",
+        "title": "Q30612"
+       },
+       "score": 0.047
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q21004260",
+        "title": "Q21004260"
+       },
+       "score": 0.0464
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2493120",
+        "title": "Q2493120"
+       },
+       "score": 0.0464
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1964968",
+        "title": "Q1964968"
+       },
+       "score": 0.0274
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q495304",
+        "title": "Q495304"
+       },
+       "score": 0.0273
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Q842782"
+       },
+       "score": 0.0267
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q345847",
+       "title": "Investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 155,
+      "end": 168
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1964968",
+       "title": "Criminal investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 155,
+      "end": 168
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:efx7a37:1",
+   "document_id": "reddit:comment:efx7a37",
+   "document_title": "The U.S. Treasury Department missed a deadline to hand over documents to the House Financial Services Committee explaining its decision to ease sanctions on companies owned by Russian oligarch Oleg Deripaska ",
+   "surface": "investigation",
+   "context": {
+    "left": "Torshin -> Butina -> NRA -> GOP. Then there's... 'Guccifer 2.0 -> Stone -> \"senior Trump campaign advisor\" ---> Trump. Everything above is alleged by the Mueller (or other) ",
+    "right": "(s). The average, \"informed electorate\" should absolutely be aware of this. All of us in America are getting a serious civics lesson over the last 3 years. Once we all learn our government's limitations we can start"
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "anyw6m"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30682397",
+      "title": "Special Counsel investigation (2017–2019)"
+     },
+     "score": 0.9953,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30682397",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.9953
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q559252",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2031150",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q207066",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1058617",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1964968",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q135475",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q345847",
+       "title": "Investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 177,
+      "end": 190
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:epc3ts2:6",
+   "document_id": "reddit:comment:epc3ts2",
+   "document_title": "Robert Mueller Was Telling Nancy Pelosi to Begin Impeachment Proceedings ",
+   "surface": "investigation",
+   "context": {
+    "left": "In retrospect, the blow up at the infrastructure meeting seems to be both Nancy and Trump getting out ahead of this. Nancy wanted to be seen as being clear on her feelings on the ",
+    "right": ", and said, \"This was a cover up,\" and Trump, well, he did what he does when he wants to change the narrative. Tantrum, false claims, doctored videos. They both knew this was coming. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "buh6gm"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30682397",
+      "title": "Special Counsel investigation (2017–2019)"
+     },
+     "score": 0.9808,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30682397",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.9808
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q559252",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2031150",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0011
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0007
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q207066",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1058617",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q135475",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q7200833",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0002
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q68497894",
+       "title": "Impeachment inquiry against Donald Trump"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 179,
+      "end": 192
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q345847",
+       "title": "Investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 179,
+      "end": 192
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7qtkn4:2",
+   "document_id": "reddit:post:7qtkn4",
+   "document_title": "Bannon Is Subpoenaed in Mueller’s Russia Investigation ",
+   "surface": "Investigation",
+   "context": {
+    "left": "Bannon Is Subpoenaed in Mueller’s Russia ",
+    "right": " "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "post",
+    "thread": "7qtkn4"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q159",
+     "title": "Russia"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30682397",
+      "title": "Special Counsel investigation (2017–2019)"
+     },
+     "score": 0.9895,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30682397",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.9895
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q559252",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2031150",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q207066",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0002
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1058617",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q135475",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q4985088",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0001
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 2,
+      "surface": "Russia",
+      "start": 34,
+      "end": 40
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1964968",
+       "title": "Criminal investigation"
+      },
+      "annotators": 2,
+      "surface": "Investigation",
+      "start": 41,
+      "end": 54
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q63213423",
+       "title": "Mueller report"
+      },
+      "annotators": 1,
+      "surface": "Mueller’s Russia Investigation",
+      "start": 24,
+      "end": 54
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q715156",
+       "title": "Robert Mueller"
+      },
+      "annotators": 1,
+      "surface": "Mueller",
+      "start": 24,
+      "end": 31
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q63213423",
+       "title": "Mueller report"
+      },
+      "annotators": 1,
+      "surface": "Mueller",
+      "start": 24,
+      "end": 31
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:anukln:2",
+   "document_id": "reddit:post:anukln",
+   "document_title": "U.S. House Intelligence Committee announces sweeping investigation into Trump's finances and Foreign Influence ",
+   "surface": "investigation",
+   "context": {
+    "left": "U.S. House Intelligence Committee announces sweeping ",
+    "right": " into Trump's finances and Foreign Influence "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "anukln"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q345847",
+     "title": "Investigation"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q30682397",
+      "title": "Special Counsel investigation (2017–2019)"
+     },
+     "score": 0.5012,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30682397",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.5012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q559252",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0268
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2031150",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0246
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0177
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q207066",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0137
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0125
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q135475",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0121
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1058617",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0108
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q146071",
+        "title": "Special Counsel investigation (2017–2019)"
+       },
+       "score": 0.0092
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q345847",
+       "title": "Investigation"
+      },
+      "annotators": 2,
+      "surface": "investigation",
+      "start": 53,
+      "end": 66
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1964968",
+       "title": "Criminal investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 53,
+      "end": 66
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:bj35b5:4",
+   "document_id": "reddit:post:bj35b5",
+   "document_title": "Workers barely benefited from Trump’s sweeping tax cut, investigation shows ",
+   "surface": "investigation",
+   "context": {
+    "left": "Workers barely benefited from Trump’s sweeping tax cut, ",
+    "right": " shows "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "post",
+    "thread": "bj35b5"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4372,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q146071",
+        "title": "Q146071"
+       },
+       "score": 0.0928
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q30682397",
+        "title": "Q30682397"
+       },
+       "score": 0.051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1127717",
+        "title": "Q1127717"
+       },
+       "score": 0.0447
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2031150",
+        "title": "Q2031150"
+       },
+       "score": 0.0447
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q559252",
+        "title": "Q559252"
+       },
+       "score": 0.0368
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q842782",
+        "title": "Q842782"
+       },
+       "score": 0.0299
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q207066",
+        "title": "Q207066"
+       },
+       "score": 0.0278
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1058617",
+        "title": "Q1058617"
+       },
+       "score": 0.0235
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1964968",
+        "title": "Q1964968"
+       },
+       "score": 0.0199
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1127717",
+       "title": "Investigative journalism"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 56,
+      "end": 69
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1964968",
+       "title": "Criminal investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 56,
+      "end": 69
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q345847",
+       "title": "Investigation"
+      },
+      "annotators": 1,
+      "surface": "investigation",
+      "start": 56,
+      "end": 69
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

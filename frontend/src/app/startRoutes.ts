@@ -8,7 +8,16 @@ export const TABLE_DATASET_KEYS: RealDatasetKey[] = ["mammotab25", "toughtables"
 export const isTableDatasetKey = (key: string | null | undefined): key is RealDatasetKey => TABLE_DATASET_KEYS.includes(key as RealDatasetKey);
 
 /** Review priority of an opportunity: disputed mentions, weighted by the documents they span. */
-export const opportunityPriority = (item: PlanCaseSummary) => (item.disputed_count ?? 0) * Math.log2(1 + item.document_count);
+/**
+ * Rank: mentions a source disputes plus mentions whose annotators split on the entity or the span,
+ * weighted by spread. Detection-only splits (some annotators marked nothing) are shown, not ranked:
+ * they are not assumed to be a policy difference. Mirrors scripts/build_text_dataset_fixtures.py.
+ */
+export const opportunityPriority = (item: PlanCaseSummary) => {
+  const splits = item.annotator_splits ?? {};
+  const identity = (splits.entity ?? 0) + (splits.boundary ?? 0) + (splits.mixed ?? 0);
+  return ((item.disputed_count ?? 0) + identity) * Math.log2(1 + item.document_count);
+};
 
 /** The opportunity a dataset opens on: its highest-priority one. */
 export function topOpportunity(summaries: PlanCaseSummary[], datasetId: string) {

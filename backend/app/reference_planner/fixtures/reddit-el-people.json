@@ -1,0 +1,7268 @@
+{
+ "id": "reddit-el-people",
+ "title": "“people”",
+ "description": "ReFinED's links for “people” in 50 documents under review against Annotator majority (2 of 3): 5 disputed, 58 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:dsrwi9c:4",
+   "document_id": "reddit:comment:dsrwi9c",
+   "document_title": "Bannon Is Subpoenaed in Mueller’s Russia Investigation ",
+   "surface": "people",
+   "context": {
+    "left": "The hardest job in Washington DC these days must be that of a transit driver. You're just trying to do your job and all day long ",
+    "right": " are being thrown under your bus. "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "7qtkn4"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.3926,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.3926
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0484
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0316
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0215
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0196
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0196
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0195
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0172
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.016
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 129,
+      "end": 135
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dt0oz5l:0",
+   "document_id": "reddit:comment:dt0oz5l",
+   "document_title": "ELI5: What makes certain types of cardboard (like pizza boxes) un-recyclable? ",
+   "surface": "people",
+   "context": {
+    "left": "It's funny because no matter how many times I tell ",
+    "right": " to throw the pizza boxes in the trash, I always find them in the recycle can. On the can itself it says \"no pizza boxes\" along with other items described on the lid. "
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "comment",
+    "thread": "7ryp93"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.4986,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.4986
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0379
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0291
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0222
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0172
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0131
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0106
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0102
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 51,
+      "end": 57
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtjksyp:0",
+   "document_id": "reddit:comment:dtjksyp",
+   "document_title": "Injecting minute amounts of two immune-stimulating agents directly into solid tumors in mice can eliminate all traces of cancer. ",
+   "surface": "people",
+   "context": {
+    "left": "You can do this to a certain degree. I know ",
+    "right": " with terminal cancer can test experimental treatments that are not available for most people. "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "7uddsy"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.3663,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.3402
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0682
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0437
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0336
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0197
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0183
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0151
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0142
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0138
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 44,
+      "end": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtll1gp:2",
+   "document_id": "reddit:comment:dtll1gp",
+   "document_title": "Scientists show links between earthquakes and oil and gas industry – in 2008 Oklahoma recorded one earthquake, in 2015 the number was 903 ",
+   "surface": "people",
+   "context": {
+    "left": "Kansas resident. What most ",
+    "right": " don't realize is the way quakes spread out on the plains. On the coasts you have to be close to the center to feel anything under a 4. Out here a 3 in Oklahoma will be felt halfway across kansas. "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "7ul4zh"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.4041,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.4041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0358
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0315
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0203
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0176
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0166
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0165
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0151
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0136
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 28,
+      "end": 34
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtw5whd:12",
+   "document_id": "reddit:comment:dtw5whd",
+   "document_title": "People who understand evolutionary theory are more likely to accept it, even if they are religious or politically conservative. ",
+   "surface": "people",
+   "context": {
+    "left": "study was based on, I'd be embarrassed. Is this not just common sense? Do we really need data saying that people who understand something are more likely to agree with it? I mean, what's next, a study about how ",
+    "right": " with larger vocabularies understand the things they read better? "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "7vxito"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.4493,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.4493
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0515
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0276
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0232
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0204
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0151
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0151
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.013
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0117
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 301,
+      "end": 307
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dtw5whd:9",
+   "document_id": "reddit:comment:dtw5whd",
+   "document_title": "People who understand evolutionary theory are more likely to accept it, even if they are religious or politically conservative. ",
+   "surface": "people",
+   "context": {
+    "left": "I had to dig and dig just to find this comment. If this were the theory that my sociology study was based on, I'd be embarrassed. Is this not just common sense? Do we really need data saying that ",
+    "right": " who understand something are more likely to agree with it? I mean, what's next, a study about how people with larger vocabularies understand the things they read better? "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "7vxito"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6388,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6388
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0422
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0162
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0109
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0107
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0107
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0082
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0077
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 196,
+      "end": 202
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:du3fwy9:2",
+   "document_id": "reddit:comment:du3fwy9",
+   "document_title": "Just look how beautiful it is. Why the console war exists? PC, PS, Xbox and Nintendo players, please respect each other. Don’t be a fanboy ",
+   "surface": "people",
+   "context": {
+    "left": "Console wars exist because ",
+    "right": " can't afford all the consoles so they choose one and defend their decision. "
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "7wuisj"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7728,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7728
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0259
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0101
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0065
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0065
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0049
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0033
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 27,
+      "end": 33
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dug48iq:2",
+   "document_id": "reddit:comment:dug48iq",
+   "document_title": "ELI5: Why is it so much more common to see people in Asian countries wearing masks during a virus outbreak as opposed to America? ",
+   "surface": "people",
+   "context": {
+    "left": "Here in Korea, we have atleast 2 outbreaks each year. Because ",
+    "right": " started to wear masks so often, its basically fashionalbe to wear it now. I think the pollution from china also has a play in this phenomenon. "
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "comment",
+    "thread": "7yez56"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6979,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6979
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0222
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0134
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0093
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0092
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0074
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0071
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "People"
+       },
+       "score": 0.0062
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0062
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q5",
+       "title": "Human"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 62,
+      "end": 68
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dv818un:2",
+   "document_id": "reddit:comment:dv818un",
+   "document_title": "The Role of Luck in Life Success Is Far Greater Than We Realized ",
+   "surface": "people",
+   "context": {
+    "left": "of course it is even intelligence and hard work (which ",
+    "right": " perceive as the opposite of luck) are in fact mostly due to luck - your genetic makeup and your environment "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "826s5x"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4742,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.2227
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0489
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0292
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0284
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0236
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0216
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0196
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0191
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0182
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q215627",
+       "title": "Person"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 57,
+      "end": 63
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dvfi4qs:6",
+   "document_id": "reddit:comment:dvfi4qs",
+   "document_title": "Doing lots of exercise in older age can prevent the immune system from declining and protect people against infections. Scientists followed 125 long-distance cyclists, some now in their 80s, and found they had the immune systems of 20-year-olds. The research was published in the journal Aging Cell. ",
+   "surface": "people",
+   "context": {
+    "left": "At what point do we stop studying if exercise is beneficial to our health and start studying how we get ",
+    "right": " to exercise? "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "835qwp"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.5978,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.5978
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0617
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0385
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0122
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0118
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0113
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0073
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0058
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 104,
+      "end": 110
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q5",
+       "title": "Human"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 104,
+      "end": 110
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dvfj15m:4",
+   "document_id": "reddit:comment:dvfj15m",
+   "document_title": "Doing lots of exercise in older age can prevent the immune system from declining and protect people against infections. Scientists followed 125 long-distance cyclists, some now in their 80s, and found they had the immune systems of 20-year-olds. The research was published in the journal Aging Cell. ",
+   "surface": "people",
+   "context": {
+    "left": "Focusing just on biking, you can encourage it by making safe bike lanes, lots of separated trail networks etc. Infrastructure has a lot to do with how ",
+    "right": " choose to travel. "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "835qwp"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7665,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7665
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0333
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0102
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0096
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0073
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0072
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0055
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0046
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0037
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q5",
+       "title": "Human"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 151,
+      "end": 157
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dvgy2la:4",
+   "document_id": "reddit:comment:dvgy2la",
+   "document_title": "80 percent of mass shooters showed no interest in video games, researcher says ",
+   "surface": "people",
+   "context": {
+    "left": "So what you're saying we need to get those 80% playing video games! I am actually kind of serious, video games often help ",
+    "right": " unwind and offer a nice escape from reality. "
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "83cyf7"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4113,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.2958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.052
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0499
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0216
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0191
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.018
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0173
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0164
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0134
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 123,
+      "end": 129
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dw5jcp6:7",
+   "document_id": "reddit:comment:dw5jcp6",
+   "document_title": "New data show that extreme weather events have become more frequent over the past 36 years, with a significant uptick in floods and other hydrological events compared even with five years ago ",
+   "surface": "people",
+   "context": {
+    "left": "is, developers have put houses and other building right on top of what should be wetlands. This is a big problem here in Florida. I can imagine its similar in tidal and river flood planes around the world. Too many ",
+    "right": " want to move to these areas. Plus, more people than 36 years ago. Equals big problem and increased risk. Edit well a note really: I used the term wetlands to liberally. I was thinking of swampy low lying lands which"
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "comment",
+    "thread": "86igcf"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.8041,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.8041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0193
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0077
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0062
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0059
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0059
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0049
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0046
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0033
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 278,
+      "end": 284
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dx5phy6:0",
+   "document_id": "reddit:comment:dx5phy6",
+   "document_title": "The most natural VR treadmill yet. ",
+   "surface": "people",
+   "context": {
+    "left": "I know other ",
+    "right": " already have them, but I'm so excited for the future where you'll give people the tour and say, \"and this is our VR room.\" And it'll just be as common as anything else Edit: evidently I need to read F-451 to"
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "8bav2y"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4145,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.1527
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.1161
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0585
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0578
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0285
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0277
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0211
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0182
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q170355",
+        "title": "Q170355"
+       },
+       "score": 0.0104
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q33659",
+       "title": "People (magazine)"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 13,
+      "end": 19
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 13,
+      "end": 19
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dx5phy6:5",
+   "document_id": "reddit:comment:dx5phy6",
+   "document_title": "The most natural VR treadmill yet. ",
+   "surface": "people",
+   "context": {
+    "left": "I know other people already have them, but I'm so excited for the future where you'll give ",
+    "right": " the tour and say, \"and this is our VR room.\" And it'll just be as common as anything else Edit: evidently I need to read F-451 to understand why I'm wrong. I'm sorry, Internet, I didn't know /s "
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "comment",
+    "thread": "8bav2y"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.363,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.363
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0941
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0432
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0263
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0186
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0184
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0144
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0141
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0087
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 91,
+      "end": 97
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dxiflsq:1",
+   "document_id": "reddit:comment:dxiflsq",
+   "document_title": "Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis ",
+   "surface": "people",
+   "context": {
+    "left": "Just to be clear, you can't retroactively imprison ",
+    "right": " for breaking a law before it was passed. But this may help stop the predatory practices from continuing. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8cwr61"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7529,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7529
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.052
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0103
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0073
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0073
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0072
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0055
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0046
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0036
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 51,
+      "end": 57
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dxkob7y:4",
+   "document_id": "reddit:comment:dxkob7y",
+   "document_title": "Trump blasts 'breeding' in sanctuary cities. That's a racist term. ",
+   "surface": "people",
+   "context": {
+    "left": "Eugenics would be easier to suggest to the public if it were animals and not ",
+    "right": ". Just sayin. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8d6l2m"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.3595,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.3595
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.3257
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0294
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0114
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0111
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0086
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0077
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0062
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49209",
+        "title": "People"
+       },
+       "score": 0.0045
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 77,
+      "end": 83
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dxq3q6i:7",
+   "document_id": "reddit:comment:dxq3q6i",
+   "document_title": "India overtakes France to become world's sixth largest economy (IMF), growth is projected to continue rising in medium term ",
+   "surface": "people",
+   "context": {
+    "left": "About bloody time. France has what, population of 66 million, while India is a t 1.2 BILLION ",
+    "right": "? "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "8dtyjh"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4205,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.4196
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0206
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0165
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0124
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0115
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0111
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0086
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16947329",
+        "title": "Q16947329"
+       },
+       "score": 0.008
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0067
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 93,
+      "end": 99
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5y0m0:2",
+   "document_id": "reddit:comment:dy5y0m0",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "people",
+   "context": {
+    "left": "The NRA has been *very* clear that the safety of ",
+    "right": " in any given area increases in line with the amount of guns in that area, with \"gun-free zones\" being a dastardly ploy to make it easier for terrorists and criminals to kill people. Keeping that in mind, there is"
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.8316,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.8316
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0242
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0071
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0057
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0035
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0023
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 49,
+      "end": 55
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5y0m0:5",
+   "document_id": "reddit:comment:dy5y0m0",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "people",
+   "context": {
+    "left": "been *very* clear that the safety of people in any given area increases in line with the amount of guns in that area, with \"gun-free zones\" being a dastardly ploy to make it easier for terrorists and criminals to kill ",
+    "right": ". Keeping that in mind, there is only one *reasonable* explanation for why the NRA would do this. The NRA is attempting to assassinate the Vice President of the United States. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6204,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6204
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0209
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0117
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0112
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0107
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0104
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0084
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0079
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0079
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 230,
+      "end": 236
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5ycfr:0",
+   "document_id": "reddit:comment:dy5ycfr",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "people",
+   "context": {
+    "left": "Gun free zones only work when they're enforced by ",
+    "right": " with guns. A sign politely asking people not to carry a gun won't do anything to stop a mass shooting. While this event will be heavily guarded. The only time a gun free zone works, is when enforced by people with"
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6572,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6572
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0633
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0133
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0121
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0098
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0097
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0074
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0073
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0067
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 50,
+      "end": 56
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5ycfr:3",
+   "document_id": "reddit:comment:dy5ycfr",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "people",
+   "context": {
+    "left": "Gun free zones only work when they're enforced by people with guns. A sign politely asking ",
+    "right": " not to carry a gun won't do anything to stop a mass shooting. While this event will be heavily guarded. The only time a gun free zone works, is when enforced by people with guns. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.5357,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.5357
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0614
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0193
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0186
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0132
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0129
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0127
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0111
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0101
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 91,
+      "end": 97
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy5ycfr:5",
+   "document_id": "reddit:comment:dy5ycfr",
+   "document_title": "Parkland shooting survivors cry hypocrisy after NRA bans guns during Pence speech ",
+   "surface": "people",
+   "context": {
+    "left": "by people with guns. A sign politely asking people not to carry a gun won't do anything to stop a mass shooting. While this event will be heavily guarded. The only time a gun free zone works, is when enforced by ",
+    "right": " with guns. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8frsx2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6507,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6507
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0631
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0137
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0133
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0097
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0097
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0074
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0071
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0069
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 259,
+      "end": 265
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dy7e8ya:2",
+   "document_id": "reddit:comment:dy7e8ya",
+   "document_title": "CNN’s Ana Navarro Says Michelle Wolf’s Critics Are Acting Like ‘Snowflakes’ ",
+   "surface": "people",
+   "context": {
+    "left": "If it wasn't for their double-standards, they'd have no standards at all. Edit: The fact that some of these ",
+    "right": " don't know which side I'm talking about makes this even more fitting. Edit 2: The \"I know you are, but what am I?\" comeback is gold. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "8fyb29"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.5195,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.1275
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0574
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0451
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0313
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0305
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0228
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0203
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0195
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.016
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 109,
+      "end": 115
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dz1e4p5:16",
+   "document_id": "reddit:comment:dz1e4p5",
+   "document_title": "Teens charged with brutally killing opossum and her babies on Snapchat ",
+   "surface": "people",
+   "context": {
+    "left": "results in a tick population explosion, causing an increase in tick-borne diseases among people, pets, and livestock. They're just not the prettiest animals out there, so they don't get much sympathy from some ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "8jp1ha"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7849,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7849
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0319
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0124
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0069
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0068
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0058
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0052
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.004
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 336,
+      "end": 342
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dz1e4p5:9",
+   "document_id": "reddit:comment:dz1e4p5",
+   "document_title": "Teens charged with brutally killing opossum and her babies on Snapchat ",
+   "surface": "people",
+   "context": {
+    "left": "Opossums are extremely important! They're the primary control on tick populations. Excessive culling of opossums reliably results in a tick population explosion, causing an increase in tick-borne diseases among ",
+    "right": ", pets, and livestock. They're just not the prettiest animals out there, so they don't get much sympathy from some people. "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "8jp1ha"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.766,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.766
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0493
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0181
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0059
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0059
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0046
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0046
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0038
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49209",
+        "title": "People"
+       },
+       "score": 0.0024
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 214,
+      "end": 220
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:dztqs8r:1",
+   "document_id": "reddit:comment:dztqs8r",
+   "document_title": "Ambien-maker to Roseanne: Racism is not a side effect of our drug ",
+   "surface": "people",
+   "context": {
+    "left": "You know you’re having a bad week when ",
+    "right": " are applauding the pharma industry for roasting you on Twitter "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "8n93wl"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6252,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0576
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0418
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0314
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.029
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0238
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0221
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0182
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0171
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0155
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 39,
+      "end": 45
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:e19h3q6:0",
+   "document_id": "reddit:comment:e19h3q6",
+   "document_title": "Deaf and blind Brazil fan experiences the World Cup ",
+   "surface": "people",
+   "context": {
+    "left": "Must be amazing to have ",
+    "right": " around you to let you experience stuff like this regardless of your disabilities. Mad respect, looks like they are having a wicked time. "
+   },
+   "features": {
+    "subreddit": "sports",
+    "kind": "comment",
+    "thread": "8tqt2g"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.522,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.1863
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0379
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0365
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0309
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0251
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0152
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0143
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0136
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0129
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 24,
+      "end": 30
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ebu9lmo:3",
+   "document_id": "reddit:comment:ebu9lmo",
+   "document_title": "'Animals are not entertainment': Sea World has been forced to cancel two of its performing dolphin shows in a dramatic day on the Gold Coast, where protesters invaded the pools as part of a co-ordinated sting, leading to several arrests. ",
+   "surface": "people",
+   "context": {
+    "left": "Yeah but it really *stings* to have the cruel way sea world treats animals exposed to the ",
+    "right": " that want to but tickets. ;) "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "a6ec0k"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.3955,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.3955
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0625
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.032
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0271
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0194
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.018
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0178
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0138
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0132
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 90,
+      "end": 96
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ec1vyue:7",
+   "document_id": "reddit:comment:ec1vyue",
+   "document_title": "Trump Foundation agrees to dissolve under court supervision ",
+   "surface": "people",
+   "context": {
+    "left": "of New York has determined that the Trump family cannot be trusted to fulfill their basic fiduciary duties as stewards of charitable funds. We’ve entrusted the entire well-being of the United States to these same ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "a7cddu"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.5727,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.1089
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0475
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0414
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0323
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0299
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0142
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0135
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0133
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0129
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 224,
+      "end": 230
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ec7m4d6:1",
+   "document_id": "reddit:comment:ec7m4d6",
+   "document_title": "US Defence Secretary Mattis to quit ",
+   "surface": "people",
+   "context": {
+    "left": "Well, that's worrying. One of the few trustworthy ",
+    "right": " in this administration suddenly retires... e: And now we have confirmation via Mattis that he didn't retire, he resigned. Even worse. "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "comment",
+    "thread": "a83blz"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6267,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0816
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0573
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.032
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0276
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0227
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0212
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0166
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0144
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0141
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 50,
+      "end": 56
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ed8b1m5:1",
+   "document_id": "reddit:comment:ed8b1m5",
+   "document_title": "Brazil’s New President Moves to Kick Indigenous People off Their Land Just Hours After Taking Office ",
+   "surface": "people",
+   "context": {
+    "left": "It was less fucked before a literal fascist was elected to terrorize the most vulnerable ",
+    "right": ". "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "aciovt"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.5619,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.5619
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0314
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0202
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0175
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0145
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0142
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.012
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0113
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0102
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 89,
+      "end": 95
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:edw9u3j:0",
+   "document_id": "reddit:comment:edw9u3j",
+   "document_title": "Oxford ends women-only fellowship after university rules that it breaches equality law - This is the first time that the university has opened up a historically female-only fellowship to male applicants, and the move has prompted a backlash from previous recipients. ",
+   "surface": "people",
+   "context": {
+    "left": "I see very few ",
+    "right": " are reading the actual article. This is literally the Uni being forced to change a fellowship aka an advertised position to comply with legislation which does not allow positions to be advertised/offered on a gender"
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "af7cq2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.4942,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.4942
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0316
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0284
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0139
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0136
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0119
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0118
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0106
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0093
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 15,
+      "end": 21
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:edwahec:0",
+   "document_id": "reddit:comment:edwahec",
+   "document_title": "Oxford ends women-only fellowship after university rules that it breaches equality law - This is the first time that the university has opened up a historically female-only fellowship to male applicants, and the move has prompted a backlash from previous recipients. ",
+   "surface": "People",
+   "context": {
+    "left": "",
+    "right": " care much more about their vendetta against feminism than about actually reading an article. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "af7cq2"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.3976,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.3976
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0575
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0311
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0293
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0231
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0202
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0175
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0116
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "People",
+      "start": 0,
+      "end": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:eh0v5rx:4",
+   "document_id": "reddit:comment:eh0v5rx",
+   "document_title": "Iceland announces plan to kill over 2,000 whales within next five years - Despite a declining global market for whale meat and falling public support, the government opted to remain in defiance of the international ban on whaling. ",
+   "surface": "people",
+   "context": {
+    "left": "Tourism to Iceland is hot right now. Imagine what a boycott would do to that market revenue if ",
+    "right": " chose not to go due to this decision. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "atgll9"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6472,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6472
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0131
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0101
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0101
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0097
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0089
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "People"
+       },
+       "score": 0.0086
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0077
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "People"
+       },
+       "score": 0.0077
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 96,
+      "end": 102
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:eh6c2vf:0",
+   "document_id": "reddit:comment:eh6c2vf",
+   "document_title": "The measles outbreak in Madagascar has grown to a total of 68,912 cases since October, including 926 deaths, the WHO reports ",
+   "surface": "people",
+   "context": {
+    "left": "Its pretty sad all the ",
+    "right": " in this thread blaming the people in madagascar. They arent vaccinated because they're destitute, not because they watched some video on youtube. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "au82pe"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.4022,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.4022
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0359
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "People"
+       },
+       "score": 0.0356
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0285
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0273
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0239
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0208
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0131
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.011
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 23,
+      "end": 29
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:eh6c2vf:3",
+   "document_id": "reddit:comment:eh6c2vf",
+   "document_title": "The measles outbreak in Madagascar has grown to a total of 68,912 cases since October, including 926 deaths, the WHO reports ",
+   "surface": "people",
+   "context": {
+    "left": "Its pretty sad all the people in this thread blaming the ",
+    "right": " in madagascar. They arent vaccinated because they're destitute, not because they watched some video on youtube. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "au82pe"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6489,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0847
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0429
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0249
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0194
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0158
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0158
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.014
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0125
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 57,
+      "end": 63
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ehdq3sq:8",
+   "document_id": "reddit:comment:ehdq3sq",
+   "document_title": "Pakistan shoots down two Indian aircraft inside Pakistani airspace; one pilot arrested ",
+   "surface": "people",
+   "context": {
+    "left": "I mean in terms of the potential loss of life on both sides it might actually help humanity stave off global warming and starvation in the future. Not to be an asshole but ghengis khan killed enough ",
+    "right": " to cause a mini ice age. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "ava76n"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6148,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6148
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0453
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0252
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.022
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0214
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0152
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0082
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "People"
+       },
+       "score": 0.0069
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49209",
+        "title": "People"
+       },
+       "score": 0.0068
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 199,
+      "end": 205
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ehet5km:4",
+   "document_id": "reddit:comment:ehet5km",
+   "document_title": "Cancer Complications: Confusing Bills, Maddening Errors And Endless Phone Calls - More than 42% of 9.5M people with cancer drained life's assets within 2 years ",
+   "surface": "people",
+   "context": {
+    "left": "But then where do we get all the money we need for bombs and subsidizing rich ",
+    "right": "?? "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "avfo94"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4154,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.2478
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0631
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0405
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0293
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0255
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0238
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.019
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0177
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 78,
+      "end": 84
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ehxpv97:2",
+   "document_id": "reddit:comment:ehxpv97",
+   "document_title": "President Trump on Wednesday ended an Obama-era requirement that the U.S. government publish an annual report on the number of people killed in drone strikes or other counterterrorism operations outside of war zones ",
+   "surface": "people",
+   "context": {
+    "left": "As a taxpayer I feel like I have a right to know how many ",
+    "right": " my government murders each year. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "ay28k4"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7176,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7176
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0414
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0117
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0107
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0085
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0085
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0066
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0058
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0052
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 58,
+      "end": 64
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:eiwz42y:2",
+   "document_id": "reddit:comment:eiwz42y",
+   "document_title": "Canada's oldest rape crisis centre stripped of city funding for refusing to accept trans women. ",
+   "surface": "people",
+   "context": {
+    "left": "Interestingly enough, I see no one defending the sex workers in this thread, the article did include another group of ",
+    "right": " denied care..maybe their plight {one that isn't so 'woke'} just isn't in everyone's vocabulary "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "b32aor"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4059,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.1941
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.121
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0444
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0381
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0315
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0312
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0262
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0191
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0149
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 118,
+      "end": 124
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ek3enz4:1",
+   "document_id": "reddit:comment:ek3enz4",
+   "document_title": "Finland’s Basic Income Experiment Shows Recipients Are Happier and More Secure ",
+   "surface": "people",
+   "context": {
+    "left": "Was there ever any doubt ",
+    "right": " who receive free money aren’t happier and more secure? The real question is is this sustainable if the program expands to the entire population "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "comment",
+    "thread": "b9b9yt"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7615,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7615
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0211
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0098
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0091
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0068
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0068
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0057
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0053
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0047
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 25,
+      "end": 31
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:emucqdl:7",
+   "document_id": "reddit:comment:emucqdl",
+   "document_title": "Alexandria Ocasio-Cortez: Men Behind 'Heartbeat' Bills 'Don't Know The First Thing About A Woman's Body Outside Of The Things They Want From It' ",
+   "surface": "people",
+   "context": {
+    "left": "This is the same guy who pointed a shotgun at a child and said he would round up illegal immigrants and throw them in the back of his truck in a campaign video. He's also the guy who purged hundreds and thousands of ",
+    "right": " from voting based on their race "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "bm7drj"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.5066,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.2062
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0709
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0306
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0224
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0202
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0182
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0179
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0168
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0157
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 242,
+      "end": 248
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7p0qjq:1",
+   "document_id": "reddit:post:7p0qjq",
+   "document_title": "Get a grip, people. Oprah should not run for president. ",
+   "surface": "people",
+   "context": {
+    "left": "Get a grip, ",
+    "right": ". Oprah should not run for president. "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "post",
+    "thread": "7p0qjq"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6041,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0615
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0491
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0345
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0332
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0255
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0204
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.02
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0192
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0158
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 12,
+      "end": 18
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7vxito:0",
+   "document_id": "reddit:post:7vxito",
+   "document_title": "People who understand evolutionary theory are more likely to accept it, even if they are religious or politically conservative. ",
+   "surface": "People",
+   "context": {
+    "left": "",
+    "right": " who understand evolutionary theory are more likely to accept it, even if they are religious or politically conservative. "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "7vxito"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6164,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0884
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0384
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0299
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0245
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0242
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0211
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0211
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0181
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0144
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "People",
+      "start": 0,
+      "end": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7yez56:0",
+   "document_id": "reddit:post:7yez56",
+   "document_title": "ELI5: Why is it so much more common to see people in Asian countries wearing masks during a virus outbreak as opposed to America? ",
+   "surface": "people",
+   "context": {
+    "left": "ELI5: Why is it so much more common to see ",
+    "right": " in Asian countries wearing masks during a virus outbreak as opposed to America? "
+   },
+   "features": {
+    "subreddit": "explainlikeimfive",
+    "kind": "post",
+    "thread": "7yez56"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.5849,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0634
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.061
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0372
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0347
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0285
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0241
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0192
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0186
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0169
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q5",
+       "title": "Human"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 43,
+      "end": 49
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7ylx3m:0",
+   "document_id": "reddit:post:7ylx3m",
+   "document_title": "People with more wealth tend to report being happier with life, according to a new psychological study of more than 4,000 millionaires. The study also found evidence that millionaires who earned their wealth were happier than those who inherited it. ",
+   "surface": "People",
+   "context": {
+    "left": "",
+    "right": " with more wealth tend to report being happier with life, according to a new psychological study of more than 4,000 millionaires. The study also found evidence that millionaires who earned their wealth were happier than"
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "7ylx3m"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.796,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.796
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0289
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0067
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0063
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0063
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0048
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0042
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0037
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "People",
+      "start": 0,
+      "end": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:835qwp:5",
+   "document_id": "reddit:post:835qwp",
+   "document_title": "Doing lots of exercise in older age can prevent the immune system from declining and protect people against infections. Scientists followed 125 long-distance cyclists, some now in their 80s, and found they had the immune systems of 20-year-olds. The research was published in the journal Aging Cell. ",
+   "surface": "people",
+   "context": {
+    "left": "Doing lots of exercise in older age can prevent the immune system from declining and protect ",
+    "right": " against infections. Scientists followed 125 long-distance cyclists, some now in their 80s, and found they had the immune systems of 20-year-olds. The research was published in the journal Aging Cell. "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "835qwp"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.8585,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.8585
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0234
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0078
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0045
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0036
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0034
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0026
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0019
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 93,
+      "end": 99
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8awi3z:1",
+   "document_id": "reddit:post:8awi3z",
+   "document_title": "Okay PUBG I get it, people make mistakes but assuming that you're the first shooter game to conceive the use of a frying pan as a melee combat weapon is outright wrong and stupid. ",
+   "surface": "people",
+   "context": {
+    "left": "Okay PUBG I get it, ",
+    "right": " make mistakes but assuming that you're the first shooter game to conceive the use of a frying pan as a melee combat weapon is outright wrong and stupid. "
+   },
+   "features": {
+    "subreddit": "gaming",
+    "kind": "post",
+    "thread": "8awi3z"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6158,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0441
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0412
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0376
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0331
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0179
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0168
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16947329",
+        "title": "Q16947329"
+       },
+       "score": 0.0163
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.015
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0139
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "people",
+      "start": 20,
+      "end": 26
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8dpue5:3",
+   "document_id": "reddit:post:8dpue5",
+   "document_title": "Sometimes called “wear and tear” arthritis, osteoarthritis in people who are obese was long assumed to simply be a consequence of undue stress on joints. But researchers provide the first evidence that bacteria in the gut – governed by diet – could be the key driving force behind osteoarthritis. ",
+   "surface": "people",
+   "context": {
+    "left": "Sometimes called “wear and tear” arthritis, osteoarthritis in ",
+    "right": " who are obese was long assumed to simply be a consequence of undue stress on joints. But researchers provide the first evidence that bacteria in the gut – governed by diet – could be the key driving force behind"
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "8dpue5"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.809,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.809
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0295
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0086
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0051
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0046
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0041
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0037
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 62,
+      "end": 68
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8ebkxs:1",
+   "document_id": "reddit:post:8ebkxs",
+   "document_title": "Research reveals stronger people have healthier brains - A study of nearly half a million people has revealed that muscular strength, measured by handgrip, is an indication of how healthy our brains are. This finding exists in the general population as well as people experiencing schizophrenia. ",
+   "surface": "people",
+   "context": {
+    "left": "Research reveals stronger ",
+    "right": " have healthier brains - A study of nearly half a million people has revealed that muscular strength, measured by handgrip, is an indication of how healthy our brains are. This finding exists in the general population"
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "8ebkxs"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.7458,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.7458
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0341
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0123
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0079
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0079
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0073
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0064
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.006
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0051
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 26,
+      "end": 32
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8ebkxs:4",
+   "document_id": "reddit:post:8ebkxs",
+   "document_title": "Research reveals stronger people have healthier brains - A study of nearly half a million people has revealed that muscular strength, measured by handgrip, is an indication of how healthy our brains are. This finding exists in the general population as well as people experiencing schizophrenia. ",
+   "surface": "people",
+   "context": {
+    "left": "Research reveals stronger people have healthier brains - A study of nearly half a million ",
+    "right": " has revealed that muscular strength, measured by handgrip, is an indication of how healthy our brains are. This finding exists in the general population as well as people experiencing schizophrenia. "
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "8ebkxs"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.6687,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.6687
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0274
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0132
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.01
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0096
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0095
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0091
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0074
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0071
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 90,
+      "end": 96
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8ejz8f:0",
+   "document_id": "reddit:post:8ejz8f",
+   "document_title": "People who believe the US is entitled to special treatment became more likely to endorse conspiratorial patterns of thinking over the course of the 2016 presidential campaign. According to new research with 1,685 Americans, collective narcissism predicted a strengthening of conspiracy thinking. ",
+   "surface": "People",
+   "context": {
+    "left": "",
+    "right": " who believe the US is entitled to special treatment became more likely to endorse conspiratorial patterns of thinking over the course of the 2016 presidential campaign. According to new research with 1,685 Americans,"
+   },
+   "features": {
+    "subreddit": "science",
+    "kind": "post",
+    "thread": "8ejz8f"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2472587",
+     "title": "People"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.6681,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0531
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q104687",
+        "title": "Q104687"
+       },
+       "score": 0.0272
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16155102",
+        "title": "Q16155102"
+       },
+       "score": 0.0251
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.023
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16947329",
+        "title": "Q16947329"
+       },
+       "score": 0.0228
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q85792776",
+        "title": "Q85792776"
+       },
+       "score": 0.0207
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q48789593",
+        "title": "Q48789593"
+       },
+       "score": 0.0205
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0188
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.016
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 2,
+      "surface": "People",
+      "start": 0,
+      "end": 6
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:avfo94:6",
+   "document_id": "reddit:post:avfo94",
+   "document_title": "Cancer Complications: Confusing Bills, Maddening Errors And Endless Phone Calls - More than 42% of 9.5M people with cancer drained life's assets within 2 years ",
+   "surface": "people",
+   "context": {
+    "left": "Cancer Complications: Confusing Bills, Maddening Errors And Endless Phone Calls - More than 42% of 9.5M ",
+    "right": " with cancer drained life's assets within 2 years "
+   },
+   "features": {
+    "subreddit": "Economics",
+    "kind": "post",
+    "thread": "avfo94"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.4358,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.4358
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0376
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0357
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0179
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.017
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0138
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0132
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0129
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0103
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 104,
+      "end": 110
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:ay28k4:8",
+   "document_id": "reddit:post:ay28k4",
+   "document_title": "President Trump on Wednesday ended an Obama-era requirement that the U.S. government publish an annual report on the number of people killed in drone strikes or other counterterrorism operations outside of war zones ",
+   "surface": "people",
+   "context": {
+    "left": "President Trump on Wednesday ended an Obama-era requirement that the U.S. government publish an annual report on the number of ",
+    "right": " killed in drone strikes or other counterterrorism operations outside of war zones "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "ay28k4"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4363,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.3422
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0384
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0251
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0215
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0153
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0123
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0114
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0114
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0113
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 127,
+      "end": 133
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:b6606a:12",
+   "document_id": "reddit:post:b6606a",
+   "document_title": "Facebook Bans White Nationalism and White Separatism: 'Facebook will also begin directing users who try to post content associated with those ideologies to a nonprofit that helps people leave hate groups.' ",
+   "surface": "people",
+   "context": {
+    "left": "Facebook Bans White Nationalism and White Separatism: 'Facebook will also begin directing users who try to post content associated with those ideologies to a nonprofit that helps ",
+    "right": " leave hate groups.' "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "b6606a"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.4731,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.1317
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "Q6266"
+       },
+       "score": 0.0863
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.0613
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "Q41710"
+       },
+       "score": 0.0471
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0276
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.0239
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0229
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.0198
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.0186
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 179,
+      "end": 185
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:bg3b50:3",
+   "document_id": "reddit:post:bg3b50",
+   "document_title": "The number of Canadians who are $200 or less away from financial insolvency every month has climbed to 48 per cent, up from 46 per cent in the previous quarter, in a sign of deteriorating financial stability for many people in the country, according to a new poll. ",
+   "surface": "people",
+   "context": {
+    "left": "The number of Canadians who are $200 or less away from financial insolvency every month has climbed to 48 per cent, up from 46 per cent in the previous quarter, in a sign of deteriorating financial stability for many ",
+    "right": " in the country, according to a new poll. "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "bg3b50"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q2472587",
+      "title": "People"
+     },
+     "score": 0.5919,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "People"
+       },
+       "score": 0.5919
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "People"
+       },
+       "score": 0.0308
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q6266",
+        "title": "People"
+       },
+       "score": 0.0281
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "People"
+       },
+       "score": 0.0146
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "People"
+       },
+       "score": 0.0108
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "People"
+       },
+       "score": 0.0106
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "People"
+       },
+       "score": 0.0086
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "People"
+       },
+       "score": 0.0083
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q41710",
+        "title": "People"
+       },
+       "score": 0.0069
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 217,
+      "end": 223
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:bpwoal:4",
+   "document_id": "reddit:post:bpwoal",
+   "document_title": "Howard Stern: The Trump I know wasn't anti-abortion because he probably got a 'few people abortions' ",
+   "surface": "people",
+   "context": {
+    "left": "Howard Stern: The Trump I know wasn't anti-abortion because he probably got a 'few ",
+    "right": " abortions' "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "post",
+    "thread": "bpwoal"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "nil"
+     },
+     "score": 0.5041,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49297",
+        "title": "Q49297"
+       },
+       "score": 0.1756
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q181634",
+        "title": "Q181634"
+       },
+       "score": 0.0343
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q337794",
+        "title": "Q337794"
+       },
+       "score": 0.0298
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q12060728",
+        "title": "Q12060728"
+       },
+       "score": 0.027
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q5",
+        "title": "Q5"
+       },
+       "score": 0.0245
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2472587",
+        "title": "Q2472587"
+       },
+       "score": 0.0221
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q33659",
+        "title": "Q33659"
+       },
+       "score": 0.022
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q215627",
+        "title": "Q215627"
+       },
+       "score": 0.018
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15980874",
+        "title": "Q15980874"
+       },
+       "score": 0.0171
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q215627",
+       "title": "Person"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 83,
+      "end": 89
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2472587",
+       "title": "People"
+      },
+      "annotators": 1,
+      "surface": "people",
+      "start": 83,
+      "end": 89
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

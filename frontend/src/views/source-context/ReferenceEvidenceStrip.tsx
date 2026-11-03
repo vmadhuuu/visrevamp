@@ -21,18 +21,18 @@ function StatusChip({ outcome, testId }: { outcome?: PlanOutcome; testId?: strin
 const KIND_WORD = { working: "under review", reference: "reference", prediction: "AI prediction" } as const;
 
 const SPLIT: Record<AnnotatorPanel["disagreement"], string> = {
-  none: "all agree",
-  entity: "they chose different entities",
-  boundary: "they marked spans of different extent",
-  detection: "not all of them marked a mention here",
-  mixed: "they differ on the span and the entity",
+  none: "; all chose the same span and entity",
+  entity: "; they chose different entities",
+  boundary: "; their spans differ in extent",
+  detection: "",
+  mixed: "; their spans and entities differ",
 };
 
 /** Anonymous annotator agreement, as the dataset publishes it: counts, never who chose what. */
 function PanelEvidence({ panel, surface }: { panel: AnnotatorPanel; surface: string }) {
   return (
     <div data-testid="annotator-panel" data-disagreement={panel.disagreement} className="mt-1 border-t border-slate-200 pt-1">
-      <p className="m-0"><span className="text-slate-500">Annotators: </span>{panel.marked_by} of {panel.size} marked a mention here; {SPLIT[panel.disagreement]}.</p>
+      <p className="m-0"><span className="text-slate-500">Annotators: </span>{panel.marked_by} of {panel.size} marked a mention here{SPLIT[panel.disagreement]}.</p>
       <ul className="m-0 list-none p-0">
         {panel.votes.map((vote, index) => (
           <li key={`${labelKey(vote.label)}|${vote.surface}|${index}`} data-testid="annotator-vote" className="m-0">

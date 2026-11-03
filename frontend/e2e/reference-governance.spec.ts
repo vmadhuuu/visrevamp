@@ -290,7 +290,7 @@ test("Dataset first: the menu names real datasets; View 1 lists only the active 
   await expect(page).toHaveURL(/dataset=aida-conll-yago/);
   // Back to a table dataset: unavailable ones are disabled with their reason; an available one opens by name.
   await selector.click();
-  const tables = page.locator("[role='option'][data-testid^='dataset-option-']:not([data-testid='dataset-option-aida-conll-yago'])");
+  const tables = page.locator("[role='option'][data-testid^='dataset-option-']:not([data-value^='text:'])");
   const disabled = tables.and(page.locator("[aria-disabled='true']"));
   for (const option of await disabled.all()) {
     await expect(option).toHaveText(/unavailable/);

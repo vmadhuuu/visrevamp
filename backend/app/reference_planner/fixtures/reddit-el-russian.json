@@ -1,0 +1,1413 @@
+{
+ "id": "reddit-el-russian",
+ "title": "“Russian”",
+ "description": "ReFinED's links for “Russian” in 10 documents under review against Annotator majority (2 of 3): 2 disputed, 9 where the annotators split.",
+ "working_reference": "refined",
+ "references": {
+  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
+ },
+ "occurrences": [
+  {
+   "id": "reddit:comment:du0kj6t:3",
+   "document_id": "reddit:comment:du0kj6t",
+   "document_title": "Megathread: Trump Administration Blocks Release of Democrat Memo on Russa Probe ",
+   "surface": "Russian",
+   "context": {
+    "left": "The President, who blew the cover of an Israeli intel operation, asked the ",
+    "right": "'s to hack Clinton's emails, fired the head of the FBI and countless other blunders is all a sudden concerned about the national security implications of a memo? "
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "7wical"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q159",
+     "title": "Russia"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "none",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 3,
+      "surface": "Russian",
+      "start": 75,
+      "end": 82
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:ee1h24j:0",
+   "document_id": "reddit:comment:ee1h24j",
+   "document_title": "Reports: 2 killed, 40 detained in new gay purge in Chechnya ",
+   "surface": "Russian",
+   "context": {
+    "left": "There's a ",
+    "right": " popstar, Zelim Bakaev, who went missing during a previous gay purge a year and a half ago. He's still missing and there's hardly any media coverage of it... "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "comment",
+    "thread": "afu3bu"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q122263",
+       "title": "Russian"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 10,
+      "end": 17
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 10,
+      "end": 17
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:comment:er10ko0:1",
+   "document_id": "reddit:comment:er10ko0",
+   "document_title": "Trump stuns with oval office interview: 'Like the smoking gun tape, if Nixon had confessed on national television' ",
+   "surface": "Russian",
+   "context": {
+    "left": "Something needs to happen soon. the 2020 election is not safe. ",
+    "right": " hackers targeted voting systems in 21 states and, according to Special Counsel Robert Mueller’s report, breached systems in Illinois and two counties in Florida, gaining access to information on millions of registered"
+   },
+   "features": {
+    "subreddit": "politics",
+    "kind": "comment",
+    "thread": "c04167"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q159",
+     "title": "Russia"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 2,
+      "surface": "Russian",
+      "start": 63,
+      "end": 70
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1487",
+       "title": "Hacker"
+      },
+      "annotators": 2,
+      "surface": "hackers",
+      "start": 71,
+      "end": 78
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q28005470",
+       "title": "Russian interference in the 2016 United States elections"
+      },
+      "annotators": 1,
+      "surface": "Russian hackers targeted voting systems in 21 states",
+      "start": 63,
+      "end": 115
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q182985",
+       "title": "Electoral system"
+      },
+      "annotators": 1,
+      "surface": "voting systems",
+      "start": 88,
+      "end": 102
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q189760",
+       "title": "Voting"
+      },
+      "annotators": 1,
+      "surface": "voting",
+      "start": 88,
+      "end": 94
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q7275",
+       "title": "State (polity)"
+      },
+      "annotators": 1,
+      "surface": "states",
+      "start": 109,
+      "end": 115
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:7zq953:1",
+   "document_id": "reddit:post:7zq953",
+   "document_title": "FBI ‘investigating whether Russian money went to NRA’s campaign to help elect Donald Trump’ ",
+   "surface": "Russian",
+   "context": {
+    "left": "FBI ‘investigating whether ",
+    "right": " money went to NRA’s campaign to help elect Donald Trump’ "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "7zq953"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q159",
+     "title": "Russia"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 2,
+      "surface": "Russian",
+      "start": 27,
+      "end": 34
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q49542",
+       "title": "Russians"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 27,
+      "end": 34
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:84d4gz:1",
+   "document_id": "reddit:post:84d4gz",
+   "document_title": "UK expels 23 Russian diplomats, Russian state assets to be frozen as well. More sanctions being announced at 19.00 tonight ",
+   "surface": "Russian",
+   "context": {
+    "left": "UK expels 23 ",
+    "right": " diplomats, Russian state assets to be frozen as well. More sanctions being announced at 19.00 tonight "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "84d4gz"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q122263",
+       "title": "Russian"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 13,
+      "end": 20
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:8yl8ls:1",
+   "document_id": "reddit:post:8yl8ls",
+   "document_title": "Special counsel Mueller charges 12 Russian intelligence officers with hacking Democrats during 2016 election ",
+   "surface": "Russian",
+   "context": {
+    "left": "Special counsel Mueller charges 12 ",
+    "right": " intelligence officers with hacking Democrats during 2016 election "
+   },
+   "features": {
+    "subreddit": "news",
+    "kind": "post",
+    "thread": "8yl8ls"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q122263",
+       "title": "Russian"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 35,
+      "end": 42
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 35,
+      "end": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:ag8kxe:2",
+   "document_id": "reddit:post:ag8kxe",
+   "document_title": "Vladimir Putin Directly Supported a Russian Plot to Infiltrate the NRA and Sow Discord in U.S., Report Claims ",
+   "surface": "Russian",
+   "context": {
+    "left": "Vladimir Putin Directly Supported a ",
+    "right": " Plot to Infiltrate the NRA and Sow Discord in U.S., Report Claims "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "ag8kxe"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q122263",
+     "title": "Russian"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q122263",
+       "title": "Russian"
+      },
+      "annotators": 2,
+      "surface": "Russian",
+      "start": 36,
+      "end": 43
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:anyw6m:9",
+   "document_id": "reddit:post:anyw6m",
+   "document_title": "The U.S. Treasury Department missed a deadline to hand over documents to the House Financial Services Committee explaining its decision to ease sanctions on companies owned by Russian oligarch Oleg Deripaska ",
+   "surface": "Russian",
+   "context": {
+    "left": "The U.S. Treasury Department missed a deadline to hand over documents to the House Financial Services Committee explaining its decision to ease sanctions on companies owned by ",
+    "right": " oligarch Oleg Deripaska "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "anyw6m"
+   },
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q122263",
+     "title": "Russian"
+    }
+   },
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q122263",
+       "title": "Russian"
+      },
+      "annotators": 2,
+      "surface": "Russian",
+      "start": 176,
+      "end": 183
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 176,
+      "end": 183
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:ap9v2m:4",
+   "document_id": "reddit:post:ap9v2m",
+   "document_title": "State of emergency is declared after more than 50 polar bears invade Russian town ",
+   "surface": "Russian",
+   "context": {
+    "left": "State of emergency is declared after more than 50 polar bears invade ",
+    "right": " town "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "ap9v2m"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q122263",
+       "title": "Russian"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 69,
+      "end": 76
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 69,
+      "end": 76
+     }
+    ]
+   }
+  },
+  {
+   "id": "reddit:post:bg9m2n:5",
+   "document_id": "reddit:post:bg9m2n",
+   "document_title": "Mueller report: Russia hacked state databases and voting machine companies. Russian intelligence officers injected malicious SQL code and then ran commands to extract information ",
+   "surface": "Russian",
+   "context": {
+    "left": "Mueller report: Russia hacked state databases and voting machine companies. ",
+    "right": " intelligence officers injected malicious SQL code and then ran commands to extract information "
+   },
+   "features": {
+    "subreddit": "worldnews",
+    "kind": "post",
+    "thread": "bg9m2n"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "refined",
+     "label": {
+      "kind": "entity",
+      "id": "Q159",
+      "title": "Russia"
+     },
+     "score": 0.9958,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q159",
+        "title": "Russia"
+       },
+       "score": 0.9958
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q34266",
+        "title": "Russia"
+       },
+       "score": 0.0009
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q186096",
+        "title": "Russia"
+       },
+       "score": 0.0005
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q15180",
+        "title": "Russia"
+       },
+       "score": 0.0004
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2184",
+        "title": "Russia"
+       },
+       "score": 0.0003
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60995",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q190795",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q193159",
+        "title": "Russia"
+       },
+       "score": 0.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q49542",
+        "title": "Russia"
+       },
+       "score": 0.0
+      }
+     ],
+     "provenance": {
+      "model": "ReFinED aida_model, wikipedia entity set",
+      "inference": "local"
+     }
+    }
+   ],
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q159",
+       "title": "Russia"
+      },
+      "annotators": 1,
+      "surface": "Russian",
+      "start": 76,
+      "end": 83
+     }
+    ]
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_text_dataset_fixtures.py",
+  "dataset_source": {
+   "url": "https://zenodo.org/records/3970806",
+   "file": "reddit_el.zip",
+   "sha256": "7374f9279c04d5e5bc23f7df6b28cd0909156f432e11418f2a934f303a35cf4f"
+  },
+  "inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+  "title_resolution": {
+   "refined-exact": 5084,
+   "wikipedia-api": 163,
+   "unresolved": 2
+  },
+  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
+ }
+}

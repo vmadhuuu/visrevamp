@@ -6,6 +6,7 @@ revert / retract endpoints, each version-checked. Nothing here applies a repair 
 
 from __future__ import annotations
 
+from collections import Counter
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -93,7 +94,9 @@ def list_cases() -> list[dict[str, Any]]:
              "document_count": len({o.document_id for o in c.occurrences}), "dataset_id": dataset_of(c.id),
              "prediction_sources": sorted({p.source for o in c.occurrences for p in o.predictions}),
              "disputed_count": _disputed(c),
-             "annotator_split_count": sum(1 for o in c.occurrences if o.panel and o.panel.disagreement != "none")}
+             "annotator_split_count": sum(1 for o in c.occurrences if o.panel and o.panel.disagreement != "none"),
+             "annotator_splits": dict(Counter(o.panel.disagreement for o in c.occurrences
+                                              if o.panel and o.panel.disagreement != "none"))}
             for c in map(load_case, case_ids())]
 
 
