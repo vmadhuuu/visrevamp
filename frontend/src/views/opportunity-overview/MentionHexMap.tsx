@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { forceCollide, forceSimulation, forceX, forceY, select, zoom, zoomIdentity, type ZoomBehavior } from "d3";
-import { Maximize2, Minus, Plus } from "lucide-react";
+import { useMemo, useState } from "react";
+import { forceCollide, forceSimulation, forceX, forceY } from "d3";
 import { hexbin } from "d3-hexbin";
+import { useMapZoom } from "./useMapZoom";
+import { ZoomControls } from "./ZoomControls";
 import type { GlobalSemanticMap, ReviewTaskOverview, ReviewType } from "../../types";
 
 type Props = {
@@ -38,23 +39,8 @@ type Bin = { x: number; y: number; cells: number; byType: Map<ReviewType, number
  */
 export function MentionHexMap({ map, tasks, filter, selectedRegionId, cellIds = [], selectedCaseId = null, onCellSelect, onArea, activeArea, loading = false }: Props) {
   const [hover, setHover] = useState<string | null>(null);
-  // Pan and zoom: drag to pan, pinch (or ctrl/⌘ + scroll) to zoom; plain scrolling still scrolls View 1.
-  const svgRef = useRef<SVGSVGElement>(null);
-  const zoomRef = useRef<ZoomBehavior<SVGSVGElement, unknown> | null>(null);
-  const [view, setView] = useState({ x: 0, y: 0, k: 1 });
-  useEffect(() => {
-    if (!svgRef.current) return;
-    const behaviour = zoom<SVGSVGElement, unknown>().scaleExtent([1, 8])
-      // A gentle pinch: d3's default multiplies ctrl-wheel (pinch) deltas by ten.
-      .wheelDelta((event: WheelEvent) => -event.deltaY * (event.deltaMode === 1 ? 0.05 : 0.004)).extent([[0, 0], [W, H]]).translateExtent([[0, 0], [W, H]])
-      .filter((event: Event) => (event.type === "wheel" ? (event as WheelEvent).ctrlKey || (event as WheelEvent).metaKey : !(event as MouseEvent).button))
-      .on("zoom", (event) => setView({ x: event.transform.x, y: event.transform.y, k: event.transform.k }));
-    zoomRef.current = behaviour;
-    const svg = select(svgRef.current).call(behaviour);
-    return () => { svg.on(".zoom", null); };
-  }, []);
-  const zoomBy = (factor: number) => { if (svgRef.current && zoomRef.current) select(svgRef.current).transition().duration(200).call(zoomRef.current.scaleBy, factor); };
-  const resetZoom = () => { if (svgRef.current && zoomRef.current) select(svgRef.current).transition().duration(200).call(zoomRef.current.transform, zoomIdentity); };
+  // Pan and zoom (shared with the text map): drag to pan, pinch (or ctrl/⌘ + scroll) to zoom.
+  const { svgRef, view, zoomBy, resetZoom } = useMapZoom(W, H);
   // Every projected cell: the full target corpus when the map carries it, else the review sample.
   const cells = useMemo(() => {
     const corpus = map.target_corpus;
@@ -141,12 +127,7 @@ export function MentionHexMap({ map, tasks, filter, selectedRegionId, cellIds = 
       })}
       </g>
     </svg>
-    {/* Zoom controls; the same as pinching. */}
-    <div className="absolute right-3 top-2 flex flex-col overflow-hidden rounded border border-slate-200 bg-white/90 shadow-sm">
-      <button type="button" aria-label="Zoom in" onClick={() => zoomBy(1.6)} className="grid h-5 w-5 place-items-center text-slate-600 hover:bg-slate-100"><Plus size={12} /></button>
-      <button type="button" aria-label="Zoom out" onClick={() => zoomBy(1 / 1.6)} className="grid h-5 w-5 place-items-center border-t border-slate-200 text-slate-600 hover:bg-slate-100"><Minus size={12} /></button>
-      {view.k > 1.01 && <button type="button" aria-label="Reset zoom" onClick={resetZoom} className="grid h-5 w-5 place-items-center border-t border-slate-200 text-slate-600 hover:bg-slate-100"><Maximize2 size={11} /></button>}
-    </div>
+    <ZoomControls zoomBy={zoomBy} resetZoom={resetZoom} zoomed={view.k > 1.01} />
     <div className="flex min-h-[14px] items-center justify-between gap-2 text-[9.5px] text-slate-500">
       <span className="min-w-0 truncate">{loading ? <span role="status" className="inline-flex items-center gap-1 font-semibold text-[#1f5fb0]"><i aria-hidden="true" className="h-2.5 w-2.5 animate-spin rounded-full border-[1.5px] border-[#c9dbea] border-t-[#1f5fb0] motion-reduce:animate-none" />Loading {selectedTask?.surface_mention ?? "mention"}…</span> : hover ?? (points.length ? `● ${points.length} cells of ${selectedTask?.surface_mention ?? "the selected mention"} · pinch to zoom, drag to pan` : "Hexagons: mention cells by context · pinch to zoom, drag to pan")}</span>
       {activeArea && <button type="button" onClick={() => onArea(null)} className="shrink-0 font-semibold text-[#176ca6] hover:underline">Clear area</button>}

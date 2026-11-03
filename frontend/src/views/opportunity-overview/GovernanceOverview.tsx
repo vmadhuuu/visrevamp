@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpDown, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ArrowUpDown, CircleCheck, Search } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 import { governedHref, opportunityPriority as priority } from "../../app/startRoutes";
 import { Summary } from "../../components/Disclosure";
 import { useGovernance } from "../../governance/context";
@@ -10,9 +10,10 @@ import { ui } from "../../governance/ui";
 import { entityName } from "../../governance/vocabulary";
 import { referencePlanApi } from "../../services/referencePlanApi";
 import { cx, scrollThin } from "../../styles/boundaryUi";
-import type { PlanCaseSummary, PlanDataset } from "../../types";
+import type { ContextMapPoint, PlanCaseSummary, PlanDataset } from "../../types";
 import { targetLegend } from "../petal-graph/consequence/consequenceModel";
 import { TargetSwatch } from "../source-context/marks";
+import { ContextHexMap, type MapMetric } from "./ContextHexMap";
 import { DatasetStrip } from "./DatasetStrip";
 
 type Sort = "priority" | "name" | "size";
@@ -57,6 +58,12 @@ export function GovernanceOverview() {
   const [sort, setSort] = useState<Sort>("priority");
   const [filter, setFilter] = useState<Filter>("all");
   const [allPatterns, setAllPatterns] = useState(false);
+  const [metric, setMetric] = useState<MapMetric | null>(null);
+  // Review items in a hexagon or brushed area of the map; the queue narrows to them.
+  const [areaPoints, setAreaPoints] = useState<ContextMapPoint[] | null>(null);
+  const area = useMemo(() => (areaPoints ? new Set(areaPoints.map((point) => point.case_id)) : null), [areaPoints]);
+  const areaIds = useMemo(() => (areaPoints ? new Set(areaPoints.map((point) => point.id)) : null), [areaPoints]);
+  const [hoverCaseId, setHoverCaseId] = useState<string | null>(null);
   const summaries = useQuery({ queryKey: ["reference-plan", "cases"], queryFn: () => referencePlanApi.cases(), staleTime: Infinity, enabled: Boolean(governance) });
   const datasets = useQuery({ queryKey: ["reference-plan", "datasets"], queryFn: () => referencePlanApi.datasets(), staleTime: Infinity, enabled: Boolean(governance) });
   const caseData = governance?.caseData;
@@ -64,15 +71,27 @@ export function GovernanceOverview() {
   const grouping = useMemo(() => (caseData ? groupingByKey(caseData, groupingKey) : null), [caseData, groupingKey]);
   const patterns = useMemo(() => (caseData && grouping ? problemPatterns(caseData, grouping) : []), [caseData, grouping]);
   const legend = useMemo(() => (caseData ? targetLegend(caseData) : new Map()), [caseData]);
+  const datasetId = summaries.data?.find((item) => item.id === governance?.caseId)?.dataset_id ?? null;
+  const contextMap = useQuery({ queryKey: ["reference-plan", "context-map", datasetId], queryFn: () => referencePlanApi.contextMap(datasetId!), staleTime: Infinity, enabled: Boolean(datasetId) });
+  const setHighlight = governance?.setHighlight;
+  const openCaseId = governance?.caseId;
+  const onArea = useCallback((points: ContextMapPoint[] | null) => {
+    setAreaPoints(points);
+    // The open item's mentions in the area light up in Views 2 and 4.
+    const own = (points ?? []).filter((point) => point.case_id === openCaseId).map((point) => point.id);
+    setHighlight?.(own.length ? { label: "the map area", ids: own } : null);
+  }, [openCaseId, setHighlight]);
   if (!governance) return null;
   const current = summaries.data?.find((item) => item.id === governance.caseId);
   const dataset = datasets.data?.find((item) => item.id === current?.dataset_id);
   const all = (summaries.data ?? []).filter((item) => item.dataset_id === current?.dataset_id);
   const hasSplits = all.some((item) => (item.annotator_split_count ?? 0) > 0);
   const hasDisputes = all.some((item) => (item.disputed_count ?? 0) > 0);
-  const opportunities = all
+  const listed = all
     .filter((item) => `${item.title} ${item.description}`.toLowerCase().includes(query.trim().toLowerCase()))
-    .filter((item) => filter === "all" || (filter === "disputed" ? (item.disputed_count ?? 0) > 0 : (item.annotator_split_count ?? 0) > 0))
+    .filter((item) => filter === "all" || (filter === "disputed" ? (item.disputed_count ?? 0) > 0 : (item.annotator_split_count ?? 0) > 0));
+  const opportunities = listed
+    .filter((item) => !area || area.has(item.id))
     .sort((a, b) => (sort === "name" ? a.title.localeCompare(b.title) : sort === "size" ? b.occurrence_count - a.occurrence_count : priority(b) - priority(a)) || a.id.localeCompare(b.id));
   const open = (id: string) => {
     if (id === governance.caseId || !dataset) return;
@@ -88,6 +107,9 @@ export function GovernanceOverview() {
   const versions = dataset?.annotation_versions ?? [];
   const references = versions.filter((version) => version.kind === "reference" && version.source !== working && caseData && version.source in caseData.references);
   const ai = versions.filter((version) => version.kind === "prediction" && version.source !== working && current?.prediction_sources?.includes(version.source));
+  const map = contextMap.data?.available ? contextMap.data : null;
+  const metrics: MapMetric[] = [...(hasDisputes ? ["disputed" as const] : []), ...(hasSplits ? ["split" as const] : []), "targets", "reviewed"];
+  const reviewed = new Set(all.filter((item) => (item.decision_count ?? 0) > 0).map((item) => item.id));
   const filterChip = (id: Filter, label: string, color?: string) => <button type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
     className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12.5px]", ui.focus, filter === id ? "bg-slate-800 font-semibold text-white" : "text-slate-600 hover:bg-slate-100")}>
     {color && <span className="h-[5px] w-3 rounded-full" style={{ background: color }} aria-hidden="true" />}{label}</button>;
@@ -112,6 +134,10 @@ export function GovernanceOverview() {
           role: version.source === working ? (workingIsAi ? "AI annotation under review" : "Annotation under review") : version.kind === "reference" ? "Human reference" : "AI model",
           name: version.label, description: version.description })),
       }} />}
+      {map && <ContextHexMap map={map} visibleCaseIds={new Set(listed.map((item) => item.id))} titles={new Map(all.map((item) => [item.id, item.title]))}
+        openCaseId={governance.caseId} hoverCaseId={hoverCaseId} reviewed={reviewed} metric={metric ?? metrics[0]} metrics={metrics} onMetric={setMetric}
+        selectedOccurrenceId={governance.selectedOccurrenceId} highlightIds={governance.highlight?.ids} onSelectOccurrence={governance.selectOccurrence}
+        onArea={onArea} areaIds={areaIds} />}
       <div className="px-4 pb-2">
         <div className="flex items-center gap-1.5">
           <label className="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-slate-50 px-2.5 py-1.5 focus-within:shadow-[inset_0_0_0_1px_#176ca6]">
@@ -141,12 +167,15 @@ export function GovernanceOverview() {
           const summary = issueSummary(item);
           return (
             <li key={item.id} data-testid={`population-${item.id}`} data-disputed={item.disputed_count ?? 0} aria-current={selected || undefined}
+              onMouseEnter={() => setHoverCaseId(item.id)} onMouseLeave={() => setHoverCaseId(null)}
               className={cx("rounded-lg", selected ? "bg-[#eef5fc] shadow-[inset_3px_0_0_#1f5fb0]" : "hover:bg-slate-50")}>
               <button type="button" onClick={() => open(item.id)} aria-label={`${item.title}: ${item.occurrence_count} mentions, ${summary}`}
                 className={cx("block w-full rounded-lg px-3 py-2 text-left", ui.focus)}>
                 <span className="flex items-baseline justify-between gap-2">
                   <span className={cx("min-w-0 text-[14px] leading-snug", selected ? "font-semibold text-slate-900" : "text-slate-800")}>{item.title}</span>
-                  <span className="shrink-0 text-[12.5px] tabular-nums text-slate-500">{item.occurrence_count}</span>
+                  <span className="flex shrink-0 items-center gap-1.5 text-[12.5px] tabular-nums text-slate-500">
+                    {(item.decision_count ?? 0) > 0 && <CircleCheck data-testid="item-reviewed" size={13} className="text-[#0f766e]" aria-label={`${item.decision_count} saved ${item.decision_count === 1 ? "decision" : "decisions"}`} />}
+                    {item.occurrence_count}</span>
                 </span>
                 <span className={cx("mt-1", hasDisputes && hasSplits ? "grid grid-cols-2 gap-x-3" : "block")}>
                   {hasDisputes && <Share count={item.disputed_count ?? 0} total={item.occurrence_count} color={ui.disagree} label={`Sources disagree on ${item.disputed_count ?? 0} of ${item.occurrence_count}`} />}

@@ -4,6 +4,7 @@
  * (a stale `expected_version` fails with ApiError status 409).
  */
 import type {
+  ContextMap,
   DecisionDraft,
   DecisionVersion,
   PlanCase,
@@ -23,6 +24,8 @@ const id = encodeURIComponent;
 export const referencePlanApi = {
   cases: () => request<PlanCaseSummary[]>(`${base}/cases`),
   datasets: () => request<PlanDataset[]>(`${base}/datasets`),
+  /** View 1's label-blind context map of a text dataset (read from a precomputed file). */
+  contextMap: (datasetId: string) => request<ContextMap>(`${base}/datasets/${id(datasetId)}/context-map`),
   case: (caseId: string) => request<PlanCase>(`${base}/cases/${id(caseId)}`),
   /** The case as an ordinary review region, created once (idempotent). Writes only the review
    *  population: never a repair boundary or a reference decision. */

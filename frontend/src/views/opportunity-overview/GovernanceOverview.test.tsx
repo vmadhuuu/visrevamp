@@ -34,7 +34,7 @@ describe("View 1: the review queue of the active dataset", () => {
     // Source descriptions are on demand, by role first.
     // Metadata does not dominate: one line by default, the rest under "About".
     expect(screen.getByTestId("dataset-strip")).not.toHaveAttribute("open");
-    expect(screen.getByTestId("dataset-strip")).toHaveTextContent(`${dataset.cases.length} precomputed items`);
+    expect(screen.getByTestId("dataset-strip")).toHaveTextContent(`${dataset.cases.length} items`);
     expect(screen.getByTestId("dataset-strip-about")).toHaveTextContent("Human reference: CleanCoNLL");
     const items = await screen.findAllByTestId(/^population-/);
     expect(items.map((item) => item.getAttribute("data-testid")).sort()).toEqual(dataset.cases.map((id) => `population-${id}`).sort());
@@ -79,6 +79,62 @@ describe("View 1: the review queue of the active dataset", () => {
     confirm.mockReturnValue(true);
     await user.click(within(screen.getByTestId("population-osce")).getAllByRole("button")[0]);
     expect(assign).toHaveBeenCalledWith(`?dataset=${dataset.id}&plan=osce`);
+  });
+});
+
+describe("View 1: the context map above the queue", () => {
+  const point = (id: string, caseId: string, x: number, y: number, disputed: boolean, targets = 2) => ({ id, case_id: caseId, x, y, disputed, split: null, targets });
+  const map = {
+    dataset_id: dataset.id, available: true, corpus_count: 3, corpus_source: "test", evaluation: { trustworthiness_k10: 0.97, shuffled_knn10_overlap: 0.6 },
+    corpus: { xs: [0.5, 0.1, 0.9], ys: [0.5, 0.1, 0.9] },
+    review: [point("aida:1054:0", "england", 0.5, 0.5, true), point("aida:1054:3", "england", 0.501, 0.501, false), point("o1", "osce", 0.1, 0.1, false, 1), point("w1", "world-cup", 0.9, 0.9, true)],
+  };
+
+  it("bins the review mentions over the corpus, sizes by count, colours by one measure with a legend, and outlines the open item", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    vi.spyOn(referencePlanApi, "contextMap").mockResolvedValue(map);
+    renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
+    await screen.findByTestId("context-hexmap");
+    const hexes = screen.getAllByTestId("map-hex");
+    expect(hexes.map((hex) => Number(hex.getAttribute("data-count"))).sort()).toEqual([1, 1, 2]);
+    const open = hexes.find((hex) => hex.getAttribute("data-open"))!;
+    expect(open).toHaveAttribute("data-count", "2");
+    expect(open).toHaveAttribute("data-value", "0.50"); // one of its two mentions has a disagreeing source
+    expect(screen.getAllByTestId("map-mention")).toHaveLength(2); // the open item's mentions
+    const legend = screen.getByTestId("map-legend");
+    expect(within(legend).getByRole("combobox", { name: "Colour hexagons by" })).toHaveDisplayValue("Sources disagree");
+    await userEvent.selectOptions(within(legend).getByRole("combobox", { name: "Colour hexagons by" }), "targets");
+    expect(screen.getAllByTestId("map-hex").find((hex) => hex.getAttribute("data-open"))).toHaveAttribute("data-value", "0.50"); // 2 targets per mention: halfway to 3+
+    expect(screen.getByTestId("map-about")).toHaveTextContent("Labels, references and outcomes are not used to place mentions");
+  });
+
+  it("narrows the queue to a clicked hexagon, highlights the open item's mentions there, and clears", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    vi.spyOn(referencePlanApi, "contextMap").mockResolvedValue(map);
+    function Probe() {
+      const governance = useGovernance();
+      return <span data-testid="probe">{governance?.highlight?.ids.join(",") ?? ""}</span>;
+    }
+    renderGoverned(<><Probe /><GovernanceOverview /></>, "england", "aida:1054:0");
+    await screen.findByTestId("context-hexmap");
+    fireEvent.click(screen.getAllByTestId("map-hex").find((hex) => hex.getAttribute("data-open"))!); // d3-zoom needs a real window for mousedown
+    await screen.findByTestId("map-clear-area");
+    expect(screen.getAllByTestId(/^population-/).map((item) => item.getAttribute("data-testid"))).toEqual(["population-england"]);
+    expect(screen.getByTestId("probe")).toHaveTextContent("aida:1054:0,aida:1054:3");
+    await userEvent.click(screen.getByTestId("map-clear-area"));
+    expect(screen.getAllByTestId(/^population-/).length).toBe(dataset.cases.length);
+    expect(screen.getByTestId("probe")).toHaveTextContent("");
+  });
+
+  it("keeps only listed items in colour when the queue is filtered, and marks reviewed items", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    vi.spyOn(referencePlanApi, "contextMap").mockResolvedValue(map);
+    vi.spyOn(referencePlanApi, "cases").mockResolvedValue(caseSummaries().map((item) => (item.id === "osce" ? { ...item, decision_count: 1 } : item)));
+    renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
+    await screen.findByTestId("context-hexmap");
+    expect(within(screen.getByTestId("population-osce")).getByTestId("item-reviewed")).toHaveAccessibleName("1 saved decision");
+    await userEvent.type(screen.getByRole("searchbox", { name: "Search review items" }), "osce");
+    expect(screen.getAllByTestId("map-hex").map((hex) => hex.getAttribute("data-count"))).toEqual(["1"]);
   });
 });
 

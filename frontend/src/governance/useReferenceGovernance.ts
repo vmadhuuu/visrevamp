@@ -51,7 +51,8 @@ export function useReferenceGovernance(caseId: string) {
     retry: false,
   });
   const [notice, setNotice] = useState("");
-  const refresh = () => queryClient.invalidateQueries({ queryKey: key });
+  // A save, undo or retract also changes the item's review status in View 1's queue and map.
+  const refresh = () => Promise.all([queryClient.invalidateQueries({ queryKey: key }), queryClient.invalidateQueries({ queryKey: ["reference-plan", "cases"] })]);
   const onError = (error: unknown) => {
     if (error instanceof ApiError && error.status === 409) {
       setNotice(`Version conflict: ${error.message}. The ledger was reloaded; nothing was overwritten.`);

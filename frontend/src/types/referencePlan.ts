@@ -74,6 +74,37 @@ export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "w
   annotator_split_count?: number;
   /** The same splits by kind (entity, boundary, detection, mixed). */
   annotator_splits?: Partial<Record<"entity" | "boundary" | "detection" | "mixed", number>>;
+  /** Saved, active reference decisions: the item's review status (nothing is applied). */
+  decision_count?: number;
+};
+
+/** One review mention on View 1's context map: placed by its text alone; evidence drawn on top. */
+export type ContextMapPoint = {
+  id: string;
+  case_id: string;
+  x: number;
+  y: number;
+  /** Some reference or AI prediction disagrees with the annotation under review. */
+  disputed: boolean;
+  /** The annotator panel's split, when the dataset has one and it was not unanimous. */
+  split: "entity" | "boundary" | "detection" | "mixed" | null;
+  /** Distinct targets proposed by all sources (the annotation under review included). */
+  targets: number;
+};
+
+/** A text dataset's label-blind context map (MiniLM sentence embeddings, UMAP), precomputed offline. */
+export type ContextMap = {
+  dataset_id: string;
+  available: boolean;
+  reason?: string;
+  encoder_version?: string;
+  projection_version?: string;
+  corpus_source?: string;
+  corpus_count?: number;
+  evaluation?: Record<string, number | null>;
+  /** Every corpus mention's position (density background), in [0, 1]. */
+  corpus?: { xs: number[]; ys: number[] };
+  review?: ContextMapPoint[];
 };
 
 /** A corpus the planner's cases come from; references and AI sources are versions of it, not datasets. */

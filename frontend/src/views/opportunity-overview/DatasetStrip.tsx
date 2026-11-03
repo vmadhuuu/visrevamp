@@ -39,7 +39,7 @@ export function DatasetStrip({ dataset }: { dataset: DatasetIdentity }) {
   ];
   const short = [
     dataset.working.startsWith("AI") ? "AI links" : "human annotation",
-    dataset.references.length ? `vs ${plural(dataset.references.length, "human reference", "human references")}` : dataset.panel ? "" : "no reference",
+    dataset.references.length ? `vs ${plural(dataset.references.length, "reference", "references")}` : dataset.panel ? "" : "no reference",
     dataset.panel ? "annotator counts" : "",
   ].filter(Boolean).join(" · ");
   return (
@@ -47,7 +47,7 @@ export function DatasetStrip({ dataset }: { dataset: DatasetIdentity }) {
       <summary className={cx("flex cursor-pointer list-none items-start gap-2 rounded-md [&::-webkit-details-marker]:hidden", ui.focus)}>
         <span className="min-w-0 flex-1">
           <strong data-testid="dataset-strip-name" className="text-[13.5px] font-semibold text-slate-900">{dataset.name}</strong>
-          <span className={cx("block", ui.meta)}>{short}{dataset.subset && <> · <span title={dataset.subset}>{dataset.subsetCount !== undefined ? `${dataset.subsetCount} precomputed items` : "precomputed"}</span></>}</span>
+          <span className={cx("block", ui.meta)}>{short}{dataset.subset && <> · <span title={dataset.subset}>{dataset.subsetCount !== undefined ? plural(dataset.subsetCount, "item", "items") : "a selection"}</span></>}</span>
         </span>
         <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-slate-500 hover:text-[#155d8d] group-open:text-[#155d8d]"><Info size={14} aria-hidden="true" />About</span>
       </summary>

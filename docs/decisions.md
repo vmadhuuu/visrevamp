@@ -2882,3 +2882,40 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        - Table datasets keep their hexmap.
      - **Shared:** a larger type scale (source 15.5px, body 14px, secondary 12.5px), fewer
        borders, and semantic colour only where it means something.
+
+230. **View 1 for text datasets: the legacy hexmap over a label-blind context map.**
+     - **Placement.** Every corpus mention is embedded from its text alone: the mention and the
+       sentence around it. Embedding uses the local MiniLM encoder the boundary graph and table
+       map use. The table map's UMAP projection (`build_global_projection`) then lays it out.
+       Gold labels, references, AI predictions, disagreement and outcomes are never read for
+       placement (tested). They are drawn on the map.
+     - **Corpus sources.**
+       - The generic text bundle for MSNBC (739 mentions) and Reddit EL (8,999).
+       - The AIDA experiment corpus, dev split (5,916).
+       - Every review-item mention is always included.
+     - **Offline build.** `scripts/build_text_context_maps.py` writes coordinates and ids (no
+       text) to `data/processed/context-maps/`. The API only reads that file, so rendering runs
+       no model.
+     - **Build figures, 2026-11-03:**
+
+       | Dataset | Time | Rerun with the same seed | Trustworthiness (k=10) | 10-NN overlap, shuffled input |
+       |---|---|---|---|---|
+       | MSNBC | 19 s | identical | 0.97 | 0.66 |
+       | AIDA | 71 s | identical | 0.97 | 0.63 |
+       | Reddit | 56 s | identical | 0.89 | 0.50 |
+
+       Positions therefore support reading regions, not exact spots; the map's "About" says so.
+     - **Encodings.**
+       - Grey hexagons: corpus density.
+       - Review mentions are binned on the same grid. Size = number of mentions. Colour = one
+         chosen measure on a one-hue ramp: sources disagree (amber, as in the queue bars),
+         annotators differ (slate), distinct targets per mention (1 → 3+), or reviewed (share in
+         items with a saved decision).
+       - Blue outline: the open item. Dots: its mentions, shown once zoomed in when the item is
+         large.
+       - Black outline: the item under the pointer in the queue.
+     - **Interaction.** Zoom and pan come from the table map, now shared through `useMapZoom`.
+       Clicking a hexagon or brushing an area narrows the queue and highlights the open item's
+       mentions there in Views 2 and 4. Search and filter chips limit what is coloured.
+     - **Review status.** Case summaries gain `decision_count`. A save, undo or retract refreshes
+       the queue.

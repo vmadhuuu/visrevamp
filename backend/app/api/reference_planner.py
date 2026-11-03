@@ -15,6 +15,7 @@ from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.reference_planner.cases import case_ids, dataset_of, load_case, load_datasets
+from app.reference_planner.context_map import load_context_map
 from app.reference_planner.ledger import (
     DecisionConflictError,
     DecisionNotFoundError,
@@ -73,12 +74,14 @@ def _errors(fn, *args):
         raise HTTPException(422, str(exc)) from exc
 
 
+def _disputed_occurrence(c, o) -> bool:
+    """Some reference or AI prediction disagrees with the working annotation."""
+    current = c.current(o).key()
+    return any(label.key() != current for label in o.references.values()) or any(p.label.key() != current for p in o.predictions)
+
+
 def _disputed(c) -> int:
-    """Mentions where some reference or AI prediction disagrees with the working annotation."""
-    def disputed(o) -> bool:
-        current = c.current(o).key()
-        return any(label.key() != current for label in o.references.values()) or any(p.label.key() != current for p in o.predictions)
-    return sum(disputed(o) for o in c.occurrences)
+    return sum(_disputed_occurrence(c, o) for o in c.occurrences)
 
 
 @router.get("/datasets")
@@ -87,8 +90,38 @@ def list_datasets() -> list[dict[str, Any]]:
     return load_datasets()
 
 
+@router.get("/datasets/{dataset_id}/context-map")
+def context_map(dataset_id: str) -> dict[str, Any]:
+    """View 1's label-blind context map (MiniLM + UMAP over mention text), precomputed offline by
+    scripts/build_text_context_maps.py. Reading it never runs a model."""
+    if dataset_id not in {d["id"] for d in load_datasets()}:
+        raise HTTPException(404, f"Unknown dataset {dataset_id!r}")
+    payload = load_context_map(dataset_id)
+    if not payload:
+        return {"dataset_id": dataset_id, "available": False, "reason": "Not built yet: run scripts/build_text_context_maps.py"}
+    # Evidence is drawn ON the map (never used to place it): per review mention, its item, whether
+    # any source disagrees with the annotation under review, whether annotators split, and how many
+    # distinct targets are proposed.
+    position = {i: (x, y) for i, x, y in zip(payload["review"]["ids"], payload["review"]["xs"], payload["review"]["ys"], strict=True)}
+    points = []
+    manifest = next(d for d in load_datasets() if d["id"] == dataset_id)
+    for case_id in manifest["cases"]:
+        c = load_case(case_id)
+        for o in c.occurrences:
+            if o.id not in position:
+                continue
+            current = c.current(o).key()
+            proposed = {current, *(label.key() for label in o.references.values()), *(p.label.key() for p in o.predictions),
+                        *(vote.label.key() for vote in (o.panel.votes if o.panel else []))}
+            points.append({"id": o.id, "case_id": case_id, "x": position[o.id][0], "y": position[o.id][1],
+                           "disputed": _disputed_occurrence(c, o),
+                           "split": o.panel.disagreement if o.panel and o.panel.disagreement != "none" else None,
+                           "targets": len(proposed)})
+    return {**{k: v for k, v in payload.items() if k != "review"}, "available": True, "review": points}
+
+
 @router.get("/cases")
-def list_cases() -> list[dict[str, Any]]:
+def list_cases(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
     return [{"id": c.id, "title": c.title, "description": c.description, "working_reference": c.working_reference,
              "references": c.references, "occurrence_count": len(c.occurrences),
              "document_count": len({o.document_id for o in c.occurrences}), "dataset_id": dataset_of(c.id),
@@ -96,7 +129,9 @@ def list_cases() -> list[dict[str, Any]]:
              "disputed_count": _disputed(c),
              "annotator_split_count": sum(1 for o in c.occurrences if o.panel and o.panel.disagreement != "none"),
              "annotator_splits": dict(Counter(o.panel.disagreement for o in c.occurrences
-                                              if o.panel and o.panel.disagreement != "none"))}
+                                              if o.panel and o.panel.disagreement != "none")),
+             # Saved, active reference decisions: the item's review status (nothing is applied).
+             "decision_count": sum(d.status == "active" for d in current_decisions(db, c.id))}
             for c in map(load_case, case_ids())]
 
 
