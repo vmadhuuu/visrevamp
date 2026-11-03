@@ -100,5 +100,6 @@ test("scenario: Reddit entity disagreement", async ({ page }) => {
   await elsewhere.getByTestId(`reference-occurrence-${target!.occurrence}`).click();
   await expect(page.getByTestId("annotator-panel")).toHaveAttribute("data-disagreement", "entity");
   await elsewhere.locator("summary").click();
+  await page.getByTestId("reference-evidence").evaluate((element) => { element.scrollTop = 0; });
   await views(page, "reddit-entity");
 });

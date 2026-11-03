@@ -4,7 +4,7 @@
  * are discovered from the manifests, so nothing here names a dataset, mention or entity.
  */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { referencePlanApi } from "../services/referencePlanApi";
 import type { PlanCase, PlanDataset, RepairPlan } from "../types";
@@ -34,6 +34,8 @@ function renderCase(planCase: PlanCase, occurrenceId: string) {
   vi.spyOn(referencePlanApi, "case").mockResolvedValue(planCase);
   vi.spyOn(referencePlanApi, "decisions").mockResolvedValue([]);
   vi.spyOn(referencePlanApi, "preview").mockResolvedValue(savedPlan(planCase));
+  vi.spyOn(referencePlanApi, "datasets").mockResolvedValue(manifests);
+  vi.spyOn(referencePlanApi, "cases").mockResolvedValue(manifests.flatMap((d) => d.cases.map((id) => ({ ...caseById.get(id)!, occurrence_count: 0, document_count: 0, dataset_id: d.id }))));
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const selected = { annotation_id: `reference-plan:${occurrenceId}`, dataset_metadata: { occurrence_id: occurrenceId } };
   return render(<QueryClientProvider client={client}>
@@ -70,22 +72,39 @@ describe("datasets with an AI working annotation", () => {
         for (const occurrence of planCase.occurrences) expect(defaultAction(planCase, occurrence)).toBe("correct");
     });
 
-    it("shows the annotator panel as counts, without naming annotators, only where the dataset has one", async () => {
+    it("compares by role and name, and shows annotator evidence as separate questions, only where the dataset has it", async () => {
       const planCase = cases[0];
       const occurrence = planCase.occurrences.find((item) => item.panel && item.panel.disagreement !== "none") ?? planCase.occurrences[0];
       renderCase(planCase, occurrence.id);
       expect(await screen.findByTestId("document-reader")).toBeInTheDocument();
       expect(screen.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
+      // The AI annotation is named by role, then by the manifest's name for it.
+      const working = dataset.annotation_versions.find((v) => v.source === planCase.working_reference)!;
+      await waitFor(() => expect(screen.getByTestId("evidence-comparison")).toHaveTextContent(`AI annotation · ${working.label}`));
       if (!dataset.annotator_panel) {
         expect(screen.queryByTestId("annotator-panel")).toBeNull();
         return;
       }
       const panel = screen.getByTestId("annotator-panel");
-      expect(panel).toHaveAttribute("data-disagreement", occurrence.panel!.disagreement);
-      const votes = within(panel).getAllByTestId("annotator-vote");
-      expect(votes).toHaveLength(occurrence.panel!.votes.length);
-      votes.forEach((vote, index) => expect(vote).toHaveTextContent(`${occurrence.panel!.votes[index].annotators} of ${occurrence.panel!.size}:`));
+      const votes = occurrence.panel!;
+      expect(panel).toHaveAttribute("data-disagreement", votes.disagreement);
+      expect(within(panel).getByTestId("annotator-detection")).toHaveTextContent(`${votes.marked_by} of ${votes.size} marked it`);
+      const entities = new Set(votes.votes.map((vote) => labelKey(vote.label)));
+      expect(within(panel).getAllByTestId("annotator-vote")).toHaveLength(entities.size);
+      within(panel).getAllByTestId("annotator-vote").forEach((vote) => expect(vote.textContent).toMatch(new RegExp(`^\\d of ${votes.size}: `)));
       expect(panel).toHaveTextContent("does not say which annotator chose what");
+    });
+
+    it("tells mention-detection disagreement apart from NIL, and says when a mention has no reference label", async () => {
+      if (!dataset.annotator_panel) return;
+      const found = cases.flatMap((planCase) => planCase.occurrences.map((occurrence) => ({ planCase, occurrence })))
+        .find(({ occurrence }) => occurrence.panel && occurrence.panel.marked_by < occurrence.panel.size && !Object.keys(occurrence.references).length);
+      expect(found, "a mention only some annotators marked, with no majority label").toBeTruthy();
+      renderCase(found!.planCase, found!.occurrence.id);
+      const detection = await screen.findByTestId("annotator-detection");
+      expect(detection).toHaveTextContent(`${found!.occurrence.panel!.size - found!.occurrence.panel!.marked_by} marked nothing here`);
+      expect(screen.getByTestId("nil-vs-mention-note")).toHaveTextContent("different from NIL");
+      expect(screen.getByTestId("evidence-unlabelled")).toHaveTextContent("no label for this mention");
     });
   });
 });

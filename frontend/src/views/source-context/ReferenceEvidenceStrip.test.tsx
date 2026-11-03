@@ -1,7 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { mockPlannerApi, plans, renderGoverned } from "../../test/referencePlanFixtures";
+import { cases, mockPlannerApi, plans, renderGoverned, stressPlans } from "../../test/referencePlanFixtures";
 import { useGovernance } from "../../governance/context";
 import { ReferenceEvidenceStrip } from "./ReferenceEvidenceStrip";
 
@@ -13,17 +13,35 @@ describe("View 2 reference evidence (Wall Street)", () => {
     renderGoverned(<ReferenceEvidenceStrip />, "wall-street", "aida:1008:0");
     expect(await screen.findByTestId("reference-source-sentence")).toHaveTextContent("Twilight zone for Wall Street");
     expect(screen.getByTestId("reference-label-aida")).toHaveTextContent("under review");
-    // The concise comparison: the annotation under review, then who disagrees with what, then who agrees.
-    expect(screen.getByTestId("evidence-current")).toHaveTextContent("New York Stock Exchange (Q13677)");
-    expect(screen.getAllByTestId("evidence-disagree").map((item) => item.textContent)).toEqual(["cleanconll, refined say: Wall Street (Q11690)"]);
-    expect(screen.getByTestId("evidence-agree")).toHaveTextContent("Agree: prior_linker");
+    // The compact comparison, role first and name second: the annotation under review, AI suggestions, human references.
+    const comparison = screen.getByTestId("evidence-comparison");
+    expect(screen.getByTestId("evidence-current")).toHaveTextContent("New York Stock Exchange");
+    expect(screen.getByTestId("evidence-current")).toHaveAttribute("title", "New York Stock Exchange (Q13677)"); // the id on hover
+    expect(comparison).toHaveTextContent("Current annotation · AIDA");
+    const disagree = screen.getAllByTestId("evidence-disagree");
+    expect(disagree.map((item) => item.getAttribute("data-source"))).toEqual(["refined", "cleanconll"]);
+    for (const row of disagree) expect(row).toHaveTextContent(/Wall Street\s*differs/);
+    expect(disagree[0]).toHaveTextContent("AI suggestion · ReFinED");
+    expect(disagree[1]).toHaveTextContent("Human reference · CleanCoNLL");
+    expect(screen.getByTestId("evidence-agree")).toHaveAttribute("data-source", "prior_linker");
+    expect(screen.getByTestId("evidence-agree")).toHaveTextContent(/agrees/);
+    expect(screen.queryByTestId("evidence-no-reference")).toBeNull();
     // Details stay closed until asked for.
     expect(screen.getByTestId("reference-sources-details")).not.toHaveAttribute("open");
     expect(screen.getByTestId("reference-across-contexts")).not.toHaveAttribute("open");
     expect(screen.getByTestId("reference-label-aida")).toHaveTextContent("New York Stock Exchange (Q13677)");
     expect(screen.getByTestId("reference-label-cleanconll")).toHaveAttribute("data-disagrees", "true");
     expect(screen.getByTestId("reference-label-prior_linker")).not.toHaveAttribute("data-disagrees");
-    expect(screen.getByTestId("reference-label-refined")).toHaveTextContent("AI prediction");
+    expect(screen.getByTestId("reference-label-refined")).toHaveTextContent(/ai suggestion/i);
+  });
+
+  it("says plainly when there is no human reference, and names the AI annotation by role", async () => {
+    mockPlannerApi("washington", stressPlans.washington.saved, stressPlans.washington.saved);
+    renderGoverned(<ReferenceEvidenceStrip />, "washington", cases.washington.occurrences[0].id);
+    expect(await screen.findByTestId("evidence-no-reference")).toHaveTextContent("none in this dataset");
+    await waitFor(() => expect(screen.getByTestId("evidence-comparison")).toHaveTextContent("AI annotation · ReFinED"));
+    expect(screen.queryByTestId("evidence-disagree")).toBeNull();
+    expect(screen.queryByTestId("annotator-panel")).toBeNull();
   });
 
   it("lists the same text across the case, where CleanCoNLL gives two different targets", async () => {
@@ -34,7 +52,7 @@ describe("View 2 reference evidence (Wall Street)", () => {
     const rows = within(table).getAllByTestId(/^reference-occurrence-/) as HTMLTableRowElement[];
     expect(rows).toHaveLength(10);
     const cleanTargets = new Set(rows.map((row) => row.cells[2].textContent));
-    expect(cleanTargets).toEqual(new Set(["Wall Street (Q11690)", "New York Stock Exchange (Q13677)"]));
+    expect(cleanTargets).toEqual(new Set(["Wall Street", "New York Stock Exchange"]));
     await waitFor(() => expect(screen.getByTestId("selected-plan-status")).toHaveAttribute("data-status", "retained"));
     await userEvent.click(within(screen.getByTestId("reference-occurrence-aida:1031:23")).getByRole("button"));
     expect(onSelect).toHaveBeenCalledWith("aida:1031:23");

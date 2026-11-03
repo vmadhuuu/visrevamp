@@ -23,8 +23,9 @@ export function currentLabel(caseData: PlanCase, occurrence: PlanOccurrence): Pl
   return occurrence.references[working] ?? occurrence.predictions.find((item) => item.source === working)!.label;
 }
 
-/** True when the working source is an AI prediction run rather than a human reference. */
-export const workingIsAi = (caseData: PlanCase) => !(caseData.working_reference in caseData.references);
+/** True when the working source is an AI prediction run (it gives predictions), not a human reference. */
+export const workingIsAi = (caseData: PlanCase) =>
+  caseData.occurrences.some((item) => item.predictions.some((prediction) => prediction.source === caseData.working_reference));
 
 /**
  * Whether human sources disagree with one another on this mention: two references, or the working

@@ -25,7 +25,6 @@ export type DatasetIdentity = {
   note?: string | null;
 };
 
-
 export function DatasetStrip({ dataset }: { dataset: DatasetIdentity }) {
   const compared = [
     ...(dataset.references.length ? [`${dataset.references.length === 1 ? "human reference" : "human references"}: ${dataset.references.join(", ")}`] : []),

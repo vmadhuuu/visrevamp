@@ -1,10 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Tooltip } from "@mui/material";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { labelKey, labelText } from "../../governance/decisionForm";
 import { useGovernance } from "../../governance/context";
 import { candidateLabels, currentLabel, evidenceRows, groupingByKey, groupingOptions, groupOf, interpretations, sourceRoles } from "../../governance/model";
 import { OUTCOME } from "../../governance/outcomeStatus";
+import { ui } from "../../governance/ui";
+import { entityName, roleName, useSourceNames } from "../../governance/vocabulary";
 import type { AnnotatorPanel, PlanLabel, PlanOutcome } from "../../types";
 import { cx, scrollThin } from "../../styles/boundaryUi";
 
@@ -18,42 +20,59 @@ function StatusChip({ outcome, testId }: { outcome?: PlanOutcome; testId?: strin
   </Tooltip>;
 }
 
-const KIND_WORD = { working: "under review", reference: "reference", prediction: "AI prediction" } as const;
-
-const SPLIT: Record<AnnotatorPanel["disagreement"], string> = {
-  none: "; all chose the same span and entity",
-  entity: "; they chose different entities",
-  boundary: "; their spans differ in extent",
-  detection: "",
-  mixed: "; their spans and entities differ",
-};
-
-/** Anonymous annotator agreement, as the dataset publishes it: counts, never who chose what. */
-function PanelEvidence({ panel, surface }: { panel: AnnotatorPanel; surface: string }) {
+/** Anonymous annotator evidence, as the dataset publishes it (counts, never who chose what), split
+ *  into the separate questions it answers: is this a mention, which entity, which span. */
+function PanelEvidence({ panel }: { panel: AnnotatorPanel }) {
+  const entities = new Map<string, { label: PlanLabel; annotators: number }>();
+  const spans = new Map<string, number>();
+  for (const vote of panel.votes) {
+    const entry = entities.get(labelKey(vote.label)) ?? { label: vote.label, annotators: 0 };
+    entry.annotators += vote.annotators;
+    entities.set(labelKey(vote.label), entry);
+    spans.set(vote.surface, (spans.get(vote.surface) ?? 0) + vote.annotators);
+  }
+  const unmarked = panel.size - panel.marked_by;
+  const entityList = [...entities.values()].sort((a, b) => b.annotators - a.annotators);
   return (
-    <div data-testid="annotator-panel" data-disagreement={panel.disagreement} className="mt-1 border-t border-slate-200 pt-1">
-      <p className="m-0"><span className="text-slate-500">Annotators: </span>{panel.marked_by} of {panel.size} marked a mention here{SPLIT[panel.disagreement]}.</p>
-      <ul className="m-0 list-none p-0">
-        {panel.votes.map((vote, index) => (
-          <li key={`${labelKey(vote.label)}|${vote.surface}|${index}`} data-testid="annotator-vote" className="m-0">
-            <span className="tabular-nums text-slate-500">{vote.annotators} of {panel.size}: </span>{labelText(vote.label)}
-            {vote.surface !== surface && <span className="text-slate-500"> on “{vote.surface}”</span>}
-          </li>
-        ))}
-      </ul>
-      <p className="m-0 text-[11px] text-slate-500">Counts only: the dataset does not say which annotator chose what.</p>
+    <div data-testid="annotator-panel" data-disagreement={panel.disagreement} className="mt-2 border-t border-slate-200 pt-2">
+      <p className={cx("m-0", ui.label)}>{panel.size} annotators <span className="font-normal text-slate-500">(anonymous)</span></p>
+      <dl className="m-0 mt-1 grid grid-cols-[minmax(0,8.5rem)_minmax(0,1fr)] gap-x-3 gap-y-1">
+        <dt className="text-slate-500">Is this a mention?</dt>
+        <dd data-testid="annotator-detection" data-unmarked={unmarked} className="m-0">
+          {panel.marked_by} of {panel.size} marked it{unmarked > 0 && <span className={ui.differs}>; {unmarked} marked nothing here</span>}
+        </dd>
+        <dt className="text-slate-500">Which entity?</dt>
+        <dd data-testid="annotator-entity" className="m-0">
+          <ul className="m-0 list-none p-0">{entityList.map((item) => (
+            <li key={labelKey(item.label)} data-testid="annotator-vote" title={labelText(item.label)}>
+              <span className="tabular-nums text-slate-500">{item.annotators} of {panel.size}: </span>{entityName(item.label)}
+            </li>))}</ul>
+        </dd>
+        {spans.size > 1 && <>
+          <dt className="text-slate-500">Which words?</dt>
+          <dd data-testid="annotator-span" className="m-0">{[...spans.entries()].map(([text, n]) => <span key={text} className="mr-2 inline-block"><span className="tabular-nums text-slate-500">{n} of {panel.size}: </span>“{text}”</span>)}</dd>
+        </>}
+      </dl>
+      {unmarked > 0 && <p data-testid="nil-vs-mention-note" className={cx("m-0 mt-1.5", ui.meta)}>
+        Marking nothing means “not a mention”. That is different from NIL, which is a mention with no matching entity. This review can relink a mention or mark it NIL; it cannot remove a mention.
+      </p>}
+      <p className={cx("m-0 mt-1", ui.meta)}>Counts only: the dataset does not say which annotator chose what.</p>
     </div>
   );
 }
-const section = "border-t border-slate-200 py-1.5";
-const summaryText = "cursor-pointer select-none text-[12px] font-semibold text-slate-700 hover:text-[#155d8d]";
+
+/** A short excerpt around a mention, for the list of related mentions. */
+function Excerpt({ left, surface, right }: { left?: string; surface: string; right?: string }) {
+  return <span className="text-slate-600">…{(left ?? "").slice(-26)}<strong className="font-semibold text-slate-900">{surface}</strong>{(right ?? "").slice(0, 26)}…</span>;
+}
 
 /**
  * View 2 for a governed text region. The source document is the focus: the selected mention in its
  * surrounding text, with secondary metadata and previous / next mention in the document. Under it,
- * a concise comparison of the annotation under review against the other sources. All sources and AI
- * candidates, and the same text elsewhere (grouped by context), open on demand. Read-only: decisions
- * are made in View 3. One scroll area; works with one AI source and no reference.
+ * a compact comparison: the annotation under review, any AI suggestions and any human references,
+ * by role first and name second; zero, one or several references read naturally. An annotator
+ * panel answers "is this a mention?" separately from "which entity?". More evidence and the same
+ * text elsewhere (grouped by context) open on demand. Read-only: decisions are made in View 3.
  */
 export function ReferenceEvidenceStrip() {
   const governance = useGovernance();
@@ -62,6 +81,11 @@ export function ReferenceEvidenceStrip() {
   const [elsewhereOpen, setElsewhereOpen] = useState(false);
   const [showAll, setShowAll] = useState(false);
   useEffect(() => { if (highlightKey) { setElsewhereOpen(true); setShowAll(false); } }, [highlightKey]);
+  const names = useSourceNames();
+  // A newly selected mention is read from the top of its text.
+  const scroller = useRef<HTMLDivElement>(null);
+  const selectedId = governance?.selectedOccurrenceId;
+  useEffect(() => { if (scroller.current) scroller.current.scrollTop = 0; }, [selectedId]);
   if (!governance) return null;
   const { caseData, plan, selectedOccurrenceId, selectOccurrence, groupingKey, setGroupingKey, highlight, setHighlight } = governance;
   if (!caseData) return <div className="px-3 py-2 text-[12px] text-slate-500">Loading the source…</div>;
@@ -83,16 +107,12 @@ export function ReferenceEvidenceStrip() {
   const position = inDocument.findIndex((item) => item.id === occurrence.id);
   const selectedOutcome = outcomes.get(occurrence.id);
   const current = rows.find((row) => row.kind === "working");
-  // Disagreeing sources, grouped by what they propose; the rest agree.
-  const proposals = new Map<string, { label: PlanLabel; sources: string[] }>();
-  for (const row of rows.filter((item) => item.differs)) {
-    const entry = proposals.get(labelKey(row.label)) ?? { label: row.label, sources: [] };
-    entry.sources.push(row.source);
-    proposals.set(labelKey(row.label), entry);
-  }
-  const agreeing = rows.filter((row) => row.kind !== "working" && !row.differs).map((row) => row.source);
+  const order = { working: 0, prediction: 1, reference: 2 } as const;
+  const compared = rows.filter((row) => row.kind !== "working").sort((a, b) => order[a.kind] - order[b.kind]);
+  const referenceSources = Object.keys(caseData.references).filter((name) => name !== working);
+  const unlabelled = referenceSources.filter((name) => !occurrence.references[name]);
   return (
-    <div data-testid="reference-evidence" className={cx("min-h-0 overflow-auto px-4 pb-3 pt-3", scrollThin)}>
+    <div ref={scroller} data-testid="reference-evidence" className={cx("min-h-0 overflow-auto px-4 pb-3 pt-3", scrollThin)}>
       <article data-testid="document-reader" aria-label="Source document">
         <header className="flex items-start gap-2">
           <h3 className="m-0 min-w-0 flex-1 text-[12.5px] font-semibold leading-snug text-slate-800">{occurrence.document_title || occurrence.document_id}</h3>
@@ -102,8 +122,7 @@ export function ReferenceEvidenceStrip() {
           {occurrence.context.left ? <span className="text-slate-600">…{occurrence.context.left}</span> : null}<mark className="rounded-sm bg-[#cfe5f6] px-0.5 font-semibold text-[#0b4a7a]">{occurrence.surface}</mark>{occurrence.context.right ? <span className="text-slate-600">{occurrence.context.right}…</span> : null}
         </p>
         <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] text-slate-500">
-          <span>{grouping.label}: {group.label}</span>
-          <span aria-hidden="true">·</span>
+          {grouping.feature && <><span>{grouping.label}: {group.label}</span><span aria-hidden="true">·</span></>}
           <span>{occurrence.document_id}</span>
           {inDocument.length > 1 && <span className="ml-auto inline-flex items-center gap-1" aria-label="Mentions in this document">
             <button type="button" aria-label="Previous mention in this document" disabled={position <= 0} onClick={() => selectOccurrence(inDocument[position - 1].id)}
@@ -116,36 +135,49 @@ export function ReferenceEvidenceStrip() {
         {selectedOutcome && selectedOutcome.decided_by.length > 0 && <p className="m-0 mt-1 text-[11.5px] text-slate-500">{governance.previewing ? "Draft" : "Saved plan"}: {selectedOutcome.reason}</p>}
       </article>
 
-      <section data-testid="evidence-comparison" aria-label="Interpretations of this mention" className="mt-3 rounded-md bg-slate-50 px-3 py-2 text-[12px] leading-relaxed">
-        {current && <p className="m-0"><span className="text-slate-500">Under review ({current.source}{current.ai ? ", AI" : ""}): </span><strong data-testid="evidence-current" className="text-slate-900">{labelText(current.label)}</strong></p>}
-        {[...proposals.values()].map((proposal) => (
-          <p key={labelKey(proposal.label)} data-testid="evidence-disagree" className="m-0"><span className="text-slate-500">{proposal.sources.join(", ")} {proposal.sources.length === 1 ? "says" : "say"}: </span><strong className="text-[#6b5004]">{labelText(proposal.label)}</strong></p>
-        ))}
-        {proposals.size === 0 && <p className="m-0 text-slate-500">{others.length ? "No other source disagrees." : "No other source to compare with; corrections can come from the AI's candidates."}</p>}
-        {agreeing.length > 0 && <p data-testid="evidence-agree" className="m-0 text-slate-500">Agree: {agreeing.join(", ")}</p>}
-        {occurrence.panel && <PanelEvidence panel={occurrence.panel} surface={occurrence.surface} />}
+      <section data-testid="evidence-comparison" aria-label="What the sources say about this mention" className={cx(ui.soft, "mt-3 text-[12.5px] leading-relaxed")}>
+        <dl className="m-0 grid grid-cols-[minmax(0,10rem)_minmax(0,1fr)] gap-x-3 gap-y-1">
+          {current && <>
+            <dt className="text-slate-500">{roleName(current)} <span className="text-[11px]">· {names(current.source)}</span></dt>
+            <dd className="m-0"><strong data-testid="evidence-current" title={labelText(current.label)} className="text-slate-900">{entityName(current.label)}</strong></dd>
+          </>}
+          {compared.map((row) => <div key={row.source} className="contents" data-testid={row.differs ? "evidence-disagree" : "evidence-agree"} data-source={row.source}>
+            <dt className="text-slate-500">{roleName(row)} <span className="text-[11px]">· {names(row.source)}</span></dt>
+            <dd className="m-0"><strong title={labelText(row.label)} className={row.differs ? ui.differs : "font-normal text-slate-700"}>{entityName(row.label)}</strong>
+              <span className="ml-1.5 text-[11px] text-slate-500">{row.differs ? "differs" : "agrees"}</span></dd>
+          </div>)}
+          {unlabelled.map((name) => <div key={name} className="contents" data-testid="evidence-unlabelled">
+            <dt className="text-slate-500">Human reference <span className="text-[11px]">· {names(name)}</span></dt>
+            <dd className="m-0 text-slate-500">no label for this mention</dd>
+          </div>)}
+          {referenceSources.length === 0 && <>
+            <dt className="text-slate-500">Human reference</dt>
+            <dd data-testid="evidence-no-reference" className="m-0 text-slate-500">none in this dataset{compared.length ? "" : "; corrections can come from the AI's own candidates"}</dd>
+          </>}
+        </dl>
+        {occurrence.panel && <PanelEvidence panel={occurrence.panel} />}
       </section>
 
-      <details data-testid="reference-sources-details" className={cx(section, "mt-3")}>
-        <summary className={summaryText}>All sources and AI candidates <span className="font-normal text-slate-500">({rows.length} sources{candidates.length ? ` · ${candidates.length} candidates` : ""})</span></summary>
+      <details data-testid="reference-sources-details" className="mt-3 border-t border-slate-200">
+        <summary className={ui.disclosure}>More evidence <span className="font-normal text-slate-500">({rows.length} {rows.length === 1 ? "source" : "sources"}{candidates.length ? ` · ${candidates.length} other AI candidates` : ""})</span></summary>
         <table className="mt-1 w-full border-collapse text-[11.5px]" aria-label="What each source says about this mention">
           <tbody>
             {rows.map((row) => (
               <tr key={`${row.kind}:${row.source}`} data-testid={`reference-label-${row.source}`} data-kind={row.kind} data-disagrees={row.differs || undefined} className="border-b border-slate-100">
-                <th scope="row" className="w-[38%] py-1 pr-2 text-left font-semibold text-slate-700">{row.source} <span className="font-normal text-slate-500">{row.kind === "working" && row.ai ? "under review (AI)" : KIND_WORD[row.kind]}</span></th>
+                <th scope="row" className="w-[42%] py-1 pr-2 text-left font-semibold text-slate-700">{names(row.source)} <span className="font-normal text-slate-500">{row.kind === "working" ? "under review" : roleName(row).toLowerCase()}</span></th>
                 <td className={cx("py-1", row.differs ? "font-semibold text-[#6b5004]" : "text-slate-700")}>{labelText(row.label)}{row.score !== null && <span className="ml-1 text-slate-500">score {row.score.toFixed(2)}</span>}</td>
               </tr>
             ))}
           </tbody>
         </table>
         {candidates.length > 0 && <div data-testid="reference-candidates" className="mt-1.5 text-[11.5px] text-slate-600">
-          <p className="m-0 text-slate-500">Further AI candidates (scores are not calibrated):</p>
-          <ul className="m-0 list-none p-0">{candidates.slice(0, 8).map((candidate) => <li key={labelKey(candidate.label)}>{labelText(candidate.label)} <span className="text-slate-500">{candidate.source} {candidate.score.toFixed(2)}</span></li>)}</ul>
+          <p className="m-0 text-slate-500">Other entities the AI considered (scores are the model's own, not probabilities):</p>
+          <ul className="m-0 list-none p-0">{candidates.slice(0, 8).map((candidate) => <li key={labelKey(candidate.label)}>{labelText(candidate.label)} <span className="text-slate-500">{names(candidate.source)} {candidate.score.toFixed(2)}</span></li>)}</ul>
         </div>}
       </details>
 
-      <details data-testid="reference-across-contexts" open={elsewhereOpen} onToggle={(event) => setElsewhereOpen((event.target as HTMLDetailsElement).open)} className={section}>
-        <summary className={summaryText}>Same text elsewhere <span className="font-normal text-slate-500">({caseData.occurrences.length} mentions · {groups.length} {grouping.label.toLowerCase()} groups)</span></summary>
+      <details data-testid="reference-across-contexts" open={elsewhereOpen} onToggle={(event) => setElsewhereOpen((event.target as HTMLDetailsElement).open)} className="border-t border-slate-200">
+        <summary className={ui.disclosure}>Same text elsewhere <span className="font-normal text-slate-500">({caseData.occurrences.length} mentions · {groups.length} {grouping.label.toLowerCase()} groups)</span></summary>
         <div className="mt-1 flex flex-wrap items-center gap-2 text-[11.5px] text-slate-600">
           <label className="inline-flex items-center gap-1">Group by
             <select data-testid="grouping-select" aria-label="Group mentions by" value={grouping.key} onChange={(event) => setGroupingKey(event.target.value)} className="rounded border border-slate-300 px-1 py-0.5 text-[11.5px]">
@@ -157,7 +189,7 @@ export function ReferenceEvidenceStrip() {
             <button type="button" className="underline" onClick={() => setHighlight(null)}>clear</button></span>}
         </div>
         <table className="mt-1 w-full border-collapse text-[11.5px]" aria-label="The same text, grouped by context">
-          <thead><tr className="text-left text-slate-500"><th className="py-0.5 font-semibold">Mention</th><th className="font-semibold">{working}{workingRole.ai ? " (AI)" : ""}</th>{others.map((role) => <th key={role.name} className="font-semibold">{role.name}</th>)}<th className="text-right font-semibold">Plan</th></tr></thead>
+          <thead><tr className="text-left text-slate-500"><th className="py-0.5 font-semibold">Mention</th><th className="font-semibold">{names(working)}{workingRole.ai ? " (AI)" : ""}</th>{others.map((role) => <th key={role.name} className="font-semibold">{names(role.name)}</th>)}<th className="text-right font-semibold">Outcome</th></tr></thead>
           {groups.map((item) => {
             const shown = item.occurrences.filter((member) => !filtering || lit.has(member.id));
             if (!shown.length) return null;
@@ -166,8 +198,8 @@ export function ReferenceEvidenceStrip() {
                 <tr className="bg-slate-50">
                   <th colSpan={3 + others.length} scope="rowgroup" className="py-1 text-left font-semibold text-slate-700">
                     {item.label} · {item.occurrences.length}
-                    <span className="ml-1 font-normal text-slate-500">under review: {item.working.map((count) => `${labelText(count.label)} ×${count.count}`).join(", ")}</span>
-                    {item.sources.filter((source) => source.differs > 0).map((source) => <span key={source.source} data-testid={`context-group-differs-${source.source}`} className="ml-1 font-normal text-[#6b5004]">· {source.source} differs ×{source.differs}</span>)}
+                    <span className="ml-1 font-normal text-slate-500">now: {item.working.map((count) => `${entityName(count.label)} ×${count.count}`).join(", ")}</span>
+                    {item.sources.filter((source) => source.differs > 0).map((source) => <span key={source.source} data-testid={`context-group-differs-${source.source}`} className="ml-1 font-normal text-[#6b5004]">· {names(source.source)} differs on {source.differs}</span>)}
                   </th>
                 </tr>
                 {shown.map((member) => {
@@ -175,9 +207,9 @@ export function ReferenceEvidenceStrip() {
                   const evidence = new Map(evidenceRows(caseData, member).map((row) => [row.source, row]));
                   return <tr key={member.id} data-testid={`reference-occurrence-${member.id}`} data-highlighted={lit.has(member.id) || undefined} aria-current={selected || undefined}
                     className={cx("cursor-pointer border-t border-slate-100 hover:bg-slate-50", selected && "bg-[#f0f7fc]", lit.has(member.id) && !selected && "bg-[#fff7ed]")} onClick={() => selectOccurrence(member.id)}>
-                    <td className="py-1 pr-1"><button type="button" className="text-left font-semibold text-[#155d8d]" onClick={(event) => { event.stopPropagation(); selectOccurrence(member.id); }}>{member.id.split(":").slice(1).join(":")}</button></td>
-                    <td className="py-1 pr-1 text-slate-700">{labelText(currentLabel(caseData, member))}</td>
-                    {others.map((role) => { const row = evidence.get(role.name); return <td key={role.name} className={cx("py-1 pr-1", row?.differs ? "font-semibold text-[#6b5004]" : "text-slate-600")}>{row ? labelText(row.label) : "—"}</td>; })}
+                    <td className="max-w-[14rem] py-1 pr-1"><button type="button" title={member.id} aria-label={`Open mention ${member.id}`} className="text-left hover:underline" onClick={(event) => { event.stopPropagation(); selectOccurrence(member.id); }}><Excerpt left={member.context.left} surface={member.surface} right={member.context.right} /></button></td>
+                    <td className="py-1 pr-1 text-slate-700" title={labelText(currentLabel(caseData, member))}>{entityName(currentLabel(caseData, member))}</td>
+                    {others.map((role) => { const row = evidence.get(role.name); return <td key={role.name} title={row ? labelText(row.label) : undefined} className={cx("py-1 pr-1", row?.differs ? "font-semibold text-[#6b5004]" : "text-slate-600")}>{row ? entityName(row.label) : "—"}</td>; })}
                     <td className="py-1 text-right"><StatusChip outcome={outcomes.get(member.id)} /></td>
                   </tr>;
                 })}
