@@ -2955,3 +2955,11 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      - **Rationale.** The field starts at one line.
      - Planner logic, preview-before-save, versioning, undo and the "Saves a decision only" note are
        unchanged.
+
+233. **View 1's text hexmap reduced to two encodings (supersedes the encodings in 230).**
+     - Colour = one chosen measure. Blue outline = the open item.
+     - Removed: size by count, the black outline for the item under the pointer, the open item's
+       individual mention dots, and density shading of the corpus. The corpus is now a plain grey
+       backdrop.
+     - A hexagon's count stays in its hover text. Clicking a hexagon and brushing still narrow the
+       queue and highlight mentions in Views 2 and 4. Mentions open from View 2's strip.

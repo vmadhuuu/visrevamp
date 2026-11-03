@@ -63,7 +63,6 @@ export function GovernanceOverview() {
   const [areaPoints, setAreaPoints] = useState<ContextMapPoint[] | null>(null);
   const area = useMemo(() => (areaPoints ? new Set(areaPoints.map((point) => point.case_id)) : null), [areaPoints]);
   const areaIds = useMemo(() => (areaPoints ? new Set(areaPoints.map((point) => point.id)) : null), [areaPoints]);
-  const [hoverCaseId, setHoverCaseId] = useState<string | null>(null);
   const summaries = useQuery({ queryKey: ["reference-plan", "cases"], queryFn: () => referencePlanApi.cases(), staleTime: Infinity, enabled: Boolean(governance) });
   const datasets = useQuery({ queryKey: ["reference-plan", "datasets"], queryFn: () => referencePlanApi.datasets(), staleTime: Infinity, enabled: Boolean(governance) });
   const caseData = governance?.caseData;
@@ -135,8 +134,7 @@ export function GovernanceOverview() {
           name: version.label, description: version.description })),
       }} />}
       {map && <ContextHexMap map={map} visibleCaseIds={new Set(listed.map((item) => item.id))} titles={new Map(all.map((item) => [item.id, item.title]))}
-        openCaseId={governance.caseId} hoverCaseId={hoverCaseId} reviewed={reviewed} metric={metric ?? metrics[0]} metrics={metrics} onMetric={setMetric}
-        selectedOccurrenceId={governance.selectedOccurrenceId} highlightIds={governance.highlight?.ids} onSelectOccurrence={governance.selectOccurrence}
+        openCaseId={governance.caseId} reviewed={reviewed} metric={metric ?? metrics[0]} metrics={metrics} onMetric={setMetric}
         onArea={onArea} areaIds={areaIds} />}
       <div className="px-4 pb-2">
         <div className="flex items-center gap-1.5">
@@ -167,7 +165,6 @@ export function GovernanceOverview() {
           const summary = issueSummary(item);
           return (
             <li key={item.id} data-testid={`population-${item.id}`} data-disputed={item.disputed_count ?? 0} aria-current={selected || undefined}
-              onMouseEnter={() => setHoverCaseId(item.id)} onMouseLeave={() => setHoverCaseId(null)}
               className={cx("rounded-lg", selected ? "bg-[#eef5fc] shadow-[inset_3px_0_0_#1f5fb0]" : "hover:bg-slate-50")}>
               <button type="button" onClick={() => open(item.id)} aria-label={`${item.title}: ${item.occurrence_count} mentions, ${summary}`}
                 className={cx("block w-full rounded-lg px-3 py-2 text-left", ui.focus)}>
