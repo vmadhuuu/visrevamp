@@ -2919,3 +2919,19 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        mentions there in Views 2 and 4. Search and filter chips limit what is coloured.
      - **Review status.** Case summaries gain `decision_count`. A save, undo or retract refreshes
        the queue.
+
+231. **View 2: a mention-position strip and sortable context lines.**
+     - **Strip.** Under the document header, one tick per mention of the review item, in text
+       order and grouped by document; a document's width is its share of mentions.
+       - Tick colour = the entity under review (View 4's colours).
+       - Amber dot = a source disagrees. Amber underline = highlighted from View 1 or 4.
+       - The selected mention is tall and outlined, and its document is shaded. Clicking a tick
+         selects it.
+       - Purpose: see whether disagreement concentrates in some documents, and where the current
+         mention sits, without reading every line.
+     - **Context lines.** "Same text elsewhere" lines can be sorted by the next or previous words
+       (classic KWIC), so repeated phrasings line up. Grouping stays on source metadata (document,
+       or a dataset feature such as desk or subreddit).
+     - **Phrase tree.** The explanatory paragraph became a glyph legend.
+     - Interpretation cards and the collapsed "More evidence" are unchanged. Table datasets keep
+       their table viewer.

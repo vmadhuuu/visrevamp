@@ -46,7 +46,7 @@ export function ReferenceEvidenceStrip() {
   return (
     <div ref={scroller} data-testid="reference-evidence" className={cx("min-h-0 overflow-auto px-5 pb-4", scrollThin)}>
       <DocumentReader caseData={caseData} occurrence={occurrence} outcomes={outcomes} legend={legend} names={names}
-        groupingKey={groupingKey} previewing={governance.previewing} onSelect={selectOccurrence} />
+        groupingKey={groupingKey} previewing={governance.previewing} highlighted={new Set(highlight?.ids ?? [])} onSelect={selectOccurrence} />
       <InterpretationAlignment caseData={caseData} occurrence={occurrence} legend={legend} names={names} />
       <ContextExplorer caseData={caseData} occurrence={occurrence} outcomes={outcomes} legend={legend} names={names}
         groupingKey={groupingKey} setGroupingKey={setGroupingKey} highlight={highlight} setHighlight={setHighlight}

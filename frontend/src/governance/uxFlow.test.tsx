@@ -1,6 +1,6 @@
 /**
  * Interaction tests for the review workflow's presentation, run on more than one case so nothing
- * depends on a particular dataset: the progression guide, the document reader for text, the decision
+ * depends on a particular dataset: the document reader for text, the decision
  * state (draft / saved / applied), the consequence dock (plan vs machine boundary, never mixed),
  * petal inspection linked to View 2, and the default context grouping.
  */
@@ -18,7 +18,6 @@ import { foldGroups } from "../views/petal-graph/consequence/consequenceLayout";
 import { SourceContextExplorer } from "../views/source-context/SourceContextExplorer";
 import { useGovernance } from "./context";
 import { defaultGrouping, groupCount, groupingOptions, MAX_PETALS } from "./model";
-import { WorkflowGuide } from "./WorkflowGuide";
 
 afterEach(() => vi.restoreAllMocks());
 
@@ -54,23 +53,6 @@ describe("default context grouping", () => {
 describe.each(["england", "washington"] as const)("review workflow presentation (%s)", (id) => {
   const planCase = cases[id];
   const plans = stressPlans[id];
-
-  it("guides the reviewer from inspect to decide to preview, and names the next action", async () => {
-    mockPlannerApi(id, plans.saved, plans.correct);
-    const user = userEvent.setup();
-    function Harness() {
-      const [draft, setDraft] = useState<DecisionDraft | null>(null);
-      return <><WorkflowGuide /><SetDraft draft={draft} /><button type="button" onClick={() => setDraft(draftFor(id))}>draft</button></>;
-    }
-    renderGoverned(<Harness />, id, planCase.occurrences[0].id);
-    expect(await screen.findByTestId("workflow-step-inspect")).toHaveAttribute("data-done");
-    expect(screen.getByTestId("workflow-step-decide")).not.toHaveAttribute("data-done");
-    expect(screen.getByTestId("workflow-next")).toHaveTextContent("Choose an action in View 3");
-    await user.click(screen.getByRole("button", { name: "draft" }));
-    await waitFor(() => expect(screen.getByTestId("workflow-step-decide")).toHaveAttribute("data-done"));
-    expect(screen.getByTestId("workflow-step-decide")).toHaveTextContent("Draft:");
-    expect(screen.getByTestId("workflow-next")).toHaveTextContent("then Save decision in View 3");
-  });
 
   it("reads a text source as a document, not as a synthetic table", async () => {
     mockPlannerApi(id, plans.saved, plans.saved);

@@ -11,6 +11,7 @@ import { cx } from "../../styles/boundaryUi";
 import type { PlanCase, PlanOccurrence, PlanOutcome } from "../../types";
 import type { OverlayTarget } from "../petal-graph/consequence/consequenceModel";
 import { TargetSwatch } from "./marks";
+import { MentionStrip } from "./MentionStrip";
 
 export function StatusChip({ outcome, testId }: { outcome?: PlanOutcome; testId?: string }) {
   if (!outcome) return <span className="text-[12px] text-slate-400">—</span>;
@@ -39,6 +40,8 @@ type Props = {
   names: (source: string) => string;
   groupingKey: string;
   previewing: boolean;
+  /** Mentions emphasised by View 1 or 4 (a map area, pattern or petal). */
+  highlighted?: Set<string>;
   onSelect: (occurrenceId: string) => void;
 };
 
@@ -51,7 +54,7 @@ type Props = {
  * clicking selects it everywhere (Views 3 and 4 follow). Windows of the document that overlap are
  * joined; text the dataset does not include is shown as a gap, never filled in.
  */
-export function DocumentReader({ caseData, occurrence, outcomes, legend, names, groupingKey, previewing, onSelect }: Props) {
+export function DocumentReader({ caseData, occurrence, outcomes, legend, names, groupingKey, previewing, highlighted = new Set(), onSelect }: Props) {
   const [expanded, setExpanded] = useState(false);
   const segments = useMemo(() => documentExcerpt(caseData, occurrence.document_id), [caseData, occurrence.document_id]);
   const byId = useMemo(() => new Map(caseData.occurrences.map((item) => [item.id, item])), [caseData]);
@@ -131,6 +134,8 @@ export function DocumentReader({ caseData, occurrence, outcomes, legend, names, 
             className={cx("grid h-6 w-6 place-items-center rounded-md text-slate-600 hover:bg-slate-100 disabled:opacity-30", ui.focus)}><ChevronRight size={15} /></button>
         </span>}
       </div>
+
+      <MentionStrip caseData={caseData} occurrence={occurrence} legend={legend} highlighted={highlighted} onSelect={onSelect} />
 
       <div className="mt-2 max-w-[68ch]">
         {!expanded && <p data-testid="reference-source-sentence" className={cx("m-0", ui.reading)}>

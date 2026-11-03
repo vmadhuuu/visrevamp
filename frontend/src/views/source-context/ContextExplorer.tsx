@@ -29,6 +29,12 @@ type Props = {
   onSelect: (occurrenceId: string) => void;
 };
 
+type LineOrder = "text" | "after" | "before";
+/** The words a line is sorted on (KWIC): lower-cased, the left side read outward from the mention. */
+const sortKey = (member: PlanOccurrence, order: LineOrder) => order === "after"
+  ? (member.context.right ?? "").trim().toLowerCase()
+  : (member.context.left ?? "").trim().toLowerCase().split(/\s+/).reverse().join(" ");
+
 /** One side of a keyword-in-context line: the left side clips at its start, so the words next to
  *  the mention always show. */
 const Excerpt = ({ text, side }: { text: string; side: "left" | "right" }) => side === "left"
@@ -47,6 +53,8 @@ export function ContextExplorer(props: Props) {
   const [mode, setMode] = useState<"lines" | "tree">("lines");
   const [direction, setDirection] = useState<"after" | "before">("after");
   const [showAll, setShowAll] = useState(false);
+  // Sorting lines on their neighbouring words puts repeated phrasings next to each other.
+  const [order, setOrder] = useState<LineOrder>("text");
   const grouping = groupingByKey(caseData, groupingKey);
   const groups = interpretations(caseData, grouping);
   const lit = new Set(highlight?.ids ?? []);
@@ -73,7 +81,16 @@ export function ContextExplorer(props: Props) {
             className="rounded-md border border-slate-200 bg-white px-1.5 py-1 text-[12.5px]">
             {groupingOptions(caseData).map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
           </select>
-        </label> : <span role="group" aria-label="Words" className="inline-flex rounded-lg bg-slate-100 p-0.5">
+        </label> : null}
+        {(mode === "lines" || !treeAllowed) && <label className="inline-flex items-center gap-1.5">Sort
+          <select data-testid="line-order" aria-label="Sort lines by" value={order} onChange={(event) => setOrder(event.target.value as LineOrder)}
+            className="rounded-md border border-slate-200 bg-white px-1.5 py-1 text-[12.5px]">
+            <option value="text">in text order</option>
+            <option value="after">by the next words</option>
+            <option value="before">by the previous words</option>
+          </select>
+        </label>}
+        {mode === "tree" && treeAllowed && <span role="group" aria-label="Words" className="inline-flex rounded-lg bg-slate-100 p-0.5">
           <button type="button" aria-pressed={direction === "after"} className={segment(direction === "after")} onClick={() => setDirection("after")}>Words after</button>
           <button type="button" aria-pressed={direction === "before"} className={segment(direction === "before")} onClick={() => setDirection("before")}>Words before</button>
         </span>}
@@ -84,11 +101,17 @@ export function ContextExplorer(props: Props) {
 
       {mode === "tree" && treeAllowed ? <div className="mt-2">
         <PhraseTree caseData={caseData} direction={direction} legend={legend} highlighted={lit} onPick={pick} />
-        <p className={cx("m-0 mt-1", ui.meta)}>Branches are the literal next words; the bar under a word shows its mentions' current targets; an amber dot marks disagreement. Pick a branch to highlight its mentions here and in View 4.</p>
+        <p data-testid="tree-legend" className={cx("m-0 mt-1 flex flex-wrap items-center gap-x-3", ui.meta)}>
+          <span>Branches: the literal {direction === "after" ? "next" : "previous"} words</span>
+          <span className="inline-flex items-center gap-1"><span aria-hidden="true" className="flex h-[4px] w-5 overflow-hidden rounded-full">{[...legend.values()].slice(0, 2).map((target) => <span key={target.key} className="flex-1" style={{ background: target.color }} />)}</span>entities under review</span>
+          <span className="inline-flex items-center gap-1"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: ui.disagree }} />disagreement</span>
+          <span>Pick a branch to highlight it</span>
+        </p>
       </div> : <table className="mt-2 w-full table-fixed border-collapse text-[13px]" aria-label="The same text, grouped by context">
         <colgroup><col className="w-6" /><col /><col className="w-[6.5rem]" /><col /><col className="w-[4.75rem]" /></colgroup>
         {groups.map((group) => {
           const shown = group.occurrences.filter((member) => !filtering || lit.has(member.id));
+          if (order !== "text") shown.sort((a, b) => sortKey(a, order).localeCompare(sortKey(b, order)));
           if (!shown.length) return null;
           return (
             <tbody key={group.value} data-testid={`context-group-${group.value}`} data-highlighted={group.occurrences.some((member) => lit.has(member.id)) || undefined}>

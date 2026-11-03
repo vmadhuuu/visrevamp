@@ -93,6 +93,34 @@ describe("View 2: source context (Wall Street, England, Washington)", () => {
     expect(screen.getByTestId("elsewhere-filter")).toBeInTheDocument();
   });
 
+  it("shows where the item's mentions are: one tick per mention by document, coloured by the entity under review, disagreement dotted", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    const onSelect = vi.fn();
+    renderGoverned(<ReferenceEvidenceStrip />, "england", "aida:1054:0", onSelect);
+    const strip = await screen.findByTestId("mention-strip");
+    const ticks = within(strip).getAllByTestId("strip-mention");
+    expect(ticks).toHaveLength(cases.england.occurrences.length);
+    expect(within(strip).getAllByTestId("strip-document")).toHaveLength(new Set(cases.england.occurrences.map((item) => item.document_id)).size);
+    expect(within(strip).getAllByTestId("strip-document").filter((document) => document.hasAttribute("data-current"))).toHaveLength(1);
+    expect(ticks.filter((tick) => tick.hasAttribute("data-selected"))).toHaveLength(1);
+    expect(ticks.some((tick) => tick.hasAttribute("data-disputed"))).toBe(true);
+    const other = ticks.find((tick) => !tick.hasAttribute("data-selected"))!;
+    await userEvent.click(other);
+    expect(onSelect).toHaveBeenCalled();
+  });
+
+  it("sorts the same-text lines on their neighbouring words", async () => {
+    mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
+    renderGoverned(<ReferenceEvidenceStrip />, "wall-street", "aida:1008:0");
+    const table = await screen.findByRole("table", { name: "The same text, grouped by context" });
+    await userEvent.selectOptions(screen.getByRole("combobox", { name: "Sort lines by" }), "after");
+    for (const group of within(table).getAllByRole("rowgroup")) {
+      const ids = within(group).queryAllByTestId(/^reference-occurrence-/).map((row) => row.getAttribute("data-testid")!.replace("reference-occurrence-", ""));
+      const rights = ids.map((id) => (cases["wall-street"].occurrences.find((item) => item.id === id)!.context.right ?? "").trim().toLowerCase());
+      expect(rights).toEqual([...rights].sort((a, b) => a.localeCompare(b)));
+    }
+  });
+
   it("steps through the document's mentions and, on a highlight from View 1 or 4, opens the same text elsewhere, filtered", async () => {
     mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
     const onSelect = vi.fn();

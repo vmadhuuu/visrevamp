@@ -4,7 +4,6 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError } from "../services/api";
 import { referencePlanApi } from "../services/referencePlanApi";
 import { GovernanceScope } from "../governance/GovernanceContext";
-import { WorkflowGuide } from "../governance/WorkflowGuide";
 import { datasetHref, governedHref, isTableDatasetKey, topOpportunity } from "./startRoutes";
 import { referencePlanCaseOf } from "../governance/context";
 import type {
@@ -1466,13 +1465,12 @@ export function BoundaryEditorPage() {
           // Fractional columns with zero minimums: every view takes its share of the actual
           // window and lays its content out for that width; nothing assumes a large screen.
           "grid min-h-0 min-w-[1180px] grid-cols-[minmax(0,19fr)_minmax(0,33fr)_minmax(0,48fr)] gap-1.5 overflow-hidden p-1.5 text-slate-900",
-          planCase ? "grid-rows-[auto_minmax(0,1fr)]" : "grid-rows-[minmax(0,1fr)]",
+          "grid-rows-[minmax(0,1fr)]",
           canvasBackground,
         )}
       >
         {/* One governance provider (no DOM) spans Views 1-4, so they share the case, the draft, the grouping and highlights. */}
         <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence} onDraftChange={(has) => { governedDraftRef.current = has; }}>
-        {planCase && <WorkflowGuide />}
         <OpportunityOverview
           datasetStrip={(() => {
             const active = datasets.data?.find((item) => item.key === datasetKey);
