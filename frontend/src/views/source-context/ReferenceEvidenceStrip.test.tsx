@@ -7,55 +7,90 @@ import { ReferenceEvidenceStrip } from "./ReferenceEvidenceStrip";
 
 afterEach(() => vi.restoreAllMocks());
 
-describe("View 2 reference evidence (Wall Street)", () => {
-  it("shows the source sentence and which references disagree with the working annotation", async () => {
+const targetRows = () => screen.getAllByTestId("interpretation-target");
+
+describe("View 2: source context (Wall Street, England, Washington)", () => {
+  it("reads the mention in its sentence and groups the interpretations by proposed target, with provenance on demand", async () => {
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     renderGoverned(<ReferenceEvidenceStrip />, "wall-street", "aida:1008:0");
-    expect(await screen.findByTestId("reference-source-sentence")).toHaveTextContent("Twilight zone for Wall Street");
-    expect(screen.getByTestId("reference-label-aida")).toHaveTextContent("under review");
-    // The compact comparison, role first and name second: the annotation under review, AI suggestions, human references.
-    const comparison = screen.getByTestId("evidence-comparison");
+    const sentence = await screen.findByTestId("reference-source-sentence");
+    expect(sentence).toHaveTextContent("Twilight zone for Wall Street");
+    expect(within(sentence).getByText("Wall Street", { selector: "mark" })).toBeInTheDocument();
+    // Two targets, not four source rows: the one under review first, then the alternative.
+    const rows = targetRows();
+    expect(rows).toHaveLength(2);
+    expect(rows[0]).toHaveAttribute("data-current", "true");
     expect(screen.getByTestId("evidence-current")).toHaveTextContent("New York Stock Exchange");
     expect(screen.getByTestId("evidence-current")).toHaveAttribute("title", "New York Stock Exchange (Q13677)"); // the id on hover
-    expect(comparison).toHaveTextContent("Current annotation · AIDA");
-    const disagree = screen.getAllByTestId("evidence-disagree");
-    expect(disagree.map((item) => item.getAttribute("data-source"))).toEqual(["refined", "cleanconll"]);
-    for (const row of disagree) expect(row).toHaveTextContent(/Wall Street\s*differs/);
-    expect(disagree[0]).toHaveTextContent("AI suggestion · ReFinED");
-    expect(disagree[1]).toHaveTextContent("Human reference · CleanCoNLL");
-    expect(screen.getByTestId("evidence-agree")).toHaveAttribute("data-source", "prior_linker");
-    expect(screen.getByTestId("evidence-agree")).toHaveTextContent(/agrees/);
-    expect(screen.queryByTestId("evidence-no-reference")).toBeNull();
-    // Details stay closed until asked for.
+    expect(rows[0].getAttribute("data-sources")!.split(",").sort()).toEqual(["aida", "prior_linker"]);
+    expect(rows[1].getAttribute("data-sources")!.split(",").sort()).toEqual(["cleanconll", "refined"]);
+    expect(rows[1]).toHaveTextContent("Wall Street");
+    await waitFor(() => expect(rows[1]).toHaveTextContent("CleanCoNLL"));
+    expect(screen.getByText("Marks show who chose each entity, not which one is correct.")).toBeInTheDocument();
+    // Provenance opens on the card: role, name, model score as a score.
+    await userEvent.click(within(rows[1]).getByRole("button"));
+    const provenance = within(rows[1]).getByTestId("target-provenance");
+    expect(provenance).toHaveTextContent("Human reference: CleanCoNLL");
+    expect(provenance).toHaveTextContent(/AI suggestion: ReFinED · model score \d\.\d\d \(not a probability\)/);
+    // Advanced provenance stays closed until asked for.
     expect(screen.getByTestId("reference-sources-details")).not.toHaveAttribute("open");
     expect(screen.getByTestId("reference-across-contexts")).not.toHaveAttribute("open");
-    expect(screen.getByTestId("reference-label-aida")).toHaveTextContent("New York Stock Exchange (Q13677)");
     expect(screen.getByTestId("reference-label-cleanconll")).toHaveAttribute("data-disagrees", "true");
-    expect(screen.getByTestId("reference-label-prior_linker")).not.toHaveAttribute("data-disagrees");
     expect(screen.getByTestId("reference-label-refined")).toHaveTextContent(/ai suggestion/i);
   });
 
-  it("says plainly when there is no human reference, and names the AI annotation by role", async () => {
+  it("marks the population's other mentions in the text; hovering is read-only and clicking selects", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    const onSelect = vi.fn();
+    renderGoverned(<ReferenceEvidenceStrip />, "england", "aida:1054:0", onSelect);
+    await screen.findByTestId("document-reader");
+    // Joined windows: the other mentions of this document appear in the real text.
+    await userEvent.click(screen.getByTestId("reader-expand"));
+    const others = screen.getAllByTestId("reader-mention").filter((item) => !item.hasAttribute("data-selected"));
+    expect(others.length).toBeGreaterThan(0);
+    expect(screen.getByTestId("reader-legend")).toHaveTextContent("sources disagree");
+    await userEvent.click(others[0]);
+    expect(onSelect).toHaveBeenCalledWith(others[0].getAttribute("data-occurrence"));
+  });
+
+  it("names the AI annotation by role and says plainly when there is no human reference", async () => {
     mockPlannerApi("washington", stressPlans.washington.saved, stressPlans.washington.saved);
     renderGoverned(<ReferenceEvidenceStrip />, "washington", cases.washington.occurrences[0].id);
-    expect(await screen.findByTestId("evidence-no-reference")).toHaveTextContent("none in this dataset");
-    await waitFor(() => expect(screen.getByTestId("evidence-comparison")).toHaveTextContent("AI annotation · ReFinED"));
-    expect(screen.queryByTestId("evidence-disagree")).toBeNull();
+    expect(await screen.findByTestId("evidence-no-reference")).toHaveTextContent("No human reference in this dataset");
+    expect(targetRows()[0]).toHaveAttribute("data-current", "true");
     expect(screen.queryByTestId("annotator-panel")).toBeNull();
   });
 
-  it("lists the same text across the case, where CleanCoNLL gives two different targets", async () => {
+  it("lists the same text across the case as aligned lines, grouped by context, and selects from them", async () => {
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     const onSelect = vi.fn();
     renderGoverned(<ReferenceEvidenceStrip />, "wall-street", "aida:1008:0", onSelect);
     const table = await screen.findByRole("table", { name: "The same text, grouped by context" });
-    const rows = within(table).getAllByTestId(/^reference-occurrence-/) as HTMLTableRowElement[];
-    expect(rows).toHaveLength(10);
-    const cleanTargets = new Set(rows.map((row) => row.cells[2].textContent));
-    expect(cleanTargets).toEqual(new Set(["Wall Street", "New York Stock Exchange"]));
+    expect(within(table).getAllByTestId(/^reference-occurrence-/)).toHaveLength(10);
+    // CleanCoNLL gives two different targets for the same text: the group headers say where.
+    expect(screen.getAllByTestId(/^context-group-differs-cleanconll/).length).toBeGreaterThan(0);
     await waitFor(() => expect(screen.getByTestId("selected-plan-status")).toHaveAttribute("data-status", "retained"));
     await userEvent.click(within(screen.getByTestId("reference-occurrence-aida:1031:23")).getByRole("button"));
     expect(onSelect).toHaveBeenCalledWith("aida:1031:23");
+  });
+
+  it("offers a phrase tree for larger populations; a branch highlights its mentions (Views 2 and 4) and opens the first", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    const onSelect = vi.fn();
+    function Probe() {
+      const governance = useGovernance();
+      return <span data-testid="probe">{governance?.highlight ? governance.highlight.ids.length : 0}</span>;
+    }
+    renderGoverned(<><Probe /><ReferenceEvidenceStrip /></>, "england", "aida:1054:0", onSelect);
+    await screen.findByTestId("document-reader");
+    await userEvent.click(screen.getByTestId("contexts-tree"));
+    const nodes = screen.getAllByTestId("phrase-node");
+    expect(Number(nodes[0].getAttribute("data-count"))).toBe(cases.england.occurrences.length); // the root holds every mention
+    const branch = nodes.find((node, index) => index > 0 && Number(node.getAttribute("data-count")) > 1)!;
+    await userEvent.click(branch);
+    expect(screen.getByTestId("probe")).toHaveTextContent(branch.getAttribute("data-count")!);
+    expect(onSelect).toHaveBeenCalled();
+    expect(screen.getByTestId("elsewhere-filter")).toBeInTheDocument();
   });
 
   it("steps through the document's mentions and, on a highlight from View 1 or 4, opens the same text elsewhere, filtered", async () => {
@@ -66,7 +101,7 @@ describe("View 2 reference evidence (Wall Street)", () => {
       return <button type="button" onClick={() => governance?.setHighlight({ label: "a pattern", ids: ["aida:1054:3", "aida:1056:0"] })}>highlight</button>;
     }
     renderGoverned(<><Highlight /><ReferenceEvidenceStrip /></>, "england", "aida:1054:0", onSelect);
-    expect(await screen.findByTestId("document-position")).toHaveTextContent(/^mention 1 of \d+ here$/);
+    expect(await screen.findByTestId("document-position")).toHaveTextContent(/^1 of \d+ here$/);
     expect(screen.getByRole("button", { name: "Previous mention in this document" })).toBeDisabled();
     await userEvent.click(screen.getByRole("button", { name: "Next mention in this document" }));
     expect(onSelect).toHaveBeenCalledWith("aida:1054:3");

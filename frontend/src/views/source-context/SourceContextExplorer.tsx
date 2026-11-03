@@ -1,8 +1,8 @@
 import type { ComponentProps } from "react";
 import { useGovernance } from "../../governance/context";
-import { StepTag } from "../../components/StepTag";
 import { cx, panelSurface } from "../../styles/boundaryUi";
 import { FilterStepper } from "./FilterStepper";
+import { ui } from "../../governance/ui";
 import { ReferenceEvidenceStrip } from "./ReferenceEvidenceStrip";
 import { TableContextView } from "./TableContextView";
 
@@ -33,7 +33,7 @@ export function SourceContextExplorer({
   const loading = Boolean(governance && !governance.caseData);
   return (
     <section data-testid="source-diagnosis" data-source-kind={text ? "text" : "table"} data-selected-case-id={selectedCaseId ?? undefined} className={cx(panelSurface, "!rounded-md !shadow-none grid min-h-0 grid-cols-[minmax(0,1fr)]", governance && !text ? "grid-rows-[auto_minmax(0,11fr)_minmax(0,9fr)]" : "grid-rows-[auto_minmax(0,1fr)]")}>
-      <header className="flex min-w-0 items-center justify-between gap-2 border-b border-slate-200 px-3 py-1.5"><h2 className="m-0 shrink-0 text-[13px] font-semibold"><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">2</span>{text ? "Document Context" : "Table Context"}<StepTag>Inspect</StepTag></h2>
+      <header className={cx(ui.viewHeader, "min-w-0", !text && "border-b border-slate-200 pb-2")}><h2 className={cx(ui.viewTitle, "shrink-0")}><span className={ui.viewNumber}>2</span>{text ? "Document Context" : "Table Context"}</h2>
         {filter && <FilterStepper label={filter.label} count={filter.count} position={filter.position} onStep={onStepFilter} onClear={onClearFilter} />}
       </header>
       {governance && <ReferenceEvidenceStrip />}

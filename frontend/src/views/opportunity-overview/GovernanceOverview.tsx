@@ -1,6 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState } from "react";
 import { governedHref, opportunityPriority as priority } from "../../app/startRoutes";
+import { Summary } from "../../components/Disclosure";
 import { useGovernance } from "../../governance/context";
 import { groupingByKey, problemPatterns } from "../../governance/model";
 import { ui } from "../../governance/ui";
@@ -110,8 +111,8 @@ export function GovernanceOverview() {
                 <span data-testid="issue-summary" className={cx("mt-0.5 block", ui.meta)}>{issueSummary(item)}</span>
               </button>
               {selected && caseData && grouping && (
-                <details data-testid="opportunity-details" className={cx("px-2.5 pb-2", ui.meta)}>
-                  <summary className={ui.disclosure}>Details{patterns.length ? ` · ${patterns.length} recurring ${patterns.length === 1 ? "disagreement" : "disagreements"}` : ""}</summary>
+                <details data-testid="opportunity-details" className={cx("group px-2.5 pb-2", ui.meta)}>
+                  <Summary>Details{patterns.length ? ` · ${patterns.length} recurring ${patterns.length === 1 ? "disagreement" : "disagreements"}` : ""}</Summary>
                   <p className="m-0 leading-snug text-slate-600">{caseData.description}</p>
                   <p className="m-0 mt-1">{item.document_count} documents · grouped by {grouping.label.toLowerCase()}</p>
                   {governance.highlight && <p data-testid="pattern-highlight" className="m-0 mt-1 text-[#155d8d]">Showing: {governance.highlight.label} <button type="button" className="underline" onClick={() => governance.setHighlight(null)}>clear</button></p>}

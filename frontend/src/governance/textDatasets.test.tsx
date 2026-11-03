@@ -82,7 +82,9 @@ describe("datasets with an AI working annotation", () => {
       expect(screen.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
       // The AI annotation is named by role, then by the manifest's name for it.
       const working = dataset.annotation_versions.find((v) => v.source === planCase.working_reference)!;
-      await waitFor(() => expect(screen.getByTestId("evidence-comparison")).toHaveTextContent(`AI annotation · ${working.label}`));
+      const current = screen.getAllByTestId("interpretation-target").find((row) => row.hasAttribute("data-current"))!;
+      expect(current.getAttribute("data-sources")!.split(",")).toContain(planCase.working_reference);
+      await waitFor(() => expect(current).toHaveTextContent(working.label));
       if (!dataset.annotator_panel) {
         expect(screen.queryByTestId("annotator-panel")).toBeNull();
         return;
@@ -92,9 +94,8 @@ describe("datasets with an AI working annotation", () => {
       expect(panel).toHaveAttribute("data-disagreement", votes.disagreement);
       expect(within(panel).getByTestId("annotator-detection")).toHaveTextContent(`${votes.marked_by} of ${votes.size} marked it`);
       const entities = new Set(votes.votes.map((vote) => labelKey(vote.label)));
-      expect(within(panel).getAllByTestId("annotator-vote")).toHaveLength(entities.size);
-      within(panel).getAllByTestId("annotator-vote").forEach((vote) => expect(vote.textContent).toMatch(new RegExp(`^\\d of ${votes.size}: `)));
-      expect(panel).toHaveTextContent("does not say which annotator chose what");
+      expect(screen.getAllByTestId("annotator-vote")).toHaveLength(entities.size);
+      screen.getAllByTestId("annotator-vote").forEach((vote) => expect(vote.textContent).toMatch(new RegExp(`^\\d of ${votes.size} annotators`)));
     });
 
     it("lets a policy follow the evidence there is, without a second reference", async () => {

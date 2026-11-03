@@ -26,6 +26,7 @@ import {
   type GroupScope,
   type ScopeChoice,
 } from "../../governance/decisionForm";
+import { Summary } from "../../components/Disclosure";
 import { useGovernance } from "../../governance/context";
 import { candidateLabels, currentLabel, groupingByKey, groupOf, sourceRoles } from "../../governance/model";
 import { OUTCOME, OUTCOME_ORDER } from "../../governance/outcomeStatus";
@@ -310,8 +311,8 @@ export function AuthorityDecisionPanel() {
   return <div data-testid="authority-decision-panel" className="pb-1">
     {occurrence ? <DecisionForm key={occurrence.id} caseData={caseData} occurrence={occurrence} /> : <p className="text-[12px] text-slate-500">Select a mention.</p>}
     {notice && <p role="status" data-testid="governance-notice" className="m-0 mt-2 rounded bg-slate-100 px-2 py-1 text-[11.5px] text-slate-700">{notice} <button type="button" className={link} onClick={clearNotice}>dismiss</button></p>}
-    <details data-testid="saved-decisions" open={savedOpen} onToggle={(event) => setSavedOpen((event.target as HTMLDetailsElement).open)} aria-label="Saved decisions" className="mt-3 border-t border-slate-200">
-      <summary className={ui.disclosure}>Saved decisions <span className="font-normal text-slate-500">({active} active)</span></summary>
+    <details data-testid="saved-decisions" open={savedOpen} onToggle={(event) => setSavedOpen((event.target as HTMLDetailsElement).open)} aria-label="Saved decisions" className="group mt-3 border-t border-slate-200">
+      <Summary>Saved decisions <span className="font-normal text-slate-500">({active} active)</span></Summary>
       {savedPlan && <p className="m-0 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500">With them: <Counts plan={savedPlan} testId="saved-counts" /></p>}
       {decisions.length === 0 && <p className="m-0 mt-0.5 text-[11.5px] text-slate-500">None yet.</p>}
       <ul className="m-0 mt-1 list-none space-y-1 p-0">

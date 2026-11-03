@@ -1,23 +1,32 @@
 /**
- * One visual language for Views 1-3 of a text dataset (the review queue, the document reader and
- * the decision workbench), built on the type scale in styles/boundaryUi.ts: three text sizes, one
- * accent, one soft surface, disclosure rows that look the same everywhere.
+ * One visual language for Views 1-3 (review queue, source context, decision): a strong type
+ * hierarchy with readable sizes (source text 15.5px, body 14px, secondary 12.5px), neutral surfaces,
+ * few borders, one accent for selection and interaction, and semantic colour only where it means
+ * something (amber = sources disagree; target hues shared with View 4).
  */
 export const ui = {
-  viewHeader: "flex items-center justify-between gap-2 border-b border-slate-200 px-3 py-2",
-  viewTitle: "m-0 text-[13px] font-semibold text-slate-900",
-  viewNumber: "mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white",
-  /** Reading text: documents, values. */
-  body: "text-[12.5px] leading-relaxed text-slate-700",
+  viewHeader: "flex items-center justify-between gap-2 px-4 pb-2 pt-3",
+  viewTitle: "m-0 flex items-center text-[14px] font-semibold text-slate-900",
+  viewNumber: "mr-2 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[11px] font-semibold text-white",
+  /** Source text for close reading. */
+  reading: "text-[15.5px] leading-[1.75] text-slate-800",
+  /** Body and controls. */
+  body: "text-[14px] leading-relaxed text-slate-700",
   /** Secondary facts: counts, ids, provenance. */
-  meta: "text-[11.5px] leading-snug text-slate-500",
+  meta: "text-[12.5px] leading-snug text-slate-500",
   /** A field or row label. */
-  label: "text-[11.5px] font-semibold text-slate-700",
-  link: "font-semibold text-[#155d8d] underline underline-offset-2",
+  label: "text-[13px] font-semibold text-slate-700",
+  link: "font-semibold text-[#155d8d] underline-offset-2 hover:underline",
   /** The summary row of a <details> (progressive disclosure). */
-  disclosure: "cursor-pointer select-none py-1.5 text-[12px] font-semibold text-[#155d8d]",
-  /** A soft box for a compact comparison or note. */
-  soft: "rounded-md bg-slate-50 px-3 py-2",
+  disclosure: "flex cursor-pointer select-none list-none items-center gap-1.5 py-2 text-[13px] font-semibold text-slate-700 hover:text-[#155d8d] [&::-webkit-details-marker]:hidden",
+  /** A soft surface for a grouped block. */
+  soft: "rounded-lg bg-slate-50 px-3 py-2.5",
   /** A value that differs from the label under review. */
-  differs: "font-semibold text-[#6b5004]",
+  differs: "font-semibold text-[#7a4a00]",
+  /** Keyboard focus ring for custom interactive elements. */
+  focus: "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6]",
+  /** Amber: some source disagrees with the annotation under review. */
+  disagree: "#c27803",
+  /** The selection accent. */
+  accent: "#1f5fb0",
 } as const;

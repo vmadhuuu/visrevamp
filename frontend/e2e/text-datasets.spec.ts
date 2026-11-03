@@ -40,7 +40,8 @@ test("Single-reference dataset: choose it, see only its opportunities, correct a
   await expect(page.getByTestId("source-diagnosis")).toHaveAttribute("data-source-kind", "text");
   await expect(page.getByTestId("document-reader")).toBeVisible();
   await expect(page.getByTestId("evidence-current")).toBeVisible();
-  const disagree = page.getByTestId("evidence-disagree");
+  // One alternative target, proposed by the one human reference.
+  const disagree = page.locator("[data-testid='interpretation-target']:not([data-current])");
   await expect(disagree).toHaveCount(1);
   const referenceSays = (await disagree.locator("strong").textContent())!;
   await expect(page.getByTestId("annotator-panel")).toHaveCount(0);
@@ -89,10 +90,10 @@ test("Annotator-panel dataset: counts per label, the split named, and no policy 
   // View 2: the selected mention's panel, as counts per label and span.
   const evidence = page.getByTestId("annotator-panel");
   await expect(evidence).toBeVisible();
-  await expect(evidence).toContainText("Counts only");
-  const votes = evidence.getByTestId("annotator-vote");
+  await expect(evidence.getByTestId("annotator-detection")).toContainText(`of ${paneled!.annotator_panel!.size} marked it`);
+  const votes = page.getByTestId("annotator-vote");
   expect(await votes.count()).toBeGreaterThan(0);
-  for (const text of await votes.allTextContents()) expect(text).toMatch(new RegExp(`^\\d of ${paneled!.annotator_panel!.size}: `));
+  for (const text of await votes.allTextContents()) expect(text).toMatch(new RegExp(`^\\d of ${paneled!.annotator_panel!.size} annotators`));
   // A split never opens on a policy decision by itself; correcting stays the default.
   await expect(page.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
 });

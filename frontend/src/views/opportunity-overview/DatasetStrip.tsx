@@ -1,3 +1,4 @@
+import { Summary } from "../../components/Disclosure";
 import { ui } from "../../governance/ui";
 import { cx } from "../../styles/boundaryUi";
 
@@ -44,8 +45,8 @@ export function DatasetStrip({ dataset }: { dataset: DatasetIdentity }) {
         <dd data-testid="dataset-strip-compared" className="m-0 text-slate-700">{compared.length ? compared.join(" · ") : "nothing else; corrections come from the AI's own candidates"}</dd>
       </dl>
       {dataset.subset && <p data-testid="dataset-strip-subset" className="m-0 mt-1.5 rounded bg-amber-50/70 px-2 py-1 text-[11.5px] leading-snug text-[#6b4204]">{dataset.subset}</p>}
-      {(dataset.sources?.length || dataset.note) && <details data-testid="dataset-strip-about" className={ui.meta}>
-        <summary className={cx(ui.disclosure, "pb-0")}>About this dataset</summary>
+      {(dataset.sources?.length || dataset.note) && <details data-testid="dataset-strip-about" className={cx("group", ui.meta)}>
+        <Summary className="pb-0">About this dataset</Summary>
         <p className="m-0 mt-1">{dataset.scope}{dataset.note ? `. ${dataset.note}` : ""}</p>
         {dataset.sources && <ul className="m-0 mt-1 list-none space-y-0.5 p-0">
           {dataset.sources.map((source) => <li key={`${source.role}:${source.name}`}><span className="font-semibold text-slate-700">{source.role}: {source.name}</span>{source.description ? ` — ${source.description}` : ""}</li>)}

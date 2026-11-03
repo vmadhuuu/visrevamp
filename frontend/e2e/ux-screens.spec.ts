@@ -7,6 +7,9 @@ import { expect, test, type Page } from "@playwright/test";
  */
 const out = process.env.UX_SHOTS;
 test.skip(!out, "set UX_SHOTS to capture screenshots");
+// UX_VIEWPORT=1920x1080 captures the same scenarios at another size (default 1440x900).
+const [width, height] = (process.env.UX_VIEWPORT ?? "1440x900").split("x").map(Number);
+test.use({ viewport: { width, height } });
 
 async function views(page: Page, name: string) {
   await page.waitForTimeout(1500);
@@ -107,7 +110,7 @@ test("scenario: Reddit entity disagreement", async ({ page }) => {
 test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
   await page.goto("/?dataset=msnbc");
   const panel = page.getByTestId("authority-decision-panel");
-  const referenceSays = (await page.getByTestId("evidence-disagree").first().locator("strong").textContent())!;
+  const referenceSays = (await page.locator("[data-testid='interpretation-target']:not([data-current])").first().locator("strong").textContent())!;
   await panel.getByRole("button", { name: "Replace entity" }).click();
   const target = panel.getByRole("combobox", { name: "Replace with" });
   await target.selectOption((await target.locator("option").filter({ hasText: referenceSays }).first().getAttribute("value"))!);
@@ -115,4 +118,23 @@ test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
   await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();
   await views(page, "msnbc-previewed");
+});
+
+test("scenario: phrase tree on a large population", async ({ page }) => {
+  await page.goto("/?dataset=reddit-el");
+  await expect(page.getByTestId("document-reader")).toBeVisible();
+  const elsewhere = page.getByTestId("reference-across-contexts");
+  await elsewhere.locator("summary").click();
+  await elsewhere.getByTestId("contexts-tree").click();
+  await expect(elsewhere.getByTestId("phrase-tree")).toBeVisible();
+  const scrollTo = () => page.getByTestId("reference-evidence").evaluate((element) => {
+    const target = element.querySelector("[data-testid='reference-across-contexts']") as HTMLElement;
+    element.scrollTop = target.offsetTop - element.offsetTop - 8;
+  });
+  await scrollTo();
+  await page.waitForTimeout(600);
+  await page.getByTestId("source-diagnosis").screenshot({ path: `${out}/phrase-tree.png` });
+  await elsewhere.getByTestId("contexts-lines").click();
+  await scrollTo();
+  await page.getByTestId("source-diagnosis").screenshot({ path: `${out}/context-lines.png` });
 });
