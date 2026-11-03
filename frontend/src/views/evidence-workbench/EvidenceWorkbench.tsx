@@ -35,7 +35,7 @@ export function EvidenceWorkbench(props: ComponentProps<typeof EntityDiagnosisVi
       {mode === "correction" ? (
         <div className="grid min-h-0 grid-rows-[auto_minmax(0,1fr)] border-t border-slate-200">
           <p className="m-0 flex items-center justify-between gap-2 px-3 py-1.5 text-[11.5px] text-slate-600">
-            <span>Entity correction with graph propagation · a separate ledger from saved decisions</span>
+            <span>Advanced correction: spreads to similar mentions. Kept separate from saved decisions.</span>
             <button type="button" data-testid="close-entity-correction" className="shrink-0 font-semibold text-[#155d8d] underline underline-offset-2" onClick={() => setMode("decision")}>Back to decision</button>
           </p>
           <EntityDiagnosisView key={props.item?.annotation_id} {...props} headerless />
@@ -44,8 +44,8 @@ export function EvidenceWorkbench(props: ComponentProps<typeof EntityDiagnosisVi
         <div className={cx("min-h-0 overflow-auto px-3 pb-3", scrollThin)}>
           <AuthorityDecisionPanel />
           <p className="m-0 mt-3 border-t border-slate-200 pt-2 text-[11.5px] text-slate-500">
-            Need graph propagation to similar annotations?{" "}
-            <button type="button" data-testid="open-entity-correction" className="font-semibold text-[#155d8d] underline underline-offset-2" onClick={() => setMode("correction")}>Entity correction (machine boundary)</button>
+            Advanced:{" "}
+            <button type="button" data-testid="open-entity-correction" className="font-semibold text-[#155d8d] underline underline-offset-2" onClick={() => setMode("correction")}>correct this entity and spread it to similar mentions</button>
           </p>
         </div>
       )}

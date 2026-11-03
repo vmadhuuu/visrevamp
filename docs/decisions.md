@@ -2825,3 +2825,21 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      - **Not established.** The AI working annotation is entity disambiguation on human-proposed
        spans; ReFinED's own mention detection is not evaluated. No claim is made that any decision
        improves annotations: nothing is applied, and no independent evaluation was run.
+
+228. **Views 1-3 for a first-time reviewer.** Behaviour that changed:
+     - **Plain roles first.** Sources are named by role first and their dataset name second: AI
+       annotation, Current annotation, Human reference, AI suggestion. Entities show by name, with
+       KB ids on hover.
+     - **The subset is stated.** View 1 is a "Review queue" and says that a text dataset's queue
+       is a precomputed selection, not the whole corpus.
+     - **Mention vs entity.** View 2 answers "Is this a mention?" separately from "Which entity?".
+       It also states that marking nothing (not a mention) differs from NIL, and that this review
+       cannot remove a mention.
+     - **Evidence-aware policy choices.** Choose policy / authority offers "Follow a source" only
+       when a source other than the annotation under review exists. NIL policy links only from
+       such sources, so no control ever requires a second human reference.
+     - **Draft → Preview → Save** is shown as a three-step line with one status sentence.
+     - **Saved decisions** (history, undo, retract) are collapsed until opened or until a decision
+       is saved.
+     - **Plain outcome in View 2.** View 2 states a plan's effect on the selected mention in words;
+       the planner's own reason is shown on hover.

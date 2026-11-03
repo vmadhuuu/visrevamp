@@ -5,11 +5,13 @@
  */
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { render, screen, waitFor, within } from "@testing-library/react";
+import type { ReactNode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { referencePlanApi } from "../services/referencePlanApi";
 import type { PlanCase, PlanDataset, RepairPlan } from "../types";
 import { ReferenceEvidenceStrip } from "../views/source-context/ReferenceEvidenceStrip";
-import { DecisionMenu } from "../views/evidence-workbench/AuthorityDecisionPanel";
+import userEvent from "@testing-library/user-event";
+import { AuthorityDecisionPanel, DecisionMenu } from "../views/evidence-workbench/AuthorityDecisionPanel";
 import { defaultAction, labelKey } from "./decisionForm";
 import { GovernanceProvider } from "./GovernanceContext";
 import { currentLabel, evidenceRows, sourceRoles } from "./model";
@@ -30,7 +32,7 @@ function savedPlan(planCase: PlanCase): RepairPlan {
     outcomes, reach: {}, warnings: [], fingerprint: "test", committed: false } as unknown as RepairPlan;
 }
 
-function renderCase(planCase: PlanCase, occurrenceId: string) {
+function renderCase(planCase: PlanCase, occurrenceId: string, extra: ReactNode = null) {
   vi.spyOn(referencePlanApi, "case").mockResolvedValue(planCase);
   vi.spyOn(referencePlanApi, "decisions").mockResolvedValue([]);
   vi.spyOn(referencePlanApi, "preview").mockResolvedValue(savedPlan(planCase));
@@ -39,7 +41,7 @@ function renderCase(planCase: PlanCase, occurrenceId: string) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const selected = { annotation_id: `reference-plan:${occurrenceId}`, dataset_metadata: { occurrence_id: occurrenceId } };
   return render(<QueryClientProvider client={client}>
-    <GovernanceProvider caseId={planCase.id} selectedCase={selected as never} onSelectOccurrence={vi.fn()}><DecisionMenu /><ReferenceEvidenceStrip /></GovernanceProvider>
+    <GovernanceProvider caseId={planCase.id} selectedCase={selected as never} onSelectOccurrence={vi.fn()}><DecisionMenu /><ReferenceEvidenceStrip />{extra}</GovernanceProvider>
   </QueryClientProvider>);
 }
 
@@ -93,6 +95,25 @@ describe("datasets with an AI working annotation", () => {
       expect(within(panel).getAllByTestId("annotator-vote")).toHaveLength(entities.size);
       within(panel).getAllByTestId("annotator-vote").forEach((vote) => expect(vote.textContent).toMatch(new RegExp(`^\\d of ${votes.size}: `)));
       expect(panel).toHaveTextContent("does not say which annotator chose what");
+    });
+
+    it("lets a policy follow the evidence there is, without a second reference", async () => {
+      const references = dataset.annotation_versions.filter((v) => v.kind === "reference");
+      const planCase = cases[0];
+      renderCase(planCase, planCase.occurrences[0].id, <AuthorityDecisionPanel />);
+      const user = userEvent.setup();
+      await user.click(await screen.findByTestId("decision-action-policy"));
+      const kinds = within(screen.getByRole("group", { name: "Decision kind" })).getAllByRole("button").map((button) => button.textContent);
+      expect(kinds).toEqual(["Follow a source", "NIL policy", "Rule out an entity"]);
+      // The source to follow defaults to the first source other than the one under review.
+      const select = screen.getByRole("combobox", { name: "Source to follow" }) as HTMLSelectElement;
+      expect(select.value).toBe(references[0].source);
+      await waitFor(() => expect([...select.options].find((o) => o.value === references[0].source)!.textContent).toBe(`Human reference: ${references[0].label}`));
+      await user.type(screen.getByLabelText("Rationale"), "the reference is the authority here");
+      await user.click(screen.getByTestId("preview-reference-decision"));
+      await waitFor(() => expect(referencePlanApi.preview).toHaveBeenLastCalledWith(planCase.id, { draft_decisions: [expect.objectContaining({ kind: "select_reference", reference: references[0].source })] }));
+      expect(screen.getByTestId("decision-stage")).toHaveTextContent("Previewed · not saved");
+      expect(screen.getByTestId("saved-decisions")).not.toHaveAttribute("open"); // history stays out of the way
     });
 
     it("tells mention-detection disagreement apart from NIL, and says when a mention has no reference label", async () => {

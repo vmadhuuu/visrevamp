@@ -21,7 +21,7 @@ export type DecisionAction = "correct" | "policy" | "exception" | "scope" | "def
 
 export const ACTIONS: Array<{ id: DecisionAction; label: string; help: string }> = [
   { id: "correct", label: "Confirm / Correct", help: "Keep the current annotation, replace it with another entity, or mark it NIL. For this mention only." },
-  { id: "policy", label: "Choose policy / authority", help: "Decide which source, NIL rule or forbidden entity governs this text." },
+  { id: "policy", label: "Choose policy / authority", help: "Set a rule for this text: follow one source, decide what happens to mentions with no entity (NIL), or rule out an entity." },
   { id: "exception", label: "Add exception", help: "Make this mention an exception to a broader saved decision." },
   { id: "scope", label: "Authorize scope", help: "Choose how far a decision applies: this mention, a document, a context group, or every mention." },
   { id: "defer", label: "Defer", help: "Decide later. Nothing changes and the mention stays unresolved." },
@@ -37,13 +37,20 @@ export const KIND_CHOICE: Record<KindId, string> = {
   confirm_current: "Keep current",
   explicit_label: "Replace entity",
   nil: "Mark NIL",
-  select_reference: "Adopt a source",
+  select_reference: "Follow a source",
   nil_policy: "NIL policy",
-  forbid_label: "Forbid an entity",
+  forbid_label: "Rule out an entity",
   defer: "Defer",
 };
 
-/** Choices offered under each action. */
+/** One line under a policy choice, saying what it does. */
+export const KIND_HELP: Partial<Record<KindId, string>> = {
+  select_reference: "Use one source's labels for this text.",
+  nil_policy: "Decide what happens to mentions that have no entity (NIL) now.",
+  forbid_label: "This entity may not be assigned here, whatever a source says.",
+};
+
+/** Choices offered under each action (before checking what the evidence supports; see actionKinds). */
 export const ACTION_KINDS: Record<DecisionAction, KindId[]> = {
   correct: ["confirm_current", "explicit_label", "nil"],
   policy: ["select_reference", "nil_policy", "forbid_label"],
@@ -83,10 +90,22 @@ export function withKind(form: DecisionForm, id: KindId): DecisionForm {
   return { ...form, kind: id, labelKey: kindIdOf(form) === "nil" ? "" : form.labelKey };
 }
 
+/** Sources other than the one under review: what a policy can follow or link from. */
+export const otherSources = (caseData: PlanCase) => sourceNames(caseData).filter((name) => name !== caseData.working_reference);
+
+/**
+ * The choices an action offers for this case's evidence. Following a source needs a source other
+ * than the one under review; nothing ever requires a second human reference.
+ */
+export function actionKinds(action: DecisionAction, caseData?: PlanCase): KindId[] {
+  if (!caseData || otherSources(caseData).length) return ACTION_KINDS[action];
+  return ACTION_KINDS[action].filter((kind) => kind !== "select_reference");
+}
+
 export const emptyForm = (caseData?: PlanCase): DecisionForm => ({
   kind: "select_reference",
-  reference: (caseData ? sourceNames(caseData) : []).find((name) => name !== caseData?.working_reference) ?? "",
-  nilPolicy: "link_from_sources",
+  reference: caseData ? otherSources(caseData)[0] ?? "" : "",
+  nilPolicy: caseData && !otherSources(caseData).length ? "keep_nil" : "link_from_sources",
   sources: [],
   labelKey: "",
   missingDescription: "",
@@ -244,8 +263,7 @@ export function defaultAction(caseData: PlanCase, occurrence: PlanOccurrence): D
  * action's usual one. Narrow actions (correct, exception, defer) apply to this mention only; a wider
  * scope is set under "Authorize scope".
  */
-export function applyAction(form: DecisionForm, action: DecisionAction, group: GroupScope | null): DecisionForm {
-  const kinds = ACTION_KINDS[action];
+export function applyAction(form: DecisionForm, action: DecisionAction, group: GroupScope | null, kinds: KindId[] = ACTION_KINDS[action]): DecisionForm {
   const next = kinds.includes(kindIdOf(form)) ? form
     : withKind({ ...form, labelKey: action === "correct" || form.labelKey === MISSING ? "" : form.labelKey }, action === "correct" ? "explicit_label" : kinds[0]);
   if (action === "correct" || action === "exception" || action === "defer") return { ...next, scope: "annotation", exceptions: [] };

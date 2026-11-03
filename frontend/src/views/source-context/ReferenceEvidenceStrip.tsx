@@ -61,6 +61,15 @@ function PanelEvidence({ panel }: { panel: AnnotatorPanel }) {
   );
 }
 
+/** What a plan does to the selected mention, in words (the planner's own reason is on hover). */
+const EFFECT: Record<PlanOutcome["status"], (outcome: PlanOutcome) => string> = {
+  changed: (outcome) => `would change this mention to ${entityName(outcome.proposed)}.`,
+  retained: () => "keep this annotation.",
+  blocked: () => "would change it, but another decision stops that here.",
+  conflicting: () => "conflict here, so nothing is chosen.",
+  unresolved: () => "leave this mention unresolved.",
+};
+
 /** A short excerpt around a mention, for the list of related mentions. */
 function Excerpt({ left, surface, right }: { left?: string; surface: string; right?: string }) {
   return <span className="text-slate-600">…{(left ?? "").slice(-26)}<strong className="font-semibold text-slate-900">{surface}</strong>{(right ?? "").slice(0, 26)}…</span>;
@@ -132,7 +141,8 @@ export function ReferenceEvidenceStrip() {
               className="grid h-6 w-6 place-items-center rounded border border-slate-200 text-slate-600 hover:border-slate-400 disabled:opacity-35"><ChevronRight size={14} /></button>
           </span>}
         </div>
-        {selectedOutcome && selectedOutcome.decided_by.length > 0 && <p className="m-0 mt-1 text-[11.5px] text-slate-500">{governance.previewing ? "Draft" : "Saved plan"}: {selectedOutcome.reason}</p>}
+        {selectedOutcome && selectedOutcome.decided_by.length > 0 && <p data-testid="decision-effect" title={selectedOutcome.reason} className={cx("m-0 mt-1", ui.meta)}>
+          {governance.previewing ? "The draft (not saved)" : "Saved decisions"} {EFFECT[selectedOutcome.status](selectedOutcome)}</p>}
       </article>
 
       <section data-testid="evidence-comparison" aria-label="What the sources say about this mention" className={cx(ui.soft, "mt-3 text-[12.5px] leading-relaxed")}>

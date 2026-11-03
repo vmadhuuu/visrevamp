@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
-  ACTION_KINDS,
+  actionKinds,
   ACTIONS,
   applyAction,
   buildDraft,
@@ -9,12 +9,14 @@ import {
   describeDecision,
   emptyForm,
   KIND_CHOICE,
+  KIND_HELP,
   kindIdOf,
   labelKey,
   labelOptions,
   labelText,
   MISSING,
   NIL_KEY,
+  otherSources,
   scopeOf,
   scopeText,
   sourceNames,
@@ -27,6 +29,8 @@ import {
 import { useGovernance } from "../../governance/context";
 import { candidateLabels, currentLabel, groupingByKey, groupOf, sourceRoles } from "../../governance/model";
 import { OUTCOME, OUTCOME_ORDER } from "../../governance/outcomeStatus";
+import { ui } from "../../governance/ui";
+import { roleName, useSourceNames } from "../../governance/vocabulary";
 import { referencePlanApi } from "../../services/referencePlanApi";
 import type { PlanCase, PlanOccurrence, ReferenceDecision, RepairPlan } from "../../types";
 import { cx } from "../../styles/boundaryUi";
@@ -35,7 +39,20 @@ const field = "mt-0.5 w-full rounded border border-slate-300 px-2 py-1 text-[12p
 const fieldLabel = "mt-2 block text-[11.5px] font-semibold text-slate-700";
 const choice = (active: boolean) => cx("rounded border px-2 py-1 text-[12px] font-semibold", active ? "border-[#1f5fb0] bg-[#e8f1fa] text-[#123f73]" : "border-slate-300 bg-white text-slate-700 hover:border-slate-500");
 const link = "font-semibold text-[#155d8d] underline underline-offset-2";
+const quiet = "px-0.5 text-[11px] text-[#155d8d] underline underline-offset-2 disabled:text-slate-300 disabled:no-underline";
 const PREVIEW_ROWS = 8;
+
+/** Draft → Preview → Save: where the reviewer is, and what to do next. Saving never applies a change. */
+const STEPS = ["Draft", "Preview", "Save decision"] as const;
+type Stage = "incomplete" | "ready" | "previewing" | "error" | "previewed";
+const STEP_OF: Record<Stage, number> = { incomplete: 0, ready: 1, previewing: 1, error: 1, previewed: 2 };
+const STAGE_TEXT: Record<Stage, string> = {
+  incomplete: "Draft · incomplete: fill in what is missing above.",
+  ready: "Draft · not previewed: preview it to see what would change.",
+  previewing: "Previewing…",
+  error: "Preview failed: see the message above, then preview again.",
+  previewed: "Previewed · not saved: check what would change, then save the decision.",
+};
 
 function Counts({ plan, testId }: { plan?: RepairPlan; testId: string }) {
   if (!plan) return null;
@@ -80,10 +97,12 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
     const value = groupOf(grouping, occurrence);
     return { feature: grouping.feature, value: value.value, label: `${grouping.label}: ${value.label}`, grouping: grouping.key };
   }, [grouping, occurrence]);
-  const fresh = () => applyAction(emptyForm(caseData), action, group);
+  const kinds = actionKinds(action, caseData);
+  const fresh = () => applyAction(emptyForm(caseData), action, group, kinds);
   const [form, setForm] = useState<DecisionForm>(fresh);
   const [formAction, setFormAction] = useState(action);
-  if (formAction !== action) { setFormAction(action); setForm((current) => applyAction(current, action, group)); }
+  if (formAction !== action) { setFormAction(action); setForm((current) => applyAction(current, action, group, kinds)); }
+  const names = useSourceNames();
   const [attempted, setAttempted] = useState(false);
   const [allRows, setAllRows] = useState(false);
   const update = (patch: Partial<DecisionForm>) => setForm((current) => ({ ...current, ...patch }));
@@ -91,10 +110,11 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
     const own = new Set(labelOptions(caseData, occurrence).map((option) => option.key));
     // AI candidates beyond the sources' own labels: the targets an ordinary correction can pick.
     return candidateLabels(occurrence).filter((candidate) => !own.has(labelKey(candidate.label)))
-      .map((candidate) => ({ key: labelKey(candidate.label), label: candidate.label, sources: [`${candidate.source} candidate ${candidate.score.toFixed(2)}`] }));
+      .map((candidate) => ({ key: labelKey(candidate.label), label: candidate.label, sources: [] as string[], candidate: true }));
   }, [caseData, occurrence]);
   const options = useMemo(() => [...labelOptions(caseData, occurrence), ...candidates], [caseData, occurrence, candidates]);
   const sources = useMemo(() => sourceNames(caseData), [caseData]);
+  const linkable = useMemo(() => otherSources(caseData), [caseData]);
   const roles = useMemo(() => new Map(sourceRoles(caseData).map((role) => [role.name, role])), [caseData]);
   const { draft: candidate, errors } = useMemo(() => buildDraft(form, caseData, occurrence, "reviewer", group, candidates), [form, caseData, occurrence, group, candidates]);
   const { draft, setDraft, setFormDirty, delta, previewPending, previewError, plan, save } = governance;
@@ -134,7 +154,7 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
   const working = labelText(currentLabel(caseData, occurrence));
   const conflicts = (plan?.outcomes ?? []).filter((outcome) => outcome.status === "conflicting");
   const showErrors = attempted || dirty;
-  const stage = !previewed ? (candidate ? "ready" : "incomplete") : previewPending ? "previewing" : previewError ? "error" : "previewed";
+  const stage: Stage = !previewed ? (candidate ? "ready" : "incomplete") : previewPending ? "previewing" : previewError ? "error" : "previewed";
   const scopeInputs = <>
     {form.scope === "context" && <label className={fieldLabel}>Text that must appear around the mention
       <input aria-label="Context text" className={field} value={form.contextText} onChange={(event) => update({ contextText: event.target.value })} /></label>}
@@ -150,42 +170,45 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
         : <span className="text-slate-500">No broader saved decision reaches this mention yet; an exception matters once one does.</span>}
     </div>}
 
-    {ACTION_KINDS[action].length > 1 && <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Decision kind">
-      {ACTION_KINDS[action].map((id) => <button key={id} type="button" aria-pressed={kindId === id} className={choice(kindId === id)}
+    {kinds.length > 1 && <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Decision kind">
+      {kinds.map((id) => <button key={id} type="button" aria-pressed={kindId === id} className={choice(kindId === id)}
         onClick={() => setForm((current) => withKind(current, id))}>{KIND_CHOICE[id]}</button>)}
     </div>}
+    {action !== "correct" && action !== "exception" && KIND_HELP[kindId] && <p data-testid="kind-help" className={cx("m-0 mt-1.5", ui.meta)}>{KIND_HELP[kindId]}</p>}
 
     {kindId === "confirm_current" && <p className="m-0 mt-1.5 leading-snug text-slate-600">The current annotation, <strong className="text-slate-800">{working}</strong>, is right here{action === "correct" ? "." : ", even where a broader decision says otherwise."}</p>}
-    {kindId === "nil" && <p className="m-0 mt-1.5 leading-snug text-slate-600">This mention refers to no entity in the knowledge base.</p>}
+    {kindId === "nil" && <p data-testid="nil-meaning" className="m-0 mt-1.5 leading-snug text-slate-600">This is a mention of something with no entity in the knowledge base (NIL). It stays a mention; nothing is removed.</p>}
     {kindId === "explicit_label" && <>
       <label className={fieldLabel}>Replace with
         <select aria-label="Replace with" className={field} value={form.labelKey} onChange={(event) => update({ labelKey: event.target.value })}>
           <option value="">Choose an entity…</option>
-          {options.filter((option) => option.key !== NIL_KEY).map((option) => <option key={option.key} value={option.key}>{labelText(option.label)}{option.sources.length ? ` · ${option.sources.join(", ")}` : ""}</option>)}
+          {options.filter((option) => option.key !== NIL_KEY).map((option) => <option key={option.key} value={option.key}>{labelText(option.label)}{"candidate" in option ? " — AI candidate" : option.sources.length ? ` — ${option.sources.map(names).join(", ")}` : ""}</option>)}
           <option value={MISSING}>Not in the knowledge base…</option>
         </select></label>
       {form.labelKey === MISSING && <label className={fieldLabel}>Describe the intended target (no id is created)
         <input aria-label="Describe the missing target" className={field} value={form.missingDescription} onChange={(event) => update({ missingDescription: event.target.value })} /></label>}
     </>}
-    {kindId === "forbid_label" && <label className={fieldLabel}>Entity to forbid
+    {kindId === "forbid_label" && <label className={fieldLabel}>Entity to rule out
       <select aria-label="Label forbidden in this scope" className={field} value={form.labelKey} onChange={(event) => update({ labelKey: event.target.value })}>
         <option value="">Choose an entity…</option>
-        {options.map((option) => <option key={option.key} value={option.key}>{labelText(option.label)}{option.sources.length ? ` · ${option.sources.join(", ")}` : ""}</option>)}
+        {options.map((option) => <option key={option.key} value={option.key}>{labelText(option.label)}{"candidate" in option ? " — AI candidate" : option.sources.length ? ` — ${option.sources.map(names).join(", ")}` : ""}</option>)}
       </select></label>}
-    {kindId === "select_reference" && <label className={fieldLabel}>Source that governs
-      <select aria-label="Source that governs" className={field} value={form.reference} onChange={(event) => update({ reference: event.target.value })}>
-        {sources.map((name) => { const role = roles.get(name); return <option key={name} value={name}>{name}{role?.kind === "working" ? " (under review)" : role?.ai ? " (AI predictions)" : " (reference)"}{role?.description ? ` — ${role.description}` : ""}</option>; })}
+    {kindId === "select_reference" && <label className={fieldLabel}>Source to follow
+      <select aria-label="Source to follow" className={field} value={form.reference} onChange={(event) => update({ reference: event.target.value })}>
+        {[...sources].sort((a, b) => Number(roles.get(a)?.ai) - Number(roles.get(b)?.ai)).map((name) => { const role = roles.get(name); return <option key={name} value={name} title={role?.description}>
+          {role ? roleName(role) : "Source"}: {names(name)}{role?.kind === "working" ? " (the annotation under review)" : ""}</option>; })}
       </select></label>}
     {kindId === "nil_policy" && <div className="mt-2">
       <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="NIL policy">
         <button type="button" role="radio" aria-checked={form.nilPolicy === "keep_nil"} className={choice(form.nilPolicy === "keep_nil")} onClick={() => update({ nilPolicy: "keep_nil" })}>Keep NIL</button>
-        <button type="button" role="radio" aria-checked={form.nilPolicy === "link_from_sources"} className={choice(form.nilPolicy === "link_from_sources")} onClick={() => update({ nilPolicy: "link_from_sources" })}>Link from sources</button>
+        {linkable.length > 0 && <button type="button" role="radio" aria-checked={form.nilPolicy === "link_from_sources"} className={choice(form.nilPolicy === "link_from_sources")} onClick={() => update({ nilPolicy: "link_from_sources" })}>Link from sources</button>}
       </div>
+      {form.nilPolicy === "keep_nil" && <p className={cx("m-0 mt-1.5", ui.meta)}>Mentions with no entity (NIL) now stay NIL.</p>}
       {form.nilPolicy === "link_from_sources" && <>
-        <p className="m-0 mt-1.5 text-[11.5px] text-slate-600">Sources, in order; the first that gives an entity wins. Only mentions that are NIL now are affected.</p>
+        <p className={cx("m-0 mt-1.5", ui.meta)}>Pick sources in order; the first that gives an entity wins. Only mentions with no entity (NIL) now are affected.</p>
         <div className="mt-1 flex flex-wrap gap-1.5" aria-label="Sources in order">
-          {sources.map((name) => { const position = form.sources.indexOf(name); return <button key={name} type="button" aria-pressed={position >= 0} className={choice(position >= 0)}
-            onClick={() => update({ sources: position >= 0 ? form.sources.filter((item) => item !== name) : [...form.sources, name] })}>{position >= 0 ? `${position + 1}. ` : ""}{name}</button>; })}
+          {linkable.map((name) => { const position = form.sources.indexOf(name); return <button key={name} type="button" aria-pressed={position >= 0} title={roles.get(name) ? roleName(roles.get(name)!) : undefined} className={choice(position >= 0)}
+            onClick={() => update({ sources: position >= 0 ? form.sources.filter((item) => item !== name) : [...form.sources, name] })}>{position >= 0 ? `${position + 1}. ` : ""}{names(name)}</button>; })}
         </div>
       </>}
     </div>}
@@ -217,7 +240,17 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
 
     {showErrors && errors.length > 0 && <ul data-testid="decision-form-errors" aria-live="polite" className="m-0 mt-1.5 list-disc pl-4 text-[11.5px] text-[#6b5004]">{errors.map((error) => <li key={error}>{error}</li>)}</ul>}
 
-    <div className="mt-3 flex flex-wrap items-center gap-2">
+    <ol data-testid="decision-steps" aria-label="Decision steps" className="m-0 mt-3 flex list-none flex-wrap items-center gap-x-1.5 p-0 text-[11.5px]">
+      {STEPS.map((step, index) => {
+        const reached = STEP_OF[stage];
+        return <li key={step} data-step={step} aria-current={index === reached ? "step" : undefined}
+          className={cx("inline-flex items-center gap-1", index === reached ? "font-semibold text-[#123f73]" : index < reached ? "text-slate-600" : "text-slate-400")}>
+          <span className={cx("grid h-4 w-4 place-items-center rounded-full text-[10px]", index === reached ? "bg-[#1f5fb0] text-white" : index < reached ? "bg-slate-300 text-white" : "border border-slate-300")}>{index < reached ? "✓" : index + 1}</span>
+          {step}{index < STEPS.length - 1 && <span aria-hidden="true" className="ml-1 text-slate-300">›</span>}
+        </li>;
+      })}
+    </ol>
+    <div className="mt-2 flex flex-wrap items-center gap-2">
       <button type="button" data-testid="preview-reference-decision" disabled={!candidate || previewed}
         onClick={() => { setAttempted(true); if (candidate) setDraft(candidate); }}
         className={cx("rounded px-3 py-1.5 text-[12px] font-semibold disabled:cursor-not-allowed", previewed ? "border border-slate-300 text-slate-500" : "bg-[#176ca6] text-white disabled:opacity-40")}>Preview decision</button>
@@ -225,10 +258,8 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
         onClick={() => draft && save.mutate(draft, { onSuccess: reset })}
         className={cx("rounded px-3 py-1.5 text-[12px] font-semibold disabled:cursor-not-allowed disabled:opacity-40", previewed ? "bg-[#176ca6] text-white" : "border border-slate-300 text-slate-600")}>Save decision</button>
       <button type="button" onClick={reset} className="px-1 text-[12px] text-slate-600 underline underline-offset-2">Clear</button>
-      <span data-testid="decision-stage" role="status" className="ml-auto text-[11.5px] text-slate-500">
-        {stage === "previewed" ? "Previewed · not saved" : stage === "previewing" ? "Previewing…" : stage === "error" ? "Preview failed" : stage === "ready" ? "Draft · not previewed" : "Draft · incomplete"}
-      </span>
     </div>
+    <p data-testid="decision-stage" role="status" className={cx("m-0 mt-1.5", ui.meta)}>{STAGE_TEXT[stage]}</p>
 
     {previewed && <div data-testid="reference-preview" aria-busy={previewPending || undefined} className="mt-2 rounded border border-dashed border-slate-300 bg-slate-50/70 p-2">
       <p className="m-0 text-[11.5px] font-semibold text-slate-700">Draft preview · not saved{previewPending ? " · updating…" : ""}</p>
@@ -265,6 +296,11 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
 export function AuthorityDecisionPanel() {
   const governance = useGovernance();
   const [historyOpen, setHistoryOpen] = useState<string | null>(null);
+  // Saved decisions stay out of the way until asked for, or until one is saved here.
+  const [savedOpen, setSavedOpen] = useState(false);
+  const count = governance?.decisions.length ?? 0;
+  const seen = useRef(count);
+  useEffect(() => { if (count > seen.current) setSavedOpen(true); seen.current = count; }, [count]);
   if (!governance) return null;
   const { caseData, selectedOccurrenceId, decisions, savedPlan, undo, retract, notice, clearNotice, error } = governance;
   if (error) return <p role="alert" className="p-3 text-[12px] text-red-700">Reference planner unavailable: {String(error)}</p>;
@@ -274,9 +310,9 @@ export function AuthorityDecisionPanel() {
   return <div data-testid="authority-decision-panel" className="pb-1">
     {occurrence ? <DecisionForm key={occurrence.id} caseData={caseData} occurrence={occurrence} /> : <p className="text-[12px] text-slate-500">Select a mention.</p>}
     {notice && <p role="status" data-testid="governance-notice" className="m-0 mt-2 rounded bg-slate-100 px-2 py-1 text-[11.5px] text-slate-700">{notice} <button type="button" className={link} onClick={clearNotice}>dismiss</button></p>}
-    <section aria-label="Saved decisions" className="mt-3 border-t border-slate-200 pt-2">
-      <h3 className="m-0 text-[12px] font-semibold text-slate-800">Saved decisions <span className="font-normal text-slate-500">({active} active)</span></h3>
-      {savedPlan && <p className="m-0 mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500">Saved plan: <Counts plan={savedPlan} testId="saved-counts" /></p>}
+    <details data-testid="saved-decisions" open={savedOpen} onToggle={(event) => setSavedOpen((event.target as HTMLDetailsElement).open)} aria-label="Saved decisions" className="mt-3 border-t border-slate-200">
+      <summary className={ui.disclosure}>Saved decisions <span className="font-normal text-slate-500">({active} active)</span></summary>
+      {savedPlan && <p className="m-0 flex flex-wrap items-center gap-x-1.5 text-[11px] text-slate-500">With them: <Counts plan={savedPlan} testId="saved-counts" /></p>}
       {decisions.length === 0 && <p className="m-0 mt-0.5 text-[11.5px] text-slate-500">None yet.</p>}
       <ul className="m-0 mt-1 list-none space-y-1 p-0">
         {decisions.map((decision) => <li key={decision.id} data-testid={`saved-decision-${decision.id}`} data-status={decision.status} data-version={decision.version}
@@ -284,9 +320,9 @@ export function AuthorityDecisionPanel() {
           <div className="flex items-start justify-between gap-2">
             <span className="min-w-0 leading-snug"><span className="text-slate-800">{describeDecision(decision, caseData)}</span><span className="text-slate-500"> · v{decision.version}{decision.status === "active" ? "" : ` · ${decision.status}`}</span></span>
             <span className="flex shrink-0 gap-1">
-              <button type="button" aria-label={`Undo last change to ${decision.id}`} disabled={decision.version < 2 || undo.isPending} onClick={() => undo.mutate(decision)} className="rounded border border-slate-300 px-1.5 text-[11px] disabled:opacity-40">Undo</button>
-              <button type="button" aria-label={`Retract ${decision.id}`} disabled={decision.status === "retracted" || retract.isPending} onClick={() => retract.mutate({ decision, reason: "retracted by reviewer" })} className="rounded border border-slate-300 px-1.5 text-[11px] disabled:opacity-40">Retract</button>
-              <button type="button" aria-expanded={historyOpen === decision.id} onClick={() => setHistoryOpen(historyOpen === decision.id ? null : decision.id)} className="rounded border border-slate-300 px-1.5 text-[11px]">History</button>
+              <button type="button" aria-label={`Undo last change to ${decision.id}`} disabled={decision.version < 2 || undo.isPending} onClick={() => undo.mutate(decision)} className={quiet}>Undo</button>
+              <button type="button" aria-label={`Retract ${decision.id}`} disabled={decision.status === "retracted" || retract.isPending} onClick={() => retract.mutate({ decision, reason: "retracted by reviewer" })} className={quiet}>Retract</button>
+              <button type="button" aria-expanded={historyOpen === decision.id} onClick={() => setHistoryOpen(historyOpen === decision.id ? null : decision.id)} className={quiet}>History</button>
             </span>
           </div>
           {historyOpen === decision.id && <div className="mt-1 border-t border-slate-100 pt-1">
@@ -295,6 +331,6 @@ export function AuthorityDecisionPanel() {
           </div>}
         </li>)}
       </ul>
-    </section>
+    </details>
   </div>;
 }

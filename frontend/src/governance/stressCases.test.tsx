@@ -19,7 +19,7 @@ import { GovernanceOverview } from "../views/opportunity-overview/GovernanceOver
 import { ConsequenceOverlay } from "../views/petal-graph/consequence/ConsequenceOverlay";
 import { ReferenceEvidenceStrip } from "../views/source-context/ReferenceEvidenceStrip";
 import { useGovernance } from "./context";
-import { ACTION_KINDS, defaultAction, KIND_CHOICE, labelKey, labelOptions, MISSING } from "./decisionForm";
+import { actionKinds, defaultAction, KIND_CHOICE, labelKey, labelOptions, MISSING } from "./decisionForm";
 import { groupingOptions, interpretations, MAX_PETALS, problemPatterns, sourceRoles } from "./model";
 
 afterEach(() => vi.restoreAllMocks());
@@ -78,7 +78,7 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
     const kinds = () => within(screen.getByRole("group", { name: "Decision kind" })).getAllByRole("button").map((button) => button.textContent);
     for (const action of ["correct", "policy", "exception", "scope"] as const) {
       await user.click(screen.getByTestId(`decision-action-${action}`));
-      expect(kinds()).toEqual(ACTION_KINDS[action].map((kind) => KIND_CHOICE[kind]));
+      expect(kinds()).toEqual(actionKinds(action, planCase).map((kind) => KIND_CHOICE[kind])); // only what the evidence supports
     }
     await user.click(screen.getByTestId("decision-action-defer"));
     expect(screen.queryByRole("group", { name: "Decision kind" })).toBeNull(); // one choice: nothing to pick

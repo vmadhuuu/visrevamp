@@ -103,3 +103,16 @@ test("scenario: Reddit entity disagreement", async ({ page }) => {
   await page.getByTestId("reference-evidence").evaluate((element) => { element.scrollTop = 0; });
   await views(page, "reddit-entity");
 });
+
+test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
+  await page.goto("/?dataset=msnbc");
+  const panel = page.getByTestId("authority-decision-panel");
+  const referenceSays = (await page.getByTestId("evidence-disagree").first().locator("strong").textContent())!;
+  await panel.getByRole("button", { name: "Replace entity" }).click();
+  const target = panel.getByRole("combobox", { name: "Replace with" });
+  await target.selectOption((await target.locator("option").filter({ hasText: referenceSays }).first().getAttribute("value"))!);
+  await panel.getByLabel("Rationale").fill("the reference names the entity this text means");
+  await panel.getByTestId("preview-reference-decision").click();
+  await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();
+  await views(page, "msnbc-previewed");
+});

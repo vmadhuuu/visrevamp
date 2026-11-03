@@ -61,7 +61,7 @@ export function useReferenceGovernance(caseId: string) {
   const save = useMutation({
     mutationFn: (next: DecisionDraft) => referencePlanApi.createDecision(caseId, next),
     onSuccess: (decision) => {
-      setNotice(`Saved ${decision.id} (version ${decision.version}).`);
+      setNotice(`Decision saved as version ${decision.version} (${decision.id}). No annotation has changed.`);
       setDraft(null);
       setSettledDraft(null);
       void refresh();

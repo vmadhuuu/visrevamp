@@ -45,7 +45,7 @@ describe("View 3 reference authority decisions", () => {
     expect(await screen.findByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
     await user.click(screen.getByTestId("decision-action-policy"));
     await user.click(await screen.findByRole("button", { name: "NIL policy" }));
-    await user.click(screen.getByRole("button", { name: "refined" }));
+    await user.click(screen.getByRole("button", { name: /refined/i }));
     await user.type(screen.getByLabelText("Rationale"), "link what ReFinED links");
     await user.click(screen.getByTestId("preview-reference-decision"));
     await waitFor(() => expect(screen.getByTestId("preview-counts-conflicting")).toHaveAttribute("data-count", "3"));

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { cases } from "../test/referencePlanFixtures";
-import { applyAction, buildDraft, emptyForm, kindIdOf, labelKey, labelOptions, MISSING, NIL_KEY, scopeOf, sourceNames, withKind } from "./decisionForm";
+import { actionKinds, applyAction, buildDraft, emptyForm, kindIdOf, labelKey, labelOptions, MISSING, NIL_KEY, scopeOf, sourceNames, withKind } from "./decisionForm";
 
 const wallStreet = cases["wall-street"];
 const seed = wallStreet.occurrences.find((item) => item.id === "aida:1008:0")!;
@@ -52,6 +52,18 @@ describe("reference decision form", () => {
     expect(labelKey({ kind: "missing", description: "  Club " })).toBe("missing:club");
     expect(labelKey({ kind: "nil" })).toBe("nil:");
     expect(labelKey(null)).toBe("unresolved");
+  });
+
+  it("offers policy choices only where the evidence supports them; nothing needs a second reference", () => {
+    const aiOnly = { ...wallStreet, working_reference: "refined", references: {},
+      occurrences: wallStreet.occurrences.map((item) => ({ ...item, references: {}, predictions: item.predictions.filter((p) => p.source === "refined") })) };
+    expect(actionKinds("policy", aiOnly)).toEqual(["nil_policy", "forbid_label"]); // nothing else to follow
+    expect(emptyForm(aiOnly)).toMatchObject({ reference: "", nilPolicy: "keep_nil" });
+    expect(applyAction(emptyForm(aiOnly), "policy", null, actionKinds("policy", aiOnly)).kind).toBe("nil_policy");
+    expect(buildDraft({ ...applyAction(emptyForm(aiOnly), "policy", null, actionKinds("policy", aiOnly)), rationale: "r" }, aiOnly, aiOnly.occurrences[0]).errors).toEqual([]);
+    const oneReference = { ...aiOnly, references: { gold: "one human reference" }, occurrences: aiOnly.occurrences.map((item, index) => ({ ...item, references: { gold: wallStreet.occurrences[index].references.aida } })) };
+    expect(actionKinds("policy", oneReference)).toEqual(["select_reference", "nil_policy", "forbid_label"]);
+    expect(emptyForm(oneReference).reference).toBe("gold");
   });
 
   it("offers Mark NIL as its own choice and keeps narrow actions to this mention", () => {
