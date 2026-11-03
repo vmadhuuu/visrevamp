@@ -117,6 +117,21 @@ test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
   await views(page, "msnbc-previewed");
 });
 
+test("scenario: AIDA broad policy, previewed", async ({ page }) => {
+  await page.goto("/?dataset=aida-conll-yago&plan=wall-street");
+  const panel = page.getByTestId("authority-decision-panel");
+  await panel.getByTestId("source-chip-cleanconll").click();
+  await panel.getByRole("radio", { name: "Every “Wall Street”" }).click();
+  await panel.getByLabel("Justification for applying to every mention").fill("CleanCoNLL re-annotated this text consistently");
+  await panel.getByLabel("Rationale").fill("Follow the re-annotation for this text");
+  await panel.getByTestId("preview-reference-decision").click();
+  await expect(panel.getByTestId("consequence-summary")).toBeVisible();
+  await views(page, "aida-broad-previewed");
+  await panel.getByRole("radiogroup", { name: "Scope" }).scrollIntoViewIfNeeded();
+  await page.waitForTimeout(400);
+  await page.getByTestId("entity-diagnosis-panel").screenshot({ path: `${out}/aida-broad-scope.png` });
+});
+
 test("scenario: phrase tree on a large population", async ({ page }) => {
   await page.goto("/?dataset=reddit-el");
   await expect(page.getByTestId("document-reader")).toBeVisible();

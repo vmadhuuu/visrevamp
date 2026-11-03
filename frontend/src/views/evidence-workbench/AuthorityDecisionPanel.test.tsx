@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { useGovernance } from "../../governance/context";
 import { mockPlannerApi, plans, renderGoverned, savedDecision } from "../../test/referencePlanFixtures";
 import { AuthorityDecisionPanel, DecisionMenu } from "./AuthorityDecisionPanel";
 
@@ -34,6 +35,35 @@ describe("View 3 reference authority decisions", () => {
     await waitFor(() => expect(api.create).toHaveBeenCalledTimes(1));
     expect(api.create.mock.calls[0][1]).toMatchObject({ kind: "select_reference", reference: "cleanconll",
       scope: { kind: "corpus", surface: "Wall Street", justification: "one expert reference" }, rationale: "CleanCoNLL governs this surface" });
+  });
+
+  it("draws each scope's reach and summarises the preview as saved vs draft outcomes and from → to changes, linked to Views 2 and 4", async () => {
+    mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
+    function Probe() {
+      const governance = useGovernance();
+      return <span data-testid="probe">{governance?.highlight ? `${governance.highlight.label}:${governance.highlight.ids.length}` : ""}</span>;
+    }
+    renderGoverned(<><Probe /><AuthorityDecisionPanel /></>, "wall-street", "aida:1008:0");
+    const user = userEvent.setup();
+    await screen.findByRole("radio", { name: "Every “Wall Street”" });
+    // Reach bars: the share of this text's mentions each scope covers; unknown (dotted) until preview for similar contexts.
+    expect(screen.getByTestId("scope-choice-annotation")).toHaveAttribute("data-share", "0.10");
+    expect(screen.getByTestId("scope-choice-corpus")).toHaveAttribute("data-share", "1.00");
+    expect(screen.getByTestId("scope-choice-similar")).not.toHaveAttribute("data-share");
+    expect(screen.getByTestId("scope-legend")).toHaveTextContent("share of the 10 “Wall Street” mentions");
+    await user.click(screen.getByRole("radio", { name: "Every “Wall Street”" }));
+    await user.type(screen.getByLabelText("Justification for applying to every mention"), "one expert reference");
+    await user.type(screen.getByLabelText("Rationale"), "CleanCoNLL governs this surface");
+    await user.click(screen.getByTestId("preview-reference-decision"));
+    const summary = await screen.findByTestId("consequence-summary");
+    await waitFor(() => expect(within(screen.getByTestId("outcome-bar-draft")).getByRole("button", { name: /^Changed 2/ })).toBeInTheDocument());
+    expect(within(screen.getByTestId("outcome-bar-saved")).queryByRole("button", { name: /^Changed/ })).toBeNull();
+    const transitions = within(summary).getAllByTestId("consequence-transition");
+    expect(transitions.map((row) => row.getAttribute("data-count"))).toEqual(["1", "1"]);
+    await user.click(within(transitions[0]).getByRole("button"));
+    expect(screen.getByTestId("probe")).toHaveTextContent(/→.*:1$/);
+    await user.click(within(screen.getByTestId("outcome-bar-draft")).getByRole("button", { name: /^Retained/ }));
+    expect(screen.getByTestId("probe")).toHaveTextContent("retained (with draft):8");
   });
 
   it("shows conflicts between a NIL policy and a saved authority (OSCE)", async () => {

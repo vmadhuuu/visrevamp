@@ -2935,3 +2935,23 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      - **Phrase tree.** The explanatory paragraph became a glyph legend.
      - Interpretation cards and the collapsed "More evidence" are unchanged. Table datasets keep
        their table viewer.
+
+232. **View 3: scope reach and the consequence summary drawn, not described.**
+     - **Scope chips.** Each chip carries a reach bar: the share of this text's mentions the scope
+       covers. A dotted bar means the reach is unknown until text is entered or the preview runs
+       (context text, similar contexts). The "Applies to" label states what the bar means. The
+       written reach line and the broad call-out (10 or more) stay.
+     - **Consequence summary.**
+       - Two aligned stacked bars show the item's outcomes under the saved plan and with the draft,
+         in the outcome colours of View 4's dock. Each segment highlights its mentions in Views 2
+         and 4.
+       - Below them, the changes are grouped by from → to entity (View 4's marks) with counts.
+       - The per-mention list stays under "Which mentions". Zero-count outcomes are kept for
+         screen readers only.
+       - The preview box scrolls into view when it arrives, so consequences are seen before
+         saving.
+     - **Keep current.** The alternatives are compact entity chips with source marks and annotator
+       pips, not a sentence.
+     - **Rationale.** The field starts at one line.
+     - Planner logic, preview-before-save, versioning, undo and the "Saves a decision only" note are
+       unchanged.

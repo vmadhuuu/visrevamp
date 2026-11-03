@@ -40,6 +40,7 @@ import { cx } from "../../styles/boundaryUi";
 import type { PlanCase, PlanLabel, PlanOccurrence, ReferenceDecision, RepairPlan } from "../../types";
 import { targetLegend, type OverlayTarget } from "../petal-graph/consequence/consequenceModel";
 import { Pips, SourceMark, TargetSwatch } from "../source-context/marks";
+import { ConsequenceSummary } from "./ConsequenceSummary";
 
 const field = "mt-1 w-full rounded-md border border-slate-300 bg-white px-2.5 py-1.5 text-[13.5px] font-normal focus:border-[#176ca6] focus:outline-none";
 const chip = (active: boolean) => cx("inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[13px]", ui.focus,
@@ -64,11 +65,11 @@ const STAGE: Record<Stage, string> = {
   previewed: "Previewed · not saved",
 };
 
-function Counts({ plan, testId }: { plan?: RepairPlan; testId: string }) {
+function Counts({ plan, testId, hideZero = false }: { plan?: RepairPlan; testId: string; hideZero?: boolean }) {
   if (!plan) return null;
   return <span data-testid={testId} className="inline-flex flex-wrap gap-x-2.5 gap-y-0.5 text-[12px]">
     {OUTCOME_ORDER.map((status) => <span key={status} data-testid={`${testId}-${status}`} data-count={plan.counts[status]} title={OUTCOME[status].help}
-      className={cx("inline-flex items-center gap-1", plan.counts[status] ? "font-semibold text-slate-700" : "text-slate-400")}>
+      className={cx("inline-flex items-center gap-1", plan.counts[status] ? "font-semibold text-slate-700" : hideZero ? "sr-only" : "text-slate-400")}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: OUTCOME[status].color }} aria-hidden="true" />{OUTCOME[status].label} {plan.counts[status]}
     </span>)}
   </span>;
@@ -217,6 +218,10 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
   useEffect(() => { setFormDirty(dirty); }, [dirty, setFormDirty]);
   useEffect(() => () => setFormDirty(false), [setFormDirty]);
   const reset = () => { setForm(fresh()); setAttempted(false); setDraft(null); };
+  // The consequences are read before saving: once a preview arrives, bring it into view.
+  const previewBox = useRef<HTMLDivElement>(null);
+  const previewReady = previewed && Boolean(plan) && !previewPending;
+  useEffect(() => { if (previewReady) previewBox.current?.scrollIntoView?.({ block: "nearest", behavior: "smooth" }); }, [previewReady]);
 
   const reaching = governance.savedPlan?.outcomes.find((outcome) => outcome.occurrence_id === occurrence.id);
   const broader = [...new Set([...(reaching?.decided_by ?? []), ...(reaching?.blocked.map((block) => block.decision_id) ?? [])])]
@@ -286,12 +291,19 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
   })();
 
   const scopeBlock = <div className="mt-3">
-    <p className={cx("m-0 mb-1.5", ui.label)}>Applies to</p>
+    <p className={cx("m-0 mb-1.5", ui.label)}>Applies to <span data-testid="scope-legend" className="font-normal text-slate-500">· bar: share of the {sameText.length} “{occurrence.surface}” mentions</span></p>
     <div className="flex flex-wrap gap-1.5" role="radiogroup" aria-label="Scope">
       {scopeChoices.map((item) => {
         const count = reachOf(item.id)?.length;
-        return <button key={item.id} type="button" role="radio" aria-checked={form.scope === item.id} aria-label={item.label} className={chip(form.scope === item.id)} onClick={() => update({ scope: item.id, exceptions: [] })}>
+        const share = count !== undefined ? count / Math.max(1, sameText.length) : null;
+        return <button key={item.id} type="button" role="radio" aria-checked={form.scope === item.id} aria-label={item.label} data-testid={`scope-choice-${item.id}`} data-share={share?.toFixed(2)}
+          className={cx(chip(form.scope === item.id), "relative overflow-hidden pb-1.5")} onClick={() => update({ scope: item.id, exceptions: [] })}>
           {item.label}{count !== undefined && <span className={cx("tabular-nums", form.scope === item.id ? "text-[#1f5fb0]" : "text-slate-400")}>{count}</span>}
+          {/* Reach: the share of this text's mentions the scope covers (unknown until preview for similar contexts). */}
+          <span aria-hidden="true" className="absolute inset-x-2.5 bottom-[3px] h-[3px] rounded-full bg-slate-100">
+            {share !== null ? <span className="block h-full rounded-full" style={{ width: `${Math.max(share ? 6 : 0, share * 100)}%`, background: "#1f5fb0", opacity: form.scope === item.id ? 1 : 0.55 }} />
+              : <span className="block h-full w-full rounded-full bg-[repeating-linear-gradient(90deg,#cbd5e1_0_3px,transparent_3px_6px)]" />}
+          </span>
         </button>;
       })}
     </div>
@@ -353,8 +365,15 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
     {action === "keep" && <div data-testid="keep-summary" className="mt-1">
       <p className="m-0 flex flex-wrap items-center gap-2 text-[14px] text-slate-800">
         <TargetSwatch target={legend.get(labelKey(current))} />Keep <strong className="font-semibold">{entityName(current)}</strong> for this mention.</p>
-      {alternatives.length > 0 && <p className={cx("m-0 mt-1.5", ui.meta)}>
-        Proposed instead: {alternatives.map((target) => `${entityName(target.label)} (${[...target.sources.map((source) => names(source.source)), ...(target.annotators ? [`${target.annotators} annotator${target.annotators === 1 ? "" : "s"}`] : [])].join(", ")})`).join("; ")}</p>}
+      {alternatives.length > 0 && <div data-testid="keep-alternatives" className="mt-1.5 flex flex-wrap items-center gap-1.5">
+        <span className={ui.meta}>Instead:</span>
+        {alternatives.map((target) => <span key={target.key} className="inline-flex items-center gap-1.5 rounded-full bg-slate-50 px-2 py-0.5 text-[12.5px] text-slate-700"
+          title={[...target.sources.map((source) => names(source.source)), ...(target.annotators ? [`${target.annotators} annotator${target.annotators === 1 ? "" : "s"}`] : [])].join(", ")}>
+          <TargetSwatch target={legend.get(target.key)} size={13} />{entityName(target.label)}
+          {target.sources.map((source) => <SourceMark key={source.source} ai={source.ai} size={8} />)}
+          {target.annotators > 0 && occurrence.panel && <Pips n={target.annotators} size={occurrence.panel.size} label={`${target.annotators} of ${occurrence.panel.size} annotators`} />}
+        </span>)}
+      </div>}
     </div>}
 
     {action === "correct" && <div className="mt-1">
@@ -382,19 +401,21 @@ function DecisionForm({ caseData, occurrence }: { caseData: PlanCase; occurrence
     {action === "policy" || action === "scope" ? scopeBlock : chosen && narrowScope}
 
     {chosen && <label className={cx("mt-3 block", ui.label)}>Why? <span className="font-normal text-slate-400">required</span>
-      <textarea aria-label="Rationale" className={field} rows={2} value={form.rationale} onChange={(event) => update({ rationale: event.target.value })}
+      <textarea aria-label="Rationale" className={field} rows={form.rationale ? 2 : 1} value={form.rationale} onChange={(event) => update({ rationale: event.target.value })}
         placeholder={action === "exception" && broader.length ? "Why this mention is an exception" : "The evidence that settles it"} /></label>}
 
     {showErrors && errors.length > 0 && <ul data-testid="decision-form-errors" aria-live="polite" className="m-0 mt-2 list-disc pl-4 text-[12.5px] text-[#7a4a00]">{errors.map((error) => <li key={error}>{error}</li>)}</ul>}
 
-    {previewed && <div data-testid="reference-preview" aria-busy={previewPending || undefined} className="mt-3 rounded-lg bg-slate-50 px-3 py-2.5">
+    {previewed && <div ref={previewBox} data-testid="reference-preview" aria-busy={previewPending || undefined} className="mt-3 rounded-lg bg-slate-50 px-3 py-2.5">
       {previewError ? <p role="alert" data-testid="reference-preview-error" className="m-0 text-red-700">{previewError}</p> : plan && <>
         <p data-testid="preview-delta-count" className="m-0 flex flex-wrap items-baseline gap-x-2 text-[14px] text-slate-800">
           <span><strong className="tabular-nums">{changed.length}</strong> {changed.length === 1 ? "mention would change" : "mentions would change"}</span>
           <span className={ui.meta}>{delta.length} {delta.length === 1 ? "outcome differs" : "outcomes differ"} from the saved plan{previewPending ? " · updating…" : ""}</span>
         </p>
         {changed.length >= BROAD && <p data-testid="preview-broad" className="m-0 mt-1 text-[12.5px] font-semibold text-slate-800">A broad change: check the affected mentions before saving.</p>}
-        <div className="mt-1.5"><Counts plan={plan} testId="preview-counts" /></div>
+        <ConsequenceSummary saved={governance.savedPlan} plan={plan} delta={delta} legend={legend} onShow={(label, ids) => setHighlight({ label, ids })}>
+          <div className="pl-[5rem]"><Counts plan={plan} testId="preview-counts" hideZero /></div>
+        </ConsequenceSummary>
         <details data-testid="preview-list" className="group mt-1">
         <Summary className="py-1 text-[12.5px]">Which mentions</Summary>
         <ul className="m-0 list-none space-y-1 p-0 text-[13px]" aria-label="Previewed consequences">
