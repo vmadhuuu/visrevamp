@@ -107,6 +107,20 @@ def test_table_conflicts_exceptions_and_abstention_behave_as_for_text():
 
 
 def test_table_preview_is_read_only_and_never_returns_gold(client):
+    from sqlalchemy import func, select
+
+    from app.db.models import Annotation, AnnotationCaseRecord, ReferenceDecision
+    from app.db.session import SessionLocal
+
+    client.post(f"/api/reference-plans/cases/{heterogeneous_case().id}/region")
+
+    def state():
+        with SessionLocal() as db:
+            rows = db.scalars(select(AnnotationCaseRecord).order_by(AnnotationCaseRecord.id)).all()
+            return ([db.scalar(select(func.count()).select_from(m)) for m in (Annotation, ReferenceDecision)],
+                    [(r.id, r.current_prediction, r.candidate_entities) for r in rows])
+
+    before = state()
     case = heterogeneous_case()
     first = case.occurrences[0]
     draft = {"kind": "explicit_label", "rationale": "this table means the other entity",
@@ -116,6 +130,10 @@ def test_table_preview_is_read_only_and_never_returns_gold(client):
     assert response.status_code == 200 and response.json()["committed"] is False
     assert "mammotab-cea" not in response.text and "accepted_uris" not in response.text
     assert client.get(f"/api/reference-plans/cases/{case.id}/decisions").json() == []
+    asked = client.post(f"/api/reference-plans/experimental/cases/{case.id}/verification-questions",
+                        json={"draft": draft, "anchor_id": first.id})
+    assert asked.status_code == 200 and "mammotab-cea" not in asked.text
+    assert state() == before  # no annotation, annotation case or decision changed by preview or verification
     region = client.post(f"/api/reference-plans/cases/{case.id}/region")
     assert region.status_code == 200
     body = region.json()

@@ -4,7 +4,9 @@ VisRevamp is a human-governed annotation-repair workbench: a reviewer inspects o
 population, decides a correction, and authorizes (or not) where it propagates. This file describes
 how the code is organised and how data flows. For each view's purpose and files see
 [VIEW_MAP.md](VIEW_MAP.md); for what is implemented vs. proposed see
-[RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md). The older pipeline-level description is in
+[RESEARCH_ROADMAP.md](RESEARCH_ROADMAP.md). How text and table occurrences share one case model,
+planner and set of views (and what is experimental) is in
+[docs/unified-framework.md](docs/unified-framework.md). The older pipeline-level description is in
 [docs/architecture.md](docs/architecture.md); product invariants are in [AGENTS.md](AGENTS.md).
 
 ## Repository layout
