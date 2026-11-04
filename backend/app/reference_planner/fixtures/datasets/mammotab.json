@@ -1,0 +1,29 @@
+{
+ "id": "mammotab",
+ "name": "MAmmoTab",
+ "modality": "table",
+ "task": "cell entity annotation (CEA) in Wikipedia tables",
+ "split": "semtab-2025-round-1",
+ "status": "prototype",
+ "status_note": "Recurring cell values across real Wikipedia tables; GRASP's published links under review; verified source headers.",
+ "annotation_versions": [
+  {
+   "source": "grasp",
+   "kind": "prediction",
+   "label": "GRASP",
+   "description": "Published GRASP submission (AD Freiburg, SemTab 2025): the annotation under repair"
+  }
+ ],
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "MAmmoTab CEA ground truth"
+ ],
+ "workspace_dataset_id": "reference-planner-mammotab",
+ "document_source": "Wikipedia table (MAmmoTab): real rows and verified source headers",
+ "license_note": "Wikipedia tables via MAmmoTab (CC BY-SA).",
+ "cases": [
+  "mammotab-liberal",
+  "mammotab-los-angeles",
+  "mammotab-netherlands"
+ ]
+}

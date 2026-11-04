@@ -1,4 +1,6 @@
-"""Build View 1's label-blind context map for each text dataset (see app/reference_planner/context_map.py).
+"""Build View 1's label-blind context map for each planner dataset (see app/reference_planner/context_map.py).
+
+A table dataset's map reuses the table corpus map's precomputed MiniLM vectors (table_corpus).
 
 Corpus mentions come from the generic text bundle (scripts/text_dataset_bundle.py) when one exists,
 from the AIDA experiment corpus for AIDA, and always include every review-item mention in the
@@ -71,6 +73,29 @@ def corpus(manifest: dict) -> tuple[list[dict], set[str], str]:
     return sorted(mentions, key=lambda m: m["id"]), review, source
 
 
+MAMMOTAB = ROOT / "backend/data/mammotab25/benchmark/semtab-2025-round-1"
+
+
+def table_corpus(manifest: dict) -> tuple[list[dict], np.ndarray, dict[str, str]]:
+    """A table dataset's map corpus: every cell of the tables holding review cells, with the
+    precomputed label-blind MiniLM vectors of the table corpus map (cell value, row and anonymised
+    schema; global_semantic_map.minilm_context_text), so no model runs. Returns the cells, their
+    vectors and target id -> review occurrence id."""
+    import pyarrow.parquet as pq
+
+    alias = {o.predictions[0].provenance["target_id"]: o.id
+             for case_id in manifest["cases"] for o in load_case(case_id).occurrences}
+    tables = sorted({o.cell.table_id for case_id in manifest["cases"] for o in load_case(case_id).occurrences})
+    rows = pq.read_table(MAMMOTAB / "targets.parquet", columns=["target_id", "table_id", "raw_value", "row_context"],
+                         filters=[("table_id", "in", tables)]).to_pylist()
+    archive = np.load(MAMMOTAB / "map-minilm-embeddings.npz")
+    index = {str(t): i for i, t in enumerate(archive["target_ids"])}
+    rows = sorted((r for r in rows if r["target_id"] in index), key=lambda r: r["target_id"])
+    mentions = [{"id": r["target_id"], "document_id": r["table_id"], "surface": str(r["raw_value"] or ""), "left": "",
+                 "right": str(r["row_context"] or "")} for r in rows]
+    return mentions, archive["vectors"][[index[r["target_id"]] for r in rows]].astype(np.float32), alias
+
+
 def knn_overlap(a: np.ndarray, b: np.ndarray, k: int = 10, sample: int = 2000) -> float:
     """Mean share of each point's k nearest 2D neighbours that two layouts have in common."""
     from sklearn.neighbors import NearestNeighbors
@@ -82,14 +107,19 @@ def knn_overlap(a: np.ndarray, b: np.ndarray, k: int = 10, sample: int = 2000) -
 
 
 def build(manifest: dict, encoder: LocalMiniLMEncoder) -> dict:
-    mentions, review, source = corpus(manifest)
+    alias: dict[str, str] = {}
+    started = time.time()
+    if manifest.get("modality") == "table":
+        mentions, vectors, alias = table_corpus(manifest)
+        review, source = set(alias), "cells of the review tables (precomputed table-map vectors)"
+    else:
+        mentions, review, source = corpus(manifest)
     texts = [embedding_text(m["surface"], m["left"], m["right"]) for m in mentions]
     cache_path = CONTEXT_MAP_DIR / f"{manifest['id']}-minilm.npz"
     digest = hashlib.sha256(("\n\x00".join(texts) + encoder.version).encode()).hexdigest()
-    started = time.time()
-    if cache_path.is_file() and str(np.load(cache_path)["digest"]) == digest:
+    if not alias and cache_path.is_file() and str(np.load(cache_path)["digest"]) == digest:
         vectors = np.load(cache_path)["vectors"]
-    else:
+    elif not alias:  # a table corpus brings its precomputed vectors
         vectors = encoder.encode(texts).astype(np.float32)
         CONTEXT_MAP_DIR.mkdir(parents=True, exist_ok=True)
         np.savez(cache_path, digest=np.array(digest), vectors=vectors)
@@ -118,10 +148,11 @@ def build(manifest: dict, encoder: LocalMiniLMEncoder) -> dict:
     in_review = [i for i, mention_id in enumerate(ids) if mention_id in review]
     return {
         "dataset_id": manifest["id"], "version": CONTEXT_MAP_VERSION, "encoder_version": encoder.version,
-        "projection_version": first["projection_version"], "embedded_text": "mention + its sentence (label-blind)",
+        "projection_version": first["projection_version"],
+        "embedded_text": "cell value + its row and anonymised schema (label-blind)" if alias else "mention + its sentence (label-blind)",
         "corpus_source": source, "corpus_count": len(ids), "review_count": len(in_review), "evaluation": evaluation,
         "corpus": {"xs": [round(float(v), 4) for v in first["xs"]], "ys": [round(float(v), 4) for v in first["ys"]]},
-        "review": {"ids": [ids[i] for i in in_review], "xs": [round(float(first["xs"][i]), 5) for i in in_review],
+        "review": {"ids": [alias.get(ids[i], ids[i]) for i in in_review], "xs": [round(float(first["xs"][i]), 5) for i in in_review],
                    "ys": [round(float(first["ys"][i]), 5) for i in in_review]},
     }
 
@@ -133,7 +164,7 @@ def main() -> None:
     args = parser.parse_args()
     encoder = LocalMiniLMEncoder(get_settings().boundary_encoder_dir.resolve(), batch_size=64, threads=args.threads)
     for manifest in load_datasets():
-        if manifest.get("modality") != "text" or (args.datasets and manifest["id"] not in args.datasets):
+        if args.datasets and manifest["id"] not in args.datasets:
             continue
         payload = build(manifest, encoder)
         path = write_map(manifest["id"], payload)

@@ -3204,3 +3204,24 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        `python -m app.cli refresh-planner-regions` rewrites a drifted region's cases in place
        (same annotation ids), keeps the old digest, and refuses when a saved repair boundary sits on
        the region or the population changed.
+
+245. **A real table population in the common case model: MAmmoTab cells, GRASP links under review.**
+     - `scripts/build_table_dataset_fixtures.py` builds `mammotab-*` cases (medium `table`): each
+       occurrence is one cell with its real rows, its caption, and the source's own headers,
+       verified against the original MAmmoTab table (`real_data/source_headers.py`); cells whose
+       column header the source does not verify are left out, so no anonymised "colN" header is
+       shown. The current annotation is the published GRASP submission's link; evidence is the
+       Wikidata candidates of the label-blind KG candidate cache; entity names come from the
+       offline label store. There is no human reference; MAmmoTab's CEA ground truth is withheld
+       (decision 244).
+     - Selection is label-blind: name-like values (capitalised, not all-caps codes) in at least 3
+       tables, mostly linked by GRASP, ranked by GRASP's own inconsistency x log2(1 + tables);
+       values on mostly the same tables as a chosen one are skipped; at most 60 cells, round-robin
+       over tables. Result: "Liberal" (3 tables; the Canadian, UK and Australian Liberal parties),
+       "Los Angeles" (17 tables; the city, the Dodgers, the Angels, following the column header) and
+       "Netherlands" (31 tables).
+     - Several plausible targets are settled by scoped human decisions (a table, or a
+       `column_header` feature condition); nothing learns a multi-target rule.
+     - View 1's context map for the table dataset reuses the table corpus map's precomputed
+       label-blind MiniLM vectors (cell value, row and anonymised schema) over every cell of the
+       review tables (`scripts/build_text_context_maps.py mammotab`; no model runs).
