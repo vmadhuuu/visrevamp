@@ -217,6 +217,11 @@ export type RepairPlan = {
   outcomes: PlanOutcome[];
   /** Decision id → mentions its scope holds: prescribing (`in`), excluded, stopped by a counterexample. */
   reach: Record<string, { in: number; excluded: number; stopped: number }>;
+  /**
+   * Decision id → the exact occurrence ids behind `reach` (applicability: where the decision's scope
+   * holds, not what it changed). Absent from planners that predate it; never inferred from outcomes.
+   */
+  scope_members?: Record<string, { in: string[]; excluded: string[]; stopped: string[] }>;
   warnings: string[];
   fingerprint: string;
   committed: false;

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { brush as d3brush, interpolateLab, select, type BrushBehavior } from "d3";
+import { brush as d3brush, forceCollide, forceSimulation, forceX, forceY, select, type BrushBehavior } from "d3";
 import { hexbin } from "d3-hexbin";
 import { Info, SquareDashedMousePointer } from "lucide-react";
 import { ui } from "../../governance/ui";
@@ -8,77 +8,77 @@ import type { ContextMap, ContextMapPoint } from "../../types";
 import { useMapZoom } from "./useMapZoom";
 import { ZoomControls } from "./ZoomControls";
 
-/** What a review hexagon's colour shows. */
-export type MapMetric = "disputed" | "split" | "targets" | "reviewed";
-
-/** Each colour metric: a one-hue light-to-dark ramp, matching the queue's bars where it has one. */
-const METRICS: Record<MapMetric, { label: string; legend: string; hue: string; value: (points: ContextMapPoint[], reviewed: Set<string>) => number; low: string; high: string }> = {
-  disputed: { label: "Disagree", legend: "Sources disagree", hue: ui.disagree, low: "0%", high: "100%",
-    value: (points) => points.filter((p) => p.disputed).length / points.length },
-  split: { label: "Annotators", legend: "Annotators differ", hue: "#475569", low: "0%", high: "100%",
-    value: (points) => points.filter((p) => p.split).length / points.length },
-  // Annotation diversity: distinct targets proposed per mention, 1 (all agree) to 3 or more.
-  targets: { label: "Targets", legend: "Targets per mention", hue: "#5b4bb7", low: "1", high: "3+",
-    value: (points) => Math.min(1, (points.reduce((sum, p) => sum + p.targets, 0) / points.length - 1) / 2) },
-  reviewed: { label: "Reviewed", legend: "Reviewed (decision saved)", hue: "#0f766e", low: "0%", high: "100%",
-    value: (points, reviewed) => points.filter((p) => reviewed.has(p.case_id)).length / points.length },
-};
-const ramp = (hue: string) => interpolateLab("#eef1f5", hue);
+/** Which review mentions a hexagon counts: all, or only those with the queue's chosen problem. */
+export type MapFilter = "all" | "disputed" | "splits";
 
 type Props = {
   map: ContextMap;
-  /** Review items currently listed (search and filter applied): only their mentions are coloured. */
+  /** Review items currently listed (search and filter applied): only their mentions are counted. */
   visibleCaseIds: Set<string>;
   titles: Map<string, string>;
   openCaseId: string;
-  reviewed: Set<string>;
-  metric: MapMetric;
-  metrics: MapMetric[];
-  onMetric: (metric: MapMetric) => void;
+  filter: MapFilter;
+  /** The open item's mention being read in View 2, drawn as a ringed dot. */
+  selectedOccurrenceId?: string | null;
+  onSelectOccurrence?: (occurrenceId: string) => void;
   /** Mentions in a clicked hexagon or a brushed area, or null to clear. */
   onArea: (points: ContextMapPoint[] | null) => void;
   /** Mentions of the current area (clicked hexagon or brush); the rest of the map recedes. */
   areaIds?: Set<string> | null;
 };
 
+// The table map's encoding (MentionHexMap): one blue for review mentions, a faint corpus, dark dots.
 const W = 260, H = 196, PAD = 6, R = 6;
-const OPEN = "#1f5fb0";
+const BLUE = "#246ea8", FAINT = "#e7edf2", POINT = "#0d4f7a", MUTED = "#d8e1e8";
+const counts = (filter: MapFilter) => (p: ContextMapPoint) => filter === "all" || (filter === "disputed" ? p.disputed : Boolean(p.split));
 
-type Bin = { x: number; y: number; points: ContextMapPoint[] };
+type Bin = { x: number; y: number; points: ContextMapPoint[]; weight: number };
 
 /**
- * View 1's context map for a text dataset: the table map's hexmap (MentionHexMap) over a label-blind
- * MiniLM + UMAP layout of every corpus mention, so nearby hexagons hold mentions whose sentences read
- * alike. Two encodings only: colour (one chosen measure of the review mentions in a hexagon) and a
- * blue outline (the open item). Grey is the corpus, as a plain backdrop. Click a hexagon, or brush an
- * area, to narrow the queue and highlight its mentions; the count is in the hover text.
+ * View 1's context map for a text dataset, drawn like the table map (MentionHexMap) over a
+ * label-blind MiniLM + UMAP layout of every corpus mention: nearby hexagons hold mentions whose
+ * sentences read alike. A faint grey hexagon is the corpus (darker = more mentions); a blue one
+ * holds review mentions (darker = more of them, counting only the queue's chosen problem); dark
+ * dots are the open item's own mentions (click one to read it in View 2; the ringed one is being
+ * read). Click a hexagon, or brush an area, to narrow the queue and highlight its mentions.
  */
-export function ContextHexMap({ map, visibleCaseIds, titles, openCaseId, reviewed, metric, metrics, onMetric, onArea, areaIds = null }: Props) {
+export function ContextHexMap({ map, visibleCaseIds, titles, openCaseId, filter, selectedOccurrenceId = null, onSelectOccurrence, onArea, areaIds = null }: Props) {
   const [brushing, setBrushing] = useState(false);
   const [hover, setHover] = useState<string | null>(null);
   const { svgRef, view, zoomBy, resetZoom } = useMapZoom(W, H, () => !brushing);
   const sx = (x: number) => PAD + x * (W - 2 * PAD);
   const sy = (y: number) => PAD + y * (H - 2 * PAD);
-  const layout = useMemo(() => hexbin<[number, number]>().radius(R).extent([[0, 0], [W, H]]), []);
   const corpus = useMemo(() => {
     const xs = map.corpus?.xs ?? [], ys = map.corpus?.ys ?? [];
-    return layout(xs.map((x, i) => [sx(x), sy(ys[i])] as [number, number])).map((bin) => ({ x: bin.x, y: bin.y }));
-  }, [map, layout]);
+    const bins = hexbin<[number, number]>().radius(R).extent([[0, 0], [W, H]])(xs.map((x, i) => [sx(x), sy(ys[i])] as [number, number]));
+    const max = Math.max(1, ...bins.map((bin) => bin.length));
+    return bins.map((bin) => ({ x: bin.x, y: bin.y, density: bin.length / max }));
+  }, [map]);
   const points = useMemo(() => (map.review ?? []).filter((point) => visibleCaseIds.has(point.case_id)), [map, visibleCaseIds]);
   const bins = useMemo<Bin[]>(() => {
     // The corpus grid's radius and extent, so review hexagons sit exactly on corpus hexagons.
     const grouped = hexbin<ContextMapPoint>().x((p) => sx(p.x)).y((p) => sy(p.y)).radius(R).extent([[0, 0], [W, H]])(points);
-    return grouped.map((bin) => ({ x: bin.x, y: bin.y, points: [...bin] }));
-  }, [points]);
-  const color = ramp(METRICS[metric].hue);
-  const hexPath = (radius: number) => hexbin().radius(radius).hexagon();
+    return grouped.map((bin) => ({ x: bin.x, y: bin.y, points: [...bin], weight: bin.filter(counts(filter)).length }));
+  }, [points, filter]);
+  const maxWeight = Math.max(1, ...bins.map((bin) => bin.weight));
+  // The open item's mentions, where the map places them; near-identical sentences would stack, so a
+  // short collision pass keeps every dot visible and clickable close to its position.
+  const dots = useMemo(() => {
+    const anchored = (map.review ?? []).filter((p) => p.case_id === openCaseId).map((p) => ({ id: p.id, x: sx(p.x), y: sy(p.y), ax: sx(p.x), ay: sy(p.y) }));
+    const simulation = forceSimulation(anchored).force("x", forceX<(typeof anchored)[number]>((d) => d.ax).strength(0.35))
+      .force("y", forceY<(typeof anchored)[number]>((d) => d.ay).strength(0.35)).force("collide", forceCollide(2.5)).stop();
+    for (let tick = 0; tick < 80; tick += 1) simulation.tick();
+    return anchored.map((d) => ({ id: d.id, x: Math.max(2, Math.min(W - 2, d.x)), y: Math.max(2, Math.min(H - 2, d.y)) }));
+  }, [map, openCaseId]);
+  const hexPath = hexbin().radius(R).hexagon();
+  const openTitle = titles.get(openCaseId) ?? "the open item";
+  const what = filter === "all" ? "" : filter === "disputed" ? " where sources disagree" : " where annotators differ";
   const describe = (bin: Bin) => {
     const byItem = new Map<string, number>();
     for (const p of bin.points) byItem.set(p.case_id, (byItem.get(p.case_id) ?? 0) + 1);
     const names = [...byItem].sort((a, b) => b[1] - a[1]).map(([id]) => titles.get(id) ?? id);
-    const share = METRICS[metric].value(bin.points, reviewed);
-    const measure = metric === "targets" ? `${(bin.points.reduce((s, p) => s + p.targets, 0) / bin.points.length).toFixed(1)} targets per mention` : `${Math.round(share * 100)}% ${METRICS[metric].legend.toLowerCase()}`;
-    return `${bin.points.length} ${bin.points.length === 1 ? "mention" : "mentions"} · ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` +${names.length - 3}` : ""} · ${measure}`;
+    const count = filter === "all" ? `${bin.points.length} ${bin.points.length === 1 ? "mention" : "mentions"}` : `${bin.weight} of ${bin.points.length} mentions${what}`;
+    return `${count} · ${names.slice(0, 3).join(", ")}${names.length > 3 ? ` +${names.length - 3}` : ""}`;
   };
   // An area brush (toggle): the drag selects instead of panning; the result narrows the queue.
   const brushLayer = useRef<SVGGElement>(null);
@@ -104,64 +104,65 @@ export function ContextHexMap({ map, visibleCaseIds, titles, openCaseId, reviewe
     return () => { layer.on(".brush", null); layer.selectAll("*").remove(); };
   }, [brushing, onArea]);
 
-  return <div data-testid="context-hexmap" className="relative px-2 pb-1">
+  return <div data-testid="context-hexmap" className="relative border-b border-slate-200 px-2 pb-1">
     <div className="relative">
-    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className={cx("block h-auto w-full touch-none rounded-md bg-slate-50/60", brushing ? "cursor-crosshair" : view.k > 1 ? "cursor-grab active:cursor-grabbing" : "")}
+    <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className={cx("block h-auto w-full touch-none", brushing ? "cursor-crosshair" : view.k > 1 ? "cursor-grab active:cursor-grabbing" : "")}
       role="img" aria-label="Context map of the review items' mentions" onMouseLeave={() => setHover(null)}>
       <g transform={`translate(${view.x},${view.y}) scale(${view.k})`}>
-        {corpus.map((bin, index) => <path key={index} d={hexPath(R)} transform={`translate(${bin.x},${bin.y})`} fill="#e2e8f0" />)}
+        {corpus.map((bin, index) => <path key={index} d={hexPath} transform={`translate(${bin.x},${bin.y})`} fill={FAINT} fillOpacity={0.25 + 0.6 * Math.sqrt(bin.density)} />)}
         {bins.map((bin) => {
-          const value = METRICS[metric].value(bin.points, reviewed);
-          const isOpen = bin.points.some((p) => p.case_id === openCaseId);
+          const on = bin.weight > 0;
           const inArea = !areaIds || bin.points.some((p) => areaIds.has(p.id));
-          return <path key={`${bin.x}:${bin.y}`} data-testid="map-hex" data-count={bin.points.length} data-value={value.toFixed(2)} data-open={isOpen || undefined}
-            d={hexPath(R)} transform={`translate(${bin.x},${bin.y})`} fill={color(0.15 + 0.85 * value)} fillOpacity={inArea ? 1 : 0.3}
-            stroke={isOpen ? OPEN : "#ffffff"} strokeWidth={(isOpen ? 1.4 : 0.5) / view.k}
+          return <path key={`${bin.x}:${bin.y}`} data-testid="map-hex" data-count={bin.points.length} data-weight={bin.weight}
+            data-open={bin.points.some((p) => p.case_id === openCaseId) || undefined}
+            d={hexPath} transform={`translate(${bin.x},${bin.y})`} fill={on ? BLUE : MUTED}
+            fillOpacity={(on ? 0.12 + 0.88 * Math.sqrt(bin.weight / maxWeight) : 0.35) * (inArea ? 1 : 0.3)} stroke="#ffffff" strokeWidth={0.6 / view.k}
             className="cursor-pointer" onMouseEnter={() => setHover(describe(bin))} onClick={() => onArea(bin.points)}>
             <title>{describe(bin)}</title>
           </path>;
         })}
+        {dots.map((dot) => {
+          const selected = dot.id === selectedOccurrenceId;
+          return <circle key={dot.id} data-testid="map-mention" data-occurrence={dot.id} data-selected={selected || undefined} cx={dot.x} cy={dot.y}
+            r={(selected ? 3.2 : 2.1) / Math.sqrt(view.k)} fill={selected ? "#ffffff" : POINT} stroke={selected ? POINT : "#ffffff"} strokeWidth={(selected ? 1.6 : 0.6) / view.k}
+            className="cursor-pointer" onMouseEnter={() => setHover(`${openTitle} · ${selected ? "the mention you're reading" : "click to read this mention"}`)}
+            onClick={(event) => { event.stopPropagation(); onSelectOccurrence?.(dot.id); }}>
+            <title>{selected ? `The ${openTitle} mention you're reading` : `Read this mention of ${openTitle}`}</title>
+          </circle>;
+        })}
       </g>
       <g ref={brushLayer} />
     </svg>
-    {(hover || Boolean(areaIds)) && <div className="pointer-events-none absolute inset-x-1 bottom-1 flex items-center justify-between gap-2 rounded bg-white/90 px-1.5 py-0.5 text-[12px] text-slate-600 shadow-sm">
-      <span data-testid="map-caption" className="min-w-0 truncate">{hover ?? "Queue narrowed to the selected area"}</span>
-      {Boolean(areaIds) && <button type="button" data-testid="map-clear-area" onClick={() => onArea(null)} className={cx(ui.link, "pointer-events-auto shrink-0")}>Clear area</button>}
-    </div>}
     </div>
     <ZoomControls zoomBy={zoomBy} resetZoom={resetZoom} zoomed={view.k > 1.01}>
       <button type="button" aria-label="Select an area" aria-pressed={brushing} title="Select an area (drag)" onClick={() => setBrushing(!brushing)}
         className={cx("grid h-5 w-5 place-items-center border-b border-slate-200", brushing ? "bg-slate-800 text-white" : "text-slate-600 hover:bg-slate-100")}><SquareDashedMousePointer size={12} /></button>
     </ZoomControls>
-    <MapLegend map={map} metric={metric} metrics={metrics} onMetric={onMetric} reviewCount={(map.review ?? []).length} />
+    <div className="flex min-h-[18px] items-center justify-between gap-2 text-[12px] text-slate-500">
+      <span data-testid="map-caption" className="min-w-0 truncate">{hover ?? (areaIds ? "Queue narrowed to the selected area"
+        : dots.length ? `● ${dots.length} mentions of ${openTitle} · click a dot to read it` : "Hexagons: review mentions by context")}</span>
+      {areaIds && <button type="button" data-testid="map-clear-area" onClick={() => onArea(null)} className={cx(ui.link, "shrink-0")}>Clear area</button>}
+    </div>
+    <MapLegend map={map} filter={filter} reviewCount={(map.review ?? []).length} />
   </div>;
 }
 
-/** Every encoding on the map, with what it means; how positions are made opens from "About". */
-function MapLegend({ map, metric, metrics, onMetric, reviewCount }: { map: ContextMap; metric: MapMetric; metrics: MapMetric[]; onMetric: (metric: MapMetric) => void; reviewCount: number }) {
-  const color = ramp(METRICS[metric].hue);
-  const hex = (radius: number, fill: string, stroke = "none") => <svg width={14} height={14} viewBox="-7 -7 14 14" aria-hidden="true" className="shrink-0"><path d={hexbin().radius(radius).hexagon()} fill={fill} stroke={stroke} strokeWidth={1.3} /></svg>;
+/** Every mark on the map, with what it means; how positions are made opens from "About". */
+function MapLegend({ map, filter, reviewCount }: { map: ContextMap; filter: MapFilter; reviewCount: number }) {
+  const hex = (fill: string, opacity = 1) => <svg width={12} height={12} viewBox="-7 -7 14 14" aria-hidden="true" className="shrink-0"><path d={hexbin().radius(6.5).hexagon()} fill={fill} fillOpacity={opacity} /></svg>;
   const evaluation = map.evaluation ?? {};
-  return <div data-testid="map-legend" className="space-y-0.5 px-2 pt-1 text-[12px] text-slate-500">
-    <div className="flex items-center gap-1.5">
-      {/* The colour's meaning is the selector itself: one measure at a time. */}
-      <select aria-label="Colour hexagons by" data-testid="map-metric" value={metric} onChange={(event) => onMetric(event.target.value as MapMetric)}
-        className={cx("min-w-0 flex-1 truncate rounded bg-transparent py-0.5 text-[12.5px] font-semibold text-slate-700 hover:bg-slate-100", ui.focus)}>
-        {metrics.map((key) => <option key={key} value={key}>{METRICS[key].legend}</option>)}
-      </select>
-      <span className="inline-flex shrink-0 items-center gap-1 tabular-nums">{METRICS[metric].low}<span aria-hidden="true" className="h-2 w-9 rounded-sm" style={{ background: `linear-gradient(90deg, ${color(0.15)}, ${color(1)})` }} />{METRICS[metric].high}</span>
-    </div>
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5">
-    <span className="inline-flex items-center gap-1" title={`Where the dataset's other ${(map.corpus_count ?? 0).toLocaleString()} mentions are`}>{hex(5, "#e2e8f0")}rest of corpus</span>
-    <span className="inline-flex items-center gap-1">{hex(5, "none", OPEN)}open item</span>
+  return <div data-testid="map-legend" className="flex flex-wrap items-center gap-x-2.5 gap-y-0.5 text-[12px] text-slate-500">
+    <span className="inline-flex items-center gap-1" title={`Darker = more review mentions in the hexagon${filter === "all" ? "" : filter === "disputed" ? " where sources disagree" : " where annotators differ"}`}>{hex(BLUE, 0.2)}{hex(BLUE, 0.6)}{hex(BLUE)}
+      {filter === "all" ? "mentions" : filter === "disputed" ? "disagree" : "differ"}</span>
+    <span className="inline-flex items-center gap-1"><span aria-hidden="true" className="h-2 w-2 rounded-full" style={{ background: POINT }} />open item</span>
+    <span className="inline-flex items-center gap-1" title={`Where the dataset's other ${(map.corpus_count ?? 0).toLocaleString()} mentions are`}>{hex(FAINT)}corpus</span>
     <details className="group relative ml-auto">
       <summary className={cx("inline-flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden hover:text-[#155d8d]", ui.focus)}><Info size={14} aria-label="About this map" /></summary>
       <div data-testid="map-about" className="absolute right-0 z-20 mt-1 w-64 rounded-md bg-white p-2.5 text-[12px] leading-snug text-slate-600 shadow-lg ring-1 ring-slate-200">
         <p className="m-0">Position: each mention's sentence, embedded with MiniLM and laid out with UMAP. Nearby means similar wording and context. Labels, references and outcomes are not used to place mentions.</p>
-        <p className="m-0 mt-1">Coloured hexagons: the {reviewCount} mentions of this dataset's review items; hover one for its count. Click one, or drag an area with the select tool, to narrow the queue.</p>
+        <p className="m-0 mt-1">Blue hexagons: the {reviewCount} mentions of this dataset's review items; darker holds more (only the chosen problem, when a filter is on). Dots: the open item's mentions. Click a hexagon, or drag an area with the select tool, to narrow the queue.</p>
         <p className="m-0 mt-1">{(map.corpus_count ?? 0).toLocaleString()} corpus mentions ({map.corpus_source}).{typeof evaluation.trustworthiness_k10 === "number" ? ` Neighbourhood trustworthiness ${evaluation.trustworthiness_k10.toFixed(2)};` : ""}{typeof evaluation.shuffled_knn10_overlap === "number" ? ` ${Math.round(evaluation.shuffled_knn10_overlap * 100)}% of near neighbours stay together when the input order changes, so read regions, not exact spots.` : ""}</p>
       </div>
     </details>
-    </div>
   </div>;
 }

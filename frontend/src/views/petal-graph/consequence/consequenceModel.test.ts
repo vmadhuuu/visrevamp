@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { bridgedCases, cases, plans } from "../../../test/referencePlanFixtures";
-import { compareOutcomes, groupSummary, overlayOutcomes, targetLegend, TARGET_HUES } from "./consequenceModel";
+import { appliesIn, compareOutcomes, entityDistribution, groupSummary, overlapParts, overlayOutcomes, targetLegend, TARGET_HUES } from "./consequenceModel";
 
 const caseIdOf = (occurrenceId: string) => `reference-plan:${occurrenceId}`;
 const text = (caseId: keyof typeof cases) => {
@@ -72,5 +72,17 @@ describe("consequence overlay data contract", () => {
     expect(rows.reduce((sum, row) => sum + row.differs, 0)).toBe(3);
     // All three conflicts sit in one document: the one where CleanCoNLL keeps NIL.
     expect(rows.filter((row) => row.conflicting > 0)).toHaveLength(1);
+  });
+
+  it("reads applicability only from the planner's scope members, apart from outcomes; overlap is a four-part split", () => {
+    const base = plans.wallStreetConstraintPreview;
+    expect(appliesIn(base, Object.keys(base.decisions), caseIdOf)).toBeNull(); // recorded plans predate scope_members: unavailable, not guessed
+    const occurrences = base.outcomes.map((outcome) => outcome.occurrence_id);
+    const plan = { ...base, scope_members: { d1: { in: occurrences.slice(0, 4), excluded: [], stopped: [] }, d2: { in: occurrences.slice(2, 6), excluded: occurrences.slice(6, 7), stopped: [] } } };
+    const a = appliesIn(plan, ["d1"], caseIdOf)!, b = appliesIn(plan, ["d2"], caseIdOf)!;
+    const parts = overlapParts(occurrences.map(caseIdOf), a, b);
+    expect([parts.aOnly.length, parts.both.length, parts.bOnly.length, parts.neither.length]).toEqual([2, 2, 2, occurrences.length - 6]);
+    expect(parts.neither).toContain(caseIdOf(occurrences[6])); // an exception of d2 is not where d2 applies
+    expect(entityDistribution([caseIdOf(occurrences[0])], overlayOutcomes(base, caseIdOf))).toHaveLength(1);
   });
 });

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { ChevronDown } from "lucide-react";
 import { labelKey } from "../../governance/decisionForm";
 import { currentLabel, evidenceRows } from "../../governance/model";
 import { ui } from "../../governance/ui";
@@ -33,7 +34,12 @@ export function MentionStrip({ caseData, occurrence, legend, highlighted, onSele
   const disputed = useMemo(() => new Set(caseData.occurrences.filter((item) => evidenceRows(caseData, item).some((row) => row.differs)).map((item) => item.id)), [caseData]);
   if (caseData.occurrences.length < 2) return null;
   const gap = documents.length > 40 ? "gap-px" : "gap-[3px]";
-  return <div className="mt-2">
+  return <details data-testid="mention-strip-details" className="group mt-2 rounded-lg border border-slate-200/80 bg-slate-50/70 px-3 py-2">
+    <summary className={cx("flex cursor-pointer list-none items-center justify-between gap-2 text-[12.5px] font-medium text-slate-700 [&::-webkit-details-marker]:hidden", ui.focus)}>
+      <span>Where else does “{occurrence.surface}” appear? <span className="font-normal text-slate-500">{caseData.occurrences.length} mentions · {documents.length} documents</span></span>
+      <ChevronDown size={15} aria-hidden="true" className="shrink-0 text-slate-500 transition-transform group-open:rotate-180" />
+    </summary>
+    <p className="mb-2 mt-2 text-[12px] leading-snug text-slate-500">Each mark is one mention, grouped by document. The colour is its current entity; an amber dot signals source disagreement. Select a mark to inspect it.</p>
     <div role="group" aria-label="This item's mentions, by document" data-testid="mention-strip" className={cx("flex h-[18px] items-end", gap)}>
       {documents.map((document) => {
         const here = document.id === occurrence.document_id;
@@ -54,10 +60,9 @@ export function MentionStrip({ caseData, occurrence, legend, highlighted, onSele
         </div>;
       })}
     </div>
-    <div className={cx("mt-1 flex flex-wrap items-center gap-x-3", ui.meta)}>
-      <span>{caseData.occurrences.length} mentions · {documents.length} {documents.length === 1 ? "document" : "documents"}</span>
+    <div className={cx("mt-1.5 flex flex-wrap items-center gap-x-3", ui.meta)}>
       <span className="inline-flex items-center gap-1"><span aria-hidden="true" className="inline-block h-2.5 w-1 rounded-[1px] bg-slate-400" />entity under review</span>
       {disputed.size > 0 && <span className="inline-flex items-center gap-1"><span aria-hidden="true" className="h-1 w-1 rounded-full" style={{ background: ui.disagree }} />sources disagree</span>}
     </div>
-  </div>;
+  </details>;
 }

@@ -152,29 +152,6 @@ export function groupSummary(groupOf: Map<string, string>, outcomes: Map<string,
   return summary;
 }
 
-/** What an outcome amounts to, for comparing mentions within a context group. */
-export const outcomeSignature = (outcome: OverlayOutcome) =>
-  `${outcome.status}|${outcome.status === "changed" || outcome.status === "conflicting" ? outcome.towards.join("+") : outcome.currentKey}`;
-
-/**
- * Exceptional mentions: within a context group of at least `minSize`, those whose outcome differs
- * from a clear group majority (at least `share` of the group). Generic: it compares outcomes only.
- */
-export function exceptionalMentions(groupOf: Map<string, string>, outcomes: Map<string, OverlayOutcome>, minSize = 3, share = 0.6) {
-  const byGroup = new Map<string, string[]>();
-  for (const [caseId, group] of groupOf) if (outcomes.has(caseId)) byGroup.set(group, [...(byGroup.get(group) ?? []), caseId]);
-  const out = new Set<string>();
-  for (const members of byGroup.values()) {
-    if (members.length < minSize) continue;
-    const counts = new Map<string, number>();
-    for (const id of members) { const key = outcomeSignature(outcomes.get(id)!); counts.set(key, (counts.get(key) ?? 0) + 1); }
-    const [majority, size] = [...counts.entries()].sort((a, b) => b[1] - a[1])[0];
-    if (size / members.length < share) continue;
-    for (const id of members) if (outcomeSignature(outcomes.get(id)!) !== majority) out.add(id);
-  }
-  return out;
-}
-
 /** Per petal: outcome statuses and the targets mentions would carry after the plan (for the petal bands). */
 export function petalDistribution(members: string[], outcomes: Map<string, OverlayOutcome>) {
   const status: Record<OutcomeStatus, number> = { changed: 0, retained: 0, blocked: 0, conflicting: 0, unresolved: 0 };
@@ -188,4 +165,50 @@ export function petalDistribution(members: string[], outcomes: Map<string, Overl
     targets.set(key, (targets.get(key) ?? 0) + 1);
   }
   return { status, targets: [...targets.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])) };
+}
+
+/** Current (working) labels among some mentions, most frequent first: the interpretation mix. */
+export function entityDistribution(members: string[], outcomes: Map<string, OverlayOutcome>) {
+  const counts = new Map<string, number>();
+  for (const id of members) {
+    const outcome = outcomes.get(id);
+    if (outcome) counts.set(outcome.currentKey, (counts.get(outcome.currentKey) ?? 0) + 1);
+  }
+  return [...counts.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+}
+
+/**
+ * Where a set of decisions applies in a plan: the union of their scopes' `in` members, as case ids.
+ * Read only from the planner's exact `scope_members`; null when the plan does not report them, so
+ * applicability is never guessed from outcomes (an in-scope decision may change nothing).
+ */
+export function appliesIn(plan: RepairPlan | undefined, decisionIds: Iterable<string>, caseIdOf: (occurrenceId: string) => string | null): Set<string> | null {
+  if (!plan?.scope_members) return null;
+  const out = new Set<string>();
+  for (const id of decisionIds) for (const occurrenceId of plan.scope_members[id]?.in ?? []) {
+    const caseId = caseIdOf(occurrenceId);
+    if (caseId) out.add(caseId);
+  }
+  return out;
+}
+
+export type OverlapPart = "aOnly" | "both" | "bOnly" | "neither";
+export const OVERLAP_PARTS: OverlapPart[] = ["aOnly", "both", "bOnly", "neither"];
+
+/** The four-part split of mentions by applicability of A and B. Overlap is not conflict. */
+export function overlapParts(ids: string[], a: Set<string>, b: Set<string>): Record<OverlapPart, string[]> {
+  const parts: Record<OverlapPart, string[]> = { aOnly: [], both: [], bOnly: [], neither: [] };
+  for (const id of ids) parts[a.has(id) ? (b.has(id) ? "both" : "aOnly") : b.has(id) ? "bOnly" : "neither"].push(id);
+  return parts;
+}
+
+/** One sentence for an outcome: status, target and what decided, blocked or competed. */
+export function explainOutcome(outcome: OverlayOutcome | null | undefined, text: (key: string | null) => string, decisionText: (id: string) => string) {
+  if (!outcome) return "no outcome";
+  const by = outcome.decidedBy.length ? ` by ${outcome.decidedBy.map(decisionText).join("; ")}` : "";
+  if (outcome.status === "changed") return `changes to ${text(outcome.proposedKey)}${by}`;
+  if (outcome.status === "conflicting") return `conflict: ${outcome.conflicting.map((item) => `${decisionText(item.decision_id)} wants ${text(item.proposed ? labelKey(item.proposed) : null)}`).join(" vs ")}`;
+  if (outcome.status === "blocked") return `keeps ${text(outcome.currentKey)}; ${outcome.blocked.map((block) => `${decisionText(block.decision_id)} would assign ${text(labelKey(block.would_assign))}, stopped by ${block.by.replaceAll("_", " ")}`).join("; ")}`;
+  if (outcome.status === "unresolved") return `unresolved: ${outcome.reason}`;
+  return outcome.decidedBy.length ? `keeps ${text(outcome.currentKey)}${by}` : `keeps ${text(outcome.currentKey)} (no decision applies)`;
 }

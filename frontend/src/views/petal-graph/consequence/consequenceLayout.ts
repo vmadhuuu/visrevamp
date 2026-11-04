@@ -1,22 +1,24 @@
-import { Delaunay, pointRadial } from "d3";
 import { DOCUMENT_GROUPING, groupOf as groupOfGrouping, MAX_PETALS } from "../../../governance/model";
-import type { AnnotationCase, BoundaryInferenceNode, PlanCase, PlanOccurrence } from "../../../types";
-import type { Placed } from "../evidence-field/fieldConstants";
-import { contextSectors, type ContextRow } from "../layout/evidenceField";
+import type { AnnotationCase, BoundaryInference, BoundaryInferenceNode, PlanCase, PlanOccurrence } from "../../../types";
+import { computeFieldLayout } from "../evidence-field/fieldLayout";
+import { layoutGroupLabels } from "../evidence-field/labelLayout";
+import { contextRegions } from "../evidence-field/petalRegions";
+import { pathDistance, type ContextRow } from "../layout/evidenceField";
 import { contextMetric, medoid, type Point } from "./contextGroups";
 
 export { contextDistance } from "./contextGroups";
 
 /**
- * Stable geometry for View 4's Consequences mode: the petal field of Boundary mode (petals =
- * context groups around a centre, the same sectors and petal outlines), packed so every petal is
- * filled rather than strung along one rim.
+ * Geometry for View 4's Consequences mode: the original evidence field itself. The same layout
+ * engine as Boundary mode (`computeFieldLayout`, radial: context petals as sectors, each mention at
+ * its distance from the pole, the 160-tick collision pass, fitted to the frame), the same petal
+ * regions (`contextRegions`) and the same group labels (`layoutGroupLabels`).
  *
- * Inputs are label-free and decision-free: each mention's context group and its source context.
- * Within a petal, mentions fill rings outward from the centre in order of how typical their context
- * is of the petal (distance to the petal's medoid: MiniLM map distance when the dataset has a
- * context map, word overlap otherwise). No plan, reference label, prediction, evaluation outcome or
- * selection is an input, so candidates A and B, and any selection, are drawn on identical positions.
+ * Only the inputs differ, and they are label-free and decision-free: the pole is the population's
+ * most typical context (its context medoid), a mention's distance is −ln of its context similarity
+ * to that mention (MiniLM context map when the dataset has one, word overlap otherwise), and petals
+ * are the context groups. No plan, reference label, prediction, outcome, applicability or selection
+ * is an input, so the default state, a draft, candidates A and B and any selection share one layout.
  */
 
 export type OverlayItem = { caseId: string; occurrenceId: string; group: string; groupLabel: string; distance: number };
@@ -52,24 +54,87 @@ export function overlayItems(
   return folded;
 }
 
-/** Keeps the MAX_PETALS - 1 largest groups and folds the rest into one labelled "other" petal. */
+/**
+ * Petals worth drawing: tiny groups (one mention; two in a population of 20 or more) fold together
+ * when there are several of them (a petal of one says little), and beyond MAX_PETALS - 1 groups
+ * the smallest fold into one "other" petal.
+ */
 export function foldGroups(items: OverlayItem[], groupingLabel = DOCUMENT_GROUPING.label): OverlayItem[] {
   const sizes = new Map<string, number>();
   for (const item of items) sizes.set(item.group, (sizes.get(item.group) ?? 0) + 1);
-  if (sizes.size <= MAX_PETALS) return items.map((item) => ({ ...item }));
-  const kept = new Set([...sizes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).slice(0, MAX_PETALS - 1).map(([group]) => group));
-  const folded = sizes.size - kept.size;
-  return items.map((item) => (kept.has(item.group) ? { ...item } : { ...item, group: "__other__", groupLabel: `${folded} other ${groupingLabel.toLowerCase()}s` }));
+  const ranked = [...sizes.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+  // "Tiny": one mention, or two in a population of 20 or more.
+  const tiny = (n: number) => n <= (items.length >= 20 ? 2 : 1);
+  const tinyGroups = ranked.filter(([, n]) => tiny(n)).length;
+  let kept = ranked.filter(([, n]) => tinyGroups < 2 || !tiny(n)).map(([group]) => group);
+  // Never fold a population into a single petal just because every group is tiny.
+  if (kept.length < 2) kept = ranked.map(([group]) => group);
+  if (kept.length === sizes.size && kept.length <= MAX_PETALS) return items.map((item) => ({ ...item }));
+  kept = kept.slice(0, MAX_PETALS - 1);
+  const keep = new Set(kept);
+  const folded = sizes.size - keep.size;
+  return items.map((item) => (keep.has(item.group) ? { ...item } : { ...item, group: "__other__", groupLabel: `${folded} other ${groupingLabel.toLowerCase()}s` }));
 }
 
-/** A layout-only node: it carries no machine proposal of any kind. */
-const layoutNode = (caseId: string): BoundaryInferenceNode => ({
+export type PetalRow = ContextRow & { caseIds: string[] };
+
+/** The population's most typical context and each mention's context similarity to it, with context paths. */
+export type ContextSeed = {
+  seed: string | null;
+  /** Context similarity to the seed in (0, 1]; the seed itself is 1. */
+  similarity: Map<string, number>;
+  /** Each mention's context path toward the seed: its most similar mention that is more similar to the seed. */
+  parent: Map<string, string>;
+  /** How many mentions' paths run through each mention (itself included), for link widths. */
+  uses: Map<string, number>;
+  source: "map" | "words";
+};
+
+/**
+ * The seed and context paths, from context alone (label-blind). Similarity is 1 − token Jaccard
+ * distance for word overlap, and exp(−d / median d) for distances on the MiniLM context map.
+ */
+export function contextSeed(planCase: PlanCase, items: OverlayItem[], position: (id: string) => Point | null = () => null): ContextSeed {
+  const occurrence = new Map(planCase.occurrences.map((item) => [item.id, item]));
+  const members = [...items].sort((a, b) => a.caseId.localeCompare(b.caseId));
+  const empty: ContextSeed = { seed: null, similarity: new Map(), parent: new Map(), uses: new Map(), source: "words" };
+  if (!members.length) return empty;
+  const metric = contextMetric(members.map((item) => occurrence.get(item.occurrenceId)!), position);
+  const all = members.map((_, i) => i);
+  const seed = medoid(all, metric.distance);
+  const toSeed = all.map((i) => metric.distance(i, seed));
+  const positive = toSeed.filter((d) => d > 1e-9).sort((a, b) => a - b);
+  const scale = positive.length ? positive[Math.floor(positive.length / 2)] : 1;
+  const similar = (d: number) => Math.max(0.02, Math.min(1, metric.source === "words" ? 1 - d : Math.exp(-d / scale)));
+  const similarity = new Map(all.map((i) => [members[i].caseId, i === seed ? 1 : Math.min(0.99, similar(toSeed[i]))]));
+  const parent = new Map<string, string>();
+  for (const i of all) {
+    if (i === seed) continue;
+    const mine = similarity.get(members[i].caseId)!;
+    let best = seed, bestSim = similar(metric.distance(i, seed));
+    for (const j of all) {
+      if (j === i || j === seed || similarity.get(members[j].caseId)! <= mine) continue;
+      const sim = similar(metric.distance(i, j));
+      if (sim > bestSim + 1e-12) { best = j; bestSim = sim; }
+    }
+    parent.set(members[i].caseId, members[best].caseId);
+  }
+  const uses = new Map(members.map((item) => [item.caseId, 1]));
+  for (const id of [...similarity.keys()].sort((a, b) => similarity.get(a)! - similarity.get(b)! || a.localeCompare(b))) {
+    const up = parent.get(id);
+    if (up) uses.set(up, uses.get(up)! + uses.get(id)!);
+  }
+  return { seed: members[seed].caseId, similarity, parent, uses, source: metric.source };
+}
+
+/** A layout-only node for the original layout engine: its connection is context similarity; it carries no proposal. */
+const layoutNode = (caseId: string, similarity: number): BoundaryInferenceNode => ({
   case_id: caseId, suggestion: "unresolved", teaching_role: "none", include_support: 0, exclude_support: 0, support_balance: 0,
-  evidence_mass: 0, positive_connection: 0, negative_connection: 0, eligible: true, reason_code: "consequence_overlay_layout", reason: "",
+  evidence_mass: 0, positive_connection: similarity, negative_connection: 0, eligible: true, reason_code: "consequence_context_layout", reason: "",
 });
 
-/** Petals: one per context group, ordered by size then id (stable), lettered like Boundary mode. */
-export function overlayRows(items: OverlayItem[], groupingLabel = "Document"): ContextRow[] {
+/** Petals: one per context group, ordered by size then id (stable), lettered as in Boundary mode. */
+export function overlayRows(items: OverlayItem[], groupingLabel = "Document", similarity: Map<string, number> = new Map(), documentOf: (caseId: string) => string = (id) => id): PetalRow[] {
   const groups = new Map<string, OverlayItem[]>();
   for (const item of items) groups.set(item.group, [...(groups.get(item.group) ?? []), item]);
   return [...groups.entries()]
@@ -77,69 +142,31 @@ export function overlayRows(items: OverlayItem[], groupingLabel = "Document"): C
     .map(([key, members], index) => {
       const letter = String.fromCharCode(65 + (index % 26));
       const ordered = [...members].sort((a, b) => a.distance - b.distance || a.occurrenceId.localeCompare(b.occurrenceId));
-      return { key, label: groupingLabel === "Document" ? `Document ${letter}` : members[0].groupLabel, letter, title: members[0].groupLabel, layout: null, example: "", tables: 1,
-        nodes: ordered.map((member) => layoutNode(member.caseId)), keys: [key] };
+      return {
+        key, label: groupingLabel === "Document" ? `Document ${letter}` : members[0].groupLabel, letter, title: groupingLabel === "Document" ? `Document ${letter}` : members[0].groupLabel,
+        // The original label's mini row (8 boxes wide) holds the petal's entity and outcome bars here.
+        layout: { columns: 8, valueColumn: null, headers: null }, example: "", tables: new Set(members.map((member) => documentOf(member.caseId))).size,
+        nodes: ordered.map((member) => layoutNode(member.caseId, similarity.get(member.caseId) ?? 0.02)), keys: [key], caseIds: ordered.map((member) => member.caseId),
+      };
     });
 }
 
-/** Where each petal's mentions go for a glyph radius r: ring by ring, inner rings first, centred in the petal. */
-function pack(rows: ContextRow[], sectors: Map<string, { start: number; end: number; mid: number }>, hub: number, r: number, spread = 1) {
-  const step = (2 * r + 2.8) * spread;
-  const spots: Array<{ row: number; caseId: string; radius: number; angle: number }> = [];
-  let reach = hub;
-  rows.forEach((row, index) => {
-    const sector = sectors.get(row.key)!;
-    let ring = 0, placed = 0;
-    while (placed < row.nodes.length) {
-      const radius = hub + 6 + step * (ring + 0.5);
-      const pad = Math.min(step / 2 / radius, (sector.end - sector.start) / 2);
-      const span = sector.end - sector.start - 2 * pad;
-      const capacity = Math.max(1, Math.floor(span * radius / step) + 1);
-      const take = Math.min(capacity, row.nodes.length - placed);
-      const gap = take > 1 ? Math.min(step / radius, span / (take - 1)) : 0;
-      for (let j = 0; j < take; j += 1)
-        spots.push({ row: index, caseId: row.nodes[placed + j].case_id, radius, angle: sector.mid + (j - (take - 1) / 2) * gap });
-      placed += take;
-      reach = Math.max(reach, radius + r);
-      ring += 1;
-    }
-  });
-  return { spots, reach };
-}
+/** Guide rings: context-similarity levels inside the drawn range (the original field's reference rings). */
+const LEVELS = [0.9, 0.7, 0.5, 0.3, 0.1];
+/** The original field's caption strip height when nothing is taught. */
+export const CAPTION_HEIGHT = 20;
 
-/**
- * The packed petal field: sectors as in Boundary mode (angle grows with a group's size, sublinearly,
- * so large groups also reach further out), a hub at the centre for the decision, and the largest
- * glyph radius (within bounds) at which every petal fits the frame.
- */
-export function consequenceLayout(items: OverlayItem[], size: { width: number; height: number }, radius = 5.5, groupingLabel = "Document") {
-  const rows = overlayRows(items, groupingLabel);
-  const sectors = contextSectors(rows.map((row) => ({ key: row.key, count: Math.pow(row.nodes.length, 0.6) })), rows.length > 1 ? 0.1 : 0.16, 0);
-  const centre = { x: size.width / 2, y: size.height / 2 + 4 };
-  const room = Math.max(60, Math.min(size.width / 2 - 64, size.height / 2 - 26));
-  const hub = Math.max(20, Math.min(30, room * 0.16));
-  // The largest glyph (from `radius` up to twice it, down to 3px) at which every petal fits.
-  let r = radius * 2, result = pack(rows, sectors, hub, r);
-  while (result.reach > room && r > 3) { r = Math.max(3, r - 0.25); result = pack(rows, sectors, hub, r); }
-  // A small population at full glyph size still leaves the field mostly empty: loosen the packing
-  // (up to twice the spacing) until the petals reach about two thirds of the room.
-  let spread = 1;
-  while (result.reach < room * 0.66 && spread < 2) { const next = pack(rows, sectors, hub, r, spread + 0.1); if (next.reach > room * 0.7) break; spread += 0.1; result = next; }
-  // Still too large at the smallest glyph: scale the whole drawing toward the centre.
-  const fit = result.reach > room ? room / result.reach : 1;
-  const placed: Placed[] = result.spots.map((spot) => {
-    const [dx, dy] = pointRadial(spot.angle, spot.radius * fit);
-    const x = centre.x + dx, y = centre.y + dy;
-    return { node: rows[spot.row].nodes.find((node) => node.case_id === spot.caseId)!, row: spot.row, teacher: null, anchorX: x, anchorY: y, x, y, exactRadius: spot.radius * fit, reach: "none" };
-  });
-  // Hit areas: up to 12px but never past half the distance to the nearest neighbour.
-  if (placed.length > 1) {
-    const delaunay = Delaunay.from(placed, (item) => item.x, (item) => item.y);
-    placed.forEach((item, index) => {
-      let nearest = Infinity;
-      for (const neighbour of delaunay.neighbors(index)) nearest = Math.min(nearest, Math.hypot(placed[neighbour].x - item.x, placed[neighbour].y - item.y));
-      item.hit = Math.max(r * fit + 1, Math.min(12, nearest / 2));
-    });
-  } else placed.forEach((item) => { item.hit = 12; });
-  return { placed, radialPole: centre, sectors, rows, glyph: r * fit, hub: hub * fit };
+/** The original evidence field's layout for a population, from context alone. */
+export function consequenceLayout(items: OverlayItem[], seed: ContextSeed, size: { width: number; height: number }, groupingLabel = "Document", documentOf?: (caseId: string) => string) {
+  const rows = overlayRows(items, groupingLabel, seed.similarity, documentOf);
+  const nodes = rows.flatMap((row) => row.nodes);
+  const { width, height: plotHeight } = size;
+  // The original glyph size: the population shares about 8.5% of the plot area.
+  const radius = Math.max(2.6, Math.min(6.2, Math.sqrt((width * plotHeight * 0.085) / (Math.PI * Math.max(1, nodes.length)))));
+  const inference = { nodes, positive_example_ids: seed.seed ? [seed.seed] : [], counterexample_ids: [], parameters: {} } as unknown as BoundaryInference;
+  const layout = computeFieldLayout({ inference, rows, width, plotHeight, captionHeight: CAPTION_HEIGHT, radius, mode: seed.seed ? "supporting" : "untaught", gates: { change: null, keep: null } });
+  const regions = contextRegions({ rows, placed: layout.placed, radialPole: layout.radialPole, sectors: layout.sectors, radius, axisY: plotHeight / 2 });
+  const labels = layoutGroupLabels(regions, rows, { width, captionHeight: CAPTION_HEIGHT, plotHeight });
+  const levels = LEVELS.filter((level) => pathDistance(level) <= layout.cap * 1.02);
+  return { ...layout, rows, regions, labels, radius, levels };
 }

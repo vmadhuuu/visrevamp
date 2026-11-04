@@ -19,22 +19,21 @@ describe("View 3 workflows", () => {
     expect(screen.getByRole("button", { name: "Keep current" })).toBeEnabled();
   });
 
-  it("opens on the decision menu and form; entity correction opens from a link and is unchanged", async () => {
+  it("opens on the decision card; entity correction opens from a link and is unchanged", async () => {
     vi.spyOn(api, "evidenceQuestions").mockReturnValue(new Promise(() => undefined));
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     const item = { ...developmentRegion.cases[0], dataset_metadata: { occurrence_id: "aida:1008:0", working_annotation_label: "Working (AIDA)" } };
     renderGoverned(<EvidenceWorkbench item={item} {...props} />, "wall-street", "aida:1008:0");
     expect(screen.queryByRole("tablist")).toBeNull();
-    expect(await screen.findByTestId("decision-menu")).toBeInTheDocument();
     expect(await screen.findByTestId("authority-decision-panel")).toBeInTheDocument();
     await userEvent.click(screen.getByTestId("open-entity-correction"));
     expect(screen.getByText("Working (AIDA)")).toBeInTheDocument();
     expect(screen.queryByTestId("authority-decision-panel")).toBeNull();
-    // The entity-correction view's own Keep current (the decision bar has one too).
+    // The entity-correction view's own Keep current.
     await userEvent.click(within(screen.getByTestId("entity-diagnosis")).getByRole("button", { name: "Keep current" }));
     expect(props.onCorrection).toHaveBeenCalledWith("keep", expect.anything(), "current");
-    // Any action in the menu returns to the decision form.
-    await userEvent.click(screen.getByTestId("decision-action-defer"));
+    // Back returns to the decision card.
+    await userEvent.click(screen.getByTestId("close-entity-correction"));
     expect(await screen.findByTestId("authority-decision-panel")).toBeInTheDocument();
     expect(screen.queryByText("Working (AIDA)")).toBeNull();
   });

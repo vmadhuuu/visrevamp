@@ -36,20 +36,27 @@ export function InterpretationAlignment({ caseData, occurrence, legend, names }:
 
   return (
     <section data-testid="evidence-comparison" aria-label="Interpretations of this mention" className="mt-3">
-      <h4 className={cx("m-0 mb-1", ui.label)}>Interpretations</h4>
+      <h4 className={cx("m-0 mb-2", ui.label)}>Entity interpretations <span className="ml-1 font-normal text-slate-500">(who suggests what)</span></h4>
 
-      {panel && <div data-testid="annotator-panel" data-disagreement={panel.disagreement} className="mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 rounded-lg bg-slate-50 px-3 py-2 text-[13px]">
-        <span className="text-slate-500">Is this a mention?</span>
-        <Pips n={panel.marked_by} size={panel.size} label={`${panel.marked_by} of ${panel.size} annotators marked a mention`} />
-        <span data-testid="annotator-detection" data-unmarked={unmarked}>
-          {panel.marked_by} of {panel.size} marked it{unmarked > 0 && <span className={ui.differs}> · {unmarked} marked nothing here</span>}
-        </span>
-        {spans.size > 1 && <span data-testid="annotator-span" className="basis-full text-slate-600">
-          <span className="text-slate-500">Words marked: </span>{[...spans.entries()].map(([text, n]) => <span key={text} className="mr-3 inline-block">“{text}” <span className="tabular-nums text-slate-500">{n}</span></span>)}
-        </span>}
-        {unmarked > 0 && <span data-testid="nil-vs-mention-note" className={cx("basis-full", ui.meta)}>
-          Marking nothing means “not a mention”, which is different from NIL (a mention with no matching entity). This review can relink a mention or mark it NIL; it cannot remove one.
-        </span>}
+      {panel && <div data-testid="annotator-panel" data-disagreement={panel.disagreement}
+        className="mb-3 rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="text-[13px] font-semibold text-slate-800">Did reviewers mark this as an entity?</span>
+          <Pips n={panel.marked_by} size={panel.size} label={`${panel.marked_by} of ${panel.size} annotators marked a mention`} />
+        </div>
+        <p data-testid="annotator-detection" data-unmarked={unmarked} className="m-0 mt-1 text-[13px] leading-relaxed text-slate-700">
+          <strong>{panel.marked_by} of {panel.size} marked it</strong> as an entity mention.
+          {unmarked > 0 && <> <strong className="text-amber-800">{unmarked} did not select this span.</strong></>}
+        </p>
+        {spans.size > 1 && <p data-testid="annotator-span" className="m-0 mt-1 text-[12px] text-slate-600">
+          Different text spans were selected: {[...spans.entries()].map(([text, n]) => <span key={text} className="mr-2 inline-block">“{text}” ({n})</span>)}
+        </p>}
+        {unmarked > 0 && <details className="group mt-1.5 text-[12px] text-slate-600">
+          <summary className="cursor-pointer font-medium text-[#155d8d]">What does this disagreement mean?</summary>
+          <p data-testid="nil-vs-mention-note" className="m-0 mt-1 leading-relaxed">
+            Not marking a span means the reviewer did not identify it as an entity mention. This is different from NIL: a mention that was identified, but has no suitable entity link. This editor cannot remove a mention.
+          </p>
+        </details>}
       </div>}
 
       <ul aria-label="Who proposes which entity" className="m-0 list-none space-y-1 p-0">
@@ -57,7 +64,7 @@ export function InterpretationAlignment({ caseData, occurrence, legend, names }:
           const isOpen = open === target.key;
           return <li key={target.key} data-testid="interpretation-target" data-current={target.current || undefined} data-sources={target.sources.map((s) => s.source).join(",")}
             data-annotators={target.annotators}
-            className={cx("rounded-lg px-3 py-1.5", target.current ? "bg-[#eef5fc] shadow-[inset_3px_0_0_#1f5fb0]" : "bg-slate-50")}>
+            className={cx("rounded-lg px-3 py-2", target.current ? "bg-[#eef5fc] shadow-[inset_3px_0_0_#1f5fb0]" : "bg-slate-50")}>
             <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : target.key)}
               className={cx("flex w-full items-start gap-2.5 text-left", ui.focus)}>
               <TargetSwatch target={legend.get(target.key)} />
@@ -65,7 +72,7 @@ export function InterpretationAlignment({ caseData, occurrence, legend, names }:
                 <span className="inline-flex flex-wrap items-baseline gap-x-2">
                   <strong data-testid={target.current ? "evidence-current" : undefined} title={labelText(target.label)}
                     className={cx("text-[14px] leading-snug", target.current ? "font-semibold text-slate-900" : "font-semibold text-slate-800")}>{entityName(target.label)}</strong>
-                  {target.current && <span className="text-[12px] font-medium text-[#1f5fb0]">under review</span>}
+                  {target.current && <span className="text-[12px] font-medium text-[#1f5fb0]">Current annotation</span>}
                 </span>
                 <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-0.5">
                   {target.sources.map((source) => {

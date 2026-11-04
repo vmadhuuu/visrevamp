@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { ArrowUpDown, CircleCheck, Search } from "lucide-react";
+import { CircleCheck, Search, Split, Users, X, type LucideIcon } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { governedHref, opportunityPriority as priority } from "../../app/startRoutes";
 import { Summary } from "../../components/Disclosure";
@@ -13,7 +13,7 @@ import { cx, scrollThin } from "../../styles/boundaryUi";
 import type { ContextMapPoint, PlanCaseSummary, PlanDataset } from "../../types";
 import { targetLegend } from "../petal-graph/consequence/consequenceModel";
 import { TargetSwatch } from "../source-context/marks";
-import { ContextHexMap, type MapMetric } from "./ContextHexMap";
+import { ContextHexMap } from "./ContextHexMap";
 import { DatasetStrip } from "./DatasetStrip";
 
 type Sort = "priority" | "name" | "size";
@@ -35,22 +35,31 @@ function sourceLabel(dataset: PlanDataset | undefined, source: string) {
   return dataset?.annotation_versions.find((version) => version.source === source)?.label ?? source;
 }
 
-/** The share of an item's mentions with a disagreement signal, as a thin bar: nothing to read, just compare. */
-function Share({ count, total, color, label }: { count: number; total: number; color: string; label: string }) {
-  return <span className="flex items-center gap-2" title={label}>
-    <span className="relative h-[5px] flex-1 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.max(count ? 4 : 0, (100 * count) / Math.max(1, total))}%`, background: color }} />
+/** The kinds of problem a review item can raise: one icon each, as in the table queue. */
+const ISSUES: Record<Exclude<Filter, "all">, { label: string; icon: LucideIcon; color: string; meaning: string }> = {
+  disputed: { label: "Sources disagree", icon: Split, color: ui.disagree, meaning: "A reference or AI source links some mentions to another entity." },
+  splits: { label: "Annotators differ", icon: Users, color: SPLIT, meaning: "The anonymous annotators did not all mark the same thing." },
+};
+
+/**
+ * An item's size and its problem in one bar (the table queue's bar): the length is its mentions
+ * against the largest item; the coloured start is how many of them have the problem in view.
+ */
+function ItemBar({ total, largest, part, color }: { total: number; largest: number; part: number; color: string | null }) {
+  return <span aria-hidden="true" className="mt-1 block h-1 overflow-hidden rounded-full bg-slate-100">
+    <span className="flex h-full overflow-hidden rounded-full bg-[#6e9bc5]" style={{ width: `${(100 * total) / Math.max(1, largest)}%` }}>
+      {color && part > 0 && <span className="h-full" style={{ width: `${(100 * part) / Math.max(1, total)}%`, background: color }} />}
     </span>
-    <span className="w-7 shrink-0 text-right text-[11.5px] tabular-nums" style={{ color: count ? color : "#94a3b8" }}>{count}</span>
   </span>;
 }
 
 /**
- * View 1 for a text dataset: what needs attention, as one quiet, searchable queue of the ACTIVE
- * dataset's review items. Each row is its name and size, with a thin bar for the share of mentions
- * where sources disagree (amber) and, when the dataset has an annotator panel, where annotators
- * differ (slate); the full sentence is the row's accessible description. Recurring disagreements
- * (as View 4's target marks) and the dataset's details open on demand. Nothing is case-specific.
+ * View 1 for a text dataset, laid out like the table queue: the context map, then one compact,
+ * searchable list of the ACTIVE dataset's review items. Each row is an icon per kind of problem
+ * (sources disagree, annotators differ), the item's name, its mentions, and one bar: its length is
+ * the mentions (against the largest item), its coloured start the mentions with the problem in
+ * view. The full sentence is the row's accessible description. Recurring disagreements (as View
+ * 4's target marks) and the dataset's details open on demand. Nothing is case-specific.
  */
 export function GovernanceOverview() {
   const governance = useGovernance();
@@ -58,7 +67,7 @@ export function GovernanceOverview() {
   const [sort, setSort] = useState<Sort>("priority");
   const [filter, setFilter] = useState<Filter>("all");
   const [allPatterns, setAllPatterns] = useState(false);
-  const [metric, setMetric] = useState<MapMetric | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
   // Review items in a hexagon or brushed area of the map; the queue narrows to them.
   const [areaPoints, setAreaPoints] = useState<ContextMapPoint[] | null>(null);
   const area = useMemo(() => (areaPoints ? new Set(areaPoints.map((point) => point.case_id)) : null), [areaPoints]);
@@ -107,16 +116,31 @@ export function GovernanceOverview() {
   const references = versions.filter((version) => version.kind === "reference" && version.source !== working && caseData && version.source in caseData.references);
   const ai = versions.filter((version) => version.kind === "prediction" && version.source !== working && current?.prediction_sources?.includes(version.source));
   const map = contextMap.data?.available ? contextMap.data : null;
-  const metrics: MapMetric[] = [...(hasDisputes ? ["disputed" as const] : []), ...(hasSplits ? ["split" as const] : []), "targets", "reviewed"];
-  const reviewed = new Set(all.filter((item) => (item.decision_count ?? 0) > 0).map((item) => item.id));
-  const filterChip = (id: Filter, label: string, color?: string) => <button type="button" aria-pressed={filter === id} onClick={() => setFilter(id)}
-    className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[12.5px]", ui.focus, filter === id ? "bg-slate-800 font-semibold text-white" : "text-slate-600 hover:bg-slate-100")}>
-    {color && <span className="h-[5px] w-3 rounded-full" style={{ background: color }} aria-hidden="true" />}{label}</button>;
+  const largest = Math.max(1, ...all.map((item) => item.occurrence_count));
+  // The bar's coloured start shows the problem in view: the filtered one, else sources disagreeing.
+  const shown: Exclude<Filter, "all"> | null = filter !== "all" ? filter : hasDisputes ? "disputed" : hasSplits ? "splits" : null;
+  const partOf = (item: PlanCaseSummary) => (shown === "disputed" ? item.disputed_count ?? 0 : shown === "splits" ? item.annotator_split_count ?? 0 : 0);
+  const filterChip = (id: Filter, count: number) => {
+    const issue = id === "all" ? null : ISSUES[id];
+    const Icon = issue?.icon;
+    return <button type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} title={issue ? `${issue.meaning} · ${count} items` : `All review items · ${count}`}
+      className={cx("inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[12px]", ui.focus, filter === id ? "bg-[#dcecf8] font-semibold text-[#145c89]" : "text-slate-600 hover:bg-slate-100")}>
+      {Icon && <Icon size={12} aria-hidden="true" className="shrink-0" />}{issue?.label ?? "All"}</button>;
+  };
+  const closeSearch = () => { setSearchOpen(false); setQuery(""); };
   return (
     <section data-testid="governance-overview" className="flex min-h-0 flex-1 flex-col bg-white">
       <header className={ui.viewHeader}>
         <h2 className={ui.viewTitle}><span className={ui.viewNumber}>1</span>Review queue</h2>
-        <span className="text-[12.5px] tabular-nums text-slate-500" aria-label={`${opportunities.length} review items`}>{opportunities.length}</span>
+        {searchOpen
+          ? <span className="ml-2 flex min-w-0 flex-1 items-center gap-1 rounded border border-slate-300 bg-white px-1.5 focus-within:border-[#176ca6]">
+            <Search size={13} className="shrink-0 text-slate-400" aria-hidden="true" />
+            <input type="search" autoFocus aria-label="Search review items" value={query} onChange={(event) => setQuery(event.target.value)}
+              onKeyDown={(event) => { if (event.key === "Escape") closeSearch(); }} placeholder="Find an item" className="min-w-0 flex-1 bg-transparent py-0.5 text-[13px] outline-none" />
+            <button type="button" aria-label="Close search" onClick={closeSearch} className="grid h-4 w-4 shrink-0 place-items-center rounded text-slate-400 hover:text-slate-700"><X size={12} /></button>
+          </span>
+          : <span className="flex items-center gap-1.5"><span className="text-[12.5px] tabular-nums text-slate-500" aria-label={`${opportunities.length} review items`}>{opportunities.length}</span>
+            <button type="button" aria-label="Search review items" data-testid="queue-search" onClick={() => setSearchOpen(true)} className="grid h-6 w-6 place-items-center rounded text-slate-500 hover:bg-slate-100 hover:text-[#176ca6]"><Search size={14} /></button></span>}
       </header>
       {dataset && <DatasetStrip dataset={{
         name: dataset.name,
@@ -134,55 +158,51 @@ export function GovernanceOverview() {
           name: version.label, description: version.description })),
       }} />}
       {map && <ContextHexMap map={map} visibleCaseIds={new Set(listed.map((item) => item.id))} titles={new Map(all.map((item) => [item.id, item.title]))}
-        openCaseId={governance.caseId} reviewed={reviewed} metric={metric ?? metrics[0]} metrics={metrics} onMetric={setMetric}
+        openCaseId={governance.caseId} filter={filter} selectedOccurrenceId={governance.selectedOccurrenceId} onSelectOccurrence={governance.selectOccurrence}
         onArea={onArea} areaIds={areaIds} />}
-      <div className="px-4 pb-2">
-        <div className="flex items-center gap-1.5">
-          <label className="flex min-w-0 flex-1 items-center gap-2 rounded-md bg-slate-50 px-2.5 py-1.5 focus-within:shadow-[inset_0_0_0_1px_#176ca6]">
-            <Search size={14} className="shrink-0 text-slate-400" aria-hidden="true" />
-            <input type="search" aria-label="Search review items" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search"
-              className="min-w-0 flex-1 bg-transparent text-[13.5px] outline-none" />
-          </label>
-          <label className="relative flex items-center rounded-md text-slate-500 hover:bg-slate-50" title="Sort">
-            <ArrowUpDown size={14} className="pointer-events-none absolute left-2" aria-hidden="true" />
-            <select aria-label="Sort review items" value={sort} onChange={(event) => setSort(event.target.value as Sort)}
-              className={cx("appearance-none bg-transparent py-1.5 pl-7 pr-2 text-[12.5px] text-slate-600", ui.focus)}>
-              <option value="priority">Priority</option>
-              <option value="size">Size</option>
-              <option value="name">Name</option>
-            </select>
-          </label>
-        </div>
-        {(hasDisputes || hasSplits) && <div role="group" aria-label="Show" className="mt-1.5 flex flex-wrap items-center gap-0.5">
-          {filterChip("all", "All")}
-          {hasDisputes && filterChip("disputed", "Sources disagree", ui.disagree)}
-          {hasSplits && filterChip("splits", "Annotators differ", SPLIT)}
+      <div className="border-b border-slate-200 px-3 py-1">
+        {(hasDisputes || hasSplits) && <div role="group" aria-label="Show" className="flex flex-wrap items-center gap-px">
+          {filterChip("all", all.length)}
+          {hasDisputes && filterChip("disputed", all.filter((item) => (item.disputed_count ?? 0) > 0).length)}
+          {hasSplits && filterChip("splits", all.filter((item) => (item.annotator_split_count ?? 0) > 0).length)}
         </div>}
+        {/* How the list is ordered, and what one row's bar means. */}
+        <div data-testid="queue-legend" className="flex flex-wrap items-center gap-x-1.5 text-[12px] text-slate-500">
+          <select aria-label="Sort review items" value={sort} onChange={(event) => setSort(event.target.value as Sort)}
+            className={cx("-ml-1 appearance-none rounded bg-transparent px-1 py-0.5 text-[12px] text-slate-600 underline decoration-dotted underline-offset-2 hover:bg-slate-100", ui.focus)}>
+            <option value="priority">Priority</option>
+            <option value="size">Size</option>
+            <option value="name">A–Z</option>
+          </select>
+          <span aria-hidden="true">·</span>
+          <span className="inline-flex items-center gap-1" title="Bar length: the item's mentions, against the largest item"><span aria-hidden="true" className="h-1 w-4 rounded-full bg-[#6e9bc5]" />mentions</span>
+          {shown && <span className="inline-flex items-center gap-1" title={`Coloured start: mentions where ${ISSUES[shown].label.toLowerCase()}`}><span aria-hidden="true" className="h-1 w-2.5 rounded-full" style={{ background: ISSUES[shown].color }} />{shown === "disputed" ? "disagree" : "differ"}</span>}
+        </div>
       </div>
-      <ol aria-label="Review queue" className={cx("m-0 min-h-0 flex-1 list-none overflow-auto px-2 pb-2", scrollThin)}>
+      <ol aria-label="Review queue" className={cx("m-0 min-h-0 flex-1 list-none overflow-auto p-0", scrollThin)}>
         {opportunities.map((item) => {
           const selected = item.id === governance.caseId;
           const summary = issueSummary(item);
+          const issues = (["disputed", "splits"] as const).filter((key) => (key === "disputed" ? item.disputed_count ?? 0 : item.annotator_split_count ?? 0) > 0);
           return (
             <li key={item.id} data-testid={`population-${item.id}`} data-disputed={item.disputed_count ?? 0} aria-current={selected || undefined}
-              className={cx("rounded-lg", selected ? "bg-[#eef5fc] shadow-[inset_3px_0_0_#1f5fb0]" : "hover:bg-slate-50")}>
-              <button type="button" onClick={() => open(item.id)} aria-label={`${item.title}: ${item.occurrence_count} mentions, ${summary}`}
-                className={cx("block w-full rounded-lg px-3 py-2 text-left", ui.focus)}>
-                <span className="flex items-baseline justify-between gap-2">
-                  <span className={cx("min-w-0 text-[14px] leading-snug", selected ? "font-semibold text-slate-900" : "text-slate-800")}>{item.title}</span>
-                  <span className="flex shrink-0 items-center gap-1.5 text-[12.5px] tabular-nums text-slate-500">
-                    {(item.decision_count ?? 0) > 0 && <CircleCheck data-testid="item-reviewed" size={13} className="text-[#0f766e]" aria-label={`${item.decision_count} saved ${item.decision_count === 1 ? "decision" : "decisions"}`} />}
+              className={cx("border-b border-slate-100", selected ? "bg-[#edf4fc]" : "hover:bg-[#f1f7fb]")}>
+              <button type="button" onClick={() => open(item.id)} aria-label={`${item.title}: ${item.occurrence_count} mentions, ${summary}`} title={summary}
+                className={cx("block w-full px-3 py-1.5 text-left", ui.focus)}>
+                <span className="flex items-center justify-between gap-2">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    {issues.map((key) => { const Icon = ISSUES[key].icon; return <Icon key={key} data-testid={`item-issue-${key}`} size={12} aria-hidden="true" className="shrink-0 text-slate-400" />; })}
+                    <span className={cx("min-w-0 truncate text-[13px] leading-snug", selected ? "font-semibold text-slate-900" : "font-medium text-slate-800")}>{item.title}</span>
+                  </span>
+                  <span className="flex shrink-0 items-center gap-1.5 text-[12px] tabular-nums text-slate-500">
+                    {(item.decision_count ?? 0) > 0 && <CircleCheck data-testid="item-reviewed" size={12} className="text-[#0f766e]" aria-label={`${item.decision_count} saved ${item.decision_count === 1 ? "decision" : "decisions"}`} />}
                     {item.occurrence_count}</span>
                 </span>
-                <span className={cx("mt-1", hasDisputes && hasSplits ? "grid grid-cols-2 gap-x-3" : "block")}>
-                  {hasDisputes && <Share count={item.disputed_count ?? 0} total={item.occurrence_count} color={ui.disagree} label={`Sources disagree on ${item.disputed_count ?? 0} of ${item.occurrence_count}`} />}
-                  {hasSplits && <Share count={item.annotator_split_count ?? 0} total={item.occurrence_count} color={SPLIT} label={`Annotators differ on ${item.annotator_split_count ?? 0} of ${item.occurrence_count}`} />}
-                  {!hasDisputes && !hasSplits && <span className={cx("block", ui.meta)}>{summary}</span>}
-                </span>
+                <ItemBar total={item.occurrence_count} largest={largest} part={partOf(item)} color={shown ? ISSUES[shown].color : null} />
                 <span data-testid="issue-summary" className="sr-only">{summary}</span>
               </button>
               {selected && caseData && grouping && (
-                <details data-testid="opportunity-details" className={cx("group px-3 pb-2", ui.meta)}>
+                <details data-testid="opportunity-details" className={cx("group px-3 pb-1.5", ui.meta)}>
                   <Summary className="py-1">Details{patterns.length ? ` · ${patterns.length} recurring ${patterns.length === 1 ? "disagreement" : "disagreements"}` : ""}</Summary>
                   <p className="m-0 leading-snug text-slate-600">{caseData.description}</p>
                   <p className="m-0 mt-1">{item.document_count} documents · grouped by {grouping.label.toLowerCase()}</p>

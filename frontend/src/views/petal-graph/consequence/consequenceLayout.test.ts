@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { groupingOptions, groupOf } from "../../../governance/model";
 import type { PlanCase } from "../../../types";
 import { bridgedCases, cases } from "../../../test/referencePlanFixtures";
-import { consequenceLayout, contextDistance, overlayItems } from "./consequenceLayout";
+import { consequenceLayout, contextDistance, contextSeed, overlayItems } from "./consequenceLayout";
 import { clusterCount, contextGroups } from "./contextGroups";
 
 const size = { width: 640, height: 420 };
@@ -24,62 +24,84 @@ function relabelled(planCase: PlanCase): PlanCase {
 }
 
 const ids = ["osce", "wall-street", "england", "world-cup", "washington"] as const;
+/** Each case under its finest label-free grouping (most petals). */
+const finest = (id: (typeof ids)[number]) => {
+  const options = groupingOptions(cases[id]);
+  const grouping = options[options.length - 1];
+  return overlayItems(cases[id], bridgedCases(id), (occurrence) => groupOf(grouping, occurrence), grouping.label);
+};
 
-describe("consequence field layout", () => {
+const layoutOf = (planCase: PlanCase, items: ReturnType<typeof overlayItems>) => consequenceLayout(items, contextSeed(planCase, items), size);
+
+describe("consequence field layout (the original evidence field's engine, context inputs only)", () => {
   it("is a pure function of context: identical for any plan or selection, and blind to reference labels", () => {
     for (const id of ids) {
-      const first = consequenceLayout(overlayItems(cases[id], bridgedCases(id)), size);
-      const again = consequenceLayout(overlayItems(cases[id], bridgedCases(id)), size);
-      const scrambled = consequenceLayout(overlayItems(relabelled(cases[id]), bridgedCases(id)), size);
+      const items = overlayItems(cases[id], bridgedCases(id));
+      const first = layoutOf(cases[id], items);
+      const again = layoutOf(cases[id], overlayItems(cases[id], bridgedCases(id)));
+      const scrambled = layoutOf(relabelled(cases[id]), overlayItems(relabelled(cases[id]), bridgedCases(id)));
       expect(positions(again)).toEqual(positions(first));
       expect(positions(scrambled)).toEqual(positions(first));
+      expect(scrambled.regions.map((region) => region?.d)).toEqual(first.regions.map((region) => region?.d));
     }
   });
 
-  it("groups occurrences into one petal per source document, never by outcome", () => {
-    const osce = overlayItems(cases.osce, bridgedCases("osce"));
-    const wall = overlayItems(cases["wall-street"], bridgedCases("wall-street"));
-    expect(consequenceLayout(osce, size).rows).toHaveLength(3);
-    expect(consequenceLayout(wall, size).rows).toHaveLength(4);
-    expect(osce).toHaveLength(11);
-    expect(wall).toHaveLength(10);
-  });
-
-  it("keeps every occurrence inside its petal, fills petals ring by ring from the hub, most typical context first", () => {
-    for (const id of ids) {
-      const options = groupingOptions(cases[id]);
-      const grouping = options[options.length - 1];
-      const items = overlayItems(cases[id], bridgedCases(id), (occurrence) => groupOf(grouping, occurrence), grouping.label);
-      const layout = consequenceLayout(items, size);
-      const pole = layout.radialPole;
-      const distance = new Map(items.map((item) => [item.caseId, item.distance]));
+  it("draws one petal per source document, never by outcome, and folds one-mention documents together", () => {
+    for (const id of ["osce", "wall-street"] as const) {
+      const items = overlayItems(cases[id], bridgedCases(id));
+      const layout = layoutOf(cases[id], items);
+      const documentOf = new Map(cases[id].occurrences.map((item) => [item.id, item.document_id]));
+      const documents = new Map<string, number>();
+      for (const item of items) documents.set(documentOf.get(item.occurrenceId)!, (documents.get(documentOf.get(item.occurrenceId)!) ?? 0) + 1);
+      const singles = [...documents.values()].filter((n) => n === 1).length;
+      expect(layout.rows).toHaveLength(documents.size - (singles >= 2 ? singles - 1 : 0));
       expect(layout.placed).toHaveLength(items.length);
-      for (const item of layout.placed) {
-        const sector = layout.sectors.get(layout.rows[item.row].key)!;
-        const angle = (Math.atan2(item.x - pole.x, -(item.y - pole.y)) + 2 * Math.PI) % (2 * Math.PI);
-        expect(angle).toBeGreaterThanOrEqual(sector.start - 1e-6);
-        expect(angle).toBeLessThanOrEqual(sector.end + 1e-6);
-        expect(Math.hypot(item.x - pole.x, item.y - pole.y)).toBeGreaterThan(layout.hub); // the hub stays clear
-      }
-      layout.rows.forEach((row, index) => {
-        const members = layout.placed.filter((item) => item.row === index);
-        const radii = members.map((item) => Math.round(Math.hypot(item.x - pole.x, item.y - pole.y) * 100) / 100);
-        const order = members.map((item) => distance.get(item.node.case_id)!);
-        // Inner rings hold the more typical mentions: ring radius never decreases as typicality falls.
-        for (let i = 1; i < members.length; i += 1) {
-          expect(radii[i]).toBeGreaterThanOrEqual(radii[i - 1] - 0.02);
-          expect(order[i]).toBeGreaterThanOrEqual(order[i - 1] - 1e-9);
-        }
-      });
     }
   });
 
-  it("packs a single large group into a filled disc of rings, not one empty rim", () => {
-    const items = overlayItems(cases.england, bridgedCases("england"), () => ({ value: "all", label: "all" }), "Context");
-    const layout = consequenceLayout(items, size);
-    const rings = new Set(layout.placed.map((item) => Math.round(item.exactRadius!)));
-    expect(rings.size).toBeGreaterThan(1);
-    expect(Math.min(...rings)).toBeLessThan(layout.hub + 30);
+  it("puts the most typical context on the pole and every other mention inside its own petal at its context similarity, inside the frame", () => {
+    for (const id of ids) {
+      const items = finest(id);
+      const seed = contextSeed(cases[id], items);
+      const layout = consequenceLayout(items, seed, size);
+      const pole = layout.radialPole!;
+      const others = layout.placed.filter((item) => item.node.case_id !== seed.seed);
+      for (const item of layout.placed) {
+        expect(item.x).toBeGreaterThan(0);
+        expect(item.x).toBeLessThan(size.width);
+        expect(item.y).toBeGreaterThan(0);
+        expect(item.y).toBeLessThan(size.height);
+      }
+      const seedItem = layout.placed.find((item) => item.node.case_id === seed.seed)!;
+      expect(Math.hypot(seedItem.x - pole.x, seedItem.y - pole.y)).toBeLessThan(1e-6);
+      for (const item of others) {
+        const region = layout.regions[item.row];
+        expect(region?.contains(item.x, item.y)).toBe(true);
+      }
+      // The radius is data (restored exactly after the collision pass): more similar, never further out.
+      const ranked = [...others].sort((a, b) => seed.similarity.get(b.node.case_id)! - seed.similarity.get(a.node.case_id)!);
+      const radius = (item: (typeof others)[number]) => Math.hypot(item.x - pole.x, item.y - pole.y);
+      for (let i = 1; i < ranked.length; i += 1) expect(radius(ranked[i])).toBeGreaterThanOrEqual(radius(ranked[i - 1]) - 0.01);
+    }
+  });
+
+  it("links every mention by context paths that end at the typical context, each step more similar to it", () => {
+    for (const id of ids) {
+      const items = finest(id);
+      const seed = contextSeed(cases[id], items);
+      expect(seed.similarity.get(seed.seed!)).toBe(1);
+      for (const item of items) {
+        if (item.caseId === seed.seed) { expect(seed.parent.has(item.caseId)).toBe(false); continue; }
+        const up = seed.parent.get(item.caseId)!;
+        expect(up === seed.seed || seed.similarity.get(up)! > seed.similarity.get(item.caseId)!).toBe(true);
+        let at: string | undefined = item.caseId, steps = 0;
+        while (at && at !== seed.seed && steps < items.length) { at = seed.parent.get(at); steps += 1; }
+        expect(at).toBe(seed.seed);
+      }
+      expect(seed.uses.get(seed.seed!)).toBe(items.length);
+      expect(contextSeed(relabelled(cases[id]), overlayItems(relabelled(cases[id]), bridgedCases(id), (o) => ({ value: o.document_id, label: o.document_id }))).seed)
+        .toBe(contextSeed(cases[id], overlayItems(cases[id], bridgedCases(id), (o) => ({ value: o.document_id, label: o.document_id }))).seed);
+    }
   });
 
   it("measures context distance as token Jaccard", () => {

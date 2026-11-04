@@ -38,7 +38,6 @@ test("exception to a saved broader decision", async ({ page, request }) => {
     scope: { kind: "corpus", surface: "England", justification: "one reference for the surface" } } });
   await page.goto("/?plan=england");
   await expect(page.getByTestId("source-diagnosis")).toBeVisible();
-  await page.getByTestId("decision-action-exception").click();
   await views(page, "exception");
 });
 
@@ -48,7 +47,7 @@ test("exception to a saved broader decision", async ({ page, request }) => {
 test("ordinary correction, previewed (not saved)", async ({ page }) => {
   await page.goto("/?plan=washington");
   const panel = page.getByTestId("authority-decision-panel");
-  await page.getByTestId("decision-action-correct").click();
+  await panel.getByTestId("other-entity").click();
   await panel.getByTestId("candidate-card").first().click();
   await panel.getByLabel("Rationale").fill("the context names another entity");
   await panel.getByTestId("preview-reference-decision").click();
@@ -96,21 +95,19 @@ test("scenario: Reddit entity disagreement", async ({ page }) => {
   expect(target).toBeTruthy();
   await page.goto(`/?dataset=reddit-el&plan=${target!.caseId}`);
   await expect(page.getByTestId("document-reader")).toBeVisible();
-  const elsewhere = page.getByTestId("reference-across-contexts");
-  await elsewhere.locator("summary").click();
-  await elsewhere.getByTestId(`reference-occurrence-${target!.occurrence}`).click();
+  // Open the split mention from the Sources tab, then read it in the document.
+  await page.getByTestId("view2-tab-sources").click();
+  await page.locator(`[data-testid='matrix-mention'][data-occurrence='${target!.occurrence}']`).click();
+  await page.getByTestId("view2-tab-document").click();
   await expect(page.getByTestId("annotator-panel")).toHaveAttribute("data-disagreement", "entity");
-  await elsewhere.locator("summary").click();
-  await page.getByTestId("reference-evidence").evaluate((element) => { element.scrollTop = 0; });
   await views(page, "reddit-entity");
 });
 
 test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
   await page.goto("/?dataset=msnbc");
   const panel = page.getByTestId("authority-decision-panel");
-  const referenceSays = (await page.locator("[data-testid='interpretation-target']:not([data-current])").first().locator("strong").textContent())!;
-  await page.getByTestId("decision-action-correct").click();
-  await panel.getByTestId("candidate-card").filter({ hasText: referenceSays }).first().click();
+  const referenceSays = (await page.locator("[data-testid='comparison-row']:is([data-state='differs'], [data-state='nil'])").first().getByTestId("comparison-entity").textContent())!;
+  await panel.getByTestId("entity-card").filter({ hasText: referenceSays }).first().click();
   await panel.getByLabel("Rationale").fill("the reference names the entity this text means");
   await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("save-reference-decision")).toBeEnabled();
@@ -120,7 +117,7 @@ test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
 test("scenario: AIDA broad policy, previewed", async ({ page }) => {
   await page.goto("/?dataset=aida-conll-yago&plan=wall-street");
   const panel = page.getByTestId("authority-decision-panel");
-  await panel.getByTestId("source-chip-cleanconll").click();
+  await panel.getByTestId("policy-choice-cleanconll").click();
   await panel.getByRole("radio", { name: "Every “Wall Street”" }).click();
   await panel.getByLabel("Justification for applying to every mention").fill("CleanCoNLL re-annotated this text consistently");
   await panel.getByLabel("Rationale").fill("Follow the re-annotation for this text");
@@ -132,21 +129,14 @@ test("scenario: AIDA broad policy, previewed", async ({ page }) => {
   await page.getByTestId("entity-diagnosis-panel").screenshot({ path: `${out}/aida-broad-scope.png` });
 });
 
-test("scenario: phrase tree on a large population", async ({ page }) => {
+test("scenario: phrase tree and sources tabs on a large population", async ({ page }) => {
   await page.goto("/?dataset=reddit-el");
   await expect(page.getByTestId("document-reader")).toBeVisible();
-  const elsewhere = page.getByTestId("reference-across-contexts");
-  await elsewhere.locator("summary").click();
-  await elsewhere.getByTestId("contexts-tree").click();
-  await expect(elsewhere.getByTestId("phrase-tree")).toBeVisible();
-  const scrollTo = () => page.getByTestId("reference-evidence").evaluate((element) => {
-    const target = element.querySelector("[data-testid='reference-across-contexts']") as HTMLElement;
-    element.scrollTop = target.offsetTop - element.offsetTop - 8;
-  });
-  await scrollTo();
+  await page.getByTestId("view2-tab-tree").click();
+  await expect(page.getByTestId("phrase-tree")).toBeVisible();
   await page.waitForTimeout(600);
   await page.getByTestId("source-diagnosis").screenshot({ path: `${out}/phrase-tree.png` });
-  await elsewhere.getByTestId("contexts-lines").click();
-  await scrollTo();
-  await page.getByTestId("source-diagnosis").screenshot({ path: `${out}/context-lines.png` });
+  await page.getByTestId("view2-tab-sources").click();
+  await expect(page.getByTestId("source-matrix")).toBeVisible();
+  await page.getByTestId("source-diagnosis").screenshot({ path: `${out}/sources.png` });
 });

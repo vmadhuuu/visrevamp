@@ -4,6 +4,7 @@ import { labelKey } from "../../governance/decisionForm";
 import { currentLabel, evidenceRows } from "../../governance/model";
 import { phraseTree, type PhraseNode } from "../../governance/textModel";
 import { ui } from "../../governance/ui";
+import { cx } from "../../styles/boundaryUi";
 import type { PlanCase } from "../../types";
 import type { OverlayTarget } from "../petal-graph/consequence/consequenceModel";
 
@@ -17,6 +18,8 @@ type Props = {
   legend: Map<string, OverlayTarget>;
   highlighted: Set<string>;
   onPick: (ids: string[], phrase: string) => void;
+  /** Fill the parent's height instead of a fixed maximum. */
+  fill?: boolean;
 };
 
 /**
@@ -27,7 +30,7 @@ type Props = {
  * a source disagrees. Picking a branch highlights its mentions in Views 2 and 4 and opens the first.
  * Nothing is clustered: branches are literal shared words.
  */
-export function PhraseTree({ caseData, direction, legend, highlighted, onPick }: Props) {
+export function PhraseTree({ caseData, direction, legend, highlighted, onPick, fill = false }: Props) {
   const byId = useMemo(() => new Map(caseData.occurrences.map((item) => [item.id, item])), [caseData]);
   const layout = useMemo(() => {
     const root = hierarchy<PhraseNode>(phraseTree(caseData.occurrences, direction, 3, 5), (node) => node.children);
@@ -57,7 +60,7 @@ export function PhraseTree({ caseData, direction, legend, highlighted, onPick }:
   const disputed = (ids: string[]) => ids.some((id) => evidenceRows(caseData, byId.get(id)!).some((row) => row.differs));
 
   return (
-    <div ref={box} data-testid="phrase-tree" className="max-h-[21rem] overflow-auto rounded-lg bg-slate-50/60">
+    <div ref={box} data-testid="phrase-tree" className={cx("overflow-auto rounded-lg bg-slate-50/60", fill ? "min-h-0 flex-1" : "max-h-[21rem]")}>
       <svg width={WIDTH} height={layout.height} role="group" aria-label={`Words ${direction} the mention`} className="block max-w-none">
         {layout.links.map((link) => {
           const y1 = (link.source.x ?? 0) + layout.offset;

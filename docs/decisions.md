@@ -2963,3 +2963,205 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        backdrop.
      - A hexagon's count stays in its hover text. Clicking a hexagon and brushing still narrow the
        queue and highlight mentions in Views 2 and 4. Mentions open from View 2's strip.
+
+234. **View 2: one cross-mention representation at a time (heatmap, concordance, sources).**
+     The reader, mention strip and interpretation cards stay on top. "Same text elsewhere" (still
+     collapsed by default) now switches between three representations; only one is drawn. They
+     share the context grouping (View 4's petals follow it) and the highlight (Views 1, 3 and 4
+     show it). After AnnoXplorer (aligned annotation layers), NEREx (linked distant and close
+     reading) and the Word Tree.
+     - **Context × entity heatmap (the default).**
+       - Rows are context groups the data carry: documents, or a label-free feature (`groupOf`).
+       - Columns are the entities any source proposes, plus NIL and "No label". Columns come from
+         every source, so they stay in place when the counted source changes.
+       - A cell holds the mentions of that group that the chosen source links to that entity.
+       - Shade is the share of the row (one neutral hue). The number is the count. An amber dot
+         means sources disagree there. A dark ring marks the mention being read.
+       - Groups beyond 10 fold into "n more". Entities beyond 6 fold into "Other entities".
+       - Clicking a cell highlights its mentions and opens the first. Clicking it again clears.
+     - **Concordance.** The existing aligned lines (sortable by neighbouring words) and the phrase
+       tree, unchanged.
+     - **Sources (annotation comparison).**
+       - One row per source, one column per mention, grouped by context and in text order.
+       - Each cell is one of: agrees (grey), another entity (its View 4 colour), NIL (outlined) or
+         no label (empty).
+       - An annotator panel adds one row of aggregate counts: how many of its anonymous annotators
+         chose the label under review. There are no identities.
+       - It is offered only with two or more mentions and a second source or a panel. Otherwise it
+         would repeat the interpretation cards or the mention strip.
+     - **Highlights.**
+       - A highlight from Views 1, 3 or 4 opens the panel as lines filtered to it. A pick made
+         inside View 2 keeps the current representation.
+       - The highlight is stepped through from View 2's header, which stays in view while the
+         reader scrolls to each mention.
+     - **Groupings.** Context groups never read a label. A test relabels every source and checks
+       that the rows do not change.
+     - **Known gap: feature provenance.** Occurrence features have no provenance field saying
+       whether they are metadata or an annotation layer. AIDA's `ner` is the CoNLL-2003 NER tag,
+       an annotation layer, and is offered as a grouping like the headline desk. A
+       `feature_provenance` entry in the dataset manifest would let the UI say so.
+
+235. **View 2 as three full-view tabs: Document, Phrase tree, Sources (supersedes the layout in 234).**
+     - Reviewers preferred the phrase tree and the source comparison. The context × entity heatmap
+       and the keyword-in-context lines are removed, code included.
+     - Tabs sit under View 2's header, and each tab fills the view:
+       - **Document:** reader, mention strip, interpretations and More evidence.
+       - **Phrase tree:** words after or before every mention.
+       - **Sources:** the source × mention matrix, with the shared Group by.
+     - The Phrase tree tab appears from two mentions up. The Sources tab appears under the rule in
+       234.
+     - The tree and Sources tabs end with the selected mention as one line, with "Read in document".
+       A matrix column selects its mention without leaving the tab.
+     - Highlights from Views 1, 3 and 4 no longer switch tabs. They show on the mention strip, the
+       tree and the matrix, and are stepped through from View 2's header on any tab.
+     - View 2 no longer lists every mention's planned outcome. The selected mention's status chip
+       stays in the reader, and the per-mention outcomes are in Views 3 and 4.
+
+236. **View 1 for text datasets drawn like the table queue (supersedes the encodings in 233).**
+     - **Map.** This uses the table map's (MentionHexMap) encoding on the label-blind context map.
+       - Faint grey hexagons are the corpus. Darker means more corpus mentions.
+       - Blue hexagons hold review mentions. Darker means more of them. With a problem filter on,
+         only those mentions count.
+       - Dark dots are the open item's own mentions. Clicking a dot opens it in View 2, and the one
+         being read is ringed.
+       - The colour-measure menu, the blue outline and the "reviewed" and "targets" measures are
+         removed. Saved decisions stay as a tick on the item's row.
+     - **Queue.**
+       - Rows are compact and separated by rules. The selected row has a light background, with no
+         side border.
+       - Each row shows an icon per kind of problem (split arrow = sources disagree, people =
+         annotators differ), the name and one number (mentions).
+       - Each row has one bar. Its length is the item's mentions against the largest item. Its
+         coloured start is the mentions with the problem in view: sources disagree (amber) by
+         default, or annotators differ (slate) under that filter.
+       - The second bar and the second number are gone. Each row's full sentence stays as its
+         accessible description and hover text.
+       - Search opens from the header. One line under the filter chips holds the sort order and the
+         bar's legend.
+
+237. **View 2's Document tab compares annotations in one compact section (refines 235).**
+     - The tab is for reading one mention and comparing its evidence. The cross-mention tick strip
+       ("Where else does … appear?") is gone; the Phrase tree and Sources tabs cover that. A
+       highlight from another view now marks its mentions in the passage itself.
+     - "Entity interpretations" and its explanation blocks became one **Annotation comparison**:
+       one row per source (the annotation under review first, then human references, the
+       annotator panel, then other AI suggestions), each with a source icon and the entity's View 4
+       letter and colour. NIL, "no label" (a reference that did not annotate the span) and "no
+       mention marked" (panel annotators who did not select it) stay three distinct states.
+     - Panel evidence is the dataset's published counts only (n/size per label, and n/size marking
+       no mention). Votes for one label are summed and capped at the panel size, since span votes
+       can overlap; which annotator chose what is not recorded and is not shown or inferred.
+       Entities only the panel chose get letters after View 4's, so View 4's letters are unchanged.
+     - Definitions (NIL vs no mention, what the marks mean) sit behind an info button and show only
+       those the mention needs. Model scores, KB ids and the AI's other candidates sit in a closed
+       "Model details" section. "Current" is said once.
+     - At View 2's fixed height the passage and the comparison each scroll, and the passage keeps at
+       least ~58% of the tab and scrolls to the selected mention. The document id is on hover.
+
+238. **View 3 as one decision card (supersedes the action bar and per-action forms).**
+     - Choosing is picking an entity card: the current entity and up to two best-supported
+       alternatives (from the sources and the annotator panel), each with its support as source
+       glyphs and panel pips. NIL and "Other entity" (the AI's further candidates, other labels, a
+       target missing from the KB) sit beside them. Nothing is chosen on open: leaving an
+       annotation as it is needs no action, so Defer is no longer offered (saved deferrals still
+       display, undo and retract as before).
+     - Scope is a row of chips with their real reach (this mention by default; document, context
+       group, every mention; context text and similar contexts under "more"). Wider scopes still
+       need a preview, and every mention still needs a written justification.
+     - A policy question appears only where human references disagree on the mention (the
+       evidence rule already used for the default action): "Follow X / Follow Y", plus citing a
+       guideline. Follow a source, NIL policy and Rule out stay under a closed "Policy & authority".
+       A choice on a mention a broader saved decision reaches is labelled as an exception to it.
+     - The backend requires a rationale on every draft, so "Why?" appears once something is
+       chosen, with one-click reasons drawn from the chosen card's evidence (editable). The form's
+       validation (buildDraft) and the planner are unchanged.
+     - One primary action at a time: Preview changes, then Save decision. The preview shows the
+       planner's five outcome counts, saved-vs-draft bars and from → to changes, linked to Views 2
+       and 4. Saving says it records a decision and leaves annotations unchanged.
+     - Annotators who marked no mention are shown apart from the cards and never as NIL support.
+
+239. **View 4 Consequences mode as a decision consequence explorer (Boundary mode unchanged).**
+     - Petals stay the context groups of the original field: the shared label-free grouping (desk,
+       subreddit, document) when it separates the mentions, else a View 4-only "Similar context"
+       grouping (k-medoids on the label-blind MiniLM/UMAP context map, word overlap when a dataset
+       has no map; tiny clusters merge into their nearest). It is not a planner scope, so View 3's
+       group scope never receives it. Similar context is not evidence that an annotation is right.
+     - Mentions fill each petal ring by ring from a central hub, the most typical context of the
+       petal innermost. Positions use only context, never a plan, label, outcome or the selection, so
+       candidates A and B (and any selection) are drawn on identical positions; the regions around
+       the field have fixed heights so switching candidates cannot resize it.
+     - The hub stands for the shown candidate. Its reach arcs show, per petal, the share of mentions
+       the shown decisions govern (decided, blocked or competing in the planner's outcome); links
+       from the hub to those mentions, and between mentions of one document, appear on demand only.
+     - Glyphs keep the existing grammar (core = working annotation, ring = planned outcome, chip =
+       new target, dashed halo = A ≠ B); a dot marks a source disagreeing with the current label
+       (evidence, not a confirmed error). Petals carry a five-outcome mix bar with change, conflict,
+       blocked, unresolved and A ≠ B counts. Possible exceptions are sent to Views 2–3 as a highlight
+       only; nothing is decided, saved or applied from View 4.
+
+240. **View 4 Consequences mode redrawn as a flower of separate context petals; it is the default for text governance.**
+     - Planner (text governance) regions open View 4 in Consequences mode; Boundary mode is unchanged
+       and one click away as the legacy mode (`?view4=boundary` opens it).
+     - Each context group is its own leaf-shaped petal on a short stem from the decision hub, the
+       petals spread evenly with clear gaps (the orientation that allows the largest glyphs wins).
+       Petal area grows with the group's count: every mention takes the same hexagonal packing
+       cell, and petals are as short as their mentions allow. The most typical context of a group
+       sits at the petal's heart. Inputs are only context and group sizes, never a plan, label,
+       outcome or the selection, so the default state, a draft, A and B share one set of positions.
+     - Tiny groups (one mention; two in populations of 20 or more) fold into one "other" petal when
+       there are several of them, unless that would leave a single petal.
+     - With no decision applying to the shown candidate, the flower shows context structure and the
+       current-label mix only: neutral rings, no outcome counts, no exceptions. "Possible
+       exceptions" now compare consequences only (status and target of a change or conflict), in
+       groups of five or more with a 75% majority; a minority current label is never one by itself.
+     - Petals with more than 36 mentions, or any petal whose glyphs would be smaller than 4.2 px on
+       screen, are summarised into label-blind spatial bins (about nine mentions each; bins of one
+       or two merge into their nearest) until zoomed in; a toggle shows every mention. Summarising
+       never moves a mention.
+     - Stems carry decision influence (share of the petal the shown decisions govern); the
+       permanent reach arcs and hub-to-mention links were removed. A/B differences are listed by
+       pattern (petal, A outcome, B outcome, responsible decisions) and highlight on click.
+
+241. **Consequences mode is drawn by the original evidence field's engine (supersedes the geometry of 239–240).**
+     - The sector/flower layouts of 239–240 are removed. Consequences mode feeds Boundary mode's own
+       `computeFieldLayout` (radial), `contextRegions` and `layoutGroupLabels`, and draws with the
+       original surface, reference rings, lean colours, badge labels, links and glyphs. Boundary mode
+       is unchanged and is again the default; Consequences is the second tab (`?view4=consequences`).
+     - Inputs stay label-free and plan-free. The pole ("typical context") is the population's context
+       medoid; a mention's radius is −ln of its context similarity to it (MiniLM map distance, else
+       word overlap); petals are the context groups (tiny groups fold as in 240). Links are context
+       paths: each mention to its most similar mention that is more similar to the pole. They are
+       context evidence, not machine witnesses.
+     - Planner semantics on the original encodings: core = current entity; ring = planner outcome;
+       petal lean = (changed − kept by a decision) / mentions, so blue where the planner changes
+       mentions, green where a decision keeps or blocks them, gold (no lean) otherwise, gold everywhere
+       with no decision.
+     - Applicability is an optional layer read only from the plan's new `scope_members` (exact
+       planner scope membership per decision; additive API field): soft blue (A) and gold (B) glows
+       multiplied where both apply, with an A only / both / B only / neither card. Without
+       `scope_members` the layer is disabled and says so. Overlap is never shown as conflict;
+       conflicts come from the planner's status. The majority-based "possible exceptions" were removed.
+
+242. **View 4 Consequences: an inspector and a feedback loop (geometry and styling unchanged).**
+     - A fixed-height inspector under the field (its height never changes, so nothing moves) with tabs:
+       Inspect (a clicked petal: its current-label mix, sources that differ from the current label,
+       annotator splits and outcomes, each clickable to highlight; a clicked mention: current label,
+       A/B outcomes with the deciding, blocking or competing decisions, every source's label, and
+       its source context), A/B differences (by pattern, with each side's planner explanation) and
+       an experimental review list.
+     - The outcome counts in the header are toggles that highlight their mentions in Views 1–4.
+     - Three feedback actions only navigate: Inspect evidence (View 2 opens its Document tab on the
+       mention), Refine decision (View 3 shows its decision card), Review applicability (which of the
+       shown plan's decisions cover the mentions, from `scope_members`, with reviewer-listed
+       exceptions, counterexamples and constraint blocks). The views answer a shared `requestFocus`.
+     - View 3: the first preview stays an explicit step; after it, an edit that keeps the decision
+       complete is re-previewed (read-only), an incomplete one withdraws the preview, and Save saves
+       exactly the previewed draft. While a draft is previewed, View 3's form stays on the mention it
+       was authored on, so selecting other mentions to inspect them no longer discards the preview;
+       "Discard draft" returns the form to the selected mention.
+     - Experimental, kept separate (`elicitation.ts`): when the shown decisions affect five or more
+       mentions, up to four representative mentions "worth a look", scored only by disagreement:
+       planner conflict, block or unresolved outcome, A ≠ B, sources labelling it differently from
+       its resulting label, and a context-nearest neighbour with a different outcome. One per kind of
+       disagreement per context group, carrying the rest as "+N similar". Never called errors.
+

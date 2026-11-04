@@ -237,10 +237,12 @@ def plan(case: Case, decisions: list[Decision]) -> Plan:
     counts = {status: 0 for status in ("changed", "retained", "blocked", "conflicting", "unresolved")}
     for outcome in outcomes:
         counts[outcome.status] += 1
-    reach = {d.id: {s: sum(1 for status, _ in members[d.id].values() if status == s)
-                    for s in ("in", "excluded", "stopped")} for d in active}
+    scope_members = {d.id: {s: sorted(oid for oid, (status, _) in members[d.id].items() if status == s)
+                            for s in ("in", "excluded", "stopped")} for d in active}
+    reach = {d: {s: len(ids) for s, ids in sets.items()} for d, sets in scope_members.items()}
     return Plan(case_id=case.id, decisions={d.id: d.version for d in active}, counts=counts, outcomes=outcomes,
-                reach=reach, warnings=_warnings(case, active, members), fingerprint=fingerprint(case, active))
+                reach=reach, scope_members=scope_members, warnings=_warnings(case, active, members),
+                fingerprint=fingerprint(case, active))
 
 
 def _resolve(case: Case, occurrence: Occurrence, prescribing: list[Decision], forbidding: list[Decision],

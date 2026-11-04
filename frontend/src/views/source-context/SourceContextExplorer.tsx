@@ -31,10 +31,21 @@ export function SourceContextExplorer({
   const text = Boolean(governance?.caseData?.occurrences.some((item) => item.context?.left !== undefined || item.context?.right !== undefined));
   // A governed case still loading: wait for it rather than flash the table renderer.
   const loading = Boolean(governance && !governance.caseData);
+  // The shared highlight (a heatmap cell, phrase, pattern or petal) is stepped through from the header,
+  // which stays in view while the reader scrolls to each mention.
+  const highlight = governance?.highlight;
+  const highlightPosition = highlight && governance?.selectedOccurrenceId ? highlight.ids.indexOf(governance.selectedOccurrenceId) : -1;
+  const stepHighlight = (delta: number) => {
+    if (!highlight?.ids.length) return;
+    const from = highlightPosition < 0 ? (delta > 0 ? -1 : 0) : highlightPosition;
+    governance!.selectOccurrence(highlight.ids[(from + delta + highlight.ids.length) % highlight.ids.length]);
+  };
   return (
     <section data-testid="source-diagnosis" data-source-kind={text ? "text" : "table"} data-selected-case-id={selectedCaseId ?? undefined} className={cx(panelSurface, "!rounded-md !shadow-none grid min-h-0 grid-cols-[minmax(0,1fr)]", governance && !text ? "grid-rows-[auto_minmax(0,11fr)_minmax(0,9fr)]" : "grid-rows-[auto_minmax(0,1fr)]")}>
       <header className={cx(ui.viewHeader, "min-w-0", !text && "border-b border-slate-200 pb-2")}><h2 className={cx(ui.viewTitle, "shrink-0")}><span className={ui.viewNumber}>2</span>{text ? "Document Context" : "Table Context"}</h2>
-        {filter && <FilterStepper label={filter.label} count={filter.count} position={filter.position} onStep={onStepFilter} onClear={onClearFilter} />}
+        {filter ? <FilterStepper label={filter.label} count={filter.count} position={filter.position} onStep={onStepFilter} onClear={onClearFilter} />
+          : text && highlight && highlight.ids.length > 1 && <FilterStepper label={highlight.label} count={highlight.ids.length} position={highlightPosition}
+            onStep={stepHighlight} onClear={() => governance!.setHighlight(null)} noun="highlighted mention" testId="highlight-stepper" />}
       </header>
       {governance && <ReferenceEvidenceStrip />}
       {!text && !loading && <TableContextView key={table.item?.annotation_id} {...table} />}

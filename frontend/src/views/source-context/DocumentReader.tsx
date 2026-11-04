@@ -1,61 +1,43 @@
 import { Tooltip } from "@mui/material";
-import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "lucide-react";
-import { Fragment, useMemo, useState, type ReactNode } from "react";
-import { labelKey } from "../../governance/decisionForm";
+import { ChevronLeft, ChevronRight, FileText } from "lucide-react";
+import { Fragment, useEffect, useMemo, useRef, type ReactNode } from "react";
 import { evidenceRows, groupingByKey, groupOf } from "../../governance/model";
 import { OUTCOME } from "../../governance/outcomeStatus";
 import { documentExcerpt, interpretationTargets, sentenceAround, type ExcerptMention } from "../../governance/textModel";
 import { ui } from "../../governance/ui";
 import { entityName } from "../../governance/vocabulary";
-import { cx } from "../../styles/boundaryUi";
+import { cx, scrollThin } from "../../styles/boundaryUi";
 import type { PlanCase, PlanOccurrence, PlanOutcome } from "../../types";
-import type { OverlayTarget } from "../petal-graph/consequence/consequenceModel";
-import { TargetSwatch } from "./marks";
-import { MentionStrip } from "./MentionStrip";
 
 export function StatusChip({ outcome, testId }: { outcome?: PlanOutcome; testId?: string }) {
   if (!outcome) return <span className="text-[12px] text-slate-400">—</span>;
   const style = OUTCOME[outcome.status];
   return <Tooltip title={`${style.help} ${outcome.reason}`} arrow>
-    <span data-testid={testId ?? `plan-status-${outcome.occurrence_id}`} data-status={outcome.status} className="inline-flex shrink-0 items-center gap-1 rounded-full px-1.5 py-px text-[11.5px] font-semibold" style={{ color: style.color, background: `${style.color}14` }}>
+    <span data-testid={testId ?? `plan-status-${outcome.occurrence_id}`} data-status={outcome.status}
+      className="inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[12px] font-medium"
+      style={{ color: style.color, background: `${style.color}12` }}>
       <span className="h-1.5 w-1.5 rounded-full" style={{ background: style.color }} aria-hidden="true" />{style.label}
     </span>
   </Tooltip>;
 }
 
-/** What a plan does to the selected mention, in words (the planner's own reason is on hover). */
-const EFFECT: Record<PlanOutcome["status"], (outcome: PlanOutcome) => string> = {
-  changed: (outcome) => `would change this mention to ${entityName(outcome.proposed)}.`,
-  retained: () => "keep this annotation.",
-  blocked: () => "would change it, but another decision stops that here.",
-  conflicting: () => "conflict here, so nothing is chosen.",
-  unresolved: () => "leave this mention unresolved.",
-};
-
 type Props = {
   caseData: PlanCase;
   occurrence: PlanOccurrence;
   outcomes: Map<string, PlanOutcome>;
-  legend: Map<string, OverlayTarget>;
-  names: (source: string) => string;
   groupingKey: string;
-  previewing: boolean;
-  /** Mentions emphasised by View 1 or 4 (a map area, pattern or petal). */
+  /** Mentions highlighted from another view or tab, marked where they appear in this text. */
   highlighted?: Set<string>;
   onSelect: (occurrenceId: string) => void;
 };
 
 /**
- * Close reading (after Jigsaw's document view and NEREx's close-reading view): the real text a
- * case holds for the selected mention's document, at reading size. The sentence holding the
- * mention is read first; the rest of its window is quieter. Every mention of this population in
- * the text is marked: the selected one highlighted, the others underlined (amber when a source
- * disagrees with the annotation under review). Hovering a mention shows its interpretations;
- * clicking selects it everywhere (Views 3 and 4 follow). Windows of the document that overlap are
- * joined; text the dataset does not include is shown as a gap, never filled in.
+ * Close reading: preserve exactly the source text in the case. The warm paper background and
+ * editorial type distinguish source material from application controls. We do not add an ellipsis
+ * or a "more document" affordance when only a source excerpt is available: all available excerpt
+ * windows are displayed, with explicit separators for gaps that the dataset does not contain.
  */
-export function DocumentReader({ caseData, occurrence, outcomes, legend, names, groupingKey, previewing, highlighted = new Set(), onSelect }: Props) {
-  const [expanded, setExpanded] = useState(false);
+export function DocumentReader({ caseData, occurrence, outcomes, groupingKey, highlighted = new Set(), onSelect }: Props) {
   const segments = useMemo(() => documentExcerpt(caseData, occurrence.document_id), [caseData, occurrence.document_id]);
   const byId = useMemo(() => new Map(caseData.occurrences.map((item) => [item.id, item])), [caseData]);
   const grouping = groupingByKey(caseData, groupingKey);
@@ -64,107 +46,99 @@ export function DocumentReader({ caseData, occurrence, outcomes, legend, names, 
   const position = inDocument.indexOf(occurrence.id);
   const selectedOutcome = outcomes.get(occurrence.id);
   const home = segments.find((segment) => segment.mentions.some((mention) => mention.id === occurrence.id)) ?? segments[0];
-  const me = home.mentions.find((mention) => mention.id === occurrence.id)!;
-  const windowStart = Math.max(0, me.start - (occurrence.context.left ?? "").length);
-  const windowEnd = Math.min(home.text.length, me.end + (occurrence.context.right ?? "").length);
-  const focus = sentenceAround(home.text, me.start, me.end);
-  const more = segments.length > 1 || windowStart > 0 || windowEnd < home.text.length;
-  const others = segments.reduce((sum, segment) => sum + segment.mentions.length, 0) > 1;
+  const me = home?.mentions.find((mention) => mention.id === occurrence.id);
+  const focus = me ? sentenceAround(home.text, me.start, me.end) : undefined;
+  const others = inDocument.length > 1;
+  const lit = inDocument.some((id) => id !== occurrence.id && highlighted.has(id));
+  // The passage scrolls on its own; bring the selected mention near the top of it.
+  const text = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const mark = text.current?.querySelector<HTMLElement>("[data-selected='true']");
+    if (text.current && mark) text.current.scrollTop = Math.max(0, mark.offsetTop - 28);
+  }, [occurrence.id]);
 
-  const mention = (item: ExcerptMention, text: string) => {
-    const member = byId.get(item.id)!;
+  const markedMention = (item: ExcerptMention, text: string) => {
+    const member = byId.get(item.id);
+    if (!member) return text;
     const selected = item.id === occurrence.id;
     const disputed = evidenceRows(caseData, member).some((row) => row.differs);
     const tip = <span className="block text-[12.5px] leading-snug">
       {interpretationTargets(caseData, member).map((target) => <span key={target.key} className="block">
-        {target.current ? "Now: " : "Proposed: "}<strong>{entityName(target.label)}</strong>
-        {target.sources.length > 0 && ` — ${target.sources.map((source) => names(source.source)).join(", ")}`}
+        {target.current ? "Current: " : "Alternative: "}<strong>{entityName(target.label)}</strong>
         {target.annotators > 0 && ` · ${target.annotators} annotator${target.annotators === 1 ? "" : "s"}`}
       </span>)}
     </span>;
     if (selected) return <Tooltip key={item.id} title={tip} arrow placement="top">
-      <mark data-testid="reader-mention" data-selected="true" className="rounded-sm bg-[#d9e9f8] px-0.5 font-semibold text-[#0b3d6b] shadow-[inset_0_-2px_0_#1f5fb0]">{text}</mark>
+      <mark data-testid="reader-mention" data-selected="true"
+        className="rounded-[3px] bg-[#cfe5fc] px-1 py-px font-semibold text-[#0a4478]">{text}</mark>
     </Tooltip>;
     return <Tooltip key={item.id} title={tip} arrow placement="top">
-      <span role="button" tabIndex={0} data-testid="reader-mention" data-occurrence={item.id} data-disputed={disputed || undefined}
+      <span role="button" tabIndex={0} data-testid="reader-mention" data-occurrence={item.id} data-disputed={disputed || undefined} data-highlighted={highlighted.has(item.id) || undefined}
         aria-label={`Select this mention of “${text}”${disputed ? ", sources disagree" : ""}`}
-        onClick={() => onSelect(item.id)} onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(item.id); } }}
-        className={cx("cursor-pointer rounded-sm underline decoration-2 underline-offset-[5px] hover:bg-slate-100", ui.focus, disputed ? "decoration-dotted" : "decoration-dotted decoration-slate-400")}
-        style={disputed ? { textDecorationColor: ui.disagree } : undefined}>{text}</span>
+        onClick={() => onSelect(item.id)}
+        onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSelect(item.id); } }}
+        className={cx("cursor-pointer rounded-[3px] px-0.5 transition-colors hover:bg-[#dceafa]", ui.focus,
+          disputed ? "bg-amber-100/75 text-amber-900" : "bg-slate-100/90 text-slate-700", highlighted.has(item.id) && "shadow-[inset_0_-2px_0_#c27803]")}>{text}</span>
     </Tooltip>;
   };
 
-  /** text[from, to) with this segment's mentions marked and, if given, one sentence in focus. */
-  const passage = (text: string, mentions: ExcerptMention[], from: number, to: number, sentence?: [number, number]) => {
+  const passage = (text: string, mentions: ExcerptMention[], sentence?: [number, number]) => {
     const parts: ReactNode[] = [];
-    const plain = (start: number, end: number) => {
-      if (end <= start) return;
-      const cuts = sentence ? [start, Math.min(Math.max(sentence[0], start), end), Math.min(Math.max(sentence[1], start), end), end] : [start, end];
+    const plain = (from: number, to: number) => {
+      if (to <= from) return;
+      const cuts = sentence ? [from, Math.min(Math.max(sentence[0], from), to), Math.min(Math.max(sentence[1], from), to), to] : [from, to];
       for (let i = 0; i < cuts.length - 1; i += 1) {
         if (cuts[i + 1] <= cuts[i]) continue;
         const inFocus = !sentence || (cuts[i] >= sentence[0] && cuts[i + 1] <= sentence[1]);
-        parts.push(<span key={`t${cuts[i]}`} className={inFocus ? "text-slate-900" : "text-slate-500"}>{text.slice(cuts[i], cuts[i + 1])}</span>);
+        parts.push(<span key={`t${cuts[i]}`} className={inFocus ? "text-slate-800" : "text-slate-600"}>{text.slice(cuts[i], cuts[i + 1])}</span>);
       }
     };
-    let at = from;
+    let cursor = 0;
     for (const item of [...mentions].sort((a, b) => a.start - b.start)) {
-      if (item.start < from || item.end > to) continue;
-      plain(at, item.start);
-      parts.push(mention(item, text.slice(item.start, item.end)));
-      at = item.end;
+      if (item.start < cursor || item.end > text.length) continue;
+      plain(cursor, item.start);
+      parts.push(markedMention(item, text.slice(item.start, item.end)));
+      cursor = item.end;
     }
-    plain(at, to);
+    plain(cursor, text.length);
     return parts;
   };
 
-  return (
-    <article data-testid="document-reader" aria-label="Source document" className="pt-1">
-      <header className="flex items-start gap-3">
-        <h3 title={occurrence.document_title || occurrence.document_id} className="m-0 line-clamp-1 min-w-0 flex-1 text-[14px] font-semibold leading-snug text-slate-900">{occurrence.document_title || occurrence.document_id}</h3>
-        <StatusChip outcome={selectedOutcome} testId="selected-plan-status" />
-      </header>
-      <div className={cx("mt-0.5 flex flex-wrap items-center gap-x-2", ui.meta)}>
-        {grouping.feature && <span>{grouping.label}: {group.label}</span>}
-        <span className="text-slate-400">{occurrence.document_id}</span>
-        {inDocument.length > 1 && <span className="ml-auto inline-flex items-center gap-0.5" aria-label="Mentions in this document">
-          <button type="button" aria-label="Previous mention in this document" disabled={position <= 0} onClick={() => onSelect(inDocument[position - 1])}
-            className={cx("grid h-6 w-6 place-items-center rounded-md text-slate-600 hover:bg-slate-100 disabled:opacity-30", ui.focus)}><ChevronLeft size={15} /></button>
-          <span data-testid="document-position" className="tabular-nums">{position + 1} of {inDocument.length} here</span>
-          <button type="button" aria-label="Next mention in this document" disabled={position >= inDocument.length - 1} onClick={() => onSelect(inDocument[position + 1])}
-            className={cx("grid h-6 w-6 place-items-center rounded-md text-slate-600 hover:bg-slate-100 disabled:opacity-30", ui.focus)}><ChevronRight size={15} /></button>
+  return <article data-testid="document-reader" aria-label="Source document" className="flex min-h-[max(10rem,58%)] shrink flex-col pt-2">
+    <header className="flex shrink-0 items-center gap-2">
+      <h3 title={occurrence.document_title ? `${occurrence.document_title}\n${occurrence.document_id}` : occurrence.document_id}
+        className="m-0 min-w-0 flex-1 truncate text-[14px] font-semibold leading-snug text-slate-900">
+        {occurrence.document_title || occurrence.document_id}
+      </h3>
+      {selectedOutcome && selectedOutcome.decided_by.length > 0 && <StatusChip outcome={selectedOutcome} testId="selected-plan-status" />}
+      {others && <span className={cx("inline-flex shrink-0 items-center gap-0.5", ui.meta)} aria-label="Mentions in this document">
+        <button type="button" aria-label="Previous mention in this document" disabled={position <= 0}
+          onClick={() => onSelect(inDocument[position - 1])}
+          className={cx("grid h-7 w-7 place-items-center rounded-md hover:bg-slate-100 disabled:opacity-30", ui.focus)}><ChevronLeft size={16} /></button>
+        <span data-testid="document-position" className="tabular-nums">{position + 1} of {inDocument.length} here</span>
+        <button type="button" aria-label="Next mention in this document" disabled={position >= inDocument.length - 1}
+          onClick={() => onSelect(inDocument[position + 1])}
+          className={cx("grid h-7 w-7 place-items-center rounded-md hover:bg-slate-100 disabled:opacity-30", ui.focus)}><ChevronRight size={16} /></button>
+      </span>}
+    </header>
+
+    <div className="mt-1.5 flex min-h-0 flex-1 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]">
+      <div className="mb-1 flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500">
+        <FileText size={13} aria-hidden="true" className="shrink-0" />
+        <span data-testid="reader-context" className="min-w-0 truncate" title={grouping.feature ? `${grouping.label}: ${group.label}` : undefined}>{grouping.feature ? `${grouping.label}: ${group.label}` : "Source text"}</span>
+        {others && <span data-testid="reader-legend" className="ml-auto flex shrink-0 items-center gap-2 font-normal">
+          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[2px] bg-[#cfe5fc]" />selected</span>
+          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[2px] bg-slate-200" />same text</span>
+          <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[2px] bg-amber-100" />sources disagree</span>
+          {lit && <span className="flex items-center gap-1"><span className="h-2.5 w-2.5 rounded-[2px] shadow-[inset_0_-2px_0_#c27803]" />highlighted</span>}
         </span>}
       </div>
-
-      <MentionStrip caseData={caseData} occurrence={occurrence} legend={legend} highlighted={highlighted} onSelect={onSelect} />
-
-      <div className="mt-2 max-w-[68ch]">
-        {!expanded && <p data-testid="reference-source-sentence" className={cx("m-0", ui.reading)}>
-          {windowStart > 0 || segments[0] !== home ? <span className="text-slate-400">… </span> : null}
-          {passage(home.text, home.mentions, windowStart, windowEnd, focus)}
-          {windowEnd < home.text.length || segments[segments.length - 1] !== home ? <span className="text-slate-400"> …</span> : null}
-        </p>}
-        {expanded && <div data-testid="reference-source-sentence" className={cx(ui.reading, "space-y-3")}>
-          {segments.map((segment, index) => <Fragment key={index}>
-            {index > 0 && <p data-testid="reader-gap" className={cx("m-0 text-center", ui.meta)}>· · · text not included in this dataset · · ·</p>}
-            <p className="m-0">{passage(segment.text, segment.mentions, 0, segment.text.length, segment === home ? focus : undefined)}</p>
-          </Fragment>)}
-        </div>}
+      <div ref={text} data-testid="reference-source-sentence" className={cx("relative min-h-0 space-y-3 overflow-auto pr-1 font-[Georgia,Cambria,serif] text-[16px] italic leading-[1.85] tracking-[0.005em]", scrollThin)}>
+        {segments.map((segment, index) => <Fragment key={index}>
+          {index > 0 && <p data-testid="reader-gap" className="m-0 py-1 text-center font-sans text-[12px] not-italic text-slate-500">Other parts of this document are not in the available excerpts</p>}
+          <p className="m-0 whitespace-pre-wrap break-words">{passage(segment.text, segment.mentions, segment === home ? focus : undefined)}</p>
+        </Fragment>)}
       </div>
-
-      <div className="mt-1.5 flex flex-wrap items-center gap-x-4 gap-y-1">
-        {more && <button type="button" data-testid="reader-expand" aria-expanded={expanded} onClick={() => setExpanded(!expanded)} className={cx("inline-flex items-center gap-1 text-[13px]", ui.link, ui.focus)}>
-          {expanded ? <ChevronUp size={15} aria-hidden="true" /> : <ChevronDown size={15} aria-hidden="true" />}{expanded ? "Show the sentence" : "More of this document"}
-        </button>}
-        {others && <span data-testid="reader-legend" className={cx("inline-flex flex-wrap items-center gap-x-3", ui.meta)}>
-          <span className="inline-flex items-center gap-1"><span className="inline-block h-3 w-4 rounded-sm bg-[#d9e9f8] shadow-[inset_0_-2px_0_#1f5fb0]" aria-hidden="true" />selected</span>
-          <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-b-2 border-dotted border-slate-400" aria-hidden="true" />same text</span>
-          <span className="inline-flex items-center gap-1"><span className="inline-block w-4 border-b-2 border-dotted" style={{ borderColor: ui.disagree }} aria-hidden="true" />sources disagree</span>
-        </span>}
-      </div>
-      {selectedOutcome && selectedOutcome.decided_by.length > 0 && <p data-testid="decision-effect" title={selectedOutcome.reason} className={cx("m-0 mt-1.5 inline-flex items-center gap-1.5", ui.meta)}>
-        {selectedOutcome.proposed && <TargetSwatch target={legend.get(labelKey(selectedOutcome.proposed))} size={14} />}
-        {previewing ? "The draft (not saved)" : "Saved decisions"} {EFFECT[selectedOutcome.status](selectedOutcome)}
-      </p>}
-    </article>
-  );
+    </div>
+  </article>;
 }

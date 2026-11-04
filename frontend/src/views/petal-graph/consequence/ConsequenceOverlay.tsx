@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useGovernance } from "../../../governance/context";
 import { describeDecision } from "../../../governance/decisionForm";
 import { groupCount, groupingByKey, groupingOptions, groupOf, workingIsAi } from "../../../governance/model";
@@ -9,10 +9,12 @@ import { useSourceNames } from "../../../governance/vocabulary";
 import { referencePlanApi } from "../../../services/referencePlanApi";
 import { cx } from "../../../styles/boundaryUi";
 import type { AnnotationCase, DecisionDraft, PlanOccurrence, RepairPlan } from "../../../types";
-import { ConsequenceField, type Hub } from "./ConsequenceField";
+import { ConsequenceField, type Applicability, type Hub } from "./ConsequenceField";
+import { ConsequenceInspector, ReviewExamples, type Focus } from "./ConsequenceInspector";
 import { contextGroups, type Point } from "./contextGroups";
-import { overlayItems } from "./consequenceLayout";
-import { compareOutcomes, exceptionalMentions, overlayOutcomes, targetLegend, type OverlayOutcome } from "./consequenceModel";
+import { contextSeed, overlayItems } from "./consequenceLayout";
+import { appliesIn, compareOutcomes, explainOutcome, overlayOutcomes, targetLegend, type OverlayOutcome } from "./consequenceModel";
+import { contrastingExamples, nearestContexts, sourceKeys } from "./elicitation";
 
 type Props = {
   cases: AnnotationCase[];
@@ -29,23 +31,12 @@ const CONTEXT = "context";
 const idsOf = (plan: RepairPlan | undefined) => new Set((plan?.outcomes ?? []).flatMap((outcome) =>
   [...outcome.decided_by, ...outcome.blocked.map((block) => block.decision_id), ...outcome.conflicting.map((item) => item.decision_id)]));
 
-/** A plan's five outcomes as one proportional bar with counts. */
-function OutcomeBar({ name, label, plan, active, testId, onClick }: { name: string; label: string; plan?: RepairPlan; active: boolean; testId: string; onClick: () => void }) {
+/** A plan's five outcomes as one small proportional bar (inside the A/B switch). */
+function MiniBar({ plan, testId }: { plan?: RepairPlan; testId: string }) {
   const total = Math.max(1, plan?.outcomes.length ?? 0);
-  return <button type="button" data-testid={testId} aria-pressed={active} onClick={onClick} title={`${name}: ${label}`}
-    className={cx("grid w-full grid-cols-[1.1rem_minmax(0,9rem)_minmax(0,1fr)] items-center gap-2 rounded px-1 py-0.5 text-left", active ? "bg-slate-100" : "hover:bg-slate-50")}>
-    <span className={cx("grid h-4 w-4 place-items-center rounded text-[9.5px] font-bold", active ? "bg-slate-800 text-white" : "bg-slate-200 text-slate-600")}>{name}</span>
-    <span className="truncate text-[10.5px] text-slate-700">{label}</span>
-    <span className="flex min-w-0 items-center gap-2">
-      <span className="flex h-2.5 min-w-[60px] flex-1 overflow-hidden rounded-sm bg-slate-100" aria-hidden="true">
-        {plan && OUTCOME_ORDER.map((status) => plan.counts[status] > 0 && <span key={status} style={{ width: `${(100 * plan.counts[status]) / total}%`, background: OUTCOME[status].color }} className="border-r border-white last:border-r-0" />)}
-      </span>
-      <span className="flex shrink-0 gap-1.5 text-[10px] tabular-nums text-slate-500">
-        {plan ? OUTCOME_ORDER.map((status) => <span key={status} title={OUTCOME[status].label} className={plan.counts[status] ? "font-semibold text-slate-700" : "opacity-50"}>
-          <span aria-hidden="true" className="mr-0.5 inline-block h-1.5 w-1.5 rounded-full" style={{ background: OUTCOME[status].color }} />{plan.counts[status]}</span>) : "…"}
-      </span>
-    </span>
-  </button>;
+  return <span data-testid={testId} aria-hidden="true" className="flex h-2 w-11 overflow-hidden rounded-sm bg-slate-200">
+    {plan && OUTCOME_ORDER.map((status) => plan.counts[status] > 0 && <span key={status} style={{ width: `${(100 * plan.counts[status]) / total}%`, background: OUTCOME[status].color }} className="border-r border-white last:border-r-0" />)}
+  </span>;
 }
 
 /**
@@ -100,17 +91,24 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
     return overlayItems(caseData, cases, groupFor, groupingLabel, position);
   // eslint-disable-next-line react-hooks/exhaustive-deps -- grouping is derived from `chosen`
   }, [caseData, cases, context, chosen, groupingLabel, position]);
+  // The pole of the original field: the population's most typical context (label-blind, plan-free).
+  const seed = useMemo(() => (caseData ? contextSeed(caseData, items, position) : contextSeed({ occurrences: [] } as unknown as NonNullable<typeof caseData>, [])), [caseData, items, position]);
   const planA: RepairPlan | undefined = pinned ? pinnedPlan.data : governance?.savedPlan;
   const planB: RepairPlan | undefined = governance?.plan;
   const comparing = Boolean(pinned || governance?.previewing);
-  const extraLabels = useMemo(() => [planA, planB].flatMap((plan) => plan?.outcomes.flatMap((outcome) => [outcome.proposed, ...outcome.conflicting.map((item) => item.proposed)]) ?? []).filter((label): label is NonNullable<typeof label> => Boolean(label)), [planA, planB]);
+  // Panel votes first, as View 2 does, so every entity keeps one colour across the views.
+  const extraLabels = useMemo(() => [...(caseData?.occurrences.flatMap((item) => item.panel?.votes.map((vote) => vote.label) ?? []) ?? []), ...[planA, planB].flatMap((plan) => plan?.outcomes.flatMap((outcome) => [outcome.proposed, ...outcome.conflicting.map((item) => item.proposed)]) ?? [])].filter((label): label is NonNullable<typeof label> => Boolean(label)), [caseData, planA, planB]);
   const targets = useMemo(() => (caseData ? targetLegend(caseData, extraLabels) : new Map()), [caseData, extraLabels]);
   const outcomesA = useMemo(() => overlayOutcomes(planA, caseIdOf), [planA, caseIdOf]);
   const outcomesB = useMemo(() => overlayOutcomes(planB, caseIdOf), [planB, caseIdOf]);
   const diffs = useMemo(() => (comparing ? compareOutcomes(outcomesA, outcomesB, (key) => targets.get(key ?? "")?.text ?? "no label") : []), [comparing, outcomesA, outcomesB, targets]);
-  const groupOfCase = useMemo(() => new Map(items.map((item) => [item.caseId, item.group])), [items]);
-  const exceptionalA = useMemo(() => exceptionalMentions(groupOfCase, outcomesA), [groupOfCase, outcomesA]);
-  const exceptionalB = useMemo(() => exceptionalMentions(groupOfCase, outcomesB), [groupOfCase, outcomesB]);
+  // For the experimental review list: label-blind context neighbours and what each source says.
+  const nearest = useMemo(() => (caseData ? nearestContexts(caseData, items, position) : new Map<string, string>()), [caseData, items, position]);
+  const sources = useMemo(() => (caseData ? sourceKeys(caseData, items) : new Map()), [caseData, items]);
+  const [focus, setFocus] = useState<Focus | null>(null);
+  const [tab, setTab] = useState<"inspect" | "diffs" | "review">("inspect");
+  // A new comparison opens on its differences; leaving it returns to the inspector.
+  useEffect(() => { setTab(comparing ? "diffs" : "inspect"); }, [comparing]);
   const highlightIds = governance?.highlight?.ids;
   const emphasis = useMemo(() => (highlightIds ? new Set(highlightIds.flatMap((id) => caseIdOf(id) ?? [])) : null), [highlightIds, caseIdOf]);
   if (!governance) return null;
@@ -139,12 +137,21 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
   const involved = idsOf(shownPlan);
   const unsaved = new Set([...involved].filter((id) => !savedIds.has(id)));
   const shownDraft = showing === "A" ? pinned : governance.previewing ? governance.draft : null;
+  // No decision touches the shown candidate: the flower shows context and current labels only.
+  const structure = !comparing && involved.size === 0;
   const hub: Hub = {
-    letter: comparing ? showing : "Plan",
+    letter: comparing ? showing : structure ? "Now" : "Plan",
     title: showing === "A" ? labelA : labelB,
-    detail: unsaved.size && shownDraft ? describeDecision(shownDraft, caseData).split(" · ")[0] : active ? `${active} saved` : "no decisions",
-    influence: unsaved.size ? unsaved : new Set([...involved].filter((id) => savedIds.has(id))),
+    detail: unsaved.size && shownDraft ? describeDecision(shownDraft, caseData).split(" · ")[0] : structure ? "no decision" : `${active} saved`,
   };
+  // Applicability (A/B only): where each candidate's own decisions apply, from the planner's exact
+  // scope membership. A's own are the pinned draft's, else the saved decisions; B's are the draft's.
+  const ownOf = (plan: RepairPlan | undefined, unsavedOnly: boolean) => Object.keys(plan?.decisions ?? {}).filter((id) => (unsavedOnly ? !savedIds.has(id) : savedIds.has(id)));
+  const appliesA = comparing ? appliesIn(planA, ownOf(planA, Boolean(pinned)), caseIdOf) : null;
+  const appliesB = comparing ? appliesIn(planB, ownOf(planB, true), caseIdOf) : null;
+  const applicability: Applicability | undefined = !comparing ? undefined : appliesA && appliesB
+    ? { a: appliesA, b: appliesB, aLabel: labelA, bLabel: labelB }
+    : { unavailable: "Where A and B apply is not shown: this planner response has no scope membership. Outcome differences are listed below." };
   const options = groupingOptions(caseData);
   const groups = new Set(items.map((item) => item.group)).size;
   const petalNote = chosen === CONTEXT
@@ -154,101 +161,150 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
     const ids = caseIds.flatMap((id) => occurrenceOfCase.get(id) ?? []);
     const name = `${groupingLabel}: ${label}`;
     // Clicking the focused petal again releases it.
-    if (governance.highlight?.label === name) { governance.setHighlight(null); return; }
+    if (governance.highlight?.label === name) { governance.setHighlight(null); setFocus(null); return; }
     governance.setHighlight({ label: name, ids });
     if (ids[0]) governance.selectOccurrence(ids[0]);
+    setFocus({ kind: "petal", key: _key, title: label, caseIds });
+    setTab("inspect");
   };
-  const exceptional = showing === "A" ? exceptionalA : exceptionalB;
-  const reviewExceptions = () => {
-    const ids = [...exceptional].flatMap((id) => occurrenceOfCase.get(id) ?? []);
-    governance.setHighlight({ label: "possible exceptions (View 4)", ids });
-    if (ids[0]) governance.selectOccurrence(ids[0]);
+  const selectMention = (id: string) => { setFocus({ kind: "mention", caseId: id }); setTab("inspect"); onCaseSelect(id); };
+  /** Highlight mentions across Views 1–4; the same highlight again releases it. */
+  const highlightCases = (label: string, caseIds: string[]) => {
+    if (governance.highlight?.label === label) { governance.setHighlight(null); return; }
+    governance.setHighlight({ label, ids: caseIds.flatMap((id) => occurrenceOfCase.get(id) ?? []) });
   };
+  const inspectEvidence = (id: string) => { const occurrence = occurrenceOfCase.get(id); if (occurrence) { setFocus({ kind: "mention", caseId: id }); governance.requestFocus("evidence", occurrence); } };
+  const refine = (id: string) => { const occurrence = occurrenceOfCase.get(id); if (occurrence) { setFocus({ kind: "mention", caseId: id }); governance.requestFocus("decision", occurrence); } };
+  const short = (key: string | null) => (key ? targets.get(key)?.text.replace(/ \(Q\d+\)$/, "") : null) ?? "no label";
   const outcomeText = (outcome: OverlayOutcome | null) => {
     if (!outcome) return "no outcome";
-    const target = (key: string | null) => (key ? targets.get(key)?.text.replace(/ \(Q\d+\)$/, "") : null) ?? "no label";
-    return outcome.status === "changed" ? `→ ${target(outcome.proposedKey)}` : outcome.status === "conflicting" ? outcome.towards.map(target).join(" vs ") : outcome.status === "retained" ? `keeps ${target(outcome.currentKey)}` : OUTCOME[outcome.status].label.toLowerCase();
+    return outcome.status === "changed" ? `→ ${short(outcome.proposedKey)}` : outcome.status === "conflicting" ? `conflict: ${outcome.towards.map(short).join(" vs ")}` : outcome.status === "retained" ? `keeps ${short(outcome.currentKey)}` : OUTCOME[outcome.status].label.toLowerCase();
   };
   const responsible = (outcome: OverlayOutcome | null) => outcome ? [...outcome.decidedBy, ...outcome.blocked.map((block) => block.decision_id), ...outcome.conflicting.map((item) => item.decision_id)] : [];
-  const selectedA = selectedCaseId ? outcomesA.get(selectedCaseId) ?? null : null;
-  const selectedB = selectedCaseId ? outcomesB.get(selectedCaseId) ?? null : null;
-  const selectedShown = showing === "A" ? selectedA : selectedB;
   const working = `${names(caseData.working_reference)}${workingIsAi(caseData) ? ", AI" : ""}`;
+  const petalOf = new Map(items.map((item) => [item.caseId, item.groupLabel]));
+  // A/B differences by pattern: same petal, same A and B outcome, same responsible decisions.
+  const patterns = new Map<string, { petal: string; a: string; b: string; because: string; caseIds: string[] }>();
+  for (const diff of diffs) {
+    const because = [...new Set([...responsible(diff.a), ...responsible(diff.b)])].map(decisionText).join("; ") || "no decision applies";
+    const petal = petalOf.get(diff.caseId) ?? "";
+    const key = [petal, outcomeText(diff.a), outcomeText(diff.b), because].join("|");
+    const row = patterns.get(key) ?? { petal, a: outcomeText(diff.a), b: outcomeText(diff.b), because, caseIds: [] };
+    row.caseIds.push(diff.caseId);
+    patterns.set(key, row);
+  }
+  const inspectOverlap = (label: string, caseIds: string[]) => {
+    const ids = caseIds.flatMap((id) => occurrenceOfCase.get(id) ?? []);
+    governance.setHighlight({ label: `${label} (View 4)`, ids });
+    if (ids[0]) governance.selectOccurrence(ids[0]);
+  };
+  const showPattern = (row: { petal: string; caseIds: string[] }) => {
+    const ids = row.caseIds.flatMap((id) => occurrenceOfCase.get(id) ?? []);
+    governance.setHighlight({ label: `A≠B in ${row.petal}`, ids });
+    if (row.caseIds[0]) onCaseSelect(row.caseIds[0]);
+  };
+  const counts = shownPlan?.counts;
+  const statusLabel = (status: string) => `${status} (View 4)`;
+  const textOf = (key: string | null) => short(key);
+  const examples = structure ? [] : contrastingExamples({ outcomes: shown, groupOf: new Map(items.map((item) => [item.caseId, item.group])), sources, nearest, differing: new Set(diffs.map((diff) => diff.caseId)), surfaceOf });
+  const inspection = {
+    caseData, occurrenceOf: (id: string) => occurrenceById.get(occurrenceOfCase.get(id) ?? ""), caseIdOf, surfaceOf, petalOf: (id: string) => petalOf.get(id) ?? "",
+    targets, names, shown, outcomesA, outcomesB, comparing, structure, shownPlan, decisionText, working,
+    onHighlight: highlightCases, onInspectEvidence: inspectEvidence, onRefine: refine,
+  };
+  const entityKey = [...targets.values()].filter((item) => item.kind === "entity" && [...shown.values()].some((outcome) => outcome.currentKey === item.key || outcome.towards.includes(item.key))).slice(0, 4);
 
   return (
-    <div data-testid="consequence-overlay" className="grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]">
-      <div className="grid gap-1 border-b border-slate-200 px-2.5 py-1.5 text-[10.5px] text-slate-600">
-        <div data-testid="overlay-compare" className="flex flex-wrap items-center gap-x-2 gap-y-1">
-          <div role="radiogroup" aria-label="Candidate shown on the field" className="inline-flex overflow-hidden rounded border border-slate-300">
-            {(["A", "B"] as const).map((name) => (
-              <button key={name} type="button" role="radio" aria-checked={showing === name} data-testid={`overlay-show-${name}`} title={name === "A" ? labelA : labelB}
-                className={showing === name ? "bg-slate-800 px-2 font-semibold text-white" : "bg-white px-2 hover:bg-slate-50"} onClick={() => setShowing(name)}>
-                {name}
-              </button>
-            ))}
-          </div>
+    <div data-testid="consequence-overlay" data-structure={structure || undefined} className="grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)_auto]">
+      {/* Fixed-height header and footer: no state (default, draft, A or B) ever resizes the flower, so nothing moves. */}
+      <div className="grid h-[52px] content-center gap-1 border-b border-slate-200 px-2.5 text-[10.5px] text-slate-600">
+        <div data-testid="overlay-compare" className="flex min-w-0 flex-nowrap items-center gap-x-2 whitespace-nowrap">
+          {comparing ? (
+            <div role="radiogroup" aria-label="Candidate shown on the field" className="inline-flex shrink-0 overflow-hidden rounded border border-slate-300">
+              {(["A", "B"] as const).map((name) => (
+                <button key={name} type="button" role="radio" aria-checked={showing === name} data-testid={`overlay-show-${name}`} title={name === "A" ? labelA : labelB}
+                  className={cx("inline-flex items-center gap-1 px-1.5 py-px", showing === name ? "bg-slate-800 font-semibold text-white" : "bg-white hover:bg-slate-50")} onClick={() => setShowing(name)}>
+                  {name}<MiniBar plan={name === "A" ? planA : planB} testId={`overlay-summary-${name}`} />
+                </button>
+              ))}
+            </div>
+          ) : <span className="shrink-0 rounded bg-slate-100 px-1.5 font-semibold text-slate-700">{structure ? "No decision yet" : savedLabel}</span>}
           <span data-testid="overlay-candidate-a" className="sr-only">A {labelA}</span>
           <span data-testid="overlay-candidate-b" className="sr-only">B {labelB}</span>
-          {comparing
-            ? <span data-testid="overlay-differ-count" className="rounded bg-amber-50 px-1.5 font-semibold text-[#7c3d06]">{diffs.length} {diffs.length === 1 ? "mention differs" : "mentions differ"} between A and B</span>
-            : <span className="text-slate-400">Preview a decision in View 3 to compare it with the saved plan.</span>}
-          <span className="ml-auto inline-flex items-center gap-1">
-            <label className="inline-flex items-center gap-1 text-slate-500">Petals
+          {comparing && <span className="min-w-0 truncate text-slate-700" title={showing === "A" ? labelA : labelB}>{showing === "A" ? labelA : labelB}</span>}
+          {governance.previewPending && <span data-testid="overlay-preview-pending" role="status" className="shrink-0 rounded bg-sky-50 px-1.5 text-[#155d8d]">Updating preview…</span>}
+          {comparing && <span data-testid="overlay-differ-count" className="shrink-0 rounded bg-amber-50 px-1.5 font-semibold text-[#7c3d06]">{diffs.length} {diffs.length === 1 ? "differs" : "differ"}</span>}
+          {!comparing && <span className="min-w-0 truncate text-slate-400">{structure ? "Preview a decision in View 3 to see its consequences here." : "Preview a draft in View 3 to compare it with this plan."}</span>}
+          <span className="ml-auto inline-flex shrink-0 items-center gap-1">
+            <label className="inline-flex items-center gap-1 text-slate-500" title={`${petalNote}. Petals never use reference labels, plans or outcomes.`}>Petals
               <select data-testid="overlay-grouping" aria-label="Group petals by" value={chosen} onChange={(event) => {
                 setPetalsBy(event.target.value);
                 if (event.target.value !== CONTEXT) governance.setGroupingKey(event.target.value);
-              }} className="rounded border border-slate-300 px-0.5 text-[10.5px] text-slate-700">
+              }} className="max-w-[9rem] rounded border border-slate-300 px-0.5 text-[10.5px] text-slate-700">
                 {options.map((option) => <option key={option.key} value={option.key}>{option.label} ({groupCount(caseData, option)})</option>)}
                 <option value={CONTEXT}>Similar context</option>
               </select>
             </label>
-            <button type="button" data-testid="overlay-pin" disabled={!governance.draft} title="Keep this draft as A, then edit another draft as B" className="rounded border border-slate-300 px-1.5 disabled:opacity-40"
-              onClick={() => { setPinned(governance.draft); setShowing("B"); }}>Pin draft as A</button>
+            {governance.draft && <button type="button" data-testid="overlay-pin" title="Keep this draft as A, then edit another draft as B" className="rounded border border-slate-300 px-1.5"
+              onClick={() => { setPinned(governance.draft); setShowing("B"); }}>Pin as A</button>}
             {pinned && <button type="button" data-testid="overlay-unpin" className="rounded border border-slate-300 px-1.5" onClick={() => setPinned(null)}>Clear A</button>}
           </span>
         </div>
-        <div data-testid="overlay-summary" className="grid gap-0.5">
-          {comparing && <OutcomeBar name="A" label={labelA} plan={planA} active={showing === "A"} testId="overlay-summary-A" onClick={() => setShowing("A")} />}
-          <OutcomeBar name={comparing ? "B" : "A"} label={labelB} plan={planB} active={!comparing || showing === "B"} testId="overlay-summary-B" onClick={() => setShowing("B")} />
-        </div>
-        {/* Fixed-height rows: switching A and B must never resize the field (positions would move). */}
-        <div className="flex h-4 min-w-0 flex-nowrap items-center gap-x-2 overflow-hidden whitespace-nowrap text-[10px] text-slate-500">
-          <span data-testid="overlay-grouping-note" className="min-w-0 truncate" title={`${petalNote}. Petals never use reference labels, plans or outcomes.`}>{petalNote}</span>
-          {exceptional.size > 0 && <button type="button" data-testid="overlay-exceptions" className="shrink-0 font-semibold text-[#155d8d] hover:underline" onClick={reviewExceptions}
-            title="Mentions whose outcome differs from most of their petal. Highlights them in Views 1–3 to decide on in View 3; nothing is decided here.">◇ {exceptional.size} possible {exceptional.size === 1 ? "exception" : "exceptions"} · review in View 3</button>}
+        <div data-testid="overlay-legend" className="flex min-w-0 flex-nowrap items-center gap-x-2.5 overflow-hidden whitespace-nowrap text-[10px]">
+          {OUTCOME_ORDER.map((status) => (
+            <button key={status} type="button" data-testid={`overlay-count-${status}`} data-count={counts?.[status] ?? 0} aria-pressed={governance.highlight?.label === statusLabel(status)}
+              title={`${OUTCOME[status].help} Click to highlight these mentions in Views 1–4.`}
+              onClick={() => highlightCases(statusLabel(status), [...shown.values()].filter((outcome) => outcome.status === status).map((outcome) => outcome.caseId))}
+              className={cx("shrink-0 items-center gap-1 rounded px-1 text-slate-700 hover:bg-slate-100", governance.highlight?.label === statusLabel(status) && "bg-slate-800 text-white hover:bg-slate-700", structure || !counts?.[status] ? "hidden" : "inline-flex")}>
+              <svg width="12" height="12" aria-hidden="true"><g transform="translate(6 6)"><circle r="4.2" fill="none" stroke={OUTCOME[status].color} strokeWidth={status === "changed" || status === "conflicting" ? 2.2 : status === "retained" ? 1 : 1.4} strokeDasharray={status === "unresolved" ? "2 1.6" : undefined} />{status === "blocked" && <line x1="-3" y1="3" x2="3" y2="-3" stroke={OUTCOME.blocked.color} strokeWidth="1.4" />}</g></svg>
+              <b className="tabular-nums">{counts?.[status] ?? 0}</b> {OUTCOME[status].label.toLowerCase()}
+            </button>
+          ))}
+          {structure && <span className="shrink-0 text-slate-500" title="With no decision, rings are neutral and nothing is called an error or exception.">Cores: current labels ({working})</span>}
+          <span data-testid="overlay-targets" className="flex min-w-0 items-center gap-x-2 overflow-hidden">
+            {entityKey.map((item) => (
+              <span key={item.key} className="inline-flex min-w-[4.5rem] max-w-[10rem] items-center gap-1 text-slate-600" title={item.text}><span aria-hidden="true" className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: item.color }} /><span className="truncate">{item.text.replace(/ \(Q\d+\)$/, "")}</span></span>
+            ))}
+          </span>
           <span data-testid="overlay-preview-only" className="ml-auto shrink-0 rounded bg-slate-100 px-1.5 text-slate-600" title="Saving a governance decision records it; it never edits an annotation. Machine (HarmonyGNN) proposals are in Boundary mode.">
             Read-only preview · nothing is applied</span>
           <span className="sr-only">Working annotation: {working}</span>
         </div>
       </div>
-      <ConsequenceField items={items} outcomes={shown} diffs={diffs} targets={targets} hub={hub} surfaceOf={surfaceOf} documentOf={documentOf} panelOf={panelOf} decisionText={decisionText}
-        selectedCaseId={selectedCaseId} groupingLabel={groupingLabel} exceptional={exceptional} emphasis={emphasis} workingName={working}
-        statusCounts={shownPlan?.counts} onInspectGroup={inspectGroup}
-        onCaseSelect={onCaseSelect} onGroupSelect={onGroupSelect} onHoverCase={onHoverCase} />
-      <div className={cx("grid min-w-0 grid-rows-[1.6rem_minmax(0,1fr)] border-t border-slate-200 text-[10.5px]", comparing ? "h-[112px]" : "h-[1.7rem]")}>
-        <div data-testid="overlay-inspector" className="flex min-w-0 flex-nowrap items-baseline gap-x-2 overflow-hidden whitespace-nowrap px-2.5 py-1 text-slate-600">
-        {selectedCaseId && selectedShown && <>
-          <b className="text-slate-900">{surfaceOf(selectedCaseId)}</b>
-          {comparing ? <>
-            <span><b>A</b> {OUTCOME[selectedA?.status ?? "retained"].label.toLowerCase()} {outcomeText(selectedA)}</span>
-            <span><b>B</b> {OUTCOME[selectedB?.status ?? "retained"].label.toLowerCase()} {outcomeText(selectedB)}</span>
-          </> : <span style={{ color: OUTCOME[selectedShown.status].color }} className="font-semibold">{OUTCOME[selectedShown.status].label} <span className="font-normal text-slate-600">{outcomeText(selectedShown)}</span></span>}
-          <span className="min-w-0 truncate text-slate-500" title={selectedShown.reason}>{selectedShown.reason}</span>
-          {responsible(selectedShown).length > 0 && <span className="min-w-0 truncate text-slate-500" title={responsible(selectedShown).map(decisionText).join("\n")}>by {responsible(selectedShown).map(decisionText).join("; ")}</span>}
-        </>}
+      <ConsequenceField items={items} seed={seed} outcomes={shown} structure={structure} diffs={diffs} comparing={comparing} targets={targets} hub={hub} surfaceOf={surfaceOf} documentOf={documentOf} panelOf={panelOf} decisionText={decisionText}
+        selectedCaseId={selectedCaseId} groupingLabel={groupingLabel} emphasis={emphasis} workingName={working} applicability={applicability}
+        onInspectGroup={inspectGroup} onInspectOverlap={inspectOverlap} onCaseSelect={selectMention} onGroupSelect={onGroupSelect} onHoverCase={onHoverCase} />
+      {/* Fixed-height inspector: tabs never resize the field. Inactive tabs stay mounted (hidden). */}
+      <div data-testid="overlay-inspector" className="grid h-[150px] min-w-0 grid-rows-[1.6rem_minmax(0,1fr)] border-t border-slate-200 text-[10.5px]">
+        <div role="tablist" aria-label="View 4 details" className="flex min-w-0 items-end gap-3 border-b border-slate-100 px-2.5">
+          {([["inspect", focus?.kind === "petal" ? `Inspect ${focus.title.length > 18 ? `${focus.title.slice(0, 17)}…` : focus.title}` : "Inspect"], ...(comparing ? [["diffs", `A/B differences (${diffs.length})`]] : []), ...(examples.length ? [["review", `Worth a look (${examples.length}) · exp.`]] : [])] as Array<[typeof tab, string]>).map(([id, label]) => (
+            <button key={id} type="button" role="tab" data-testid={`overlay-tab-${id}`} aria-selected={tab === id} onClick={() => setTab(id)}
+              className={cx("-mb-px shrink-0 border-b-2 pb-1 text-[10.5px] font-semibold", tab === id ? "border-[#1f5fb0] text-slate-900" : "border-transparent text-slate-500 hover:text-slate-800")}>{label}</button>
+          ))}
+          <span data-testid="overlay-grouping-note" className="ml-auto min-w-0 truncate pb-1 text-[10px] text-slate-400" title={`${petalNote}. Petals never use reference labels, plans or outcomes.`}>{petalNote}</span>
+        </div>
+        <div role="tabpanel" hidden={tab !== "inspect"} className="min-h-0 overflow-auto px-2.5 py-1">
+          <ConsequenceInspector {...inspection} focus={focus} selectedCaseId={selectedCaseId}
+            hint="Click a petal to see its labels and disagreements, or a mention to see its evidence and outcome. Outcome counts above highlight their mentions." />
         </div>
         {comparing && (
-          <div data-testid="overlay-diffs" className="min-h-0 overflow-auto border-t border-slate-100 px-2.5 py-1 text-[10px]">
-            <p className="m-0 font-semibold text-slate-700">{diffs.length} {diffs.length === 1 ? "occurrence differs" : "occurrences differ"} between A and B</p>
-            {diffs.map((diff) => (
-              <button key={diff.caseId} type="button" data-testid={`overlay-diff-${diff.caseId}`} data-change={diff.change}
-                className="grid w-full min-w-0 grid-cols-[minmax(0,7rem)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,1.2fr)] gap-x-2 overflow-hidden text-left text-slate-600 hover:bg-slate-50" title={diff.why} onClick={() => onCaseSelect(diff.caseId)}>
-                <b className="truncate">{surfaceOf(diff.caseId)}</b>
-                <span className="truncate">A {diff.a ? OUTCOME[diff.a.status].label.toLowerCase() : "—"} {outcomeText(diff.a)}</span>
-                <span className="truncate">B {diff.b ? OUTCOME[diff.b.status].label.toLowerCase() : "—"} {outcomeText(diff.b)}</span>
-                <span className="truncate text-slate-500">because {[...new Set([...responsible(diff.a), ...responsible(diff.b)])].map(decisionText).join("; ") || "no decision applies"}</span>
-              </button>
-            ))}
+          <div role="tabpanel" hidden={tab !== "diffs"} data-testid="overlay-diffs" className="min-h-0 overflow-auto px-2.5 py-1 text-[10px]">
+            <p className="m-0 font-semibold text-slate-700">Outcome differences: {diffs.length} {diffs.length === 1 ? "occurrence differs" : "occurrences differ"} between A and B{patterns.size > 0 ? ` · ${patterns.size} ${patterns.size === 1 ? "pattern" : "patterns"}` : ""}</p>
+            {[...patterns.values()].map((row, index) => {
+              const first = row.caseIds[0];
+              const why = `A ${explainOutcome(outcomesA.get(first), textOf, decisionText)} · B ${explainOutcome(outcomesB.get(first), textOf, decisionText)}`;
+              return <button key={index} type="button" data-testid="overlay-diff-group" data-count={row.caseIds.length} title={`${why}\nClick to highlight these mentions in Views 1–4`}
+                className="grid w-full min-w-0 grid-cols-[minmax(0,8.5rem)_minmax(0,1.3fr)_minmax(0,1fr)] gap-x-2 overflow-hidden text-left text-slate-600 hover:bg-slate-50" onClick={() => showPattern(row)}>
+                <span className="truncate"><b className="tabular-nums text-[#7c3d06]">{row.caseIds.length}</b> in {row.petal}</span>
+                <span className="truncate">A {row.a} · B {row.b}</span>
+                <span className="truncate text-slate-500">because {row.because}</span>
+              </button>;
+            })}
+          </div>
+        )}
+        {examples.length > 0 && (
+          <div role="tabpanel" hidden={tab !== "review"} className="min-h-0 overflow-auto px-2.5 py-1">
+            <ReviewExamples {...inspection} examples={examples} />
           </div>
         )}
       </div>

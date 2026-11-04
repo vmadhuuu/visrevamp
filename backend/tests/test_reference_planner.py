@@ -343,6 +343,24 @@ def test_reach_counts_and_exclusions_inside_a_similarity_scope():
     assert p.reach == {"spread": {"in": 1, "excluded": 1, "stopped": 0}}
 
 
+
+def test_scope_members_are_the_exact_applicability_sets_not_the_outcomes():
+    """Applicability (scope membership) is reported per mention, apart from what the decision did."""
+    c = case(occ("a", "d1", NIL, Q_A), occ("linked", "d1", Q_A, NIL), occ("b", "d2", NIL, Q_A),
+             occ("x", "d2", NIL, Q_A), occ("other", "d2", NIL, Q_A, surface="Beta"))
+    p = plan(c, [decision("link", "nil_policy", CORPUS, nil_policy="link_from_sources", sources=["other"], exclude_ids=["x"]),
+                 decision("same", "select_reference", {"kind": "document", "surface": "Alpha", "document_ids": ["d1"]},
+                          reference="other")])
+    assert p.scope_members["link"] == {"in": ["a", "b", "linked"], "excluded": ["x"], "stopped": []}
+    assert p.scope_members["same"] == {"in": ["a", "linked"], "excluded": [], "stopped": []}
+    assert p.reach == {d: {k: len(v) for k, v in sets.items()} for d, sets in p.scope_members.items()}
+    # Outcomes alone would miss applicability: the NIL policy holds "linked" but has no opinion there,
+    # and on "a" it agrees with the more specific decision, so only "same" is named as deciding it.
+    assert "link" not in status(p, "linked").decided_by + [b.decision_id for b in status(p, "linked").blocked]
+    assert status(p, "a").decided_by == ["same"] and not status(p, "a").blocked
+    assert "other" not in {i for sets in p.scope_members.values() for ids in sets.values() for i in ids}
+
+
 # ---- NIL policies, references without labels, same-level agreement ------------------------------
 
 

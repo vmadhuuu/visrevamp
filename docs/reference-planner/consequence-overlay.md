@@ -1,10 +1,11 @@
 # View 4 consequence overlay: design, prototype slice, and the multi-target question
 
-**Status.** A working prototype slice for the two planner cases (`/?plan=osce`,
-`/?plan=wall-street`; add `&view4=consequences` to open in that mode).
-- The existing petal field (Boundary mode) is unchanged and remains the default.
-- HarmonyGNN and the frozen experiments are untouched.
-- No LLM calls were made.
+**Status.** A working prototype slice for the planner (text governance) cases.
+- Boundary mode (the original View 4) is unchanged and the default; Consequences is the second tab
+  (`&view4=consequences` opens it directly).
+- Consequences mode is drawn by the original evidence field's engine and styling with planner
+  semantics (decision 241). The encoding table below predates that; decision 241 is authoritative.
+- HarmonyGNN and the frozen experiments are untouched. No LLM calls were made.
 
 Decision log: `docs/decisions.md` entry 223.
 
@@ -62,14 +63,18 @@ After schema.
 
 | Channel | Encodes | Notes |
 |---|---|---|
-| Position: petal | the occurrence's **source container** (document for text, table for tables) | Label-free; never an outcome or reference label |
-| Position: radius | context distance to the **focus** (selected) occurrence: 1 − token-Jaccard of the context, as the planner's `similar` scope | Decision-free; the focus sits on the pole |
+| Position: petal | the occurrence's **context group**: a label-free grouping (document, desk, subreddit) or, when that cannot separate the mentions, View 4's "Similar context" clusters; tiny groups fold into one "other" petal | Label-free; never an outcome or reference label |
+| Petal shape | a separate leaf on a stem from the decision hub; its **area grows with its count** (every mention takes the same packing cell) | Petals are spread evenly around the hub with clear gaps (decision 240) |
+| Position in a petal | typicality: the group's most typical context at the petal's heart, the least typical toward its edges | Decision-free and selection-free |
+| Stem | decision influence: thicker = a larger share of the petal governed by the shown decisions | Hover a stem or the hub to emphasise those mentions |
+| Petal label | name, count, a distribution bar (current labels with no decision; the five outcomes under one) and its consequence in words ("45 → NIL", "3 blocked") | Screen-space, past the petal tip |
 | **Core** | the **current working annotation's target** | Identity colour from 4 validated slots (violet, orange, aqua, magenta); a 5th target or more is grey "other"; NIL is hollow; a missing target has a dashed outline; letter key shown at zoom ≥2 and in the legend |
-| **Ring** | the **planned outcome** | changed: thick blue; retained: thin green; blocked: green with a stop bar ⊣; conflicting: a split ring (one arc per competing target, in target colours) with an amber outer ring and "!"; unresolved: dashed grey with "?". Never colour alone |
+| **Ring** | the **planned outcome** | changed: thick blue; retained: thin green; blocked: green with a bar across the glyph; conflicting: a split ring (one arc per competing target, in target colours) with an amber outer ring; unresolved: dashed grey. Never colour alone. With no decision, rings are neutral grey |
 | **Chips** | where the outcome points | one chip (the proposed target) for a change; one chip per competing target for a conflict |
-| **Halo** (comparison) | the outcome differs between A and B | dashed amber; the petal is tinted, and its label says "N differ" |
+| **Halo** (comparison) | the outcome differs between A and B | dashed dark amber; the petal is tinted with a dashed outline, its label says "N differ A/B", and mentions that do not differ recede |
+| **Bins** (large or crowded petals) | label-blind spatial groups of about nine mentions: core = current-label mix, ring = outcome mix, count in the middle | Zooming in (or clicking a bin) shows each mention at its fixed position |
 | Inspection card | occurrence, status, current → proposed, the planner's reason, decisions that decided / blocked / conflict, disputing sources, and A-vs-B *why* | hover or selection |
-| A/B list | every differing occurrence with its why; click selects | the overlay's table view |
+| A/B list | the differing occurrences grouped by pattern (petal, A outcome, B outcome, responsible decisions); click highlights them in Views 1–4 | the overlay's table view |
 
 **Colours.**
 - Status colours are the existing outcome grammar: blue = change, green = keep, amber = needs a

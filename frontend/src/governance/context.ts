@@ -19,7 +19,16 @@ export type Governance = ReferenceGovernance & {
   /** Occurrences emphasised across views (e.g. a problem pattern chosen in View 1). */
   highlight: { label: string; ids: string[] } | null;
   setHighlight: (highlight: { label: string; ids: string[] } | null) => void;
+  /**
+   * A request from another view (View 4's feedback actions) to bring a view to an occurrence:
+   * "evidence" asks View 2 to show its source context, "decision" asks View 3 to show its decision
+   * card. Only navigation: no view decides, previews or saves on a request.
+   */
+  focusRequest: FocusRequest | null;
+  requestFocus: (target: FocusRequest["target"], occurrenceId: string) => void;
 };
+
+export type FocusRequest = { target: "evidence" | "decision"; occurrenceId: string; nonce: number };
 
 export const GovernanceContext = createContext<Governance | null>(null);
 

@@ -40,21 +40,20 @@ test("Single-reference dataset: choose it, see only its opportunities, correct a
   await expect(page.getByTestId("source-diagnosis")).toHaveAttribute("data-source-kind", "text");
   await expect(page.getByTestId("document-reader")).toBeVisible();
   await expect(page.getByTestId("evidence-current")).toBeVisible();
-  // One alternative target, proposed by the one human reference.
-  const disagree = page.locator("[data-testid='interpretation-target']:not([data-current])");
+  // The one human reference, disagreeing with the AI here.
+  const disagree = page.locator("[data-testid='comparison-row']:is([data-state='differs'], [data-state='nil'])");
   await expect(disagree).toHaveCount(1);
-  const referenceSays = (await disagree.locator("strong").textContent())!;
+  const referenceSays = (await disagree.getByTestId("comparison-entity").textContent())!;
   await expect(page.getByTestId("annotator-panel")).toHaveCount(0);
 
-  // View 3: an ordinary correction by default (no policy question with one reference).
-  await expect(page.getByTestId("decision-action-correct")).toHaveAttribute("aria-pressed", "true");
+  // View 3: an ordinary correction (no policy question with one reference).
   const panel = page.getByTestId("authority-decision-panel");
-  // The reference's entity is a candidate card, with the reference as its support.
-  const card = panel.getByTestId("candidate-card").filter({ hasText: referenceSays }).first();
-  await expect(card).toContainText(single!.annotation_versions.find((v) => v.kind === "reference")!.label);
+  await expect(panel.getByTestId("policy-question")).toHaveCount(0);
+  // The reference's entity is an entity card, with the reference as its support.
+  const card = panel.getByTestId("entity-card").filter({ hasText: referenceSays }).first();
+  await expect(card).toContainText(/reference/); // the reference supports it (View 3 cards show support as counts)
   await card.click();
   await panel.getByLabel("Rationale").fill("the reference names the entity this text means");
-  await panel.getByRole("button", { name: "Authorize a wider scope" }).click();
   await panel.getByRole("radio", { name: "This document" }).click();
   await panel.getByTestId("preview-reference-decision").click();
 
@@ -87,13 +86,12 @@ test("Annotator-panel dataset: counts per label, the split named, and no policy 
   await expect(overview.locator("[data-testid^='population-']")).toHaveCount(paneled!.cases.length);
   await expect(overview.locator("[aria-current='true']")).toContainText(/annotators differ on \d+/);
 
-  // View 2: the selected mention's panel, as counts per label and span.
+  // View 2: the selected mention's panel, as published counts per label (and for no mention).
   const evidence = page.getByTestId("annotator-panel");
   await expect(evidence).toBeVisible();
-  await expect(evidence.getByTestId("annotator-detection")).toContainText(`of ${paneled!.annotator_panel!.size} marked it`);
   const votes = page.getByTestId("annotator-vote");
   expect(await votes.count()).toBeGreaterThan(0);
-  for (const text of await votes.allTextContents()) expect(text).toMatch(new RegExp(`^\\d of ${paneled!.annotator_panel!.size} annotators`));
+  for (const text of await votes.allTextContents()) expect(text).toMatch(new RegExp(`^\\d/${paneled!.annotator_panel!.size}`));
   // A split never opens on a policy decision by itself.
-  await expect(page.getByTestId("decision-action-policy")).toHaveAttribute("aria-pressed", "false");
+  await expect(page.getByTestId("policy-question")).toHaveCount(0);
 });

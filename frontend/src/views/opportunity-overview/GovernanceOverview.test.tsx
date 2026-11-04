@@ -65,6 +65,7 @@ describe("View 1: the review queue of the active dataset", () => {
     }
     renderGoverned(<><WithDraft /><GovernanceOverview /></>, "england", "aida:1054:0");
     await screen.findAllByTestId(/^population-/);
+    await user.click(screen.getByTestId("queue-search")); // search opens from the header, as in the table queue
     await user.type(screen.getByRole("searchbox", { name: "Search review items" }), "wall");
     expect(screen.getAllByTestId(/^population-/).map((item) => item.getAttribute("data-testid"))).toEqual(["population-wall-street"]);
     await user.clear(screen.getByRole("searchbox", { name: "Search review items" }));
@@ -90,24 +91,36 @@ describe("View 1: the context map above the queue", () => {
     review: [point("aida:1054:0", "england", 0.5, 0.5, true), point("aida:1054:3", "england", 0.501, 0.501, false), point("o1", "osce", 0.1, 0.1, false, 1), point("w1", "world-cup", 0.9, 0.9, true)],
   };
 
-  it("bins the review mentions over the corpus with two encodings only: colour for one measure (with a legend) and an outline for the open item", async () => {
+  it("draws the table map's encoding: blue hexagons by how many review mentions they hold, and the open item's mentions as dots that open in View 2", async () => {
     mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
     vi.spyOn(referencePlanApi, "contextMap").mockResolvedValue(map);
-    renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
+    const onSelect = vi.fn();
+    renderGoverned(<GovernanceOverview />, "england", "aida:1054:0", onSelect);
     await screen.findByTestId("context-hexmap");
     const hexes = screen.getAllByTestId("map-hex");
     expect(hexes.map((hex) => Number(hex.getAttribute("data-count"))).sort()).toEqual([1, 1, 2]);
-    const open = hexes.find((hex) => hex.getAttribute("data-open"))!;
-    expect(open).toHaveAttribute("data-count", "2");
-    expect(open).toHaveAttribute("data-value", "0.50"); // one of its two mentions has a disagreeing source
-    // Every hexagon is the same size, and there are no extra marks: no mention dots, no size key.
-    expect(new Set(hexes.map((hex) => hex.getAttribute("d"))).size).toBe(1);
-    expect(screen.queryAllByTestId("map-mention")).toHaveLength(0);
-    const legend = screen.getByTestId("map-legend");
-    expect(within(legend).getByRole("combobox", { name: "Colour hexagons by" })).toHaveDisplayValue("Sources disagree");
-    await userEvent.selectOptions(within(legend).getByRole("combobox", { name: "Colour hexagons by" }), "targets");
-    expect(screen.getAllByTestId("map-hex").find((hex) => hex.getAttribute("data-open"))).toHaveAttribute("data-value", "0.50"); // 2 targets per mention: halfway to 3+
+    const open = () => screen.getAllByTestId("map-hex").find((hex) => hex.getAttribute("data-open"))!;
+    expect(open()).toHaveAttribute("data-weight", "2");
+    // The open item's mentions are individual dots; the one being read is ringed; a dot opens its mention.
+    const dots = screen.getAllByTestId("map-mention");
+    expect(dots.map((dot) => dot.getAttribute("data-occurrence")).sort()).toEqual(["aida:1054:0", "aida:1054:3"]);
+    expect(dots.find((dot) => dot.hasAttribute("data-selected"))).toHaveAttribute("data-occurrence", "aida:1054:0");
+    fireEvent.click(dots.find((dot) => !dot.hasAttribute("data-selected"))!);
+    expect(onSelect).toHaveBeenCalledWith("aida:1054:3");
+    // A problem filter counts only those mentions: one of the two here has a disagreeing source.
+    await userEvent.click(within(screen.getByRole("group", { name: "Show" })).getByRole("button", { name: /Sources disagree/ }));
+    expect(open()).toHaveAttribute("data-weight", "1");
+    expect(screen.getByTestId("map-legend")).toHaveTextContent("disagree");
     expect(screen.getByTestId("map-about")).toHaveTextContent("Labels, references and outcomes are not used to place mentions");
+  });
+
+  it("gives each row one number and one bar: length for its mentions, a coloured start for the problem in view, with a legend", async () => {
+    mockPlannerApi("england", plans.wallStreetSaved, plans.wallStreetSaved);
+    renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
+    const row = await screen.findByTestId("population-england");
+    expect(within(row).getByTestId("item-issue-disputed")).toBeInTheDocument();
+    expect(within(screen.getByTestId("population-washington")).queryByTestId("item-issue-disputed")).toBeNull(); // nothing to compare with
+    expect(screen.getByTestId("queue-legend")).toHaveTextContent(/mentions.*disagree/);
   });
 
   it("narrows the queue to a clicked hexagon, highlights the open item's mentions there, and clears", async () => {
@@ -135,6 +148,7 @@ describe("View 1: the context map above the queue", () => {
     renderGoverned(<GovernanceOverview />, "england", "aida:1054:0");
     await screen.findByTestId("context-hexmap");
     expect(within(screen.getByTestId("population-osce")).getByTestId("item-reviewed")).toHaveAccessibleName("1 saved decision");
+    await userEvent.click(screen.getByTestId("queue-search"));
     await userEvent.type(screen.getByRole("searchbox", { name: "Search review items" }), "osce");
     expect(screen.getAllByTestId("map-hex").map((hex) => hex.getAttribute("data-count"))).toEqual(["1"]);
   });

@@ -270,6 +270,10 @@ class Plan(Strict):
     outcomes: list[Outcome]
     # decision id -> how many mentions its scope holds: in (prescribing), excluded, stopped
     reach: dict[str, dict[Literal["in", "excluded", "stopped"], int]] = Field(default_factory=dict)
+    # decision id -> the exact occurrence ids behind `reach`: where its scope holds (in), lists an
+    # exception (excluded) or is stopped by a counterexample (stopped). Applicability, not effect:
+    # an in-scope decision may change nothing (no opinion, agreement, a more specific decision).
+    scope_members: dict[str, dict[Literal["in", "excluded", "stopped"], list[str]]] = Field(default_factory=dict)
     warnings: list[str] = Field(default_factory=list)
     fingerprint: str
     committed: Literal[False] = False

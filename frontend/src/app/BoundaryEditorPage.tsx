@@ -1,10 +1,20 @@
 import { Alert, Box, CircularProgress, Stack, Typography } from "@mui/material";
-import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import {
+  keepPreviousData,
+  useMutation,
+  useQuery,
+  useQueryClient,
+} from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { api, ApiError } from "../services/api";
 import { referencePlanApi } from "../services/referencePlanApi";
 import { GovernanceScope } from "../governance/GovernanceContext";
-import { datasetHref, governedHref, isTableDatasetKey, topOpportunity } from "./startRoutes";
+import {
+  datasetHref,
+  governedHref,
+  isTableDatasetKey,
+  topOpportunity,
+} from "./startRoutes";
 import { referencePlanCaseOf } from "../governance/context";
 import type {
   BoundaryHypothesis,
@@ -41,7 +51,11 @@ import { EvidenceWorkbench } from "../views/evidence-workbench/EvidenceWorkbench
 import { PetalGraphView } from "../views/petal-graph/PetalGraphView";
 import type { ProposalDelta } from "../views/petal-graph/ProposalDeltaBar";
 import { useBoundaryTeaching } from "../views/petal-graph/hooks/useBoundaryTeaching";
-import { clueCondition, evaluateBoundaryClue, isClueCondition } from "../views/petal-graph/logic/boundaryClue";
+import {
+  clueCondition,
+  evaluateBoundaryClue,
+  isClueCondition,
+} from "../views/petal-graph/logic/boundaryClue";
 import { ConsequencePreviewPanel } from "../views/consequence-preview/ConsequencePreviewPanel";
 import { ConsequenceDock } from "../views/consequence-preview/ConsequenceDock";
 import { DatasetStrip } from "../views/opportunity-overview/DatasetStrip";
@@ -55,7 +69,10 @@ import {
   proposedAction,
   sameCorrectionTarget,
 } from "./correction";
-import { proposalDelta as proposalDeltaOf, proposalMatchesWorking as proposalMatches } from "./proposalState";
+import {
+  proposalDelta as proposalDeltaOf,
+  proposalMatchesWorking as proposalMatches,
+} from "./proposalState";
 
 // Temporary: a page load starts from a clean draft instead of reopening the region's last
 // saved boundary. Set back to true to restore the previous resume-where-you-left-off behavior.
@@ -71,8 +88,11 @@ export function BoundaryEditorPage() {
   // Dataset-first: ?dataset=<id> names a table dataset or a text dataset; ?plan=<opportunity> one of
   // the text dataset's repair opportunities. A text dataset without an opportunity opens its top one.
   const datasetParam = params.get("dataset");
-  const pendingTextDataset = Boolean(datasetParam && !isTableDatasetKey(datasetParam) && !planCaseId);
-  const initialRegion = params.get("region") ?? (planCaseId ? `reference-plan-${planCaseId}` : "");
+  const pendingTextDataset = Boolean(
+    datasetParam && !isTableDatasetKey(datasetParam) && !planCaseId,
+  );
+  const initialRegion =
+    params.get("region") ?? (planCaseId ? `reference-plan-${planCaseId}` : "");
   const explicitFixture =
     initialRegion.startsWith("synthetic-") ||
     initialRegion === "fixture-region" ||
@@ -107,7 +127,11 @@ export function BoundaryEditorPage() {
   const [undoStack, setUndoStack] = useState<WorkingBoundary[]>([]);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [selectedCaseId, setSelectedCaseId] = useState<string | null>(null);
-  const [evidenceFocus, setEvidenceFocus] = useState<{ caseId: string; columns: number[]; candidateIds?: string[] } | null>(null);
+  const [evidenceFocus, setEvidenceFocus] = useState<{
+    caseId: string;
+    columns: number[];
+    candidateIds?: string[];
+  } | null>(null);
   const [focusedPatternId, setFocusedPatternId] = useState<string | null>(null);
   const [boundaryFilter, setBoundaryFilter] = useState<{
     key: string;
@@ -118,9 +142,13 @@ export function BoundaryEditorPage() {
     ReturnType<typeof api.proposeRepairBoundary>
   > | null>(null);
   const lastProposalRef = useRef<typeof proposal>(null);
-  const [proposalDelta, setProposalDelta] = useState<ProposalDelta | null>(null);
+  const [proposalDelta, setProposalDelta] = useState<ProposalDelta | null>(
+    null,
+  );
   // View 3's boundary hypotheses by case, and the clues the reviewer has dismissed.
-  const [hypotheses, setHypotheses] = useState<Record<string, BoundaryHypothesis | null>>({});
+  const [hypotheses, setHypotheses] = useState<
+    Record<string, BoundaryHypothesis | null>
+  >({});
   const [dismissedClues, setDismissedClues] = useState<Set<string>>(new Set());
   const proposalGenerationRef = useRef(0);
   const workspaceGenerationRef = useRef(0);
@@ -146,9 +174,22 @@ export function BoundaryEditorPage() {
   const consequenceSessionStartedAt = useRef(new Date().toISOString());
 
   // Text datasets with reference governance, and their repair opportunities (for the Dataset menu).
-  const planCases = useQuery({ queryKey: ["reference-plan", "cases"], queryFn: () => referencePlanApi.cases(), staleTime: Infinity });
-  const textDatasets = useQuery({ queryKey: ["reference-plan", "datasets"], queryFn: () => referencePlanApi.datasets(), staleTime: Infinity });
-  const activeTextDataset = planCaseId ? planCases.data?.find((item) => item.id === planCaseId)?.dataset_id ?? null : pendingTextDataset ? datasetParam : null;
+  const planCases = useQuery({
+    queryKey: ["reference-plan", "cases"],
+    queryFn: () => referencePlanApi.cases(),
+    staleTime: Infinity,
+  });
+  const textDatasets = useQuery({
+    queryKey: ["reference-plan", "datasets"],
+    queryFn: () => referencePlanApi.datasets(),
+    staleTime: Infinity,
+  });
+  const activeTextDataset = planCaseId
+    ? (planCases.data?.find((item) => item.id === planCaseId)?.dataset_id ??
+      null)
+    : pendingTextDataset
+      ? datasetParam
+      : null;
   useEffect(() => {
     // ?dataset=<text dataset> alone: open its top-priority opportunity; unknown ids say so below.
     if (!pendingTextDataset || !planCases.data) return;
@@ -392,7 +433,8 @@ export function BoundaryEditorPage() {
   }, [region.data, regionStale]);
 
   useEffect(() => {
-    if (!region.data || regionStale || pendingSwitchRef.current || !repairReady) return;
+    if (!region.data || regionStale || pendingSwitchRef.current || !repairReady)
+      return;
     const key = activeBoundary
       ? `${activeBoundary.id}:${activeBoundary.boundary_version}`
       : `new:${region.data.id}`;
@@ -400,10 +442,22 @@ export function BoundaryEditorPage() {
       hydrate(activeBoundary);
     // Local unsaved edits intentionally survive cache refreshes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [region.data, regionStale, activeBoundary, hydratedKey, dirty, repairReady]);
+  }, [
+    region.data,
+    regionStale,
+    activeBoundary,
+    hydratedKey,
+    dirty,
+    repairReady,
+  ]);
 
   useEffect(() => {
-    if (!region.data || regionStale || openedRegionRef.current === region.data.id) return;
+    if (
+      !region.data ||
+      regionStale ||
+      openedRegionRef.current === region.data.id
+    )
+      return;
     openedRegionRef.current = region.data.id;
     recordBoundaryInteraction(interactionContext, "suspicious_region_opened", {
       new_state: { candidate_count: region.data.case_ids.length },
@@ -430,7 +484,13 @@ export function BoundaryEditorPage() {
   }, [region.data, regionStale]);
 
   useEffect(() => {
-    if (!region.data || regionStale || selectedCaseId || (repairReady && !hydratedKey)) return;
+    if (
+      !region.data ||
+      regionStale ||
+      selectedCaseId ||
+      (repairReady && !hydratedKey)
+    )
+      return;
     const primaryCaseId =
       typeof region.data.metadata.primary_case_id === "string" &&
       region.data.case_ids.includes(region.data.metadata.primary_case_id)
@@ -494,7 +554,6 @@ export function BoundaryEditorPage() {
     setSaveError("");
     return true;
   };
-
 
   const changeCases = (
     ids: string[],
@@ -989,15 +1048,20 @@ export function BoundaryEditorPage() {
   // The Dataset menu, shared by the workspace and its loading / empty / error states, so a reviewer is never
   // stuck in a dataset with nothing to review.
   // Switching datasets discards unsaved work in this one; ask first. Nothing carries over.
-  const mayLeave = () => !(dirty || governedDraftRef.current)
-    || window.confirm("You have unsaved work in this dataset (a draft decision or boundary changes). Switch datasets and discard it?");
+  const mayLeave = () =>
+    !(dirty || governedDraftRef.current) ||
+    window.confirm(
+      "You have unsaved work in this dataset (a draft decision or boundary changes). Switch datasets and discard it?",
+    );
   const datasetMenu = {
-    showDatasetSelector: !explicitFixture || Boolean(planCaseId) || pendingTextDataset,
+    showDatasetSelector:
+      !explicitFixture || Boolean(planCaseId) || pendingTextDataset,
     datasets: datasets.data ?? [],
     datasetKey,
     onDatasetChange: (next: RealDatasetKey) => {
       if (!mayLeave()) return;
-      if (planCaseId || pendingTextDataset) window.location.assign(datasetHref(next));
+      if (planCaseId || pendingTextDataset)
+        window.location.assign(datasetHref(next));
       else switchDataset(next);
     },
     textDatasets: textDatasets.data ?? [],
@@ -1010,15 +1074,31 @@ export function BoundaryEditorPage() {
   };
   const withMenu = (body: ReactNode) => (
     <Box className="grid h-dvh w-full grid-rows-[48px_minmax(0,1fr)] overflow-hidden">
-      <AppBar {...datasetMenu} reviewMention="" taskTitle="No review task open" undoDisabled onUndo={() => undefined}
-        revertDisabled onRevert={() => undefined} historyDisabled onOpenHistory={() => undefined} />
+      <AppBar
+        {...datasetMenu}
+        reviewMention=""
+        taskTitle="No review task open"
+        undoDisabled
+        onUndo={() => undefined}
+        revertDisabled
+        onRevert={() => undefined}
+        historyDisabled
+        onOpenHistory={() => undefined}
+      />
       {body}
     </Box>
   );
-  if (pendingTextDataset && planCases.data && !topOpportunity(planCases.data, datasetParam!))
+  if (
+    pendingTextDataset &&
+    planCases.data &&
+    !topOpportunity(planCases.data, datasetParam!)
+  )
     return withMenu(
       <Box className="flex min-h-0 items-center justify-center">
-        <Alert severity="info">No dataset or repair opportunity is available as “{datasetParam}”. Choose one from the Dataset menu.</Alert>
+        <Alert severity="info">
+          No dataset or repair opportunity is available as “{datasetParam}”.
+          Choose one from the Dataset menu.
+        </Alert>
       </Box>,
     );
   if (
@@ -1116,7 +1196,12 @@ export function BoundaryEditorPage() {
   const relatedRecordIds = new Set(
     selectedPattern?.case_ids ?? selectedCase?.related_case_ids ?? [],
   );
-  const relatedTableCases = relatedTableCasesFor(selectedCase, selectedCaseId, region.data.cases, relatedRecordIds);
+  const relatedTableCases = relatedTableCasesFor(
+    selectedCase,
+    selectedCaseId,
+    region.data.cases,
+    relatedRecordIds,
+  );
   const focusedPattern = patterns.find(
     (pattern) => pattern.pattern_id === focusedPatternId,
   );
@@ -1238,7 +1323,6 @@ export function BoundaryEditorPage() {
     );
   };
 
-
   const filterBoundaryCases = (
     key: string,
     label: string,
@@ -1290,13 +1374,23 @@ export function BoundaryEditorPage() {
     setSaveError("");
     // Re-choosing the correction already in effect is idempotent: teaching (including a seed the
     // reviewer deliberately unmarked), explicit decisions and the proposal all stay as they are.
-    if (!showingOpeningPreview && sameCorrectionTarget(working.proposed_correction, correction)) {
-      recordBoundaryInteraction(interactionContext, "entity_correction_selected", {
-        case_id: seedId,
-        previous_state: { correction: working.proposed_correction },
-        new_state: { correction: working.proposed_correction, unchanged: true },
-        metadata: { dataset_id: region.data!.dataset_id },
-      });
+    if (
+      !showingOpeningPreview &&
+      sameCorrectionTarget(working.proposed_correction, correction)
+    ) {
+      recordBoundaryInteraction(
+        interactionContext,
+        "entity_correction_selected",
+        {
+          case_id: seedId,
+          previous_state: { correction: working.proposed_correction },
+          new_state: {
+            correction: working.proposed_correction,
+            unchanged: true,
+          },
+          metadata: { dataset_id: region.data!.dataset_id },
+        },
+      );
       return;
     }
     // The seed's own correction is its first teaching judgment: record it as the initial
@@ -1306,15 +1400,20 @@ export function BoundaryEditorPage() {
     if (openingPreview && workingBoundaryEquals(fresh, openingPreview))
       setPreviewAdopted(true);
     const previous = working;
-    const cleared = previous.proposed_correction && !showingOpeningPreview
-      ? new Set([
-          ...previous.explicitly_included_ids,
-          ...previous.explicitly_excluded_ids,
-          ...previous.deferred_ids,
-          ...previous.positive_example_ids,
-          ...previous.counterexample_ids,
-        ].filter((id) => id !== previous.proposed_correction?.target_case_id)).size
-      : 0;
+    const cleared =
+      previous.proposed_correction && !showingOpeningPreview
+        ? new Set(
+            [
+              ...previous.explicitly_included_ids,
+              ...previous.explicitly_excluded_ids,
+              ...previous.deferred_ids,
+              ...previous.positive_example_ids,
+              ...previous.counterexample_ids,
+            ].filter(
+              (id) => id !== previous.proposed_correction?.target_case_id,
+            ),
+          ).size
+        : 0;
     setUndoStack((items) => [...items, previous]);
     setWorking(next);
     setProposal(null);
@@ -1338,50 +1437,92 @@ export function BoundaryEditorPage() {
           target_included: false,
           seed_supporting_example: true,
         },
-        metadata: { dataset_id: region.data!.dataset_id, cleared_decisions: cleared },
+        metadata: {
+          dataset_id: region.data!.dataset_id,
+          cleared_decisions: cleared,
+        },
       },
     );
     recordBoundaryInteraction(interactionContext, "positive_example_marked", {
       case_id: seedId,
       previous_state: caseBoundaryState(previous, seedId),
       new_state: caseBoundaryState(next, seedId),
-      metadata: { dataset_id: region.data!.dataset_id, source: "seed_correction", automatic: true },
+      metadata: {
+        dataset_id: region.data!.dataset_id,
+        source: "seed_correction",
+        automatic: true,
+      },
     });
   };
 
   const filterIds = boundaryFilter ? [...boundaryFilter.ids] : [];
-  const filterPosition = selectedCaseId ? filterIds.indexOf(selectedCaseId) : -1;
+  const filterPosition = selectedCaseId
+    ? filterIds.indexOf(selectedCaseId)
+    : -1;
   const stepFilter = (delta: number) => {
     if (!filterIds.length) return;
-    const next = filterIds[(Math.max(0, filterPosition) + delta + filterIds.length) % filterIds.length];
+    const next =
+      filterIds[
+        (Math.max(0, filterPosition) + delta + filterIds.length) %
+          filterIds.length
+      ];
     setSelectedCaseId(next);
     recordBoundaryInteraction(interactionContext, "case_selected", {
       case_id: next,
-      metadata: { dataset_id: region.data!.dataset_id, filter_key: boundaryFilter?.key },
+      metadata: {
+        dataset_id: region.data!.dataset_id,
+        filter_key: boundaryFilter?.key,
+      },
     });
   };
 
-  const seedId = !showingOpeningPreview ? displayWorking.proposed_correction?.target_case_id ?? null : null;
-  const seedCase = seedId ? region.data.cases.find((item) => item.annotation_id === seedId) ?? null : null;
+  const seedId = !showingOpeningPreview
+    ? (displayWorking.proposed_correction?.target_case_id ?? null)
+    : null;
+  const seedCase = seedId
+    ? (region.data.cases.find((item) => item.annotation_id === seedId) ?? null)
+    : null;
   // The Enquiry Lens' hypothesis for the corrected cell, tested across this population by the cells'
   // own rows. It is a clue to inspect and teach from; only an explicit scope choice constrains anything.
-  const hypothesis = seedId ? hypotheses[seedId] ?? null : null;
-  const clue = hypothesis && seedCase ? evaluateBoundaryClue(hypothesis, seedCase, region.data.cases) : null;
+  const hypothesis = seedId ? (hypotheses[seedId] ?? null) : null;
+  const clue =
+    hypothesis && seedCase
+      ? evaluateBoundaryClue(hypothesis, seedCase, region.data.cases)
+      : null;
   const clueKey = clue ? `${seedId}:${clue.header}:${clue.value}` : "";
-  const scopedByClue = working.contextual_conditions.some((condition) => isClueCondition(condition, clue));
-  const teachingIds = [...displayWorking.positive_example_ids, ...displayWorking.counterexample_ids];
+  const scopedByClue = working.contextual_conditions.some((condition) =>
+    isClueCondition(condition, clue),
+  );
+  const teachingIds = [
+    ...displayWorking.positive_example_ids,
+    ...displayWorking.counterexample_ids,
+  ];
   // The backend rejects a scope that leaves out a teaching example, so say so before offering it.
-  const clueScopeBlocked = !clue || teachingIds.some((id) => !clue.same.includes(id));
+  const clueScopeBlocked =
+    !clue || teachingIds.some((id) => !clue.same.includes(id));
   const toggleClueScope = () => {
-    if (!clue || historicalVersion || !repairReady || !working.proposed_correction) return;
+    if (
+      !clue ||
+      historicalVersion ||
+      !repairReady ||
+      !working.proposed_correction
+    )
+      return;
     const previous = working.contextual_conditions;
     const others = previous.filter((condition) => !isClueCondition(condition));
-    const contextual_conditions = scopedByClue ? others : [...others, clueCondition(clue)];
+    const contextual_conditions = scopedByClue
+      ? others
+      : [...others, clueCondition(clue)];
     if (!commit({ ...working, contextual_conditions })) return;
     recordBoundaryInteraction(interactionContext, "contextual_scope_changed", {
       previous_state: { contextual_conditions: previous },
       new_state: { contextual_conditions },
-      metadata: { dataset_id: region.data?.dataset_id, source: "enquiry_lens_clue", header: clue.header, value: clue.value },
+      metadata: {
+        dataset_id: region.data?.dataset_id,
+        source: "enquiry_lens_clue",
+        header: clue.header,
+        value: clue.value,
+      },
     });
   };
 
@@ -1397,20 +1538,33 @@ export function BoundaryEditorPage() {
   // Reference governance (Views 2 and 3) for a bridged planner region; separate from the boundary.
   const planCase = referencePlanCaseOf(region.data.metadata);
   const selectOccurrence = (occurrenceId: string) => {
-    const item = region.data?.cases.find((candidate) => candidate.dataset_metadata.occurrence_id === occurrenceId);
+    const item = region.data?.cases.find(
+      (candidate) => candidate.dataset_metadata.occurrence_id === occurrenceId,
+    );
     if (item) selectCase(item.annotation_id, false);
   };
 
   const impactQuery = consequenceTaught ? consequence : machinePreview;
-  const impactProjection = displayWorking.proposed_correction && !historical ? impactQuery.data ?? null : null;
-  const impactPending = impactQuery.isFetching || impactQuery.isPlaceholderData || proposalMutation.isPending;
+  const impactProjection =
+    displayWorking.proposed_correction && !historical
+      ? (impactQuery.data ?? null)
+      : null;
+  const impactPending =
+    impactQuery.isFetching ||
+    impactQuery.isPlaceholderData ||
+    proposalMutation.isPending;
 
   // The machine-boundary Repair Impact panel; in a governed region it sits in the consequence dock.
   const machinePanel = (switcher: ReactNode) => (
     <ConsequencePreviewPanel
       switcher={switcher}
       taught={consequenceTaught}
-      saveDisabled={!dirty || save.isPending || Boolean(historical) || !working.proposed_correction}
+      saveDisabled={
+        !dirty ||
+        save.isPending ||
+        Boolean(historical) ||
+        !working.proposed_correction
+      }
       saving={save.isPending}
       onSave={() => save.mutate()}
       expanded={consequencesExpanded}
@@ -1421,7 +1575,13 @@ export function BoundaryEditorPage() {
         projection: impactProjection,
         hypothetical: !consequenceTaught,
         pending: impactPending,
-        resetKey: JSON.stringify([regionId, displayWorking.proposed_correction?.target_case_id, displayWorking.proposed_correction?.decision, displayWorking.proposed_correction?.proposed_entity?.uri ?? displayWorking.proposed_correction?.proposed_entity?.entity_id]),
+        resetKey: JSON.stringify([
+          regionId,
+          displayWorking.proposed_correction?.target_case_id,
+          displayWorking.proposed_correction?.decision,
+          displayWorking.proposed_correction?.proposed_entity?.uri ??
+            displayWorking.proposed_correction?.proposed_entity?.entity_id,
+        ]),
         hasCorrection: Boolean(displayWorking.proposed_correction),
         active: impactOutcome,
         expanded: consequencesExpanded,
@@ -1470,137 +1630,276 @@ export function BoundaryEditorPage() {
         )}
       >
         {/* One governance provider (no DOM) spans Views 1-4, so they share the case, the draft, the grouping and highlights. */}
-        <GovernanceScope caseId={planCase} selectedCase={selectedCase ?? null} onSelectOccurrence={selectOccurrence} onDraftChange={(has) => { governedDraftRef.current = has; }}>
-        <OpportunityOverview
-          datasetStrip={(() => {
-            const active = datasets.data?.find((item) => item.key === datasetKey);
-            return active && !planCase ? <DatasetStrip dataset={{ name: active.name, scope: active.scope_label, status: "integrated",
-              working: `AI annotations (${active.prediction_source})`, references: [], ai: [] }} /> : null;
-          })()}
-          recommended={explicitFixture && selectedOpportunity ? [selectedOpportunity] : (opportunities.data ?? [])}
-          discovered={exploration.data?.tasks ?? []}
-          selectedRegionId={regionId}
-          selectedTask={selectedOpportunity}
-          onSelect={selectQueueTask}
-          openingRegionId={openExploreTask.isPending ? openExploreTask.variables?.id ?? null : null}
-          semanticMap={semanticMap.data ?? null}
-          selectedCellIds={regionStale ? [] : region.data.cases.map((item) => item.annotation_id)}
-          mapLoading={regionStale || openExploreTask.isPending}
-          selectedCaseId={selectedCaseId}
-          onCellSelect={(caseId) => selectCase(caseId, false)}
-          loading={exploration.isFetching}
-          error={exploration.error ? String(exploration.error) : openTaskError}
-        />
-
-        {/* View 2 has one fixed height for every mention (enough for its neighbour rows and eight rows
-            from other tables); View 3 takes the rest. Each scrolls internally. */}
-        <div aria-busy={regionStale || undefined} className={cx("grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5",
-          // A governed text case: the document takes what it needs (up to half), the decision the rest.
-          planCase ? "grid-rows-[fit-content(46%)_minmax(300px,1fr)]" : "grid-rows-[min(62%,440px)_minmax(220px,1fr)]", regionStale && "pointer-events-none")}>
-          <SourceContextExplorer
+        <GovernanceScope
+          caseId={planCase}
+          selectedCase={selectedCase ?? null}
+          onSelectOccurrence={selectOccurrence}
+          onDraftChange={(has) => {
+            governedDraftRef.current = has;
+          }}
+        >
+          <OpportunityOverview
+            datasetStrip={(() => {
+              const active = datasets.data?.find(
+                (item) => item.key === datasetKey,
+              );
+              return active && !planCase ? (
+                <DatasetStrip
+                  dataset={{
+                    name: active.name,
+                    scope: active.scope_label,
+                    status: "integrated",
+                    working: `AI annotations (${active.prediction_source})`,
+                    references: [],
+                    ai: [],
+                  }}
+                />
+              ) : null;
+            })()}
+            recommended={
+              explicitFixture && selectedOpportunity
+                ? [selectedOpportunity]
+                : (opportunities.data ?? [])
+            }
+            discovered={exploration.data?.tasks ?? []}
+            selectedRegionId={regionId}
+            selectedTask={selectedOpportunity}
+            onSelect={selectQueueTask}
+            openingRegionId={
+              openExploreTask.isPending
+                ? (openExploreTask.variables?.id ?? null)
+                : null
+            }
+            semanticMap={semanticMap.data ?? null}
+            selectedCellIds={
+              regionStale
+                ? []
+                : region.data.cases.map((item) => item.annotation_id)
+            }
+            mapLoading={regionStale || openExploreTask.isPending}
             selectedCaseId={selectedCaseId}
-            filter={boundaryFilter && filterIds.length > 0 ? { label: boundaryFilter.label, count: filterIds.length, position: filterPosition } : null}
-            onStepFilter={stepFilter}
-            onClearFilter={releaseSelection}
-            item={selectedCase}
-            highlightedColumns={evidenceFocus?.caseId === selectedCaseId ? evidenceFocus.columns : []}
-            relatedCases={relatedTableCases}
-            onRelatedCaseSelect={(caseId) => selectCase(caseId, false)}
+            onCellSelect={(caseId) => selectCase(caseId, false)}
+            loading={exploration.isFetching}
+            error={
+              exploration.error ? String(exploration.error) : openTaskError
+            }
           />
 
-          <EvidenceWorkbench
-            item={selectedCase}
-            correction={showingOpeningPreview ? null : displayWorking.proposed_correction}
-            seedSupporting={Boolean(seedId && displayWorking.positive_example_ids.includes(seedId))}
-            seedNote={seedCase && seedCase.annotation_id !== selectedCase?.annotation_id ? `Seed: ${seedCase.table_id.split(":").pop()} row ${seedCase.row_index}. Choosing here makes this cell the new seed.` : null}
-            readOnly={Boolean(historical) || !repairReady || !selectedCaseWritable}
-            onCorrection={establishCorrection}
-            highlightedCandidateIds={evidenceFocus?.caseId === selectedCaseId ? evidenceFocus.candidateIds : []}
-            linkedCells={selectedCase && selectedOpportunity?.case_ids.includes(selectedCase.annotation_id)
-              && selectedOpportunity.surface_mention.trim().toLowerCase() === selectedCase.surface_value.trim().toLowerCase()
-              ? selectedOpportunity.review_evidence : undefined}
-            onSourceFocus={(columns) => selectedCase && setEvidenceFocus({ caseId: selectedCase.annotation_id, columns })}
-            onEvidenceFocus={(columns, candidateIds) => selectedCase && setEvidenceFocus({ caseId: selectedCase.annotation_id, columns, candidateIds })}
-            onHypothesis={(next) => selectedCase && setHypotheses((current) => JSON.stringify(current[selectedCase.annotation_id] ?? null) === JSON.stringify(next) ? current : { ...current, [selectedCase.annotation_id]: next })}
-          />
-        </div>
+          {/* View 2 has one fixed height for every mention (enough for its neighbour rows and eight rows
+            from other tables); View 3 takes the rest. Each scrolls internally. */}
+          <div
+            aria-busy={regionStale || undefined}
+            className={cx(
+              "grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5",
+              // A governed text case: View 2 stays at a fixed height regardless of selected tab or content; scroll within its panel.
+              planCase
+                ? "grid-rows-[minmax(0,48%)_minmax(0,1fr)]"
+                : "grid-rows-[min(62%,440px)_minmax(220px,1fr)]",
+              regionStale && "pointer-events-none",
+            )}
+          >
+            <SourceContextExplorer
+              selectedCaseId={selectedCaseId}
+              filter={
+                boundaryFilter && filterIds.length > 0
+                  ? {
+                      label: boundaryFilter.label,
+                      count: filterIds.length,
+                      position: filterPosition,
+                    }
+                  : null
+              }
+              onStepFilter={stepFilter}
+              onClearFilter={releaseSelection}
+              item={selectedCase}
+              highlightedColumns={
+                evidenceFocus?.caseId === selectedCaseId
+                  ? evidenceFocus.columns
+                  : []
+              }
+              relatedCases={relatedTableCases}
+              onRelatedCaseSelect={(caseId) => selectCase(caseId, false)}
+            />
 
-        <div data-testid="repair-column" aria-busy={regionStale || undefined} className={cx("relative grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5", planCase ? "grid-rows-[minmax(0,1fr)_auto]" : "grid-rows-[minmax(0,1fr)_86px]", regionStale && "pointer-events-none")}>
-          <PetalGraphView
-            proposalDelta={proposalDelta}
-            onFilter={filterBoundaryCases}
-            onInspectLinks={() => openImpact("change")}
-            clue={clue && !dismissedClues.has(clueKey) ? {
-              clue,
-              why: hypothesis?.why ?? "",
-              scoped: scopedByClue,
-              scopeDisabled: Boolean(historical) || !repairReady,
-              scopeBlocked: clueScopeBlocked,
-              onToggleScope: toggleClueScope,
-              onDismiss: () => setDismissedClues((current) => new Set([...current, clueKey])),
-            } : null}
-            inspection={{
-              embedded: true,
-              activeFilterLabel: boundaryFilter?.label ?? null,
-              onClearFilter: releaseSelection,
-              onClearSelection: releaseSelection,
-              onDecide: (ids, membership) => changeCases(ids, membership, "evidence-field"),
-              decisionsDisabled: Boolean(historical) || !repairReady || !displayWorking.proposed_correction,
-              correction: displayWorking.proposed_correction,
-              seedId,
-              openingPreview: !historical && showingOpeningPreview,
-              inference,
-              pending: proposalMutation.isPending,
-              error: proposalMutation.error,
-              working: displayWorking,
-              cases: region.data.cases,
-              selectedCaseId,
-              selectedIds,
-              previewChangedIds: changedRingIds,
-              mapLocationAvailable: false,
-              onGroupSelect: (key, label, ids) => filterBoundaryCases(`mosaic-${key}`, label, ids),
-              onCaseSelect: (caseId) => { setFocusedPatternId(null); selectCase(caseId, false); },
-              onHoverCase: hoverStore.set,
-            }}
-            boundary={{
-              boundaryTeaching,
-              repairReady,
-              notice,
-              saveError,
-              historical,
-              staleConflict,
-              onDismissHistorical: () => setHistoricalVersion(null),
-              onReloadStale: () => void reloadStaleBoundary(),
-              readinessReason: selectedOpportunity?.readiness_reasons[0],
-              correctionSummary,
-              working,
-              displayWorking,
-              focusedPattern,
-              focusedPatternTableCount,
-              selectedIds,
-              selectedCounts,
-              changeCases,
-              selectedCase,
-              selectedState,
-              teachCase,
-              proposalByCase,
-              acceptSuggestions,
-              onReviewCase: (caseId) => selectCase(caseId, false),
-              proposalPending: proposalMutation.isPending,
-              proposalError: proposalMutation.error,
-              onProposeScope: () => proposalMutation.mutate(),
-              proposal: proposalMatchesWorking ? proposal : null,
-              inference,
-              cases: region.data.cases,
-              embedded: true,
-            }}
-          />
+            <EvidenceWorkbench
+              item={selectedCase}
+              correction={
+                showingOpeningPreview
+                  ? null
+                  : displayWorking.proposed_correction
+              }
+              seedSupporting={Boolean(
+                seedId && displayWorking.positive_example_ids.includes(seedId),
+              )}
+              seedNote={
+                seedCase &&
+                seedCase.annotation_id !== selectedCase?.annotation_id
+                  ? `Seed: ${seedCase.table_id.split(":").pop()} row ${seedCase.row_index}. Choosing here makes this cell the new seed.`
+                  : null
+              }
+              readOnly={
+                Boolean(historical) || !repairReady || !selectedCaseWritable
+              }
+              onCorrection={establishCorrection}
+              highlightedCandidateIds={
+                evidenceFocus?.caseId === selectedCaseId
+                  ? evidenceFocus.candidateIds
+                  : []
+              }
+              linkedCells={
+                selectedCase &&
+                selectedOpportunity?.case_ids.includes(
+                  selectedCase.annotation_id,
+                ) &&
+                selectedOpportunity.surface_mention.trim().toLowerCase() ===
+                  selectedCase.surface_value.trim().toLowerCase()
+                  ? selectedOpportunity.review_evidence
+                  : undefined
+              }
+              onSourceFocus={(columns) =>
+                selectedCase &&
+                setEvidenceFocus({
+                  caseId: selectedCase.annotation_id,
+                  columns,
+                })
+              }
+              onEvidenceFocus={(columns, candidateIds) =>
+                selectedCase &&
+                setEvidenceFocus({
+                  caseId: selectedCase.annotation_id,
+                  columns,
+                  candidateIds,
+                })
+              }
+              onHypothesis={(next) =>
+                selectedCase &&
+                setHypotheses((current) =>
+                  JSON.stringify(
+                    current[selectedCase.annotation_id] ?? null,
+                  ) === JSON.stringify(next)
+                    ? current
+                    : { ...current, [selectedCase.annotation_id]: next },
+                )
+              }
+            />
+          </div>
 
-          {planCase
-            ? <ConsequenceDock renderMachine={machinePanel} correctionKey={showingOpeningPreview || !displayWorking.proposed_correction ? null
-              : JSON.stringify([displayWorking.proposed_correction.target_case_id, displayWorking.proposed_correction.decision, displayWorking.proposed_correction.proposed_entity?.uri ?? displayWorking.proposed_correction.proposed_entity?.entity_id])} />
-            : machinePanel(null)}
-        </div>
+          <div
+            data-testid="repair-column"
+            aria-busy={regionStale || undefined}
+            className={cx(
+              "relative grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5",
+              planCase
+                ? "grid-rows-[minmax(0,1fr)_auto]"
+                : "grid-rows-[minmax(0,1fr)_86px]",
+              regionStale && "pointer-events-none",
+            )}
+          >
+            <PetalGraphView
+              proposalDelta={proposalDelta}
+              onFilter={filterBoundaryCases}
+              onInspectLinks={() => openImpact("change")}
+              clue={
+                clue && !dismissedClues.has(clueKey)
+                  ? {
+                      clue,
+                      why: hypothesis?.why ?? "",
+                      scoped: scopedByClue,
+                      scopeDisabled: Boolean(historical) || !repairReady,
+                      scopeBlocked: clueScopeBlocked,
+                      onToggleScope: toggleClueScope,
+                      onDismiss: () =>
+                        setDismissedClues(
+                          (current) => new Set([...current, clueKey]),
+                        ),
+                    }
+                  : null
+              }
+              inspection={{
+                embedded: true,
+                activeFilterLabel: boundaryFilter?.label ?? null,
+                onClearFilter: releaseSelection,
+                onClearSelection: releaseSelection,
+                onDecide: (ids, membership) =>
+                  changeCases(ids, membership, "evidence-field"),
+                decisionsDisabled:
+                  Boolean(historical) ||
+                  !repairReady ||
+                  !displayWorking.proposed_correction,
+                correction: displayWorking.proposed_correction,
+                seedId,
+                openingPreview: !historical && showingOpeningPreview,
+                inference,
+                pending: proposalMutation.isPending,
+                error: proposalMutation.error,
+                working: displayWorking,
+                cases: region.data.cases,
+                selectedCaseId,
+                selectedIds,
+                previewChangedIds: changedRingIds,
+                mapLocationAvailable: false,
+                onGroupSelect: (key, label, ids) =>
+                  filterBoundaryCases(`mosaic-${key}`, label, ids),
+                onCaseSelect: (caseId) => {
+                  setFocusedPatternId(null);
+                  selectCase(caseId, false);
+                },
+                onHoverCase: hoverStore.set,
+              }}
+              boundary={{
+                boundaryTeaching,
+                repairReady,
+                notice,
+                saveError,
+                historical,
+                staleConflict,
+                onDismissHistorical: () => setHistoricalVersion(null),
+                onReloadStale: () => void reloadStaleBoundary(),
+                readinessReason: selectedOpportunity?.readiness_reasons[0],
+                correctionSummary,
+                working,
+                displayWorking,
+                focusedPattern,
+                focusedPatternTableCount,
+                selectedIds,
+                selectedCounts,
+                changeCases,
+                selectedCase,
+                selectedState,
+                teachCase,
+                proposalByCase,
+                acceptSuggestions,
+                onReviewCase: (caseId) => selectCase(caseId, false),
+                proposalPending: proposalMutation.isPending,
+                proposalError: proposalMutation.error,
+                onProposeScope: () => proposalMutation.mutate(),
+                proposal: proposalMatchesWorking ? proposal : null,
+                inference,
+                cases: region.data.cases,
+                embedded: true,
+              }}
+            />
+
+            {planCase ? (
+              <ConsequenceDock
+                renderMachine={machinePanel}
+                correctionKey={
+                  showingOpeningPreview || !displayWorking.proposed_correction
+                    ? null
+                    : JSON.stringify([
+                        displayWorking.proposed_correction.target_case_id,
+                        displayWorking.proposed_correction.decision,
+                        displayWorking.proposed_correction.proposed_entity
+                          ?.uri ??
+                          displayWorking.proposed_correction.proposed_entity
+                            ?.entity_id,
+                      ])
+                }
+              />
+            ) : (
+              machinePanel(null)
+            )}
+          </div>
         </GovernanceScope>
       </main>
 

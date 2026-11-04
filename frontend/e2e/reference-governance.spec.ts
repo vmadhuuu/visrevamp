@@ -28,6 +28,7 @@ async function openAuthorityTab(page: Page) {
   return page.getByTestId("entity-diagnosis-panel").getByTestId("authority-decision-panel");
 }
 
+
 test("Wall Street: identical text, different targets; preview, save, retract and undo a reference decision", async ({ page, request }) => {
   const writes = trackWrites(page);
   await page.goto("/?plan=wall-street");
@@ -37,14 +38,16 @@ test("Wall Street: identical text, different targets; preview, save, retract and
   await expect(strip.getByTestId("reference-source-sentence")).toContainText("Wall Street");
   await expect(strip.getByTestId("reference-label-aida")).toContainText("New York Stock Exchange (Q13677)");
   await expect(strip.getByTestId("reference-label-cleanconll")).toHaveAttribute("data-disagrees", "true");
-  await expect(strip.locator("[data-testid^='reference-occurrence-']")).toHaveCount(10);
+  await expect(strip.getByTestId("view2-tab-tree")).toContainText("10"); // every mention of the item
   // Text sources are read as text: a document reader, not a synthetic table.
   await expect(page.getByTestId("source-diagnosis")).toHaveAttribute("data-source-kind", "text");
   await expect(page.getByTestId("document-reader")).toContainText("Wall Street");
   await expect(page.getByTestId("selected-source-cell")).toHaveCount(0);
 
-  // View 3: adopt CleanCoNLL for every "Wall Street" mention. The corpus scope needs a justification.
+  // View 3: AIDA and CleanCoNLL disagree, so one policy question; adopt CleanCoNLL for every "Wall Street" mention.
+  // The corpus scope needs a justification.
   const panel = await openAuthorityTab(page);
+  await panel.getByTestId("policy-choice-cleanconll").click();
   await panel.getByRole("radio", { name: "Every “Wall Street”" }).click();
   await panel.getByLabel("Rationale").fill("CleanCoNLL re-annotation governs this surface");
   await expect(panel.getByTestId("decision-form-errors")).toContainText("needs a written justification");
@@ -60,7 +63,6 @@ test("Wall Street: identical text, different targets; preview, save, retract and
   await expect(changed).toHaveCount(2);
   const targets = await changed.getByTestId("preview-delta-target").allTextContents();
   expect(targets.sort()).toEqual(["New York Stock Exchange (Q13677)", "Wall Street (Q11690)"]);
-  await expect(strip.locator("[data-testid^='plan-status-'][data-status='changed']")).toHaveCount(2);
   expect(await decisions(request, "wall-street")).toEqual([]);
   expect(writes).toEqual([]);
 
@@ -109,17 +111,17 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
   }
   const writes = trackWrites(page);
   await page.goto("/?plan=osce");
-  await expect(page.getByTestId("reference-evidence").locator("[data-testid^='reference-occurrence-']")).toHaveCount(11);
+  await expect(page.getByTestId("reference-evidence").getByTestId("view2-tab-tree")).toContainText("11");
 
   const panel = await openAuthorityTab(page);
   await expect(panel.getByTestId("saved-counts-changed")).toHaveAttribute("data-count", "8");
-  await page.getByTestId("decision-action-policy").click();
-  await panel.getByRole("button", { name: "NIL policy" }).click();
+  await panel.getByText("Policy & authority").click();
+  await panel.getByRole("group", { name: "Decision kind" }).getByRole("button", { name: "NIL policy" }).click();
   await panel.getByRole("button", { name: "refined" }).click();
   await panel.getByLabel("Rationale").fill("link what ReFinED links");
 
   // Scope validation: a context scope needs its text.
-  await page.getByTestId("decision-action-scope").click();
+  await panel.getByTestId("scope-more").click();
   await panel.getByRole("radio", { name: "Context contains…" }).click();
   await expect(panel.getByTestId("decision-form-errors")).toContainText("context text");
   await expect(panel.getByTestId("save-reference-decision")).toBeDisabled();
@@ -130,7 +132,6 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
   await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("preview-counts-conflicting")).toHaveAttribute("data-count", "3");
   await expect(panel.getByTestId("preview-conflicts")).toContainText("wants");
-  await expect(page.getByTestId("reference-evidence").locator("[data-testid^='plan-status-'][data-status='conflicting']")).toHaveCount(3);
   expect(writes).toEqual([]);
 
   // The entity-correction workflow is the default tab and works as before, without touching the ledger.
@@ -175,11 +176,10 @@ test("View 4 consequence overlay: conflicts on stable positions, A/B comparison,
 
   // Draft a NIL policy in View 3; View 4 shows its conflicts with the saved authority as candidate B.
   const panel = await openAuthorityTab(page);
-  await page.getByTestId("decision-action-policy").click();
-  await panel.getByRole("button", { name: "NIL policy" }).click();
+  await panel.getByText("Policy & authority").click();
+  await panel.getByRole("group", { name: "Decision kind" }).getByRole("button", { name: "NIL policy" }).click();
   await panel.getByRole("button", { name: "refined" }).click();
   await panel.getByLabel("Rationale").fill("link what ReFinED links");
-  await page.getByTestId("decision-action-scope").click();
   await panel.getByRole("radio", { name: "Every “OSCE”" }).click();
   await panel.getByLabel("Justification for applying to every mention").fill("one organisation; one policy");
   await panel.getByTestId("preview-reference-decision").click();
@@ -222,24 +222,29 @@ test("Same interface, another problem (England): pattern → context → correct
   const mentions = Number(await patterns.first().getAttribute("data-mentions"));
   await patterns.first().getByRole("button").click();
   const strip = page.getByTestId("reference-evidence");
-  await expect(strip.locator("[data-testid^='reference-occurrence-'][data-highlighted]")).toHaveCount(mentions);
 
-  // View 2: group the same text by a label-free feature the data carry; View 4 follows (shared grouping).
+  // View 2's Sources tab marks the pattern's mentions; group them by a label-free feature the data carry; View 4 follows (shared grouping).
+  await strip.getByTestId("view2-tab-sources").click();
+  await expect(strip.locator("[data-testid='matrix-mention'][data-highlighted]")).toHaveCount(mentions);
   await strip.getByTestId("grouping-select").selectOption("feature:desk");
-  // The list shows only the pattern's mentions; show all to count every context group.
-  await strip.getByTestId("elsewhere-filter").getByRole("button", { name: "show all" }).click();
   const view4 = page.getByTestId("repair-scope-region");
-  const groups = await strip.locator("[data-testid^='context-group-']:not([data-testid*='differs'])").count();
-  await expect(view4.locator("[data-testid^='overlay-petal-']")).toHaveCount(groups);
+  const groups = await strip.getByTestId("matrix-block").count();
+  // View 4 draws one petal per desk, except that tiny desks fold into one "other" petal; every mention is on a petal.
+  const petals = view4.locator("[data-testid^='overlay-petal-']");
+  await expect.poll(async () => (await petals.evaluateAll((nodes) => nodes.map((node) => Number(node.getAttribute("data-count"))))).reduce((a, b) => a + b, 0)).toBe(37);
+  expect(await petals.count()).toBeLessThanOrEqual(groups);
+  expect(await petals.count()).toBeGreaterThanOrEqual(2);
 
-  // View 3: an ordinary correction on this mention, then authorize it for the mention's context group.
-  await page.getByTestId("decision-action-correct").click();
+  // View 3: an ordinary correction on this mention, then widen it to the mention's context group.
   const panel = page.getByTestId("authority-decision-panel");
-  // Change entity: a candidate card other than NIL.
-  const cards = panel.getByRole("radiogroup", { name: "Change to" }).locator("[data-testid='candidate-card']:not([data-key='nil:'])");
-  await cards.nth((await cards.count()) > 1 ? 1 : 0).click();
+  // Change entity: an entity card other than the current one and NIL, else one under "Other entity".
+  const cards = panel.getByRole("radiogroup", { name: "Entity" }).locator("[data-testid='entity-card']:not([data-current]):not([data-key='nil:'])");
+  if (await cards.count()) await cards.first().click();
+  else {
+    await panel.getByTestId("other-entity").click();
+    await panel.getByTestId("candidate-card").first().click();
+  }
   await panel.getByLabel("Rationale").fill("this context names a team");
-  await page.getByTestId("decision-action-scope").click();
   await panel.getByRole("radio", { name: /^This Desk:/ }).click();
   await panel.getByTestId("preview-reference-decision").click();
   await expect(panel.getByTestId("preview-counts")).toBeVisible();
