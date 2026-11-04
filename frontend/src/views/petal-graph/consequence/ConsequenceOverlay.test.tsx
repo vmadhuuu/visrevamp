@@ -97,4 +97,62 @@ describe("View 4 consequence overlay", () => {
     expect(api.preview.mock.calls.every(([, body]) => Array.isArray(body.draft_decisions))).toBe(true);
     expect(api.create).not.toHaveBeenCalled();
   });
+
+  it("draws what the shown decision governs: reach arcs per petal at the hub, links on demand, and nothing applied", async () => {
+    mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
+    const draft: DecisionDraft = { kind: "select_reference", reference: "cleanconll", scope: WALL, rationale: "CleanCoNLL" };
+    renderOverlay("wall-street", draft);
+    await waitFor(() => expect(screen.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", "2"));
+    const governed = screen.getAllByTestId(/^overlay-case-/).filter((node) => node.hasAttribute("data-governed"));
+    // The draft governs every "Wall Street" mention (corpus scope); the reach arcs add up to the same.
+    expect(governed).toHaveLength(10);
+    const arcs = screen.getAllByTestId(/^overlay-reach-/).map((node) => Number(node.getAttribute("data-governed")));
+    expect(arcs.reduce((a, b) => a + b, 0)).toBe(10);
+    expect(screen.getByTestId("overlay-hub")).toHaveAccessibleName(/^B: Draft: Adopt cleanconll.*10 mentions governed/);
+    // Links are drawn on demand only: none at rest beyond the selection, all governed ones on hovering the hub.
+    expect(screen.queryAllByTestId(/^overlay-link-/).length).toBeLessThanOrEqual(1);
+    fireEvent.mouseEnter(screen.getByTestId("overlay-hub"));
+    expect(screen.getAllByTestId(/^overlay-link-/)).toHaveLength(10);
+    fireEvent.mouseLeave(screen.getByTestId("overlay-hub"));
+    // Two candidates, both as five-outcome bars; the overlay says nothing is applied.
+    expect(screen.getByTestId("overlay-summary-A")).toBeInTheDocument();
+    expect(screen.getByTestId("overlay-summary-B")).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByTestId("overlay-preview-only")).toHaveTextContent("nothing is applied");
+  });
+
+  it("focuses a petal across views and releases it on a second click; sends possible exceptions to Views 2–3 without deciding", async () => {
+    const api = mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
+    function Probe() {
+      const governance = useGovernance();
+      return <span data-testid="probe">{governance?.highlight ? `${governance.highlight.label}:${governance.highlight.ids.length}` : "none"}</span>;
+    }
+    const cases = bridgedCases("wall-street");
+    renderGoverned(<><Probe /><ConsequenceOverlay cases={cases} selectedCaseId={cases[0].annotation_id} onCaseSelect={vi.fn()} /></>, "wall-street", cases[0].dataset_metadata.occurrence_id as string);
+    const petal = (await screen.findAllByTestId(/^overlay-petal-/))[0];
+    fireEvent.click(petal);
+    expect(screen.getByTestId("probe")).toHaveTextContent(/^Document: .*:\d+$/);
+    fireEvent.click(petal);
+    expect(screen.getByTestId("probe")).toHaveTextContent("none");
+    const exceptions = screen.queryByTestId("overlay-exceptions");
+    if (exceptions) {
+      fireEvent.click(exceptions);
+      expect(screen.getByTestId("probe")).toHaveTextContent(/^possible exceptions \(View 4\):\d+$/);
+    }
+    expect(api.create).not.toHaveBeenCalled();
+  });
+
+  it("offers petals by similar context, built from text alone, without moving any mention between A and B", async () => {
+    mockPlannerApi("osce", plans.osceSavedCleanconll, plans.osceNilPolicyConflictPreview, [savedClean]);
+    renderOverlay("osce", linkPolicy);
+    await waitFor(() => expect(screen.getByTestId("overlay-count-conflicting")).toHaveAttribute("data-count", "3"));
+    fireEvent.change(screen.getByTestId("overlay-grouping"), { target: { value: "context" } });
+    expect(screen.getByTestId("overlay-grouping-note")).toHaveTextContent(/context groups from shared wording.*not evidence of correctness/);
+    const petals = screen.getAllByTestId(/^overlay-petal-/).length;
+    expect(petals).toBeGreaterThanOrEqual(1);
+    const before = transforms();
+    fireEvent.click(screen.getByTestId("overlay-show-A"));
+    expect(transforms()).toEqual(before);
+    expect(screen.getAllByTestId(/^overlay-petal-/)).toHaveLength(petals);
+  });
 });
+

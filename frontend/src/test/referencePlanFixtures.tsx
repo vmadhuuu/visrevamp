@@ -67,6 +67,8 @@ export function mockPlannerApi(caseId: keyof typeof cases, saved: RepairPlan, pr
     revert: vi.spyOn(referencePlanApi, "revertDecision"),
     retract: vi.spyOn(referencePlanApi, "retractDecision"),
     versions: vi.spyOn(referencePlanApi, "versions").mockResolvedValue([]),
+    // No context map: View 4 groups by wording when metadata cannot separate the mentions.
+    contextMap: vi.spyOn(referencePlanApi, "contextMap").mockResolvedValue({ dataset_id: dataset.id, available: false }),
   };
 }
 
