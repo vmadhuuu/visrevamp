@@ -30,6 +30,20 @@ export type AnnotatorPanel = {
   disagreement: "none" | "entity" | "boundary" | "detection" | "mixed";
 };
 
+/** Where a table occurrence sits in its real source table (backend schemas.TableCell). */
+export type PlanTableCell = {
+  table_id: string;
+  row_index: number;
+  column_index: number;
+  /** The source's own headers; empty where the source does not verify one (never "colN"). */
+  headers: string[];
+  caption: string;
+  /** A window of the table's rows; the occurrence's row is at `target_row_offset`. */
+  rows: string[][];
+  target_row_offset: number;
+  provenance: Record<string, unknown>;
+};
+
 export type PlanOccurrence = {
   id: string;
   document_id: string;
@@ -41,6 +55,8 @@ export type PlanOccurrence = {
   references: Record<string, PlanLabel>;
   predictions: PlanPrediction[];
   panel?: AnnotatorPanel;
+  /** Table occurrences only: the cell in its real table (text occurrences carry `context` instead). */
+  cell?: PlanTableCell;
 };
 
 export type ReferenceUsage = {
@@ -55,6 +71,8 @@ export type PlanCase = {
   id: string;
   title: string;
   description: string;
+  /** The source container of every occurrence; absent means "text". */
+  medium?: "text" | "table";
   working_reference: string;
   references: Record<string, string>;
   occurrences: PlanOccurrence[];
@@ -62,7 +80,7 @@ export type PlanCase = {
   provenance: Record<string, unknown>;
 };
 
-export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "working_reference" | "references"> & {
+export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "working_reference" | "references" | "medium"> & {
   occurrence_count: number;
   document_count: number;
   /** The dataset (corpus) this repair opportunity belongs to. */
@@ -113,6 +131,8 @@ export type PlanDataset = {
   name: string;
   modality: "text" | "table";
   task: string;
+  /** Sources withheld from review as evaluation gold (named only; their labels never reach the client). */
+  evaluation_withheld?: string[];
   split: string;
   status: "integrated" | "prototype";
   status_note: string;

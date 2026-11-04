@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import Any, Protocol
 
-from .schemas import Case, Label, Occurrence
+from .schemas import Case, Label, Occurrence, TableCell
 
 
 def is_wikidata(entity_id: str) -> bool:
@@ -119,7 +119,15 @@ class Table:
                                 "target_row_offset": cell.target_row_offset},
                 "column_context": {"header": cell.headers[cell.column_index], "position": cell.column_index},
                 "table_context": {"headers": cell.headers, "caption": cell.caption, "display_name": occurrence.document_title,
-                                  "source_header_provenance": cell.provenance}}
+                                  "source_header_provenance": self.header_provenance(cell)}}
+
+    @staticmethod
+    def header_provenance(cell: TableCell) -> dict[str, Any]:
+        """The header check in the table renderer's terms: verified when the source supplies the
+        cell's own column header (an unverified header is empty, never an anonymised "colN")."""
+        return {"verified": bool(cell.headers[cell.column_index]), "source": cell.provenance.get("headers", "source table"),
+                "equal_cell_fraction": cell.provenance.get("equal_cell_fraction"),
+                "reason": cell.provenance.get("header_check", ""), **cell.provenance}
 
     def attributes(self, occurrence: Occurrence) -> list[tuple[str, str]]:
         return table_attributes(occurrence)

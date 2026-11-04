@@ -3225,3 +3225,20 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      - View 1's context map for the table dataset reuses the table corpus map's precomputed
        label-blind MiniLM vectors (cell value, row and anonymised schema) over every cell of the
        review tables (`scripts/build_text_context_maps.py mammotab`; no model runs).
+
+246. **The four views follow the source medium; Consequences is View 4 for both media.**
+     - `frontend/src/governance/medium.ts` is the one place views learn a case's medium: the
+       container name ("document" / "table"), an occurrence's context as before/after (a cell: its
+       column header, then the rest of its row) and the context text that mirrors the backend's
+       `context_text` / `condition_text`. No view reads `context.left/right` directly any more.
+     - View 1: the same dataset-first queue and label-blind context hexmap ("N tables" for tables).
+       View 2: for a table case, a "Cell" tab (the cell's column, row, table, caption and header
+       provenance, then the same annotation comparison) above the real source table with its
+       verified header; no Phrase tree. View 3: the same decision, policy and scope controls; the
+       container scope reads "This table". View 4: the same radial Consequences field; container
+       petals are "Table A/B/…".
+     - View 4 opens planner regions in Consequences. The HarmonyGNN boundary is kept unchanged as
+       a legacy capability ("Legacy boundary" tab, or `?view4=boundary`). Ordinary table regions
+       outside the planner still show only the boundary.
+     - The table adapter hands the table renderer its header verification in the renderer's own
+       terms; `refresh-planner-regions --force` rewrites stored regions after such a layout change.

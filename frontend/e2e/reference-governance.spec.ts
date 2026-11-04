@@ -167,9 +167,8 @@ test("View 4 consequence overlay: conflicts on stable positions, A/B comparison,
   const writes = trackWrites(page);
   await page.goto("/?plan=osce");
   const view4 = page.getByTestId("repair-scope-region");
-  // Boundary mode stays the default; Consequences is a separate mode.
-  await expect(view4).toHaveAttribute("data-view4-mode", "boundary");
-  await view4.getByTestId("view4-mode-consequences").click();
+  // Consequences is the default; the HarmonyGNN boundary is a legacy mode.
+  await expect(view4).toHaveAttribute("data-view4-mode", "consequences");
   const overlay = view4.getByTestId("consequence-overlay");
   await expect(overlay.locator("[data-testid^='overlay-case-']")).toHaveCount(11);
   await expect(overlay.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", "8");

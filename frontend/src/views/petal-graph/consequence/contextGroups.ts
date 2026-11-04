@@ -1,3 +1,4 @@
+import { contextText } from "../../../governance/medium";
 import type { PlanCase, PlanOccurrence } from "../../../types";
 
 /**
@@ -16,7 +17,7 @@ const STOP = new Set(("a an and are as at be been but by can could did do does f
   + "some such very how why s t don't it's i'm").split(/\s+/));
 
 export const words = (text: string) => (text.toLowerCase().match(/[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu) ?? []).filter((word) => word.length > 2 && !STOP.has(word));
-const contextOf = (item: PlanOccurrence) => `${item.context.left ?? ""} ${item.context.right ?? ""}`;
+const contextOf = contextText;
 
 /** Token Jaccard distance between two contexts (the planner's `similar` scope uses the same lexical measure). */
 export function contextDistance(a: string, b: string) {

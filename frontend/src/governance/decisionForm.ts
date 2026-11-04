@@ -25,7 +25,7 @@ export const ACTIONS: Array<{ id: DecisionAction; label: string; help: string }>
   { id: "correct", label: "Change entity", help: "Choose the entity this mention refers to, or mark it NIL." },
   { id: "policy", label: "Policy / authority", help: "Set a rule for this text: follow one source, decide what happens to mentions with no entity (NIL), or rule out an entity." },
   { id: "exception", label: "Exception", help: "Make this mention an exception to a broader saved decision." },
-  { id: "scope", label: "Authorize scope", help: "Choose how far a decision applies: this mention, a document, a context group, or every mention." },
+  { id: "scope", label: "Authorize scope", help: "Choose how far a decision applies: this mention, its document or table, a context group, or every mention." },
   { id: "defer", label: "Defer", help: "Decide later. Nothing changes and the mention stays unresolved." },
 ];
 

@@ -108,16 +108,20 @@ function renderCase(planCase: PlanCase, occurrenceId: string) {
 }
 
 describe("datasets with an AI working annotation", () => {
-  it("are integrated: at least one with a single reference and one with an annotator panel", () => {
-    expect(
-      generated.some(
-        (d) =>
-          !d.annotator_panel &&
-          d.annotation_versions.filter((v) => v.kind === "reference").length ===
-            1,
-      ),
-    ).toBe(true);
-    expect(generated.some((d) => d.annotator_panel)).toBe(true);
+  it("are integrated: text and tables, with their evaluation gold withheld and no reference shown", () => {
+    const bare = generated.filter(
+      (d) =>
+        (d.evaluation_withheld ?? []).length > 0 &&
+        !d.annotation_versions.some((v) => v.kind === "reference"),
+    );
+    expect(new Set(bare.map((d) => d.modality))).toEqual(new Set(["text", "table"]));
+    // Withheld gold is never a reviewer-visible source or panel.
+    for (const d of bare)
+      for (const id of d.cases)
+        for (const occurrence of caseById.get(id)!.occurrences) {
+          expect(occurrence.references ?? {}).toEqual({});
+          expect(occurrence.panel).toBeUndefined();
+        }
   });
 
   describe.each(generated.map((d) => ({ id: d.id, dataset: d })))(
@@ -166,8 +170,11 @@ describe("datasets with an AI working annotation", () => {
             (item) => item.panel && item.panel.disagreement !== "none",
           ) ?? planCase.occurrences[0];
         renderCase(planCase, occurrence.id);
+        // The source in its medium: a document reader for text, the cell's place for a table.
         expect(
-          await screen.findByTestId("document-reader"),
+          await screen.findByTestId(
+            planCase.medium === "table" ? "cell-source" : "document-reader",
+          ),
         ).toBeInTheDocument();
         // A split panel or a single reference never raises a policy question by itself.
         expect(
@@ -227,6 +234,11 @@ describe("datasets with an AI working annotation", () => {
         )
           .getAllByRole("button")
           .map((button) => button.textContent);
+        // With nothing but the AI run under review there is no other source to follow.
+        if (!references.length) {
+          expect(kinds).toEqual(["NIL policy", "Rule out an entity"]);
+          return;
+        }
         expect(kinds).toEqual([
           "Follow a source",
           "NIL policy",

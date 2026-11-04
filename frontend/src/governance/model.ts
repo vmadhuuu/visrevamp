@@ -1,3 +1,4 @@
+import { unitOf } from "./medium";
 import type { PlanCase, PlanLabel, PlanOccurrence } from "../types";
 import { labelKey } from "./decisionForm";
 
@@ -77,8 +78,11 @@ export type Grouping = { key: string; label: string; feature: string | null };
 
 export const DOCUMENT_GROUPING: Grouping = { key: "document", label: "Document", feature: null };
 
+/** One group per source container, named for the case's medium ("Document" or "Table"). */
+export const containerGrouping = (caseData: PlanCase): Grouping => ({ ...DOCUMENT_GROUPING, label: unitOf(caseData).One });
+
 /**
- * Groupings a case supports: always its source documents, plus every occurrence feature with
+ * Groupings a case supports: always its source containers (documents or tables), plus every occurrence feature with
  * between 2 and 12 distinct values that does not single out each occurrence. Nothing is named in
  * advance; a dataset offers groupings by carrying features.
  */
@@ -93,11 +97,11 @@ export function groupingOptions(caseData: PlanCase): Grouping[] {
     .filter(([, seen]) => seen.size >= 2 && seen.size <= 12 && seen.size < caseData.occurrences.length)
     .map(([name]) => name)
     .sort();
-  return [DOCUMENT_GROUPING, ...features.map((name) => ({ key: `feature:${name}`, label: name.replace(/[_-]/g, " ").replace(/^./, (c) => c.toUpperCase()), feature: name }))];
+  return [containerGrouping(caseData), ...features.map((name) => ({ key: `feature:${name}`, label: name.replace(/[_-]/g, " ").replace(/^./, (c) => c.toUpperCase()), feature: name }))];
 }
 
 export function groupingByKey(caseData: PlanCase, key: string | null | undefined) {
-  return groupingOptions(caseData).find((item) => item.key === key) ?? DOCUMENT_GROUPING;
+  return groupingOptions(caseData).find((item) => item.key === key) ?? containerGrouping(caseData);
 }
 
 export function groupOf(grouping: Grouping, occurrence: PlanOccurrence) {
@@ -234,5 +238,5 @@ export function defaultGrouping(caseData: PlanCase): Grouping {
     .map((option) => ({ option, groups: groupCount(caseData, option) }))
     .filter((item) => item.groups >= 2 && item.groups <= MAX_PETALS)
     .sort((a, b) => b.groups - a.groups || Number(Boolean(b.option.feature)) - Number(Boolean(a.option.feature)));
-  return fitting[0]?.option ?? DOCUMENT_GROUPING;
+  return fitting[0]?.option ?? containerGrouping(caseData);
 }

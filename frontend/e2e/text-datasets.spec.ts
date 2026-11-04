@@ -2,10 +2,10 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 import type { PlanDataset, ReferenceDecision } from "../src/types";
 
 /**
- * Text datasets beyond AIDA, against the real test-mode backend (fixtures built by the generic
- * pipeline; nothing is stubbed). The same four views and decision workflow run on
- * - a single-reference dataset: AI links reviewed against one human reference, and
- * - a dataset with an anonymous three-annotator panel: counts per label, never who chose what.
+ * Datasets beyond AIDA, against the real test-mode backend (fixtures built by the generic
+ * pipelines; nothing is stubbed). The same four views and decision workflow run on
+ * - a text dataset whose evaluation gold is withheld: AI links with no reference to compare with, and
+ * - a real-table dataset: cells in their source tables with verified headers, gold withheld.
  * The datasets are found through the API and the Dataset menu; no mention or entity is named here.
  */
 
@@ -21,50 +21,25 @@ async function chooseDataset(page: Page, id: string) {
   await expect(page).toHaveURL(new RegExp(`[?&]dataset=${id}&plan=[\\w-]+`));
 }
 
-test("Single-reference dataset: choose it, see only its opportunities, correct a mention, authorize its document, preview, save, undo", async ({ page, request }) => {
-  const single = (await datasets(request)).find((d) => d.annotation_versions.filter((v) => v.kind === "reference").length === 1 && !d.annotator_panel);
-  expect(single, "a single-reference text dataset is integrated").toBeTruthy();
-  await page.goto("/?dataset=aida-conll-yago");
-  await expect(page.getByTestId("governance-overview")).toBeVisible();
-  await chooseDataset(page, single!.id);
-
-  // View 1: this dataset's opportunities only, with the AI run under review and one reference.
-  const overview = page.getByTestId("governance-overview");
-  await expect(page.getByTestId("dataset-strip-name")).toHaveText(single!.name);
-  await expect(page.getByTestId("dataset-strip-working")).toContainText("ReFinED");
-  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(single!.cases.length);
-  const caseId = new URL(page.url()).searchParams.get("plan")!;
-  expect(single!.cases).toContain(caseId);
-
-  // View 2: the real document text, and the one reference disagreeing with the AI here.
-  await expect(page.getByTestId("source-diagnosis")).toHaveAttribute("data-source-kind", "text");
-  await expect(page.getByTestId("document-reader")).toBeVisible();
-  await expect(page.getByTestId("evidence-current")).toBeVisible();
-  // The one human reference, disagreeing with the AI here.
-  const disagree = page.locator("[data-testid='comparison-row']:is([data-state='differs'], [data-state='nil'])");
-  await expect(disagree).toHaveCount(1);
-  const referenceSays = (await disagree.getByTestId("comparison-entity").textContent())!;
-  await expect(page.getByTestId("annotator-panel")).toHaveCount(0);
-
-  // View 3: an ordinary correction (no policy question with one reference).
+/** The shared decision flow: pick an AI candidate other than the current link, authorize the
+ * container scope, preview (View 3, View 4 and the plan panel agree; nothing written), save, undo. */
+async function correctAndAuthorize(page: Page, request: APIRequestContext, caseId: string, scope: string) {
   const panel = page.getByTestId("authority-decision-panel");
   await expect(panel.getByTestId("policy-question")).toHaveCount(0);
-  // The reference's entity is an entity card, with the reference as its support.
-  const card = panel.getByTestId("entity-card").filter({ hasText: referenceSays }).first();
-  await expect(card).toContainText(/reference/); // the reference supports it (View 3 cards show support as counts)
-  await card.click();
-  await panel.getByLabel("Rationale").fill("the reference names the entity this text means");
-  await panel.getByRole("radio", { name: "This document" }).click();
+  await panel.getByTestId("other-entity").click();
+  const current = await panel.getByTestId("entity-card").first().getAttribute("data-key");
+  await panel.locator(`[data-testid='candidate-card']:not([data-key='${current}'])`).first().click();
+  await panel.getByLabel("Rationale").fill("another candidate fits this context");
+  await panel.getByRole("radio", { name: scope }).click();
   await panel.getByTestId("preview-reference-decision").click();
-
-  // View 4 and the plan panel preview the same consequences; nothing is written yet.
   await expect(panel.getByTestId("preview-counts-changed")).not.toHaveAttribute("data-count", "0");
   const changed = await panel.getByTestId("preview-counts-changed").getAttribute("data-count");
   await expect(page.getByTestId("plan-impact")).toHaveAttribute("data-state", "preview");
   await expect(page.getByTestId("plan-impact-count-changed")).toHaveAttribute("data-count", changed!);
+  const view4 = page.getByTestId("repair-scope-region");
+  await expect(view4).toHaveAttribute("data-view4-mode", "consequences");
+  await expect(view4.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", changed!);
   expect(await decisions(request, caseId)).toEqual([]);
-
-  // Save, retract, undo: versioned, with history kept.
   await panel.getByTestId("save-reference-decision").click();
   const saved = panel.locator("[data-testid^='saved-decision-']");
   await expect(saved).toHaveAttribute("data-version", "1");
@@ -74,24 +49,53 @@ test("Single-reference dataset: choose it, see only its opportunities, correct a
   await expect(saved).toHaveAttribute("data-version", "3");
   const [decision] = await decisions(request, caseId);
   expect(decision).toMatchObject({ kind: "explicit_label", status: "active", version: 3 });
+}
+
+const withheld = (d: PlanDataset) => (d.evaluation_withheld ?? []).length > 0 && !d.annotation_versions.some((v) => v.kind === "reference");
+
+test("No-reference text dataset (gold withheld): choose it, read the document, correct from AI candidates, authorize its document, preview, save, undo", async ({ page, request }) => {
+  const dataset = (await datasets(request)).find((d) => d.modality === "text" && withheld(d) && !d.annotator_panel);
+  expect(dataset, "a text dataset with its gold withheld is integrated").toBeTruthy();
+  await page.goto("/?dataset=aida-conll-yago");
+  await expect(page.getByTestId("governance-overview")).toBeVisible();
+  await chooseDataset(page, dataset!.id);
+  const overview = page.getByTestId("governance-overview");
+  await expect(page.getByTestId("dataset-strip-name")).toHaveText(dataset!.name);
+  await expect(page.getByTestId("dataset-strip-working")).toContainText("ReFinED");
+  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(dataset!.cases.length);
+  const caseId = new URL(page.url()).searchParams.get("plan")!;
+
+  // View 2: the real text; nothing to compare the AI link with, and no withheld source anywhere.
+  await expect(page.getByTestId("source-diagnosis")).toHaveAttribute("data-source-kind", "text");
+  await expect(page.getByTestId("document-reader")).toBeVisible();
+  await expect(page.locator("[data-testid='comparison-row']:is([data-state='differs'], [data-state='nil'])")).toHaveCount(0);
+  await expect(page.getByTestId("annotator-panel")).toHaveCount(0);
+  for (const name of dataset!.evaluation_withheld!) await expect(page.getByText(name)).toHaveCount(0);
+
+  await correctAndAuthorize(page, request, caseId, "This document");
 });
 
-test("Annotator-panel dataset: counts per label, the split named, and no policy assumed from a split", async ({ page, request }) => {
-  const paneled = (await datasets(request)).find((d) => d.annotator_panel);
-  expect(paneled, "a dataset with an annotator panel is integrated").toBeTruthy();
-  await page.goto(`/?dataset=${paneled!.id}`);
-  await expect(page).toHaveURL(new RegExp(`[?&]dataset=${paneled!.id}&plan=[\\w-]+`));
-  await expect(page.getByTestId("dataset-strip")).toContainText(`${paneled!.annotator_panel!.size} anonymous annotators per text`);
+test("Table dataset (real headers, gold withheld): the cell in its source table, the same decision, consequences and ledger", async ({ page, request }) => {
+  const dataset = (await datasets(request)).find((d) => d.modality === "table" && withheld(d));
+  expect(dataset, "a table dataset is integrated").toBeTruthy();
+  await page.goto(`/?dataset=${dataset!.id}`);
+  await expect(page).toHaveURL(new RegExp(`[?&]dataset=${dataset!.id}&plan=[\\w-]+`));
   const overview = page.getByTestId("governance-overview");
-  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(paneled!.cases.length);
-  await expect(overview.locator("[aria-current='true']")).toContainText(/annotators differ on \d+/);
+  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(dataset!.cases.length);
+  const caseId = new URL(page.url()).searchParams.get("plan")!;
 
-  // View 2: the selected mention's panel, as published counts per label (and for no mention).
-  const evidence = page.getByTestId("annotator-panel");
-  await expect(evidence).toBeVisible();
-  const votes = page.getByTestId("annotator-vote");
-  expect(await votes.count()).toBeGreaterThan(0);
-  for (const text of await votes.allTextContents()) expect(text).toMatch(new RegExp(`^\\d/${paneled!.annotator_panel!.size}`));
-  // A split never opens on a policy decision by itself.
-  await expect(page.getByTestId("policy-question")).toHaveCount(0);
+  // View 2: the cell's place and evidence, then its real source table with the verified header.
+  const source = page.getByTestId("source-diagnosis");
+  await expect(source).toHaveAttribute("data-source-kind", "table");
+  await expect(page.getByTestId("cell-source")).toContainText("headers from the original table, verified");
+  await expect(page.getByTestId("source-header-provenance")).toHaveText("Original header · verified");
+  await expect(page.getByTestId("selected-source-cell")).toBeVisible();
+  await expect(source.getByRole("tab", { name: /Phrase tree/ })).toHaveCount(0);
+  for (const name of dataset!.evaluation_withheld!) await expect(page.getByText(name)).toHaveCount(0);
+
+  // View 4: the same Consequences field, every cell of the population on it.
+  const cells = (await (await request.get(`/api/reference-plans/cases/${caseId}`)).json()).occurrences.length;
+  await expect(page.getByTestId("consequence-overlay").locator("[data-testid^='overlay-case-']")).toHaveCount(cells);
+
+  await correctAndAuthorize(page, request, caseId, "This table");
 });

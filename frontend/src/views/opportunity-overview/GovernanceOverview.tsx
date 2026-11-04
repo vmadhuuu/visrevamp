@@ -4,6 +4,7 @@ import { useCallback, useMemo, useState } from "react";
 import { governedHref, opportunityPriority as priority } from "../../app/startRoutes";
 import { Summary } from "../../components/Disclosure";
 import { useGovernance } from "../../governance/context";
+import { unitOf } from "../../governance/medium";
 import { labelKey } from "../../governance/decisionForm";
 import { groupingByKey, problemPatterns } from "../../governance/model";
 import { ui } from "../../governance/ui";
@@ -205,7 +206,7 @@ export function GovernanceOverview() {
                 <details data-testid="opportunity-details" className={cx("group px-3 pb-1.5", ui.meta)}>
                   <Summary className="py-1">Details{patterns.length ? ` · ${patterns.length} recurring ${patterns.length === 1 ? "disagreement" : "disagreements"}` : ""}</Summary>
                   <p className="m-0 leading-snug text-slate-600">{caseData.description}</p>
-                  <p className="m-0 mt-1">{item.document_count} documents · grouped by {grouping.label.toLowerCase()}</p>
+                  <p className="m-0 mt-1">{item.document_count} {item.document_count === 1 ? unitOf(item).one : unitOf(item).many} · grouped by {grouping.label.toLowerCase()}</p>
                   {governance.highlight && <p data-testid="pattern-highlight" className="m-0 mt-1 text-[#155d8d]">Showing: {governance.highlight.label} <button type="button" className={ui.link} onClick={() => governance.setHighlight(null)}>clear</button></p>}
                   {patterns.length === 0 && <p className="m-0 mt-1">No source disagrees with the annotation under review here.</p>}
                   <ol aria-label="Recurring disagreements" className="m-0 mt-1.5 list-none space-y-1 p-0">

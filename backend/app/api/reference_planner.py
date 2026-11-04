@@ -122,7 +122,7 @@ def context_map(dataset_id: str) -> dict[str, Any]:
 
 @router.get("/cases")
 def list_cases(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
-    return [{"id": c.id, "title": c.title, "description": c.description, "working_reference": c.working_reference,
+    return [{"id": c.id, "title": c.title, "description": c.description, "medium": c.medium, "working_reference": c.working_reference,
              "references": c.references, "occurrence_count": len(c.occurrences),
              "document_count": len({o.document_id for o in c.occurrences}), "dataset_id": dataset_of(c.id),
              "prediction_sources": sorted({p.source for o in c.occurrences for p in o.predictions}),

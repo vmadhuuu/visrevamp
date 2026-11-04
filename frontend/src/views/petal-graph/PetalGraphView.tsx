@@ -14,9 +14,10 @@ import { initialView4Mode, type View4Mode } from "./view4Mode";
  * backend proposal, cores = human decisions) over the boundary teaching and authorization panel.
  * Layout math lives in ./layout and ./evidence-field; inference and propagation in the backend.
  *
- * For a bridged reference-planner region a second mode, Consequences, draws the planner's outcomes
- * on the same radial geometry (./consequence). Boundary mode and its teaching panel are unchanged;
- * the panel is shown only in Boundary mode, where its controls apply.
+ * A bridged reference-planner region (text or table) opens in Consequences, which draws the governed
+ * planner's outcomes on the same radial geometry (./consequence). The HarmonyGNN Boundary mode and
+ * its teaching panel are kept unchanged as a legacy capability ("Legacy boundary"); the panel is
+ * shown only in that mode, where its controls apply.
  */
 export function PetalGraphView({
   proposalDelta,
@@ -42,10 +43,10 @@ export function PetalGraphView({
         <div className="min-w-0"><h2 className="m-0 text-[13px] font-semibold"><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">4</span>{consequences ? "Consequences" : "Repair Boundary"}<StepTag>Preview</StepTag></h2>{proposalDelta && !consequences && <ProposalDeltaBar delta={proposalDelta} onFilter={onFilter} onInspect={onInspectLinks} />}</div>
         {governance && (
           <div role="tablist" aria-label="View 4 mode" className="inline-flex overflow-hidden rounded border border-slate-300 text-[10px]">
-            {(["boundary", "consequences"] as const).map((item) => (
+            {(["consequences", "boundary"] as const).map((item) => (
               <button key={item} type="button" role="tab" aria-selected={mode === item} data-testid={`view4-mode-${item}`}
                 className={mode === item ? "bg-slate-800 px-2 py-0.5 font-semibold text-white" : "bg-white px-2 py-0.5 text-slate-700"} onClick={() => setMode(item)}>
-                {item === "boundary" ? "Boundary" : "Consequences"}
+                {item === "boundary" ? "Legacy boundary" : "Consequences"}
               </button>
             ))}
           </div>

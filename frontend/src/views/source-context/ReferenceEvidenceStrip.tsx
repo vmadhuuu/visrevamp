@@ -1,10 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useGovernance } from "../../governance/context";
 import { matrixUseful } from "../../governance/inspection";
+import { mediumOf } from "../../governance/medium";
 import { groupingByKey, groupingOptions, sourceRoles } from "../../governance/model";
 import { ui } from "../../governance/ui";
 import { useSourceNames } from "../../governance/vocabulary";
 import { cx, scrollThin } from "../../styles/boundaryUi";
+import type { PlanOccurrence } from "../../types";
 import { targetLegend } from "../petal-graph/consequence/consequenceModel";
 import { AnnotationComparison } from "./AnnotationComparison";
 import { DocumentReader } from "./DocumentReader";
@@ -22,6 +24,8 @@ type Tab = "document" | "tree" | "sources";
  * - Phrase tree: a word tree of the literal words after (or before) every mention of the item.
  * - Sources: every source against every mention (agrees, another entity, NIL, no label; an
  *   annotator panel as aggregate counts), grouped by the shared context grouping.
+ * A table case has no running text: its first tab ("Cell") is the same comparison for the selected
+ * cell, with where the cell sits; the real table is rendered below it (SourceContextExplorer).
  * Read-only: decisions are made in View 3. Selection, grouping and highlights are shared with
  * Views 1, 3 and 4; the highlight is stepped through from View 2's header on any tab. Works with
  * no, one or several human references and with annotator panels.
@@ -54,9 +58,10 @@ export function ReferenceEvidenceStrip() {
   const outcomes = new Map((plan?.outcomes ?? []).map((outcome) => [outcome.occurrence_id, outcome]));
   const lit = new Set(highlight?.ids ?? []);
   const grouping = groupingByKey(caseData, groupingKey);
+  const table = mediumOf(caseData) === "table";
   const tabs: Array<{ id: Tab; label: string; count?: number }> = [
-    { id: "document", label: "Document" },
-    ...(caseData.occurrences.length >= 2 ? [{ id: "tree" as const, label: "Phrase tree", count: caseData.occurrences.length }] : []),
+    { id: "document", label: table ? "Cell" : "Document" },
+    ...(!table && caseData.occurrences.length >= 2 ? [{ id: "tree" as const, label: "Phrase tree", count: caseData.occurrences.length }] : []),
     ...(matrixUseful(caseData) ? [{ id: "sources" as const, label: "Sources", count: sourceRoles(caseData).length }] : []),
   ];
   const active = tabs.some((item) => item.id === tab) ? tab : "document";
@@ -81,7 +86,8 @@ export function ReferenceEvidenceStrip() {
       <div ref={scroller} id="view2-panel" role="tabpanel" aria-labelledby={`view2-tab-${active}`}
         className={cx("min-h-0 min-w-0 overflow-auto px-5 pb-4", active !== "sources" && "flex flex-col", active === "document" && "pb-2", scrollThin)}>
         {active === "document" && <>
-          <DocumentReader caseData={caseData} occurrence={occurrence} outcomes={outcomes} groupingKey={groupingKey} highlighted={lit} onSelect={selectOccurrence} />
+          {table ? <CellSource occurrence={occurrence} />
+            : <DocumentReader caseData={caseData} occurrence={occurrence} outcomes={outcomes} groupingKey={groupingKey} highlighted={lit} onSelect={selectOccurrence} />}
           {/* The passage scrolls inside its own surface so the comparison stays in view at View 2's fixed height. */}
           <div className={cx("min-h-[5.5rem] shrink overflow-auto", scrollThin)}>
             <AnnotationComparison caseData={caseData} occurrence={occurrence} legend={legend} names={names} />
@@ -127,4 +133,15 @@ export function ReferenceEvidenceStrip() {
       </div>
     </div>
   );
+}
+
+/** Where a table cell sits: its value, column header, table and caption, with the header's provenance. */
+function CellSource({ occurrence }: { occurrence: PlanOccurrence }) {
+  const cell = occurrence.cell;
+  if (!cell) return null;
+  const header = cell.headers[cell.column_index];
+  return <div data-testid="cell-source" className="mt-2 grid gap-0.5 text-[12.5px] text-slate-600">
+    <p className="m-0 truncate"><b className="text-[15px] text-slate-900">{occurrence.surface}</b> <span>in column <b className="text-slate-800">{header}</b> · row {cell.row_index} · table {cell.table_id}</span></p>
+    <p className="m-0 truncate" title={String(cell.provenance.headers ?? "")}>{cell.caption ? <>Caption “{cell.caption}” · </> : "No caption · "}headers from the original table, verified</p>
+  </div>;
 }

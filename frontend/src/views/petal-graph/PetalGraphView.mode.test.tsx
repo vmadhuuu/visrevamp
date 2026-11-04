@@ -31,14 +31,13 @@ describe("View 4 modes", () => {
     expect(screen.getByTestId("repair-scope-region")).toHaveAttribute("data-view4-mode", "boundary");
   });
 
-  it("defaults to Boundary for a planner region; Consequences swaps the field, hides the machine-boundary panel and decides nothing", async () => {
+  it("opens a planner region in Consequences, which decides nothing; the legacy boundary stays one click away", async () => {
     mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
     const onDecide = vi.fn();
     renderGoverned(<PetalGraphView {...props(onDecide)} />, "wall-street", "aida:1008:0");
-    expect(screen.getByTestId("boundary-inspection-stub")).toBeInTheDocument();
     const user = userEvent.setup();
-    await user.click(screen.getByTestId("view4-mode-consequences"));
     expect(await screen.findByTestId("consequence-overlay")).toBeInTheDocument();
+    expect(screen.getByTestId("view4-mode-boundary")).toHaveTextContent("Legacy boundary");
     expect(screen.queryByTestId("boundary-inspection-stub")).toBeNull();
     expect(screen.queryByTestId("repair-boundary-stub")).toBeNull();
     await screen.findAllByTestId(/^overlay-case-/);
@@ -49,8 +48,8 @@ describe("View 4 modes", () => {
     expect(screen.getByTestId("repair-boundary-stub")).toBeInTheDocument();
   });
 
-  it("opens in Consequences only when asked to", () => {
-    expect(initialView4Mode("?plan=osce")).toBe("boundary");
-    expect(initialView4Mode("?plan=osce&view4=consequences")).toBe("consequences");
+  it("opens the legacy boundary only when asked to", () => {
+    expect(initialView4Mode("?plan=osce")).toBe("consequences");
+    expect(initialView4Mode("?plan=osce&view4=boundary")).toBe("boundary");
   });
 });

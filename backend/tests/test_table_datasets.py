@@ -49,6 +49,7 @@ def test_table_cases_open_as_their_real_tables(case_id):
     case = load_case(case_id)
     for o, item in zip(case.occurrences, annotation_cases(case), strict=True):
         assert item.table_context["headers"] == o.cell.headers and item.column_index == o.cell.column_index
+        assert item.table_context["source_header_provenance"]["verified"] is True  # the renderer's "verified" mark
         assert item.row_context["values"][item.column_index] == o.surface
         assert item.dataset_metadata["medium"] == "table"
         assert item.dataset_metadata["working_annotation_source"] == "prediction:grasp"

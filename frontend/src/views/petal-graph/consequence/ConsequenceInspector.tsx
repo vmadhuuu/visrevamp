@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { labelKey } from "../../../governance/decisionForm";
+import { contextParts, unitOf } from "../../../governance/medium";
 import { evidenceRows } from "../../../governance/model";
 import { OUTCOME, OUTCOME_ORDER } from "../../../governance/outcomeStatus";
 import { cx } from "../../../styles/boundaryUi";
@@ -100,7 +101,8 @@ function MentionInspector({ caseId, ...shared }: Shared & { caseId: string }) {
   if (!occurrence || !outcome) return <p className="m-0 text-slate-500">This mention has no planner outcome.</p>;
   const text = (key: string | null) => (key ? plain(targets.get(key)?.text ?? key) : "no label");
   const rows = evidenceRows(caseData, occurrence);
-  const left = (occurrence.context.left ?? "").slice(-110), right = (occurrence.context.right ?? "").slice(0, 110);
+  const parts = contextParts(occurrence);
+  const left = parts.before.slice(-110), right = parts.after.slice(0, 110);
   return <div data-testid="inspector-mention" data-case-id={caseId} className="grid gap-1">
     <div className="grid min-w-0 grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] gap-x-3">
       <div className="grid min-w-0 content-start gap-0.5">
@@ -110,7 +112,7 @@ function MentionInspector({ caseId, ...shared }: Shared & { caseId: string }) {
           ? <><p data-testid="inspector-outcome-A" className="m-0 truncate" title={explainOutcome(outcomesA.get(caseId), text, decisionText)}><b>A</b> {explainOutcome(outcomesA.get(caseId), text, decisionText)}</p>
             <p data-testid="inspector-outcome-B" className="m-0 truncate" title={explainOutcome(outcomesB.get(caseId), text, decisionText)}><b>B</b> {explainOutcome(outcomesB.get(caseId), text, decisionText)}</p></>
           : <p data-testid="inspector-outcome" className="m-0 truncate" title={explainOutcome(outcome, text, decisionText)}><b style={{ color: OUTCOME[outcome.status].color }}>{OUTCOME[outcome.status].label}</b> · {explainOutcome(outcome, text, decisionText)}</p>)}
-        <p data-testid="inspector-context" className="m-0 truncate font-serif italic text-slate-600" title={`${occurrence.context.left ?? ""}${occurrence.surface}${occurrence.context.right ?? ""}`}>…{left}<b className="not-italic text-slate-900">{occurrence.surface}</b>{right}…</p>
+        <p data-testid="inspector-context" className="m-0 truncate font-serif italic text-slate-600" title={`${parts.before} ${occurrence.surface} ${parts.after}`}>…{left} <b className="not-italic text-slate-900">{occurrence.surface}</b> {right}…</p>
       </div>
       <ul data-testid="inspector-evidence" aria-label="What each source says" className="m-0 grid min-w-0 list-none content-start gap-px p-0">
         {rows.map((row) => <li key={row.source} data-source={row.source} data-differs={row.differs || undefined} className="flex min-w-0 items-center gap-1 text-[10px]">
@@ -144,7 +146,7 @@ function PetalInspector({ focus, ...shared }: Shared & { focus: Extract<Focus, {
   const disputed = ids.filter((id) => [...differing.values()].some((list) => list.includes(id)));
   const statuses = OUTCOME_ORDER.map((status) => ({ status, ids: ids.filter((id) => shown.get(id)?.status === status) }));
   return <div data-testid="inspector-petal" data-key={focus.key} className="grid gap-1">
-    <p className="m-0 truncate"><b className="text-slate-900">{focus.title}</b> <span className="text-slate-500">{ids.length} mentions · {documents} {documents === 1 ? "document" : "documents"}</span></p>
+    <p className="m-0 truncate"><b className="text-slate-900">{focus.title}</b> <span className="text-slate-500">{ids.length} mentions · {documents} {documents === 1 ? unitOf(caseData).one : unitOf(caseData).many}</span></p>
     <div data-testid="inspector-entities" className="flex flex-wrap items-center gap-x-1"><span className="text-slate-500">Current labels:</span>
       {entityDistribution(ids, shown).map(([key, count]) => <button key={key} type="button" className={chip} title={`Highlight the ${count} with ${text(key)}`}
         onClick={() => onHighlight(`${focus.title}: ${text(key)}`, ids.filter((id) => shown.get(id)?.currentKey === key))}><Swatch target={targets.get(key)} />{text(key)} <b className="tabular-nums">{count}</b></button>)}

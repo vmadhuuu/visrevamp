@@ -1,3 +1,4 @@
+import { CONTAINER_LABELS } from "../../../governance/medium";
 import { DOCUMENT_GROUPING, groupOf as groupOfGrouping, MAX_PETALS } from "../../../governance/model";
 import type { AnnotationCase, BoundaryInference, BoundaryInferenceNode, PlanCase, PlanOccurrence } from "../../../types";
 import { computeFieldLayout } from "../evidence-field/fieldLayout";
@@ -143,7 +144,7 @@ export function overlayRows(items: OverlayItem[], groupingLabel = "Document", si
       const letter = String.fromCharCode(65 + (index % 26));
       const ordered = [...members].sort((a, b) => a.distance - b.distance || a.occurrenceId.localeCompare(b.occurrenceId));
       return {
-        key, label: groupingLabel === "Document" ? `Document ${letter}` : members[0].groupLabel, letter, title: groupingLabel === "Document" ? `Document ${letter}` : members[0].groupLabel,
+        key, label: CONTAINER_LABELS.has(groupingLabel) ? `${groupingLabel} ${letter}` : members[0].groupLabel, letter, title: CONTAINER_LABELS.has(groupingLabel) ? `${groupingLabel} ${letter}` : members[0].groupLabel,
         // The original label's mini row (8 boxes wide) holds the petal's entity and outcome bars here.
         layout: { columns: 8, valueColumn: null, headers: null }, example: "", tables: new Set(members.map((member) => documentOf(member.caseId))).size,
         nodes: ordered.map((member) => layoutNode(member.caseId, similarity.get(member.caseId) ?? 0.02)), keys: [key], caseIds: ordered.map((member) => member.caseId),

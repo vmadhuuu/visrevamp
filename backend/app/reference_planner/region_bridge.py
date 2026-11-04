@@ -168,19 +168,21 @@ def ensure_region(db: Session, case: Case) -> RiskRegion:
     return existing
 
 
-def refresh_region(db: Session, case: Case) -> RiskRegion:
+def refresh_region(db: Session, case: Case, force: bool = False) -> RiskRegion:
     """Explicitly rebuild a drifted region's cases from the current fixture, in place.
 
     For fixture changes that keep the population (the same occurrences, so the same annotation
     ids), such as withholding evaluation gold. Refused when a saved repair boundary was authored
     on the region (its provenance refers to the old content) or when the population changed. The
-    previous digests stay in the region's metadata. One transaction; nothing else is written."""
+    previous digests stay in the region's metadata. One transaction; nothing else is written.
+    `force` rewrites an undrifted region too (after a change to how a source container lays out
+    its cases, which the case digest does not cover)."""
     region = db.get(RiskRegion, region_id(case.id))
     if region is None:
         return ensure_region(db, case)
     digest = case_digest(case)
     metadata = region.metadata_json or {}
-    if metadata.get("case_digest") == digest:
+    if metadata.get("case_digest") == digest and not force:
         return region
     if db.query(RepairBoundary).filter(RepairBoundary.source_risk_region_id == region.id).count():
         raise BridgeDriftError(f"Region {region.id} has saved repair boundaries; it cannot be rebuilt in place")

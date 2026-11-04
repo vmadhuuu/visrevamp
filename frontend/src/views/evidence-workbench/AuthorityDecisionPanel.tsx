@@ -1,3 +1,4 @@
+import { conditionText, contextParts, unitOf } from "../../governance/medium";
 import { useQuery } from "@tanstack/react-query";
 import {
   ArrowRight,
@@ -666,7 +667,7 @@ function DecisionForm({
     if (choice === "context")
       return form.contextText.trim()
         ? sameText.filter((item) =>
-            `${item.context.left ?? ""} ${item.surface} ${item.context.right ?? ""}`
+            conditionText(item)
               .toLowerCase()
               .includes(form.contextText.trim().toLowerCase()),
           )
@@ -680,7 +681,7 @@ function DecisionForm({
     more?: boolean;
   }> = [
     { id: "annotation", label: "This mention", icon: Target },
-    { id: "document", label: "This document", icon: FileText },
+    { id: "document", label: `This ${unitOf(caseData).one}`, icon: FileText },
     ...(group.feature
       ? [{ id: "group" as const, label: `This ${group.label}`, icon: Layers }]
       : []),
@@ -1389,9 +1390,9 @@ function DecisionForm({
                     }
                   >
                     <span className="max-w-[14rem] truncate">
-                      …{(item.context.left ?? "").slice(-16)}
-                      <strong>{item.surface}</strong>
-                      {(item.context.right ?? "").slice(0, 16)}…
+                      …{contextParts(item).before.slice(-16)}{" "}
+                      <strong>{item.surface}</strong>{" "}
+                      {contextParts(item).after.slice(0, 16)}…
                     </span>
                   </button>
                 );
@@ -1676,11 +1677,11 @@ function DecisionForm({
                                 selectOccurrence(after.occurrence_id)
                               }
                             >
-                              …{(member?.context.left ?? "").slice(-16)}
+                              …{member ? contextParts(member).before.slice(-16) : ""}{" "}
                               <strong className="text-slate-700">
                                 {member?.surface}
-                              </strong>
-                              {(member?.context.right ?? "").slice(0, 16)}…
+                              </strong>{" "}
+                              {member ? contextParts(member).after.slice(0, 16) : ""}…
                             </button>
                           </li>
                         );

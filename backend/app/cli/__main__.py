@@ -182,6 +182,7 @@ def main() -> None:
     frozen.add_argument("--artifact", type=Path, required=True)
     refresh = sub.add_parser("refresh-planner-regions", help="rebuild drifted reference-planner regions in place")
     refresh.add_argument("cases", nargs="*", help="case ids (default: every case)")
+    refresh.add_argument("--force", action="store_true", help="rewrite undrifted regions too (source-container layout changes)")
     indexes = sub.add_parser("build-indexes")
     indexes.add_argument("--dataset", required=True)
     annotate = sub.add_parser("annotate")
@@ -696,7 +697,7 @@ def main() -> None:
                 if db.get(RiskRegion, region_id(case_id)) is None:
                     continue  # never opened: it is created on first use
                 try:
-                    region = refresh_region(db, load_case(case_id))
+                    region = refresh_region(db, load_case(case_id), force=args.force)
                     print(case_id, "ok", region.metadata_json["case_digest"])
                 except BridgeDriftError as exc:
                     db.rollback()

@@ -10,6 +10,15 @@ import { currentLabel, groupingOptions, sourceRoles } from "./model";
 
 const fixtures = Object.values(import.meta.glob("../../../backend/app/reference_planner/fixtures/*.json", { eager: true, import: "default" })) as PlanCase[];
 const text = fixtures.filter((item) => item.occurrences?.some((o) => o.context?.left !== undefined));
+// Reviewer-visible annotator panels: no shipped fixture has one any more (Reddit's panel is evaluation
+// gold, withheld), so a synthetic panel (test data, not a dataset's) exercises the feature.
+const synthetic: PlanCase = (() => {
+  const base = text.find((item) => item.occurrences.length >= 2)!;
+  return { ...base, id: "synthetic-panel", occurrences: base.occurrences.map((o, index) => index ? o : {
+    ...o, panel: { size: 3, marked_by: 2, disagreement: "mixed", votes: [
+      { label: currentLabel(base, o), annotators: 1, surface: o.surface }, { label: { kind: "nil" }, annotators: 2, surface: o.surface }] } }) };
+})();
+const panelled = [...text, synthetic];
 
 describe("source × mention matrix", () => {
   it("gives every source one cell per mention, compared with the annotation under review", () => {
@@ -30,9 +39,9 @@ describe("source × mention matrix", () => {
   });
 
   it("uses only a panel's published aggregate counts, and only when the data have a panel", () => {
-    const withPanel = text.filter((item) => item.occurrences.some((o) => o.panel));
-    expect(withPanel.length).toBeGreaterThan(0);
-    for (const planCase of text) {
+    const withPanel = panelled.filter((item) => item.occurrences.some((o) => o.panel));
+    expect(withPanel).toEqual([synthetic]);
+    for (const planCase of panelled) {
       const { panel } = sourceMatrix(planCase, groupingOptions(planCase)[0]);
       expect(Boolean(panel)).toBe(withPanel.includes(planCase));
       for (const occurrence of planCase.occurrences) {
@@ -46,7 +55,7 @@ describe("source × mention matrix", () => {
   });
 
   it("gives View 2 a panel's counts per label and for no mention, never more than the panel or than recorded", () => {
-    for (const planCase of text) for (const occurrence of planCase.occurrences) {
+    for (const planCase of panelled) for (const occurrence of planCase.occurrences) {
       const support = panelSupport(planCase, occurrence);
       if (!occurrence.panel) { expect(support).toBeNull(); continue; }
       const { size, marked_by, votes } = occurrence.panel;

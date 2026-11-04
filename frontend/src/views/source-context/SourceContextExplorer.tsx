@@ -1,5 +1,6 @@
 import type { ComponentProps } from "react";
 import { useGovernance } from "../../governance/context";
+import { mediumOf } from "../../governance/medium";
 import { cx, panelSurface } from "../../styles/boundaryUi";
 import { FilterStepper } from "./FilterStepper";
 import { ui } from "../../governance/ui";
@@ -9,9 +10,11 @@ import { TableContextView } from "./TableContextView";
 /**
  * View 2 · Source Context Explorer: the selected occurrence in its source.
  * - Tables (ordinary regions): the source table, neighbour rows and the same mention in other tables.
- * - Text (governed regions whose occurrences carry a context window): a document reader with the
- *   sentence, the highlighted mention and source metadata, then what each source says and the same
- *   text across contexts (ReferenceEvidenceStrip). Text is not forced into a synthetic table.
+ * - Text (governed text cases): a document reader with the sentence, the highlighted mention and
+ *   source metadata, then what each source says and the same text across contexts
+ *   (ReferenceEvidenceStrip). Text is not forced into a synthetic table.
+ * - Governed table cases: the same annotation evidence and provenance (ReferenceEvidenceStrip, its
+ *   cell tab), above the real source table with its verified headers (TableContextView).
  */
 export function SourceContextExplorer({
   selectedCaseId,
@@ -27,8 +30,8 @@ export function SourceContextExplorer({
   onClearFilter: () => void;
 } & ComponentProps<typeof TableContextView>) {
   const governance = useGovernance();
-  // Text when the governed case's occurrences carry a context window; tables otherwise.
-  const text = Boolean(governance?.caseData?.occurrences.some((item) => item.context?.left !== undefined || item.context?.right !== undefined));
+  // Text for a governed text case; the table renderer for table cases and ordinary (table) regions.
+  const text = Boolean(governance?.caseData) && mediumOf(governance!.caseData) === "text";
   // A governed case still loading: wait for it rather than flash the table renderer.
   const loading = Boolean(governance && !governance.caseData);
   // The shared highlight (a heatmap cell, phrase, pattern or petal) is stepped through from the header,
@@ -41,7 +44,7 @@ export function SourceContextExplorer({
     governance!.selectOccurrence(highlight.ids[(from + delta + highlight.ids.length) % highlight.ids.length]);
   };
   return (
-    <section data-testid="source-diagnosis" data-source-kind={text ? "text" : "table"} data-selected-case-id={selectedCaseId ?? undefined} className={cx(panelSurface, "!rounded-md !shadow-none grid min-h-0 grid-cols-[minmax(0,1fr)]", governance && !text ? "grid-rows-[auto_minmax(0,11fr)_minmax(0,9fr)]" : "grid-rows-[auto_minmax(0,1fr)]")}>
+    <section data-testid="source-diagnosis" data-source-kind={text ? "text" : "table"} data-selected-case-id={selectedCaseId ?? undefined} className={cx(panelSurface, "!rounded-md !shadow-none grid min-h-0 grid-cols-[minmax(0,1fr)]", governance && !text ? "grid-rows-[auto_minmax(0,1fr)_minmax(0,1fr)]" : "grid-rows-[auto_minmax(0,1fr)]")}>
       <header className={cx(ui.viewHeader, "min-w-0", !text && "border-b border-slate-200 pb-2")}><h2 className={cx(ui.viewTitle, "shrink-0")}><span className={ui.viewNumber}>2</span>{text ? "Document Context" : "Table Context"}</h2>
         {filter ? <FilterStepper label={filter.label} count={filter.count} position={filter.position} onStep={onStepFilter} onClear={onClearFilter} />
           : text && highlight && highlight.ids.length > 1 && <FilterStepper label={highlight.label} count={highlight.ids.length} position={highlightPosition}
