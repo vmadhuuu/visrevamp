@@ -1,11 +1,9 @@
 {
  "id": "reddit-el-russian",
  "title": "“Russian”",
- "description": "ReFinED's links for “Russian” in 10 documents under review against Annotator majority (2 of 3): 2 disputed, 9 where the annotators split.",
+ "description": "ReFinED's links for “Russian” in 10 documents under review: 1 distinct link, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "reddit:comment:du0kj6t:3",
@@ -21,13 +19,7 @@
     "kind": "comment",
     "thread": "7wical"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q159",
-     "title": "Russia"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -117,25 +109,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "none",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 3,
-      "surface": "Russian",
-      "start": 75,
-      "end": 82
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:comment:ee1h24j:0",
@@ -241,36 +215,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q122263",
-       "title": "Russian"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 10,
-      "end": 17
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 10,
-      "end": 17
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:comment:er10ko0:1",
@@ -286,13 +231,7 @@
     "kind": "comment",
     "thread": "c04167"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q159",
-     "title": "Russia"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -382,80 +321,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 2,
-      "surface": "Russian",
-      "start": 63,
-      "end": 70
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1487",
-       "title": "Hacker"
-      },
-      "annotators": 2,
-      "surface": "hackers",
-      "start": 71,
-      "end": 78
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q28005470",
-       "title": "Russian interference in the 2016 United States elections"
-      },
-      "annotators": 1,
-      "surface": "Russian hackers targeted voting systems in 21 states",
-      "start": 63,
-      "end": 115
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q182985",
-       "title": "Electoral system"
-      },
-      "annotators": 1,
-      "surface": "voting systems",
-      "start": 88,
-      "end": 102
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q189760",
-       "title": "Voting"
-      },
-      "annotators": 1,
-      "surface": "voting",
-      "start": 88,
-      "end": 94
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q7275",
-       "title": "State (polity)"
-      },
-      "annotators": 1,
-      "surface": "states",
-      "start": 109,
-      "end": 115
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:7zq953:1",
@@ -471,13 +337,7 @@
     "kind": "post",
     "thread": "7zq953"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q159",
-     "title": "Russia"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -567,36 +427,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "entity",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 2,
-      "surface": "Russian",
-      "start": 27,
-      "end": 34
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q49542",
-       "title": "Russians"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 27,
-      "end": 34
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:84d4gz:1",
@@ -702,25 +533,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 1,
-    "disagreement": "detection",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q122263",
-       "title": "Russian"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 13,
-      "end": 20
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:8yl8ls:1",
@@ -826,36 +639,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q122263",
-       "title": "Russian"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 35,
-      "end": 42
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 35,
-      "end": 42
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:ag8kxe:2",
@@ -871,13 +655,7 @@
     "kind": "post",
     "thread": "ag8kxe"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q122263",
-     "title": "Russian"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -967,25 +745,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "detection",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q122263",
-       "title": "Russian"
-      },
-      "annotators": 2,
-      "surface": "Russian",
-      "start": 36,
-      "end": 43
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:anyw6m:9",
@@ -1001,13 +761,7 @@
     "kind": "post",
     "thread": "anyw6m"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q122263",
-     "title": "Russian"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -1097,36 +851,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "entity",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q122263",
-       "title": "Russian"
-      },
-      "annotators": 2,
-      "surface": "Russian",
-      "start": 176,
-      "end": 183
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 176,
-      "end": 183
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:ap9v2m:4",
@@ -1232,36 +957,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q122263",
-       "title": "Russian"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 69,
-      "end": 76
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 69,
-      "end": 76
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:bg9m2n:5",
@@ -1367,25 +1063,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 1,
-    "disagreement": "detection",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 1,
-      "surface": "Russian",
-      "start": 76,
-      "end": 83
-     }
-    ]
-   }
+   ]
   }
  ],
  "reference_usage": [],
@@ -1407,7 +1085,8 @@
    "wikipedia-api": 163,
    "unresolved": 2
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
  }
 }

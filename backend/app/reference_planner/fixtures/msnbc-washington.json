@@ -1,11 +1,9 @@
 {
  "id": "msnbc-washington",
  "title": "“Washington”",
- "description": "ReFinED's links for “Washington” in 4 documents under review against MSNBC gold: 1 disputed.",
+ "description": "ReFinED's links for “Washington” in 4 documents under review: 1 distinct link, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16443053:1",
@@ -17,13 +15,7 @@
     "right": " - The nation's homeland security chief pledged Wednesday that 75 metropolitan areas would have advanced disaster communications systems by 2009 but acknowledged that friction among emergency agencies continues to"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": ", D.C., area; San Diego; Minneapolis-St. Paul; Columbus, Ohio; Sioux Falls, S.D.; and Laramie County, Wyo. The lowest scores went to Chicago; Cleveland; Baton Rouge, La.; Mandan, N.D.; and American Samoa. The report"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": ".\" After being interrogated by Border Protection and FBI agents for more than 12 hours at the airport, Shehadeh said he was handcuffed and transported in the back of police car to a North Las Vegas jail. Officials told"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q48525",
-     "title": "Federal government of the United States"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -341,13 +321,7 @@
     "right": "-based think tank. Tolbert said it was possible the U.S. Congress could increase the scope of the State Children's Health Insurance Program (SCHIP) to provide greater state coverage for uninsured children when it"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -449,13 +423,7 @@
     "right": " - Now that the 38th president has been laid to rest, the capital can take up the main business of 2007: trying to figure out who will be the 44th. What type of leader does the country want? Here is my sense of it,"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -557,13 +525,7 @@
     "right": ", and who promised never to lie to the American people. The counterpoint thinking continues. Voters in 2008 are going to want someone who prides himself (or herself) on spending time in the library – who has a hands-on"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -665,13 +627,7 @@
     "right": " experience not necessary Voters these days not only do not value Washington experience – or any office-holding experience – it can make them suspicious. That is what strategists and polltakers for Sen. Evan Bayh found"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -773,13 +729,7 @@
     "right": " experience – or any office-holding experience – it can make them suspicious. That is what strategists and polltakers for Sen. Evan Bayh found when they studied whether he should run for president. They found that his"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -881,13 +831,7 @@
     "right": "' doesn't make the case,\" said Dan Pfeiffer, who worked for Bayh. No more boomer obsessions Not all elections are about change, but 2008 will be. Americans are moderately upbeat about the country's prospects, but deeply"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q61",
-     "title": "Washington, D.C."
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -998,7 +942,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

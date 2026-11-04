@@ -1,11 +1,9 @@
 {
  "id": "msnbc-diaz",
  "title": "“Diaz”",
- "description": "ReFinED's links for “Diaz” in 1 document under review against MSNBC gold: 1 disputed.",
+ "description": "ReFinED's links for “Diaz” in 1 document under review: 2 distinct links, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16444023:1",
@@ -17,13 +15,7 @@
     "right": " reportedly break up Former N' Sync singer seeing former flame, magazine reports Justin Timberlake and Cameron Diaz have called it quits, according to a report in Star magazine. According to Star, Diaz, 34, spent"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q44380",
-     "title": "Cameron Diaz"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": " and Timberlake started dating shortly after they met each other at the 2003 Kids' Choice Awards. The magazine also reported that Timberlake has started seeing a former flame, Veronica Finn. The pair dated in the late"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q44380",
-     "title": "Cameron Diaz"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": ", 34, spent Christmas with her family in Vail, Colo., while Timberlake, 25, was with his family near Memphis. The magazine quotes a source who says the former N' Sync singer told friends that he and the actress had"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q44380",
-     "title": "Cameron Diaz"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -350,7 +330,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

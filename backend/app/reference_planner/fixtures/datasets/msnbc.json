@@ -8,12 +8,6 @@
  "status_note": "All 20 documents; AI links on the dataset's mention spans. One human reference.",
  "annotation_versions": [
   {
-   "source": "msnbc",
-   "kind": "reference",
-   "label": "MSNBC gold",
-   "description": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
-  },
-  {
    "source": "refined",
    "kind": "prediction",
    "label": "ReFinED",
@@ -21,6 +15,9 @@
   }
  ],
  "annotator_panel": null,
+ "evaluation_withheld": [
+  "MSNBC gold"
+ ],
  "document_source": "MSNBC news article; one row per mention",
  "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private.",
  "cases": [

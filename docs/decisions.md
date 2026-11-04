@@ -3165,3 +3165,42 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        its resulting label, and a context-nearest neighbour with a different outcome. One per kind of
        disagreement per context group, carrying the rest as "+N similar". Never called errors.
 
+
+## 2026-11-04 — One annotation-repair framework for text and tables (unification)
+
+243. **One common annotation case for both media; source containers; identical planner semantics.**
+     - An occurrence is one existing link under review ("current annotation" = the case's
+       `working_reference` source). `Case.medium` names its source container; a table occurrence
+       carries its real cell (`TableCell`: rows, real headers, caption, coordinates, header
+       provenance). Both are left out of serialisation when absent, so text digests are unchanged.
+     - `reference_planner/sources.py` gives one adapter per medium for: native renderer data,
+       context attributes (text: before/after; table: caption, column header, the rest of the row
+       as "header: value"), label-independent features (document or table, column header), and
+       candidate evidence. The planner reads only `context_text` / `condition_text`, so the same
+       population gives identical outcomes in either medium (tested over every decision kind and
+       outcome status). Per-table or per-layout targets are explicit human decisions (document or
+       feature-condition scopes); no multi-target rule is learned.
+
+244. **Evaluation gold is withheld from every reviewer-visible case and planner input.**
+     - A dataset's references and annotator panel are its benchmark gold (or what it is derived
+       from) unless declared reviewer-visible. MSNBC's gold and Reddit EL's annotator majority and
+       panel now live only in `backend/app/evaluation/gold/reference_planner/`, read only by
+       `app/evaluation/reference_gold.py`; a test fails if any module outside `app/evaluation`
+       mentions it, and another scans every planner endpoint's response for withheld sources.
+       Manifests list what they withhold (`evaluation_withheld`). AIDA withholds nothing: AIDA (under
+       repair) and CleanCoNLL are two published expert annotations, shown as competing references;
+       the AIDA cases measure no repair accuracy.
+     - Consequences: MSNBC and Reddit cases now have no reference and no annotator panel. Their
+       descriptions no longer count disagreements with gold. Views show "no other source" for them;
+       View 1's "Annotators differ" filter is empty for Reddit.
+     - **Known bias, kept:** these 26 populations were selected, before gold was withheld, by
+       disagreement with gold (their provenance says so). A label-blind re-selection (AI
+       inconsistency + low confidence + NIL among links) was tried: MSNBC yields 5 eligible
+       surfaces and Saban/Trump score zero (ReFinED links them consistently and confidently),
+       while Reddit's top surfaces become "he's", "discussion", "edit". The builder now selects
+       label-blind by default; `--selection keep` re-emits the existing populations. Accuracy
+       measured on these populations must report the selection bias.
+     - Bridged regions built from the old content are rebuilt only explicitly:
+       `python -m app.cli refresh-planner-regions` rewrites a drifted region's cases in place
+       (same annotation ids), keeps the old digest, and refuses when a saved repair boundary sits on
+       the region or the population changed.

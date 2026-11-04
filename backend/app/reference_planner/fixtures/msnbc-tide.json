@@ -1,11 +1,9 @@
 {
  "id": "msnbc-tide",
  "title": "“Tide”",
- "description": "ReFinED's links for “Tide” in 1 document under review against MSNBC gold: 3 disputed.",
+ "description": "ReFinED's links for “Tide” in 1 document under review: 1 distinct link, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16417540:11",
@@ -17,13 +15,7 @@
     "right": " was willing to offer a reported eight-year deal worth an estimated $32 million plus incentives, the richest in college football. \"I know there's tremendous expectations here,\" Saban said. \"I can tell you that, however"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q971195",
-     "title": "Alabama Crimson Tide"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": "'s latest national title — its sixth — came in 1992 under Gene Stallings. Alabama has had four losing seasons since '97. \"His teams always play with confidence and pride and I know that in order to win a national"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q971195",
-     "title": "Alabama Crimson Tide"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": "'s recruiting class. He has already hired Florida State assistant Kevin Steele to be his defensive coordinator, according to Seminoles coach Bobby Bowden. Saban's success attracting top prep players is evident."
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q971195",
-     "title": "Alabama Crimson Tide"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -350,7 +330,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

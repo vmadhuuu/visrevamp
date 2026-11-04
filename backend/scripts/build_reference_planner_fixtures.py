@@ -97,7 +97,10 @@ LICENSE_NOTE = (
 # Workspace identity (region_bridge): AIDA keeps the dataset id its regions were first created with.
 DATASET |= {"workspace_dataset_id": "reference-planner-aida-dev",
             "document_source": "AIDA CoNLL dev document (Reuters); one row per mention",
-            "license_note": LICENSE_NOTE}
+            "license_note": LICENSE_NOTE,
+            # Nothing is withheld: AIDA (under repair) and CleanCoNLL are both published expert
+            # annotations, shown as competing references; these cases measure no repair accuracy.
+            "evaluation_withheld": []}
 
 
 def desk_classes(m: pd.DataFrame, min_docs: int = 5) -> pd.Series:

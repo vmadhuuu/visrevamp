@@ -1,11 +1,9 @@
 {
  "id": "msnbc-pfeiffer",
  "title": "“Pfeiffer”",
- "description": "ReFinED's links for “Pfeiffer” in 1 document under review against MSNBC gold: 3 disputed.",
+ "description": "ReFinED's links for “Pfeiffer” in 1 document under review: 1 distinct link, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16452612:21",
@@ -17,13 +15,7 @@
     "right": ", voters are tired of arguing about the culture of the 1960s and other Boomer issues. \"There is a sense that the 2004 election was too much about who did or did not do what in Vietnam,\" said Pfeiffer, referring to the"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q5218446",
-     "title": "Daniel Pfeiffer"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": ", referring to the Bush campaign against Sen. John Kerry. In 2000, Bush won in part by selling himself as a \"grown up\" Boomer answer to Bill Clinton. \"Voters are tired of that era and its concerns,\" said Pfeiffer said."
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q5218446",
-     "title": "Daniel Pfeiffer"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": " said. \"They want to move on.\" Know the middle class Bushes have a congenital family problem with this, and it leaves an opening for someone – of either party – who can prove that he or she really understands the"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q5218446",
-     "title": "Daniel Pfeiffer"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -350,7 +330,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

@@ -1,11 +1,9 @@
 {
  "id": "msnbc-new-york",
  "title": "“New York”",
- "description": "ReFinED's links for “New York” in 5 documents under review against MSNBC gold: 1 disputed.",
+ "description": "ReFinED's links for “New York” in 5 documents under review: 1 distinct link, 1 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16384904:4",
@@ -17,13 +15,7 @@
     "right": ". But their finding that drinking three glasses of red wine a week reduces the risk of colorectal cancer only confused matters further. Who to believe? Should I cut back on alcohol entirely in order to fend off heart"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q60",
-     "title": "New York City"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": " now have well-established systems to communicate with each other — but not the best, most advanced possible. Thirteen U.S. cities score better than New York. Judged in three categories Communities were judged in three"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q60",
-     "title": "New York City"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": ". Judged in three categories Communities were judged in three categories: operating procedures in place, use of communications systems and how effectively local governments have coordinated in preparation for a"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q60",
-     "title": "New York City"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -341,13 +321,7 @@
     "right": " imagines the hard life of a fictitious middle class family – and offers a series of governmental proposals to address them. A shrewd student of the American mood, Schumer is aiming in the right direction. The next"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q22654",
-     "title": "New York"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -449,13 +423,7 @@
     "right": " - Barbara Walters is back from vacation — and she's standing by Rosie O'Donnell in her bitter battle of words with Donald Trump. Walters, creator of ABC's \"The View,\" said Wednesday on the daytime chat show that she"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q60",
-     "title": "New York City"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -557,13 +525,7 @@
     "right": " — Stocks finished an erratic session mixed Tuesday as higher commodity prices lifted energy and materials shares. Major stock indexes had their third straight advance, reaching new 13-month highs, but there were more"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q60",
-     "title": "New York City"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -665,13 +627,7 @@
     "right": ". Stocks have surged in the past eight months as investors anticipate a recovery in the economy. Stocks jumped Monday on a government report that retail sales rebounded in October. Investors are looking for signs that"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q60",
-     "title": "New York City"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -782,7 +738,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

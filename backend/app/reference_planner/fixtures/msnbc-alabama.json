@@ -1,11 +1,9 @@
 {
  "id": "msnbc-alabama",
  "title": "“Alabama”",
- "description": "ReFinED's links for “Alabama” in 2 documents under review against MSNBC gold: 6 disputed.",
+ "description": "ReFinED's links for “Alabama” in 2 documents under review: 2 distinct links, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16417540:14",
@@ -17,13 +15,7 @@
     "right": " divisional rival LSU to a national title in 2003 and two SEC championships before heading to Miami. Alabama hasn't won the league or even the Western Division since 1999 under Mike DuBose. The Tide's latest national"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q492318",
-     "title": "University of Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": " hasn't won the league or even the Western Division since 1999 under Mike DuBose. The Tide's latest national title — its sixth — came in 1992 under Gene Stallings. Alabama has had four losing seasons since '97. \"His"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q492318",
-     "title": "University of Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": " has had four losing seasons since '97. \"His teams always play with confidence and pride and I know that in order to win a national championship, a team has to be mentally as well as physically tough,\" said Moore, who"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q492318",
-     "title": "University of Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -341,13 +321,7 @@
     "right": " was convinced. \"That certainly makes a strong statement in a state that funds education at one of the lowest per-pupil rates of any state in the country,\" said state Rep. Richard Lindsey, D-Centre, chairman of a House"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q492318",
-     "title": "University of Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -449,13 +423,7 @@
     "right": "'s coach on Thursday, touting his championship aspirations and citing his love of college football as a reason for taking a pay cut to leave the Miami Dolphins. In other words, he said the things Crimson Tide fans most"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q492318",
-     "title": "University of Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -557,13 +525,7 @@
     "right": " fans hunger for most: A national title. His \"championship credentials\" — as athletic director Mal Moore put it — are why the Tide was willing to offer a reported eight-year deal worth an estimated $32 million plus"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q173",
-     "title": "Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -665,13 +627,7 @@
     "right": ", there were 230,000 uninsured children in 1988, and that has fallen to around 70,000 due to a combination of the Child Caring Foundation and state programs. Jody Sharp, 60, is an example of the problem the charity aims"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q173",
-     "title": "Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -773,13 +729,7 @@
     "right": " was the first of 20 states to participate, creating the All Kids program, with money from state settlement with tobacco companies. The program provides insurance for children above the level at which they would qualify"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q173",
-     "title": "Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -881,13 +831,7 @@
     "right": "'s housing authority at the time, reached a startling conclusion: If children could drive parents into hardship when they became ill, could medical insurance help parents rediscover financial health? \"Health care for"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q173",
-     "title": "Alabama"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -998,7 +942,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

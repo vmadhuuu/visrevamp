@@ -8,22 +8,17 @@
  "status_note": "619 posts and their comments; AI links on the union of the annotators' spans. Three anonymous annotators per text: counts per label, not who chose what.",
  "annotation_versions": [
   {
-   "source": "annotator-majority",
-   "kind": "reference",
-   "label": "Annotator majority (2 of 3)",
-   "description": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
-  },
-  {
    "source": "refined",
    "kind": "prediction",
    "label": "ReFinED",
    "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
   }
  ],
- "annotator_panel": {
-  "size": 3,
-  "description": "Three anonymous annotators per text; tiers gold (3 of 3), silver (2 of 3), bronze (1 of 3)"
- },
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "Annotator majority (2 of 3)",
+  "annotator panel"
+ ],
  "document_source": "Reddit post or comment; one row per mention",
  "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0.",
  "cases": [

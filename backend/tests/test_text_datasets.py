@@ -48,19 +48,21 @@ def test_cases_open_as_review_regions_of_their_own_dataset(dataset):
     assert workspace[0].dataset_metadata["working_annotation_label"] == "Working (AI: ReFinED)"
 
 
-def test_single_reference_dataset_supports_correction_scope_and_preview(client):
-    single = [d for d in GENERATED if len([v for v in d["annotation_versions"] if v["kind"] == "reference"]) == 1
-              and not d.get("annotator_panel")]
-    assert single, "a single-reference text dataset is integrated"
-    dataset = single[0]
+def test_a_dataset_without_any_visible_reference_supports_correction_scope_and_preview(client):
+    """Gold withheld (MSNBC): the reviewer corrects from the AI run's own candidates, never from gold."""
+    bare = [d for d in GENERATED if not [v for v in d["annotation_versions"] if v["kind"] == "reference"]
+            and not d.get("annotator_panel")]
+    assert bare, "a text dataset with no visible reference is integrated"
+    dataset = bare[0]
     listed = [c for c in client.get("/api/reference-plans/cases").json() if c["dataset_id"] == dataset["id"]]
     assert sorted(c["id"] for c in listed) == sorted(dataset["cases"])
-    target = max(listed, key=lambda c: c["disputed_count"])
-    case = load_case(target["id"])
-    occurrence = next(o for o in case.occurrences if o.references and next(iter(o.references.values())).key() != case.current(o).key())
-    reference = next(iter(occurrence.references.values()))
-    # Correct one mention to the reference's label, then widen the same correction to its document.
-    draft = {"kind": "explicit_label", "label": reference.model_dump(exclude_none=True), "rationale": "the reference is right here",
+    assert all(c["disputed_count"] == 0 and c["references"] == {} for c in listed)  # nothing to dispute with
+    case = next(load_case(c["id"]) for c in listed if any(
+        len(o.predictions[0].candidates) > 1 for o in load_case(c["id"]).occurrences))
+    occurrence = next(o for o in case.occurrences if len(o.predictions[0].candidates) > 1)
+    runner_up = next(c["label"] for c in occurrence.predictions[0].candidates if c["label"]["id"] != case.current(occurrence).id)
+    # Correct one mention to the AI's runner-up candidate, then widen the same correction to its document.
+    draft = {"kind": "explicit_label", "label": runner_up, "rationale": "the runner-up fits this context",
              "scope": {"kind": "document", "document_ids": [occurrence.document_id], "surface": occurrence.surface}}
     preview = client.post(f"/api/reference-plans/cases/{case.id}/preview", json={"draft_decisions": [draft]}).json()
     changed = {o["occurrence_id"] for o in preview["outcomes"] if o["status"] == "changed"}

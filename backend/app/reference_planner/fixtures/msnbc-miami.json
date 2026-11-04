@@ -1,11 +1,9 @@
 {
  "id": "msnbc-miami",
  "title": "“Miami”",
- "description": "ReFinED's links for “Miami” in 2 documents under review against MSNBC gold: 1 disputed.",
+ "description": "ReFinED's links for “Miami” in 2 documents under review: 2 distinct links, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16417540:17",
@@ -17,13 +15,7 @@
     "right": ". Alabama hasn't won the league or even the Western Division since 1999 under Mike DuBose. The Tide's latest national title — its sixth — came in 1992 under Gene Stallings. Alabama has had four losing seasons since"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q223243",
-     "title": "Miami Dolphins"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -125,13 +117,7 @@
     "right": " - Pat Riley is taking a break from a season that has left him limping and in pain. The Miami Heat coach began an indefinite leave of absence Wednesday because of hip and knee problems, choosing assistant Ron Rothstein"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q8652",
-     "title": "Miami"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -233,13 +219,7 @@
     "right": "'s record fell to 13-18 on Wednesday after a 110-95 loss to the Los Angeles Clippers. Already this season, the Heat have seen Shaquille O'Neal, Dwyane Wade and Jason Williams — perhaps the three biggest keys in last"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "entity",
-     "id": "Q169138",
-     "title": "Miami Heat"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -350,7 +330,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

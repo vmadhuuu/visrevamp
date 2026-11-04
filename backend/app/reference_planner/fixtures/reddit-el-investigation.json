@@ -1,11 +1,9 @@
 {
  "id": "reddit-el-investigation",
  "title": "“investigation”",
- "description": "ReFinED's links for “investigation” in 8 documents under review against Annotator majority (2 of 3): 2 disputed, 8 where the annotators split.",
+ "description": "ReFinED's links for “investigation” in 8 documents under review: 3 distinct links, 4 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "annotator-majority": "The label at least 2 of the 3 annotators chose (the dataset's gold + silver tiers)"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "reddit:comment:dt90thr:1",
@@ -109,36 +107,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1964968",
-       "title": "Criminal investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 40,
-      "end": 53
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q30682397",
-       "title": "Special Counsel investigation (2017–2019)"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 40,
-      "end": 53
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:comment:ef3jizl:3",
@@ -244,25 +213,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 1,
-    "disagreement": "detection",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q345847",
-       "title": "Investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 289,
-      "end": 302
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:comment:efw8zzm:5",
@@ -366,36 +317,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q345847",
-       "title": "Investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 155,
-      "end": 168
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1964968",
-       "title": "Criminal investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 155,
-      "end": 168
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:comment:efx7a37:1",
@@ -501,25 +423,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 1,
-    "disagreement": "detection",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q345847",
-       "title": "Investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 177,
-      "end": 190
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:comment:epc3ts2:6",
@@ -625,36 +529,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 2,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q68497894",
-       "title": "Impeachment inquiry against Donald Trump"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 179,
-      "end": 192
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q345847",
-       "title": "Investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 179,
-      "end": 192
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:7qtkn4:2",
@@ -670,13 +545,7 @@
     "kind": "post",
     "thread": "7qtkn4"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q159",
-     "title": "Russia"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -766,69 +635,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "mixed",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q159",
-       "title": "Russia"
-      },
-      "annotators": 2,
-      "surface": "Russia",
-      "start": 34,
-      "end": 40
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1964968",
-       "title": "Criminal investigation"
-      },
-      "annotators": 2,
-      "surface": "Investigation",
-      "start": 41,
-      "end": 54
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q63213423",
-       "title": "Mueller report"
-      },
-      "annotators": 1,
-      "surface": "Mueller’s Russia Investigation",
-      "start": 24,
-      "end": 54
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q715156",
-       "title": "Robert Mueller"
-      },
-      "annotators": 1,
-      "surface": "Mueller",
-      "start": 24,
-      "end": 31
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q63213423",
-       "title": "Mueller report"
-      },
-      "annotators": 1,
-      "surface": "Mueller",
-      "start": 24,
-      "end": 31
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:anukln:2",
@@ -844,13 +651,7 @@
     "kind": "post",
     "thread": "anukln"
    },
-   "references": {
-    "annotator-majority": {
-     "kind": "entity",
-     "id": "Q345847",
-     "title": "Investigation"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -940,36 +741,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "entity",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q345847",
-       "title": "Investigation"
-      },
-      "annotators": 2,
-      "surface": "investigation",
-      "start": 53,
-      "end": 66
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1964968",
-       "title": "Criminal investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 53,
-      "end": 66
-     }
-    ]
-   }
+   ]
   },
   {
    "id": "reddit:post:bj35b5:4",
@@ -1073,47 +845,7 @@
       "inference": "local"
      }
     }
-   ],
-   "panel": {
-    "size": 3,
-    "marked_by": 3,
-    "disagreement": "entity",
-    "votes": [
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1127717",
-       "title": "Investigative journalism"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 56,
-      "end": 69
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q1964968",
-       "title": "Criminal investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 56,
-      "end": 69
-     },
-     {
-      "label": {
-       "kind": "entity",
-       "id": "Q345847",
-       "title": "Investigation"
-      },
-      "annotators": 1,
-      "surface": "investigation",
-      "start": 56,
-      "end": 69
-     }
-    ]
-   }
+   ]
   }
  ],
  "reference_usage": [],
@@ -1135,7 +867,8 @@
    "wikipedia-api": 163,
    "unresolved": 2
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
  }
 }

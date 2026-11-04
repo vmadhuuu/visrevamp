@@ -24,8 +24,8 @@ from typing import Any
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db.models import Dataset, RiskRegion
-from app.repair_boundaries.service import BoundaryConflictError, create_risk_region
+from app.db.models import AnnotationCaseRecord, Dataset, RepairBoundary, RiskRegion
+from app.repair_boundaries.service import BoundaryConflictError, _case_payload, create_risk_region
 from app.schemas import AnnotationCase
 
 from .cases import dataset_manifest
@@ -166,3 +166,36 @@ def ensure_region(db: Session, case: Case) -> RiskRegion:
         raise BridgeDriftError(
             f"Region {rid} was built from different {case.id} fixture content; it must be rebuilt explicitly")
     return existing
+
+
+def refresh_region(db: Session, case: Case) -> RiskRegion:
+    """Explicitly rebuild a drifted region's cases from the current fixture, in place.
+
+    For fixture changes that keep the population (the same occurrences, so the same annotation
+    ids), such as withholding evaluation gold. Refused when a saved repair boundary was authored
+    on the region (its provenance refers to the old content) or when the population changed. The
+    previous digests stay in the region's metadata. One transaction; nothing else is written."""
+    region = db.get(RiskRegion, region_id(case.id))
+    if region is None:
+        return ensure_region(db, case)
+    digest = case_digest(case)
+    metadata = region.metadata_json or {}
+    if metadata.get("case_digest") == digest:
+        return region
+    if db.query(RepairBoundary).filter(RepairBoundary.source_risk_region_id == region.id).count():
+        raise BridgeDriftError(f"Region {region.id} has saved repair boundaries; it cannot be rebuilt in place")
+    fresh = annotation_cases(case)
+    if [c.annotation_id for c in fresh] != list(region.case_ids):
+        raise BridgeDriftError(f"Region {region.id}: the fixture's population changed; it cannot be rebuilt in place")
+    for item in fresh:
+        record = db.get(AnnotationCaseRecord, item.annotation_id)
+        if record is None:
+            raise BridgeDriftError(f"Region {region.id} is missing case {item.annotation_id}")
+        for key, value in _case_payload(item).items():
+            setattr(record, key, value)
+    region.name, region.description = case.title, case.description
+    region.risk_signals = {**(region.risk_signals or {}), "disputed_mentions": sum(c.risk_signals["reference_disagreement"] for c in fresh)}
+    region.metadata_json = {**metadata, "case_digest": digest, "working_annotation_source": working_source(case),
+                            "previous_case_digests": [*metadata.get("previous_case_digests", []), metadata.get("case_digest")]}
+    db.commit()
+    return region

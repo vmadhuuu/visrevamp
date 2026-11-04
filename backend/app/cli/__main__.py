@@ -56,6 +56,7 @@ from app.db.models import (
     CorpusAnnotationRun,
     Dataset,
     DependencyEdge,
+    RiskRegion,
     SemanticTable,
 )
 from app.db.session import SessionLocal, init_db
@@ -179,6 +180,8 @@ def main() -> None:
     frozen = sub.add_parser("import-frozen-cea-predictions")
     frozen.add_argument("--dataset-id", required=True)
     frozen.add_argument("--artifact", type=Path, required=True)
+    refresh = sub.add_parser("refresh-planner-regions", help="rebuild drifted reference-planner regions in place")
+    refresh.add_argument("cases", nargs="*", help="case ids (default: every case)")
     indexes = sub.add_parser("build-indexes")
     indexes.add_argument("--dataset", required=True)
     annotate = sub.add_parser("annotate")
@@ -684,6 +687,20 @@ def main() -> None:
             except ValueError as exc:
                 raise SystemExit(str(exc)) from exc
             print(json.dumps(result, indent=2))
+    elif args.command == "refresh-planner-regions":
+        from app.reference_planner.cases import case_ids, load_case
+        from app.reference_planner.region_bridge import BridgeDriftError, refresh_region, region_id
+
+        with SessionLocal() as db:
+            for case_id in args.cases or case_ids():
+                if db.get(RiskRegion, region_id(case_id)) is None:
+                    continue  # never opened: it is created on first use
+                try:
+                    region = refresh_region(db, load_case(case_id))
+                    print(case_id, "ok", region.metadata_json["case_digest"])
+                except BridgeDriftError as exc:
+                    db.rollback()
+                    print(case_id, "refused:", exc)
     elif args.command == "benchmark-propagation":
         print(json.dumps(benchmark(args.dataset), indent=2))
     else:

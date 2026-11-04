@@ -4,13 +4,14 @@ The bridge writes only the review population; it never writes a repair boundary 
 decision, and its cases are never sent to the Enquiry Lens provider.
 """
 
+import pytest
 from sqlalchemy import func, select
 
 import app.evidence_questions as evidence_questions
 from app.db.models import AnnotationCaseRecord, ReferenceDecision, RepairBoundary, RiskRegion
 from app.db.session import SessionLocal
 from app.reference_planner.cases import load_case
-from app.reference_planner.region_bridge import annotation_cases, region_id
+from app.reference_planner.region_bridge import BridgeDriftError, annotation_cases, region_id
 
 
 def _count(model) -> int:
@@ -114,3 +115,30 @@ def test_an_ai_run_as_the_working_annotation_is_labelled_as_a_prediction():
     assert first.dataset_metadata["working_annotation_source"] == "prediction:refined"
     assert first.dataset_metadata["working_annotation_label"] == "Working (AI: ReFinED)"
     assert all(kind == "prediction" for c in first.candidate_entities for kind in c.evidence["source_kinds"].values())
+
+
+def test_a_drifted_region_is_refreshed_in_place_only_explicitly_and_never_under_a_saved_boundary(client):
+    from app.reference_planner.region_bridge import refresh_region
+
+    client.post("/api/reference-plans/cases/osce/region")
+    with SessionLocal() as db:
+        region = db.get(RiskRegion, region_id("osce"))
+        region.metadata_json = {**region.metadata_json, "case_digest": "stale"}
+        first = db.get(AnnotationCaseRecord, region.case_ids[0])
+        first.candidate_entities = [{"entity_id": "leaked"}]
+        db.commit()
+    assert client.post("/api/reference-plans/cases/osce/region").status_code == 409  # never silently
+    with SessionLocal() as db:
+        before = {m: _count(m) for m in (RiskRegion, AnnotationCaseRecord, RepairBoundary, ReferenceDecision)}
+        region = refresh_region(db, load_case("osce"))
+        assert region.metadata_json["previous_case_digests"] == ["stale"]
+        assert db.get(AnnotationCaseRecord, region.case_ids[0]).candidate_entities != [{"entity_id": "leaked"}]
+        assert {m: _count(m) for m in before} == before  # rewritten in place: nothing added or removed
+    assert client.post("/api/reference-plans/cases/osce/region").status_code == 200
+    with SessionLocal() as db:
+        region = db.get(RiskRegion, region_id("osce"))
+        region.metadata_json = {**region.metadata_json, "case_digest": "stale"}
+        db.add(RepairBoundary(id="b1", source_risk_region_id=region.id))
+        db.commit()
+        with pytest.raises(BridgeDriftError, match="saved repair boundaries"):
+            refresh_region(db, load_case("osce"))

@@ -1,11 +1,9 @@
 {
  "id": "msnbc-rohling",
  "title": "“Rohling”",
- "description": "ReFinED's links for “Rohling” in 1 document under review against MSNBC gold: 5 disputed.",
+ "description": "ReFinED's links for “Rohling” in 1 document under review: 1 distinct link, 0 low-confidence.",
  "working_reference": "refined",
- "references": {
-  "msnbc": "MSNBC gold annotation (Cucerzan, 2007): one human reference"
- },
+ "references": {},
  "occurrences": [
   {
    "id": "msnbc:16451212:29",
@@ -17,11 +15,7 @@
     "right": " tours the state presenting health screenings at schools with the help of volunteers from the University of Alabama at Birmingham School of Nursing and elsewhere. At one recent presentation, a student nurse pulled a"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "nil"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -59,11 +53,7 @@
     "right": ", who directed Alabama's housing authority at the time, reached a startling conclusion: If children could drive parents into hardship when they became ill, could medical insurance help parents rediscover financial"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "nil"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -101,11 +91,7 @@
     "right": " said an individual needed to earn nearly three times the poverty level to afford private insurance. \"We fill the void between affordability and eligibility.\" "
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "nil"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -143,11 +129,7 @@
     "right": ". Rohling quit his job in 1988 to help set up the Child Caring Foundation, which provides free health insurance for children through the Blue Cross and Blue Shield of Alabama health care provider. The foundation is just"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "nil"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -185,11 +167,7 @@
     "right": " quit his job in 1988 to help set up the Child Caring Foundation, which provides free health insurance for children through the Blue Cross and Blue Shield of Alabama health care provider. The foundation is just one"
    },
    "features": {},
-   "references": {
-    "msnbc": {
-     "kind": "nil"
-    }
-   },
+   "references": {},
    "predictions": [
     {
      "source": "refined",
@@ -236,7 +214,8 @@
    "wikipedia-api": 21,
    "refined-exact": 269
   },
-  "selection": "surfaces with >= 3 mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top 15",
+  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "MSNBC news articles (Cucerzan, 2007) via ReFinED's public evaluation copy; copyrighted news text for research use: keep this repository private."
  }
 }

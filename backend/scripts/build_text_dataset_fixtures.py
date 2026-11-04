@@ -3,19 +3,24 @@
 Generic: it reads only the bundle contract (text_dataset_bundle.py) and stage 2's outputs
 (link_text_dataset.py); nothing here names a dataset, a surface or an entity.
 
-- Working annotation: the AI run (`refined`), on every mention. Human references are evidence,
-  present only where the dataset has them; an annotator panel is copied as published.
+- Working annotation: the AI run (`refined`), on every mention.
+- Evaluation gold stays out of the review case. A dataset's references and its annotator panel are
+  the benchmark's gold (or what it is derived from) unless the bundle declares one
+  `reviewer_visible`; gold goes to app/evaluation/gold/reference_planner/<case>.json, which only
+  offline evaluation reads (app/evaluation/reference_gold.py). A reviewer-visible reference is
+  evidence in the case like any other source.
 - Labels carry Wikidata ids from titles.json. A title nobody could resolve keeps the dataset's
   title under an `enwiki:` id and says so, rather than guessing an entity.
 - Repair opportunities: mentions grouped by normalised surface, at least MIN_MENTIONS each, ranked
-  by (disputed + entity/boundary annotator splits) x log2(1 + documents); the top LIMIT become
-  cases. A mention is disputed when a reference disagrees with the working label; nothing is
-  counted as disputed when a dataset has no other source. Detection-only splits (some annotators
-  marked no mention) are kept as evidence but do not rank: mostly they are about whether common
-  words are linked at all, which is not assumed to be a policy difference.
+  label-blind, by what the AI run itself shows: (mentions off the surface's most frequent link +
+  low-confidence links + NIL among links) x log2(1 + documents); the top LIMIT become cases. Gold,
+  references and annotator splits never rank (they would select populations by their errors).
+  `--selection keep` instead re-emits the populations the manifest already lists. The MSNBC and
+  Reddit populations in the repository were chosen, before gold was withheld, by disagreement
+  with gold; they are kept that way (docs/decisions.md 243) and say so in their provenance.
 
 Run (backend venv; downloaded data, isolated mode):
-    backend/.venv/bin/python -I backend/scripts/build_text_dataset_fixtures.py <bundle dir> [--limit N]
+    backend/.venv/bin/python -I backend/scripts/build_text_dataset_fixtures.py <bundle dir> [--limit N] [--selection keep]
 """
 
 from __future__ import annotations
@@ -35,10 +40,13 @@ from app.annotations.grouping import normalize_surface  # noqa: E402
 from app.reference_planner.schemas import Case  # noqa: E402
 
 OUT = BACKEND / "app" / "reference_planner" / "fixtures"
+GOLD = BACKEND / "app" / "evaluation" / "gold" / "reference_planner"
 WORKING = "refined"
 MIN_MENTIONS = 3
 LIMIT = 15
 WINDOW = 220
+LOW_SCORE = 0.5  # a link scored below this, or within LOW_GAP of its runner-up, is low-confidence
+LOW_GAP = 0.2
 
 
 def sha16(path: Path) -> str:
@@ -96,20 +104,32 @@ def key(label: dict) -> str:
     return f"entity:{label['id']}" if label["kind"] == "entity" else label["kind"]
 
 
-def disputed(item: dict) -> bool:
-    current = key(item["predictions"][0]["label"])
-    return any(key(label) != current for label in item["references"].values())
+def low_confidence(item: dict) -> bool:
+    """The AI run's own uncertainty: a low score, or a runner-up candidate close behind."""
+    link = item["predictions"][0]
+    scores = sorted((c["score"] for c in link["candidates"] if c.get("score") is not None), reverse=True)
+    return (link.get("score") is not None and link["score"] < LOW_SCORE) or (len(scores) > 1 and scores[0] - scores[1] < LOW_GAP)
 
 
-def split(item: dict) -> bool:
-    return bool(item.get("panel")) and item["panel"]["disagreement"] != "none"
+def label_blind_priority(members: list[dict]) -> float:
+    """Inconsistency and uncertainty of the AI links alone, weighted by spread across documents."""
+    links = Counter(key(m["predictions"][0]["label"]) for m in members)
+    off_majority = len(members) - links.most_common(1)[0][1]
+    nil_among_links = min(links.get("nil", 0), len(members) - links.get("nil", 0))
+    signal = off_majority + sum(map(low_confidence, members)) + nil_among_links
+    return signal * math.log2(1 + len({m["document_id"] for m in members}))
 
 
-def identity_split(item: dict) -> bool:
-    return bool(item.get("panel")) and item["panel"]["disagreement"] in ("entity", "boundary", "mixed")
+def split_gold(item: dict, visible: set[str], panel_visible: bool) -> tuple[dict, dict]:
+    """(review occurrence, its evaluation gold): gold references and a gold panel move out."""
+    review = {**item, "references": {s: label for s, label in item["references"].items() if s in visible}}
+    gold = {"references": {s: label for s, label in item["references"].items() if s not in visible}}
+    if "panel" in item and not panel_visible:
+        gold["panel"] = review.pop("panel")
+    return review, gold
 
 
-def main(folder: Path, limit: int) -> None:
+def main(folder: Path, limit: int, keep: bool = False) -> None:
     bundle = json.loads((folder / "bundle.json").read_text(encoding="utf-8"))
     meta = bundle["dataset"]
     predictions = {json.loads(line)["mention_id"]: json.loads(line) for line in (folder / "predictions.jsonl").read_text(encoding="utf-8").splitlines()}
@@ -119,41 +139,61 @@ def main(folder: Path, limit: int) -> None:
     for item in items:
         groups.setdefault(normalize_surface(item["surface"]), []).append(item)
 
-    def priority(members: list[dict]) -> float:
-        return (sum(map(disputed, members)) + sum(map(identity_split, members))) * math.log2(1 + len({m["document_id"] for m in members}))
-
-    eligible = [(key, members) for key, members in groups.items() if len(members) >= MIN_MENTIONS and priority(members) > 0]
-    chosen = sorted(eligible, key=lambda kv: (-priority(kv[1]), kv[0]))[:limit]
+    eligible = [(surface_key, members) for surface_key, members in groups.items()
+                if len(members) >= MIN_MENTIONS and label_blind_priority(members) > 0]
+    chosen = sorted(eligible, key=lambda kv: (-label_blind_priority(kv[1]), kv[0]))[:limit]
+    selection = (f"label-blind: surfaces with >= {MIN_MENTIONS} mentions, ranked by (links off the surface's most frequent "
+                 f"link + low-confidence links + NIL among links) x log2(1 + documents); top {limit}")
+    if keep:  # the populations already listed, whatever selected them
+        listed = set(json.loads((OUT / "datasets" / f"{meta['id']}.json").read_text())["cases"])
+        chosen = sorted(((k, v) for k, v in groups.items() if len(v) >= MIN_MENTIONS and f"{meta['id']}-{slug(k)}" in listed),
+                        key=lambda kv: kv[0])
+        emitted = [f"{meta['id']}-{slug(k)}" for k, _ in chosen]
+        if sorted(emitted) != sorted(listed):
+            raise SystemExit(f"cannot re-emit the listed populations exactly: {sorted(set(emitted) ^ listed)}")
+        selection = ("kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the "
+                     "dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, "
+                     "although the case no longer contains it")
     refs = meta["references"]
+    visible = {source for source, r in refs.items() if r.get("reviewer_visible")}
+    panel_visible = bool((meta.get("annotator_panel") or {}).get("reviewer_visible"))
+    withheld = [r["label"] for source, r in refs.items() if source not in visible] + (
+        ["annotator panel"] if meta.get("annotator_panel") and not panel_visible else [])
     provenance = {
         "generator": "backend/scripts/build_text_dataset_fixtures.py",
         "dataset_source": meta["source"],
         "inputs": {name: sha16(folder / name) for name in ("bundle.json", "predictions.jsonl", "titles.json")},
         "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
         "title_resolution": dict(Counter(item["method"] for item in titles.values())),
-        "selection": f"surfaces with >= {MIN_MENTIONS} mentions, ranked by (disputed + entity/boundary annotator splits) x log2(1 + documents); top {limit}",
+        "selection": selection,
+        "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)" if withheld else "none",
         "license_note": meta["license_note"],
     }
     case_ids = []
-    for key, members in chosen:
+    GOLD.mkdir(parents=True, exist_ok=True)
+    for surface_key, members in chosen:
         surface = Counter(m["surface"] for m in members).most_common(1)[0][0]
         documents = len({m["document_id"] for m in members})
-        n_disputed, n_split = sum(map(disputed, members)), sum(map(split, members))
-        against = f"against {', '.join(r['label'] for r in refs.values())}" if refs else "with no human reference"
-        detail = [f"{n_disputed} disputed"] + ([f"{n_split} where the annotators split"] if n_split else [])
+        targets = len({key(m["predictions"][0]["label"]) for m in members})
+        low = sum(map(low_confidence, members))
+        split_members = [split_gold(m, visible, panel_visible) for m in sorted(members, key=lambda m: m["id"])]
         case = {
-            "id": f"{meta['id']}-{slug(key)}",
+            "id": f"{meta['id']}-{slug(surface_key)}",
             "title": f"“{surface}”",
-            "description": f"ReFinED's links for “{surface}” in {documents} {'document' if documents == 1 else 'documents'} under review "
-                           f"{against}: {', '.join(detail)}.",
+            "description": f"ReFinED's links for “{surface}” in {documents} {'document' if documents == 1 else 'documents'} under review: "
+                           f"{targets} distinct {'link' if targets == 1 else 'links'}, {low} low-confidence.",
             "working_reference": WORKING,
-            "references": {source: r["description"] for source, r in refs.items()},
-            "occurrences": sorted(members, key=lambda m: m["id"]),
+            "references": {source: refs[source]["description"] for source in sorted(visible)},
+            "occurrences": [review for review, _ in split_members],
             "reference_usage": [],
             "provenance": provenance,
         }
         Case.model_validate(case)  # the planner's own contract
         (OUT / f"{case['id']}.json").write_text(json.dumps(case, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        gold = {"case_id": case["id"], "sources": {s: r["label"] for s, r in refs.items() if s not in visible},
+                "occurrences": {review["id"]: g for review, g in split_members if g["references"] or "panel" in g}}
+        if withheld:
+            (GOLD / f"{case['id']}.json").write_text(json.dumps(gold, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         case_ids.append(case["id"])
     manifest_path = OUT / "datasets" / f"{meta['id']}.json"
     stale = sorted(set(json.loads(manifest_path.read_text())["cases"]) - set(case_ids)) if manifest_path.exists() else []
@@ -161,21 +201,23 @@ def main(folder: Path, limit: int) -> None:
         "id": meta["id"], "name": meta["name"], "modality": meta["modality"], "task": meta["task"], "split": meta["split"],
         "status": meta["status"], "status_note": meta["status_note"],
         "annotation_versions": [{"source": source, "kind": "reference", "label": r["label"], "description": r["description"]}
-                                for source, r in refs.items()]
+                                for source, r in refs.items() if source in visible]
         + [{"source": WORKING, "kind": "prediction", "label": "ReFinED",
             "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"}],
-        "annotator_panel": meta.get("annotator_panel"),
+        "annotator_panel": meta.get("annotator_panel") if panel_visible else None,
+        "evaluation_withheld": withheld,
         "document_source": meta["document_source"],
         "license_note": meta["license_note"],
         "cases": sorted(case_ids),
     }
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({"mentions": len(items), "surfaces": len(groups), "eligible": len(eligible), "cases": len(case_ids),
-           "disputed_mentions": sum(map(disputed, items)), "split_mentions": sum(map(split, items))})
+           "withheld": withheld})
     if stale:
         print("cases no longer selected (left in place; remove them deliberately):", stale)
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    main(Path(args[0]).resolve(), int(args[args.index("--limit") + 1]) if "--limit" in args else LIMIT)
+    main(Path(args[0]).resolve(), int(args[args.index("--limit") + 1]) if "--limit" in args else LIMIT,
+         keep="--selection" in args and args[args.index("--selection") + 1] == "keep")
