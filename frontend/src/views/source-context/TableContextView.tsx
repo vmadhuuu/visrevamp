@@ -43,14 +43,15 @@ function MatchFingerprint({ focus, candidate, headers }: { focus: AnnotationCase
   const targetHeader = normalizedRecordValue(recordHeaders(focus)[focus.column_index]);
   return (
     <span className="inline-flex gap-px" aria-hidden="true">
-      {headers.map((header) => {
+      {headers.map((header, index) => {
         const key = normalizedRecordValue(header);
         const left = normalizedRecordValue(focusValues.get(key));
         const right = normalizedRecordValue(candidateValues.get(key));
         const target = key === targetHeader;
         const available = Boolean(left && right);
         const matched = available && left === right;
-        return <span key={key} className={cx("h-2 w-2 rounded-[2px] border", target ? "border-[#176ca6]/30 bg-[#dcecf8]" : !available ? "border-slate-200 bg-[repeating-linear-gradient(135deg,#f8fafc_0_2px,#dfe5eb_2px_3px)]" : matched ? "border-emerald-600/30 bg-emerald-200" : "border-slate-200 bg-white")} />;
+        // Real tables repeat headers ("Member · Party · Member · Party"): the position keeps keys unique.
+        return <span key={`${index}:${key}`} className={cx("h-2 w-2 rounded-[2px] border", target ? "border-[#176ca6]/30 bg-[#dcecf8]" : !available ? "border-slate-200 bg-[repeating-linear-gradient(135deg,#f8fafc_0_2px,#dfe5eb_2px_3px)]" : matched ? "border-emerald-600/30 bg-emerald-200" : "border-slate-200 bg-white")} />;
       })}
     </span>
   );
