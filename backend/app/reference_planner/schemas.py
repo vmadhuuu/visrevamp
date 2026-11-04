@@ -96,7 +96,35 @@ class AnnotatorPanel(Strict):
     disagreement: Literal["none", "entity", "boundary", "detection", "mixed"]
 
 
+class TableCell(Strict):
+    """Where a table occurrence sits in its real source table, as the native renderer needs it.
+
+    `headers` are the source's own headers (empty where the source does not verify one; never an
+    anonymised "colN"); `rows` is a window of the table's rows, the occurrence's own row at
+    `target_row_offset`. `provenance` says where the headers and caption come from."""
+
+    table_id: str
+    row_index: int = Field(ge=0)
+    column_index: int = Field(ge=0)
+    headers: list[str]
+    caption: str = ""
+    rows: list[list[str]] = Field(min_length=1)
+    target_row_offset: int = Field(ge=0)
+    provenance: dict = Field(default_factory=dict)
+
+    @model_validator(mode="after")
+    def _shape(self) -> TableCell:
+        if self.target_row_offset >= len(self.rows):
+            raise ValueError("target_row_offset is outside the row window")
+        if any(len(row) != len(self.headers) for row in self.rows) or self.column_index >= len(self.headers):
+            raise ValueError("every row must have one value per header, and the cell's column must exist")
+        return self
+
+
 class Occurrence(Strict):
+    """One existing entity link under review. Text occurrences carry `context.left/right`; table
+    occurrences carry their `cell` (sources.py reads either; the planner never looks)."""
+
     id: str
     document_id: str
     document_title: str = ""
@@ -107,6 +135,7 @@ class Occurrence(Strict):
     references: dict[str, Label] = Field(default_factory=dict)
     predictions: list[Prediction] = Field(default_factory=list)
     panel: AnnotatorPanel | None = Field(default=None, exclude_if=lambda value: value is None)
+    cell: TableCell | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class ReferenceUsage(Strict):
@@ -125,6 +154,8 @@ class Case(Strict):
     id: str
     title: str
     description: str = ""
+    # The source container of every occurrence (sources.py): "text" (documents) or "table" (cells).
+    medium: Literal["text", "table"] = Field(default="text", exclude_if=lambda value: value == "text")
     working_reference: str
     references: dict[str, str]
     occurrences: list[Occurrence]
@@ -136,6 +167,9 @@ class Case(Strict):
         missing = [o.id for o in self.occurrences if self._working(o) is None]
         if missing:
             raise ValueError(f"occurrences without a working ({self.working_reference}) label: {missing}")
+        wrong = [o.id for o in self.occurrences if (o.cell is not None) != (self.medium == "table")]
+        if wrong:
+            raise ValueError(f"a {self.medium} case's occurrences must {'' if self.medium == 'table' else 'not '}carry a table cell: {wrong}")
         return self
 
     def _working(self, occurrence: Occurrence) -> Label | None:

@@ -39,6 +39,7 @@ from dataclasses import dataclass, replace
 from app.annotations.grouping import normalize_surface
 
 from .schemas import Blocked, Case, Condition, Decision, Label, Occurrence, Outcome, Plan
+from .sources import condition_text, context_text
 
 # Bump when resolution semantics change, so fingerprints of earlier previews no longer match.
 PLANNER_VERSION = "2"
@@ -70,7 +71,8 @@ class _Prescription:
 
 
 def context_tokens(occurrence: Occurrence) -> frozenset[str]:
-    text = f"{occurrence.context.get('left', '')} {occurrence.context.get('right', '')}".lower()
+    """Content words of the occurrence's context, whatever its medium (sources.context_text)."""
+    text = context_text(occurrence).lower()
     return frozenset(t for t in re.findall(r"[a-z0-9]+", text) if len(t) > 2 and t not in STOPWORDS)
 
 
@@ -80,7 +82,7 @@ def jaccard(a: frozenset[str], b: frozenset[str]) -> float:
 
 def _holds(condition: Condition, occurrence: Occurrence) -> bool:
     value = {
-        "context": f"{occurrence.context.get('left', '')} {occurrence.surface} {occurrence.context.get('right', '')}",
+        "context": condition_text(occurrence),
         "document_title": occurrence.document_title,
         "surface": occurrence.surface,
         "ner": occurrence.features.get("ner", ""),
