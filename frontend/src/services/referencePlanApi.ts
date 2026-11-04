@@ -14,6 +14,7 @@ import type {
   ReferenceDecision,
   RepairPlan,
   RiskRegion,
+  VerificationResult,
 } from "../types";
 import { request } from "./api";
 
@@ -36,6 +37,9 @@ export const referencePlanApi = {
   /** Saved decisions plus drafts; never stores or applies anything. */
   preview: (caseId: string, body: PlanPreviewRequest) =>
     request<RepairPlan>(`${base}/cases/${id(caseId)}/preview`, json("POST", body)),
+  /** EXPERIMENTAL: questions whose answers change the draft's downstream outcomes most; read-only. */
+  verificationQuestions: (caseId: string, draft: DecisionDraft, anchorId: string) =>
+    request<VerificationResult>(`${base}/experimental/cases/${id(caseId)}/verification-questions`, json("POST", { draft, anchor_id: anchorId })),
   createDecision: (caseId: string, draft: DecisionDraft) =>
     request<ReferenceDecision>(`${base}/cases/${id(caseId)}/decisions`, json("POST", draft)),
   reviseDecision: (decisionId: string, body: { expected_version: number; decision: DecisionDraft; reason: string }) =>

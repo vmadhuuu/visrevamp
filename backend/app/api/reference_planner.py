@@ -16,6 +16,7 @@ from sqlalchemy.orm import Session
 from app.db.session import get_db
 from app.reference_planner.cases import case_ids, dataset_of, load_case, load_datasets
 from app.reference_planner.context_map import load_context_map
+from app.reference_planner.experimental.verification import verification_questions
 from app.reference_planner.ledger import (
     DecisionConflictError,
     DecisionNotFoundError,
@@ -39,6 +40,14 @@ class PreviewRequest(BaseModel):
     draft_decisions: list[DecisionDraft] = Field(default_factory=list, max_length=50)
     include_saved: bool = True
     """Ignore these saved decisions in the preview (to see the plan without them)."""
+    without_saved_ids: list[str] = Field(default_factory=list, max_length=500)
+
+
+class VerificationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    draft: DecisionDraft
+    """The occurrence View 3's draft was authored on: scope alternatives are anchored on it."""
+    anchor_id: str = Field(min_length=1, max_length=500)
     without_saved_ids: list[str] = Field(default_factory=list, max_length=500)
 
 
@@ -168,6 +177,18 @@ def preview_plan(case_id: str, request: PreviewRequest, db: Session = Depends(ge
     saved = [d for d in current_decisions(db, case_id) if d.id not in request.without_saved_ids] if request.include_saved else []
     drafts = [Decision(**draft.model_dump(), id=f"draft-{index + 1}") for index, draft in enumerate(request.draft_decisions)]
     return _errors(plan, case, saved + drafts)
+
+
+@router.post("/experimental/cases/{case_id}/verification-questions")
+def experimental_verification_questions(case_id: str, request: VerificationRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """EXPERIMENTAL (decision-sensitive verification): a few questions whose answers change the most
+    downstream outcomes of the draft, each answer planned counterfactually. Read-only: nothing is
+    stored or applied; an answer only becomes a decision through View 3's draft."""
+    case = _case(case_id)
+    if request.anchor_id not in {o.id for o in case.occurrences}:
+        raise HTTPException(422, f"Unknown occurrence {request.anchor_id!r}")
+    saved = [d for d in current_decisions(db, case_id) if d.id not in request.without_saved_ids]
+    return _errors(verification_questions, case, saved, request.draft, request.anchor_id)
 
 
 @router.post("/cases/{case_id}/decisions", response_model=Decision, status_code=201)

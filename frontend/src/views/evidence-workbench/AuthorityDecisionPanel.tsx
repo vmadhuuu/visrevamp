@@ -601,6 +601,21 @@ function DecisionForm({
     setDraft(liveDraft.current && latest.current ? latest.current : null);
   }, [candidateKey, setDraft]);
   useEffect(() => () => setDraft(null), [setDraft]);
+  // EXPERIMENTAL: an answer chosen in View 4 edits this form, never the draft directly; the edit is
+  // re-previewed like any other (and a scope needing a justification waits for the reviewer's).
+  const amend = governance.amendRequest;
+  const applied = useRef(amend?.nonce ?? 0);
+  useEffect(() => {
+    if (!amend || amend.nonce === applied.current || amend.anchor !== occurrence.id) return;
+    applied.current = amend.nonce;
+    const change = amend.amendment;
+    if (change.kind === "exceptions")
+      setForm((now) => ({ ...now, exceptions: [...new Set([...now.exceptions, ...change.add])] }));
+    else {
+      if (change.grouping_key) governance.setGroupingKey(change.grouping_key);
+      setForm((now) => ({ ...now, scope: change.scope }));
+    }
+  }, [amend, occurrence.id, governance]);
   // Typed text counts as unsaved work, previewed or not, so leaving asks first.
   const dirty = Boolean(
     form.rationale.trim() ||
@@ -1795,6 +1810,10 @@ export function AuthorityDecisionPanel() {
     if (!hasDraft) setAuthoredOn(null);
     else setAuthoredOn((current) => current ?? selectedNow);
   }, [hasDraft, selectedNow]);
+  // Other views (View 4's experimental verification) anchor their questions on the draft's mention.
+  const setDraftAnchor = governance?.setDraftAnchor;
+  const anchor = hasDraft ? (authoredOn ?? selectedNow) : null;
+  useEffect(() => { setDraftAnchor?.(anchor); }, [anchor, setDraftAnchor]);
   if (!governance) return null;
   const {
     caseData,

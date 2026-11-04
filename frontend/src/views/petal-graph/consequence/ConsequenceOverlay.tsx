@@ -11,6 +11,8 @@ import { cx } from "../../../styles/boundaryUi";
 import type { AnnotationCase, DecisionDraft, PlanOccurrence, RepairPlan } from "../../../types";
 import { ConsequenceField, type Applicability, type Hub } from "./ConsequenceField";
 import { ConsequenceInspector, ReviewExamples, type Focus } from "./ConsequenceInspector";
+import { useVerificationQuestions } from "./useVerificationQuestions";
+import { VerificationQuestions } from "./VerificationQuestions";
 import { contextGroups, type Point } from "./contextGroups";
 import { contextSeed, overlayItems } from "./consequenceLayout";
 import { appliesIn, compareOutcomes, explainOutcome, overlayOutcomes, targetLegend, type OverlayOutcome } from "./consequenceModel";
@@ -64,6 +66,8 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
   const datasetId = summaries.data?.find((item) => item.id === caseId)?.dataset_id;
   // The label-blind MiniLM context map View 1 also draws (cached; absent maps fall back to wording).
   const contextMap = useQuery({ queryKey: ["reference-plan", "context-map", datasetId], queryFn: () => referencePlanApi.contextMap(datasetId!), staleTime: Infinity, enabled: Boolean(datasetId), retry: false });
+  // EXPERIMENTAL: decision-sensitive verification questions about the previewed draft.
+  const verification = useVerificationQuestions();
   const caseData = governance?.caseData;
   const caseIdOf = useMemo(() => {
     const map = new Map(cases.flatMap((item) => (typeof item.dataset_metadata?.occurrence_id === "string" ? [[item.dataset_metadata.occurrence_id, item.annotation_id] as const] : [])));
@@ -106,7 +110,7 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
   const nearest = useMemo(() => (caseData ? nearestContexts(caseData, items, position) : new Map<string, string>()), [caseData, items, position]);
   const sources = useMemo(() => (caseData ? sourceKeys(caseData, items) : new Map()), [caseData, items]);
   const [focus, setFocus] = useState<Focus | null>(null);
-  const [tab, setTab] = useState<"inspect" | "diffs" | "review">("inspect");
+  const [tab, setTab] = useState<"inspect" | "diffs" | "verify" | "review">("inspect");
   // A new comparison opens on its differences; leaving it returns to the inspector.
   useEffect(() => { setTab(comparing ? "diffs" : "inspect"); }, [comparing]);
   const highlightIds = governance?.highlight?.ids;
@@ -207,6 +211,7 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
   const statusLabel = (status: string) => `${status} (View 4)`;
   const textOf = (key: string | null) => short(key);
   const examples = structure ? [] : contrastingExamples({ outcomes: shown, groupOf: new Map(items.map((item) => [item.caseId, item.group])), sources, nearest, differing: new Set(diffs.map((diff) => diff.caseId)), surfaceOf });
+  const questions = governance.previewing && governance.draft ? (verification.data?.questions ?? []) : [];
   const inspection = {
     caseData, occurrenceOf: (id: string) => occurrenceById.get(occurrenceOfCase.get(id) ?? ""), caseIdOf, surfaceOf, petalOf: (id: string) => petalOf.get(id) ?? "",
     targets, names, shown, outcomesA, outcomesB, comparing, structure, shownPlan, decisionText, working,
@@ -277,7 +282,7 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
       {/* Fixed-height inspector: tabs never resize the field. Inactive tabs stay mounted (hidden). */}
       <div data-testid="overlay-inspector" className="grid h-[150px] min-w-0 grid-rows-[1.6rem_minmax(0,1fr)] border-t border-slate-200 text-[10.5px]">
         <div role="tablist" aria-label="View 4 details" className="flex min-w-0 items-end gap-3 border-b border-slate-100 px-2.5">
-          {([["inspect", focus?.kind === "petal" ? `Inspect ${focus.title.length > 18 ? `${focus.title.slice(0, 17)}…` : focus.title}` : "Inspect"], ...(comparing ? [["diffs", `A/B differences (${diffs.length})`]] : []), ...(examples.length ? [["review", `Worth a look (${examples.length}) · exp.`]] : [])] as Array<[typeof tab, string]>).map(([id, label]) => (
+          {([["inspect", focus?.kind === "petal" ? `Inspect ${focus.title.length > 18 ? `${focus.title.slice(0, 17)}…` : focus.title}` : "Inspect"], ...(comparing ? [["diffs", `A/B differences (${diffs.length})`]] : []), ...(questions.length ? [["verify", `Verify (${questions.length}) · exp.`]] : []), ...(examples.length ? [["review", `Worth a look (${examples.length}) · exp.`]] : [])] as Array<[typeof tab, string]>).map(([id, label]) => (
             <button key={id} type="button" role="tab" data-testid={`overlay-tab-${id}`} aria-selected={tab === id} onClick={() => setTab(id)}
               className={cx("-mb-px shrink-0 border-b-2 pb-1 text-[10.5px] font-semibold", tab === id ? "border-[#1f5fb0] text-slate-900" : "border-transparent text-slate-500 hover:text-slate-800")}>{label}</button>
           ))}
@@ -300,6 +305,14 @@ export function ConsequenceOverlay({ cases, selectedCaseId, onCaseSelect, onGrou
                 <span className="truncate text-slate-500">because {row.because}</span>
               </button>;
             })}
+          </div>
+        )}
+        {questions.length > 0 && governance.draftAnchor && (
+          <div role="tabpanel" hidden={tab !== "verify"} data-testid="overlay-verify" className="min-h-0 overflow-auto px-2.5 py-1">
+            <VerificationQuestions questions={questions} anchor={governance.draftAnchor}
+              surfaceOf={(id) => surfaceOf(caseIdOf(id) ?? id)} petalOf={(id) => petalOf.get(caseIdOf(id) ?? "") ?? ""}
+              onSelect={(id) => { const caseId = caseIdOf(id); if (caseId) selectMention(caseId); }}
+              onHighlight={(label, ids) => governance.setHighlight({ label, ids })} />
           </div>
         )}
         {examples.length > 0 && (

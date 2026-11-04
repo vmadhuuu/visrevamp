@@ -26,9 +26,23 @@ export type Governance = ReferenceGovernance & {
    */
   focusRequest: FocusRequest | null;
   requestFocus: (target: FocusRequest["target"], occurrenceId: string) => void;
+  /** The occurrence View 3's draft was authored on (set by View 3 while a draft exists). */
+  draftAnchor: string | null;
+  setDraftAnchor: (occurrenceId: string | null) => void;
+  /**
+   * EXPERIMENTAL (decision-sensitive verification): an answer chosen in View 4, as an edit of View
+   * 3's draft that View 3's own form expresses (exceptions or a scope choice). Only View 3 applies
+   * it, to its form, which is then re-previewed like any edit; nothing is saved.
+   */
+  amendRequest: AmendRequest | null;
+  requestAmend: (amendment: DraftAmendment, anchor: string) => void;
 };
 
 export type FocusRequest = { target: "evidence" | "decision"; occurrenceId: string; nonce: number };
+export type DraftAmendment =
+  | { kind: "exceptions"; add: string[] }
+  | { kind: "scope"; scope: "annotation" | "document" | "group" | "corpus"; grouping_key?: string; needs_justification?: boolean };
+export type AmendRequest = { amendment: DraftAmendment; anchor: string; nonce: number };
 
 export const GovernanceContext = createContext<Governance | null>(null);
 

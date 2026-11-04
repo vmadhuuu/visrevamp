@@ -252,3 +252,27 @@ export type PlanPreviewRequest = {
   include_saved?: boolean;
   without_saved_ids?: string[];
 };
+
+/** EXPERIMENTAL decision-sensitive verification (POST /experimental/cases/{id}/verification-questions). */
+export type VerificationAnswer = {
+  id: string;
+  label: string;
+  /** How View 3's form would change; null keeps the draft as it is. */
+  amendment: import("../governance/context").DraftAmendment | null;
+  /** Occurrences whose outcome differs from the proposed plan under this answer. */
+  changes: string[];
+  counts: Record<OutcomeStatus, number> | null;
+};
+export type VerificationQuestion = {
+  id: string;
+  kind: "scope" | "exception" | "conflict";
+  prompt: string;
+  reasons: string[];
+  /** A mention the answer changes, then a changed mention it leaves alone (contrast). */
+  examples: string[];
+  divergence: number;
+  score: number;
+  affected: string[];
+  answers: VerificationAnswer[];
+};
+export type VerificationResult = { experimental: true; anchor_id: string; base_counts: Record<OutcomeStatus, number>; questions: VerificationQuestion[]; considered: number };

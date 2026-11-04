@@ -3242,3 +3242,29 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
        outside the planner still show only the boundary.
      - The table adapter hands the table renderer its header verification in the renderer's own
        terms; `refresh-planner-regions --force` rewrites stored regions after such a layout change.
+
+247. **EXPERIMENTAL: decision-sensitive human verification (isolated until validated).**
+     - Backend `reference_planner/experimental/verification.py`, endpoint
+       `POST /api/reference-plans/experimental/cases/{id}/verification-questions` (read-only).
+       Given the proposed plan (saved decisions + View 3's draft, anchored on the mention it was
+       authored on) it builds candidate questions whose answers are edits View 3's form can
+       express: scope ("should it apply to this table / column value / every mention?"),
+       exception ("does the change hold for the N in this group?") and conflict ("should the
+       saved decision govern where they meet?"). Every answer is planned counterfactually.
+     - Ranking (deterministic, explainable, observable evidence only): balance x (coherence +
+       contrast + dispute). Balance = min(|affected|, max(|rest|, 1)) prefers splitting a
+       decision's effect over undoing it; coherence = the affected mentions share a current link;
+       contrast = that link differs from the other changed mentions' (a heterogeneous population);
+       dispute = a reviewer-visible source labels them differently. Questions splitting the same
+       mentions are merged. At most 3.
+     - Loop: View 4's "Verify · exp." tab shows the questions while a draft is previewed; an answer
+       is sent to View 3 (`requestAmend`), which edits its own form (exceptions or scope choice);
+       the edited draft is re-previewed and View 4 shows the changed consequences. Nothing is
+       saved or applied, and a corpus scope still waits for the reviewer's justification.
+     - Example (MAmmoTab "Los Angeles", draft "every Los Angeles → the city", anchored on an NL
+       West cell): 17 changed; the top question is "Does the change hold for the 12 in column
+       header 'NL West'?" (12 of 12 currently link the Dodgers); answering "No" makes them
+       exceptions and the preview drops to 5 changed, 12 blocked by exception.
+     - Not validated: whether these questions reduce the number of human actions per net repair
+       is the open research question; the earlier disagreement-ranked "Worth a look" list stays,
+       separate, beside it.
