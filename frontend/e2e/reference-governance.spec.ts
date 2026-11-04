@@ -17,7 +17,8 @@ function trackWrites(page: Page) {
   page.on("request", (item) => {
     const path = new URL(item.url()).pathname;
     if (item.method() === "GET") return;
-    if (/\/preview$/.test(path) || path.endsWith("/region") || path.includes("evidence-questions") || path.includes("interaction-events")
+    // Read-only POSTs: plan previews and the experimental verification questions (planned counterfactually, never stored).
+    if (/\/preview$/.test(path) || path.endsWith("/verification-questions") || path.endsWith("/region") || path.includes("evidence-questions") || path.includes("interaction-events")
       || path.endsWith("/boundary-proposals") || path.endsWith("/consequence-projections")) return;
     writes.push(`${item.method()} ${path}`);
   });
