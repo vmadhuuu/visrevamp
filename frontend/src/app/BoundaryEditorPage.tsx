@@ -42,25 +42,16 @@ import {
 } from "../state/boundaryState";
 import { hoverStore } from "../state/hoverStore";
 import { recordBoundaryInteraction } from "../services/interactionLogger";
-import { BoundaryHistoryDrawer } from "../components/BoundaryHistoryDrawer";
-import type { CorrectionSelectionSource } from "../views/evidence-workbench/EntityCandidatesView";
-import { OpportunityOverview } from "../views/opportunity-overview/OpportunityOverview";
+import { BoundaryHistoryDrawer } from "../components/common";
+import type { CorrectionSelectionSource } from "../views/evidence-workbench/evidenceModel";
+import { OpportunityOverview, DatasetStrip } from "../views/opportunity-overview/OpportunityOverview";
 import { SourceContextExplorer } from "../views/source-context/SourceContextExplorer";
-import { relatedTableCases as relatedTableCasesFor } from "../views/source-context/relatedRecords";
+import { relatedTableCases as relatedTableCasesFor } from "../views/source-context/sourceContext";
 import { EvidenceWorkbench } from "../views/evidence-workbench/EvidenceWorkbench";
-import { PetalGraphView } from "../views/petal-graph/PetalGraphView";
-import type { ProposalDelta } from "../views/petal-graph/ProposalDeltaBar";
-import { useBoundaryTeaching } from "../views/petal-graph/hooks/useBoundaryTeaching";
-import {
-  clueCondition,
-  evaluateBoundaryClue,
-  isClueCondition,
-} from "../views/petal-graph/logic/boundaryClue";
-import { ConsequencePreviewPanel } from "../views/consequence-preview/ConsequencePreviewPanel";
-import { ConsequenceDock } from "../views/consequence-preview/ConsequenceDock";
-import { DatasetStrip } from "../views/opportunity-overview/DatasetStrip";
-import type { ImpactOutcome } from "../views/consequence-preview/impactSegments";
-import { useConsequencePreview } from "../views/consequence-preview/useConsequencePreview";
+import { PetalGraphView, type ProposalDelta } from "../views/petal-graph/PetalGraphView";
+import { useBoundaryTeaching, clueCondition, evaluateBoundaryClue, isClueCondition } from "../views/petal-graph/petalGraph";
+import { ConsequencePreviewPanel, ConsequenceDock } from "../views/consequence-preview/ConsequencePreview";
+import { type ImpactOutcome, useConsequencePreview } from "../views/consequence-preview/previewModel";
 import { AppBar } from "./AppBar";
 import {
   correctionLabel,

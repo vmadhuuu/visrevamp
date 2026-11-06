@@ -39,7 +39,7 @@ def test_table_cells_keep_their_real_tables(case_id):
         header = cell.headers[cell.column_index]
         assert header and not GENERIC.fullmatch(header)  # a verified, real header: never "colN"
         assert not any(GENERIC.fullmatch(h) for h in cell.headers)
-        assert cell.provenance["headers"].startswith("original MAmmoTab")
+        assert cell.provenance["header_check"] == "verified source headers"  # the source's own header, checked
         assert o.features["column_header"] == header and o.document_id == cell.table_id
         assert o.predictions[0].source == case.working_reference and not o.references
 
@@ -52,7 +52,7 @@ def test_table_cases_open_as_their_real_tables(case_id):
         assert item.table_context["source_header_provenance"]["verified"] is True  # the renderer's "verified" mark
         assert item.row_context["values"][item.column_index] == o.surface
         assert item.dataset_metadata["medium"] == "table"
-        assert item.dataset_metadata["working_annotation_source"] == "prediction:grasp"
+        assert item.dataset_metadata["working_annotation_source"] == f"prediction:{case.working_reference}"
 
 
 def heterogeneous_case():
@@ -138,3 +138,26 @@ def test_table_preview_is_read_only_and_never_returns_gold(client):
     assert region.status_code == 200
     body = region.json()
     assert body["cases"][0]["table_context"]["headers"] == case.occurrences[0].cell.headers
+
+
+def test_biodivtab_opens_through_views_1_to_4_with_its_gold_withheld(client):
+    """BioDivTab: listed, loaded from its benchmark tables, under a baseline annotation run, open in
+    the shared table context, and planned; its CEA gold is never in the case or in any response."""
+    from pathlib import Path
+
+    from app.reference_planner.cases import FIXTURES
+
+    dataset = next(d for d in TABLES if d["id"] == "biodivtab-r3")
+    assert dataset["evaluation_withheld"] == ["BioDivTab CEA ground truth"]
+    case = load_case("biodivtab-actinobacteria")
+    assert {o.features["table_source"] for o in case.occurrences} == {"original", "augmented"}  # authentic table included, labelled
+    text = Path(FIXTURES / "biodivtab-actinobacteria.json").read_text()
+    assert "biodivtab-cea" not in text and "accepted_uris" not in text
+    assert set(load_gold(case.id)["labels"]) == {o.id for o in case.occurrences}  # the gold exists, elsewhere
+    responses = [client.get("/api/reference-plans/datasets"),
+                 client.get(f"/api/reference-plans/cases/{case.id}"),
+                 client.post(f"/api/reference-plans/cases/{case.id}/region"),
+                 client.post(f"/api/reference-plans/cases/{case.id}/preview", json={"draft_decisions": []})]
+    for response in responses:
+        assert response.status_code == 200, response.text
+        assert "biodivtab-cea" not in response.text and "accepted_uris" not in response.text

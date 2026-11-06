@@ -19,6 +19,13 @@ Vocabulary
   standing constraint: a label may not be assigned in this scope, e.g. an incompatible context).
 - Plan: the deterministic consequence of the active decisions for every occurrence; computing it
   never commits anything.
+- Convention: a human-written annotation convention (guideline) for a case: what the reviewer
+  intends, where it applies, at which granularity, on whose authority, with which exceptions. It is
+  recorded text with its own versioned ledger (conventions.py); the planner never reads it and
+  nothing compiles it. A decision may cite an AUTHORIZED convention it implements
+  (`convention_id`); a convention is "referenced" when an active saved decision cites it. Citation is
+  not compilation: an interpretation (interpretation.py) states structurally what the convention
+  means, and a compilation (compilation.py) resolves and independently verifies it.
 
 Optional fields added after the first fixtures are left out of serialisation when empty, so the
 digests of cases bridged earlier (region_bridge.case_digest) do not change.
@@ -249,6 +256,9 @@ class DecisionDraft(Strict):
     rationale: str = Field(min_length=1, max_length=TEXT)
     # Self-asserted: there is no authentication yet (as in the rest of the app).
     actor: str = Field(default="reviewer", min_length=1, max_length=NAME)
+    # The authorized convention this decision implements, if any. Provenance only: the planner never
+    # reads it (left out when empty, so earlier decisions and plan fingerprints are unchanged).
+    convention_id: str | None = Field(default=None, max_length=NAME, exclude_if=lambda value: value is None)
 
     @model_validator(mode="after")
     def _shape(self) -> DecisionDraft:
@@ -311,3 +321,30 @@ class Plan(Strict):
     warnings: list[str] = Field(default_factory=list)
     fingerprint: str
     committed: Literal[False] = False
+
+
+ConventionStatus = Literal["draft", "authorized", "retracted"]
+
+
+class ConventionDraft(Strict):
+    """A human-written annotation convention as the reviewer submits it. Free text throughout: nothing
+    parses, checks or compiles it into a decision."""
+
+    statement: str = Field(min_length=1, max_length=TEXT)
+    applies_when: str = Field(default="", max_length=TEXT)
+    granularity: str = Field(default="", max_length=TEXT)
+    authority: str = Field(default="", max_length=TEXT)
+    exceptions: str = Field(default="", max_length=TEXT)
+    actor: str = Field(default="reviewer", min_length=1, max_length=NAME)
+
+
+class Convention(ConventionDraft):
+    id: str = Field(max_length=NAME)
+    case_id: str
+    version: int = 1
+    status: ConventionStatus = "draft"
+    created_at: datetime | None = None
+    # Derived, not stored: active saved decisions citing this convention. "referenced" means it is
+    # authorized and at least one of them exists; it does not mean compiled or verified execution.
+    implemented_by: list[str] = Field(default_factory=list)
+    state: Literal["draft", "authorized", "referenced", "retracted"] = "draft"

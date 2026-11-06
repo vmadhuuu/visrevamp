@@ -22,6 +22,23 @@ def test_every_case_belongs_to_exactly_one_dataset_and_every_listed_case_exists(
 
 
 @pytest.mark.parametrize("dataset", GENERATED, ids=lambda d: d["id"])
+def test_ai_candidates_are_named_by_their_own_entity_not_the_top_link(dataset):
+    """ReFinED's top-k repeats the top entity's title for every candidate; the fixtures name each
+    candidate by its own QID. A candidate that genuinely shares the top's name (a homonym) carries
+    its Wikidata description, so the two can be told apart."""
+    for case_id in dataset["cases"]:
+        for occurrence in load_case(case_id).occurrences:
+            for prediction in occurrence.predictions:
+                top = prediction.label
+                others = [c["label"] for c in prediction.candidates if c["label"]["id"] != top.id]
+                if len(others) >= 2:
+                    assert any(label["title"] != top.title for label in others), (case_id, occurrence.id)
+                for label in others:
+                    if label["title"] == top.title:
+                        assert label.get("description"), (case_id, occurrence.id, label)
+
+
+@pytest.mark.parametrize("dataset", GENERATED, ids=lambda d: d["id"])
 def test_ai_links_are_reviewed_against_only_the_evidence_the_dataset_has(dataset):
     references = [v["source"] for v in dataset["annotation_versions"] if v["kind"] == "reference"]
     for case_id in dataset["cases"]:

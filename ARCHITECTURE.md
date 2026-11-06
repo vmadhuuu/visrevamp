@@ -45,20 +45,16 @@ app/                     page shell: owns workspace state and wires the views to
   AppBar.tsx               dataset selector, current task, undo / revert / history
   correction.ts            pure: seed correction → working boundary
   proposalState.ts         pure: does a backend proposal match the working boundary; proposal delta
-views/
-  opportunity-overview/    View 1 · Repair Opportunity Overview
-  source-context/          View 2 · Source Context Explorer
-  evidence-workbench/      View 3 · Evidence & Decision Workbench
-    candidate-atlas/         candidate evidence atlas, split by sub-chart
-    logic/                   pure evidence computations (partitions, signals, lens baseline)
-  petal-graph/             View 4 · Petal / Graph Visualization
-    evidence-field/          the radial petal field: component + layout, regions, labels, legend
-    layout/                  pure field geometry and gates (evidenceField.ts), flow geometry
-    logic/                   boundary clue, pattern evidence
-    hooks/                   useBoundaryTeaching (Teach Next / preview requests)
-  consequence-preview/     Consequence Preview Panel (impact bar, before→after drawer, query hook)
+views/                   each view: one UI file (.tsx), one logic file (.ts), one test file
+  opportunity-overview/    View 1 · OpportunityOverview.tsx (+ .test.tsx)
+  source-context/          View 2 · SourceContextExplorer.tsx, sourceContext.ts (+ .test.tsx)
+  evidence-workbench/      View 3 · EvidenceWorkbench.tsx, evidenceModel.ts, evidenceWorkbench.css (+ .test.tsx)
+  petal-graph/             View 4 · PetalGraphView.tsx (shell), BoundaryField.tsx (field + panel),
+                           petalGraph.ts (layout, gates, clue, teaching hook) (+ two .test.tsx)
+    consequence/             Consequences mode · ConsequenceOverlay.tsx, consequenceModel.ts (+ .test.tsx)
+  consequence-preview/     Consequence Preview · ConsequencePreview.tsx, previewModel.ts (+ .test.tsx)
 governance/              reference governance for planner regions: query/draft hook, context, form rules
-components/              shared presentational components (history drawer, view header)
+components/common.tsx    shared presentational components (disclosure, step tag, convention card, view header, history drawer)
 hooks/                   shared hooks (useMotion, useSvgSize)
 services/                API client (api.ts) and interaction logging
 state/                   working-boundary model (boundaryState.ts), cross-view hover store
@@ -66,19 +62,42 @@ lib/                     shared pure helpers (recordComparison)
 styles/                  theme, Tailwind class tokens (boundaryUi), semantic colours
 types/                   API/domain types by domain; index.ts re-exports all
 features/repair-boundary/boundarySpectrum.ts   frozen-protocol pin: do not move or edit
-legacy/                  earlier views not mounted by the app (kept with their tests)
 test/                    test setup and fixtures
 ```
 
 Dependency direction: `app → views → (components, hooks, services, state, lib, styles, types)`.
 Views never import each other; anything two views need lives in a shared folder or is passed down
-by `app/`. Application code never imports `legacy/` (one test,
-`views/petal-graph/BoundaryInspectionView.test.tsx`, still renders the legacy `DecisionThreads`).
+by `app/`. Each merged file marks where each former file starts with a `// ── Name.tsx ──` divider,
+and each merged test file keeps the former files as separate `describe` blocks.
+
+`PetalGraphView.tsx` and `BoundaryField.tsx` stay separate so `PetalGraphView.test.tsx` can stub
+the boundary field and panel with one `vi.mock("./BoundaryField")`. Logic files have names that
+differ from their UI file by more than case (`evidenceModel.ts`, not `evidenceWorkbench.ts`):
+macOS resolves `./EvidenceWorkbench` case-insensitively and would pick the `.ts` file.
+
+### Consolidation of 2026-11-06
+
+Each view folder was collapsed to a UI file, a logic file and a test file. Unmounted code was
+deleted: `legacy/` (with its tests), `EntityCandidatesView` + `candidate-atlas/` +
+`candidateEvidence`/`candidateSignals`, and `source-context/{InterpretationAlignment,MentionStrip}`.
+`CorrectionSelectionSource` moved to `evidenceModel.ts`.
+
+| Former files | Now |
+|---|---|
+| `opportunity-overview/*` (incl. `useMapZoom`, `ZoomControls`) | `OpportunityOverview.tsx` |
+| `source-context/*.tsx`, `marks.tsx`; `relatedRecords.ts`, `segment.ts` | `SourceContextExplorer.tsx`; `sourceContext.ts` |
+| `evidence-workbench/*.tsx` (incl. `AuthorityDecisionPanel`, `ExampleBuilder`, `AiEvidenceDetective`); `logic/*`; `*.css` | `EvidenceWorkbench.tsx`; `evidenceModel.ts`; `evidenceWorkbench.css` |
+| `petal-graph/{PetalGraphView,BoundaryClueBar,ProposalDeltaBar}.tsx` | `PetalGraphView.tsx` |
+| `petal-graph/{BoundaryInspectionView,RepairBoundaryView,OccurrenceHex}.tsx`, `evidence-field/{EvidenceField,LeanLegend}.tsx` | `BoundaryField.tsx` |
+| `petal-graph/{view4Mode,logic/*,hooks/*,layout/*}`, `evidence-field/*.ts` | `petalGraph.ts` |
+| `petal-graph/consequence/*.tsx`; `*.ts` | `consequence/ConsequenceOverlay.tsx`; `consequence/consequenceModel.ts` |
+| `consequence-preview/*.tsx`; `impactSegments.ts`, `useConsequencePreview.ts` | `ConsequencePreview.tsx`; `previewModel.ts` |
+| `components/*.tsx` | `components/common.tsx` |
 
 ### Old → new paths (refactor of 2026-10-29)
 
-Design notes under `docs/` predate the refactor and cite the old paths. File names are unchanged
-unless listed.
+Design notes under `docs/` predate the refactor and cite the old paths; the 2026-11-06
+consolidation above then merged these files per view.
 
 | Old | New |
 |---|---|
@@ -106,8 +125,8 @@ unless listed.
 
 - All HTTP goes through `src/services/api.ts` (`fetch` to `/api/*`; Vite proxies to the backend).
 - Server state is cached with TanStack Query; query keys live next to the code that issues them
-  (`app/BoundaryEditorPage.tsx`, `views/consequence-preview/useConsequencePreview.ts`,
-  `views/petal-graph/hooks/useBoundaryTeaching.ts`, `views/evidence-workbench/logic/evidenceQuestions.ts`).
+  (`app/BoundaryEditorPage.tsx`, `views/consequence-preview/previewModel.ts`,
+  `views/petal-graph/petalGraph.ts`, `views/evidence-workbench/evidenceModel.ts`).
 - Interaction events are posted fire-and-forget by `services/interactionLogger.ts`.
 
 | Frontend call | Endpoint | Backend module |

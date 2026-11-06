@@ -5,7 +5,7 @@
 import type { BoundaryProposal } from "../types";
 import type { WorkingBoundary } from "../state/boundaryState";
 import { isFrozenLiveInference } from "../features/repair-boundary/boundarySpectrum";
-import type { ProposalDelta } from "../views/petal-graph/ProposalDeltaBar";
+import type { ProposalDelta } from "../views/petal-graph/PetalGraphView";
 import { sameIds } from "./correction";
 
 /** A proposal is shown only while it was generated from exactly the current teaching inputs. */

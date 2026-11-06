@@ -20,12 +20,12 @@ import {
   type StressCase,
 } from "../test/referencePlanFixtures";
 import type { DecisionDraft, PlanCase, PlanOccurrence } from "../types";
-import { PlanConsequencePanel } from "../views/consequence-preview/PlanConsequencePanel";
-import { AuthorityDecisionPanel } from "../views/evidence-workbench/AuthorityDecisionPanel";
-import { GovernanceOverview } from "../views/opportunity-overview/GovernanceOverview";
+import { PlanConsequencePanel } from "../views/consequence-preview/ConsequencePreview";
+import { AuthorityDecisionPanel } from "../views/evidence-workbench/EvidenceWorkbench";
+import { GovernanceOverview } from "../views/opportunity-overview/OpportunityOverview";
 import { ConsequenceOverlay } from "../views/petal-graph/consequence/ConsequenceOverlay";
-import { overlayItems } from "../views/petal-graph/consequence/consequenceLayout";
-import { ReferenceEvidenceStrip } from "../views/source-context/ReferenceEvidenceStrip";
+import { overlayItems } from "../views/petal-graph/consequence/consequenceModel";
+import { ReferenceEvidenceStrip } from "../views/source-context/SourceContextExplorer";
 import { useGovernance } from "./context";
 import {
   actionKinds,

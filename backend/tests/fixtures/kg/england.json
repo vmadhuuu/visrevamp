@@ -1,0 +1,139 @@
+{
+ "convention": "england.json",
+ "facts": {
+  "Q1321565": {
+   "claims": {
+    "P1532": [
+     "Q21"
+    ],
+    "P31": [
+     "Q86255944"
+    ],
+    "P641": [
+     "Q5375"
+    ]
+   },
+   "description": "national cricket team",
+   "label": "England cricket team"
+  },
+  "Q135408445": {
+   "claims": {},
+   "description": "men's association football team that represents a country in international competitions",
+   "label": "men's national association football team"
+  },
+  "Q21": {
+   "claims": {
+    "P31": [
+     "Q3336843",
+     "Q518261",
+     "Q6266",
+     "Q6256"
+    ]
+   },
+   "description": "country in north-west Europe, part of the United Kingdom",
+   "label": "England"
+  },
+  "Q2736": {
+   "claims": {
+    "P31": [
+     "Q31629",
+     "Q216048",
+     "Q212434",
+     "Q4356073",
+     "Q47728"
+    ]
+   },
+   "description": "sport that is practiced between two teams of eleven players",
+   "label": "association football"
+  },
+  "Q30680614": {
+   "claims": {
+    "P1532": [
+     "Q21"
+    ],
+    "P31": [
+     "Q86255944"
+    ],
+    "P641": [
+     "Q5375"
+    ]
+   },
+   "description": "",
+   "label": "England national blind cricket team"
+  },
+  "Q378628": {
+   "claims": {
+    "P1532": [
+     "Q21"
+    ],
+    "P31": [
+     "Q58840819"
+    ],
+    "P641": [
+     "Q5849"
+    ]
+   },
+   "description": "Men’s rugby union team representing England",
+   "label": "England men’s national rugby union team"
+  },
+  "Q47762": {
+   "claims": {
+    "P1532": [
+     "Q21"
+    ],
+    "P31": [
+     "Q135408445"
+    ],
+    "P641": [
+     "Q2736"
+    ]
+   },
+   "description": "men's national association football team representing England",
+   "label": "England men's national association football team"
+  },
+  "Q5375": {
+   "claims": {
+    "P31": [
+     "Q31629"
+    ]
+   },
+   "description": "team sport played with a bat and ball",
+   "label": "cricket"
+  },
+  "Q5849": {
+   "claims": {
+    "P31": [
+     "Q216048",
+     "Q31629"
+    ]
+   },
+   "description": "team sport, code of rugby football",
+   "label": "rugby union"
+  },
+  "Q58840819": {
+   "claims": {},
+   "description": "rugby union team that represents a country in international competitions",
+   "label": "national rugby union team"
+  },
+  "Q86255944": {
+   "claims": {},
+   "description": "cricket team that represents a country in international competitions",
+   "label": "national cricket team"
+  }
+ },
+ "recorded_by": "backend/scripts/record_compilation_kg.py",
+ "retrieved_at": "2026-11-04",
+ "selects": {
+  "{\"constraints\": [[[\"P1532\"], \"entity\", \"Q21\"], [[\"P641\"], \"entity\", \"Q2736\"]], \"instance_of\": [\"Q135408445\", \"Q58840819\", \"Q86255944\"]}": [
+   "Q47762"
+  ],
+  "{\"constraints\": [[[\"P1532\"], \"entity\", \"Q21\"], [[\"P641\"], \"entity\", \"Q5375\"]], \"instance_of\": [\"Q135408445\", \"Q58840819\", \"Q86255944\"]}": [
+   "Q1321565",
+   "Q30680614"
+  ],
+  "{\"constraints\": [[[\"P1532\"], \"entity\", \"Q21\"], [[\"P641\"], \"entity\", \"Q5849\"]], \"instance_of\": [\"Q135408445\", \"Q58840819\", \"Q86255944\"]}": [
+   "Q378628"
+  ]
+ },
+ "source": "Wikidata (live)"
+}

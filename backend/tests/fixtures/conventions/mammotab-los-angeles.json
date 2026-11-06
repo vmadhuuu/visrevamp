@@ -1,0 +1,100 @@
+{
+  "_note": "A REVIEWER-AUTHORED convention and interpretation used by tests (not agent output). The KG answers are recorded in kg/mammotab-los-angeles.json by scripts/record_compilation_kg.py.",
+  "case_id": "mammotab-los-angeles",
+  "convention": {
+    "statement": "In yearly baseball division results, link each club to its season-specific entity.",
+    "applies_when": "a table of division winners with a year column",
+    "granularity": "the club's season for that year, not the club in general",
+    "authority": "project annotation guideline, season entities",
+    "exceptions": "General club references and geographic mentions are outside this convention."
+  },
+  "interpretation": {
+    "summary": "Where a table lists baseball division results by year, a Los Angeles cell under a division column is the season of the club that plays in that division, for the row's year.",
+    "applies_when": [
+      {
+        "field": "row",
+        "key": "Year",
+        "op": "is_year",
+        "values": [],
+        "clause": "yearly"
+      },
+      {
+        "field": "feature",
+        "key": "column_header",
+        "op": "in",
+        "values": [
+          "AL East",
+          "AL Central",
+          "AL West",
+          "NL East",
+          "NL Central",
+          "NL West"
+        ],
+        "clause": "baseball division results"
+      }
+    ],
+    "outside_scope": [],
+    "target": {
+      "description": "the club's season entity for the row's year",
+      "instance_of": [
+        {
+          "id": "Q26896697",
+          "label": "baseball team season"
+        }
+      ],
+      "constraints": [
+        {
+          "properties": [
+            "P5138"
+          ],
+          "compare": "entity",
+          "clause": "link each club",
+          "value": {
+            "source": "field",
+            "field": "feature",
+            "key": "column_header",
+            "parse": "entity",
+            "map": [
+              {
+                "when": "NL West",
+                "entity": {
+                  "id": "Q334634",
+                  "label": "Los Angeles Dodgers"
+                }
+              },
+              {
+                "when": "AL West",
+                "entity": {
+                  "id": "Q743309",
+                  "label": "Los Angeles Angels"
+                }
+              }
+            ]
+          }
+        },
+        {
+          "properties": [
+            "P585",
+            "P580"
+          ],
+          "compare": "year",
+          "clause": "season-specific",
+          "value": {
+            "source": "field",
+            "field": "row",
+            "key": "Year",
+            "parse": "year"
+          }
+        }
+      ],
+      "clause": "its season-specific entity"
+    },
+    "abstain_when": "the club or the year cannot be established, or no single season entity exists",
+    "assumptions": [
+      {
+        "text": "A Los Angeles cell is identified as a club by its division column: NL West is the Dodgers, AL West the Angels.",
+        "clause": ""
+      }
+    ]
+  }
+}

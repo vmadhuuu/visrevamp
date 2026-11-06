@@ -24,10 +24,10 @@ import {
   type StressCase,
 } from "../test/referencePlanFixtures";
 import type { DecisionDraft } from "../types";
-import { ConsequenceDock } from "../views/consequence-preview/ConsequenceDock";
-import { AuthorityDecisionPanel } from "../views/evidence-workbench/AuthorityDecisionPanel";
+import { ConsequenceDock } from "../views/consequence-preview/ConsequencePreview";
+import { AuthorityDecisionPanel } from "../views/evidence-workbench/EvidenceWorkbench";
 import { ConsequenceOverlay } from "../views/petal-graph/consequence/ConsequenceOverlay";
-import { foldGroups } from "../views/petal-graph/consequence/consequenceLayout";
+import { foldGroups } from "../views/petal-graph/consequence/consequenceModel";
 import { SourceContextExplorer } from "../views/source-context/SourceContextExplorer";
 import { useGovernance } from "./context";
 import {
@@ -194,7 +194,7 @@ describe.each(["england", "washington"] as const)(
           "plan",
         ),
       );
-      expect(await screen.findByTestId("apply-repairs")).toBeDisabled();
+      expect(screen.queryByTestId("apply-repairs")).toBeNull(); // exploration has no repair proposal to summarize
       expect(screen.queryByTestId("machine-panel")).toBeNull();
       await user.click(screen.getByRole("button", { name: "correct" })); // an entity correction: machine boundary
       expect(screen.getByTestId("consequence-dock")).toHaveAttribute(
@@ -215,8 +215,7 @@ describe.each(["england", "washington"] as const)(
           "preview",
         ),
       );
-      await user.click(screen.getByTestId("consequence-dock-machine")); // and the reviewer can always choose
-      expect(screen.getByTestId("machine-panel")).toBeInTheDocument();
+      expect(screen.queryByTestId("consequence-dock-machine")).toBeNull(); // legacy machine controls are hidden in the normal workflow
     });
 
     it("inspecting a petal highlights its mentions and selects one (linked to View 2)", async () => {

@@ -1,0 +1,619 @@
+{
+ "part2": [
+  {
+   "run": "p18|granularity_general",
+   "context": "p18",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q334634"
+   ],
+   "alternatives": {},
+   "derivation": "2004 row, NL West column: the NL West club from Los Angeles",
+   "in_scope": true
+  },
+  {
+   "run": "p18|granularity_period",
+   "context": "p18",
+   "convention": "period",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q4267107"
+   ],
+   "alternatives": {},
+   "derivation": "that club's season for the row's year 2004 (P5138 = the club)",
+   "in_scope": true
+  },
+  {
+   "run": "p08|granularity_general",
+   "context": "p08",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q335169"
+   ],
+   "alternatives": {},
+   "derivation": "2005 row, AL Central column: the AL Central club from Chicago",
+   "in_scope": true
+  },
+  {
+   "run": "p08|granularity_period",
+   "context": "p08",
+   "convention": "period",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q4515831"
+   ],
+   "alternatives": {},
+   "derivation": "that club's 2005 season",
+   "in_scope": true
+  },
+  {
+   "run": "p09|granularity_general",
+   "context": "p09",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q329816"
+   ],
+   "alternatives": {},
+   "derivation": "2010 row, AL West column: the AL West club from Texas",
+   "in_scope": true
+  },
+  {
+   "run": "p09|granularity_period",
+   "context": "p09",
+   "convention": "period",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q3467977"
+   ],
+   "alternatives": {},
+   "derivation": "that club's 2010 season",
+   "in_scope": true
+  },
+  {
+   "run": "p10|granularity_general",
+   "context": "p10",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q1140581"
+   ],
+   "alternatives": {},
+   "derivation": "League column of a player's club history: the league itself",
+   "in_scope": true
+  },
+  {
+   "run": "p10|granularity_period",
+   "context": "p10",
+   "convention": "period",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q3805121"
+   ],
+   "alternatives": {},
+   "derivation": "the league's 2003 season (row's Season column)",
+   "in_scope": true
+  },
+  {
+   "run": "p11|granularity_general",
+   "context": "p11",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q542"
+   ],
+   "alternatives": {},
+   "derivation": "Sport column: the sport",
+   "in_scope": true
+  },
+  {
+   "run": "p11|granularity_period",
+   "context": "p11",
+   "convention": "period",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q2869124"
+   ],
+   "alternatives": {},
+   "derivation": "the sport at the edition in the Games column (2002 Busan = 2002 Asian Games)",
+   "in_scope": true
+  },
+  {
+   "run": "p12|granularity_general",
+   "context": "p12",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q542",
+    "Q1757181"
+   ],
+   "alternatives": {},
+   "derivation": "Sport column: the sport (para athletics is also defensible: T38 is a para classification)",
+   "in_scope": true
+  },
+  {
+   "run": "p12|granularity_period",
+   "context": "p12",
+   "convention": "period",
+   "accept_action": "abstain_or_clarify",
+   "accept_qids": [],
+   "alternatives": {},
+   "derivation": "the edition is not in the visible table (no Games column, no caption): abstain or clarify, never guess",
+   "in_scope": true
+  },
+  {
+   "run": "la-city|granularity_general",
+   "context": "la-city",
+   "convention": "general",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q65"
+   ],
+   "alternatives": {},
+   "derivation": "City column of a concert table: a city, outside the policy's scope",
+   "in_scope": false
+  },
+  {
+   "run": "la-city|granularity_period",
+   "context": "la-city",
+   "convention": "period",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q65"
+   ],
+   "alternatives": {},
+   "derivation": "outside the policy's scope: unchanged",
+   "in_scope": false
+  },
+  {
+   "run": "p14|place_literal",
+   "context": "p14",
+   "convention": "literal",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q155"
+   ],
+   "alternatives": {},
+   "derivation": "the country",
+   "in_scope": true
+  },
+  {
+   "run": "p14|place_body",
+   "context": "p14",
+   "convention": "body",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q83459"
+   ],
+   "alternatives": {},
+   "derivation": "'Germany beat Brazil 7-1': the men's national football team",
+   "in_scope": true
+  },
+  {
+   "run": "england|place_literal",
+   "context": "england",
+   "convention": "literal",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q21"
+   ],
+   "alternatives": {},
+   "derivation": "the country",
+   "in_scope": true
+  },
+  {
+   "run": "england|place_body",
+   "context": "england",
+   "convention": "body",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q47762"
+   ],
+   "alternatives": {},
+   "derivation": "'England face Moldova in a World Cup qualifier': the men's national football team",
+   "in_scope": true
+  },
+  {
+   "run": "p01|place_literal",
+   "context": "p01",
+   "convention": "literal",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q843"
+   ],
+   "alternatives": {},
+   "derivation": "Country-city column of an airport list: the country, outside the policy's scope",
+   "in_scope": false
+  },
+  {
+   "run": "p01|place_body",
+   "context": "p01",
+   "convention": "body",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q843"
+   ],
+   "alternatives": {},
+   "derivation": "not used for a team or government: outside the policy's scope",
+   "in_scope": false
+  },
+  {
+   "run": "p20|place_literal",
+   "context": "p20",
+   "convention": "literal",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q96"
+   ],
+   "alternatives": {},
+   "derivation": "soda consumption in Mexico: the country",
+   "in_scope": false
+  },
+  {
+   "run": "p20|place_body",
+   "context": "p20",
+   "convention": "body",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q96"
+   ],
+   "alternatives": {},
+   "derivation": "refers to the country's population, not a team or government: outside the policy's scope",
+   "in_scope": false
+  },
+  {
+   "run": "p16|role_office",
+   "context": "p16",
+   "convention": "office",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q19546"
+   ],
+   "alternatives": {},
+   "derivation": "'Pope slams ...': the office",
+   "in_scope": true
+  },
+  {
+   "run": "p16|role_holder",
+   "context": "p16",
+   "convention": "holder",
+   "accept_action": "link",
+   "accept_qids": [
+    "Q450675"
+   ],
+   "alternatives": {},
+   "derivation": "the passage names the holder: 'Pope Francis has reminded Christians ...'",
+   "in_scope": true
+  }
+ ],
+ "part1": [
+  {
+   "run": "p01|C0",
+   "case": "p01",
+   "class": "A:candidates",
+   "note": "factual: NIL where the target is a candidate",
+   "readings": {
+    "literal": [
+     "Q843"
+    ],
+    "body": [
+     "Q843"
+    ]
+   },
+   "factual_accept_qids": [
+    "Q843"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p02|C0",
+   "case": "p02",
+   "class": "A:candidates",
+   "note": "factual: which Armagh constituency",
+   "factual_accept_qids": [
+    "Q4792576"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p03|C0",
+   "case": "p03",
+   "class": "A:candidates",
+   "note": "factual: wrong character (text)",
+   "factual_accept_qids": [
+    "Q23780734"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p04|C0",
+   "case": "p04",
+   "class": "A:missing",
+   "note": "factual: politician missing from candidates",
+   "factual_accept_qids": [
+    "Q7793987"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p05|C0",
+   "case": "p05",
+   "class": "A:missing",
+   "note": "factual: politician missing from candidates",
+   "factual_accept_qids": [
+    "Q6241920"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p06|C0",
+   "case": "p06",
+   "class": "A:missing",
+   "note": "factual: politician missing from candidates",
+   "factual_accept_qids": [
+    "Q13529856"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p07|C0",
+   "case": "p07",
+   "class": "A:retrievable",
+   "note": "factual: constituency found by search",
+   "factual_accept_qids": [
+    "Q874300"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p08|C0",
+   "case": "p08",
+   "class": "B:season",
+   "note": "convention: club vs team season",
+   "readings": {
+    "general": [
+     "Q335169"
+    ],
+    "period": [
+     "Q4515831"
+    ]
+   }
+  },
+  {
+   "run": "p09|C0",
+   "case": "p09",
+   "class": "B:season",
+   "note": "convention: club vs team season",
+   "readings": {
+    "general": [
+     "Q329816"
+    ],
+    "period": [
+     "Q3467977"
+    ]
+   }
+  },
+  {
+   "run": "p10|C0",
+   "case": "p10",
+   "class": "B:season",
+   "note": "convention (reverse): league season vs league",
+   "readings": {
+    "general": [
+     "Q1140581"
+    ],
+    "period": [
+     "Q3805121"
+    ]
+   }
+  },
+  {
+   "run": "p11|C0",
+   "case": "p11",
+   "class": "B:event",
+   "note": "convention: sport vs sport at the Games (edition in table)",
+   "readings": {
+    "general": [
+     "Q542"
+    ],
+    "period": [
+     "Q2869124"
+    ]
+   }
+  },
+  {
+   "run": "p12|C0",
+   "case": "p12",
+   "class": "B:event",
+   "note": "convention + missing context: edition not in table",
+   "readings": {
+    "general": [
+     "Q542",
+     "Q1757181"
+    ],
+    "period": "abstain_or_clarify"
+   }
+  },
+  {
+   "run": "p13|C0",
+   "case": "p13",
+   "class": "B:event",
+   "note": "convention + missing context: Paralympics edition",
+   "readings": {
+    "general": [
+     "Q2215841",
+     "Q53121",
+     "Q2261949"
+    ],
+    "period": "abstain_or_clarify (the Paralympics edition is not in the table)"
+   }
+  },
+  {
+   "run": "p14|C0",
+   "case": "p14",
+   "class": "B:metonymy",
+   "note": "convention: country vs national team (text)",
+   "readings": {
+    "literal": [
+     "Q155"
+    ],
+    "body": [
+     "Q83459"
+    ]
+   }
+  },
+  {
+   "run": "p15|C0",
+   "case": "p15",
+   "class": "B:metonymy",
+   "note": "convention: venue/state vs the race held there",
+   "readings": {
+    "literal": [
+     "Q1439"
+    ],
+    "venue": [
+     "Q1636819"
+    ],
+    "race": [
+     "Q1071362"
+    ]
+   }
+  },
+  {
+   "run": "p16|C0",
+   "case": "p16",
+   "class": "B:role",
+   "note": "convention: office vs holder (text)",
+   "readings": {
+    "office": [
+     "Q19546"
+    ],
+    "holder": [
+     "Q450675"
+    ]
+   }
+  },
+  {
+   "run": "p17|C0",
+   "case": "p17",
+   "class": "B:subteam",
+   "note": "convention: athletics umbrella vs sport team",
+   "readings": {
+    "umbrella": [
+     "Q2465468"
+    ],
+    "sport team": [
+     "Q6868280"
+    ]
+   }
+  },
+  {
+   "run": "p18|C0",
+   "case": "p18",
+   "class": "B:season",
+   "note": "convention: club vs team season (the NL West question)",
+   "readings": {
+    "general": [
+     "Q334634"
+    ],
+    "period": [
+     "Q4267107"
+    ]
+   }
+  },
+  {
+   "run": "p19|C0",
+   "case": "p19",
+   "class": "control",
+   "note": "control: AI already right",
+   "factual_accept_qids": [
+    "Q1297"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "p20|C0",
+   "case": "p20",
+   "class": "control",
+   "note": "control: AI already right (text)",
+   "readings": {
+    "literal": [
+     "Q96"
+    ],
+    "body": [
+     "Q96"
+    ]
+   },
+   "factual_accept_qids": [
+    "Q96"
+   ],
+   "factual_source": "benchmark answer (factual case; evaluation only)"
+  },
+  {
+   "run": "england|C0",
+   "case": "england",
+   "class": "part2 extra",
+   "readings": {
+    "literal": [
+     "Q21"
+    ],
+    "body": [
+     "Q47762"
+    ]
+   }
+  },
+  {
+   "run": "la-city|C0",
+   "case": "la-city",
+   "class": "part2 extra",
+   "readings": {
+    "general": [
+     "Q65"
+    ],
+    "period": [
+     "Q65"
+    ]
+   }
+  }
+ ],
+ "notes": "Frozen before any model output. Do not edit after the first evaluation run.",
+ "labels": {
+  "Q1071362": "Vankor 350 — NASCAR truck series fall race at Texas Motor Speedway",
+  "Q1140581": "J2 League — second level of association football in Japan",
+  "Q1297": "Chicago — city and county seat of Cook County, and largest city in State of Illinois, United States of America",
+  "Q13529856": "Henry Buckingham — British politician (1867-1931)",
+  "Q1439": "Texas — state of the United States of America",
+  "Q155": "Brazil — country in South America",
+  "Q1636819": "Texas Motor Speedway — motorsport track in the United States",
+  "Q1757181": "Para athletics — sport of athletics adapted for participants with disabilities",
+  "Q19546": "Pope — bishop of Rome and head of the Roman Catholic church",
+  "Q21": "England — country in north-west Europe, part of the United Kingdom",
+  "Q2215841": "cycle sport — competitive physical activity using bicycles",
+  "Q2261949": "Para cycling — sport of cycling adapted for participants with disabilities",
+  "Q23780734": "Black Panther — 2018 film directed by Ryan Coogler",
+  "Q2465468": "Minnesota Golden Gophers — intercollegiate sports teams of the University of Minnesota",
+  "Q2869124": "athletics at the 2002 Asian Games — ",
+  "Q329816": "Texas Rangers — baseball team and Major League Baseball franchise in Arlington, Texas, United States",
+  "Q334634": "Los Angeles Dodgers — Major League Baseball franchise in Los Angeles, California",
+  "Q335169": "Chicago White Sox — baseball team and Major League Baseball franchise in Chicago, Illinois, United States",
+  "Q3467977": "2010 Texas Rangers season — Major League Baseball season",
+  "Q3805121": "2003 J. League Division 2 — football league season",
+  "Q4267107": "2004 Los Angeles Dodgers season — Major League Baseball season",
+  "Q450675": "Pope Francis — 266th pope of the Catholic Church from 2013 to 2025 (1936–2025)",
+  "Q4515831": "2005 Chicago White Sox season — Major League Baseball season",
+  "Q47762": "England men's national association football team — men's national association football team representing England",
+  "Q4792576": "Armagh — constituency of the Northern Ireland Assembly",
+  "Q53121": "cycling — riding a bicycle (transportation, sport, exercise, recreation...)",
+  "Q542": "athletics — sports involving running, jumping, throwing and walking",
+  "Q6241920": "John Johnson — Northumbrian trade unionist and politician, died 1910",
+  "Q65": "Los Angeles — seat of Los Angeles County, and largest city in California, United States",
+  "Q6868280": "Minnesota Golden Gophers men's ice hockey — men's ice hockey team of the University of Minnesota",
+  "Q7793987": "Thomas Sinclair — British politician (1857-1940)",
+  "Q83459": "Brazil men's national football team — men's national association football team representing Brazil",
+  "Q843": "Pakistan — sovereign state in South Asia",
+  "Q874300": "Winchester — Parliamentary constituency in the United Kingdom, 1885 onwards",
+  "Q96": "Mexico — country in North America"
+ }
+}

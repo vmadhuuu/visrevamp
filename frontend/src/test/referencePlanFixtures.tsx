@@ -16,7 +16,7 @@ import aidaDataset from "../../../backend/app/reference_planner/fixtures/dataset
 import { GovernanceProvider } from "../governance/GovernanceContext";
 import { currentLabel } from "../governance/model";
 import { referencePlanApi } from "../services/referencePlanApi";
-import type { AnnotationCase, DecisionDraft, PlanCase, PlanCaseSummary, PlanDataset, ReferenceDecision, RepairPlan } from "../types";
+import type { AnnotationCase, Convention, DecisionDraft, PlanCase, PlanCaseSummary, PlanDataset, ReferenceDecision, RepairPlan } from "../types";
 import recorded from "./referencePlans.json";
 
 export const cases = {
@@ -51,12 +51,19 @@ export function caseSummaries(): PlanCaseSummary[] {
   });
 }
 
+/** A recorded convention as GET /conventions returns it. */
+export function convention(overrides: Partial<Convention> = {}): Convention {
+  return { id: "conv_test", case_id: "wall-street", statement: "“Wall Street” names the financial district’s markets, not the street.",
+    applies_when: "financial news", granularity: "the markets as an institution", authority: "project guideline §4", exceptions: "",
+    actor: "reviewer", version: 1, status: "draft", state: "draft", implemented_by: [], created_at: "2026-11-04T00:00:00Z", ...overrides };
+}
+
 export function savedDecision(draft: DecisionDraft, overrides: Partial<ReferenceDecision> = {}): ReferenceDecision {
   return { ...draft, id: "dec_test", version: 1, status: "active", created_at: "2026-10-30T00:00:00Z", ...overrides } as ReferenceDecision;
 }
 
 /** Mocks the planner API: `saved` for previews without drafts, `preview` for previews with one. */
-export function mockPlannerApi(caseId: keyof typeof cases, saved: RepairPlan, preview: RepairPlan, decisions: ReferenceDecision[] = []) {
+export function mockPlannerApi(caseId: keyof typeof cases, saved: RepairPlan, preview: RepairPlan, decisions: ReferenceDecision[] = [], conventions: Convention[] = []) {
   return {
     case: vi.spyOn(referencePlanApi, "case").mockImplementation(async (id) => cases[id as keyof typeof cases] ?? cases[caseId]),
     list: vi.spyOn(referencePlanApi, "cases").mockResolvedValue(caseSummaries()),
@@ -67,6 +74,7 @@ export function mockPlannerApi(caseId: keyof typeof cases, saved: RepairPlan, pr
     revert: vi.spyOn(referencePlanApi, "revertDecision"),
     retract: vi.spyOn(referencePlanApi, "retractDecision"),
     versions: vi.spyOn(referencePlanApi, "versions").mockResolvedValue([]),
+    conventions: vi.spyOn(referencePlanApi, "conventions").mockResolvedValue(conventions),
     // No context map: View 4 groups by wording when metadata cannot separate the mentions.
     contextMap: vi.spyOn(referencePlanApi, "contextMap").mockResolvedValue({ dataset_id: dataset.id, available: false }),
   };

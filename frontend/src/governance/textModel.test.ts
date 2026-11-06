@@ -59,4 +59,17 @@ describe("text models for View 2", () => {
     const before = phraseTree([occ("a", "d", "the big ", "Alpha", ""), occ("b", "d", "a big ", "Alpha", "")], "before");
     expect(before.children.map((child) => child.word)).toEqual(["big"]);
   });
+
+  it("expands a folded node to every branch it hid, and folds it again", () => {
+    const items = [
+      occ("a", "d", "", "Alpha", " said the team"), occ("b", "d", "", "Alpha", " said the coach"),
+      occ("c", "d", "", "Alpha", " won the cup"), occ("d", "d", "", "Alpha", " lost again today"),
+    ];
+    const folded = phraseTree(items, "after", 3, 2);
+    expect(folded.children[2]).toMatchObject({ toggle: "expand", of: "root" });
+    const open = phraseTree(items, "after", 3, 2, new Set(["root"]));
+    expect(open.children.map((child) => child.word)).toEqual(["said", "lost again today", "won the cup", "show fewer"]);
+    expect(open.children.slice(0, 3).flatMap((child) => child.occurrenceIds).sort()).toEqual(["a", "b", "c", "d"]);
+    expect(open.children[3]).toMatchObject({ toggle: "collapse", of: "root", occurrenceIds: [] });
+  });
 });

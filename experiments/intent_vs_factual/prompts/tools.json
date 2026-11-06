@@ -1,0 +1,42 @@
+[
+  {
+    "name": "wikidata_search",
+    "description": "Full-text search of Wikidata items. Returns up to 10 items, each with its id (QID), English label and English description. Use several searches with different wording if needed.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"query": {"type": "string", "description": "Search text, e.g. a name plus a disambiguating word or year."}},
+      "required": ["query"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "wikidata_entity",
+    "description": "Read one Wikidata item: its English label, description, up to 5 aliases, and up to 25 of its statements with the values given as item labels (external identifiers, links to other websites and sitelinks are left out).",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {"qid": {"type": "string", "description": "A Wikidata item id such as Q42."}},
+      "required": ["qid"],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "answer",
+    "description": "Give your final decision for the mention. Call it exactly once, at the end.",
+    "strict": true,
+    "input_schema": {
+      "type": "object",
+      "properties": {
+        "action": {"type": "string", "enum": ["link", "nil", "abstain", "clarify"]},
+        "qid": {"type": ["string", "null"], "description": "The Wikidata item for action 'link'; otherwise null."},
+        "policy_scope": {"type": "string", "enum": ["applies", "does_not_apply", "no_policy"], "description": "Whether the stated annotation policy applied to this mention."},
+        "clarification_question": {"type": ["string", "null"], "description": "For action 'clarify': the one question you would ask; otherwise null."},
+        "clarification_kind": {"type": ["string", "null"], "enum": ["intent", "authority", "information", null]},
+        "rationale": {"type": "string", "description": "At most two sentences, based only on the source context and the tool results."}
+      },
+      "required": ["action", "qid", "policy_scope", "clarification_question", "clarification_kind", "rationale"],
+      "additionalProperties": false
+    }
+  }
+]

@@ -1,5 +1,12 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
+import { lockSharedCases, unlockSharedCases } from "./sharedCases";
 import type { ReferenceDecision } from "../src/types";
+
+/** View 3 B (one-off repair decisions) is collapsed by default: open it before using its panel. */
+async function openOneOff(page: Page) {
+  const toggle = page.getByTestId("open-repair-decision");
+  if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+}
 
 /**
  * Reference governance on the two planner cases (AIDA CoNLL dev, recorded labels), opened with
@@ -11,6 +18,11 @@ import type { ReferenceDecision } from "../src/types";
 
 const decisions = async (request: APIRequestContext, caseId: string) =>
   (await (await request.get(`/api/reference-plans/cases/${caseId}/decisions`)).json()) as ReferenceDecision[];
+
+// The England test saves decisions on a case the convention specs compile: it takes the shared-case lock.
+// eslint-disable-next-line no-empty-pattern -- no fixture is needed, only testInfo
+test.beforeEach(async ({}, testInfo) => { if (testInfo.title.includes("(England)")) await lockSharedCases(testInfo); });
+test.afterEach(async () => unlockSharedCases());
 
 function trackWrites(page: Page) {
   const writes: string[] = [];
@@ -26,6 +38,7 @@ function trackWrites(page: Page) {
 }
 
 async function openAuthorityTab(page: Page) {
+  await openOneOff(page);
   return page.getByTestId("entity-diagnosis-panel").getByTestId("authority-decision-panel");
 }
 
@@ -236,6 +249,7 @@ test("Same interface, another problem (England): pattern → context → correct
   expect(await petals.count()).toBeGreaterThanOrEqual(2);
 
   // View 3: an ordinary correction on this mention, then widen it to the mention's context group.
+  await openOneOff(page);
   const panel = page.getByTestId("authority-decision-panel");
   // Change entity: an entity card other than the current one and NIL, else one under "Other entity".
   const cards = panel.getByRole("radiogroup", { name: "Entity" }).locator("[data-testid='entity-card']:not([data-current]):not([data-key='nil:'])");

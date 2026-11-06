@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     enable_llm_explanation: bool = False
     enable_evidence_detective: bool = True
     evidence_detective_model: str = "gpt-6-luna"
+    # Convention compiler (an explicit View 3 action): the model that proposes a structured interpretation.
+    convention_compiler_model: str | None = None
+    # A recorded Wikidata snapshot to compile against instead of live Wikidata (tests, offline demos).
+    reference_kg_replay: str | None = None
     boundary_encoder_dir: Path = Path("./data/models/boundary-minilm")
     boundary_graph_cache_dir: Path = Path("./data/boundary_graph_cache")
 

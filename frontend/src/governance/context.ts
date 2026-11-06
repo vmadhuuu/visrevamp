@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { AnnotationCase } from "../types";
+import type { AnnotationCase, Challenge, ChallengeOption, Compilation, ProposedAction, WhatIf } from "../types";
 import type { DecisionAction } from "./decisionForm";
 import type { ReferenceGovernance } from "./useReferenceGovernance";
 
@@ -36,7 +36,22 @@ export type Governance = ReferenceGovernance & {
    */
   amendRequest: AmendRequest | null;
   requestAmend: (amendment: DraftAmendment, anchor: string) => void;
+  /**
+   * The compiled proposal View 4 shows (consequence state): published by View 3 when an
+   * interpretation's compilation loads or is compiled. Null in exploration state.
+   */
+  compiled: Compilation | null;
+  setCompiled: (compiled: Compilation | null) => void;
+  /** A reviewer-drafted refinement from a View 4 challenge, with its non-destructive preview. */
+  refinement: Refinement | null;
+  setRefinement: (refinement: Refinement | null) => void;
 };
+
+/**
+ * A challenge's proposed refinement and what it would change. Drafted by a reviewer in View 4;
+ * `review` hands it to View 3, where only an explicit authorization makes it active.
+ */
+export type Refinement = { challenge: Challenge; option: ChallengeOption; action: ProposedAction; preview: WhatIf; review: boolean };
 
 export type FocusRequest = { target: "evidence" | "decision"; occurrenceId: string; nonce: number };
 export type DraftAmendment =

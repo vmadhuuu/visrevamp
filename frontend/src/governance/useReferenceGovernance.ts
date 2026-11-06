@@ -2,7 +2,7 @@ import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tansta
 import { useEffect, useMemo, useState } from "react";
 import { ApiError } from "../services/api";
 import { referencePlanApi } from "../services/referencePlanApi";
-import type { DecisionDraft, PlanOutcome, ReferenceDecision, RepairPlan } from "../types";
+import type { Convention, ConventionDraft, DecisionDraft, PlanOutcome, ReferenceDecision, RepairPlan } from "../types";
 import { labelKey } from "./decisionForm";
 
 /** How long a draft must stay unchanged before it is previewed. */
@@ -21,6 +21,29 @@ export function planDelta(saved: RepairPlan | undefined, preview: RepairPlan | u
   });
 }
 
+/** A write to the convention ledger; each is a new version (undo appends the previous one). */
+export type ConventionWrite =
+  | { kind: "create"; draft: ConventionDraft }
+  | { kind: "revise"; convention: Convention; draft: ConventionDraft }
+  | { kind: "authorize" | "retract" | "undo"; convention: Convention };
+
+const conventionCall = (caseId: string, write: ConventionWrite) => {
+  if (write.kind === "create") return referencePlanApi.createConvention(caseId, write.draft);
+  const { id, version } = write.convention;
+  if (write.kind === "revise") return referencePlanApi.reviseConvention(id, { expected_version: version, convention: write.draft, reason: "edited by reviewer" });
+  if (write.kind === "authorize") return referencePlanApi.authorizeConvention(id, { expected_version: version, reason: "authorized by reviewer" });
+  if (write.kind === "retract") return referencePlanApi.retractConvention(id, { expected_version: version, reason: "retracted by reviewer" });
+  return referencePlanApi.revertConvention(id, { expected_version: version, reason: "undo" });
+};
+
+const conventionNotice: Record<ConventionWrite["kind"], (saved: Convention) => string> = {
+  create: (c) => `Convention saved as a draft (${c.id}). It is recorded text only: nothing is planned or applied.`,
+  revise: (c) => `Convention edited (version ${c.version}). Edited text is a draft again and needs authorizing.`,
+  authorize: (c) => `Convention authorized (version ${c.version}). It executes only through saved decisions that cite it.`,
+  retract: (c) => `Convention retracted (version ${c.version}). Decisions citing it are unchanged; undo restores it.`,
+  undo: (c) => `Undid the last change to ${c.id}; it is now version ${c.version}.`,
+};
+
 /**
  * Reference-governance state for one planner case: the saved decisions (a versioned ledger), one
  * draft decision, and the plans of both. Previews never write; only `save`, `undo` and `retract`
@@ -32,6 +55,8 @@ export function useReferenceGovernance(caseId: string) {
   const key = governanceKey(caseId);
   const caseData = useQuery({ queryKey: [...key, "case"], queryFn: () => referencePlanApi.case(caseId), staleTime: Infinity });
   const decisions = useQuery({ queryKey: [...key, "decisions"], queryFn: () => referencePlanApi.decisions(caseId) });
+  // Annotation conventions: recorded intent with its own ledger. The planner never reads them.
+  const conventions = useQuery({ queryKey: [...key, "conventions"], queryFn: () => referencePlanApi.conventions(caseId) });
   const saved = useQuery({
     queryKey: [...key, "preview", "saved"],
     queryFn: () => referencePlanApi.preview(caseId, { draft_decisions: [] }),
@@ -81,6 +106,11 @@ export function useReferenceGovernance(caseId: string) {
     onSuccess: (decision) => { setNotice(`Retracted ${decision.id} (version ${decision.version}); undo restores it.`); void refresh(); },
     onError,
   });
+  const conventionWrite = useMutation({
+    mutationFn: (write: ConventionWrite) => conventionCall(caseId, write),
+    onSuccess: (convention, write) => { setNotice(conventionNotice[write.kind](convention)); void refresh(); },
+    onError,
+  });
   const previewCurrent = Boolean(draft && settledDraft && JSON.stringify(draft) === draftKey);
   const shownPlan = draft ? preview.data : saved.data;
   const delta = useMemo(() => (draft && preview.data ? planDelta(saved.data, preview.data) : []), [draft, preview.data, saved.data]);
@@ -88,6 +118,8 @@ export function useReferenceGovernance(caseId: string) {
     caseId,
     caseData: caseData.data,
     decisions: decisions.data ?? [],
+    conventions: conventions.data ?? [],
+    conventionWrite,
     savedPlan: saved.data,
     /** The plan shown: the draft's preview while there is a draft, otherwise the saved plan. */
     plan: shownPlan,

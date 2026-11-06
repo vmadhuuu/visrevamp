@@ -1,0 +1,112 @@
+{
+  "_note": "A REVIEWER-AUTHORED convention and interpretation used by tests (not agent output). The KG answers are recorded in kg/england.json by scripts/record_compilation_kg.py.",
+  "case_id": "england",
+  "convention": {
+    "statement": "In sports reports, England as a competing side links to England's national team in the report's sport.",
+    "applies_when": "cricket, soccer and rugby union reports",
+    "granularity": "the national team of that sport, not the country",
+    "authority": "project annotation guideline, national teams",
+    "exceptions": "A dateline place name stays the country."
+  },
+  "interpretation": {
+    "summary": "In cricket, soccer and rugby union reports, England is that sport's England national team, except in a dateline, where it stays the country.",
+    "applies_when": [
+      {
+        "field": "feature",
+        "key": "desk",
+        "op": "in",
+        "values": [
+          "CRICKET",
+          "SOCCER",
+          "RUGBY UNION"
+        ],
+        "clause": "cricket, soccer and rugby union reports"
+      }
+    ],
+    "outside_scope": [
+      {
+        "field": "after",
+        "op": "starts_with_date",
+        "values": [],
+        "clause": "A dateline place name stays the country"
+      }
+    ],
+    "target": {
+      "description": "England's national team in the report's sport",
+      "instance_of": [
+        {
+          "id": "Q86255944",
+          "label": "national cricket team"
+        },
+        {
+          "id": "Q135408445",
+          "label": "men's national association football team"
+        },
+        {
+          "id": "Q58840819",
+          "label": "national rugby union team"
+        }
+      ],
+      "constraints": [
+        {
+          "properties": [
+            "P1532"
+          ],
+          "compare": "entity",
+          "clause": "England's national team",
+          "value": {
+            "source": "literal",
+            "entity": {
+              "id": "Q21",
+              "label": "England"
+            }
+          }
+        },
+        {
+          "properties": [
+            "P641"
+          ],
+          "compare": "entity",
+          "clause": "in the report's sport",
+          "value": {
+            "source": "field",
+            "field": "feature",
+            "key": "desk",
+            "parse": "entity",
+            "map": [
+              {
+                "when": "CRICKET",
+                "entity": {
+                  "id": "Q5375",
+                  "label": "cricket"
+                }
+              },
+              {
+                "when": "SOCCER",
+                "entity": {
+                  "id": "Q2736",
+                  "label": "association football"
+                }
+              },
+              {
+                "when": "RUGBY UNION",
+                "entity": {
+                  "id": "Q5849",
+                  "label": "rugby union"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "clause": "links to England's national team"
+    },
+    "abstain_when": "the report's sport has no single England national team",
+    "assumptions": [
+      {
+        "text": "The desk names the report's sport.",
+        "clause": ""
+      }
+    ]
+  }
+}

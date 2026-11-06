@@ -16,7 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from app.db.models import ReferenceDecision, ReferenceDecisionVersion
+from app.db.models import ReferenceConvention, ReferenceDecision, ReferenceDecisionVersion
 
 from .cases import load_case
 from .planner import validate_decisions
@@ -55,8 +55,16 @@ def _row(db: Session, decision_id: str) -> ReferenceDecision:
     return row
 
 
-def _check(case_id: str, decision_id: str, draft: DecisionDraft) -> None:
+def _check(db: Session, case_id: str, decision_id: str, draft: DecisionDraft) -> None:
     validate_decisions(load_case(case_id), [Decision(**draft.model_dump(), id=decision_id)])
+    # A decision may cite only an authorized convention of its own case (conventions.py).
+    if draft.convention_id is not None:
+        convention = db.get(ReferenceConvention, draft.convention_id)
+        if convention is None or convention.case_id != case_id:
+            raise DecisionNotFoundError(f"convention {draft.convention_id} in case {case_id}")
+        if convention.status != "authorized":
+            raise DecisionConflictError(
+                f"Convention {draft.convention_id} is {convention.status}; a decision can cite only an authorized convention")
 
 
 def _append(db: Session, row: ReferenceDecision, *, payload: dict[str, Any], status: str, action: str,
@@ -81,7 +89,7 @@ def _append(db: Session, row: ReferenceDecision, *, payload: dict[str, Any], sta
 
 def create_decision(db: Session, case_id: str, draft: DecisionDraft) -> Decision:
     decision_id = f"dec_{uuid.uuid4().hex[:12]}"
-    _check(case_id, decision_id, draft)
+    _check(db, case_id, decision_id, draft)
     timestamp = _now()
     row = ReferenceDecision(id=decision_id, case_id=case_id, current_version=0, status="active",
                             created_at=timestamp, updated_at=timestamp)
@@ -94,7 +102,7 @@ def revise_decision(db: Session, decision_id: str, expected_version: int, draft:
     row = _row(db, decision_id)
     if row.status == "retracted":
         raise DecisionConflictError("A retracted decision cannot be revised; create a new one")
-    _check(row.case_id, decision_id, draft)
+    _check(db, row.case_id, decision_id, draft)
     return _append(db, row, payload=draft.model_dump(mode="json"), status="active", action="revised",
                    actor=draft.actor, reason=reason, expected_version=expected_version)
 

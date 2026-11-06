@@ -94,6 +94,8 @@ export type PlanCaseSummary = Pick<PlanCase, "id" | "title" | "description" | "w
   annotator_splits?: Partial<Record<"entity" | "boundary" | "detection" | "mixed", number>>;
   /** Saved, active reference decisions: the item's review status (nothing is applied). */
   decision_count?: number;
+  /** Recorded annotation conventions by state (retracted ones are not counted). */
+  convention_states?: Partial<Record<Exclude<ConventionState, "retracted">, number>>;
 };
 
 /** One review mention on View 1's context map: placed by its text alone; evidence drawn on top. */
@@ -184,6 +186,8 @@ export type DecisionDraft = {
   exclude_ids?: string[];
   rationale: string;
   actor?: string;
+  /** The authorized convention this decision implements. Provenance only: the planner never reads it. */
+  convention_id?: string | null;
 };
 
 export type ReferenceDecision = DecisionDraft & {
@@ -203,6 +207,51 @@ export type DecisionVersion = {
   based_on_version: number | null;
   created_at: string;
   decision: DecisionDraft;
+};
+
+/**
+ * A human-written annotation convention (backend reference_planner/conventions.py). Recorded text:
+ * nothing parses, checks or compiles it, and the planner never reads it.
+ */
+export type ConventionDraft = {
+  statement: string;
+  applies_when?: string;
+  granularity?: string;
+  authority?: string;
+  exceptions?: string;
+  actor?: string;
+};
+
+/**
+ * draft: saved text, not authorized. authorized: a reviewer authorized this exact text (an edit
+ * returns it to draft). referenced (derived): authorized and cited by an active saved decision;
+ * citation only, not compilation or verified execution (see Interpretation and Compilation),
+ * which is what the planner executes. retracted: withdrawn; undo restores it.
+ */
+export type ConventionState = "draft" | "authorized" | "referenced" | "retracted";
+
+export type Convention = Required<Omit<ConventionDraft, "actor">> & {
+  id: string;
+  case_id: string;
+  actor: string;
+  version: number;
+  status: "draft" | "authorized" | "retracted";
+  state: ConventionState;
+  /** Active saved decisions citing it. */
+  implemented_by: string[];
+  created_at: string | null;
+};
+
+export type ConventionVersion = {
+  convention_id: string;
+  version: number;
+  action: "created" | "revised" | "authorized" | "reverted" | "retracted";
+  status: Convention["status"];
+  actor: string;
+  reason: string;
+  based_on_version: number | null;
+  created_at: string;
+  convention: ConventionDraft;
 };
 
 export type OutcomeStatus = "changed" | "retained" | "blocked" | "conflicting" | "unresolved";
@@ -276,3 +325,266 @@ export type VerificationQuestion = {
   answers: VerificationAnswer[];
 };
 export type VerificationResult = { experimental: true; anchor_id: string; base_counts: Record<OutcomeStatus, number>; questions: VerificationQuestion[]; considered: number };
+
+/* ---- Convention interpretation and compilation (backend reference_planner/interpretation.py,
+ *      compilation.py, interpretations.py). An interpretation is the checkable structure of a
+ *      convention; it is proposed (by the compiler agent or a reviewer) and approved on its own. */
+
+export type EntityRef = { id: string; label: string };
+export type ContextField = "surface" | "document_title" | "feature" | "context" | "before" | "after" | "row";
+
+/** Declarative operators only (no regular expressions); see backend interpretation.py. */
+export type PredicateOp = "in" | "not_in" | "contains" | "not_contains" | "starts_with" | "ends_with" | "has_word" | "not_has_word"
+  | "is_year" | "starts_with_date" | "exists" | "not_exists";
+
+export type Predicate = {
+  field: ContextField;
+  key?: string | null;
+  op: PredicateOp;
+  values: string[];
+  clause: string;
+  /** Where the element came from when not the convention text, e.g. "challenge chl_…". */
+  origin?: string;
+};
+
+/** One occurrence the convention must not govern, by its stable id, with the reviewer's reason. */
+export type OccurrenceException = { occurrence_id: string; reason: string; origin?: string };
+
+export type ValueSource = {
+  source: "literal" | "current" | "field";
+  entity?: EntityRef | null;
+  field?: ContextField | null;
+  key?: string | null;
+  /** entity: mapped from the field's value; year: a year in the field; text: the field's text (e.g. a taxon name). */
+  parse: "entity" | "year" | "text";
+  map: Array<{ when: string; entity: EntityRef }>;
+};
+
+export type TargetConstraint = { properties: string[]; value: ValueSource; compare: "entity" | "year" | "text"; clause: string };
+
+export type InterpretationBody = {
+  summary: string;
+  applies_when: Predicate[];
+  outside_scope: Predicate[];
+  exceptions?: OccurrenceException[];
+  target: { description: string; instance_of: EntityRef[]; constraints: TargetConstraint[]; clause: string };
+  abstain_when: string;
+  assumptions: Array<{ text: string; clause: string }>;
+};
+
+export type GroundingMark = { element: string; clause: string; grounded: boolean; origin?: string };
+
+export type Interpretation = {
+  id: string;
+  case_id: string;
+  convention_id: string;
+  /** The authorized convention version it interprets; another version makes it stale. */
+  convention_version: number;
+  version: number;
+  status: "proposed" | "approved" | "rejected";
+  state: "proposed" | "approved" | "rejected" | "stale";
+  stale_reason: string | null;
+  body: InterpretationBody;
+  proposed_by: { kind: "agent" | "reviewer"; model?: string | null; prompt_version?: string | null; edited_from?: string | null };
+  grounding: GroundingMark[];
+  /** The View 4 challenges this version answers. */
+  challenges?: string[];
+  /** The examples marked when it was authored (Teach by examples): provenance, kept on every version. */
+  examples?: Example[];
+  created_at: string | null;
+};
+
+/* ---- Teach by examples (backend reference_planner/examples.py) ---- */
+
+export type Judgment = "applies" | "does_not_apply" | "unsure";
+/** One marked occurrence, by its stable id, with where the mark was made. */
+export type Example = { occurrence_id: string; judgment: Judgment; origin: string; note?: string };
+export type ExampleAgreement = { occurrence_id: string; judgment: Judgment; scope: "in" | "out" | "unknown"; agreement: "agrees" | "disagrees" | "undecided" };
+export type ScopeCondition = {
+  element: string;
+  text: string;
+  matches: number;
+  matched_ids: string[];
+  unreadable: number;
+  examples: Record<Judgment, { match: number; miss: number }>;
+};
+export type ScopeReport = {
+  conditions: ScopeCondition[];
+  exceptions: string[];
+  in_scope: string[];
+  indeterminate: string[];
+  occurrences: number;
+  examples: ExampleAgreement[];
+  agreement: Partial<Record<ExampleAgreement["agreement"], number>>;
+};
+export type ScopeSuggestion = { applies_when: Predicate[]; outside_scope: Predicate[]; exceptions: OccurrenceException[]; notes: string[] };
+export type AgentSuggestion = { suggestion_id: string; body: InterpretationBody; proposed_by: Interpretation["proposed_by"] };
+
+/* Per occurrence, six separate assessments (backend compilation.py). None implies another: passing the
+ * obligations is not semantic correctness, and only "eligible" proposals enter the proposed plan. */
+export type ObligationStatus = "passed" | "failed" | "indeterminate";
+export type EligibilityStatus = "eligible" | "needs_review" | "no_change" | "not_eligible" | "not_applicable";
+
+export type Obligation = {
+  kind: "target" | "type" | "constraint";
+  status: ObligationStatus;
+  clause: string;
+  detail: string;
+  /** What the check rests on: the occurrence's context or the entity's own KG statements. */
+  basis: "context" | "kg";
+};
+
+export type EvidenceItem = {
+  kind: "context" | "kg_statements" | "kg_retrieval" | "human_reference" | "ai_source";
+  source: string;
+  detail: string;
+  stance: "supports" | "contradicts" | "neutral" | "missing";
+};
+
+export type Conflict = {
+  kind: "human_decision" | "approved_exception" | "human_conflict" | "convention_overlap";
+  ids: string[];
+  detail: string;
+  resolution: "human_decision_prevails" | "unresolved" | "consistent";
+};
+
+export type Assessment = {
+  occurrence_id: string;
+  applicability: { status: "in_scope" | "out_of_scope" | "indeterminate"; reasons: string[] };
+  current: PlanLabel;
+  proposal: PlanLabel | null;
+  proposal_reason: string;
+  /** The proposed target is not among the occurrence's initial (linker / reference) candidates. */
+  retrieved: boolean;
+  found: Array<{ id: string; label: string }>;
+  /** Which label the obligations were checked on. */
+  assessed: "proposal" | "human_decision" | "current" | "none";
+  assessed_label: PlanLabel | null;
+  obligations: Obligation[];
+  obligations_status: ObligationStatus | "not_applicable";
+  evidence: { status: "sufficient" | "insufficient" | "contradictory" | "not_applicable"; items: EvidenceItem[] };
+  conflicts: Conflict[];
+  /** Never performed by the system: passing obligations does not make a link correct. */
+  semantic: { status: "not_performed"; note: string };
+  eligibility: { status: EligibilityStatus; reasons: string[] };
+  planner_status: OutcomeStatus;
+  resulting: PlanLabel | null;
+};
+
+/** A compilation; a draft preview (Teach by examples) has interpretation_state "draft", no
+ * interpretation id, and the examples' agreement with its scope. */
+export type Compilation = {
+  id: string;
+  case_id: string;
+  convention_id: string;
+  convention_version: number;
+  interpretation_id: string;
+  interpretation_version: number;
+  interpretation_state: string;
+  created_at: string;
+  kg_source: string;
+  /** Why this result may not reflect the current, approved intent (empty when it does). */
+  stale: string[];
+  grounding: GroundingMark[];
+  entity_checks: Array<{ id: string; claimed: string; actual: string | null; ok: boolean }>;
+  /** Planner drafts for the ELIGIBLE proposals only. */
+  drafts: DecisionDraft[];
+  plan: RepairPlan;
+  assessments: Assessment[];
+  /** Saved human decisions prevail: true when nothing outside the eligible proposals changes. */
+  precedence: { preserved: boolean; changed_outside_proposal: string[]; rule: string };
+  summary: {
+    occurrences: number;
+    applicability: Partial<Record<Assessment["applicability"]["status"], number>>;
+    obligations: Partial<Record<Assessment["obligations_status"], number>>;
+    evidence: Partial<Record<Assessment["evidence"]["status"], number>>;
+    eligibility: Partial<Record<EligibilityStatus, number>>;
+    conflicts: Partial<Record<Conflict["kind"], number>>;
+    by_eligibility: Partial<Record<EligibilityStatus, Partial<Record<Assessment["obligations_status"], number>>>>;
+    proposed_changes: number;
+    retrieved: number;
+    semantic_adjudication: "not_performed";
+    ungrounded: number;
+    entity_mismatches: number;
+  };
+  /** Draft previews only: each marked example against the draft's scope. */
+  examples?: ExampleAgreement[];
+  agreement?: ScopeReport["agreement"];
+};
+
+export type CompilerStatus = { available: boolean; reason: string; model: string | null };
+
+/* ---- Consequence-driven steering (backend reference_planner/refinement.py) ---- */
+
+export type ChallengeKind = "outside_scope" | "wrong_target" | "insufficient_evidence";
+
+/** The refinement a challenge proposes. Drafted by a reviewer; never authorized until View 3. */
+export type ProposedAction = {
+  kind: "exception" | "scope_restriction" | "target_correction" | "withhold" | "unresolved" | "agent_revision";
+  description: string;
+  body?: InterpretationBody | null;
+  decisions?: DecisionDraft[];
+  /** An AI revision: the server's suggestion id, so the saved version records the agent as its author. */
+  suggestion_id?: string | null;
+};
+
+export type Challenge = {
+  id: string;
+  case_id: string;
+  convention_id: string;
+  interpretation_id: string;
+  version: number;
+  status: "open" | "drafted" | "authorized" | "withdrawn";
+  kind: ChallengeKind;
+  occurrence_ids: string[];
+  feedback: string;
+  /** The pinned compilation and versions the challenge was raised on. */
+  baseline: { compilation_id: string; interpretation_version: number; convention_version: number };
+  original: Array<{ occurrence_id: string; current: PlanLabel; proposal: PlanLabel | null; eligibility: EligibilityStatus; applicability: string }>;
+  action: ProposedAction | null;
+  preview: WhatIf["summary"] | null;
+  resolution: { status: string; reference: string } | null;
+  created_at: string | null;
+};
+
+export type ChallengeOption = {
+  kind: ProposedAction["kind"];
+  description?: string;
+  body?: InterpretationBody;
+  predicate?: Predicate;
+  decisions?: DecisionDraft[];
+  /** Occurrences the option would take out of scope; `extra` are those beyond the selection. */
+  affected?: string[];
+  extra?: string[];
+  occurrence_id?: string;
+  candidates?: Array<{ id: string; title: string; role: string }>;
+  /** An AI revision ("agent_revision"): its server id and who proposed it. */
+  suggestion_id?: string;
+  proposed_by?: Interpretation["proposed_by"];
+};
+
+export type ChallengeSuggestions = { challenge_id: string; kind: ChallengeKind; options: ChallengeOption[]; agent: string };
+
+export type WhatIfDiff = {
+  occurrence_id: string;
+  changes: string[];
+  before: { eligibility: EligibilityStatus; applicability: string; obligations: string; proposal: PlanLabel | null; current: PlanLabel; planner_status: OutcomeStatus };
+  after: WhatIfDiff["before"];
+  because: string[];
+};
+
+/** A non-destructive preview over a pinned compilation; `complete: false` carries the reason instead of counts. */
+export type WhatIf = {
+  complete: boolean;
+  reason?: string;
+  baseline?: { compilation_id: string; interpretation_version: number; convention_version: number; kg_source: string; saved_plan: string };
+  candidate?: { body_changed: boolean; drafted_decisions: DecisionDraft[]; eligibility: Partial<Record<EligibilityStatus, number>> };
+  baseline_plan?: RepairPlan;
+  candidate_plan?: RepairPlan;
+  diffs?: WhatIfDiff[];
+  summary?: {
+    occurrences: number; changed: number; unchanged: number; by_change: Record<string, number>;
+    newly_blocked: number; needs_review: number; proposals_before: number; proposals_after: number; precedence_preserved: boolean;
+  };
+  semantic_adjudication?: "not_performed";
+};

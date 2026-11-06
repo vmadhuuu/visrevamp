@@ -79,6 +79,8 @@ export type DecisionForm = {
   justification: string;
   exceptions: string[];
   rationale: string;
+  /** The authorized convention this decision implements ("" for a one-off decision). */
+  conventionId: string;
 };
 
 /** A target missing from the KB, chosen inside "Replace entity"; it is an explicit_label underneath. */
@@ -117,6 +119,7 @@ export const emptyForm = (caseData?: PlanCase): DecisionForm => ({
   justification: "",
   exceptions: [],
   rationale: "",
+  conventionId: "",
 });
 
 /** Mirrors Label.key() in the backend: decisions agree when their keys are equal. */
@@ -221,6 +224,8 @@ export function buildDraft(
     actor,
     exclude_ids: form.scope === "annotation" ? [] : form.exceptions,
   };
+  // Provenance only: the planner never reads it. Left out when empty, as the backend does.
+  if (form.conventionId) draft.convention_id = form.conventionId;
   if (form.kind === "select_reference") {
     if (!form.reference) errors.push("Choose the source that governs.");
     draft.reference = form.reference;

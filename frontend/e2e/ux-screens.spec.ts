@@ -1,5 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 
+/** View 3 B (one-off repair decisions) is collapsed by default: open it before using its panel. */
+async function openOneOff(page: Page) {
+  const toggle = page.getByTestId("open-repair-decision");
+  if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+}
+
 /**
  * Before/after screenshots of Views 1-3 for the UI simplification passes. Opt-in: runs only when
  * UX_SHOTS names an output folder (e.g. UX_SHOTS=/tmp/shots npx playwright test e2e/ux-screens.spec.ts),
@@ -46,6 +52,7 @@ test("exception to a saved broader decision", async ({ page, request }) => {
 
 test("ordinary correction, previewed (not saved)", async ({ page }) => {
   await page.goto("/?plan=washington");
+  await openOneOff(page);
   const panel = page.getByTestId("authority-decision-panel");
   await panel.getByTestId("other-entity").click();
   await panel.getByTestId("candidate-card").first().click();
@@ -105,6 +112,7 @@ test("scenario: Reddit entity disagreement", async ({ page }) => {
 
 test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
   await page.goto("/?dataset=msnbc");
+  await openOneOff(page);
   const panel = page.getByTestId("authority-decision-panel");
   const referenceSays = (await page.locator("[data-testid='comparison-row']:is([data-state='differs'], [data-state='nil'])").first().getByTestId("comparison-entity").textContent())!;
   await panel.getByTestId("entity-card").filter({ hasText: referenceSays }).first().click();
@@ -116,6 +124,7 @@ test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
 
 test("scenario: AIDA broad policy, previewed", async ({ page }) => {
   await page.goto("/?dataset=aida-conll-yago&plan=wall-street");
+  await openOneOff(page);
   const panel = page.getByTestId("authority-decision-panel");
   await panel.getByTestId("policy-choice-cleanconll").click();
   await panel.getByRole("radio", { name: "Every “Wall Street”" }).click();

@@ -13,8 +13,8 @@ makes no LLM or network calls. Planner cases are never sent to the Enquiry Lens 
 - TypeScript contracts: `frontend/src/types/referencePlan.ts`, `frontend/src/services/referencePlanApi.ts`
 - Frontend:
   - `frontend/src/governance/` (hook, context, form rules, outcome vocabulary);
-  - `views/source-context/ReferenceEvidenceStrip.tsx`;
-  - `views/evidence-workbench/AuthorityDecisionPanel.tsx`;
+  - `views/source-context/SourceContextExplorer.tsx` (`ReferenceEvidenceStrip`);
+  - `views/evidence-workbench/EvidenceWorkbench.tsx` (`AuthorityDecisionPanel`);
   - `e2e/reference-governance.spec.ts`.
 - Walkthroughs: [docs/reference-planner/walkthroughs.md](docs/reference-planner/walkthroughs.md)
 
@@ -266,8 +266,8 @@ novelty.
 | Page | `frontend/src/app/BoundaryEditorPage.tsx` | `?plan=<case>` opens the bridged region like an explicit fixture region; `GovernanceScope` wraps Views 2 and 3 |
 | State | `frontend/src/governance/useReferenceGovernance.ts`, `context.ts`, `GovernanceContext.tsx` | case, saved decisions, one draft; debounced preview (POST `/preview`, read-only); save / undo / retract with 409 handling; `planDelta` lists what a draft changes |
 | Form rules | `frontend/src/governance/decisionForm.ts` | form → `DecisionDraft`, mirroring the backend's scope and label rules so errors show before preview |
-| View 2 | `views/source-context/ReferenceEvidenceStrip.tsx` | source sentence; each source's label vs the working annotation; the same text across the case with saved or previewed status |
-| View 3 | `views/evidence-workbench/AuthorityDecisionPanel.tsx`, `EvidenceWorkbench.tsx` (tabs), `EntityDiagnosisView.tsx` (role label) | decision kind, scope, exceptions, rationale, preview, save; versioned ledger with undo, retract, history |
+| View 2 | `views/source-context/SourceContextExplorer.tsx` (`ReferenceEvidenceStrip`) | source sentence; each source's label vs the working annotation; the same text across the case with saved or previewed status |
+| View 3 | `views/evidence-workbench/EvidenceWorkbench.tsx` (`AuthorityDecisionPanel`, tabs, `EntityDiagnosisView` role label) | decision kind, scope, exceptions, rationale, preview, save; versioned ledger with undo, retract, history |
 
 **Separation.**
 - The entity-correction tab is the default and is unchanged.

@@ -1,0 +1,33 @@
+{
+  "_note": "A REVIEWER-AUTHORED convention and interpretation used by tests (not agent output). The KG answers are recorded in kg/biodivtab-actinobacteria.json by scripts/record_compilation_kg.py.",
+  "case_id": "biodivtab-actinobacteria",
+  "convention": {
+    "statement": "Link a taxon name to the taxon of the rank its column names.",
+    "applies_when": "taxonomy columns such as phylum and class",
+    "granularity": "the taxon at that rank, not a same-named taxon of another rank",
+    "authority": "project annotation guideline, taxon ranks",
+    "exceptions": ""
+  },
+  "interpretation": {
+    "summary": "In a phylum or class column, a taxon name is the Wikidata taxon with that name whose rank is the column's rank.",
+    "applies_when": [
+      {"field": "feature", "key": "column_header", "op": "in", "values": ["phylum", "class"], "clause": "taxonomy columns such as phylum and class"}
+    ],
+    "outside_scope": [],
+    "target": {
+      "description": "the taxon with this name at the column's rank",
+      "instance_of": [],
+      "constraints": [
+        {"properties": ["P225"], "compare": "text", "clause": "a taxon name",
+         "value": {"source": "field", "field": "surface", "parse": "text"}},
+        {"properties": ["P105"], "compare": "entity", "clause": "the rank its column names",
+         "value": {"source": "field", "field": "feature", "key": "column_header", "parse": "entity",
+                   "map": [{"when": "phylum", "entity": {"id": "Q38348", "label": "phylum"}},
+                           {"when": "class", "entity": {"id": "Q37517", "label": "class"}}]}}
+      ],
+      "clause": "the taxon of the rank its column names"
+    },
+    "abstain_when": "no single Wikidata taxon has this name at that rank",
+    "assumptions": [{"text": "A column header names a taxon rank (phylum, class).", "clause": ""}]
+  }
+}

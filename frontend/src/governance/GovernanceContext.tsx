@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import type { AnnotationCase } from "../types";
-import { GovernanceContext, occurrenceIdOf, type AmendRequest, type DraftAmendment, type FocusRequest, type Governance } from "./context";
+import { GovernanceContext, occurrenceIdOf, type AmendRequest, type DraftAmendment, type FocusRequest, type Governance, type Refinement } from "./context";
 import type { DecisionAction } from "./decisionForm";
 import { defaultGrouping } from "./model";
 import { useReferenceGovernance } from "./useReferenceGovernance";
@@ -31,6 +31,8 @@ export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, o
   const [focusRequest, setFocusRequest] = useState<FocusRequest | null>(null);
   const [draftAnchor, setDraftAnchor] = useState<string | null>(null);
   const [amendRequest, setAmendRequest] = useState<AmendRequest | null>(null);
+  const [compiled, setCompiled] = useState<Governance["compiled"]>(null);
+  const [refinement, setRefinement] = useState<Refinement | null>(null);
   const requestAmend = (amendment: DraftAmendment, anchor: string) =>
     setAmendRequest((last) => ({ amendment, anchor, nonce: (last?.nonce ?? 0) + 1 }));
   // Select the occurrence, then ask the target view to show it (a fresh nonce repeats a request).
@@ -41,7 +43,7 @@ export function GovernanceProvider({ caseId, selectedCase, onSelectOccurrence, o
   return (
     <GovernanceContext.Provider value={{ ...governance, selectedOccurrenceId: occurrenceIdOf(selectedCase), selectOccurrence: onSelectOccurrence,
       groupingKey, setGroupingKey, action, setAction, formDirty, setFormDirty, highlight, setHighlight, focusRequest, requestFocus,
-      draftAnchor, setDraftAnchor, amendRequest, requestAmend }}>
+      draftAnchor, setDraftAnchor, amendRequest, requestAmend, compiled, setCompiled, refinement, setRefinement }}>
       {children}
     </GovernanceContext.Provider>
   );

@@ -642,3 +642,114 @@ class ReferenceDecisionVersion(Base):
     based_on_version: Mapped[int | None] = mapped_column(Integer)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
     __table_args__ = (Index("uq_reference_decision_version", "decision_id", "version", unique=True),)
+
+
+class ReferenceConvention(Base):
+    """A human-written annotation convention for a planner case (see reference_planner.conventions).
+
+    Text only: the planner never reads it. A decision that cites it is what executes."""
+
+    __tablename__ = "reference_conventions"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    case_id: Mapped[str] = mapped_column(index=True)
+    current_version: Mapped[int] = mapped_column(Integer, default=1)
+    status: Mapped[str] = mapped_column(default="draft", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ReferenceConventionVersion(Base):
+    """Immutable snapshot of one convention version; the version list is its provenance."""
+
+    __tablename__ = "reference_convention_versions"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    convention_id: Mapped[str] = mapped_column(ForeignKey("reference_conventions.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    status: Mapped[str]
+    action: Mapped[str]
+    actor: Mapped[str]
+    reason: Mapped[str]
+    based_on_version: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    __table_args__ = (Index("uq_reference_convention_version", "convention_id", "version", unique=True),)
+
+
+class ReferenceInterpretation(Base):
+    """A structured interpretation of one authorized convention version (reference_planner.interpretations)."""
+
+    __tablename__ = "reference_interpretations"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    case_id: Mapped[str] = mapped_column(index=True)
+    convention_id: Mapped[str] = mapped_column(ForeignKey("reference_conventions.id"), index=True)
+    current_version: Mapped[int] = mapped_column(Integer, default=1)
+    status: Mapped[str] = mapped_column(default="proposed", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ReferenceInterpretationVersion(Base):
+    """Immutable snapshot of one interpretation version; the version list is its provenance."""
+
+    __tablename__ = "reference_interpretation_versions"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    interpretation_id: Mapped[str] = mapped_column(ForeignKey("reference_interpretations.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    status: Mapped[str]
+    action: Mapped[str]
+    actor: Mapped[str]
+    reason: Mapped[str]
+    based_on_version: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    __table_args__ = (Index("uq_reference_interpretation_version", "interpretation_id", "version", unique=True),)
+
+
+class ReferenceCompilation(Base):
+    """One compile of a pinned interpretation version: what the knowledge graph answered (immutable).
+
+    The proposal and its verification are recomputed from this snapshot on read; nothing here is a
+    decision, and nothing is applied to annotations."""
+
+    __tablename__ = "reference_compilations"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    case_id: Mapped[str] = mapped_column(index=True)
+    interpretation_id: Mapped[str] = mapped_column(ForeignKey("reference_interpretations.id"), index=True)
+    interpretation_version: Mapped[int] = mapped_column(Integer)
+    convention_id: Mapped[str] = mapped_column(index=True)
+    convention_version: Mapped[int] = mapped_column(Integer)
+    kg_snapshot: Mapped[dict[str, Any]] = mapped_column(JSON)
+    actor: Mapped[str]
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ReferenceChallenge(Base):
+    """A reviewer's challenge of a compiled outcome (View 4), with its proposed refinement
+    (reference_planner.refinement). Versioned: every change appends a ReferenceChallengeVersion."""
+
+    __tablename__ = "reference_challenges"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    case_id: Mapped[str] = mapped_column(index=True)
+    convention_id: Mapped[str] = mapped_column(index=True)
+    interpretation_id: Mapped[str] = mapped_column(ForeignKey("reference_interpretations.id"), index=True)
+    current_version: Mapped[int] = mapped_column(Integer, default=1)
+    status: Mapped[str] = mapped_column(default="open", index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class ReferenceChallengeVersion(Base):
+    """Immutable snapshot of one challenge version; the version list is its provenance."""
+
+    __tablename__ = "reference_challenge_versions"
+    id: Mapped[str] = mapped_column(String, primary_key=True)
+    challenge_id: Mapped[str] = mapped_column(ForeignKey("reference_challenges.id"), index=True)
+    version: Mapped[int] = mapped_column(Integer)
+    payload: Mapped[dict[str, Any]] = mapped_column(JSON)
+    status: Mapped[str]
+    action: Mapped[str]
+    actor: Mapped[str]
+    reason: Mapped[str]
+    based_on_version: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+    __table_args__ = (Index("uq_reference_challenge_version", "challenge_id", "version", unique=True),)

@@ -7,16 +7,59 @@ revert / retract endpoints, each version-checked. Nothing here applies a repair 
 from __future__ import annotations
 
 from collections import Counter
-from typing import Any
+from typing import Any, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
 from app.reference_planner.cases import case_ids, dataset_of, load_case, load_datasets
+from app.reference_planner.compiler import available as compiler_available
+from app.reference_planner.compiler import propose as propose_interpretation
 from app.reference_planner.context_map import load_context_map
+from app.reference_planner.conventions import (
+    authorize_convention,
+    convention_history,
+    create_convention,
+    current_conventions,
+    get_convention,
+    retract_convention,
+    revert_convention,
+    revise_convention,
+)
+from app.reference_planner.examples import (
+    Example,
+    ScopeDraft,
+    check_examples,
+    example_prompt,
+    scope_report,
+    suggest_scope,
+)
 from app.reference_planner.experimental.verification import verification_questions
+from app.reference_planner.interpretation import InterpretationBody
+from app.reference_planner.interpretations import (
+    CompilationView,
+    Interpretation,
+    Proposer,
+    approve_interpretation,
+    authorize_from_examples,
+    compile_interpretation,
+    convention_text,
+    create_interpretation,
+    get_compilation,
+    get_interpretation,
+    interpretation_history,
+    interpretations_of,
+    latest_compilation,
+    preview_draft,
+    proposer_for,
+    reject_interpretation,
+    remember_suggestion,
+    revert_interpretation,
+    revise_interpretation,
+)
+from app.reference_planner.kg import KGUnavailable, compile_kg, search_entities
 from app.reference_planner.ledger import (
     DecisionConflictError,
     DecisionNotFoundError,
@@ -28,8 +71,28 @@ from app.reference_planner.ledger import (
     revise_decision,
 )
 from app.reference_planner.planner import PlanningError, plan
+from app.reference_planner.refinement import (
+    Challenge,
+    ChallengeRequest,
+    ProposedAction,
+    agent_revision,
+    challenges_of,
+    create_challenge,
+    draft_action,
+    get_challenge,
+    resolve_challenge,
+    suggestions,
+    what_if,
+)
 from app.reference_planner.region_bridge import BridgeDriftError, ensure_region
-from app.reference_planner.schemas import Case, Decision, DecisionDraft, Plan
+from app.reference_planner.schemas import (
+    Case,
+    Convention,
+    ConventionDraft,
+    Decision,
+    DecisionDraft,
+    Plan,
+)
 from app.repair_boundaries.service import risk_region_dict
 
 router = APIRouter(prefix="/api/reference-plans", tags=["reference planner"])
@@ -56,6 +119,76 @@ class RevisionRequest(BaseModel):
     expected_version: int = Field(ge=1)
     decision: DecisionDraft
     reason: str = Field(min_length=1, max_length=2000)
+
+
+class ConventionRevision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+    convention: ConventionDraft
+    reason: str = Field(min_length=1, max_length=2000)
+
+
+class InterpretationRevision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+    body: InterpretationBody
+    reason: str = Field(min_length=1, max_length=2000)
+    challenge_ids: list[str] = Field(default_factory=list, max_length=50)
+    # The server's id of the agent revision this body came from, if any (provenance only).
+    suggestion_id: str | None = Field(default=None, max_length=100)
+
+
+class WhatIfRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    body: InterpretationBody | None = None
+    decisions: list[DecisionDraft] = Field(default_factory=list, max_length=50)
+    compilation_id: str | None = Field(default=None, max_length=200)
+
+
+class ChallengeAction(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+    action: ProposedAction
+    preview: dict[str, Any] | None = None
+    actor: str = Field(default="reviewer", min_length=1, max_length=200)
+
+
+class ChallengeResolution(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    expected_version: int = Field(ge=1)
+    status: Literal["authorized", "withdrawn"]
+    reference: str = Field(min_length=1, max_length=500)
+    actor: str = Field(default="reviewer", min_length=1, max_length=200)
+
+
+class ExamplesRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    examples: list[Example] = Field(max_length=500)
+
+
+class SuggestionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    convention: ConventionDraft
+    examples: list[Example] = Field(default_factory=list, max_length=500)
+
+
+class DraftConventionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    convention: ConventionDraft
+    body: InterpretationBody
+    examples: list[Example] = Field(default_factory=list, max_length=500)
+
+
+class AuthorizeDraftRequest(DraftConventionRequest):
+    reason: str = Field(min_length=1, max_length=2000)
+    actor: str = Field(default="reviewer", min_length=1, max_length=200)
+    # The server's id of the agent suggestion this body started from, if any (provenance only).
+    suggestion_id: str | None = Field(default=None, max_length=100)
+
+
+class ActorRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    actor: str = Field(default="reviewer", min_length=1, max_length=200)
 
 
 class VersionedAction(BaseModel):
@@ -140,8 +273,20 @@ def list_cases(db: Session = Depends(get_db)) -> list[dict[str, Any]]:
              "annotator_splits": dict(Counter(o.panel.disagreement for o in c.occurrences
                                               if o.panel and o.panel.disagreement != "none")),
              # Saved, active reference decisions: the item's review status (nothing is applied).
-             "decision_count": sum(d.status == "active" for d in current_decisions(db, c.id))}
+             "decision_count": sum(d.status == "active" for d in current_decisions(db, c.id)),
+             # Recorded annotation conventions by state (draft / authorized / executable); none retracted.
+             "convention_states": dict(Counter(item.state for item in current_conventions(db, c.id) if item.state != "retracted"))}
             for c in map(load_case, case_ids())]
+
+
+@router.get("/entity-search")
+def entity_search(q: str = Query(min_length=2, max_length=120)) -> dict[str, Any]:
+    """EXPLICIT reviewer action: Wikidata items matching `q`, to choose a target no linker offered.
+    Read-only; the chosen item is still only a draft until previewed and saved."""
+    try:
+        return search_entities(q)
+    except KGUnavailable as exc:
+        raise HTTPException(503, str(exc)) from exc
 
 
 @router.get("/cases/{case_id}", response_model=Case)
@@ -210,6 +355,245 @@ def revert(decision_id: str, request: VersionedAction, db: Session = Depends(get
 @router.post("/decisions/{decision_id}/retract", response_model=Decision)
 def retract(decision_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Decision:
     return _errors(retract_decision, db, decision_id, request.expected_version, request.actor, request.reason)
+
+
+@router.get("/cases/{case_id}/conventions", response_model=list[Convention])
+def list_conventions(case_id: str, db: Session = Depends(get_db)) -> list[Convention]:
+    _case(case_id)
+    return current_conventions(db, case_id)
+
+
+@router.post("/cases/{case_id}/conventions", response_model=Convention, status_code=201)
+def save_convention(case_id: str, draft: ConventionDraft, db: Session = Depends(get_db)) -> Convention:
+    """Record a convention as a draft. Text only: no decision, plan or annotation changes."""
+    _case(case_id)
+    return _errors(create_convention, db, case_id, draft)
+
+
+@router.patch("/conventions/{convention_id}", response_model=Convention)
+def revise_convention_text(convention_id: str, request: ConventionRevision, db: Session = Depends(get_db)) -> Convention:
+    return _errors(revise_convention, db, convention_id, request.expected_version, request.convention, request.reason)
+
+
+@router.post("/conventions/{convention_id}/authorize", response_model=Convention)
+def authorize(convention_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Convention:
+    return _errors(authorize_convention, db, convention_id, request.expected_version, request.actor, request.reason)
+
+
+@router.post("/conventions/{convention_id}/revert", response_model=Convention)
+def revert_convention_change(convention_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Convention:
+    return _errors(revert_convention, db, convention_id, request.expected_version, request.actor, request.reason)
+
+
+@router.post("/conventions/{convention_id}/retract", response_model=Convention)
+def retract_convention_text(convention_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Convention:
+    return _errors(retract_convention, db, convention_id, request.expected_version, request.actor, request.reason)
+
+
+@router.get("/conventions/{convention_id}/versions")
+def convention_versions(convention_id: str, db: Session = Depends(get_db)) -> list[dict[str, Any]]:
+    return _errors(convention_history, db, convention_id)
+
+
+# ---- convention interpretation and compilation --------------------------------------------------
+
+@router.get("/compiler")
+def compiler_status() -> dict[str, Any]:
+    """Whether the convention compiler agent can run here (a reviewer can always write an interpretation)."""
+    ok, reason, model = compiler_available()
+    return {"available": ok, "reason": reason, "model": model}
+
+
+@router.get("/conventions/{convention_id}/interpretations", response_model=list[Interpretation])
+def list_interpretations(convention_id: str, db: Session = Depends(get_db)) -> list[Interpretation]:
+    return _errors(interpretations_of, db, convention_id)
+
+
+@router.post("/conventions/{convention_id}/interpretations/propose", response_model=Interpretation, status_code=201)
+def agent_interpretation(convention_id: str, request: ActorRequest, db: Session = Depends(get_db)) -> Interpretation:
+    """EXPLICIT agent action: the compiler proposes a structured interpretation (stored as proposed)."""
+    convention = _errors(get_convention, db, convention_id)
+    if convention.status != "authorized":
+        raise HTTPException(409, f"Convention {convention_id} is {convention.status}; only an authorized convention can be interpreted")
+    try:
+        body, proposer = propose_interpretation(_case(convention.case_id), convention.model_dump(), convention_text(convention.model_dump()))
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        raise HTTPException(502, f"The compiler failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
+    return _errors(create_interpretation, db, convention_id, body, Proposer(**proposer), request.actor)
+
+
+@router.post("/conventions/{convention_id}/interpretations", response_model=Interpretation, status_code=201)
+def reviewer_interpretation(convention_id: str, body: InterpretationBody, db: Session = Depends(get_db)) -> Interpretation:
+    """A reviewer-written interpretation (stored as proposed, by the reviewer)."""
+    return _errors(create_interpretation, db, convention_id, body, Proposer(kind="reviewer"), "reviewer")
+
+
+@router.patch("/interpretations/{interpretation_id}", response_model=Interpretation)
+def revise_interpretation_body(interpretation_id: str, request: InterpretationRevision, db: Session = Depends(get_db)) -> Interpretation:
+    return _errors(revise_interpretation, db, interpretation_id, request.expected_version, request.body, "reviewer", request.reason,
+                   request.challenge_ids, request.suggestion_id)
+
+
+@router.post("/interpretations/{interpretation_id}/approve", response_model=Interpretation)
+def approve(interpretation_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Interpretation:
+    return _errors(approve_interpretation, db, interpretation_id, request.expected_version, request.actor, request.reason)
+
+
+@router.post("/interpretations/{interpretation_id}/reject", response_model=Interpretation)
+def reject(interpretation_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Interpretation:
+    return _errors(reject_interpretation, db, interpretation_id, request.expected_version, request.actor, request.reason)
+
+
+@router.post("/interpretations/{interpretation_id}/revert", response_model=Interpretation)
+def revert_interpretation_change(interpretation_id: str, request: VersionedAction, db: Session = Depends(get_db)) -> Interpretation:
+    return _errors(revert_interpretation, db, interpretation_id, request.expected_version, request.actor, request.reason)
+
+
+@router.get("/interpretations/{interpretation_id}/versions")
+def interpretation_versions(interpretation_id: str, db: Session = Depends(get_db)) -> list[dict[str, Any]]:
+    return _errors(interpretation_history, db, interpretation_id)
+
+
+@router.post("/interpretations/{interpretation_id}/compile", response_model=CompilationView, status_code=201)
+def compile_(interpretation_id: str, request: ActorRequest, db: Session = Depends(get_db)) -> CompilationView:
+    """EXPLICIT action: resolve targets (may read live Wikidata), store what the KG answered, and return the
+    proposal with its verification. Writes no decision and changes no annotation."""
+    try:
+        case_id = _errors(get_interpretation, db, interpretation_id).case_id
+        return _errors(compile_interpretation, db, interpretation_id, compile_kg(case_id), request.actor)
+    except (KGUnavailable, FileNotFoundError) as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
+@router.get("/interpretations/{interpretation_id}/compilation", response_model=CompilationView | None)
+def latest(interpretation_id: str, db: Session = Depends(get_db)) -> CompilationView | None:
+    """The latest compilation, recomputed offline against the current saved decisions (read-only)."""
+    return _errors(latest_compilation, db, interpretation_id)
+
+
+@router.get("/compilations/{compilation_id}", response_model=CompilationView)
+def compilation(compilation_id: str, db: Session = Depends(get_db)) -> CompilationView:
+    return _errors(get_compilation, db, compilation_id)
+
+
+# ---- Teach by examples: authoring the same structured convention from marked occurrences ------------
+
+def _example_errors(case: Case, examples: list[Example]) -> None:
+    if errors := check_examples(examples, case):
+        raise HTTPException(422, "; ".join(errors))
+
+
+@router.post("/cases/{case_id}/examples/scope")
+def example_scope(case_id: str, draft: ScopeDraft) -> dict[str, Any]:
+    """Read-only: which occurrences each condition matches, and how the marked examples fare."""
+    case = _case(case_id)
+    _example_errors(case, draft.examples)
+    return scope_report(case, draft)
+
+
+@router.post("/cases/{case_id}/examples/suggest-scope")
+def example_scope_suggestion(case_id: str, request: ExamplesRequest) -> dict[str, Any]:
+    """Read-only, deterministic: conditions that separate the marked examples (a suggestion to edit)."""
+    case = _case(case_id)
+    _example_errors(case, request.examples)
+    return suggest_scope(case, request.examples)
+
+
+@router.post("/cases/{case_id}/examples/suggest-convention")
+def example_agent_suggestion(case_id: str, request: SuggestionRequest) -> dict[str, Any]:
+    """EXPLICIT agent action: the compiler agent suggests an interpretation from the reviewer's text and
+    examples. Nothing is stored; 503 when no agent is configured (author it by hand instead)."""
+    case = _case(case_id)
+    _example_errors(case, request.examples)
+    payload = request.convention.model_dump()
+    try:
+        body, proposer = propose_interpretation(case, payload, convention_text(payload), examples=example_prompt(case, request.examples))
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        raise HTTPException(502, f"The compiler failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
+    return {"suggestion_id": remember_suggestion(case_id, body, proposer), "body": body.model_dump(mode="json"), "proposed_by": proposer}
+
+
+@router.post("/cases/{case_id}/convention-drafts/preview")
+def draft_preview(case_id: str, request: DraftConventionRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """NON-DESTRUCTIVE: what a convention being authored would propose and how it is verified, as a
+    compilation would. Writes nothing to the database; may read Wikidata (an explicit action)."""
+    _case(case_id)
+    try:
+        return _errors(preview_draft, db, case_id, request.convention, request.body, request.examples, compile_kg(case_id))
+    except (KGUnavailable, FileNotFoundError) as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+
+@router.post("/cases/{case_id}/convention-drafts/authorize", status_code=201)
+def authorize_draft(case_id: str, request: AuthorizeDraftRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """The reviewer's EXPLICIT authorization: records and authorizes the convention text and proposes its
+    interpretation, with the examples as provenance. The interpretation must still be approved."""
+    _case(case_id)
+    proposer = proposer_for(case_id, request.body, request.suggestion_id)
+    convention, interpretation = _errors(authorize_from_examples, db, case_id, request.convention, request.body, request.examples,
+                                         proposer, request.actor, request.reason)
+    return {"convention": convention.model_dump(mode="json"), "interpretation": interpretation.model_dump(mode="json")}
+
+
+# ---- consequence-driven steering (View 4 challenges) ------------------------------------------------
+
+@router.post("/interpretations/{interpretation_id}/challenges", response_model=Challenge, status_code=201)
+def challenge(interpretation_id: str, request: ChallengeRequest, db: Session = Depends(get_db)) -> Challenge:
+    """Record a reviewer's challenge of compiled outcomes, pinned to the compilation it was raised on."""
+    return _errors(create_challenge, db, interpretation_id, request)
+
+
+@router.get("/cases/{case_id}/challenges", response_model=list[Challenge])
+def list_challenges(case_id: str, db: Session = Depends(get_db)) -> list[Challenge]:
+    _case(case_id)
+    return challenges_of(db, case_id)
+
+
+@router.get("/challenges/{challenge_id}", response_model=Challenge)
+def read_challenge(challenge_id: str, db: Session = Depends(get_db)) -> Challenge:
+    return _errors(get_challenge, db, challenge_id)
+
+
+@router.get("/challenges/{challenge_id}/suggestions")
+def challenge_suggestions(challenge_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Candidate refinements (never authorized), each with the exact occurrences it affects. Read-only."""
+    return _errors(suggestions, db, challenge_id)
+
+
+@router.post("/challenges/{challenge_id}/agent-revision")
+def challenge_agent_revision(challenge_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """EXPLICIT agent action: a revised interpretation informed by this challenge and its feedback.
+    Nothing is stored; preview it (what-if) and authorize it in View 3 like any refinement. 503 when
+    no agent is configured."""
+    try:
+        return _errors(agent_revision, db, challenge_id)
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except HTTPException:
+        raise
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        raise HTTPException(502, f"The compiler failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
+
+
+@router.patch("/challenges/{challenge_id}", response_model=Challenge)
+def draft_challenge_action(challenge_id: str, request: ChallengeAction, db: Session = Depends(get_db)) -> Challenge:
+    return _errors(draft_action, db, challenge_id, request.expected_version, request.action, request.preview, request.actor)
+
+
+@router.post("/challenges/{challenge_id}/resolve", response_model=Challenge)
+def resolve(challenge_id: str, request: ChallengeResolution, db: Session = Depends(get_db)) -> Challenge:
+    return _errors(resolve_challenge, db, challenge_id, request.expected_version, request.status, request.reference, request.actor)
+
+
+@router.post("/interpretations/{interpretation_id}/what-if")
+def what_if_preview(interpretation_id: str, request: WhatIfRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """NON-DESTRUCTIVE preview: the current interpretation version against a refined body and/or
+    drafted decisions, over the same pinned compilation. Nothing is stored or applied."""
+    return _errors(what_if, db, interpretation_id, request.body, request.decisions, request.compilation_id)
 
 
 @router.get("/decisions/{decision_id}/versions")

@@ -23,6 +23,11 @@ export const canvasBackground = "bg-[#f4f5f7]";
 export const panelSurface =
   "min-h-0 min-w-0 overflow-hidden rounded-2xl border border-slate-200/70 bg-white shadow-[0_1px_2px_rgba(15,23,42,.04),0_8px_24px_-12px_rgba(15,23,42,.10)]";
 
+/** A view card in the workspace (Views 1-4 and the plan panel): a firmer border and a soft shadow
+ *  so each view reads as its own card against the page and its neighbours. Applied after panelSurface. */
+export const viewCard =
+  "!rounded-md !border-slate-300 !shadow-[0_1px_2px_rgba(15,23,42,.08),0_3px_10px_-4px_rgba(15,23,42,.16)]";
+
 // Type scale — five disciplined steps replacing the arbitrary text-[Npx] values that were
 // scattered through every file.
 export const microLabel = "text-[10px] font-semibold uppercase tracking-[.09em] text-slate-500";

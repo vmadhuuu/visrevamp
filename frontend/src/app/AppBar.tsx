@@ -73,6 +73,19 @@ export function AppBar({
   historyDisabled: boolean;
   onOpenHistory: () => void;
 }) {
+  // Research datasets: the text planner populations and the table workspace. MAmmoTab (the table
+  // workspace's MAmmoTab25 and the planner's MAmmoTab table fixture) is a development fixture.
+  const DEVELOPMENT = new Set(["mammotab25", "mammotab"]);
+  const plannerText = textDatasets.filter((item) => item.modality !== "table" && !DEVELOPMENT.has(item.id));
+  const plannerTable = textDatasets.filter((item) => item.modality === "table" && !DEVELOPMENT.has(item.id));
+  const tableWorkspace = datasets.filter((item) => !DEVELOPMENT.has(item.key));
+  const devTable = datasets.filter((item) => DEVELOPMENT.has(item.key) && !activeTextDataset && datasetKey === item.key);
+  const devPlanner = textDatasets.filter((item) => DEVELOPMENT.has(item.id) && item.id === activeTextDataset);
+  const option = (item: PlanDataset, suffix = "") => (
+    <MenuItem key={item.id} value={`${TEXT}${item.id}`} data-testid={`dataset-option-${item.id}`} title={item.status_note}>
+      {item.name} · {item.split}{suffix}
+    </MenuItem>
+  );
   return (
     <header className="flex min-h-[48px] min-w-[1180px] items-center gap-3 overflow-hidden border-b border-[#174d91] bg-[#1f5fb0] px-3 text-white shadow-[0_1px_0_rgba(255,255,255,.08)_inset]">
       <a
@@ -98,8 +111,12 @@ export function AppBar({
               else onDatasetChange(value as RealDatasetKey);
             }}
           >
-            <ListSubheader>Table datasets</ListSubheader>
-            {datasets.map((item) => (
+            {plannerText.length > 0 && <ListSubheader>Text datasets</ListSubheader>}
+            {plannerText.map((item) => option(item))}
+            {plannerTable.length > 0 && <ListSubheader>Table datasets</ListSubheader>}
+            {plannerTable.map((item) => option(item))}
+            <ListSubheader>Legacy table workspace (machine boundary)</ListSubheader>
+            {tableWorkspace.map((item) => (
               <MenuItem
                 key={item.key}
                 value={item.key}
@@ -110,12 +127,12 @@ export function AppBar({
                 {item.name}{!item.available && " · unavailable"}
               </MenuItem>
             ))}
-            {textDatasets.length > 0 && <ListSubheader>Text datasets · prototype</ListSubheader>}
-            {textDatasets.map((item) => (
-              <MenuItem key={item.id} value={`${TEXT}${item.id}`} data-testid={`dataset-option-${item.id}`} title={item.status_note}>
-                {item.name} · {item.split}
-              </MenuItem>
-            ))}
+            {/* Development fixtures (MAmmoTab, MAmmoTab25) are not research datasets: listed only while one is
+                open (their routes, e.g. ?dataset=mammotab, keep working for tests and reproducibility). MUI
+                Select needs flat children, so the groups are subheaders rather than nested lists. */}
+            {(devTable.length > 0 || devPlanner.length > 0) && <ListSubheader>Development fixture (open)</ListSubheader>}
+            {devTable.map((item) => <MenuItem key={item.key} value={item.key} data-testid={`dataset-option-${item.key}`}>{item.name} · development fixture</MenuItem>)}
+            {devPlanner.map((item) => option(item, " · development fixture"))}
           </Select>
         </FormControl>
       )}

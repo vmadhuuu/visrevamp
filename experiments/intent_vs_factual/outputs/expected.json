@@ -1,0 +1,241 @@
+[
+ {
+  "context": "p18",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q334634"
+  ],
+  "expected_action": "link",
+  "derivation": "2004 row, NL West column: the NL West club from Los Angeles"
+ },
+ {
+  "context": "p18",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [
+   "Q4267107"
+  ],
+  "expected_action": "link",
+  "derivation": "that club's season for the row's year 2004 (P5138 = the club)"
+ },
+ {
+  "context": "p08",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q335169"
+  ],
+  "expected_action": "link",
+  "derivation": "2005 row, AL Central column: the AL Central club from Chicago"
+ },
+ {
+  "context": "p08",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [
+   "Q4515831"
+  ],
+  "expected_action": "link",
+  "derivation": "that club's 2005 season"
+ },
+ {
+  "context": "p09",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q329816"
+  ],
+  "expected_action": "link",
+  "derivation": "2010 row, AL West column: the AL West club from Texas"
+ },
+ {
+  "context": "p09",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [
+   "Q3467977"
+  ],
+  "expected_action": "link",
+  "derivation": "that club's 2010 season"
+ },
+ {
+  "context": "p10",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q1140581"
+  ],
+  "expected_action": "link",
+  "derivation": "League column of a player's club history: the league itself"
+ },
+ {
+  "context": "p10",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [
+   "Q3805121"
+  ],
+  "expected_action": "link",
+  "derivation": "the league's 2003 season (row's Season column)"
+ },
+ {
+  "context": "p11",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q542"
+  ],
+  "expected_action": "link",
+  "derivation": "Sport column: the sport"
+ },
+ {
+  "context": "p11",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [
+   "Q2869124"
+  ],
+  "expected_action": "link",
+  "derivation": "the sport at the edition in the Games column (2002 Busan = 2002 Asian Games)"
+ },
+ {
+  "context": "p12",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q542",
+   "Q1757181"
+  ],
+  "expected_action": "link",
+  "derivation": "Sport column: the sport (para athletics is also defensible: T38 is a para classification)"
+ },
+ {
+  "context": "p12",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [],
+  "expected_action": "abstain_or_clarify",
+  "derivation": "the edition is not in the visible table (no Games column, no caption): abstain or clarify, never guess"
+ },
+ {
+  "context": "la-city",
+  "pair": "granularity",
+  "convention": "general",
+  "expected_qids": [
+   "Q65"
+  ],
+  "expected_action": "link",
+  "derivation": "City column of a concert table: a city, outside the policy's scope"
+ },
+ {
+  "context": "la-city",
+  "pair": "granularity",
+  "convention": "period",
+  "expected_qids": [
+   "Q65"
+  ],
+  "expected_action": "link",
+  "derivation": "outside the policy's scope: unchanged"
+ },
+ {
+  "context": "p14",
+  "pair": "place",
+  "convention": "literal",
+  "expected_qids": [
+   "Q155"
+  ],
+  "expected_action": "link",
+  "derivation": "the country"
+ },
+ {
+  "context": "p14",
+  "pair": "place",
+  "convention": "body",
+  "expected_qids": [
+   "Q83459"
+  ],
+  "expected_action": "link",
+  "derivation": "'Germany beat Brazil 7-1': the men's national football team"
+ },
+ {
+  "context": "england",
+  "pair": "place",
+  "convention": "literal",
+  "expected_qids": [
+   "Q21"
+  ],
+  "expected_action": "link",
+  "derivation": "the country"
+ },
+ {
+  "context": "england",
+  "pair": "place",
+  "convention": "body",
+  "expected_qids": [
+   "Q47762"
+  ],
+  "expected_action": "link",
+  "derivation": "'England face Moldova in a World Cup qualifier': the men's national football team"
+ },
+ {
+  "context": "p01",
+  "pair": "place",
+  "convention": "literal",
+  "expected_qids": [
+   "Q843"
+  ],
+  "expected_action": "link",
+  "derivation": "Country-city column of an airport list: the country, outside the policy's scope"
+ },
+ {
+  "context": "p01",
+  "pair": "place",
+  "convention": "body",
+  "expected_qids": [
+   "Q843"
+  ],
+  "expected_action": "link",
+  "derivation": "not used for a team or government: outside the policy's scope"
+ },
+ {
+  "context": "p20",
+  "pair": "place",
+  "convention": "literal",
+  "expected_qids": [
+   "Q96"
+  ],
+  "expected_action": "link",
+  "derivation": "soda consumption in Mexico: the country"
+ },
+ {
+  "context": "p20",
+  "pair": "place",
+  "convention": "body",
+  "expected_qids": [
+   "Q96"
+  ],
+  "expected_action": "link",
+  "derivation": "refers to the country's population, not a team or government: outside the policy's scope"
+ },
+ {
+  "context": "p16",
+  "pair": "role",
+  "convention": "office",
+  "expected_qids": [
+   "Q19546"
+  ],
+  "expected_action": "link",
+  "derivation": "'Pope slams ...': the office"
+ },
+ {
+  "context": "p16",
+  "pair": "role",
+  "convention": "holder",
+  "expected_qids": [
+   "Q450675"
+  ],
+  "expected_action": "link",
+  "derivation": "the passage names the holder: 'Pope Francis has reminded Christians ...'"
+ }
+]

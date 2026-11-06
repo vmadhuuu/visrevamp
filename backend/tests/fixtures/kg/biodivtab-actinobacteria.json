@@ -1,0 +1,117 @@
+{
+ "convention": "biodivtab-actinobacteria.json",
+ "facts": {
+  "Q10876": {
+   "claims": {
+    "P105": [
+     "Q36732",
+     "Q19858692",
+     "Q146481"
+    ],
+    "P225": [
+     "Bacteria"
+    ],
+    "P31": [
+     "Q16521"
+    ]
+   },
+   "description": "domain of micro-organisms",
+   "label": "Bacteria"
+  },
+  "Q130914": {
+   "claims": {
+    "P105": [
+     "Q38348"
+    ],
+    "P225": [
+     "Actinobacteria"
+    ],
+    "P31": [
+     "Q16521",
+     "Q1040689"
+    ]
+   },
+   "description": "name (for a phylum of Gram-positive bacteria) that has been ruled out of existence",
+   "label": "Actinobacteria"
+  },
+  "Q25326": {
+   "claims": {
+    "P105": [
+     "Q38348"
+    ],
+    "P225": [
+     "Mollusca"
+    ],
+    "P31": [
+     "Q16521"
+    ]
+   },
+   "description": "phylum of animals",
+   "label": "Mollusca"
+  },
+  "Q25381": {
+   "claims": {},
+   "description": "fossilized tree resin",
+   "label": "amber"
+  },
+  "Q26262282": {
+   "claims": {
+    "P105": [
+     "Q37517"
+    ],
+    "P225": [
+     "Actinobacteria"
+    ],
+    "P31": [
+     "Q16521",
+     "Q1040689"
+    ]
+   },
+   "description": "class of bacteria",
+   "label": "Actinobacteria"
+  },
+  "Q37517": {
+   "claims": {
+    "P31": [
+     "Q427626",
+     "Q13578154",
+     "Q3100180"
+    ]
+   },
+   "description": "taxonomic rank in biology",
+   "label": "class"
+  },
+  "Q38348": {
+   "claims": {
+    "P31": [
+     "Q427626",
+     "Q13578154"
+    ]
+   },
+   "description": "main taxonomic rank (under the rank kingdom)",
+   "label": "phylum"
+  },
+  "Q4751143": {
+   "claims": {
+    "P31": [
+     "Q683111",
+     "Q9143",
+     "Q28920142"
+    ]
+   },
+   "description": "software for creating, analyzing and communicating quantitative decision models",
+   "label": "Analytica"
+  }
+ },
+ "recorded_by": "backend/scripts/record_compilation_kg.py",
+ "retrieved_at": "2026-11-05",
+ "selects": {
+  "{\"constraints\": [[[\"P105\"], \"entity\", \"Q37517\"], [[\"P225\"], \"text\", \"Actinobacteria\"]], \"instance_of\": []}": [
+   "Q26262282"
+  ],
+  "{\"constraints\": [[[\"P105\"], \"entity\", \"Q38348\"], [[\"P225\"], \"text\", \"Actinobacteria\"]], \"instance_of\": []}": [
+   "Q130914"
+  ]
+ },
+ "source": "Wikidata (live)"
+}

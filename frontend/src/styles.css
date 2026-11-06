@@ -32,4 +32,9 @@
 /* View 5: context regions and violins fade in when they first appear, while occurrences glide. */
 @keyframes field-fade-in { from { opacity: 0; } to { opacity: 1; } }
 .field-fade-in { animation: field-fade-in 520ms ease-out both; }
+/* Stable case ids keep the same SVG glyph mounted while target grouping moves its position. */
+.overlay-position-transition { transition: transform 650ms cubic-bezier(.22,.7,.2,1); }
+@keyframes outcome-arc-reveal { from { opacity: 0; } to { opacity: 1; } }
+.outcome-arc-reveal { animation: outcome-arc-reveal 480ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { .field-fade-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .overlay-position-transition { transition: none; } .outcome-arc-reveal { animation: none; } }

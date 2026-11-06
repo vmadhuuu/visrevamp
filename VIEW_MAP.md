@@ -7,7 +7,7 @@ callbacks; views never talk to each other directly. Numbers below are the badges
 > Older code comments use an earlier six-view numbering:
 > - their "View 3" (Enquiry Lens) and "View 4" (entity decision) are both today's View 3;
 > - their "View 5" (radial field / repair boundary) is today's View 4;
-> - their "View 6" (decision threads) is the unmounted `legacy/DecisionThreads.tsx`.
+> - their "View 6" (decision threads) was an unmounted design, deleted on 2026-11-06.
 
 ## Layout
 
@@ -25,10 +25,11 @@ callbacks; views never talk to each other directly. Numbers below are the badges
 - **Purpose:** choose what to review next. Recommended tasks (repair-ready mention populations)
   and explored tasks, plus a hexmap of the dataset's semantic map highlighting the open task's cells.
 - **Folder:** `frontend/src/views/opportunity-overview/`
-  - `OpportunityOverview.tsx`: primary; the panel.
-  - `OpportunityExplorer.tsx`: queue lists and task summary.
-  - `MentionHexMap.tsx`: d3-hexbin map of mentions.
-  - `GovernanceOverview.tsx`: governed regions only (replaces the queue). It shows populations
+  - `OpportunityOverview.tsx`: every component of the view (tests in `OpportunityOverview.test.tsx`):
+  - `OpportunityOverview`: primary; the panel.
+  - `OpportunityExplorer`: queue lists and task summary.
+  - `MentionHexMap` / `ContextHexMap`: d3-hexbin maps of mentions (with `useMapZoom`, `ZoomControls`).
+  - `GovernanceOverview`: governed regions only (replaces the queue). It shows populations
     ranked by disputed mentions × contexts, and the open population's recurring disagreement
     patterns ("working X → a source proposes Y"). Badges flag *recurring*, *context-dependent* and
     *unsupported reach* (mentions a blanket fix would change with no source proposing it).
@@ -48,10 +49,11 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   to 8 rows of the same mention from other tables. Text datasets use the same table adapter (a
   sentence window as the row).
 - **Folder:** `frontend/src/views/source-context/`
-  - `SourceContextExplorer.tsx`: primary; panel and header.
-  - `TableContextView.tsx`: the table.
-  - `FilterStepper.tsx`: steps through a View 4 group filter.
-  - `relatedRecords.ts`: pure ranking of rows from other tables.
+  - `SourceContextExplorer.tsx`: every component of the view (tests in `SourceContextExplorer.test.tsx`):
+  - `SourceContextExplorer`: primary; panel and header.
+  - `TableContextView`: the table; `DocumentReader`, `PhraseTree`, `SourceMatrix` for text.
+  - `FilterStepper`: steps through a View 4 group filter.
+  - `sourceContext.ts`: pure ranking of rows from other tables (`relatedRecords`), text segments.
 - **Inputs:** selected case; related cases; columns highlighted by View 3's evidence focus; the
   active group filter.
 - **Outputs:**
@@ -59,7 +61,7 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - Filter step and clear.
 - **Interactions:** click a related row; step through or clear a filter; columns light up when
   View 3 inspects evidence.
-- **Governed regions (`?plan=<case>`):** `ReferenceEvidenceStrip.tsx` sits above the table,
+- **Governed regions (`?plan=<case>`):** `ReferenceEvidenceStrip` sits above the table,
   read-only. It shows:
   - the source sentence;
   - what every source says, labelled by role: the working annotation (marked when it is an AI
@@ -76,18 +78,15 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   compares two interpretations with recorded and AI-validated checks. The reviewer chooses
   **Keep / Replace / NIL**, which defines the seed correction. Nothing here authorizes a repair.
 - **Folder:** `frontend/src/views/evidence-workbench/`
-  - `EvidenceWorkbench.tsx`: primary; the panel.
-  - `EntityDiagnosisView.tsx`: lens and candidate composition.
-  - `EntityCandidatesView.tsx`: candidate list and actions.
-  - `AiEvidenceDetective.tsx` (Enquiry Lens) and `EntityEvidenceCanvas.tsx`.
-  - `candidate-atlas/`:
-    - `CandidateEvidenceAtlas.tsx`: the atlas;
-    - `CandidateEvidenceTable.tsx`: the evidence ledger;
-    - `CandidateEvidenceField.tsx`: candidate scatter;
-    - `ProfileGlyph.tsx`, `CandidateTooltip.tsx`, `atlasShared.ts`.
-  - `logic/`: pure evidence computations, including `candidateEvidence`, `candidateSignals`,
-    `entityPartition`, `entityEvidence`, `lensBaseline`, `sourceContext` and
-    `evidenceQuestions` (query hook).
+  - `EvidenceWorkbench.tsx`: every component of the view (tests in `EvidenceWorkbench.test.tsx`):
+    - `EvidenceWorkbench`: primary; the panel.
+    - `EntityDiagnosisView`: lens, candidates and Keep / Replace / NIL.
+    - `AiEvidenceDetective` (Enquiry Lens) and `EntityEvidenceCanvas`.
+    - governed regions: `AnnotationIntent`, `InterpretationPanel`, `ExampleBuilder`,
+      `RefinementReview`, `AuthorityDecisionPanel`, `ConsequenceSummary`.
+  - `evidenceModel.ts`: pure evidence computations (`entityPartition`, `entityEvidence`,
+    `lensBaseline`, `sourceContext`) and `useEvidenceQuestions` (query hook).
+  - `evidenceWorkbench.css`: Enquiry Lens and diagnosis styles.
 - **Inputs:**
   - selected case, current correction, read-only flag;
   - linked cells from View 1's review evidence;
@@ -99,9 +98,30 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - `onHypothesis`: feeds View 4's boundary clue.
 - **Interactions:** inspect candidates; search entities; ask and answer evidence questions;
   choose Keep / Replace / NIL.
-- **Governed regions:** a compact **decision menu** above the tabs is always available:
+- **Governed regions (UI: "Intent & Decision"):** two sections.
+  - **A · Annotation intent** (`AnnotationIntent`, cards from `ConventionCard` in `components/common.tsx`):
+    the population's annotation conventions (statement, applies when, granularity, authority,
+    exceptions) with their state: draft, authorized, referenced (derived: cited by an active saved
+    decision) or retracted. Write, authorize, edit (back to draft), retract, undo; each a version.
+    Recorded text only: the planner never reads it (`docs/decisions.md` 248–249).
+    Under an authorized convention, **Interpretation** (`InterpretationPanel`): ask the compiler
+    agent or write the structured interpretation; approve / reject / edit / undo; **Compile &
+    verify** shows eligibility against obligations, the precedence check and the semantic caveat,
+    then each occurrence's applicability, obligations, evidence, conflicts and eligibility reasons
+    (decisions 252–259). Only eligible proposals enter the previewed plan; View 4 is unchanged.
+    **Teach by examples** (`ExampleBuilder`, pure helpers in `governance/examples.ts`): mark
+    real occurrences (text mention in its passage; table cell with header, row and table
+    provenance) as Applies / Does not apply / Unsure, or import the View 1 / View 4 selection; get
+    a deterministic scope suggestion or (when configured) the agent's; edit WHEN / THEN / EXCEPT
+    with structured controls (closed fields and operators; "Advanced" keeps the JSON editor); see
+    each condition's matches and example agreement; preview (View 4 and the dock show it as
+    "What-if preview · not authorized"); authorize explicitly. The result is an ordinary authorized
+    convention with a proposed interpretation carrying the examples as provenance (decision 261).
+  - **B · Repair decision:** the decision card below, plus "Implements", which lists only
+    authorized conventions and sets the draft's `convention_id`.
+- **Earlier design (decisions 238 and before):** a compact **decision menu** above the tabs:
   - Confirm / Correct, Policy / Authority, Exception, Authorize scope, Defer;
-  - choosing an action opens the **Governed decision** tab (`AuthorityDecisionPanel.tsx`) with
+  - choosing an action opens the **Governed decision** tab (`AuthorityDecisionPanel`) with
     only that action's controls.
 
   The default tab stays **Entity correction**, unchanged.
@@ -129,22 +149,18 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - **The boundary panel below:** teaching examples, Teach Next, accept suggestions,
     include / exclude / defer.
 - **Folder:** `frontend/src/views/petal-graph/`
-  - `PetalGraphView.tsx`: primary; the panel. Its header holds `ProposalDeltaBar.tsx` and
-    `BoundaryClueBar.tsx`.
-  - `BoundaryInspectionView.tsx`: field container, mosaic, decisions.
-  - `evidence-field/`:
-    - `EvidenceField.tsx`: SVG rendering and interaction;
-    - `fieldLayout.ts`: pure placement, force pass, fitting and hit areas;
-    - `petalRegions.ts`: petal and hull geometry;
-    - `labelLayout.ts`: group label placement;
-    - `LeanLegend.tsx`: petal colour legend;
-    - `fieldConstants.ts`: palette, metrics, types.
-  - `layout/evidenceField.ts`: gates, path distance, sectors, leans, witness edges.
-  - `layout/boundaryFlowGeometry.ts`.
-  - `RepairBoundaryView.tsx`: teaching and authorization panel.
-  - `OccurrenceHex.tsx`.
-  - `hooks/useBoundaryTeaching.ts`: `api.teachNext`, `api.previewBoundaryTeaching`.
-  - `logic/boundaryClue.ts`, `logic/patternEvidence.ts`.
+  - `PetalGraphView.tsx`: primary; the panel. Its header holds `ProposalDeltaBar` and
+    `BoundaryClueBar`. Mode tests in `PetalGraphView.test.tsx`.
+  - `BoundaryField.tsx` (tests in `BoundaryField.test.tsx`):
+    - `BoundaryInspectionView`: field container, mosaic, decisions;
+    - `EvidenceField`: SVG rendering and interaction; `LeanLegend`: petal colour legend;
+    - `RepairBoundaryView`: teaching and authorization panel; `OccurrenceHex`.
+  - `petalGraph.ts`: all pure logic, in sections:
+    - `evidenceField`: gates, path distance, sectors, leans, witness edges; `boundaryFlowGeometry`;
+    - `fieldLayout`: placement, force pass, fitting and hit areas; `petalRegions`: petal and hull
+      geometry; `labelLayout`: group labels; `fieldConstants`: palette, metrics, types;
+    - `useBoundaryTeaching`: `api.teachNext`, `api.previewBoundaryTeaching`;
+    - `boundaryClue`, `patternEvidence`, `view4Mode`.
   - Spectrum helpers are imported from the frozen
     `features/repair-boundary/boundarySpectrum.ts`.
 - **Inputs:**
@@ -166,6 +182,15 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - scope to a clue.
 - **Algorithms (backend, not here):** context graph, HarmonyGNN embedding and connection gates
   (`backend/app/boundary_graph/`).
+- **Consequence state and steering (decision 260):** with a compiled interpretation View 4 draws the
+  compiled plan. Click / Shift-click petals and mentions to select occurrences; the inspector lists
+  them (`ChallengePanel`) and "Challenge outcome" opens a Challenge tab: outside intended scope,
+  wrong target, insufficient evidence → a structured refinement → "Preview changes" (A = compiled
+  baseline, B = reviewer draft, same geometry) → "Review refinement in View 3"
+  (`RefinementReview` in `evidence-workbench/EvidenceWorkbench.tsx`), where only "Authorize refinement" makes it active.
+- **Intent:** the header names the conventions the shown candidate's decisions cite
+  (`overlay-intent`); outcome explanations name the convention behind each decision. The
+  experimental "Verify · exp." tab is shown only with `?exp=verify` (decision 250).
 - **Reference-planner cases: a Consequences mode** (`consequence/`, switch in the View 4 header;
   Boundary is the default and is unchanged).
   - **Field:** the same radial layout (`computeFieldLayout`), with petals = the shared context
@@ -178,9 +203,9 @@ callbacks; views never talk to each other directly. Numbers below are the badges
     resulting targets in that context group.
   - **Candidates:** A is the saved plan or a pinned draft, B is View 3's draft. Both come from
     POST /preview only.
-  - **Files:** `ConsequenceOverlay.tsx` (container), `ConsequenceField.tsx` (SVG),
-    `consequenceModel.ts` (contract, legend, A/B comparison), `consequenceLayout.ts` (stable
-    geometry). Design: `docs/reference-planner/consequence-overlay.md`.
+  - **Files:** `ConsequenceOverlay.tsx` (container, `ConsequenceField` SVG, inspector, challenge
+    panel, legend), `consequenceModel.ts` (contract, legend, A/B comparison, stable geometry,
+    context groups, elicitation), tests in `ConsequenceOverlay.test.tsx`. Design: `docs/reference-planner/consequence-overlay.md`.
 
 ## Consequence Preview Panel (UI: "Repair Impact")
 
@@ -188,10 +213,10 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   keeps, conflicts and deferrals. A drawer lists before → after per source cell. With no
   reviewer decisions yet it previews the machine proposal ("if approved"). Nothing is executed.
 - **Folder:** `frontend/src/views/consequence-preview/`
-  - `ConsequencePreviewPanel.tsx`: primary; the bar, save button and drawer.
-  - `RepairImpactBar.tsx`, `ConsequenceDiffView.tsx`.
-  - `impactSegments.ts`: pure segment model.
-  - `useConsequencePreview.ts`: the two `api.consequenceProjection` queries.
+  - `ConsequencePreview.tsx`: `ConsequencePreviewPanel` (primary; the bar, save button and
+    drawer), `RepairImpactBar`, `ConsequenceDiffView`, `ConsequenceDock`, `PlanConsequencePanel`.
+  - `previewModel.ts`: pure segment model (`impactSegments`) and `useConsequencePreview` (the two
+    `api.consequenceProjection` queries).
 - **Inputs:** working boundary (authorized include/exclude, deferrals); machine proposals and
   conflicts; region case ids. The backend computes the projection (`backend/app/consequences.py`).
 - **Outputs:**
@@ -207,17 +232,21 @@ callbacks; views never talk to each other directly. Numbers below are the badges
 `frontend/src/governance/WorkflowGuide.tsx`, above the views: Discover → Inspect → Decide →
 Preview, each step's state, and the next action.
 
-## Planned consequences panel (governed regions)
+## Repair impact dock (governed regions)
 
 - **Purpose:** the planner's exact outcome counts (changed, retained, blocked, conflicting,
-  unresolved) for the draft's preview, or the saved plan when there is no draft. For each status
-  it lists the affected context groups and every mention with its reason and decisions.
-- **Files:**
-  - `frontend/src/views/consequence-preview/PlanConsequencePanel.tsx`;
-  - its dock `ConsequenceDock.tsx`: "Governance plan" or "Machine boundary" (Repair Impact), one at
-    a time and never mixed; it follows the latest action.
+  unresolved) of the SAME artifact View 4 shows (`governance/activeArtifact.ts`): a refinement
+  preview (B, with the compiled baseline A), a View 3 draft (with the saved plan), the compiled
+  proposal, or the saved decisions; each with its versions and authorization. The saved plan has its
+  own line whenever it is not the one shown. In exploration (no decision, nothing compiled) the
+  counts are replaced by how to produce a consequence preview. Fixed height in every state, so View
+  4's field keeps its scale.
+- **View 4 heading state:** Exploring current annotations · Proposed repairs (authorized
+  interpretation vN, or not approved) · What-if preview · not authorized · Saved decisions · not
+  applied. Nothing is ever shown as applied.
+- **Files:** `PlanConsequencePanel` and `ConsequenceDock` (in `consequence-preview/ConsequencePreview.tsx`); the dock keeps the legacy machine boundary
+  (Repair Impact) behind "Advanced · legacy machine boundary".
 - **"Apply repairs"** is shown disabled: saving a decision never changes an annotation.
-- **Never saves.** Save, undo and retract are View 3's ledger actions, each a new version.
 
 ## Which file to edit
 
@@ -226,18 +255,16 @@ Preview, each step's state, and the next action.
 | Panel arrangement, grid sizes, which view gets which data | `app/BoundaryEditorPage.tsx` (JSX at the end) |
 | App bar | `app/AppBar.tsx` |
 | What a correction / undo / save does | `app/BoundaryEditorPage.tsx`, `app/correction.ts`, `state/boundaryState.ts` |
-| Queue list or hexmap | `views/opportunity-overview/OpportunityExplorer.tsx`, `MentionHexMap.tsx` |
-| Source table rendering or related rows | `views/source-context/TableContextView.tsx`, `relatedRecords.ts` |
-| Candidate list, Keep / Replace / NIL | `views/evidence-workbench/EntityCandidatesView.tsx` |
-| Enquiry Lens | `views/evidence-workbench/AiEvidenceDetective.tsx` (+ `.css`), `logic/` |
-| Candidate atlas charts | `views/evidence-workbench/candidate-atlas/*` |
-| Petal positions, rings, gate geometry | `views/petal-graph/evidence-field/fieldLayout.ts`, `layout/evidenceField.ts` |
-| Petal shapes or labels | `views/petal-graph/evidence-field/petalRegions.ts`, `labelLayout.ts` |
-| Glyph drawing, hover cards, brushing, zoom | `views/petal-graph/evidence-field/EvidenceField.tsx` |
-| Boundary teaching / authorization panel | `views/petal-graph/RepairBoundaryView.tsx` |
-| Repair Impact bar or drawer | `views/consequence-preview/*` |
+| Queue list or hexmap | `views/opportunity-overview/OpportunityOverview.tsx` |
+| Source table rendering or related rows | `views/source-context/SourceContextExplorer.tsx`, `sourceContext.ts` |
+| Candidate list, Keep / Replace / NIL | `views/evidence-workbench/EvidenceWorkbench.tsx` (`EntityDiagnosisView`) |
+| Enquiry Lens | `views/evidence-workbench/EvidenceWorkbench.tsx` (`AiEvidenceDetective`), `evidenceModel.ts`, `evidenceWorkbench.css` |
+| Petal positions, rings, gate geometry, shapes, labels | `views/petal-graph/petalGraph.ts` |
+| Glyph drawing, hover cards, brushing, zoom | `views/petal-graph/BoundaryField.tsx` (`EvidenceField`) |
+| Boundary teaching / authorization panel | `views/petal-graph/BoundaryField.tsx` (`RepairBoundaryView`) |
+| Repair Impact bar or drawer | `views/consequence-preview/ConsequencePreview.tsx` |
 | Reference governance (planner cases): state, form rules | `governance/useReferenceGovernance.ts`, `governance/decisionForm.ts` |
-| Reference governance panels | `views/source-context/ReferenceEvidenceStrip.tsx`, `views/evidence-workbench/AuthorityDecisionPanel.tsx` |
+| Reference governance panels | `views/source-context/SourceContextExplorer.tsx` (`ReferenceEvidenceStrip`), `views/evidence-workbench/EvidenceWorkbench.tsx` (`AuthorityDecisionPanel`) |
 | Colours and Tailwind tokens | `styles/semanticColors.ts`, `styles/boundaryUi.ts` |
 | API calls or response types | `services/api.ts`, `types/<domain>.ts` |
 | Inference, propagation, consequences | backend: `app/boundary_graph/`, `app/real_data/`, `app/consequences.py` |

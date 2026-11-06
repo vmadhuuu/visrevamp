@@ -11,6 +11,9 @@ Generic: it reads only the bundle contract (text_dataset_bundle.py) and stage 2'
   evidence in the case like any other source.
 - Labels carry Wikidata ids from titles.json. A title nobody could resolve keeps the dataset's
   title under an `enwiki:` id and says so, rather than guessing an entity.
+- ReFinED's top-k entries repeat the top entity's Wikipedia title for every candidate, so each
+  candidate is named by its own QID from the local Wikidata label store
+  (app/real_data/entity_labels.py, filled offline); a QID the store lacks is shown as the QID.
 - Repair opportunities: mentions grouped by normalised surface, at least MIN_MENTIONS each, ranked
   label-blind, by what the AI run itself shows: (mentions off the surface's most frequent link +
   low-confidence links + NIL among links) x log2(1 + documents); the top LIMIT become cases. Gold,
@@ -37,6 +40,7 @@ BACKEND = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(BACKEND))
 
 from app.annotations.grouping import normalize_surface  # noqa: E402
+from app.real_data.entity_labels import label_store  # noqa: E402
 from app.reference_planner.schemas import Case  # noqa: E402
 
 OUT = BACKEND / "app" / "reference_planner" / "fixtures"
@@ -68,6 +72,17 @@ def label_of(raw: dict, titles: dict) -> dict:
             "description": "Wikipedia title as the dataset gives it; no Wikidata id was found"}
 
 
+def candidate_label(qid: str, working: dict, store: dict) -> dict:
+    """A top-k candidate under its own name: never the title ReFinED copies from the top entity."""
+    if working.get("id") == qid:
+        return dict(working)
+    known = store.get(qid, {})
+    label = {"kind": "entity", "id": qid, "title": known.get("label") or qid}
+    if known.get("description"):
+        label["description"] = known["description"]
+    return label
+
+
 def window(text: str, start: int, end: int) -> dict[str, str]:
     left, right = text[max(0, start - WINDOW):start], text[end:end + WINDOW]
     if start > WINDOW:
@@ -79,14 +94,15 @@ def window(text: str, start: int, end: int) -> dict[str, str]:
 
 def occurrences(bundle: dict, predictions: dict, titles: dict) -> list[dict]:
     documents = {d["id"]: d for d in bundle["documents"]}
+    store = label_store()
     out = []
     for m in bundle["mentions"]:
         document, link = documents[m["document_id"]], predictions.get(m["id"])
         if link is None:
             continue  # not linked: no working annotation to review
         working = {"kind": "entity", "id": link["qid"], "title": link["title"] or link["qid"]} if link["qid"] else {"kind": "nil"}
-        candidates = [{"label": {"kind": "entity", "id": qid, "title": title or qid}, "score": score}
-                      for qid, title, score in link["top_k"] if qid]
+        candidates = [{"label": candidate_label(qid, working, store), "score": score}
+                      for qid, _title, score in link["top_k"] if qid]
         item = {
             "id": m["id"], "document_id": m["document_id"], "document_title": document["title"], "surface": m["surface"],
             "context": window(document["text"], m["start"], m["end"]), "features": dict(document["features"]),
@@ -165,6 +181,8 @@ def main(folder: Path, limit: int, keep: bool = False) -> None:
         "inputs": {name: sha16(folder / name) for name in ("bundle.json", "predictions.jsonl", "titles.json")},
         "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
         "title_resolution": dict(Counter(item["method"] for item in titles.values())),
+        "candidate_titles": "each top-k candidate named by its own QID from the local Wikidata label store "
+                            "(ReFinED's top-k repeats the top entity's title); an unresolved QID is shown as the QID",
         "selection": selection,
         "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)" if withheld else "none",
         "license_note": meta["license_note"],

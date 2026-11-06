@@ -21,8 +21,10 @@ Decisions are recorded in `docs/decisions.md`, entries 243–247.
 | Established | A medium-blind governed planner: scopes, explicit exceptions, constraints, conflicts, abstention, versioned ledger, preview and undo | `reference_planner/planner.py`, `ledger.py` |
 | Established | Evaluation gold withheld from every reviewer-visible case and planner input | `app/evaluation/gold/`, `app/evaluation/reference_gold.py` |
 | Established | Views 1–4 adapted to the medium; Consequences is View 4; HarmonyGNN Boundary kept as "Legacy boundary" | `frontend/src/governance/medium.ts` and the views |
-| **Experimental** | Decision-sensitive verification questions, planned counterfactually | `reference_planner/experimental/`, View 4 "Verify · exp." |
-| **Experimental** | Disagreement-ranked "Worth a look" mentions | `views/petal-graph/consequence/elicitation.ts` |
+| Established | Annotation conventions: recorded intent (draft → authorized), executable only through saved decisions that cite them; never compiled or read by the planner | `reference_planner/conventions.py`, View 3 A |
+| Established | Intent-to-repair compilation: approved structured interpretations (declarative predicates), KG retrieval of targets, eligible-only planner drafts under human precedence, clause-level obligations on each label's own statements; semantic correctness never adjudicated | `reference_planner/interpretation.py`, `compilation.py`, `compiler.py`, View 3 A |
+| **Experimental, hidden** | Decision-sensitive verification questions, planned counterfactually (main UI hides it; `?exp=verify`) | `reference_planner/experimental/`, View 4 "Verify · exp." |
+| **Experimental** | Disagreement-ranked "Worth a look" mentions | `views/petal-graph/consequence/consequenceModel.ts` (elicitation section) |
 
 The source-container adapters provide four things for each medium:
 1. native renderer data;

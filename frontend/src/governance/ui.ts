@@ -5,8 +5,13 @@
  * something (amber = sources disagree; target hues shared with View 4).
  */
 export const ui = {
-  viewHeader: "flex items-center justify-between gap-2 px-4 pb-2 pt-3",
-  viewTitle: "m-0 flex items-center text-[14px] font-semibold text-slate-900",
+  /** Each view's title strip: a neutral cool grey band. Deliberately not blue: every selection and
+   *  highlight inside the views is a blue tint, and a title strip must never read as one. */
+  viewStrip: "border-b border-[#cdd3dc] bg-[#e8ebf0]",
+  /** The VisRevamp wordmark's face (AppBar), for view titles. */
+  viewFont: "font-['Space_Grotesk','Avenir_Next',system-ui,sans-serif] tracking-[-0.01em]",
+  viewHeader: "flex items-center justify-between gap-2 border-b border-[#cdd3dc] bg-[#e8ebf0] px-4 py-2",
+  viewTitle: "m-0 flex items-center font-['Space_Grotesk','Avenir_Next',system-ui,sans-serif] text-[14.5px] font-semibold tracking-[-0.01em] text-slate-900",
   viewNumber: "mr-2 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[11px] font-semibold text-white",
   /** Source text for close reading. */
   reading: "text-[15.5px] leading-[1.75] text-slate-800",

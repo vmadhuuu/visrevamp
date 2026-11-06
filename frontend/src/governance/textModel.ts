@@ -90,7 +90,11 @@ export function interpretationTargets(caseData: PlanCase, occurrence: PlanOccurr
     || b.sources.length + b.annotators - (a.sources.length + a.annotators) || a.key.localeCompare(b.key));
 }
 
-export type PhraseNode = { id: string; word: string; occurrenceIds: string[]; children: PhraseNode[]; folded?: boolean };
+export type PhraseNode = {
+  id: string; word: string; occurrenceIds: string[]; children: PhraseNode[]; folded?: boolean;
+  /** A fold control: "expand" shows every branch of node `of`, "collapse" folds them again. */
+  toggle?: "expand" | "collapse"; of?: string;
+};
 
 const tokens = (text: string) => text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*|[^\s\p{L}\p{N}]/gu) ?? [];
 
@@ -98,9 +102,10 @@ const tokens = (text: string) => text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.-]*|[^\
  * Word tree rooted at the mention: each branch is the next word after it (or before it), merging
  * mentions that share the words so far, up to `depth` words. As in the Word Tree, a branch holding
  * one mention ends as its remaining phrase. Branches beyond `width` (the root) or `width / 2`
- * (deeper) fold into one "+n more" node, so nothing is dropped.
+ * (deeper) fold into one "+n more" node, so nothing is dropped; a node listed in `expanded` shows
+ * all its branches, then a "show fewer" node that folds them again.
  */
-export function phraseTree(occurrences: PlanOccurrence[], direction: "after" | "before", depth = 3, width = 6): PhraseNode {
+export function phraseTree(occurrences: PlanOccurrence[], direction: "after" | "before", depth = 3, width = 6, expanded: ReadonlySet<string> = new Set()): PhraseNode {
   const words = new Map(occurrences.map((item) => {
     const side = direction === "after" ? tokens(item.context.right ?? "") : tokens(item.context.left ?? "").reverse();
     return [item.id, side.slice(0, depth)];
@@ -112,7 +117,8 @@ export function phraseTree(occurrences: PlanOccurrence[], direction: "after" | "
     }
     const node: PhraseNode = { id, word, occurrenceIds: ids, children: [] };
     if (level >= depth) return node;
-    const limit = level === 0 ? width : Math.max(2, Math.floor(width / 2));
+    const folding = level === 0 ? width : Math.max(2, Math.floor(width / 2));
+    const limit = expanded.has(id) ? Infinity : folding;
     const groups = new Map<string, { word: string; ids: string[] }>();
     for (const occurrenceId of ids) {
       const next = words.get(occurrenceId)?.[level];
@@ -125,7 +131,8 @@ export function phraseTree(occurrences: PlanOccurrence[], direction: "after" | "
     const ranked = [...groups.entries()].sort((a, b) => b[1].ids.length - a[1].ids.length || a[0].localeCompare(b[0]));
     for (const [key, group] of ranked.slice(0, limit)) node.children.push(build(`${id}/${key}`, group.word, group.ids, level + 1));
     const rest = ranked.slice(limit).flatMap(([, group]) => group.ids);
-    if (rest.length) node.children.push({ id: `${id}/+more`, word: `+${ranked.length - limit} more`, occurrenceIds: rest, children: [], folded: true });
+    if (rest.length) node.children.push({ id: `${id}/+more`, word: `+${ranked.length - limit} more`, occurrenceIds: rest, children: [], folded: true, toggle: "expand", of: id });
+    else if (expanded.has(id) && ranked.length > folding) node.children.push({ id: `${id}/-less`, word: "show fewer", occurrenceIds: [], children: [], folded: true, toggle: "collapse", of: id });
     return node;
   };
   const surface = occurrences[0]?.surface ?? "";

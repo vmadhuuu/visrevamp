@@ -3268,3 +3268,311 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      - Not validated: whether these questions reduce the number of human actions per net repair
        is the open research question; the earlier disagreement-ranked "Worth a look" list stays,
        separate, beside it.
+
+## 2026-11-04 — Human-governed annotation conventions (intent → proposal → consequences → feedback)
+
+248. **An annotation convention is recorded human intent; it never executes on its own.**
+     - A convention (backend `reference_planner/conventions.py`, tables `reference_conventions` /
+       `reference_convention_versions`, migration 0014) is free text per planner case: the
+       statement, where it applies, the intended entity granularity or interpretation, its
+       authority or evidence, and its exceptions. Nothing parses, checks or compiles it, and the
+       planner never reads it; there is no natural-language-to-decision compiler.
+     - Its ledger mirrors the decision ledger: create (draft), authorize, revise, retract, undo;
+       each a new immutable version, version-checked (409 on a stale write), history kept.
+       Revising an authorized convention returns it to draft: an authorization covers the text
+       that was authorized.
+     - Stored states are draft, authorized and retracted. "Executable" is derived, never stored:
+       authorized AND cited by at least one active saved decision. A decision cites a convention
+       through the optional `convention_id`, which the ledger accepts only for an authorized
+       convention of the same case. The citation is provenance: the planner plans the decision
+       exactly as without it (`tests/test_conventions.py`), and an absent citation is left out of
+       the payload, so earlier decisions and plan fingerprints are unchanged.
+     - Retracting a convention leaves the decisions citing it as saved: they are what executes, and
+       withdrawing text must not silently undo them. Whether a decision faithfully realizes a
+       convention is the reviewer's judgment; it is not checked, and no compliance score is shown.
+
+249. **View 3 has two sections: A · Annotation intent, B · Repair decision.**
+     - A lists the population's conventions (`ConventionCard`) with their state and ledger actions,
+       and a small editor; nothing in A previews, plans or decides. B is the existing decision card
+       (candidates, target, scope, constraints, preview, save, undo), plus an "Implements" choice
+       listing only authorized conventions. The decision sentence and the saved-decision list name
+       the convention a decision implements. The header reads "Intent & Decision".
+     - View 4 names the intent being evaluated (`overlay-intent`: the conventions the shown
+       candidate's decisions cite, or "no convention cited") and every outcome explanation names
+       the convention behind its decision. The radial renderer is unchanged.
+     - View 2's Document / Cell tab shows the population's conventions, compact and read-only,
+       beside the source (same component for text and tables). View 1 marks a population whose
+       conventions reached draft, authorized or executable (`convention_states` in GET /cases).
+
+250. **Decision-sensitive verification (247) is hidden from the main interface.**
+     - The project judged the experiment unsuccessful. Its research code, endpoint and tests stay;
+       View 4 neither shows the "Verify · exp." tab nor calls the endpoint unless the URL has
+       `?exp=verify`. The HarmonyGNN "Legacy boundary" stays one click away in View 4 for
+       reproducibility, styled as secondary; View 3's machine-boundary correction link reads
+       "Legacy: …".
+
+251. **MSNBC and Reddit candidates are named by their own QID.**
+     - ReFinED's `top_k_predicted_entities` repeat the top entity's Wikipedia title for every
+       candidate, so the fixtures showed e.g. Q70894 (Nick Saban) as "Lou Saban". The builder now
+       names each candidate from the local Wikidata label store by QID, with its description; a
+       QID the store lacks shows the QID (one deleted entity, Q7117139). The fixtures were rebuilt
+       with `--selection keep`: only candidate labels and a provenance note changed (populations,
+       working links and withheld gold are identical). Remaining same-name candidates are genuine
+       homonyms and carry a description (`test_text_datasets.py`).
+
+## 2026-11-04 — Intent-to-repair compilation and compliance verification (Milestones 1–2)
+
+252. **One status vocabulary; a cited convention is not an executable one (supersedes the "executable" state of 248).**
+     - Convention: draft → authorized; *referenced* (derived) when an active saved decision cites it;
+       retracted. "Referenced" is citation only. The stored and API state is renamed from
+       `executable` to `referenced`; View 1's marker and View 3's badge follow.
+     - Interpretation: proposed (by the compiler agent or a reviewer) → approved | rejected; *stale*
+       (derived) when the convention changed or is no longer authorized.
+     - Compilation: a proposal (planner drafts) and its verification. Never saved or applied.
+     - Compliance, per occurrence: supported | violated | indeterminate | not applicable.
+     - Approved execution of a verified plan does not exist yet (Milestone 4); the UI says so.
+
+253. **A convention is compiled through a structured interpretation that needs its own approval.**
+     - `reference_planner/interpretation.py`: applies_when / outside_scope predicates over label-free
+       context fields that read text and tables alike (surface, title, feature, context, before /
+       after, and a table row by column header); a target rule (instance_of plus Wikidata property
+       constraints whose values come from a literal entity, the current link, or a context field
+       parsed as a year or mapped to an entity); abstain_when; assumptions.
+     - Every element quotes the convention clause it implements; `grounding()` checks the quote is
+       verbatim in the authorized text, so the agent's inferences are shown ("not in your text"),
+       never hidden. Every entity the interpretation names is checked against its Wikidata label.
+     - Ledger (`interpretations.py`, tables `reference_interpretations*`, migration 0015; the
+       convention and interpretation ledgers share `versioned.py`): pinned to one authorized
+       convention version; approve, reject, revise (a reviewer edit is a new version proposed by the
+       reviewer), undo. Approving a convention never approves an interpretation; a stale
+       interpretation can be neither approved nor compiled.
+
+254. **The compiler agent proposes; it never decides (`reference_planner/compiler.py`).**
+     - An explicit View 3 action (`POST …/interpretations/propose`) using the repository's OpenAI
+       provider (`convention_compiler_model`, default the validation model) with structured output.
+       Input: the convention text and a label-free population profile (medium, feature values,
+       column and row headers, current links, a few contexts); no reference, panel, plan or gold.
+     - One grounding retry when a quoted clause is not in the text. The result is stored as
+       proposed with its provenance (model, prompt version). Without a configured key the endpoint
+       is 503 and the UI says so; a reviewer can always write the interpretation (JSON).
+
+255. **Retrieval and verification are separate; verification checks the plan's resulting label.**
+     - Compile (`compilation.py`, an explicit action): applicability per occurrence; constraint
+       values from the occurrence's own context; RETRIEVAL by the Wikidata query service
+       (`kg.select`), so targets absent from every linker's candidates are found; exactly one match
+       is proposed, none or several abstains (a defer), never a guess. Proposals are annotation-scope
+       planner drafts citing the convention, planned together with the saved decisions.
+     - VERIFICATION reads each resulting label's OWN statements (`kg.facts`, the entity API), never
+       the retrieval's answer: applies (context), target resolved, type and each constraint (KG),
+       conflicts (planner). Each obligation records its basis. "Supported" means every obligation
+       the verifier can establish holds; it is not a claim that the link is correct. A label set by
+       a saved decision is checked like the proposal's.
+     - A compilation stores only what the KG answered (RecordingKG); reads recompute the proposal
+       and verification offline (ReplayKG) against the current saved decisions, so reading never
+       calls the network and nothing is written but the snapshot. `REFERENCE_KG_REPLAY` (a file or
+       a directory of `<case>.json`) replays recorded answers for tests and offline demos.
+
+256. **The two vertical slices, and what they show (reviewer-authored test interpretations).**
+     - Table, MAmmoTab "Los Angeles", "link each club to its season-specific entity": 18 cells in
+       scope, 17 changed to club-season items, all retrieved beyond GRASP's candidates; the club is
+       read from the division column (NL West → Dodgers, AL West → Angels), which fixes GRASP's
+       2007/2009 AL West links to the Dodgers; 2019 abstains (no matching Wikidata season item).
+     - Text, AIDA "England", "England as a competing side links to England's national team in the
+       report's sport": 27 in scope (datelines, news, golf and squash excluded), 25 already
+       supported, 2 proposed. One of them ("the European championship in England") is supported yet
+       wrong: the interpretation, not the verifier, must be refined, which the reviewer can do.
+     - Recorded with `scripts/record_compilation_kg.py` (live Wikidata, 2026-11-04); the View 3 test
+       fixture by `scripts/record_compilation_ui_fixture.py`.
+     - Limits: the division → club mapping is an approved assumption, not KG-checked (Wikidata has
+       no MLB division statements); compiled drafts are annotation-scope, so they override broader
+       saved decisions and conflict with same-level ones; regular expressions in predicates are
+       bounded in length but not sandboxed; conventions are still per population (cross-population
+       reach is Milestone 4); View 4's compliance overlay and plan approval/export are not built.
+
+## 2026-11-04 — Compliance semantics, decision precedence, safe predicates (Milestone 3)
+
+257. **Saved human decisions prevail over compiled proposals; contradictions are never ordered (supersedes the compiled-draft behaviour of 255).**
+     Found: an annotation-scope compiled draft outranked a broader saved decision through the
+     planner's specificity order, and the saved decision did not even appear as blocked. Now, from
+     the planner's exact scope membership of the SAVED decisions alone:
+     1. An occurrence that any saved active decision covers (`in`), stops (`stopped`, a
+        counterexample) or lists as an exception (`excluded`) is human-governed. The proposal is not
+        eligible there; the human decision's outcome stays. If the human outcome already has the
+        proposed target the occurrence is `no_change` ("consistent").
+     2. An approved exception (an occurrence in a saved decision's exclusions) is respected as a
+        human decision, and is named as an exception to this convention when that decision cites it.
+     3. Saved decisions that contradict each other (`conflicting` in the saved plan) remain an
+        unresolved conflict. No ordering, recency or specificity rule picks a winner.
+     4. Another authorized convention with an approved, current interpretation that also applies is
+        an overlap: consistent when its latest compilation resolves the same target; unresolved
+        (not eligible) when it resolves another target, abstains, or was never compiled.
+     5. Only ELIGIBLE occurrences become planner drafts (annotation scope, citing the convention);
+        abstentions are not drafted (no defer). The preview plans saved decisions plus those drafts,
+        and `precedence.preserved` CHECKS that every other occurrence's outcome equals the saved
+        plan's; the UI shows the check. Previews write nothing (tested for text and table: annotation
+        records, decision versions and the case fixture are unchanged).
+
+258. **Six separate per-occurrence assessments; passing obligations is not correctness.**
+     applicability (in_scope / out_of_scope / indeterminate when a field is missing); obligations
+     (passed / failed / indeterminate, clause by clause, on the ASSESSED label: the proposal, the
+     label a human decision keeps, or the current one when there is no proposal); evidence
+     (sufficient / insufficient / contradictory, with provenance: context fields, recorded KG
+     retrieval and statements, reviewer-visible human references; AI sources are listed and never
+     decide; only a non-working human reference can contradict); conflicts (human decision, approved
+     exception, human conflict, convention overlap, each with its resolution); semantic adjudication
+     (`not_performed`, always, with an explicit note); eligibility (eligible / needs_review /
+     no_change / not_eligible / not_applicable, with every reason). A proposal whose obligations
+     pass but that a human reference contradicts is `needs_review` and stays out of the plan:
+     AIDA England "the European championship in England" (CleanCoNLL: the country). The words
+     "supported" and "violated" are retired; the UI never calls a link correct.
+
+259. **Interpretation predicates are declarative; no operand is executed.**
+     Regular expressions (`matches`) are removed. Operators: in, not_in, contains, not_contains,
+     word-aligned starts_with / ends_with / has_word / not_has_word, is_year, starts_with_date,
+     exists, not_exists. Operands: 1–120 printable characters, at most 40 per predicate; unary
+     operators take none. Only fixed internal patterns run, linear over a field truncated to 4000
+     characters. `validate_for_case` rejects (HTTP 422, before storing; and as feedback to the agent)
+     a row predicate on text, an unknown feature key or an unknown column header. The compiler
+     prompt is `convention-compiler-v2`.
+
+## 2026-11-04 — Consequence-driven visual steering (View 4 → View 3)
+
+260. **Select → challenge → refine → preview → authorize, on the existing views and models.**
+     - View 4 selection: click a petal or a mention (selects it; the petal's exact occurrences are
+       listed), Shift-click extends, a click on empty space or "Clear selection" resets. Selections
+       are stable occurrence ids; the selection is the cross-view highlight. In consequence state
+       (View 3 compiled an interpretation; its compilation is shared as `compiled`) View 4 draws the
+       compiled plan, and the inspector lists each selected occurrence's current → proposed target,
+       eligibility, the scope clause and evidence flags, with View 2 links. In exploration state no
+       challenge action exists and the inspector says why.
+     - Challenge (inspector "Challenge" tab), one of: outside intended scope; wrong target;
+       insufficient evidence. A challenge is versioned (`reference_challenges*`, migration 0016)
+       and keeps the occurrences, the convention, interpretation and pinned compilation versions,
+       the original proposals, the reviewer's feedback, the proposed action and the preview.
+     - Refinements, all in existing structures: an occurrence EXCEPTION (new `exceptions` list of
+       the interpretation, by occurrence id) or a declarative SCOPE RESTRICTION (`outside_scope`
+       predicate), each carrying `origin: "challenge …"`; a wrong target or withheld proposal is a
+       reviewer's per-occurrence decision (explicit_label / defer), never a convention change.
+       Restriction suggestions come only from label-free context the selected occurrences share
+       (a feature value, a row value, the word just before or after), each with the exact
+       occurrences it excludes, including those not selected; never from spatial proximity, never
+       authorized. The compiler agent does not re-link single occurrences or fetch more evidence,
+       and the UI says so instead of simulating it.
+     - What-if (`POST /interpretations/{id}/what-if`): baseline and candidate are both evaluated
+       over the same pinned compilation's recorded KG answers and the current saved decisions
+       (drafted decisions count as saved, so human precedence holds). Per-occurrence differences are
+       classified (newly proposed, withheld, needs review, withdrawn out of scope, target changed,
+       applicability / obligations / eligibility changed, conflict new / resolved, outcome changed)
+       with the reasons responsible. A candidate that needs an unrecorded KG answer is reported as
+       incomplete with the reason; no counts are invented. Nothing is written.
+     - View 4 compares A (compiled baseline) with B (the reviewer-drafted refinement) through the
+       existing A/B mechanism, driven by the backend's differences; radial positions, petals and
+       scales are unchanged (tested by comparing every glyph transform and petal path). A petal
+       whose occurrences all differ has a solid outline, a mixed one a dashed outline.
+     - "Review refinement in View 3" drafts the action on the challenge and opens a review box at
+       the top of View 3 (provenance, exact change, predicted impact). "Authorize refinement"
+       saves an interpretation refinement as a new version (proposed by the reviewer, answering the
+       challenge) and approves it — approval marks the challenge authorized with that version — or
+       saves the drafted decisions and resolves the challenge; then it recompiles. Recompiling reads
+       the earlier compilation's recorded answers first (ChainKG), so the authorized consequences
+       are traceable to the exact version and the evidence they were previewed on.
+
+## 2026-11-05 — Teach by examples; BioDivTab; table dataset audit
+
+261. **Teach by examples is a second way to author the same convention, not a second rule engine.**
+     - View 3 A "Teach by examples" lists the case's real occurrences in their context (a text
+       mention in its passage with its document; a table cell with its header, row neighbours,
+       table id, row and whether the table is a collected original or an augmented variant). The
+       reviewer marks each as Applies / Does not apply / Unsure, singly or for checked rows, and can
+       import the cross-view selection (View 1 patterns, View 4 petal / Shift-click selection, the
+       selected mention), whose origin is recorded with the mark.
+     - Examples only help write the existing structures: a ConventionDraft and an
+       InterpretationBody (WHEN = `applies_when`, THEN = `target`, EXCEPT = `outside_scope` and
+       occurrence `exceptions`). The structured controls offer the closed field and operator sets of
+       interpretation.py; no JSON or pattern is needed, and the JSON editor stays as "Advanced".
+       The convention text is composed from the structure (each clause is the exact wording written
+       into the text the reviewer authorizes), so grounding is checkable; agent assumptions keep
+       their own clause and stay visible as inferences.
+     - `POST /cases/{id}/examples/scope` reports, per condition, the occurrences it matches (or
+       cannot read) and how many marked examples it keeps or loses; `suggest-scope` is a
+       DETERMINISTIC, label-blind suggestion (one context condition with the fewest values that
+       keeps every "applies" and drops the "does not apply" examples; then an outside-scope
+       condition; then named exceptions for negatives identical to a positive in every field). It
+       never suggests a target and is not a confidence. `suggest-convention` asks the compiler agent
+       (prompt `convention-compiler-v2+examples-v1`) with the examples' label-free context; 503 when
+       no agent is configured, nothing stored; the agent may not name exceptions. A body is recorded
+       as the agent's only if it is structurally the server's own suggestion (by id), otherwise as
+       the reviewer's edit of it; a client cannot claim agent authorship.
+     - `POST /cases/{id}/convention-drafts/preview` evaluates the unsaved draft exactly as a
+       compilation (same `evaluate`, current saved decisions, other approved conventions) and returns
+       it with each example's agreement; it writes nothing to the database (KG answers are cached in
+       memory for re-previews; with REFERENCE_KG_REPLAY they come from the recorded snapshot). View 4
+       and the dock show it as "What-if preview · not authorized" against the saved plan; it cannot
+       be challenged until authorized, and it is withdrawn when the builder closes.
+     - Authorization is explicit, needs a current preview and a reason, and is the existing
+       lifecycle: the convention is recorded (v1) and authorized (v2), and the interpretation is
+       PROPOSED against v2 with the marked examples stored as provenance (`examples` on the
+       interpretation payload, carried to every later version, kept through edit and undo). The
+       interpretation still needs its own approval; compiling proposes repairs; nothing is applied.
+       Everything is validated before the first write.
+
+262. **A target constraint may compare text (a taxon name).** `compare: "text"` reads a field as
+     text (`parse: "text"`, bounded to 120 characters) and checks it against the entity's string
+     statements (case-insensitive equality), e.g. P225 (taxon name) from the cell. Retrieval adds a
+     string triple to the SPARQL query; no operand is executed.
+
+263. **BioDivTab is integrated as a governed table dataset (planner manifest `biodivtab-r3`).**
+     - Cells come from the ingested benchmark tables with the benchmark CSV's own header row
+       (verified equal to the ingested columns); whether a table is a collected original (from the
+       `input_data` workbooks) or an augmented variant is checked and recorded per cell.
+     - The working annotation is the stored `gpt-5.6-terra` CEA run (Wikidata). An undocumented
+       interactive-session run on another table is excluded. The run stored one candidate per cell
+       (its own link) and there is no KG candidate cache for these values, so View 3 B can only
+       keep, set NIL or mark "not in the knowledge base"; other targets come from a convention's
+       Wikidata retrieval (e.g. the rank convention: P225 from the cell, P105 from the column
+       header). The case is selected label-blind (a value the run links in ≥ 2 columns or tables).
+     - The CEA ground truth is written only to `app/evaluation/gold/reference_planner/`; no
+       reviewer-visible case, response or prompt contains it (tested).
+     - The manifest id differs from the legacy table workspace's `biodivtab` key, so
+       `?dataset=biodivtab-r3` opens the planner and `?dataset=biodivtab` the legacy workspace.
+
+264. **Table dataset audit, and what is not integrated.**
+     - Dataset picker: text datasets, table datasets (BioDivTab), then the legacy table workspace.
+       MAmmoTab and MAmmoTab25 are development fixtures: not listed unless open; their fixtures and
+       routes are unchanged.
+     - Tough Tables (Wikidata split, `ToughTablesR2-WD`): listed and loaded in the legacy
+       workspace, but it has no baseline annotation run (only targets and ground truth), so there is
+       nothing under repair. Using its ground truth as the working annotation would make gold the
+       prediction, which is not allowed; the governed workflow therefore needs a new, documented
+       annotation run first. Not integrated in the planner.
+     - TabEL / WikiTables: no data is present in this repository; integrating it would need the
+       corpus and a baseline linker run. Assessed only; not integrated.
+
+## 2026-11-05 — Finalization: View 3 composer, live interpretation, challenge → AI revision
+
+265. **View 3 A defaults to a concise composer; B is collapsed.** One intent sentence, optional
+     Applies / Does not apply chips (the selected occurrence, the cross-view selection, or the full
+     list on demand), "Interpret with AI" (the convention compiler, explicit, nothing stored), a
+     readable WHEN / THEN / EXCEPT summary, details behind "Edit details" and JSON behind
+     "Advanced". A step strip (Describe → Interpret → Preview → Authorize → Approve → Compile) and a
+     "Next:" line say what is required; the interpretation card says the same for approve / compile.
+     The five-field editor stays as "Full text editor". B (one-off decisions) opens on request, on
+     View 4's "Refine decision" or a verification amendment, and whenever a decision draft exists.
+     Authorization, approval and compilation are unchanged; nothing is approved implicitly.
+
+266. **The compiler feeds validator rejections back once.** The structured-output schema cannot
+     express the body's cross-field rules; the first live call (gpt-5.6-sol, reddit-el-administration)
+     returned a field-to-entity constraint without a map and failed validation. A rejection now uses
+     the compiler's single retry, like ungrounded clauses; a second invalid answer is reported (502),
+     never repaired. A live, structurally valid interpretation is not evidence of faithfulness: the
+     recorded run overfit scope to example phrases and used P6 (head of government) = Donald Trump,
+     which Wikidata resolves to two non-presidency items, so nothing was proposed.
+
+267. **A View 4 challenge can inform an AI revision (explicit, optional).**
+     `POST /challenges/{id}/agent-revision` (outside scope, wrong target) sends the convention, the
+     current interpretation, the challenged occurrences' label-free context with their current link
+     and proposal, and the reviewer's feedback to the same compiler (`+revision-v1`). Nothing is
+     stored; reviewer exceptions are kept. The option is previewed with the existing what-if and
+     authorized in View 3 like any refinement; the saved version records the agent as its author
+     only when it is the server's own suggestion, unchanged. No loop runs on its own; the planner is
+     unchanged.

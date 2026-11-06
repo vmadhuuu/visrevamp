@@ -11,7 +11,7 @@ import type {
   RuntimeEntity,
 } from "../types";
 import { emptyWorkingBoundary, type WorkingBoundary } from "../state/boundaryState";
-import type { CorrectionSelectionSource } from "../views/evidence-workbench/EntityCandidatesView";
+import type { CorrectionSelectionSource } from "../views/evidence-workbench/evidenceModel";
 
 const ACTIONS = [
   "Retrieve additional candidates before reannotation.",
