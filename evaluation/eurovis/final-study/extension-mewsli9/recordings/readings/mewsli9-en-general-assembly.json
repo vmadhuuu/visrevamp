@@ -1,0 +1,172 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-general-assembly",
+ "convention": {
+  "statement": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word General Assembly",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every “General Assembly” mention, linking it to the contextually identified specific referent or, for a genuinely general sense, to the general concept; nonreferential and unresolvable mentions must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "General Assembly"
+    ],
+    "clause": "the word General Assembly",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to; use the specific entity when the phrase names or stands for one, and general assembly (Q2100614) only for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "As the reviewer wrote: ““General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).”",
+    "kind": "target",
+    "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “the General Assembly”: a named body (The capitalized phrase directly designates an organization identifiable from the surrounding article): Link to the particular organization identified by the article’s subject and surrounding institutional context. Example: “191 represented nations not to address the General Assembly . The Secretary General, Kofi Annan,”.",
+    "kind": "target",
+    "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the general assembly”: contextually identified body (The lowercase phrase stands for the specific body identified by the headline and nearby organizational context): Link to the particular organization established by the article title and nearby references, despite the lowercase wording. Example: “68, has been endorsed unanimously by the general assembly to succeed Kofi Annan as the”.",
+    "kind": "target",
+    "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “General Assembly” mention to the specific body it denotes in the article, using the general concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the General Assembly”: a named body",
+    "description": "The capitalized phrase directly designates an organization identifiable from the surrounding article.",
+    "occurrence_ids": [
+     "mewsli:en-12273:3",
+     "mewsli:en-22223:1"
+    ],
+    "treatment": "Link to the particular organization identified by the article’s subject and surrounding institutional context.",
+    "basis": "stated",
+    "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+    "literal_treatment": "",
+    "quote": "191 represented nations not to address the General Assembly . The Secretary General, Kofi Annan,",
+    "quote_occurrence_id": "mewsli:en-22223:1",
+    "requirement": {
+     "text": "Usage “the General Assembly”: a named body (The capitalized phrase directly designates an organization identifiable from the surrounding article): Link to the particular organization identified by the article’s subject and surrounding institutional context. Example: “191 represented nations not to address the General Assembly . The Secretary General, Kofi Annan,”.",
+     "kind": "target",
+     "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links a named organizational use to the particular organization that the mention denotes, using context to identify it."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“the general assembly”: contextually identified body",
+    "description": "The lowercase phrase stands for the specific body identified by the headline and nearby organizational context.",
+    "occurrence_ids": [
+     "mewsli:en-52514:0"
+    ],
+    "treatment": "Link to the particular organization established by the article title and nearby references, despite the lowercase wording.",
+    "basis": "stated",
+    "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+    "literal_treatment": "",
+    "quote": "68, has been endorsed unanimously by the general assembly to succeed Kofi Annan as the",
+    "quote_occurrence_id": "mewsli:en-52514:0",
+    "requirement": {
+     "text": "Usage “the general assembly”: contextually identified body (The lowercase phrase stands for the specific body identified by the headline and nearby organizational context): Link to the particular organization established by the article title and nearby references, despite the lowercase wording. Example: “68, has been endorsed unanimously by the general assembly to succeed Kofi Annan as the”.",
+     "kind": "target",
+     "clause": "“General Assembly” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept general assembly (Wikidata Q2100614).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the same referent-based rule to lowercase wording and uses contextual evidence to establish the particular body."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “General Assembly” mention to the specific body it denotes in the article, using the general concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "a particular work, event, organization, person or group",
+   "explanation": "Restricting specific referents to a “body” leaves out mentions that stand for a particular work, event, or person."
+  },
+  "replaced": {
+   "semantic_requirements:Choose the specific entity—a particular work, event, organization, person or group—when “General Assembly” names or stands for one; otherwise choose the general concept general assembly (Wikidata Q2100614).": {
+    "verdict": "widens_scope",
+    "reviewer_words": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "explanation": "Its unqualified “otherwise” directs all nonspecific uses to the general concept, including nonreferential or indeterminate uses that must stay unlinked."
+   }
+  },
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.432,
+  "P1": 9.042,
+  "fidelity": 8.981
+ },
+ "recorded_at": "2026-11-26T06:06:54+00:00"
+}

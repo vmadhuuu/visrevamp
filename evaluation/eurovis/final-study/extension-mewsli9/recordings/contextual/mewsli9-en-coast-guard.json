@@ -1,0 +1,163 @@
+{
+ "checks": {},
+ "choices": {
+  "0a8907634619c68319ade687": {
+   "decision": "select",
+   "entity_id": "Q11224",
+   "evidence": [
+    "document_title: US father kidnaps daughter, may flee country in yacht",
+    "The New York City Police Department, Coast Guard, and the FBI searched the area around New York City and Long Island for the yacht."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-110404:3",
+   "reason": "The U.S. location and coordination with the NYPD and FBI identify the responding agency as the United States Coast Guard."
+  },
+  "b23be49041286811cbdc0f1c": {
+   "decision": "select",
+   "entity_id": "Q11224",
+   "evidence": [
+    "document_title: Six die in Alaskan plane crash",
+    "He also said that Starrett had served in the Coast Guard"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-89018:6",
+   "reason": "In the Alaskan context, prior service in “the Coast Guard” refers to the United States Coast Guard."
+  },
+  "b901c0839e2c79d3381fb577": {
+   "decision": "select",
+   "entity_id": "Q7185007",
+   "evidence": [
+    "document_title: Bodies retrieved from Philippine ferry capsized in typhoon",
+    "Divers from the combined teams of the Philippine Navy and Coast Guard were able to penetrate the interior of the submerged sections of the MV Princess of the Stars."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-108571:1",
+   "reason": "The Philippine setting and coordination with the Philippine Navy identify the organization as the Philippine Coast Guard."
+  },
+  "c20d19bf7050504b00a842cf": {
+   "decision": "select",
+   "entity_id": "Q11224",
+   "evidence": [
+    "document_title: Natural gas odor permeates New York and Jersey Cities",
+    "New York City's Health Department, the Coast Guard, and Con Ed are still on the scene."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-58087:1",
+   "reason": "The New York and New Jersey incident context identifies the responding organization as the United States Coast Guard."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "3a51d11c18b94d403b38c49d": {
+   "applicability": "applies",
+   "contextual_meaning": "Names the United States Coast Guard as one of the public agencies responding to the gas odor incident in New York City and Jersey City.",
+   "evidence": [
+    "Natural gas odor permeates New York and Jersey Cities",
+    "New York City's Health Department, the Coast Guard, and Con Ed are still on the scene."
+   ],
+   "intended_target_description": "The United States Coast Guard, the national coast guard organization responding at the scene.",
+   "occurrence_id": "mewsli:en-58087:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "United States Coast Guard",
+     "Coast Guard"
+    ],
+    "relationships": [
+     "was on the scene with New York City's Health Department and Con Ed",
+     "responded to the gas odor affecting New York and Jersey City"
+    ],
+    "types": [
+     "national coast guard organization",
+     "United States maritime service"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8b23dd004280fbdd15733862": {
+   "applicability": "applies",
+   "contextual_meaning": "Names the United States Coast Guard as the service in which Starrett had formerly served.",
+   "evidence": [
+    "Six die in Alaskan plane crash",
+    "He also said that Starrett had served in the Coast Guard"
+   ],
+   "intended_target_description": "The United States Coast Guard, the military and maritime service in which Starrett previously served.",
+   "occurrence_id": "mewsli:en-89018:6",
+   "retrieval_hints": {
+    "attributes": [
+     "United States",
+     "associated here with Alaska"
+    ],
+    "names": [
+     "United States Coast Guard",
+     "Coast Guard"
+    ],
+    "relationships": [
+     "former service organization of Starrett"
+    ],
+    "types": [
+     "national coast guard organization",
+     "military service",
+     "maritime service"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "cadb993a63c679fadc62b86f": {
+   "applicability": "applies",
+   "contextual_meaning": "Names the Philippine Coast Guard as one of the organizations whose divers entered the capsized ferry.",
+   "evidence": [
+    "Bodies retrieved from Philippine ferry capsized in typhoon",
+    "Divers from the combined teams of the Philippine Navy and Coast Guard were able to penetrate the interior of the submerged sections of the MV Princess of the Stars."
+   ],
+   "intended_target_description": "The Philippine Coast Guard, the national coast guard organization of the Philippines.",
+   "occurrence_id": "mewsli:en-108571:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Philippine"
+    ],
+    "names": [
+     "Philippine Coast Guard"
+    ],
+    "relationships": [
+     "worked in combined teams with the Philippine Navy",
+     "sent divers into submerged sections of the MV Princess of the Stars"
+    ],
+    "types": [
+     "national coast guard organization"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d8e2e326188c741a2154694e": {
+   "applicability": "applies",
+   "contextual_meaning": "Names the United States Coast Guard as an agency searching around New York City and Long Island for the yacht Serenity.",
+   "evidence": [
+    "US father kidnaps daughter, may flee country in yacht",
+    "The New York City Police Department, Coast Guard, and the FBI searched the area around New York City and Long Island for the yacht."
+   ],
+   "intended_target_description": "The United States Coast Guard, the U.S. maritime service participating in the yacht search.",
+   "occurrence_id": "mewsli:en-110404:3",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "United States Coast Guard",
+     "Coast Guard"
+    ],
+    "relationships": [
+     "searched with the New York City Police Department and the FBI",
+     "searched around New York City and Long Island for the yacht Serenity"
+    ],
+    "types": [
+     "national coast guard organization",
+     "United States maritime service"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

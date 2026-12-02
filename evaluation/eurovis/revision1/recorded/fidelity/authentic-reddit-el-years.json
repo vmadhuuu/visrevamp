@@ -1,0 +1,79 @@
+{
+ "case": "reddit-el-years",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “years” to the specific thing it denotes when context establishes one; otherwise link genuine temporal uses to year (Q577) and leave nonreferential uses unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “over/in/a few years”: an indefinite time span: Link to the general concept year (Q577)."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “five years ago” or “for 40 years”: a quantified time span: Link to the general concept year (Q577)."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity that “years” names or stands for in the comment or thread, otherwise the general concept year (Q577) for the general temporal sense."
+  },
+  {
+   "id": "r1",
+   "statement": "Choose the specific entity that “years” names or stands for in the comment or its thread; otherwise choose the general concept year (Q577) only when it has the general temporal sense."
+  },
+  {
+   "id": "r2",
+   "statement": "Leave “years” unlinked when it is an interjection, a form of address, or part of an idiom."
+  },
+  {
+   "id": "r3",
+   "statement": "Leave “years” unlinked when its referent cannot be established from the comment or its thread."
+  }
+ ]
+}

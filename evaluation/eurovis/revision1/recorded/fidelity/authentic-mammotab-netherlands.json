@@ -1,0 +1,79 @@
+{
+ "case": "mammotab-netherlands",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the context-based entity selection rule and the requirement to leave underdetermined cells unlinked."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It applies the rule to a country or state field while retaining the entity denoted by the cell as the target."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It applies the same contextual-disambiguation rule to a government field without changing the target identity."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly leaves the cell unlinked when neither the field nor the remaining table context establishes a specific entity."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It directly restates that the target is the specific entity denoted by the cell as determined from the table context."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It faithfully restates the prescribed contextual method for selecting among same-named entities."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the instruction to leave the cell unchanged when the table does not disambiguate the entity."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link each “Netherlands” table cell to the specific entity its column and row identify, and leave it unlinked when the table provides insufficient evidence."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “Netherlands” in an identifiable country or state field: Link to the specific country or state entity established by the column and corroborating row values."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “Netherlands” in a government field: Link to the specific government entity established by the Government column and its website."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “Netherlands” with generic or corrupted fields: Leave the cell unlinked because neither its field nor the rest of the table establishes a specific entity."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity denoted by “Netherlands” in the table, determined from the column header, caption, and rest of the row."
+  },
+  {
+   "id": "r1",
+   "statement": "Determine the entity from the column header, the caption and the rest of the row, choosing the specific same-named entity that the row means."
+  },
+  {
+   "id": "r2",
+   "statement": "Leave the cell unchanged when the table does not establish which entity it denotes."
+  }
+ ]
+}

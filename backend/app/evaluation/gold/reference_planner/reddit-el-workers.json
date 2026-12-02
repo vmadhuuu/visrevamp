@@ -1,0 +1,77 @@
+{
+ "case_id": "reddit-el-workers",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:comment:e5c8ddr:3": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q13440398",
+       "title": "Workforce"
+      },
+      "annotators": 1,
+      "surface": "workers",
+      "start": 43,
+      "end": 50
+     }
+    ]
+   }
+  },
+  "reddit:comment:ef2boow:7": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q13440398",
+       "title": "Workforce"
+      },
+      "annotators": 1,
+      "surface": "workers",
+      "start": 427,
+      "end": 434
+     }
+    ]
+   }
+  },
+  "reddit:comment:en7jffa:2": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q13440398",
+     "title": "Workforce"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q13440398",
+       "title": "Workforce"
+      },
+      "annotators": 2,
+      "surface": "workers",
+      "start": 26,
+      "end": 33
+     }
+    ]
+   }
+  }
+ }
+}

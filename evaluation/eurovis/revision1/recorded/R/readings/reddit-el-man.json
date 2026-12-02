@@ -1,0 +1,242 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-man",
+ "condition": "R",
+ "convention": {
+  "statement": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word man",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “man” by linking referential uses to the entity identified by the comment or thread, using man (Q8441) for the general sense, and leaving nonreferential or unestablished uses unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "man"
+    ],
+    "clause": "the word man",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “man” refers in the comment or its thread: a particular work, event, organization, person or group when it denotes one, or man (Q8441) when used in the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine from the comment or its thread what “man” refers to and select the specific entity when it names or stands for a particular work, event, organization, person or group; otherwise select the general concept man (Wikidata Q8441).",
+    "kind": "target",
+    "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Leave the occurrence unlinked when it does not refer to anything, including an interjection, a form of address, or part of an idiom, or when its referent cannot be established.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “Man, you ain't kidding”: interjection or address (“Man” expresses emotion or conversational emphasis rather than referring to anyone): Leave it unlinked because it has no referent. Example: “Man , you ain't kidding. I want”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “if a man”: generic sense (The noun refers generally to any male person rather than one particular individual): Link to the general concept man, Wikidata Q8441. Example: “Imagine if a man had said that, like Federer says,”.",
+    "kind": "target",
+    "clause": "otherwise the general concept man (Wikidata Q8441).",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Man cleared”: unnamed particular person (A headline denotes a particular person but does not identify that person by name in the supplied context): Find the particular person from the post or thread; if the referent cannot be established, leave it unlinked. Example: “Man cleared of rape after Facebook message”.",
+    "kind": "target",
+    "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “man” to the particular person or group it denotes when identifiable from context, use the general concept for generic humanity, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Man, you ain't kidding”: interjection or address",
+    "description": "“Man” expresses emotion or conversational emphasis rather than referring to anyone.",
+    "occurrence_ids": [
+     "reddit:comment:dsekfbn:0",
+     "reddit:comment:duq0z30:0"
+    ],
+    "treatment": "Leave it unlinked because it has no referent.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Man , you ain't kidding. I want",
+    "quote_occurrence_id": "reddit:comment:duq0z30:0",
+    "requirement": {
+     "text": "Usage “Man, you ain't kidding”: interjection or address (“Man” expresses emotion or conversational emphasis rather than referring to anyone): Leave it unlinked because it has no referent. Example: “Man , you ain't kidding. I want”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“This man”: an identifiable person",
+    "description": "The noun denotes a particular person identified by the title or nearby text.",
+    "occurrence_ids": [
+     "reddit:comment:duapk27:4",
+     "reddit:comment:duapk27:7",
+     "reddit:comment:dujxwdc:15",
+     "reddit:comment:dv0idug:2",
+     "reddit:post:auscbe:1"
+    ],
+    "treatment": "Link to the particular person identified from the comment, title, or thread.",
+    "basis": "stated",
+    "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "day out to DO YOUR JOB. This man died doing his job, as he",
+    "quote_occurrence_id": "reddit:comment:duapk27:7",
+    "requirement": {
+     "text": "Usage “This man”: an identifiable person (The noun denotes a particular person identified by the title or nearby text): Link to the particular person identified from the comment, title, or thread. Example: “day out to DO YOUR JOB. This man died doing his job, as he”.",
+     "kind": "target",
+     "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "widens_scope",
+     "reviewer_words": "in the comment or its thread",
+     "explanation": "It additionally permits identification from a title, potentially linking an occurrence whose referent cannot be established from the comment or thread."
+    },
+    "approval_requirement": {
+     "text": "Usage “This man”: an identifiable person (The noun denotes a particular person identified by the title or nearby text): Link to the particular person identified from the comment, title, or thread. Example: “day out to DO YOUR JOB. This man died doing his job, as he”.",
+     "kind": "target",
+     "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k2",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k3",
+    "name": "“if a man”: generic sense",
+    "description": "The noun refers generally to any male person rather than one particular individual.",
+    "occurrence_ids": [
+     "reddit:comment:e5ocpag:1",
+     "reddit:post:7svcim:0"
+    ],
+    "treatment": "Link to the general concept man, Wikidata Q8441.",
+    "basis": "stated",
+    "clause": "otherwise the general concept man (Wikidata Q8441).",
+    "literal_treatment": "",
+    "quote": "Imagine if a man had said that, like Federer says,",
+    "quote_occurrence_id": "reddit:comment:e5ocpag:1",
+    "requirement": {
+     "text": "Usage “if a man”: generic sense (The noun refers generally to any male person rather than one particular individual): Link to the general concept man, Wikidata Q8441. Example: “Imagine if a man had said that, like Federer says,”.",
+     "kind": "target",
+     "clause": "otherwise the general concept man (Wikidata Q8441).",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“Man cleared”: unnamed particular person",
+    "description": "A headline denotes a particular person but does not identify that person by name in the supplied context.",
+    "occurrence_ids": [
+     "reddit:post:7ni6op:0",
+     "reddit:post:8gyakx:0",
+     "reddit:post:8vofqg:0"
+    ],
+    "treatment": "Find the particular person from the post or thread; if the referent cannot be established, leave it unlinked.",
+    "basis": "stated",
+    "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Man cleared of rape after Facebook message",
+    "quote_occurrence_id": "reddit:post:7ni6op:0",
+    "requirement": {
+     "text": "Usage “Man cleared”: unnamed particular person (A headline denotes a particular person but does not identify that person by name in the supplied context): Find the particular person from the post or thread; if the referent cannot be established, leave it unlinked. Example: “Man cleared of rape after Facebook message”.",
+     "kind": "target",
+     "clause": "“man” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “man” to the particular person or group it denotes when identifiable from context, use the general concept for generic humanity, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept man (Wikidata Q8441)",
+   "explanation": "It limits particular targets to people or groups and the general target to generic humanity, omitting the governed work, event, organization, and other general-man uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.968,
+  "P1": 8.358,
+  "fidelity": 12.412
+ }
+}

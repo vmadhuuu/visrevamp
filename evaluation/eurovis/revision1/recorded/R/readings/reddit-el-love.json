@@ -1,0 +1,244 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-love",
+ "condition": "R",
+ "convention": {
+  "statement": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word love",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “love.” Link each occurrence to the specific entity it contextually refers to, or to the general concept love (Q316) when used in the general sense. Keep it unlinked when it has no referent or the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "love"
+    ],
+    "clause": "the word love",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “love” in the comment or thread: a contextually established specific entity when it names or stands for one; otherwise the general concept love (Q316) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity—a particular work, event, organization, person or group—when “love” names or stands for one; otherwise choose the general concept love (Wikidata Q316).",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything, including an interjection, form of address, or part of an idiom, or whose referent cannot be established, must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “love” to the specific thing it denotes when context establishes one, use the general concept for love itself, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “love and charity”: general sense (The noun denotes love as an abstract value or general concept rather than a particular referent): Link to the general concept love (Wikidata Q316). Example: “poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “love” to the specific thing it denotes when context establishes one, use the general concept for love itself, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“love the MCU movies”: named object",
+    "description": "The verb directly takes a named person, work, or group as its object.",
+    "occurrence_ids": [
+     "reddit:comment:ds2vl47:0",
+     "reddit:comment:e15uj5e:0"
+    ],
+    "treatment": "Link to the named person, work, organization, or group serving as the object of “love.”",
+    "basis": "stated",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Love Lukaku , his passion and drive",
+    "quote_occurrence_id": "reddit:comment:e15uj5e:0",
+    "requirement": {
+     "text": "Usage “love the MCU movies”: named object (The verb directly takes a named person, work, or group as its object): Link to the named person, work, organization, or group serving as the object of “love.”. Example: “Love Lukaku , his passion and drive”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "“love” links to what it refers to",
+     "explanation": "It links “love” to the grammatical object—the thing that is loved—rather than to what “love” itself refers to or stands for."
+    },
+    "approval_requirement": {
+     "text": "Usage “love the MCU movies”: named object (The verb directly takes a named person, work, or group as its object): Link to the named person, work, organization, or group serving as the object of “love.”. Example: “Love Lukaku , his passion and drive”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k1",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k2",
+    "name": "“love it”: contextual antecedent",
+    "description": "A pronoun or demonstrative after “love” points to a particular action, event, or situation established by the surrounding context.",
+    "occurrence_ids": [
+     "reddit:comment:dtkrwgv:0",
+     "reddit:comment:dun46i2:2",
+     "reddit:comment:eahb91n:3",
+     "reddit:post:7vrnwh:2"
+    ],
+    "treatment": "Link to the particular event, action, or situation identified by the nearby text, title, or thread.",
+    "basis": "stated",
+    "clause": "“love” links to what it refers to in the comment or its thread",
+    "literal_treatment": "",
+    "quote": "I love this move. It makes ryan explicitly",
+    "quote_occurrence_id": "reddit:comment:dtkrwgv:0",
+    "requirement": {
+     "text": "Usage “love it”: contextual antecedent (A pronoun or demonstrative after “love” points to a particular action, event, or situation established by the surrounding context): Link to the particular event, action, or situation identified by the nearby text, title, or thread. Example: “I love this move. It makes ryan explicitly”.",
+     "kind": "target",
+     "clause": "“love” links to what it refers to in the comment or its thread",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "“love” links to what it refers to",
+     "explanation": "It links “love” to the antecedent of “it,” which is the object of loving, rather than to what “love” itself refers to or stands for."
+    },
+    "approval_requirement": {
+     "text": "Usage “love it”: contextual antecedent (A pronoun or demonstrative after “love” points to a particular action, event, or situation established by the surrounding context): Link to the particular event, action, or situation identified by the nearby text, title, or thread. Example: “I love this move. It makes ryan explicitly”.",
+     "kind": "target",
+     "clause": "“love” links to what it refers to in the comment or its thread",
+     "origin": "intent:approved:k2",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k3",
+    "name": "“love that…”: clausal object",
+    "description": "The verb expresses approval of the specific event or state described by its following clause or infinitive.",
+    "occurrence_ids": [
+     "reddit:comment:dujxwdc:1",
+     "reddit:post:7pxqgu:0"
+    ],
+    "treatment": "Link to the specific event or state expressed by the complement when it can be established from context.",
+    "basis": "stated",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "I fucking love that he crushed Roy Moore. Great",
+    "quote_occurrence_id": "reddit:comment:dujxwdc:1",
+    "requirement": {
+     "text": "Usage “love that…”: clausal object (The verb expresses approval of the specific event or state described by its following clause or infinitive): Link to the specific event or state expressed by the complement when it can be established from context. Example: “I fucking love that he crushed Roy Moore. Great”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "“love” links to what it refers to",
+     "explanation": "It links “love” to the event or state expressed by its clausal complement rather than to what “love” itself refers to or stands for."
+    },
+    "approval_requirement": {
+     "text": "Usage “love that…”: clausal object (The verb expresses approval of the specific event or state described by its following clause or infinitive): Link to the specific event or state expressed by the complement when it can be established from context. Example: “I fucking love that he crushed Roy Moore. Great”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k3",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k4",
+    "name": "“love and charity”: general sense",
+    "description": "The noun denotes love as an abstract value or general concept rather than a particular referent.",
+    "occurrence_ids": [
+     "reddit:post:a9b94q:9"
+    ],
+    "treatment": "Link to the general concept love (Wikidata Q316).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000",
+    "quote_occurrence_id": "reddit:post:a9b94q:9",
+    "requirement": {
+     "text": "Usage “love and charity”: general sense (The noun denotes love as an abstract value or general concept rather than a particular referent): Link to the general concept love (Wikidata Q316). Example: “poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “love” to the specific thing it denotes when context establishes one, use the general concept for love itself, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.365,
+  "P1": 8.447,
+  "fidelity": 4.738
+ }
+}

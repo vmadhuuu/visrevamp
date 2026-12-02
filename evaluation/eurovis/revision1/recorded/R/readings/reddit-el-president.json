@@ -1,0 +1,281 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-president",
+ "condition": "R",
+ "convention": {
+  "statement": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept president (Wikidata Q30461). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word president",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “president.” Resolve it contextually to the particular entity it denotes, or to the general concept president (Q30461) when used in the general sense. Uses with no referent or an unestablishable referent must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "president"
+    ],
+    "clause": "the word president",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “president” refers in the comment or thread: a contextually identified specific entity when it names or stands for one, otherwise the general concept president (Q30461) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept president (Wikidata Q30461)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Select the specific entity referred to in the comment or its thread when “president” names or stands for a particular work, event, organization, person or group.",
+    "kind": "target",
+    "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept president (Wikidata Q30461).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Select the general concept president (Wikidata Q30461) only when the occurrence has the general sense rather than naming or standing for a specific entity.",
+    "kind": "target",
+    "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept president (Wikidata Q30461).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The occurrence must carry no link when it does not refer to anything, including when it is an interjection, a form of address, or part of an idiom.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The occurrence must carry no link when its referent cannot be established.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “president” to the particular entity it denotes when context establishes one, use the general concept for the office or role itself, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “run for president”: the office or role generally (The mention describes holding, seeking, comparing, or succeeding to the office without standing for a particular person): Link to the general concept of president when the word denotes the office or role rather than a particular officeholder. Example: “grip, people. Oprah should not run for president .”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Brazil’s New President”: an officeholder identified by affiliation (The mention identifies a particular officeholder through a named country or organization rather than a personal name): Use the named country or organization and thread context to identify and link the particular officeholder. Example: “Brazil’s New President Moves to Kick Indigenous People off”.",
+    "kind": "target",
+    "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Mr. President”: a form of address (The mention directly addresses someone rather than referring to them as an entity): Leave the mention unlinked when it is used as a form of address. Example: “Judge: Mr. President , you can't block critics on”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “president” to the particular entity it denotes when context establishes one, use the general concept for the office or role itself, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“run for president”: the office or role generally",
+    "description": "The mention describes holding, seeking, comparing, or succeeding to the office without standing for a particular person.",
+    "occurrence_ids": [
+     "reddit:comment:dsdm0ns:1",
+     "reddit:comment:dssdis9:2",
+     "reddit:comment:dssdis9:6",
+     "reddit:comment:dtxf5oj:5",
+     "reddit:comment:dxutmgh:4",
+     "reddit:comment:dxutmgh:6",
+     "reddit:comment:dynbghx:0",
+     "reddit:comment:e13acii:3",
+     "reddit:comment:e6t0r73:1",
+     "reddit:post:7p0qjq:3",
+     "reddit:post:aj2hfo:3"
+    ],
+    "treatment": "Link to the general concept of president when the word denotes the office or role rather than a particular officeholder.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "grip, people. Oprah should not run for president .",
+    "quote_occurrence_id": "reddit:post:7p0qjq:3",
+    "requirement": {
+     "text": "Usage “run for president”: the office or role generally (The mention describes holding, seeking, comparing, or succeeding to the office without standing for a particular person): Link to the general concept of president when the word denotes the office or role rather than a particular officeholder. Example: “grip, people. Oprah should not run for president .”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A general use denoting the presidential office or role appropriately links to the general concept."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“the President”: a contextually established officeholder",
+    "description": "A definite description, epithet, or shorthand stands for a particular person established by the comment, title, or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dtfvtjo:2",
+     "reddit:comment:du0kj6t:0",
+     "reddit:comment:dx3dbh0:4",
+     "reddit:comment:e2bqcy0:3",
+     "reddit:comment:egcmgd0:1",
+     "reddit:comment:em85dcm:5",
+     "reddit:comment:epbiabg:3",
+     "reddit:comment:epbiabg:5",
+     "reddit:comment:epm1lo3:0",
+     "reddit:comment:ere1tmi:2",
+     "reddit:post:7rk7fd:2",
+     "reddit:post:8llg0x:1",
+     "reddit:post:bufwgf:3",
+     "reddit:post:c048y7:5",
+     "reddit:post:c1lzj9:0"
+    ],
+    "treatment": "Link to the particular person identified by the comment, its title, or the surrounding thread.",
+    "basis": "stated",
+    "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "real dilemma in the white house. The president has decided he only hears good",
+    "quote_occurrence_id": "reddit:comment:ere1tmi:2",
+    "requirement": {
+     "text": "Usage “the President”: a contextually established officeholder (A definite description, epithet, or shorthand stands for a particular person established by the comment, title, or thread): Link to the particular person identified by the comment, its title, or the surrounding thread. Example: “real dilemma in the white house. The president has decided he only hears good”.",
+     "kind": "target",
+     "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "widens_scope",
+     "reviewer_words": "in the comment or its thread",
+     "explanation": "It additionally permits identifying the officeholder from the comment’s title, which the reviewer did not include as an allowed context."
+    },
+    "approval_requirement": {
+     "text": "Usage “the President”: a contextually established officeholder (A definite description, epithet, or shorthand stands for a particular person established by the comment, title, or thread): Link to the particular person identified by the comment, its title, or the surrounding thread. Example: “real dilemma in the white house. The president has decided he only hears good”.",
+     "kind": "target",
+     "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k2",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k3",
+    "name": "“Brazil’s New President”: an officeholder identified by affiliation",
+    "description": "The mention identifies a particular officeholder through a named country or organization rather than a personal name.",
+    "occurrence_ids": [
+     "reddit:post:9x1huy:5",
+     "reddit:post:a7zka6:4",
+     "reddit:post:aciovt:1"
+    ],
+    "treatment": "Use the named country or organization and thread context to identify and link the particular officeholder.",
+    "basis": "stated",
+    "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Brazil’s New President Moves to Kick Indigenous People off",
+    "quote_occurrence_id": "reddit:post:aciovt:1",
+    "requirement": {
+     "text": "Usage “Brazil’s New President”: an officeholder identified by affiliation (The mention identifies a particular officeholder through a named country or organization rather than a personal name): Use the named country or organization and thread context to identify and link the particular officeholder. Example: “Brazil’s New President Moves to Kick Indigenous People off”.",
+     "kind": "target",
+     "clause": "“president” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It uses affiliation and thread context to identify the particular officeholder while keeping that officeholder as the target."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“Mr. President”: a form of address",
+    "description": "The mention directly addresses someone rather than referring to them as an entity.",
+    "occurrence_ids": [
+     "reddit:comment:dzghym1:1"
+    ],
+    "treatment": "Leave the mention unlinked when it is used as a form of address.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "Judge: Mr. President , you can't block critics on",
+    "quote_occurrence_id": "reddit:comment:dzghym1:1",
+    "requirement": {
+     "text": "Usage “Mr. President”: a form of address (The mention directly addresses someone rather than referring to them as an entity): Leave the mention unlinked when it is used as a form of address. Example: “Judge: Mr. President , you can't block critics on”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly leaves a form-of-address use unlinked."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “president” to the particular entity it denotes when context establishes one, use the general concept for the office or role itself, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between a contextually established specific referent, the general concept, and unlinked nonreferential or unresolved uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 30,
+  "total": 30,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 16.933,
+  "P1": 9.836,
+  "fidelity": 9.907
+ }
+}

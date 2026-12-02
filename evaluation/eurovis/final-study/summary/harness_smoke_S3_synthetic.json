@@ -1,0 +1,144 @@
+{
+ "_note": "SMOKE TEST with a scripted P3 stand-in and synthetic answers; mechanics only, not a result",
+ "case": "reddit-el-power",
+ "steps": [
+  {
+   "queried": "reddit:comment:dzzqidu:2",
+   "kind": "instance_fallback",
+   "challenge": {
+    "challenge_id": "chl_801417859107",
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "routed_actions": [
+     "agent_revision",
+     "exception",
+     "target_correction"
+    ],
+    "p3_called": true,
+    "p3_kind": "agent_revision",
+    "expectation": {
+     "expected_action": "set_entity",
+     "expected": {
+      "kind": "entity",
+      "id": "Q25107",
+      "title": null,
+      "description": null
+     },
+     "status": "incomplete",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:dzzqidu:2",
+       "effective": {
+        "kind": "nil",
+        "id": null,
+        "title": null,
+        "description": null
+       },
+       "action": "set_nil",
+       "achieved": false,
+       "detail": "carries nil, not the expected outcome"
+      }
+     ],
+     "summary": "Does not achieve what you expected (link it to the named entity) for 1 of 1: carries nil, not the expected outcome"
+    },
+    "extra": [],
+    "p3_http": 200,
+    "error": null
+   },
+   "authorization": {
+    "accepted": false,
+    "rejected_because": [
+     "a: the expectation is not achieved on the challenged occurrence"
+    ]
+   },
+   "verification": [],
+   "changes": [
+    {
+     "occurrence_id": "reddit:comment:dzzqidu:2",
+     "from": "nil:",
+     "to": "entity:Q25107",
+     "queried": true
+    }
+   ]
+  },
+  {
+   "queried": "reddit:post:7o8ncn:1",
+   "kind": "confirmed",
+   "challenge": null,
+   "authorization": null,
+   "verification": null,
+   "changes": []
+  },
+  {
+   "queried": "reddit:comment:eh96umc:4",
+   "kind": "instance_route",
+   "challenge": {
+    "challenge_id": "chl_a28aec6ce7ec",
+    "source": "retrieval",
+    "route": "contextual_reassessment",
+    "routed_actions": [
+     "contextual_reassessment",
+     "target_correction",
+     "unresolved"
+    ],
+    "p3_called": false,
+    "p3_kind": null,
+    "expectation": null,
+    "extra": null,
+    "p3_http": null,
+    "error": null
+   },
+   "authorization": null,
+   "verification": null,
+   "changes": [
+    {
+     "occurrence_id": "reddit:comment:eh96umc:4",
+     "from": "entity:Q12725",
+     "to": "entity:Q25107",
+     "queried": true
+    }
+   ]
+  },
+  {
+   "queried": "reddit:comment:dzjxtb1:2",
+   "kind": "confirmed",
+   "challenge": null,
+   "authorization": null,
+   "verification": null,
+   "changes": []
+  },
+  {
+   "queried": "reddit:comment:ds7npa2:5",
+   "kind": "confirmed",
+   "challenge": null,
+   "authorization": null,
+   "verification": null,
+   "changes": []
+  },
+  {
+   "queried": "reddit:comment:e0bbjzj:10",
+   "kind": "confirmed",
+   "challenge": null,
+   "authorization": null,
+   "verification": null,
+   "changes": []
+  },
+  {
+   "queried": "reddit:comment:dsjt8uz:1",
+   "kind": "confirmed",
+   "challenge": null,
+   "authorization": null,
+   "verification": null,
+   "changes": []
+  }
+ ],
+ "oracle_queried_equals_reviewed": true,
+ "judgments": 7,
+ "pool": 7,
+ "kinds": {
+  "confirmed": 5,
+  "instance_fallback": 1,
+  "instance_route": 1
+ },
+ "p3_stand_in_calls": 1
+}

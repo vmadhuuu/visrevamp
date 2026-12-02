@@ -1,0 +1,227 @@
+{
+ "checks": {},
+ "choices": {
+  "6ad925f0c3040b1e188d7196": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038. The country has made this announcement owing to its international commitments in the fight against climate change.",
+    "“I can't believe no one in power is taking the climate crisis seriously.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "reason": "“In power” denotes the governing political authorities in Germany. None of the supplied candidates represents that governing group; “politics of Germany” is the political system rather than the authorities themselves."
+  },
+  "b79c88653a6130283afc5d66": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "“I can't believe no one in power is taking the climate crisis seriously.”",
+    "“Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "reason": "Here, “in power” denotes the governing authorities or people running Germany. None of the supplied candidates represents that group; electricity, physical power, hydropower, great-power nations, radio power, and IBM POWER do not match."
+  },
+  "c6afb6a16d20c3c77762c0d2": {
+   "decision": "select",
+   "entity_id": "Q2625018",
+   "evidence": [
+    "“Labor has almost no leverage”",
+    "“Consolidated power is dramatically more effective than distributed power.”",
+    "“It's why unions and worker protections are so important.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "reason": "Here “power” means collective economic leverage—the relative ability of workers to influence bargaining—which matches bargaining power."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "02d7a7b2ce8c0bf3bd136e45": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is a verb meaning to supply engines with usable energy; it does not independently refer to a group, organisation, or general concept.",
+   "evidence": [
+    "ELI5 What makes gasoline so special that it can power engines and why is it so difficult to find an alternative fuel source?"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:7o8ncn:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "111626258dd35d7fe875fbde": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is a verb meaning to supply an internal-combustion engine with energy; it does not independently refer to a group, organisation, or general concept.",
+   "evidence": [
+    "lots of things can power an internal combustion engine."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:ds7npa2:5",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "7fc4841959f2e0455a054fb9": {
+   "applicability": "applies",
+   "contextual_meaning": "The abstract economic and social power produced by consolidated collective leverage, contrasted with distributed power.",
+   "evidence": [
+    "Consolidated power is dramatically more effective than distributed power.",
+    "It's why unions and worker protections are so important."
+   ],
+   "intended_target_description": "The general concept of collective economic or bargaining power arising from consolidated leverage.",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "retrieval_hints": {
+    "attributes": [
+     "consolidated rather than distributed",
+     "provides leverage"
+    ],
+    "names": [
+     "collective power",
+     "bargaining power"
+    ],
+    "relationships": [
+     "associated with unions and worker protections"
+    ],
+    "types": [
+     "abstract concept",
+     "social power",
+     "economic power"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "848b486013899d9e9ecb90fe": {
+   "applicability": "applies",
+   "contextual_meaning": "In “no one in power,” power denotes the people holding political authority, not electricity.",
+   "evidence": [
+    "I can't believe no one in power is taking the climate crisis seriously.",
+    "Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038."
+   ],
+   "intended_target_description": "The people or governing authorities running Germany in the context of its climate and energy policy.",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "retrieval_hints": {
+    "attributes": [
+     "holds political power",
+     "responsible for climate and energy policy"
+    ],
+    "names": [
+     "Germany"
+    ],
+    "relationships": [
+     "governs Germany"
+    ],
+    "types": [
+     "government",
+     "political authority",
+     "governing group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ac2d4e314cfcbed1babff43c": {
+   "applicability": "applies",
+   "contextual_meaning": "“In power” denotes the governing political authorities expected to act on the climate crisis, in context the authorities of Germany.",
+   "evidence": [
+    "Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038.",
+    "I can't believe no one in power is taking the climate crisis seriously."
+   ],
+   "intended_target_description": "The governing political authorities in Germany responsible for climate and energy policy.",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "retrieval_hints": {
+    "attributes": [
+     "holds governing authority in Germany",
+     "responsible for climate and energy policy"
+    ],
+    "names": [
+     "German government",
+     "German political authorities"
+    ],
+    "relationships": [
+     "governs Germany",
+     "expected to address the climate crisis"
+    ],
+    "types": [
+     "government",
+     "political authority group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bc34c64cfaa8547730a4b12d": {
+   "applicability": "applies",
+   "contextual_meaning": "Electrical energy consumed while a game controller remains active and idle.",
+   "evidence": [
+    "just by keeping it on and idle, it'll consume power."
+   ],
+   "intended_target_description": "Electrical power or electrical energy consumed by an operating electronic device.",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "retrieval_hints": {
+    "attributes": [
+     "consumed by an active electronic device"
+    ],
+    "names": [
+     "electrical power",
+     "electric power"
+    ],
+    "relationships": [
+     "consumed by a game controller while on and idle"
+    ],
+    "types": [
+     "physical concept",
+     "energy"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c790686d00680f06d2f9e6a6": {
+   "applicability": "applies",
+   "contextual_meaning": "Social influence or authority possessed alongside extraordinary wealth.",
+   "evidence": [
+    "If you have unimaginable wealth and power, still don't rape."
+   ],
+   "intended_target_description": "The general concept of social or political power understood as influence, authority, or control.",
+   "occurrence_id": "reddit:comment:dzjxtb1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "influence or authority",
+     "can accompany great wealth"
+    ],
+    "names": [
+     "power",
+     "social power",
+     "political power"
+    ],
+    "relationships": [],
+    "types": [
+     "abstract concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f9f9ba1d552f3672874b4ecc": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” only modifies “shot,” characterizing the strike as forceful rather than independently referring to an entity or concept.",
+   "evidence": [
+    "taking another uncontested power shot to the head and slumping face first into the mat"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dzzqidu:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

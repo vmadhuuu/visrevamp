@@ -1,0 +1,70 @@
+{
+ "_note": "AGENT-PROPOSED reading (gpt-5.6-sol, 2026-11-11) of the sentence below, kept as recorded for tests and the browser walkthrough; not reviewer-authored.",
+ "case_id": "reddit-el-he",
+ "convention": {
+  "statement": "A personal pronoun “he” links to the person it refers to in the comment or its thread; when the referent cannot be established, leave it unlinked.",
+  "applies_when": "the pronoun he",
+  "granularity": "the person (a human)",
+  "authority": "",
+  "exceptions": ""
+ },
+ "interpretation": {
+  "summary": "Apply to occurrences of the personal pronoun “he” and contextually link each occurrence to the human person it refers to in the comment or its thread; leave it unlinked if the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "he"
+    ],
+    "clause": "the pronoun he",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The human person to whom the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [
+    {
+     "id": "Q5",
+     "label": "human"
+    }
+   ],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A personal pronoun “he” links to the person it refers to in the comment or its thread"
+  },
+  "abstain_when": "When the referent cannot be established from the comment or its thread, leave the occurrence unlinked.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must be the pronoun “he”.",
+    "kind": "applicability",
+    "clause": "the pronoun he",
+    "origin": "convention.applies_when"
+   },
+   {
+    "text": "Choose the person that “he” refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "the person it refers to in the comment or its thread",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "When the referent cannot be established, leave the occurrence unlinked.",
+    "kind": "abstention",
+    "clause": "when the referent cannot be established, leave it unlinked",
+    "origin": "convention.statement"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5",
+  "relations_checked": true,
+  "unsupported": []
+ }
+}

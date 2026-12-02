@@ -1,0 +1,266 @@
+{
+ "checks": {},
+ "choices": {
+  "2ed5ef5c54f54b15402a43a2": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "This man died doing his job, as he was also a school security guard, giving his life for the safety of the students"
+   ],
+   "occurrence_id": "reddit:comment:duapk27:10",
+   "reason": "“Giving his life” refers to surrendering living existence through death, so the general concept of life applies."
+  },
+  "3215f6f7469329a3b9179a3b": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "I mean in terms of the potential loss of life on both sides it might actually help humanity stave off global warming and starvation in the future."
+   ],
+   "occurrence_id": "reddit:comment:ehdq3sq:0",
+   "reason": "“Loss of life” refers generally to people dying, not to a specific named entity."
+  },
+  "414c97151416bf8a6f5cc96d": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "Man’s life ‘destroyed’ following classmate’s false rape allegation"
+   ],
+   "occurrence_id": "reddit:post:8vofqg:1",
+   "reason": "The mention refers to the man's overall lived experience and circumstances rather than a specific named entity; the convention therefore calls for Q3."
+  },
+  "65e71eb6be6668542f6ab10f": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "Former New York Giants linebacker and Montana State star Corey Widmer has declined his nomination to the Montana Football Hall of Fame, saying the sport ''destroyed my life.''"
+   ],
+   "occurrence_id": "reddit:post:87icrb:8",
+   "reason": "“My life” means Corey Widmer's overall lived experience and circumstances, which the convention assigns to the general concept Q3."
+  },
+  "b9a8a0dffbec10109d446ed0": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "The Role of Luck in Life Success Is Far Greater Than We Realized"
+   ],
+   "occurrence_id": "reddit:post:826s5x:2",
+   "reason": "“Life Success” concerns success over a person's overall existence or lived course, not a specific work or other named entity."
+  },
+  "f99fef63143f6a314b09cf67": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "People with more wealth tend to report being happier with life, according to a new psychological study of more than 4,000 millionaires."
+   ],
+   "occurrence_id": "reddit:post:7ylx3m:4",
+   "reason": "The mention denotes overall lived experience and circumstances; under the convention, this general sense links to Q3."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "083f197fb94a57d2072adb81": {
+   "applicability": "applies",
+   "contextual_meaning": "Refers to Corey Widmer's overall lived experience and circumstances, which he says were harmed by football.",
+   "evidence": [
+    "Former New York Giants linebacker and Montana State star Corey Widmer has declined his nomination to the Montana Football Hall of Fame, saying the sport ''destroyed my life.''"
+   ],
+   "intended_target_description": "The general concept of life, particularly Corey Widmer's overall lived experience and circumstances.",
+   "occurrence_id": "reddit:post:87icrb:8",
+   "retrieval_hints": {
+    "attributes": [
+     "overall lived experience",
+     "personal circumstances"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "the life of Corey Widmer",
+     "described as destroyed by the sport"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1f7a8f289853b338910774a0": {
+   "applicability": "applies",
+   "contextual_meaning": "In “Life Success,” it refers to success across a person's overall life or lived circumstances, rather than to a specific named entity.",
+   "evidence": [
+    "The Role of Luck in Life Success Is Far Greater Than We Realized"
+   ],
+   "intended_target_description": "The general concept of life, in the sense of a person's overall existence and lived course in which success is assessed.",
+   "occurrence_id": "reddit:post:826s5x:2",
+   "retrieval_hints": {
+    "attributes": [
+     "overall existence",
+     "lived course",
+     "context for personal success"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "2fdff5892f2f6fd8b78d748e": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "Part of the idiomatic expression “never wished for anything harder in my life,” meaning roughly “ever,” rather than a reference to life as an entity or concept.",
+   "evidence": [
+    "Holy shit I've never wished for anything harder in my life."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dth8ass:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "61542d12b077fc09b4deff57": {
+   "applicability": "applies",
+   "contextual_meaning": "Refers to people's lives as a whole—their lived experience and circumstances—with which they report being happier.",
+   "evidence": [
+    "People with more wealth tend to report being happier with life, according to a new psychological study of more than 4,000 millionaires."
+   ],
+   "intended_target_description": "The general concept of life, particularly one's overall lived experience and circumstances as an object of satisfaction.",
+   "occurrence_id": "reddit:post:7ylx3m:4",
+   "retrieval_hints": {
+    "attributes": [
+     "overall lived experience",
+     "personal circumstances",
+     "object of reported happiness or satisfaction"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "704e02a02cc42bace0f9529e": {
+   "applicability": "applies",
+   "contextual_meaning": "“Loss of life” refers generally to people dying on both sides of a conflict.",
+   "evidence": [
+    "I mean in terms of the potential loss of life on both sides it might actually help humanity stave off global warming and starvation in the future."
+   ],
+   "intended_target_description": "The general concept of life, in the sense of living existence potentially lost through death.",
+   "occurrence_id": "reddit:comment:ehdq3sq:0",
+   "retrieval_hints": {
+    "attributes": [
+     "living existence",
+     "potentially lost through death"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "aa3bc3a73dcd73f702bec22c": {
+   "applicability": "applies",
+   "contextual_meaning": "The man's life as a whole—his lived experience and circumstances—was allegedly destroyed by the false allegation. This is a general sense of life, not the title of a specific entity or a nonreferential idiom.",
+   "evidence": [
+    "Man’s life ‘destroyed’ following classmate’s false rape allegation "
+   ],
+   "intended_target_description": "The general concept of life, specifically a person's overall lived experience and circumstances.",
+   "occurrence_id": "reddit:post:8vofqg:1",
+   "retrieval_hints": {
+    "attributes": [
+     "a person's overall lived experience and circumstances"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "aacb5b4ba183a10fb3f1c002": {
+   "applicability": "applies",
+   "contextual_meaning": "In “taking her own life,” it refers to the shooter's living existence ending through suicide.",
+   "evidence": [
+    "The chief confirmed the shooter wounded 3 people before taking her own life."
+   ],
+   "intended_target_description": "The general concept of life, in the sense of a person's living existence ending in death.",
+   "occurrence_id": "reddit:comment:dwr5hox:13",
+   "retrieval_hints": {
+    "attributes": [
+     "living existence",
+     "ends at death"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c36a85a85bb6c5e5feedb6f6": {
+   "applicability": "applies",
+   "contextual_meaning": "Refers to the man's existence, which he gave up by dying to protect students.",
+   "evidence": [
+    "This man died doing his job, as he was also a school security guard, giving his life for the safety of the students"
+   ],
+   "intended_target_description": "The general concept of life, in the sense of a living person's existence being surrendered through death.",
+   "occurrence_id": "reddit:comment:duapk27:10",
+   "retrieval_hints": {
+    "attributes": [
+     "living existence",
+     "can be lost through death"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e0cae44d4b22012e28a0cd3e": {
+   "applicability": "applies",
+   "contextual_meaning": "Refers to a person's overall lived experience, time, and circumstances being dominated by video games, not to a particular named work or game.",
+   "evidence": [
+    "When video games rule your life, ain't no time for you to go out and buy a gun then shoot up the neighborhood."
+   ],
+   "intended_target_description": "The general concept of life, especially a person's overall lived experience and circumstances.",
+   "occurrence_id": "reddit:comment:dvh0xor:3",
+   "retrieval_hints": {
+    "attributes": [
+     "overall lived experience",
+     "personal circumstances"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

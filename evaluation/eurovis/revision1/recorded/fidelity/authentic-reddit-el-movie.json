@@ -1,0 +1,119 @@
+{
+ "case": "reddit-el-movie",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "widens_scope",
+   "reviewer_words": "the general concept only for the general sense",
+   "explanation": "It treats every “a/any movie” occurrence as general even though such wording can refer to an unidentified particular work, which should remain unlinked if its referent cannot be established."
+  },
+  "k4": {
+   "id": "k4",
+   "verdict": "widens_scope",
+   "reviewer_words": "otherwise the general concept film (Wikidata Q11424)",
+   "explanation": "It links an unestablished specific adaptation to the general concept, whereas the convention reserves that target for the general sense and leaves unestablished referents unlinked."
+  },
+  "k5": {
+   "id": "k5",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r4": {
+   "id": "r4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “movie” to the particular referent established by the comment or thread, use film (Wikidata Q11424) for general uses, and leave it unlinked when no referent is identifiable."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “the movie”: a work identified nearby: Link to the particular work identified by the nearby wording, post title, or thread."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “this/same/our movie”: pointing to the thread’s work: Link to the particular work indicated by the possessive, demonstrative, prior discussion, title, or other thread context."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “a/any movie”: film in general: Link to the general concept film (Wikidata Q11424), not to any particular work."
+  },
+  {
+   "id": "k4",
+   "statement": "Usage “a live action movie”: a proposed adaptation: Link to a specific adaptation project if the thread establishes one; otherwise link to the general concept film."
+  },
+  {
+   "id": "k5",
+   "statement": "Usage “saw a movie”: unidentified work: Leave it unlinked because the particular work cannot be established from the context."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The particular entity referred to by the occurrence, including a particular work, event, organization, person, or group; otherwise the general concept film (Q11424) for the general sense."
+  },
+  {
+   "id": "r1",
+   "statement": "Choose what “movie” refers to from the comment or its thread: a specific entity when it names or stands for one, and film (Wikidata Q11424) only for the general sense."
+  },
+  {
+   "id": "r2",
+   "statement": "The general concept is permitted only when the occurrence has the general sense, rather than merely because no particular referent was found."
+  },
+  {
+   "id": "r3",
+   "statement": "Leave the occurrence unlinked when it is an interjection, a form of address, part of an idiom, or otherwise does not refer to anything."
+  },
+  {
+   "id": "r4",
+   "statement": "Leave the occurrence unlinked when its referent cannot be established from the available comment or thread context."
+  }
+ ]
+}

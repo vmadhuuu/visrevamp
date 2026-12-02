@@ -54,6 +54,15 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - `TableContextView`: the table; `DocumentReader`, `PhraseTree`, `SourceMatrix` for text.
   - `FilterStepper`: steps through a View 4 group filter.
   - `sourceContext.ts`: pure ranking of rows from other tables (`relatedRecords`), text segments.
+  - `UsageMap.tsx`: the "Usages" tab (decision 300). A d3 clustergram that fills the panel:
+    - mentions ordered by a label-blind MiniLM Ward tree, drawn on top with its groups shaded;
+    - a strip of each mention's current entity (brush it to highlight a run);
+    - context-word rows as streams stacked by entity;
+    - a LineUp-style bar per word (`GET /cases/{id}/usages`).
+  - `UsageAxis.tsx`: the "Usages V2" tab (decision 301, experimental beside 300). A semantic axis:
+    - mentions swarm from "context like the other entities'" to "like the selected entity's" (MiniLM cosine);
+    - mentions past the balanced boundary are ringed;
+    - context words show as distributions ranked along the same axis.
 - **Inputs:** selected case; related cases; columns highlighted by View 3's evidence focus; the
   active group filter.
 - **Outputs:**
@@ -182,12 +191,63 @@ callbacks; views never talk to each other directly. Numbers below are the badges
   - scope to a clue.
 - **Algorithms (backend, not here):** context graph, HarmonyGNN embedding and connection gates
   (`backend/app/boundary_graph/`).
-- **Consequence state and steering (decision 260):** with a compiled interpretation View 4 draws the
-  compiled plan. Click / Shift-click petals and mentions to select occurrences; the inspector lists
-  them (`ChallengePanel`) and "Challenge outcome" opens a Challenge tab: outside intended scope,
-  wrong target, insufficient evidence → a structured refinement → "Preview changes" (A = compiled
-  baseline, B = reviewer draft, same geometry) → "Review refinement in View 3"
-  (`RefinementReview` in `evidence-workbench/EvidenceWorkbench.tsx`), where only "Authorize refinement" makes it active.
+- **Consequence state and steering (decisions 260, 269–271, 296):** with a compiled interpretation View 4
+  draws the compiled plan. Layout: one control row (A/B when a candidate exists; Context / Proposed
+  entity), the field, a fixed boundary strip (outcome counts; under a refinement its tiers: challenged | repair changes | scope only | unchanged),
+  and the task panel below. Select a glyph → the drawer (below) → challenge it. The fix is previewed as B at once (a real
+  what-if: the field draws repair changes as solid rings, scope-only changes as dashed rings, fades the unchanged and
+  marks the challenged occurrence with a reticle, decision 274); "Authorize fix" with a reason makes it active.
+- **Repair flow (decisions 292–293):** below the field, a flow replaces the Context × Outcome matrix: context group →
+  current entity → outcome under A or B → resulting entity (the first two columns only while exploring). Ribbon width
+  is an exact count, saturated where the entity differs between A and B; click a ribbon to highlight exactly its
+  occurrences, which are then traced through every column. The bottom "Repair impact" dock shows nothing visible (View
+  4 already names the artifact and its counts); its room goes to the flow.
+- **Challenge drawer (decisions 294–295, 298):** clicking an occurrence (or a review pin) opens a sidebar on View 4's left
+  (the field moves right): the occurrence (mention, status, current → proposed; no source passage, View 2 shows it), "View
+  source" (View 2 scrolls to and flashes it), what is wrong (three concerns), an optional note, and "Challenge repair" — or,
+  for a previewed draft, "Adopt and challenge" with a reason. Challenging opens the refinement workspace
+  (`consequence/RefinementWorkspace.tsx`): A the exact exception, B P3's one reusable refinement (asked as soon as the
+  challenge is recorded; none on `no_generalization`; the shared-context conditions only where P3 cannot run); a wrong
+  entity is a reviewer decision prefilled by the AI step (`POST /challenges/{id}/assist`, peers off) with a Wikidata search.
+  Each Preview is a what-if shown as B (B1, B2… in the history); "Review for authorization" hands the chosen one to View 3.
+  **Routing (decision 308):** a fourth concern, "Misreads my convention", opens View 3's reading. Each challenge shows its
+  diagnosed failure source ("Diagnosed: …", `challenge-diagnosis`) and offers the routed action:
+  - **a boundary of the convention's meaning:** P3, also for a "Wrong entity" concern;
+  - **the right entity was never retrieved:** "Search again in context" (reassessment with the one recovery pass);
+  - **the wrong candidate was chosen:** set the entity;
+  - **weak evidence:** withhold.
+
+  `agent-revision` refuses any challenge that is not semantic. The occurrence card shows a NIL proposal as "no link"
+  (decision 306).
+
+  **Expected outcome (decision 309):** the challenge starter has one optional "It should…" choice: "Link to…" (Wikidata
+  search), "No link", "Keep current" or "Withhold" (`challenge-expectation`, `expect-*`). It is recorded with the
+  challenge and routes it. The fixes follow the diagnosis's routed actions first, whatever the concern:
+  - Withhold appears whenever evidence is diagnosed insufficient.
+  - An expected NIL adds "Set no link", a one-off NIL correction that stays a draft until View 3.
+  - "Exclude only this" is marked "Keeps the current link".
+  - Every preview says whether it achieves the expectation (`preview-expectation`). P3's option does too
+    (`option-expectation`).
+
+  The card's `data-action` gives the effective action. "Outside the convention" is its own action, and the current
+  link is kept. Opening the inspector scales the field uniformly; it never re-lays it out.
+- **Review suggestions (decisions 297–299):** up to three teal halos (pulsing until opened) on the radial field; "Review suggestions"
+  in the field's legend (a list beside the field, or under it when narrow) shows or hides them: a contrast (similar context, different computed outcome; its partner
+  is ringed and linked while selected), what a shown refinement changes, and a repair from an uncovered context group.
+  A pin opens its occurrence like a click on its glyph (and so the ordinary challenge); actionable pins (proposed repairs,
+  repair changes) come first when the plan proposes repairs. Selection: `consequence/reviewSuggestions.ts`; similarity:
+  `GET /cases/{id}/context-neighbours` (cached MiniLM vectors; a labelled wording fallback without them).
+- **Encoding (decision 291):** a glyph's core is its current entity; a repair is a solid ring in the proposed entity's
+  colour; held back or unresolved a thin dashed ring; selection one dark ring. A compiled proposal is compared as A "Now" /
+  B "Proposed": Context positions stay fixed, Proposed entity regroups each occurrence to its planner destination and
+  briefly outlines the receiving petal. The selected-occurrence card is mention + status, Current → Proposed and "View
+  source", with why it was repaired under "Why".
+- **In context (decisions 281–284):** when the compile ran contextual inference, the occurrence card reads the
+  occurrence in its own context ("In context: applies — … → entity (N verified candidates)", a quotation; or
+  "does not apply", or "no target: ambiguous"), the B card shows the AI's distinction and the check of its
+  refinement (or "No reusable rule is supported"), wrong-target challenges offer "Reassess in context", and the
+  matrix's empty state states why nothing is proposed. View 3's reading shows the "Meaning" requirements and the
+  approved line says what was read in context.
 - **Intent:** the header names the conventions the shown candidate's decisions cite
   (`overlay-intent`); outcome explanations name the convention behind each decision. The
   experimental "Verify · exp." tab is shown only with `?exp=verify` (decision 250).

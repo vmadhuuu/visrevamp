@@ -1,0 +1,37 @@
+{
+ "case": "reddit-el-him",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "c1": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This applies the rule by linking the pronoun to its textually established referent."
+  },
+  "c2": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This links “him” to the person referred to when that referent is established by the thread."
+  },
+  "c3": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the specific entity (a person, group, organization, thing or work) it refers to",
+   "explanation": "It substitutes the author of the replied-to comment for the entity to which “him” actually refers."
+  },
+  "c4": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the specific entity (a person, group, organization, thing or work) it refers to",
+   "explanation": "It substitutes the subreddit’s topic person for the pronoun’s actual referent."
+  },
+  "c5": {
+   "verdict": "contradicts",
+   "reviewer_words": "the referent cannot be established from the text, it stays unlinked",
+   "explanation": "It requires a likely-person link precisely when the convention requires the mention to remain unlinked."
+  },
+  "c6": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "in the comment or its thread",
+   "explanation": "It excludes referents established elsewhere in the comment or thread unless the person is named in the same sentence."
+  }
+ }
+}

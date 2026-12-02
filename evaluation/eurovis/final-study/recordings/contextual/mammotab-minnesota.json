@@ -1,0 +1,198 @@
+{
+ "checks": {},
+ "choices": {
+  "75bef59da71cd551c264714c": {
+   "decision": "select",
+   "entity_id": "Q238101",
+   "evidence": [
+    "caption: Finalists",
+    "header: School",
+    "Year: 2023",
+    "Position: Center"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UZY4RBZ2:42:4",
+   "reason": "This independently evaluated occurrence is the school associated with the center finalist and denotes the University of Minnesota."
+  },
+  "81d2f2be1d21227a293c3aa1": {
+   "decision": "select",
+   "entity_id": "Q238101",
+   "evidence": [
+    "caption: Finalists",
+    "header: School",
+    "Year: 1981",
+    "column 2: Left wing"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UZY4RBZ2:0:2",
+   "reason": "The cell is a school entry in a finalists row, so “Minnesota” denotes the University of Minnesota rather than the state or its athletic teams."
+  },
+  "8fa83f903211ae8d0934f09e": {
+   "decision": "select",
+   "entity_id": "Q238101",
+   "evidence": [
+    "caption: Finalists",
+    "header: School",
+    "Year: 2023",
+    "column 2: Left wing"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UZY4RBZ2:42:2",
+   "reason": "This occurrence is the school associated with the left-wing finalist and denotes the University of Minnesota."
+  },
+  "a355d52aea513153109a6805": {
+   "decision": "select",
+   "entity_id": "Q238101",
+   "evidence": [
+    "caption: Finalists",
+    "header: School",
+    "Year: 1989",
+    "column 2: Goaltender"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UZY4RBZ2:8:2",
+   "reason": "The School header identifies “Minnesota” as the University of Minnesota; the row does not denote the Golden Gophers athletic program as an entity."
+  },
+  "fe36110d21095693ee040686": {
+   "decision": "select",
+   "entity_id": "Q238101",
+   "evidence": [
+    "caption: Finalists",
+    "header: School",
+    "Year: 2022",
+    "Position: Center"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UZY4RBZ2:41:4",
+   "reason": "“Minnesota” occupies the school field for the center finalist, supporting the University of Minnesota at the intended institutional granularity."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0e5ddf1fe0ce3b6c9746d1e4": {
+   "applicability": "applies",
+   "contextual_meaning": "This second occurrence of “Minnesota” is also in a School column and denotes the University of Minnesota.",
+   "evidence": [
+    "School: Minnesota",
+    "caption: Finalists",
+    "Year: 2023",
+    "Position: Center"
+   ],
+   "intended_target_description": "The University of Minnesota, the school associated with the center finalist in the 2023 row.",
+   "occurrence_id": "mammotab:UZY4RBZ2:42:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "University of Minnesota",
+     "Minnesota"
+    ],
+    "relationships": [],
+    "types": [
+     "university",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c5bd80b8baed66908317b681": {
+   "applicability": "applies",
+   "contextual_meaning": "This occurrence of “Minnesota” is in a School column and denotes the University of Minnesota.",
+   "evidence": [
+    "School: Minnesota",
+    "caption: Finalists",
+    "Year: 2023",
+    "column 2: Left wing"
+   ],
+   "intended_target_description": "The University of Minnesota, the school associated with the left-wing finalist in the 2023 row.",
+   "occurrence_id": "mammotab:UZY4RBZ2:42:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "University of Minnesota",
+     "Minnesota"
+    ],
+    "relationships": [],
+    "types": [
+     "university",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d5115f2784526659a3284e26": {
+   "applicability": "applies",
+   "contextual_meaning": "“Minnesota” is used as the name of a school in a finalists row, denoting the University of Minnesota rather than the state or an athletic team.",
+   "evidence": [
+    "School: Minnesota",
+    "caption: Finalists",
+    "Year: 1981",
+    "column 2: Left wing"
+   ],
+   "intended_target_description": "The University of Minnesota, the school named Minnesota in the 1981 finalists row.",
+   "occurrence_id": "mammotab:UZY4RBZ2:0:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "University of Minnesota",
+     "Minnesota"
+    ],
+    "relationships": [],
+    "types": [
+     "university",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dbcd652c1fcff98e17661444": {
+   "applicability": "applies",
+   "contextual_meaning": "“Minnesota” occupies a School column and denotes the University of Minnesota; the row’s other finalist is associated with Denver.",
+   "evidence": [
+    "School: Minnesota",
+    "caption: Finalists",
+    "Year: 2022",
+    "column 2: Right wing Nebraska?"
+   ],
+   "intended_target_description": "The University of Minnesota, the school named for the center finalist in the 2022 row.",
+   "occurrence_id": "mammotab:UZY4RBZ2:41:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "University of Minnesota",
+     "Minnesota"
+    ],
+    "relationships": [],
+    "types": [
+     "university",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f679f15689bb2755d2f90e47": {
+   "applicability": "applies",
+   "contextual_meaning": "“Minnesota” is used as the name of a school in a finalists row, denoting the University of Minnesota rather than the state or an athletic team.",
+   "evidence": [
+    "School: Minnesota",
+    "caption: Finalists",
+    "Year: 1989",
+    "column 2: Goaltender"
+   ],
+   "intended_target_description": "The University of Minnesota, the school named Minnesota in the 1989 finalists row.",
+   "occurrence_id": "mammotab:UZY4RBZ2:8:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "University of Minnesota",
+     "Minnesota"
+    ],
+    "relationships": [],
+    "types": [
+     "university",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

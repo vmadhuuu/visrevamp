@@ -1,0 +1,216 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-him",
+ "condition": "R",
+ "convention": {
+  "statement": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun him",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the pronoun “him”: link each to the specific entity it refers to in the comment or thread; require no link for dummy or generic uses and when the text does not establish the referent.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "him"
+    ],
+    "clause": "the pronoun him",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity—whether a person, group, organization, thing, or work—to which the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “him” to the specific referent established by the comment or thread; leave it unlinked when no referent can be established.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “him”: referring back to someone named nearby (The pronoun refers to a person explicitly named or clearly identified in the surrounding comment): Link to the person identified by the nearby name, epithet, or preceding pronouns. Example: “sober, vegan and running triathlons, good for him .”.",
+    "kind": "target",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “him”: referring to the thread’s subject (The pronoun refers to the person established by the post title or ongoing thread topic): Link to the specific person established as the subject of the post title or thread. Example: “meh I've always found him over rated and a bit of”.",
+    "kind": "target",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “that’s definitely him”: unidentified deictic reference (The pronoun points to someone apparently recognized from unseen material, but the supplied text does not identify them): Leave unlinked unless the thread’s available text establishes who the recognized person is. Example: “Yuuup that's definitely him . Remember him from the old”.",
+    "kind": "target",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “him” to the specific referent established by the comment or thread; leave it unlinked when no referent can be established.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“him”: referring back to someone named nearby",
+    "description": "The pronoun refers to a person explicitly named or clearly identified in the surrounding comment.",
+    "occurrence_ids": [
+     "reddit:comment:dtalzlh:12",
+     "reddit:comment:e6m19oa:6",
+     "reddit:comment:e6syg8v:5",
+     "reddit:comment:ebfg1li:11",
+     "reddit:comment:eghwb8e:2",
+     "reddit:comment:ej0zyay:2",
+     "reddit:comment:epm1lo3:12"
+    ],
+    "treatment": "Link to the person identified by the nearby name, epithet, or preceding pronouns.",
+    "basis": "stated",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "sober, vegan and running triathlons, good for him .",
+    "quote_occurrence_id": "reddit:comment:e6syg8v:5",
+    "requirement": {
+     "text": "Usage “him”: referring back to someone named nearby (The pronoun refers to a person explicitly named or clearly identified in the surrounding comment): Link to the person identified by the nearby name, epithet, or preceding pronouns. Example: “sober, vegan and running triathlons, good for him .”.",
+     "kind": "target",
+     "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“him”: referring to the thread’s subject",
+    "description": "The pronoun refers to the person established by the post title or ongoing thread topic.",
+    "occurrence_ids": [
+     "reddit:comment:dsuk4fi:0",
+     "reddit:comment:dxh7o21:2",
+     "reddit:comment:dxuu8fc:2",
+     "reddit:comment:dzifcj9:0"
+    ],
+    "treatment": "Link to the specific person established as the subject of the post title or thread.",
+    "basis": "stated",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "meh I've always found him over rated and a bit of",
+    "quote_occurrence_id": "reddit:comment:dzifcj9:0",
+    "requirement": {
+     "text": "Usage “him”: referring to the thread’s subject (The pronoun refers to the person established by the post title or ongoing thread topic): Link to the specific person established as the subject of the post title or thread. Example: “meh I've always found him over rated and a bit of”.",
+     "kind": "target",
+     "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“that’s definitely him”: unidentified deictic reference",
+    "description": "The pronoun points to someone apparently recognized from unseen material, but the supplied text does not identify them.",
+    "occurrence_ids": [
+     "reddit:comment:eea5ao0:0"
+    ],
+    "treatment": "Leave unlinked unless the thread’s available text establishes who the recognized person is.",
+    "basis": "stated",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Yuuup that's definitely him . Remember him from the old",
+    "quote_occurrence_id": "reddit:comment:eea5ao0:0",
+    "requirement": {
+     "text": "Usage “that’s definitely him”: unidentified deictic reference (The pronoun points to someone apparently recognized from unseen material, but the supplied text does not identify them): Leave unlinked unless the thread’s available text establishes who the recognized person is. Example: “Yuuup that's definitely him . Remember him from the old”.",
+     "kind": "target",
+     "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “him” to the specific referent established by the comment or thread; leave it unlinked when no referent can be established.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.818,
+  "P1": 7.652,
+  "fidelity": 2.754
+ }
+}

@@ -1,0 +1,237 @@
+{
+ "checks": {},
+ "choices": {
+  "53b320f6c589f8fe28485423": {
+   "decision": "select",
+   "entity_id": "Q15649119",
+   "evidence": [
+    "document_title: Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25",
+    "This was a run where she had already won the gold with a 93.75"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:du5t7rp:1",
+   "reason": "The title identifies Chloe Kim, and the Olympic halfpipe context matches the candidate described as the American snowboarder."
+  },
+  "9803238267e987fefcc4a50f": {
+   "decision": "select",
+   "entity_id": "Q15649119",
+   "evidence": [
+    "document_title: Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25",
+    "This was a run where she had already won the gold with a 93.75 and was just for the 1080s, which she had not done in her first run"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:du5t7rp:4",
+   "reason": "The repeated pronoun refers to Chloe Kim, and the Olympic snowboarding context uniquely matches the American snowboarder."
+  },
+  "9f1b91c706218038d3946571": {
+   "decision": "select",
+   "entity_id": "Q170581",
+   "evidence": [
+    "document_title: Robert Mueller Was Telling Nancy Pelosi to Begin Impeachment Proceedings",
+    "she calling up her Republican friends and rich donors to formulate a response that allows her to keep doing nothing."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:epc237e:0",
+   "reason": "The title establishes Nancy Pelosi as the woman discussed, matching the candidate described as the American politician."
+  },
+  "c2305e80168b6ae4e141ca32": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Ingraham better hope her religion isn't real because when she goes, she ain't going to the Good Place."
+   ],
+   "missing_referent_name": "Ingraham",
+   "occurrence_id": "reddit:comment:erndhu8:3",
+   "reason": "The pronoun refers to the person called Ingraham, but none of the supplied candidates represents that person; the candidates instead represent a surname, places, works, and other non-person entities."
+  },
+  "cc18406b15a7d2d0c17fd77e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Ingraham better hope her religion isn't real because when she goes, she ain't going to the Good Place."
+   ],
+   "missing_referent_name": "Ingraham",
+   "occurrence_id": "reddit:comment:erndhu8:4",
+   "reason": "The repeated pronoun refers to the person called Ingraham, but that person is absent from the supplied candidates."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "207dff5a65dd970ab4cc6d95": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to Chloe Kim, the athlete named in the thread title who had already secured the gold medal before this run.",
+   "evidence": [
+    "Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25 ",
+    "This was a run where ",
+    " had already won the gold with a 93.75 and was just for the 1080s, which she had not done in her first run "
+   ],
+   "intended_target_description": "Chloe Kim, the snowboarder described as winning Olympic gold in the women's halfpipe.",
+   "occurrence_id": "reddit:comment:du5t7rp:1",
+   "retrieval_hints": {
+    "attributes": [
+     "won gold in the Women's Halfpipe",
+     "landed back-to-back 1080s"
+    ],
+    "names": [
+     "Chloe Kim"
+    ],
+    "relationships": [],
+    "types": [
+     "person",
+     "snowboarder",
+     "Olympic athlete"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3fdc4989d353008eb6e13832": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun again refers to the specific person identified earlier in the comment as Ingraham.",
+   "evidence": [
+    "Ingraham better hope her religion isn't real because when she goes, ",
+    " ain't going to the Good Place. "
+   ],
+   "intended_target_description": "The person identified by the surname Ingraham, whose expected fate in the afterlife the comment discusses.",
+   "occurrence_id": "reddit:comment:erndhu8:4",
+   "retrieval_hints": {
+    "attributes": [
+     "described as having a religion",
+     "described as not going to the Good Place"
+    ],
+    "names": [
+     "Ingraham"
+    ],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5b257ef1c7a640f10c92fc54": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to Nancy Pelosi, the woman named in the thread title and criticized in the comment for formulating a response that permits inaction.",
+   "evidence": [
+    "Robert Mueller Was Telling Nancy Pelosi to Begin Impeachment Proceedings ",
+    " calling up her Republican friends and rich donors to formulate a response that allows her to keep doing nothing. "
+   ],
+   "intended_target_description": "Nancy Pelosi, the person whom Robert Mueller was reportedly telling to begin impeachment proceedings.",
+   "occurrence_id": "reddit:comment:epc237e:0",
+   "retrieval_hints": {
+    "attributes": [
+     "associated with impeachment proceedings"
+    ],
+    "names": [
+     "Nancy Pelosi"
+    ],
+    "relationships": [
+     "was reportedly told by Robert Mueller to begin impeachment proceedings"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7acbd7508d7ac6fc32da77b9": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to Chloe Kim and describes the back-to-back 1080s she had not performed during her first run.",
+   "evidence": [
+    "Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25 ",
+    "This was a run where she had already won the gold with a 93.75 and was just for the 1080s, which ",
+    " had not done in her first run "
+   ],
+   "intended_target_description": "Chloe Kim, the snowboarder described as winning Olympic gold in the women's halfpipe.",
+   "occurrence_id": "reddit:comment:du5t7rp:4",
+   "retrieval_hints": {
+    "attributes": [
+     "won gold in the Women's Halfpipe",
+     "landed back-to-back 1080s"
+    ],
+    "names": [
+     "Chloe Kim"
+    ],
+    "relationships": [],
+    "types": [
+     "person",
+     "snowboarder",
+     "Olympic athlete"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c2fb63cf8c5fcb823896b281": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The pronoun appears to refer to a specific female person, but neither the comment nor its supplied thread title identifies that person.",
+   "evidence": [
+    "George Takei was sent to US internment camps during WWII. He says we're operating 'Concentration Camps' again. ",
+    "She",
+    " believes she is, but as I understand it that kind of vanity is something her God doesn't care for. "
+   ],
+   "intended_target_description": "An unidentified female person said to hold a belief characterized by the commenter as vanity.",
+   "occurrence_id": "reddit:comment:ernhu4e:0",
+   "retrieval_hints": {
+    "attributes": [
+     "believes she is something left unstated",
+     "described as vain",
+     "has a God"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": "The comment starts with a pronoun and supplies no name or other uniquely identifying description; the thread title names George Takei but does not establish him as the female referent."
+  },
+  "e6ee6ea6c0c364573756b9f5": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The pronoun corefers with the opening “She,” but the identity of that specific female person is not established by the supplied text.",
+   "evidence": [
+    "She believes ",
+    "she",
+    " is, but as I understand it that kind of vanity is something her God doesn't care for. "
+   ],
+   "intended_target_description": "The same unidentified female person denoted by the opening “She” in the comment.",
+   "occurrence_id": "reddit:comment:ernhu4e:1",
+   "retrieval_hints": {
+    "attributes": [
+     "believes she is something left unstated",
+     "described as vain",
+     "has a God"
+    ],
+    "names": [],
+    "relationships": [
+     "same referent as the opening pronoun in the comment"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": "Local coreference is clear, but the antecedent is itself an unidentified pronoun, and the supplied context does not establish the person's identity."
+  },
+  "f9899570227912d680bb6d07": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers back to the specific person identified in the comment as Ingraham.",
+   "evidence": [
+    "Ingraham better hope her religion isn't real because when ",
+    " goes, she ain't going to the Good Place. "
+   ],
+   "intended_target_description": "The person identified by the surname Ingraham, whose religion and fate in the afterlife the comment discusses.",
+   "occurrence_id": "reddit:comment:erndhu8:3",
+   "retrieval_hints": {
+    "attributes": [
+     "described as having a religion"
+    ],
+    "names": [
+     "Ingraham"
+    ],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

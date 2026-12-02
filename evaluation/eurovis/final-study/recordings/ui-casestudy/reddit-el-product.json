@@ -1,0 +1,266 @@
+{
+ "checks": {},
+ "choices": {
+  "2d9f317b5462bee7115afbd6": {
+   "decision": "select",
+   "entity_id": "Q2424752",
+   "evidence": [
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dwugl51:6",
+   "reason": "The phrase “product demand” refers generically to demand for products, not to a particular named product."
+  },
+  "421ca72d0ddcc74d77179358": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "North Korea: Bolton a \"war monger\" and \"defective human product\""
+   ],
+   "missing_referent_name": "Bolton",
+   "occurrence_id": "reddit:post:btkpgp:5",
+   "reason": "“Product” is a metaphorical epithet for the person Bolton, but the candidates include only a surname, places, and other unrelated entities—not the intended person."
+  },
+  "662ff3a25bc6f395f8a53d2a": {
+   "decision": "select",
+   "entity_id": "Q2424752",
+   "evidence": [
+    "the worker can make better decisions/have a greater control over the final product"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxkdk3k:2",
+   "reason": "“Final product” denotes an unspecified work output; no particular product is identified, so the general product concept applies."
+  },
+  "6772d1840922dd5edbea7674": {
+   "decision": "select",
+   "entity_id": "Q2424752",
+   "evidence": [
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dwugl51:9",
+   "reason": "The phrase “product manufacturing” refers generically to manufacturing products rather than to a specific entity."
+  },
+  "6b094604c5e851d0af19b610": {
+   "decision": "select",
+   "entity_id": "Q2424752",
+   "evidence": [
+    "increase demand for locally manufactured product",
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dwugl51:5",
+   "reason": "“Product” is used generically for marketable products in an economic discussion, so the general product concept applies."
+  },
+  "9bcc81df5aa6df378870493e": {
+   "decision": "select",
+   "entity_id": "Q2424752",
+   "evidence": [
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dwugl51:8",
+   "reason": "The phrase “product supply” refers generically to the supply of products."
+  },
+  "e5430c0282b7b632faa00b66": {
+   "decision": "select",
+   "entity_id": "Q231458",
+   "evidence": [
+    "Palm oil is appalling.",
+    "The product is unfortunately ubiquitous."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:el9aide:2",
+   "reason": "The definite phrase “The product” refers back to the explicitly named palm oil."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "5a2db17802e6bc4989fddfc9": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic use in the phrase “product manufacturing,” meaning the manufacturing of products generally.",
+   "evidence": [
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "intended_target_description": "The general concept of a product.",
+   "occurrence_id": "reddit:comment:dwugl51:9",
+   "retrieval_hints": {
+    "attributes": [
+     "locally manufactured"
+    ],
+    "names": [
+     "product"
+    ],
+    "relationships": [
+     "produced through manufacturing",
+     "associated with employment"
+    ],
+    "types": [
+     "general concept",
+     "product"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "881b3596ed7e6c84426b65aa": {
+   "applicability": "applies",
+   "contextual_meaning": "Metaphorical epithet referring to Bolton, the person characterized as a “defective human product.”",
+   "evidence": [
+    "North Korea: Bolton a \"war monger\" and \"defective human product\""
+   ],
+   "intended_target_description": "Bolton, the person described in the title as a “war monger” and “defective human product.”",
+   "occurrence_id": "reddit:post:btkpgp:5",
+   "retrieval_hints": {
+    "attributes": [
+     "described as a \"war monger\"",
+     "described as a \"defective human product\""
+    ],
+    "names": [
+     "Bolton"
+    ],
+    "relationships": [
+     "characterized by North Korea"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8bd8fb8c6fc92a181bcdef73": {
+   "applicability": "applies",
+   "contextual_meaning": "The definite phrase “The product” refers back to palm oil, which the preceding sentence names and describes as ubiquitous.",
+   "evidence": [
+    "Palm oil is appalling.",
+    "The product is unfortunately ubiquitous."
+   ],
+   "intended_target_description": "Palm oil, the specific product named immediately before the occurrence.",
+   "occurrence_id": "reddit:comment:el9aide:2",
+   "retrieval_hints": {
+    "attributes": [
+     "ubiquitous"
+    ],
+    "names": [
+     "palm oil"
+    ],
+    "relationships": [
+     "associated with rainforest clearing"
+    ],
+    "types": [
+     "product",
+     "vegetable oil"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8e0d7e3171ca778508207e54": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic use for the output or result over which an automated worker can exercise greater control; no particular named product is identified.",
+   "evidence": [
+    "the worker can make better decisions/have a greater control over the final product"
+   ],
+   "intended_target_description": "The general concept of a product.",
+   "occurrence_id": "reddit:comment:dxkdk3k:2",
+   "retrieval_hints": {
+    "attributes": [
+     "final"
+    ],
+    "names": [
+     "final product",
+     "product"
+    ],
+    "relationships": [
+     "controlled by a worker"
+    ],
+    "types": [
+     "general concept",
+     "product",
+     "work output"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "920a0b7418456a2485a30634": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic use in the phrase “product supply,” meaning the supply of products generally.",
+   "evidence": [
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "intended_target_description": "The general concept of a product.",
+   "occurrence_id": "reddit:comment:dwugl51:8",
+   "retrieval_hints": {
+    "attributes": [
+     "locally manufactured"
+    ],
+    "names": [
+     "product"
+    ],
+    "relationships": [
+     "subject to demand",
+     "subject to supply",
+     "produced through manufacturing"
+    ],
+    "types": [
+     "general concept",
+     "product"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9b394597cb6cf28df3d6d90b": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic use referring to locally manufactured products in an economic discussion of demand, supply, manufacturing, and employment.",
+   "evidence": [
+    "increase demand for locally manufactured product",
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "intended_target_description": "The general concept of a product.",
+   "occurrence_id": "reddit:comment:dwugl51:5",
+   "retrieval_hints": {
+    "attributes": [
+     "locally manufactured"
+    ],
+    "names": [
+     "product"
+    ],
+    "relationships": [
+     "subject to demand",
+     "subject to supply",
+     "produced through manufacturing"
+    ],
+    "types": [
+     "general concept",
+     "product"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e25e66a11dca1635d18f8af4": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic use in the phrase “product demand,” meaning demand for products generally rather than for a named product.",
+   "evidence": [
+    "increased product demand leads to increased product supply leads to increased product manufacturing leads to increased employment"
+   ],
+   "intended_target_description": "The general concept of a product.",
+   "occurrence_id": "reddit:comment:dwugl51:6",
+   "retrieval_hints": {
+    "attributes": [
+     "locally manufactured"
+    ],
+    "names": [
+     "product"
+    ],
+    "relationships": [
+     "subject to demand",
+     "subject to supply",
+     "produced through manufacturing"
+    ],
+    "types": [
+     "general concept",
+     "product"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

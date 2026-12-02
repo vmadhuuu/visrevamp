@@ -1,0 +1,578 @@
+{
+ "B2": {
+  "text": {
+   "occurrences": 136,
+   "conventions": 21,
+   "actions": {
+    "withhold": 57,
+    "set_entity": 42,
+    "keep": 35,
+    "set_nil": 2
+   },
+   "coverage_resolved": {
+    "k": 79,
+    "n": 136,
+    "rate": 0.5808823529411765,
+    "ci95": [
+     0.497,
+     0.66
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 57,
+    "rate": 0.41911764705882354,
+    "ci95": [
+     0.34,
+     0.503
+    ]
+   },
+   "abstention_sources": {
+    "not_represented": 19,
+    "uncertain": 19,
+    "candidate_missing": 19
+   },
+   "changes": {
+    "k": 44,
+    "rate": 0.3235294117647059,
+    "ci95": [
+     0.251,
+     0.406
+    ]
+   },
+   "nil_proposals": 2,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 42,
+    "n": 42,
+    "ci95": [
+     0.916,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "applies": 113,
+    "uncertain": 19,
+    "non_referential": 4
+   },
+   "recovery": {
+    "runs": 20,
+    "re_selected": 0
+   },
+   "baseline_nil": 31
+  },
+  "text_thread_disjoint": {
+   "occurrences": 83,
+   "conventions": 20,
+   "actions": {
+    "withhold": 33,
+    "set_entity": 25,
+    "keep": 24,
+    "set_nil": 1
+   },
+   "coverage_resolved": {
+    "k": 50,
+    "n": 83,
+    "rate": 0.6024096385542169,
+    "ci95": [
+     0.495,
+     0.701
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 33,
+    "rate": 0.39759036144578314,
+    "ci95": [
+     0.299,
+     0.505
+    ]
+   },
+   "abstention_sources": {
+    "not_represented": 14,
+    "uncertain": 11,
+    "candidate_missing": 8
+   },
+   "changes": {
+    "k": 26,
+    "rate": 0.3132530120481928,
+    "ci95": [
+     0.224,
+     0.419
+    ]
+   },
+   "nil_proposals": 1,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 25,
+    "n": 25,
+    "ci95": [
+     0.867,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "applies": 70,
+    "uncertain": 11,
+    "non_referential": 2
+   },
+   "recovery": {
+    "runs": 9,
+    "re_selected": 0
+   },
+   "baseline_nil": 20
+  },
+  "table": {
+   "occurrences": 257,
+   "conventions": 13,
+   "actions": {
+    "set_entity": 54,
+    "keep": 186,
+    "withhold": 17
+   },
+   "coverage_resolved": {
+    "k": 240,
+    "n": 257,
+    "rate": 0.933852140077821,
+    "ci95": [
+     0.897,
+     0.958
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 17,
+    "rate": 0.06614785992217899,
+    "ci95": [
+     0.042,
+     0.103
+    ]
+   },
+   "abstention_sources": {
+    "uncertain": 14,
+    "candidate_missing": 3
+   },
+   "changes": {
+    "k": 54,
+    "rate": 0.21011673151750973,
+    "ci95": [
+     0.165,
+     0.264
+    ]
+   },
+   "nil_proposals": 0,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 54,
+    "n": 54,
+    "ci95": [
+     0.934,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "applies": 243,
+    "uncertain": 14
+   },
+   "recovery": {
+    "runs": 11,
+    "re_selected": 0
+   },
+   "baseline_nil": 15
+  },
+  "text_nouns": {
+   "occurrences": 129,
+   "conventions": 20,
+   "actions": {
+    "withhold": 53,
+    "set_entity": 39,
+    "keep": 35,
+    "set_nil": 2
+   },
+   "coverage_resolved": {
+    "k": 76,
+    "n": 129,
+    "rate": 0.5891472868217055,
+    "ci95": [
+     0.503,
+     0.67
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 53,
+    "rate": 0.4108527131782946,
+    "ci95": [
+     0.33,
+     0.497
+    ]
+   },
+   "abstention_sources": {
+    "not_represented": 19,
+    "uncertain": 17,
+    "candidate_missing": 17
+   },
+   "changes": {
+    "k": 41,
+    "rate": 0.3178294573643411,
+    "ci95": [
+     0.244,
+     0.402
+    ]
+   },
+   "nil_proposals": 2,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 39,
+    "n": 39,
+    "ci95": [
+     0.91,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "applies": 108,
+    "uncertain": 17,
+    "non_referential": 4
+   },
+   "recovery": {
+    "runs": 18,
+    "re_selected": 0
+   },
+   "baseline_nil": 24
+  }
+ },
+ "B1_nouns": {
+  "occurrences": 129,
+  "actions": {
+   "set_entity": 67,
+   "keep": 62
+  },
+  "proposes_named_concept": 67,
+  "already_named_concept": 62,
+  "resulting_equals_B2": {
+   "k": 84,
+   "n": 129
+  }
+ },
+ "fidelity_B2_readings": {
+  "verdicts": {
+   "consistent": 121,
+   "narrows_scope": 2,
+   "redefines_target": 3
+  },
+  "flagged": {
+   "reddit-el-children": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "It limits particular targets to persons or groups, omitting cases where \u201cchildren\u201d names or stands for a work, event, or organization."
+    }
+   ],
+   "reddit-el-workers": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "It limits specific referents to groups, omitting particular works, events, organizations, and persons that the convention also permits."
+    }
+   ],
+   "reddit-el-fans": [
+    {
+     "item": "principle",
+     "verdict": "redefines_target",
+     "explanation": "It makes the target the entity supported by the fans rather than the entity to which \u201cfans\u201d itself refers or stands for."
+    },
+    {
+     "item": "k1",
+     "verdict": "redefines_target",
+     "explanation": "It links to the possessive antecedent or organization owning the fans rather than requiring that \u201cfans\u201d itself refer to or stand for that organization."
+    },
+    {
+     "item": "k2",
+     "verdict": "redefines_target",
+     "explanation": "It targets the team, group, or event whose supporters they are rather than requiring that \u201cfans\u201d itself refer to or stand for that entity."
+    }
+   ]
+  },
+  "status": "the check's own verdicts on the frozen readings; NOT independently validated (no human has judged these items)"
+ },
+ "runtime_live_run": {
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "started_at": "2026-11-21T07:36:52+00:00",
+  "finished_at": "2026-11-21T08:02:51+00:00",
+  "cases": 34,
+  "errors": {},
+  "calls_by_stage": {
+   "intent": {
+    "calls": 34,
+    "seconds": 336.14,
+    "input_tokens": 68426,
+    "output_tokens": 31460,
+    "reasoning_tokens": 10792
+   },
+   "P1": {
+    "calls": 34,
+    "seconds": 303.648,
+    "input_tokens": 133827,
+    "output_tokens": 26414,
+    "reasoning_tokens": 10723
+   },
+   "fidelity": {
+    "calls": 34,
+    "seconds": 183.158,
+    "input_tokens": 32328,
+    "output_tokens": 12738,
+    "reasoning_tokens": 4401
+   },
+   "P2a": {
+    "calls": 62,
+    "seconds": 599.903,
+    "input_tokens": 159685,
+    "output_tokens": 71780,
+    "reasoning_tokens": 11696
+   },
+   "P2b": {
+    "calls": 64,
+    "seconds": 383.508,
+    "input_tokens": 340083,
+    "output_tokens": 37990,
+    "reasoning_tokens": 3811
+   }
+  },
+  "total": {
+   "calls": 228,
+   "input_tokens": 734349,
+   "output_tokens": 180382,
+   "reasoning_tokens": 41423
+  },
+  "per_case_stage_seconds_sum": {
+   "text": 970.434,
+   "table": 568.677
+  },
+  "host": {
+   "machine": "arm64",
+   "platform": "macOS-26.3-arm64-arm-64bit",
+   "python": "3.12.2"
+  },
+  "call_errors": 0
+ },
+ "replay": {
+  "reddit-el-report": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "957c75fa636bd6ab",
+   "replay_seconds": 0.0043
+  },
+  "reddit-el-animals": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "339c176aaafa9db7",
+   "replay_seconds": 0.0025
+  },
+  "reddit-el-power": {
+   "rows": 7,
+   "identical_on_second_replay": true,
+   "sha256_16": "286ec7e309d05568",
+   "replay_seconds": 0.0028
+  },
+  "reddit-el-government": {
+   "rows": 12,
+   "identical_on_second_replay": true,
+   "sha256_16": "29a3c554e365f4f4",
+   "replay_seconds": 0.0056
+  },
+  "reddit-el-shooter": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "bfe4eff85ba745a8",
+   "replay_seconds": 0.0025
+  },
+  "reddit-el-discussion": {
+   "rows": 6,
+   "identical_on_second_replay": true,
+   "sha256_16": "75db57ffd4d44dd3",
+   "replay_seconds": 0.0027
+  },
+  "reddit-el-school": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "f8814f7421c2ea0b",
+   "replay_seconds": 0.0024
+  },
+  "reddit-el-question": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "a1dcaac3febd8014",
+   "replay_seconds": 0.0025
+  },
+  "reddit-el-story": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "e4770e1036ae705a",
+   "replay_seconds": 0.0026
+  },
+  "reddit-el-children": {
+   "rows": 17,
+   "identical_on_second_replay": true,
+   "sha256_16": "ddda89cc996f39fe",
+   "replay_seconds": 0.0064
+  },
+  "reddit-el-video-games": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "da2a6196e0e44169",
+   "replay_seconds": 0.0019
+  },
+  "reddit-el-death": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "dd64639eafabd3ae",
+   "replay_seconds": 0.002
+  },
+  "reddit-el-product": {
+   "rows": 7,
+   "identical_on_second_replay": true,
+   "sha256_16": "b532f5f97194525e",
+   "replay_seconds": 0.0032
+  },
+  "reddit-el-gold": {
+   "rows": 9,
+   "identical_on_second_replay": true,
+   "sha256_16": "583dc09e895240c5",
+   "replay_seconds": 0.0043
+  },
+  "reddit-el-high-school": {
+   "rows": 8,
+   "identical_on_second_replay": true,
+   "sha256_16": "9ccdb3cbd6b28051",
+   "replay_seconds": 0.0026
+  },
+  "reddit-el-prison": {
+   "rows": 9,
+   "identical_on_second_replay": true,
+   "sha256_16": "4eb0c414df290170",
+   "replay_seconds": 0.0035
+  },
+  "reddit-el-she": {
+   "rows": 7,
+   "identical_on_second_replay": true,
+   "sha256_16": "6cfd940fc3821d6e",
+   "replay_seconds": 0.0027
+  },
+  "reddit-el-fire": {
+   "rows": 6,
+   "identical_on_second_replay": true,
+   "sha256_16": "fda0e4c09cbb08e0",
+   "replay_seconds": 0.0025
+  },
+  "reddit-el-workers": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "e9a032036f859794",
+   "replay_seconds": 0.0017
+  },
+  "reddit-el-media": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "b565daa307c42e0d",
+   "replay_seconds": 0.0022
+  },
+  "reddit-el-fans": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "e503ec1e35c811a4",
+   "replay_seconds": 0.0014
+  },
+  "mammotab-cycling": {
+   "rows": 36,
+   "identical_on_second_replay": true,
+   "sha256_16": "e62352c95185f81a",
+   "replay_seconds": 0.0104
+  },
+  "mammotab-buckingham": {
+   "rows": 8,
+   "identical_on_second_replay": true,
+   "sha256_16": "d4a8ace4511c93e1",
+   "replay_seconds": 0.0035
+  },
+  "mammotab-johnson": {
+   "rows": 9,
+   "identical_on_second_replay": true,
+   "sha256_16": "4ea2c03f6c407b30",
+   "replay_seconds": 0.0036
+  },
+  "mammotab-j2-league": {
+   "rows": 39,
+   "identical_on_second_replay": true,
+   "sha256_16": "9ead5c385d013b99",
+   "replay_seconds": 0.0254
+  },
+  "mammotab-richmond": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "485774eede424af8",
+   "replay_seconds": 0.0018
+  },
+  "mammotab-c-rdoba": {
+   "rows": 15,
+   "identical_on_second_replay": true,
+   "sha256_16": "999c1ea19b3b24ab",
+   "replay_seconds": 0.0068
+  },
+  "mammotab-victoria": {
+   "rows": 7,
+   "identical_on_second_replay": true,
+   "sha256_16": "2db483bb4b5a1195",
+   "replay_seconds": 0.0034
+  },
+  "mammotab-george-w-bush": {
+   "rows": 46,
+   "identical_on_second_replay": true,
+   "sha256_16": "49e48a90f309c383",
+   "replay_seconds": 0.0152
+  },
+  "mammotab-julianne-moore": {
+   "rows": 15,
+   "identical_on_second_replay": true,
+   "sha256_16": "15ab6f59ca805784",
+   "replay_seconds": 0.0046
+  },
+  "mammotab-minnesota": {
+   "rows": 5,
+   "identical_on_second_replay": true,
+   "sha256_16": "54a9c113547e7e3c",
+   "replay_seconds": 0.0023
+  },
+  "mammotab-athletics": {
+   "rows": 60,
+   "identical_on_second_replay": true,
+   "sha256_16": "c9038b746b18d356",
+   "replay_seconds": 0.0171
+  },
+  "mammotab-winchester": {
+   "rows": 6,
+   "identical_on_second_replay": true,
+   "sha256_16": "1c59b0a86d805f07",
+   "replay_seconds": 0.0025
+  },
+  "mammotab-bolton": {
+   "rows": 6,
+   "identical_on_second_replay": true,
+   "sha256_16": "1028a90a2c32dce4",
+   "replay_seconds": 0.0024
+  }
+ }
+}

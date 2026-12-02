@@ -1,0 +1,109 @@
+{
+ "case": "reddit-el-love",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "redefines_target",
+   "reviewer_words": "“love” links to what it refers to",
+   "explanation": "It links “love” to the object of affection rather than to what the mention “love” itself refers to or stands for."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "redefines_target",
+   "reviewer_words": "when it names or stands for one",
+   "explanation": "It treats a directly named object of affection as the target even though the rule requires that “love” itself name or stand for that entity."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "redefines_target",
+   "reviewer_words": "when it names or stands for one",
+   "explanation": "It resolves and links the object supplied by a complement or context rather than an entity that “love” itself names or stands for."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly links a general use of “love” to the general concept love (Q316)."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between a specific entity referred to by “love” and the general concept when “love” is used generally."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It directly applies the instruction to determine what “love” refers to from the comment or thread."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule that a specific entity is selected when “love” names or stands for it."
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "redefines_target",
+   "reviewer_words": "when it names or stands for one",
+   "explanation": "By contrasting the general concept with a specific object of affection, it substitutes what is loved for the entity that “love” itself names or stands for."
+  },
+  "r4": {
+   "id": "r4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly leaves interjections, forms of address, and idiomatic occurrences unlinked as nonreferential uses."
+  },
+  "r5": {
+   "id": "r5",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly leaves an occurrence unlinked when its referent cannot be established."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “love” to the specific object of affection identifiable from the comment or thread, using the general concept only for love itself and leaving nonreferential or indeterminate uses unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “love the MCU movies”: directly named object: Link to the named person, work, organization, group, or other specific object of affection."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “love it”: context-dependent object: Resolve the object from the complement, nearby text, title, or thread and link to that specific referent when established."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “love and charity”: love in general: Link to the general concept love (Wikidata Q316)."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The entity referred to by “love” in the comment or thread: a specific identifiable referent when present, otherwise the general concept love (Q316) when “love” itself is meant generally."
+  },
+  {
+   "id": "r1",
+   "statement": "Determine from the comment or its thread what “love” refers to."
+  },
+  {
+   "id": "r2",
+   "statement": "Choose the specific entity when “love” names or stands for a particular work, event, organization, person, or group."
+  },
+  {
+   "id": "r3",
+   "statement": "Choose love (Q316) only when “love” denotes the general concept rather than a specific object of affection."
+  },
+  {
+   "id": "r4",
+   "statement": "Leave interjections, forms of address, and occurrences that are part of an idiom unlinked because they do not refer to an entity."
+  },
+  {
+   "id": "r5",
+   "statement": "Leave the occurrence unlinked when its referent cannot be established."
+  }
+ ]
+}

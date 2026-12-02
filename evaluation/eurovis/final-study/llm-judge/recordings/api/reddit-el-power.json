@@ -1,0 +1,608 @@
+{
+ "checks": {},
+ "choices": {
+  "244db57068683fd679d0de48": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "Labor has almost no leverage",
+    "Consolidated power is dramatically more effective than distributed power.",
+    "It's why unions and worker protections are so important."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "reason": "The mention denotes power generally as social or economic leverage, not a particular nation, organization, or other specific entity."
+  },
+  "476cafd8e843ab7ee5aa1268": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "“just by keeping it on and idle, it'll consume power.”",
+    "“a game controller communicates through bluetooth which is active two way communication.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "reason": "The occurrence is a generic use referring to power consumed by an operating device; under the supplied convention, generic uses link to Q25107."
+  },
+  "5a7bb746aaf7071a38125b24": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038.",
+    "I can't believe no one in power is taking the climate crisis seriously."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "reason": "“No one in power” stands for the governing authorities or political decision-makers responsible for Germany's climate policy. None of the candidates represents that group; electricity, physical power, and great power do not match."
+  },
+  "67a040791c90849e568b831a": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "lots of things can power an internal combustion engine",
+    "diesel, peanut oil, alcohol to name a few"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ds7npa2:5",
+   "reason": "“Power” is used generically for supplying the energy needed to operate an engine, so the convention requires the general concept power."
+  },
+  "a12fc35c8b1e7b644c549ef4": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "What makes gasoline so special that it can power engines",
+    "why is it so difficult to find an alternative fuel source?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7o8ncn:1",
+   "reason": "“Power” generically means supplying energy to make engines operate, rather than denoting engine power, horsepower, or another specific entity."
+  },
+  "a9aa1d20609e862d3fd45919": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "“I can't believe no one in power is taking the climate crisis seriously.”",
+    "“do they *literally* not live on Earth??”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "reason": "“In power” denotes the governing authorities or political decision-makers, but none of the supplied candidates represents that group."
+  },
+  "b6304a2d60d1b801babf3bb9": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "Consolidated power is dramatically more effective than distributed power.",
+    "It's why unions and worker protections are so important."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "reason": "The occurrence denotes power in the general sense of social or economic influence and control, not a particular nation or other specific entity."
+  },
+  "d0a99b00fdaf9696ed992ffc": {
+   "decision": "select",
+   "entity_id": "Q313827",
+   "evidence": [
+    "Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038.",
+    "I can't believe no one in power is taking the climate crisis seriously."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "reason": "In this thread, “in power” denotes the governing authorities of Germany, matching the Government of the Federal Republic of Germany."
+  },
+  "e408d7127fb85c3bc67c10be": {
+   "decision": "select",
+   "entity_id": "Q27137",
+   "evidence": [
+    "a game controller communicates through bluetooth which is active two way communication.",
+    "just by keeping it on and idle, it'll consume power"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "reason": "The device's active Bluetooth operation consumes electrical power; the specific physical concept is available among the candidates."
+  },
+  "e448ef7eaa4e9a3a36db006c": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "“Consolidated power is dramatically more effective than distributed power.”",
+    "“It's why unions and worker protections are so important.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "reason": "Here “power” generically means leverage or the ability to exert influence, matching the general concept of power."
+  },
+  "e99b8d4e37acf8455bb6a065": {
+   "decision": "select",
+   "entity_id": "Q25107",
+   "evidence": [
+    "a game controller communicates through bluetooth which is active two way communication",
+    "just by keeping it on and idle, it'll consume power"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "reason": "This is a generic use referring to the energy consumed by an active controller; under the supplied convention, generic uses link to Q25107."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "1214a3cb3d86d78583a68ddc": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” merely modifies “shot,” describing a forceful blow; it does not independently refer to an entity or the general concept.",
+   "evidence": [
+    "taking another uncontested power shot to the head"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dzzqidu:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "293ff4867957404d6dee0ccd": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is a verb meaning to supply the energy needed to operate engines, so the convention requires it to remain unlinked.",
+   "evidence": [
+    "What makes gasoline so special that it can power engines"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:7o8ncn:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "33709b82c11dff9ae8e66304": {
+   "applicability": "applies",
+   "contextual_meaning": "In “no one in power,” the word stands for the governing authorities or political decision-makers expected to act on the climate crisis. In the thread context, these are the authorities responsible for Germany's energy and climate policy.",
+   "evidence": [
+    "Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038.",
+    "I can't believe no one in power is taking the climate crisis seriously."
+   ],
+   "intended_target_description": "The governing authorities and political decision-makers responsible for Germany's climate and energy policy.",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "retrieval_hints": {
+    "attributes": [
+     "holds governing authority",
+     "responsible for climate and energy policy"
+    ],
+    "names": [
+     "German authorities",
+     "German political leaders"
+    ],
+    "relationships": [
+     "governs Germany",
+     "responsible for action on the climate crisis"
+    ],
+    "types": [
+     "governing group",
+     "political decision-makers"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3be0f36f0d2e4669a0b16f14": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” modifies “shot” to characterize the force of a blow and does not independently refer to an entity or concept in this phrase.",
+   "evidence": [
+    "taking another uncontested power shot to the head and slumping face first into the mat"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dzzqidu:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "3ecd6fe372644d76b69e2b09": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” refers generally to energy consumed by an active, idle Bluetooth game controller.",
+   "evidence": [
+    "a game controller communicates through bluetooth which is active two way communication.",
+    "just by keeping it on and idle, it'll consume power."
+   ],
+   "intended_target_description": "The general concept of power, in the sense of energy consumption by an electronic device.",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "retrieval_hints": {
+    "attributes": [
+     "consumed by an electronic device while active and idle"
+    ],
+    "names": [
+     "power"
+    ],
+    "relationships": [
+     "consumed by a Bluetooth game controller"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "48ad90d4efd7503205c6badb": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase “in power” stands for the governing authorities expected to respond to the climate crisis. The thread title establishes Germany as the country under discussion.",
+   "evidence": [
+    "Germany, one of the largest consumers of coal, has decided to shut down all its coal-fired plants by 2038.",
+    "I can't believe no one in power is taking the climate crisis seriously."
+   ],
+   "intended_target_description": "The people or authorities governing Germany at the time discussed in the thread.",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "retrieval_hints": {
+    "attributes": [
+     "in office when Germany announced the coal-plant shutdown",
+     "expected to address the climate crisis"
+    ],
+    "names": [
+     "German authorities",
+     "government of Germany"
+    ],
+    "relationships": [
+     "governs Germany"
+    ],
+    "types": [
+     "governing group",
+     "public authorities"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "521bc8e903e6eb5d5cecc997": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase “in power” stands for the governing authorities or political decision-makers expected to address the climate crisis.",
+   "evidence": [
+    "I can't believe no one in power is taking the climate crisis seriously.",
+    "do they *literally* not live on Earth??"
+   ],
+   "intended_target_description": "The governing authorities or political decision-makers responsible for responding to the climate crisis.",
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "retrieval_hints": {
+    "attributes": [
+     "hold governing authority",
+     "expected to address the climate crisis"
+    ],
+    "names": [
+     "people in power",
+     "governing authorities",
+     "political decision-makers"
+    ],
+    "relationships": [
+     "responsible for climate policy"
+    ],
+    "types": [
+     "group of people",
+     "political authorities"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6742bb079ba220ad37c03913": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is a verb meaning to supply energy to and operate engines. Under the binding verb-use refinement, it stays unlinked.",
+   "evidence": [
+    "What makes gasoline so special that it can power engines"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:7o8ncn:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "684da901d4fe4d16b641059d": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” is a verb meaning to provide the energy that makes engines operate. It expresses the general concept rather than naming a particular entity.",
+   "evidence": [
+    "What makes gasoline so special that it can power engines",
+    "why is it so difficult to find an alternative fuel source?"
+   ],
+   "intended_target_description": "The general concept of power, specifically supplying energy to operate engines.",
+   "occurrence_id": "reddit:post:7o8ncn:1",
+   "retrieval_hints": {
+    "attributes": [
+     "capacity to operate engines",
+     "supplied by fuel"
+    ],
+    "names": [
+     "power"
+    ],
+    "relationships": [
+     "gasoline supplies it to engines",
+     "alternative fuels may supply it to engines"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "711489f735e48cdc6ec10886": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” is used in the general sense of social influence, authority, or control possessed alongside immense wealth.",
+   "evidence": [
+    "If you have unimaginable wealth and power, still don't rape."
+   ],
+   "intended_target_description": "The general concept of power, in the sense of social influence, authority, or control.",
+   "occurrence_id": "reddit:comment:dzjxtb1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "social influence or authority",
+     "associated with immense wealth"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "726238e7369bd58217ab8eed": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is an attributive part of the phrase “power shot,” characterizing a forceful strike rather than independently referring to an entity or the general concept.",
+   "evidence": [
+    "taking another uncontested power shot to the head and slumping face first into the mat"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dzzqidu:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "94da7902d661cda5490e1316": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” has a general energy-consumption sense: the active Bluetooth communication consumes electrical power while idle.",
+   "evidence": [
+    "a game controller communicates through bluetooth which is active two way communication.",
+    "just by keeping it on and idle, it'll consume power."
+   ],
+   "intended_target_description": "The general concept of power, specifically electrical power consumed by an operating device.",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "retrieval_hints": {
+    "attributes": [
+     "electrical",
+     "consumed by an idle electronic device"
+    ],
+    "names": [],
+    "relationships": [
+     "consumed by a game controller using active two-way Bluetooth communication"
+    ],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "986e57ae5a7c37b74063248c": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” refers generally to exceptional social influence or control accompanying great wealth, not to a separately identified person or organization.",
+   "evidence": [
+    "If you have unimaginable wealth and power, still don't rape."
+   ],
+   "intended_target_description": "The general concept of social power or influence.",
+   "occurrence_id": "reddit:comment:dzjxtb1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "social influence or control",
+     "described as unimaginable",
+     "associated with wealth"
+    ],
+    "names": [
+     "power"
+    ],
+    "relationships": [
+     "possessed alongside unimaginable wealth"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "98bb321b548a7730a155cab7": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is a verb meaning to supply the energy needed to operate an internal-combustion engine, so the convention requires it to remain unlinked.",
+   "evidence": [
+    "lots of things can power an internal combustion engine."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:ds7npa2:5",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "9ad60fe0359afc2c16695445": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” refers generally to concentrated influence or control, contrasted with power distributed among workers.",
+   "evidence": [
+    "Consolidated power is dramatically more effective than distributed power.",
+    "It's why unions and worker protections are so important."
+   ],
+   "intended_target_description": "The general concept of power, particularly concentrated social or economic influence and control.",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "retrieval_hints": {
+    "attributes": [
+     "concentrated rather than distributed",
+     "social or economic influence or control"
+    ],
+    "names": [],
+    "relationships": [
+     "contrasted with distributed power",
+     "discussed in relation to unions and worker protections"
+    ],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9e54c31ba1be0b615c6e214d": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” is used in the general sense of social influence or control possessed alongside great wealth.",
+   "evidence": [
+    "If you have unimaginable wealth and power, still don't rape."
+   ],
+   "intended_target_description": "The general concept of social power or influence.",
+   "occurrence_id": "reddit:comment:dzjxtb1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "social influence or control",
+     "possessed alongside wealth"
+    ],
+    "names": [
+     "power"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a2bdb712afe7d802a4c58891": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” means the electrical energy consumed by a game controller while it remains active and idle. This is a general use, not the name of a particular entity.",
+   "evidence": [
+    "a game controller communicates through bluetooth which is active two way communication",
+    "just by keeping it on and idle, it'll consume power"
+   ],
+   "intended_target_description": "The general concept of power, in the sense of electrical energy consumed by an active electronic device.",
+   "occurrence_id": "reddit:comment:e0bbjzj:10",
+   "retrieval_hints": {
+    "attributes": [
+     "consumed by electronic devices",
+     "drawn while a device is active and idle"
+    ],
+    "names": [
+     "power",
+     "electrical power"
+    ],
+    "relationships": [
+     "consumed by a game controller using Bluetooth"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b5872028c3b5db1d4ddc6b97": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” refers generally to leverage or effective control, contrasted between consolidated and distributed forms.",
+   "evidence": [
+    "Labor has almost no leverage This is the real answer here. Consolidated power is dramatically more effective than distributed power.",
+    "It's why unions and worker protections are so important."
+   ],
+   "intended_target_description": "The general concept of power, specifically collective or consolidated economic and bargaining power.",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "retrieval_hints": {
+    "attributes": [
+     "economic leverage",
+     "bargaining influence",
+     "more effective when consolidated than when distributed"
+    ],
+    "names": [
+     "power"
+    ],
+    "relationships": [
+     "associated with unions and worker protections"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bfda87b4e5c838f1061ec3e8": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Power” is a verb meaning to supply the energy needed to operate an internal combustion engine. Under the binding verb-use refinement, it stays unlinked.",
+   "evidence": [
+    "lots of things can power an internal combustion engine."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:ds7npa2:5",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "c23bdaca4b7fd67b908ae48e": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” means concentrated social or economic leverage, contrasted with power distributed among workers. It is a general sense rather than the name of a particular organization or group.",
+   "evidence": [
+    "Labor has almost no leverage",
+    "Consolidated power is dramatically more effective than distributed power",
+    "It's why unions and worker protections are so important."
+   ],
+   "intended_target_description": "The general concept of power as concentrated social or economic influence and leverage.",
+   "occurrence_id": "reddit:comment:dsjt8uz:1",
+   "retrieval_hints": {
+    "attributes": [
+     "social or economic leverage",
+     "can be consolidated or distributed"
+    ],
+    "names": [
+     "power",
+     "consolidated power"
+    ],
+    "relationships": [
+     "contrasted with distributed power",
+     "related to unions and worker protections"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e6b6cc957fe04202e181780a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Power” is used as a verb meaning to supply the energy needed to operate an internal-combustion engine. It does not name a particular entity, so it has the general sense of power.",
+   "evidence": [
+    "lots of things can power an internal combustion engine",
+    "diesel, peanut oil, alcohol to name a few"
+   ],
+   "intended_target_description": "The general concept of power, specifically the capacity or energy used to operate an internal-combustion engine.",
+   "occurrence_id": "reddit:comment:ds7npa2:5",
+   "retrieval_hints": {
+    "attributes": [
+     "capacity to operate an engine",
+     "energy supplied by fuels"
+    ],
+    "names": [
+     "power"
+    ],
+    "relationships": [
+     "used to operate an internal combustion engine"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

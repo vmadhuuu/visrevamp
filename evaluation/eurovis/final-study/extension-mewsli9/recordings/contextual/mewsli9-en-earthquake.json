@@ -1,0 +1,577 @@
+{
+ "checks": {},
+ "choices": {
+  "0135caf31e400a8aa1bdffec": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: 6.4 earthquake shakes Indonesia",
+    "According to the United States Geological Survey (USGS) a magnitude 6.1 earthquake has struck Sumatra, Indonesia. The meteorological agency of Indonesia put the magnitude at 6.4."
+   ],
+   "missing_referent_name": "6.4 earthquake shakes Indonesia",
+   "occurrence_id": "mewsli:en-80124:1",
+   "reason": "The mention denotes the specific September 19, 2007 earthquake near Bengkulu, Sumatra. No supplied specific-event candidate represents it, while Q7944 is the general concept."
+  },
+  "0a3f326dc0630f577c9c54ce": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Small earthquake shakes Los Angeles, California",
+    "According to the United States Geological Survey (USGS) a magnitude 4.2 earthquake with a depth of just under two miles, has struck California approximately 3 miles (5 kilometers) northeast of Wrightwood."
+   ],
+   "missing_referent_name": "Small earthquake shakes Los Angeles, California",
+   "occurrence_id": "mewsli:en-82530:0",
+   "reason": "The mention denotes the specific October 16, 2007 magnitude 4.2 earthquake near Wrightwood. None of the supplied event candidates matches it, and Q7944 is too general."
+  },
+  "3a101965bc2e0d924d9aafd1": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: 7.1 magnitude earthquake in Fiji",
+    "January 4, 2006 A powerful earthquake measuring 7.1 on the Richter scale has struck in the Pacific Ocean off the coast of Fiji on Monday at 22:13 (10:13PM) (UTC)."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-29769:0",
+   "reason": "The mention denotes a specific January 2006 earthquake off Fiji, but no matching specific-event candidate is supplied; Q7944 is too general."
+  },
+  "3a69bc77ab40be8fa476b051": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Earthquake hits Ottawa, Canada",
+    "February 25, 2006 \"An earthquake struck Ottawa, Canada at approximately 8:45 p.m. Eastern Standard Time on February 24, 2006.\" said one area resident.",
+    "Natural Resources Canada, however, says the earthquake of 4.5 magnitude struck Western Quebec on"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-34290:0",
+   "reason": "The mention denotes a particular February 24, 2006 Western Quebec earthquake felt in Ottawa, but no matching specific event is supplied; Q7944 is too general."
+  },
+  "6000e69f678b1273e8363799": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Strong earthquake shakes Indonesia's capital Jakarta",
+    "According to the United States Geological Survey (USGS) a powerful magnitude 7.5 earthquake struck Indonesia's main island, Java, at 5:05 p.m. UTC, which is just after midnight locally.",
+    "The epicenter was located 100 kilometers (65 miles) east of Jakarta and was at a depth of 289.2 km (179.7 miles)."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-76364:0",
+   "reason": "The mention denotes a specific earthquake near Jakarta, but no candidate represents that event. Q7944 is the general concept, while Q18017230 is the news article."
+  },
+  "62c3df7c6416e57dabb90211": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Moderate earthquake strikes off the Oregon coast, US",
+    "According to the United States Geological Survey (USGS), a preliminary magnitude 6.4 earthquake has struck off the coast of Oregon in the United States."
+   ],
+   "missing_referent_name": "Moderate earthquake strikes off the Oregon coast, US",
+   "occurrence_id": "mewsli:en-89306:0",
+   "reason": "The mention denotes the specific January 10, 2008 magnitude 6.4 earthquake off Oregon. None of the supplied specific-event candidates matches it, and Q7944 represents only the general concept."
+  },
+  "673a90fd6bfec87b619a6057": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Large 7.2 earthquake strikes China",
+    "March 21, 2008 According to the United States Geological Survey (USGS) an earthquake with a preliminary magnitude 7.2 has struck the Xinjiang region of China."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-102539:0",
+   "reason": "The mention denotes a specific March 2008 earthquake in Xinjiang, but none of the supplied specific-event candidates matches it; Q7944 is too general."
+  },
+  "76ba8082a26f34fe1bb4d0aa": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Strong earthquake shakes Indonesia's capital Jakarta",
+    "According to the United States Geological Survey (USGS) a powerful magnitude 7.5 earthquake struck Indonesia's main island, Java, at 5:05 p.m. UTC, which is just after midnight locally."
+   ],
+   "missing_referent_name": "Strong earthquake shakes Indonesia's capital Jakarta",
+   "occurrence_id": "mewsli:en-76364:0",
+   "reason": "The mention denotes the specific August 2007 magnitude 7.5 Java earthquake. None of the supplied specific-event candidates matches it, and Q7944 is too general."
+  },
+  "868e964930014a50eb48a452": {
+   "decision": "select",
+   "entity_id": "Q7944",
+   "evidence": [
+    "Numerous people described the shockwave from the blast as being similar to an earthquake."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-44987:2",
+   "reason": "The mention is a general comparison to earthquakes rather than a reference to any particular event, so the general concept Q7944 applies."
+  },
+  "8c7536cceea6522a0bab2560": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Small earthquake shakes Los Angeles, California",
+    "According to the United States Geological Survey (USGS) a magnitude 4.2 earthquake with a depth of just under two miles, has struck California approximately 3 miles (5 kilometers) northeast of Wrightwood.",
+    "The quake was reported at 1:53 a.m. (pacific time)."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-82530:0",
+   "reason": "The mention denotes a specific October 16, 2007 earthquake near Wrightwood, but no candidate represents it. Q7944 is the general concept, and Q18017217 is the article."
+  },
+  "8dfdf9c6bad7b6777c1682da": {
+   "decision": "select",
+   "entity_id": "Q210137",
+   "evidence": [
+    "document_title: UN appeals for more aid for devastated Pakistan region",
+    "Kofi Annan, Secretary General of the United Nations, has sent out a plea for more aid for regions of Pakistan affected by this month's devastating earthquake.",
+    "The death toll from the earthquake is already feared to be at least 79,000."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-24384:0",
+   "reason": "The October 2005 devastating earthquake affecting Pakistan matches the 2005 Kashmir earthquake (Q210137)."
+  },
+  "907279be05b733bd533d9d00": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Large earthquake off Japan, tsunami warning issued",
+    "March 25, 2007 Japan has issued a tsunami warning after experiencing a magnitude 7.1 earthquake off the west coast island of Honshu."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-63320:2",
+   "reason": "The mention denotes a specific March 25, 2007 earthquake off Honshu, but none of the candidates represents that event. Q7944 is too general, and Q18017083 is the article rather than the earthquake."
+  },
+  "a1441ce162610ec78d13ff26": {
+   "decision": "select",
+   "entity_id": "Q43777",
+   "evidence": [
+    "document_title: 67th Annual Golden Globe Award highlights",
+    "In the midst of the festivities, the earthquake in Haiti was still on the minds of many attendees.",
+    "For instance, some wore lapel ribbons to honor the victims"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-148486:13",
+   "reason": "The 2010 article refers to the specific Haiti earthquake, matching the 2010 Haiti earthquake (Q43777)."
+  },
+  "b179a1db0357d7600f93c7ea": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Moderate earthquake strikes off the Oregon coast, US",
+    "According to the United States Geological Survey (USGS), a preliminary magnitude 6.4 earthquake has struck off the coast of Oregon in the United States.",
+    "The quake struck at 01:37 (UTC) and its epicenter was located 242 kilometers (151 miles) west, northwest of Barview."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-89306:0",
+   "reason": "The mention denotes a specific January 10, 2008 earthquake off Oregon, but that event is absent from the candidates. Q7944 is too general, and Q17658245 is the article."
+  },
+  "b2cd571334e935e4bfb8f27c": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Southern California hit by 5.1 earthquake",
+    "December 6, 2008 According to the United States Geological Survey (USGS), Southern California in the United States has been struck by a magnitude 5.1 earthquake.",
+    "The quake struck at 8:18 p.m. (Pacific Time) on Friday night."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-117746:1",
+   "reason": "The mention denotes a particular December 2008 Southern California earthquake, but no matching specific event is supplied; Q7944 is too general."
+  },
+  "ba6bc301568ce20ced9bab92": {
+   "decision": "select",
+   "entity_id": "Q151835",
+   "evidence": [
+    "March 18, 2010 On the Feb. 27, Chile was hit by an magnitude 8.8 earthquake; almost 500 were killed, with resulting tsunami destroying most coastal towns between Llolleo and Araucanía Region."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-164133:0",
+   "reason": "The date, country, and magnitude exactly match the 2010 Chile earthquake (Q151835)."
+  },
+  "dc1b63717ddc2e6956e5dd6d": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: 6.4 earthquake shakes Indonesia",
+    "According to the United States Geological Survey (USGS) a magnitude 6.1 earthquake has struck Sumatra, Indonesia.",
+    "The meteorological agency of Indonesia put the magnitude at 6.4."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-80124:1",
+   "reason": "The mention denotes the specific September 19, 2007 earthquake northwest of Bengkulu, but that event is absent from the candidates. Q7944 is too general, and Q17601003 is the article."
+  },
+  "ee5a3ecd8cadfaa94e7d42a7": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Large earthquake off Japan, tsunami warning issued",
+    "March 25, 2007 Japan has issued a tsunami warning after experiencing a magnitude 7.1 earthquake off the west coast island of Honshu."
+   ],
+   "missing_referent_name": "Large earthquake off Japan, tsunami warning issued",
+   "occurrence_id": "mewsli:en-63320:2",
+   "reason": "The mention denotes the specific March 25, 2007 earthquake off Honshu. None of the supplied specific-event candidates matches it, and Q7944 is only the general concept."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "03afc8a2c75d5d7a0848ea5f": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the particular magnitude 4.5 earthquake felt in Ottawa and reported as striking Western Quebec on February 24, 2006.",
+   "evidence": [
+    "Earthquake hits Ottawa, Canada",
+    "February 25, 2006 \"An earthquake struck Ottawa, Canada at approximately 8:45 p.m. Eastern Standard Time on February 24, 2006.\" said one area resident.",
+    "Natural Resources Canada, however, says the earthquake of 4.5 magnitude struck Western Quebec on"
+   ],
+   "intended_target_description": "The February 24, 2006 magnitude 4.5 Western Quebec earthquake felt in Ottawa, Canada.",
+   "occurrence_id": "mewsli:en-34290:0",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 4.5",
+     "occurred at approximately 8:45 p.m. Eastern Standard Time on February 24, 2006"
+    ],
+    "names": [
+     "February 24, 2006 Western Quebec earthquake",
+     "Ottawa earthquake"
+    ],
+    "relationships": [
+     "struck Western Quebec",
+     "felt in Ottawa, Canada"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1a82ec2e4e2fd314c8f1bc53": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the particular magnitude 7.2 earthquake that struck China's Xinjiang region in March 2008.",
+   "evidence": [
+    "Large 7.2 earthquake strikes China",
+    "March 21, 2008 According to the United States Geological Survey (USGS) an earthquake with a preliminary magnitude 7.2 has struck the Xinjiang region of China."
+   ],
+   "intended_target_description": "The March 2008 magnitude 7.2 earthquake in the Xinjiang region of China.",
+   "occurrence_id": "mewsli:en-102539:0",
+   "retrieval_hints": {
+    "attributes": [
+     "preliminary magnitude 7.2",
+     "reported magnitude 7.3",
+     "occurred March 21, 2008"
+    ],
+    "names": [
+     "March 2008 Xinjiang earthquake"
+    ],
+    "relationships": [
+     "struck the Xinjiang region of China"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1c6f210d3b3b2e3c0002416f": {
+   "applicability": "applies",
+   "contextual_meaning": "The occurrence denotes a particular earthquake that struck Sumatra, Indonesia.",
+   "evidence": [
+    "6.4 earthquake shakes Indonesia",
+    "a magnitude 6.1 earthquake has struck Sumatra, Indonesia.",
+    "The meteorological agency of Indonesia put the magnitude at 6.4.",
+    "The epicenter was located 190 kilometers (115 miles) northwest of Bengkulu, Sumatra, Indonesia at 2:27 p.m. (local time)"
+   ],
+   "intended_target_description": "The earthquake northwest of Bengkulu in Sumatra, Indonesia, on September 19, 2007, measured as magnitude 6.1 by the USGS and 6.4 by Indonesia's meteorological agency.",
+   "occurrence_id": "mewsli:en-80124:1",
+   "retrieval_hints": {
+    "attributes": [
+     "September 19, 2007",
+     "magnitude 6.1 according to the USGS",
+     "magnitude 6.4 according to Indonesia's meteorological agency",
+     "2:27 p.m. local time",
+     "epicenter 190 kilometers northwest of Bengkulu"
+    ],
+    "names": [],
+    "relationships": [
+     "struck Sumatra, Indonesia",
+     "occurred northwest of Bengkulu"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "384115bba6f1fbc4751ae129": {
+   "applicability": "applies",
+   "contextual_meaning": "The occurrence denotes a particular magnitude 6.4 earthquake off the Oregon coast.",
+   "evidence": [
+    "Moderate earthquake strikes off the Oregon coast, US",
+    "a preliminary magnitude 6.4 earthquake has struck off the coast of Oregon in the United States.",
+    "The quake struck at 01:37 (UTC) and its epicenter was located 242 kilometers (151 miles) west, northwest of Barview.",
+    "It registered at a depth of 10 k.m. (6.2"
+   ],
+   "intended_target_description": "The preliminary magnitude 6.4 earthquake off Oregon, west-northwest of Barview, on January 10, 2008.",
+   "occurrence_id": "mewsli:en-89306:0",
+   "retrieval_hints": {
+    "attributes": [
+     "preliminary magnitude 6.4",
+     "January 10, 2008",
+     "01:37 UTC",
+     "epicenter 242 kilometers west-northwest of Barview",
+     "depth 10 km"
+    ],
+    "names": [],
+    "relationships": [
+     "occurred off the coast of Oregon, United States",
+     "occurred west-northwest of Barview"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4a3f1f57df5074355cc39561": {
+   "applicability": "applies",
+   "contextual_meaning": "The occurrence denotes a particular earthquake reported near the west coast of Honshu on March 25, 2007, not earthquakes in general.",
+   "evidence": [
+    "Large earthquake off Japan, tsunami warning issued",
+    "March 25, 2007 Japan has issued a tsunami warning after experiencing a magnitude 7.1 earthquake off the west coast island of Honshu."
+   ],
+   "intended_target_description": "The magnitude 7.1 earthquake off the west coast of Honshu, Japan, reported on March 25, 2007.",
+   "occurrence_id": "mewsli:en-63320:2",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 7.1",
+     "March 25, 2007",
+     "off the west coast of Honshu"
+    ],
+    "names": [],
+    "relationships": [
+     "occurred near Honshu, Japan",
+     "prompted Japan to issue a tsunami warning"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4e977877b86367b991f7fa81": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the particular magnitude 8.8 earthquake that struck Chile on February 27, 2010 and caused a destructive tsunami.",
+   "evidence": [
+    "Chilean earthquakes: in pictures",
+    "March 18, 2010 On the Feb. 27, Chile was hit by an magnitude 8.8 earthquake; almost 500 were killed, with resulting tsunami destroying most coastal towns between Llolleo and Araucanía Region."
+   ],
+   "intended_target_description": "The February 27, 2010 magnitude 8.8 Chile earthquake.",
+   "occurrence_id": "mewsli:en-164133:0",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 8.8",
+     "occurred February 27, 2010",
+     "almost 500 people killed"
+    ],
+    "names": [
+     "February 27, 2010 Chile earthquake",
+     "2010 Chile earthquake"
+    ],
+    "relationships": [
+     "struck Chile",
+     "caused a tsunami that destroyed coastal towns between Llolleo and Araucanía Region"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "68c15dae625bf33f1c2e56d7": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the particular magnitude 5.1 earthquake that struck Southern California on December 5, 2008.",
+   "evidence": [
+    "Southern California hit by 5.1 earthquake",
+    "December 6, 2008 According to the United States Geological Survey (USGS), Southern California in the United States has been struck by a magnitude 5.1 earthquake.",
+    "The quake struck at 8:18 p.m. (Pacific Time) on Friday night. The epicenter was located 56 kilometers (35 miles) East of Barstow and 188 k.m. (116 miles) East, Northeast of Los Angeles."
+   ],
+   "intended_target_description": "The December 2008 magnitude 5.1 Southern California earthquake east of Barstow.",
+   "occurrence_id": "mewsli:en-117746:1",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 5.1",
+     "struck at 8:18 p.m. Pacific Time on Friday night",
+     "epicenter 56 kilometers east of Barstow"
+    ],
+    "names": [
+     "December 2008 Southern California earthquake"
+    ],
+    "relationships": [
+     "struck Southern California in the United States",
+     "occurred east-northeast of Los Angeles"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8106bd9b934b1e88618dbd02": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the specific 2010 earthquake in Haiti whose victims were being honored at the Golden Globe ceremony.",
+   "evidence": [
+    "In the midst of the festivities, the earthquake in Haiti was still on the minds of many attendees.",
+    "For instance, some wore lapel ribbons to honor the victims"
+   ],
+   "intended_target_description": "The 2010 Haiti earthquake.",
+   "occurrence_id": "mewsli:en-148486:13",
+   "retrieval_hints": {
+    "attributes": [
+     "occurred before the 67th Annual Golden Globe Awards in 2010"
+    ],
+    "names": [
+     "2010 Haiti earthquake",
+     "Haiti earthquake"
+    ],
+    "relationships": [
+     "occurred in Haiti",
+     "victims were honored by attendees of the 67th Annual Golden Globe Awards"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a8f344342f3346edfe88333f": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention invokes earthquakes generally as a comparison for the shockwave from a blast rather than denoting a particular earthquake event.",
+   "evidence": [
+    "Building collapses in Manhattan",
+    "Numerous people described the shockwave from the blast as being similar to an earthquake."
+   ],
+   "intended_target_description": "The general concept of an earthquake.",
+   "occurrence_id": "mewsli:en-44987:2",
+   "retrieval_hints": {
+    "attributes": [
+     "used as a comparison for a blast shockwave"
+    ],
+    "names": [
+     "earthquake"
+    ],
+    "relationships": [],
+    "types": [
+     "general natural-phenomenon concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c3882645214774c3d60b99a0": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the particular magnitude 7.1 deep earthquake that struck in the Pacific Ocean off Fiji in January 2006.",
+   "evidence": [
+    "7.1 magnitude earthquake in Fiji",
+    "January 4, 2006 A powerful earthquake measuring 7.1 on the Richter scale has struck in the Pacific Ocean off the coast of Fiji on Monday at 22:13 (10:13PM) (UTC).",
+    "The quake hit 579 kilometers below the Earth's surface about 100 kilometers North East of"
+   ],
+   "intended_target_description": "The January 2006 magnitude 7.1 earthquake off the coast of Fiji.",
+   "occurrence_id": "mewsli:en-29769:0",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 7.1",
+     "occurred at 22:13 UTC on Monday",
+     "depth of 579 kilometers"
+    ],
+    "names": [
+     "January 2006 Fiji earthquake"
+    ],
+    "relationships": [
+     "struck in the Pacific Ocean off the coast of Fiji"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dff718bc4f0cbdd62922e4ea": {
+   "applicability": "applies",
+   "contextual_meaning": "The occurrence denotes a particular magnitude 4.2 earthquake near Wrightwood, California.",
+   "evidence": [
+    "Small earthquake shakes Los Angeles, California",
+    "a magnitude 4.2 earthquake with a depth of just under two miles, has struck California approximately 3 miles (5 kilometers) northeast of Wrightwood.",
+    "The quake was reported at 1:53 a.m. (pacific time)."
+   ],
+   "intended_target_description": "The magnitude 4.2 earthquake northeast of Wrightwood, California, reported on October 16, 2007.",
+   "occurrence_id": "mewsli:en-82530:0",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 4.2",
+     "October 16, 2007",
+     "depth just under two miles",
+     "approximately 3 miles northeast of Wrightwood",
+     "1:53 a.m. Pacific time"
+    ],
+    "names": [],
+    "relationships": [
+     "struck California",
+     "occurred northeast of Wrightwood"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f203b6f24f3522d75577ab88": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the specific devastating October 2005 earthquake that affected regions of Pakistan and prompted an international aid appeal.",
+   "evidence": [
+    "UN appeals for more aid for devastated Pakistan region",
+    "October 20, 2005 UN comments on alleged lack of aid Kofi Annan, Secretary General of the United Nations, has sent out a plea for more aid for regions of Pakistan affected by this month's devastating earthquake.",
+    "The death toll from the earthquake is already feared to be at least 79,000."
+   ],
+   "intended_target_description": "The October 2005 earthquake that devastated Pakistan, commonly known as the 2005 Kashmir earthquake.",
+   "occurrence_id": "mewsli:en-24384:0",
+   "retrieval_hints": {
+    "attributes": [
+     "occurred in October 2005",
+     "death toll feared to be at least 79,000"
+    ],
+    "names": [
+     "2005 Kashmir earthquake",
+     "October 2005 Pakistan earthquake"
+    ],
+    "relationships": [
+     "affected regions of Pakistan",
+     "prompted an aid appeal from United Nations Secretary General Kofi Annan"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fdc809d0a7c491393218bc53": {
+   "applicability": "applies",
+   "contextual_meaning": "The occurrence denotes a particular magnitude 7.5 earthquake that struck Java near Jakarta.",
+   "evidence": [
+    "Strong earthquake shakes Indonesia's capital Jakarta",
+    "a powerful magnitude 7.5 earthquake struck Indonesia's main island, Java, at 5:05 p.m. UTC, which is just after midnight locally.",
+    "The epicenter was located 100 kilometers (65 miles) east of Jakarta and was at a depth of 289.2 km (179.7 miles)."
+   ],
+   "intended_target_description": "The magnitude 7.5 earthquake that struck Java, Indonesia, east of Jakarta on August 8, 2007.",
+   "occurrence_id": "mewsli:en-76364:0",
+   "retrieval_hints": {
+    "attributes": [
+     "magnitude 7.5",
+     "August 8, 2007",
+     "5:05 p.m. UTC",
+     "epicenter 100 kilometers east of Jakarta",
+     "depth 289.2 km"
+    ],
+    "names": [],
+    "relationships": [
+     "struck Java, Indonesia",
+     "occurred east of Jakarta"
+    ],
+    "types": [
+     "earthquake event"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

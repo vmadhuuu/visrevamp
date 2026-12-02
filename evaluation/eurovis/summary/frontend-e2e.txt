@@ -1,0 +1,434 @@
+[WebServer] INFO:     Started server process [3793]
+[WebServer] INFO:     Waiting for application startup.
+[WebServer] INFO:     Application startup complete.
+[WebServer] INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)
+
+Running 57 tests using 4 workers
+
+  ✘  4 boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary (6.2s)
+  ✓  1 contextual-repair.spec.ts:59:1 › Reddit “he”: a contextual target is read per occurrence, shown in View 4, challenged, previewed and authorized in View 3 (6.6s)
+  ✘  6 boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordinates existing views (5.8s)
+  ✓  3 challenge-drawer.spec.ts:44:1 › BioDivTab: preview a draft, open the drawer on a repair, adopt and challenge it, preview the exception, authorize in View 3 (13.8s)
+  ✓  8 example-authoring.spec.ts:84:1 › BioDivTab cells: mark examples, suggest the column, build THEN with structured controls, preview in View 4, authorize, approve, compile (6.7s)
+  ✓  2 consequence-steering.spec.ts:140:1 › Text (AIDA England): challenge the contradicted national-team proposal as outside scope, preview, authorize in View 3 (22.5s)
+  ✓  5 convention-compilation.spec.ts:68:1 › Table: club versus season-specific entity — interpret, approve, compile; retrieved season targets are verified; nothing saved (18.1s)
+  ✓  9 example-authoring.spec.ts:137:1 › England mentions: the same composer on text; the suggestion separates the report desks; previewing sends only read-only requests (4.8s)
+  ✓  12 example-authoring.spec.ts:182:1 › BioDivTab: the one-off decision path (View 3 B, here NIL for the table) previews in Views 3, 4 and the dock without writing (2.6s)
+  ✓  10 consequence-steering.spec.ts:152:1 › Table (MAmmoTab Los Angeles): Shift-select two proposals, challenge them, preview the withdrawals, authorize; human decisions untouched (10.2s)
+  ✓  11 convention-compilation.spec.ts:81:1 › Text: country versus national team — the same mechanism; a contradicted proposal needs review; nothing saved (9.3s)
+  ✓  13 mewsli-walkthrough.spec.ts:23:1 › Mewsli-9 “Australia”: read the article and its usages, write a convention, correct the medal-haul mention, preview, save (7.8s)
+  -  16 real-boundary-workspace.spec.ts:19:5 › real-data boundary workspace evidence › MAmmoTab25 opportunity gate and boundary evidence
+  -  17 real-boundary-workspace.spec.ts:19:5 › real-data boundary workspace evidence › Tough Tables opportunity gate and boundary evidence
+  -  18 real-boundary-workspace.spec.ts:19:5 › real-data boundary workspace evidence › BioDivTab opportunity gate and boundary evidence
+  ✘  19 reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspect exact arcs, and return to stable Context geometry (4.7s)
+  ✓  14 consequence-steering.spec.ts:160:1 › Text (AIDA England): the radial field never moves or resizes while challenging, previewing, switching A/B and revisiting what-if history (9.9s)
+  ✘  7 boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without changing authorization scope (31.0s)
+  ✓  20 reference-governance.spec.ts:46:1 › Wall Street: identical text, different targets; preview, save, retract and undo a reference decision (7.4s)
+  ✓  15 people-walkthrough.spec.ts:30:1 › Reddit “people”: challenge “Get a grip, people.”, preview the AI's refinement, authorize it in View 3 (17.3s)
+  ✓  23 reference-governance.spec.ts:110:1 › OSCE: a NIL policy that contradicts a saved authority shows conflicts; Keep / Replace / NIL is unchanged (3.6s)
+  ✓  25 reference-governance.spec.ts:150:1 › View 4 consequence overlay: conflicts on stable positions, A/B comparison, preview only (OSCE) (5.1s)
+  ✓  21 repair-flow.spec.ts:143:1 › Reddit “people”: the flow accounts for every occurrence in A and B; ribbons highlight exactly; tooltip is visual (21.5s)
+  ✓  26 reference-governance.spec.ts:202:1 › Same interface, another problem (England): pattern → context → correct → authorize a context-group scope → consequences → save → undo (6.5s)
+  ✓  28 reference-governance.spec.ts:268:1 › Dataset first: the menu names real datasets; View 1 lists only the active dataset's opportunities; links keep their dataset (5.5s)
+  ✓  29 smoke.spec.ts:80:1 › smoke: select an opportunity, inspect evidence, preview a repair without committing (2.4s)
+  ✓  27 repair-flow.spec.ts:182:1 › Reddit “money”: a counterexample refinement redistributes exactly the withdrawn repairs; scope-only is a note (9.8s)
+  ✘  22 boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits teaching without authorization (30.2s)
+  ✓  30 text-datasets.spec.ts:94:1 › No-reference text dataset (gold withheld): choose it, read the document, correct from AI candidates, authorize its document, preview, save, undo (7.1s)
+  ✓  31 repair-flow.spec.ts:235:1 › AIDA “England” and BioDivTab “Actinobacteria”: the same flow on text and on tables, with explicit aggregation (10.4s)
+  -  34 ux-screens.spec.ts:28:1 › ordinary correction (one AI source)
+  -  35 ux-screens.spec.ts:34:1 › policy disagreement (references disagree)
+  -  36 ux-screens.spec.ts:40:1 › exception to a saved broader decision
+  -  37 ux-screens.spec.ts:53:1 › ordinary correction, previewed (not saved)
+  -  38 ux-screens.spec.ts:65:1 › single-reference text dataset
+  -  39 ux-screens.spec.ts:71:1 › annotator-panel text dataset
+  -  40 ux-screens.spec.ts:81:1 › scenario: MSNBC ordinary correction
+  -  41 ux-screens.spec.ts:87:1 › scenario: AIDA competing reference
+  -  42 ux-screens.spec.ts:93:1 › scenario: Reddit entity disagreement
+  -  43 ux-screens.spec.ts:113:1 › scenario: MSNBC ordinary correction, previewed
+  -  44 ux-screens.spec.ts:125:1 › scenario: AIDA broad policy, previewed
+  -  45 ux-screens.spec.ts:141:1 › scenario: phrase tree and sources tabs on a large population
+  ✘  32 boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context and explicit states (7.1s)
+  ✓  33 text-datasets.spec.ts:116:1 › Table dataset (real headers, gold withheld): the cell in its source table, the same decision, consequences and ledger (7.4s)
+  ✓  47 text-datasets.spec.ts:143:1 › Reddit “people”, View 2 · Usages: a context clustergram; brushing, a branch, a word or a bar highlights mentions, a dot opens one; nothing written (4.7s)
+  ✘  48 boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context and explicit states (7.3s)
+  ✓  49 text-datasets.spec.ts:187:1 › Reddit “people”, View 2 · Usages V2: a semantic axis; mentions swarm from the others' contexts to the selected entity's, words ranked along it; brushing or a word highlights, a dot opens; nothing written (3.4s)
+  -  50 workflow-audit.spec.ts:150:1 › live saved boundary reload, unsaved undo/revert and neutral Teach Next
+  -  51 workflow-audit.spec.ts:192:1 › ordinary real-data queue entrypoint coordinates the selected source case and active repair
+  ✓  46 view4-encoding.spec.ts:111:1 › Reddit “people”: A → B regroups exactly the proposed repairs; positions stable; selection kept; compact card (16.6s)
+  ✓  52 workflow-clarity.spec.ts:14:1 › Reddit country: disabled preview explains itself; zero-change and real previews are explicit and consistent across Views 3, 4 and the dock (7.1s)
+  ✘  53 boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context and explicit states (9.3s)
+  ✓  54 view4-encoding.spec.ts:166:1 › MAmmoTab “Los Angeles”: 17 repairs to 17 different season entities regroup exactly; positions stable (10.3s)
+  ✓  55 view4-recording.spec.ts:28:1 › Reddit “people”: A → B in Proposed entity (recording) (19.5s)
+  ✘  56 boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved editable undecided proposals (30.1s)
+  ✘  24 review-suggestions.spec.ts:94:1 › real cases: every suggestion is grounded in the backend's outcomes and similarity, opens its glyph, and is reproducible; with a small diagnostic (7.0m)
+  ✓  57 review-suggestions.spec.ts:169:1 › Reddit “people”: a review pin → challenge the repair → P3 → compare the exact exception with the reusable refinement → authorize in View 3; exact ids, no annotation written (7.3s)
+
+
+  1) boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary ───────
+
+    Error: [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeVisible[2m()[22m
+
+    Locator: getByTestId('semantic-context-map')
+    Expected: visible
+    Received: <element(s) not found>
+    Call log:
+      [2m- expect.toBeVisible with timeout 5000ms[22m
+    [2m  - waiting for getByTestId('semantic-context-map')[22m
+
+
+      171 |   await page.goto(`/?region=${boundaryDevelopmentRegion.id}`);
+      172 |
+    > 173 |   await expect(page.getByTestId("semantic-context-map")).toBeVisible();
+          |                                                          ^
+      174 |   await expect(page.getByTestId("semantic-context-map")).toHaveAccessibleName(/selected review task/);
+      175 |   await expect(page.getByText("Choose the intended entity first")).toBeVisible();
+      176 |   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:173:58
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-teaches-an-83fe1-independent-repair-boundary/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-teaches-an-83fe1-independent-repair-boundary/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordinates existing views 
+
+    Error: [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoContainText[2m([22m[32mexpected[39m[2m)[22m
+
+    Locator: getByTestId('boundary-inspection-panel')
+    Expected string: [32m"C[7mhoose an intended entity in View 4 to inspect its repair boundary[27m."[39m
+    Received string: [31m"C[7murrent entity: Ourimbah United FC · choose another in View 4 to compareChange to target 0Needs review 24Likely include 0 · Likely exclude 0 · Unresolved 24Layout A · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Amanita muscaria” · Amanitaceae · fungusAentity · 8 tables8 cells · 8 tablesLayout C · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Aster” · publication · BostonCentity · 8 tables8 cells · 8 tablesLayout B · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Atlas” · mobility · BerlinBentity · 8 tables8 cells · 8 tablesThicker paths mean more cells rely on the same evidence.Path width = cellsA filled centre is a human decision; an empty centre is undecided.Decided / undecidedOurimbah United · row 2Machine:ReviewYou:Undecidedno map point. No stored map location for this case[27m."[39m
+    Call log:
+      [2m- expect.toContainText with timeout 5000ms[22m
+    [2m  - waiting for getByTestId('boundary-inspection-panel')[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareWaiting for boundary evidence…"[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareWaiting for boundary evidence…"[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareWaiting for boundary evidence…"[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareWaiting for boundary evidence…"[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" data-inference-key="shared-graph-result" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareChange to target 0Needs review 24Likely include 0 · Likely exclude 0 · Unresolved 24Layout C · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Aster” · publication · BostonCentity8 tables8 cellsLayout A · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Amanita muscaria” · Amanitaceae · fungusAentity · 8 tables8 cells · 8 tablesLayout B · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Atlas” · mobility · BerlinBentity · 8 tables8 cells · 8 tablesThicker paths mean more cells rely on the same evidence.Path width = cellsA filled centre is a human decision; an empty centre is undecided.Decided / undecidedOurimbah United · row 2Machine:ReviewYou:Undecidedno map point. No stored map location for this case."[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" data-inference-key="shared-graph-result" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareChange to target 0Needs review 24Likely include 0 · Likely exclude 0 · Unresolved 24Layout A · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Amanita muscaria” · Amanitaceae · fungusAentity · 8 tables8 cells · 8 tablesLayout C · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Aster” · publication · BostonCentity · 8 tables8 cells · 8 tablesLayout B · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Atlas” · mobility · BerlinBentity · 8 tables8 cells · 8 tablesThicker paths mean more cells rely on the same evidence.Path width = cellsA filled centre is a human decision; an empty centre is undecided.Decided / undecidedOurimbah United · row 2Machine:ReviewYou:Undecidedno map point. No stored map location for this case."[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" data-inference-key="shared-graph-result" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareChange to target 0Needs review 24Likely include 0 · Likely exclude 0 · Unresolved 24Layout A · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Amanita muscaria” · Amanitaceae · fungusAentity · 8 tables8 cells · 8 tablesLayout C · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Aster” · publication · BostonCentity · 8 tables8 cells · 8 tablesLayout B · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Atlas” · mobility · BerlinBentity · 8 tables8 cells · 8 tablesThicker paths mean more cells rely on the same evidence.Path width = cellsA filled centre is a human decision; an empty centre is undecided.Decided / undecidedOurimbah United · row 2Machine:ReviewYou:Undecidedno map point. No stored map location for this case."[22m
+    [2m  -   locator resolved to <section data-testid="boundary-inspection-panel" data-inference-key="shared-graph-result" class="min-h-0 min-w-0 overflow-hidden grid-rows-[minmax(0,1fr)] grid">…</section>[22m
+    [2m  -   unexpected value "Current entity: Ourimbah United FC · choose another in View 4 to compareChange to target 0Needs review 24Likely include 0 · Likely exclude 0 · Unresolved 24Layout A · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Amanita muscaria” · Amanitaceae · fungusAentity · 8 tables8 cells · 8 tablesLayout C · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Aster” · publication · BostonCentity · 8 tables8 cells · 8 tablesLayout B · entity · 8 tables: 8 cells from 8 tables with these columns; the reviewed value is in the “entity” column. Example row: “Atlas” · mobility · BerlinBentity · 8 tables8 cells · 8 tablesThicker paths mean more cells rely on the same evidence.Path width = cellsA filled centre is a human decision; an empty centre is undecided.Decided / undecidedOurimbah United · row 2Machine:ReviewYou:Undecidedno map point. No stored map location for this case."[22m
+
+
+      274 |   await page.goto(`/?region=${boundaryDevelopmentRegion.id}`);
+      275 |   const panel = page.getByTestId("boundary-inspection-panel");
+    > 276 |   await expect(panel).toContainText("Choose an intended entity in View 4 to inspect its repair boundary.");
+          |                       ^
+      277 |   await panel.screenshot({ path: "../docs/screenshots/boundary-flow/before-repair.png" });
+      278 |   const [supporting, counterexample, , selected] = boundaryDevelopmentRegion.case_ids;
+      279 |   await page.getByTestId(`pattern-case-${supporting}`).click();
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:276:23
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-Boundary-S-ab625--coordinates-existing-views/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-Boundary-S-ab625--coordinates-existing-views/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without changing authorization scope 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      [2m- waiting for getByText('Advanced', { exact: true })[22m
+
+
+      310 |   await page.goto(`/?region=${boundaryDevelopmentRegion.id}`);
+      311 |   await page.getByRole("button", { name: "Keep current", exact: true }).click();
+    > 312 |   await page.getByText("Advanced", { exact: true }).click();
+          |                                                     ^
+      313 |   await page.getByRole("button", { name: "Use as supporting example", exact: true }).click();
+      314 |   await expect(page.locator('[data-testid^="spectrum-case-"][data-suggestion]')).toHaveCount(561);
+      315 |   // Actual browser timing on explicit UI stress fixtures, not an inference benchmark.
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:312:53
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-Boundary-S-a87ab-hanging-authorization-scope/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-Boundary-S-a87ab-hanging-authorization-scope/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits teaching without authorization 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      [2m- waiting for getByText('Advanced', { exact: true })[22m
+
+
+      339 |   await page.goto(`/?region=${boundaryDevelopmentRegion.id}`);
+      340 |   await page.getByRole("button", { name: "Keep current", exact: true }).click();
+    > 341 |   await page.getByText("Advanced", { exact: true }).click();
+          |                                                     ^
+      342 |   await page.getByRole("button", { name: "Use as supporting example", exact: true }).click();
+      343 |   await expect(page.getByRole("button", { name: "Teach Next", exact: true })).toBeEnabled();
+      344 |   const before = await page.getByTestId("human-boundary-summary").getAttribute("aria-label");
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:341:53
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-Teach-Next-46c6f-ching-without-authorization/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-Teach-Next-46c6f-ching-without-authorization/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context and explicit states 
+
+    Error: [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m()[22m
+
+    Locator: getByRole('button', { name: 'Use as supporting example', exact: true })
+    Expected: hidden
+    Received: visible
+    Call log:
+      [2m- expect.toBeHidden with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Use as supporting example', exact: true })[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+
+
+      378 |     await page.getByRole("button", { name: "Keep current", exact: true }).click();
+      379 |     await expect(page.locator('[data-testid^="spectrum-case-"][data-suggestion]')).toHaveCount(population);
+    > 380 |     await expect(page.getByRole("button", { name: "Use as supporting example", exact: true })).toBeHidden();
+          |                                                                                                ^
+      381 |     const landscape = page.getByTestId("boundary-inspection-panel");
+      382 |     const positions=await landscape.getByTestId("boundary-context-tile").evaluateAll(elements=>elements.map(element=>element.getAttribute("data-neighborhood-id")));
+      383 |     const before = await landscape.getByTestId("boundary-context-tile").evaluateAll(elements => elements.map(element => [element.getAttribute("data-neighborhood-id"), element.getAttribute("data-case-ids")]));
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:380:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-repair-bou-98274-context-and-explicit-states/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-repair-bou-98274-context-and-explicit-states/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context and explicit states 
+
+    Error: [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m()[22m
+
+    Locator: getByRole('button', { name: 'Use as supporting example', exact: true })
+    Expected: hidden
+    Received: visible
+    Call log:
+      [2m- expect.toBeHidden with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Use as supporting example', exact: true })[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+
+
+      378 |     await page.getByRole("button", { name: "Keep current", exact: true }).click();
+      379 |     await expect(page.locator('[data-testid^="spectrum-case-"][data-suggestion]')).toHaveCount(population);
+    > 380 |     await expect(page.getByRole("button", { name: "Use as supporting example", exact: true })).toBeHidden();
+          |                                                                                                ^
+      381 |     const landscape = page.getByTestId("boundary-inspection-panel");
+      382 |     const positions=await landscape.getByTestId("boundary-context-tile").evaluateAll(elements=>elements.map(element=>element.getAttribute("data-neighborhood-id")));
+      383 |     const before = await landscape.getByTestId("boundary-context-tile").evaluateAll(elements => elements.map(element => [element.getAttribute("data-neighborhood-id"), element.getAttribute("data-case-ids")]));
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:380:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-repair-bou-f39f6-context-and-explicit-states/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-repair-bou-f39f6-context-and-explicit-states/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context and explicit states 
+
+    Error: [31mTimed out 5000ms waiting for [39m[2mexpect([22m[31mlocator[39m[2m).[22mtoBeHidden[2m()[22m
+
+    Locator: getByRole('button', { name: 'Use as supporting example', exact: true })
+    Expected: hidden
+    Received: visible
+    Call log:
+      [2m- expect.toBeHidden with timeout 5000ms[22m
+    [2m  - waiting for getByRole('button', { name: 'Use as supporting example', exact: true })[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+    [2m  -   locator resolved to <button tabindex="0" type="button" aria-label="Use as supporting example" class="MuiButtonBase-root MuiIconButton-root MuiIconButton-sizeMedium !h-9 !w-9 !p-1.5 !bg-blue-100 !text-blue-700 css-65rys-MuiButtonBase-root-MuiIconButton-root">…</button>[22m
+    [2m  -   unexpected value "visible"[22m
+
+
+      378 |     await page.getByRole("button", { name: "Keep current", exact: true }).click();
+      379 |     await expect(page.locator('[data-testid^="spectrum-case-"][data-suggestion]')).toHaveCount(population);
+    > 380 |     await expect(page.getByRole("button", { name: "Use as supporting example", exact: true })).toBeHidden();
+          |                                                                                                ^
+      381 |     const landscape = page.getByTestId("boundary-inspection-panel");
+      382 |     const positions=await landscape.getByTestId("boundary-context-tile").evaluateAll(elements=>elements.map(element=>element.getAttribute("data-neighborhood-id")));
+      383 |     const before = await landscape.getByTestId("boundary-context-tile").evaluateAll(elements => elements.map(element => [element.getAttribute("data-neighborhood-id"), element.getAttribute("data-case-ids")]));
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:380:96
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-repair-bou-70644-context-and-explicit-states/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-repair-bou-70644-context-and-explicit-states/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved editable undecided proposals 
+
+    [31mTest timeout of 30000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 30000ms exceeded.
+    Call log:
+      [2m- waiting for getByText('Advanced', { exact: true })[22m
+
+
+      417 |   await page.goto(`/?region=${boundaryDevelopmentRegion.id}`);
+      418 |   await page.getByRole("button", { name: "Keep current", exact: true }).click();
+    > 419 |   await page.getByText("Advanced", { exact: true }).click();
+          |                                                     ^
+      420 |   const [a, b, unresolved, deferred] = boundaryDevelopmentRegion.case_ids;
+      421 |   await page.getByRole("button", { name: "Use as supporting example", exact: true }).click();
+      422 |   await page.getByRole("button", { name: "Exclude", exact: true }).click();
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/boundary-editor.spec.ts:419:53
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/boundary-editor-Approve-bo-64b40-ditable-undecided-proposals/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/boundary-editor-Approve-bo-64b40-ditable-undecided-proposals/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspect exact arcs, and return to stable Context geometry 
+
+    Error: [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32m"{\"points\":[[\"reference-plan:reddit:comment:egy1yb1:4\",\"translate([7m198.03382152786358 115.00379485047205[27m)\"],[\"reference-plan:reddit:comment:egy1yb1:1\",\"translate([7m210.66866877304383 121.99139081825095[27m)\"],[\"reference-plan:reddit:comment:eifbhcq:1\",\"translate([7m226.58593444296184 130.72786596610476[27m)\"],[\"reference-plan:reddit:comment:envdwzi:1\",\"translate([7m242.7787594646129 140.359004702206[27m)\"],[\"reference-plan:reddit:post:aumqqd:4\",\"translate([7m259.6603801582433[27m 1[7m5[27m5.[7m42903183691973[27m)\"],[\"reference-plan:reddit:post:bg3b50:4\",\"translate([7m264.76258210513294 177.77496256822664[27m)\"],[\"reference-plan:reddit:post:adjjnm:8\",\"translate([7m260.40639529383367 200.5818333048568[27m)\"],[\"reference-plan:reddit:comment:eh6ewf7:2\",\"translate([7m261.4130949303211 229.77940236037963[27m)\"],[\"reference-plan:reddit:comment:emqc2lq:2\",\"translate([7m176.203125 168[27m.625)\"],[\"reference-plan:reddit:comment:dssdis9:4\",\"translate([7m194.15613456017886 223.2569923451407[27m)\"],[\"reference-plan:reddit:comment:dt90g60:5\",\"translate([7m178.19905181966195 234.63595126584636[27m)\"],[\"reference-plan:reddit:comment:er199tg:5\",\"translate([7m159.28107348676363 2[27m33[7m.[27m00[7m14794518044[27m)\"],[\"reference-plan:reddit:comment:ds6pw05:4\",\"translate(14[7m0.91607318267359 217.69040556174278[27m)\"],[\"reference-plan:reddit:comment:edc869t:0\",\"translate(1[7m25.34390290329452 206.62685098592783[27m)\"],[\"reference-plan:reddit:comment:ef47jo7:1\",\"translate(1[7m15.74569354463112 189.74599371901192[27m)\"],[\"reference-plan:reddit:comment:e3dxtf8:7\",\"translate(1[7m08.81629422922629 164.72291640851307[27m)\"],[\"reference-plan:reddit:comment:dxaoe4x:1\",\"translate(1[7m05.45893454139464 138.70532495908057[27m)\"],[\"reference-plan:reddit:post:7tu49j:11\",\"translate([7m139.90455616757808 130.4636084554144[27m6)\"],[\"reference-plan:reddit:post:7tu49j:6\",\"translate([7m153.91018130698438 117.93759008173495)\"]],\"petals\":[\"M26.891,-107.552A7,7,0,0,1,35.804,-112.525A118.084,118.084,0,0,1,91.122,75.104A7,7,0,0,1,80.937,75.762L37.393,35.002A7,7,0,0,1,36.465,25.844A44.695,44.695,0,0,0,16.613,-41.493A7,7,0,0,1,12.423,-49.689Z\",\"M49.284,53.072A7,7,0,0,1,48.402,63.399A79.763,79.763,0,0,1,-23.902,76.098[27mA7,7,0,0,1,-[7m2[27m8.[7m249,66.689L-19.825,46.801[27mA7,7,0,0,1,-1[7m1[27m.5[7m54,42.773A44.306,44.306,0,0,0,25.438,36.276A7,7,0,0,1,34.586,37.244Z\",\"M-31.695,62.291A7,7,0,0,1,-41.714,65.008A77.241,77.241,0,0,1,-74.166,21.577A7,7,0,0,1,-68.72,12.739L-52.882,9.803A7,7,0,0,1,-44.946,14.532A47.237,47.237,0,0,0,-26.676,38.983[27mA7,7,0,0,1,-[7m2[27m4.[7m39,47.935Z\",\"M-82.185,9.351A7,7,0,0,1,-89.973,2.598A90.011,90.011,0,0,1,-79.554,-42.109A7,7,0,0,1,-69.582,-44.723L-51.23,-32.927A7,7,0,0,1,-48.732,-23.951A54.3,54.3,0,0,0,-54.3,-0.062A7,7,0,0,1,-60.508,6.885Z\",\"M-49.022,-36.594A7,7,0,0,1,-49.931,-47.002A68.573,68.573,0,0,1,-24.088,-64.203A7,7,0,0,1,-14.838,-59.347L-11.142,-44.566A7,7,0,0,1,-15.232,-36.41A39.468,39.468,0,0,0,-27.71,-28.104A7,7,0,0,1,-36.812,-27.48[27mZ\"]}"[39m
+    Received: [31m"{\"points\":[[\"reference-plan:reddit:comment:egy1yb1:4\",\"translate([7m291.81958509778207 140.9879719027636[27m)\"],[\"reference-plan:reddit:comment:egy1yb1:1\",\"translate([7m309.85391806209594 150.77638296988104[27m)\"],[\"reference-plan:reddit:comment:eifbhcq:1\",\"translate([7m331.2731641638963 159.69907969606697[27m)\"],[\"reference-plan:reddit:comment:envdwzi:1\",\"translate([7m357.284600424008 172.8358619808865[27m)\"],[\"reference-plan:reddit:post:aumqqd:4\",\"translate([7m384.95017921342156[27m 1[7m9[27m5.[7m31796013447226[27m)\"],[\"reference-plan:reddit:post:bg3b50:4\",\"translate([7m393.36075575179757 228.1100162386187[27m)\"],[\"reference-plan:reddit:post:adjjnm:8\",\"translate([7m387.1326686313821 261.79514244795735[27m)\"],[\"reference-plan:reddit:comment:eh6ewf7:2\",\"translate([7m390.98534382853074 306.591029262754[27m)\"],[\"reference-plan:reddit:comment:emqc2lq:2\",\"translate([7m262.84375 214[27m.625)\"],[\"reference-plan:reddit:comment:dssdis9:4\",\"translate([7m287.34550457647447 289.18518245729354[27m)\"],[\"reference-plan:reddit:comment:dt90g60:5\",\"translate([7m265.64714344096893 307.3411587227607[27m)\"],[\"reference-plan:reddit:comment:er199tg:5\",\"translate([7m239.04016675437944 305.1808576[27m3300[7m485[27m)\"],[\"reference-plan:reddit:comment:ds6pw05:4\",\"translate([7m2[27m14[7m.1582547048408 282.320470395132[27m)\"],[\"reference-plan:reddit:comment:edc869t:0\",\"translate(1[7m91.95719882214047 267.59120836325894[27m)\"],[\"reference-plan:reddit:comment:ef47jo7:1\",\"translate(1[7m78.4340988615961 244.11377695597[27m)\"],[\"reference-plan:reddit:comment:e3dxtf8:7\",\"translate(1[7m67.80474192145056 209.121696910469[27m)\"],[\"reference-plan:reddit:comment:dxaoe4x:1\",\"translate(1[7m60.8204627866502 171.4765297123101[27m)\"],[\"reference-plan:reddit:post:7tu49j:11\",\"translate([7m214.43200726704725 163.5269555559156[27m6)\"],[\"reference-plan:reddit:post:7tu49j:6\",\"translate([7m232.5608576175266 146.10336949850858)\"]],\"petals\":[\"M39.725,-158.887A7,7,0,0,1,48.503,-163.902A170.928,170.928,0,0,1,129.662,111.374A7,7,0,0,1,119.568,111.923L53,49.611A7,7,0,0,1,52.237,40.229A65.933,65.933,0,0,0,22.058,-62.134A7,7,0,0,1,17.609,-70.428Z\",\"M67.766,72.974A7,7,0,0,1,67.028,83.188A106.832,106.832,0,0,1,-34.669,101.05[27mA7,7,0,0,1,-[7m3[27m8.[7m843,91.699L-28.061,66.245[27mA7,7,0,0,1,-1[7m9[27m.5[7m22,62.295A65.283,65.283,0,0,0,39.582,51.915A7,7,0,0,1,48.955,52.718Z\",\"M-43.243,84.987A7,7,0,0,1,-53.105,87.802A102.612,102.612,0,0,1,-99.253,26.04A7,7,0,0,1,-93.758,17.381L-75.579,14.01A7,7,0,0,1,-67.564,18.998A70.184,70.184,0,0,0,-37.37,59.408[27mA7,7,0,0,1,-[7m3[27m4.[7m858,68.508Z\",\"M-116.014,13.2A7,7,0,0,1,-123.796,6.619A123.972,123.972,0,0,1,-108.113,-60.669A7,7,0,0,1,-98.224,-63.132L-74.636,-47.971A7,7,0,0,1,-72.252,-38.772A81.998,81.998,0,0,0,-81.949,2.833A7,7,0,0,1,-88.154,10.03Z\",\"M-64.759,-48.342A7,7,0,0,1,-65.799,-58.607A88.115,88.115,0,0,1,-28.67,-83.32A7,7,0,0,1,-19.602,-78.399L-15.477,-61.901A7,7,0,0,1,-19.839,-53.638A57.19,57.19,0,0,0,-41.825,-39.004A7,7,0,0,1,-51.132,-38.169[27mZ\"]}"[39m
+
+      76 |   await field.getByTestId("overlay-layout-context").click();
+      77 |   await expect(field.getByTestId("consequence-field")).toHaveAttribute("data-layout-mode", "context");
+    > 78 |   expect(await geometry(page)).toBe(contextBefore);
+         |                                ^
+      79 |   expect(await (await request.get("/api/reference-plans/cases/reddit-el-country/decisions")).json()).toEqual([]);
+      80 |   expect(writes).toEqual([]);
+      81 | });
+
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/reddit-proposed-layout.spec.ts:78:32
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/reddit-proposed-layout-Red-f656d--to-stable-Context-geometry/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/reddit-proposed-layout-Red-f656d--to-stable-Context-geometry/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) review-suggestions.spec.ts:94:1 › real cases: every suggestion is grounded in the backend's outcomes and similarity, opens its glyph, and is reproducible; with a small diagnostic 
+
+    [31mTest timeout of 420000ms exceeded.[39m
+
+    Error: locator.click: Test timeout of 420000ms exceeded.
+    Call log:
+      [2m- waiting for getByTestId('interpretation-conv_4fffc9b12325').getByTestId('approve-interpretation')[22m
+
+
+      50 |   await page.goto(`/?dataset=${item.dataset}&plan=${item.id}`);
+      51 |   const panel = page.getByTestId(`interpretation-${convention.id}`);
+    > 52 |   await panel.getByTestId("approve-interpretation").click();
+         |                                                     ^
+      53 |   await expect(panel.getByTestId("interpretation-live")).toBeVisible({ timeout: 20_000 });
+      54 |   const [interpretation] = (await (await request.get(`${API}/conventions/${convention.id}/interpretations`)).json()) as Array<{ id: string }>;
+      55 |   const compiled = (await (await request.get(`${API}/interpretations/${interpretation.id}/compilation`)).json()) as { assessments: Assessment[] };
+
+        at open (/Users/madhu/Documents/Projects/visrevamp/frontend/e2e/review-suggestions.spec.ts:52:53)
+        at /Users/madhu/Documents/Projects/visrevamp/frontend/e2e/review-suggestions.spec.ts:98:25
+
+    attachment #1: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results/review-suggestions-real-ca-5cff4-ble-with-a-small-diagnostic/trace.zip
+    Usage:
+
+        npx playwright show-trace test-results/review-suggestions-real-ca-5cff4-ble-with-a-small-diagnostic/trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  Slow test file: consequence-steering.spec.ts (42.6s)
+  Slow test file: repair-flow.spec.ts (41.7s)
+  Slow test file: reference-governance.spec.ts (28.2s)
+  Slow test file: convention-compilation.spec.ts (27.4s)
+  Slow test file: view4-encoding.spec.ts (27.0s)
+  Consider splitting slow test files to speed up parallel execution
+  10 failed
+    boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary ────────
+    boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordinates existing views 
+    boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without changing authorization scope 
+    boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits teaching without authorization 
+    boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context and explicit states 
+    boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context and explicit states 
+    boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context and explicit states 
+    boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved editable undecided proposals 
+    reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspect exact arcs, and return to stable Context geometry 
+    review-suggestions.spec.ts:94:1 › real cases: every suggestion is grounded in the backend's outcomes and similarity, opens its glyph, and is reproducible; with a small diagnostic 
+  17 skipped
+  30 passed (8.2m)
+e2e exit 1

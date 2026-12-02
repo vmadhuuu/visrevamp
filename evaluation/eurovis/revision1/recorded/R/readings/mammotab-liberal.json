@@ -1,0 +1,235 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "mammotab-liberal",
+ "condition": "R",
+ "convention": {
+  "statement": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Liberal",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For each table cell whose value is “Liberal,” use its table context to identify the specific entity denoted. If the table does not establish a unique entity, preserve the cell’s existing state rather than guessing.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Liberal"
+    ],
+    "clause": "cells whose value is Liberal",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Liberal” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which entity the cell denotes, leave the cell’s existing link state unchanged.",
+  "assumptions": [
+   {
+    "text": "“the cell stays as it is” is interpreted as abstention that preserves the current linked or unlinked state, not as a requirement to remove a link.",
+    "clause": "When the table does not establish which one, the cell stays as it is."
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "Determine the entity denoted by the cell from its column header, caption, and the rest of its row, distinguishing among same-named entities.",
+    "kind": "target",
+    "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which same-named entity is denoted, preserve the cell’s existing state.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Liberal” table cell to the specific entity denoted by its row and table context, leaving it unlinked when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Liberal” in a Member–Party pair (The cell gives the political affiliation of a named member in a table containing repeated Member and Party columns): Use the associated member, election or year, table caption, and surrounding rows to identify the specific party; otherwise leave the cell unlinked. Example: “Party Year: 1965; Member: Herbert Ludbrook; Member: Jock Granter; Party: Liberal Liberal”.",
+    "kind": "target",
+    "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Liberal” as the named district representative’s Party (The cell records the party affiliation of the person named for an electoral district): Use the named person, electoral district, table caption, and surrounding rows to identify the specific party; otherwise leave the cell unlinked. Example: “Party Electoral district: Algoma East; Name: Lester B. Pearson Liberal”.",
+    "kind": "target",
+    "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Liberal” table cell to the specific entity denoted by its row and table context, leaving it unlinked when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Liberal” in a Member–Party pair",
+    "description": "The cell gives the political affiliation of a named member in a table containing repeated Member and Party columns.",
+    "occurrence_ids": [
+     "mammotab:LMWTTRPK:29:2",
+     "mammotab:LMWTTRPK:29:4",
+     "mammotab:LMWTTRPK:30:2",
+     "mammotab:LMWTTRPK:30:4",
+     "mammotab:LMWTTRPK:31:2",
+     "mammotab:LMWTTRPK:31:4",
+     "mammotab:LMWTTRPK:32:2",
+     "mammotab:LMWTTRPK:32:4",
+     "mammotab:LMWTTRPK:33:2",
+     "mammotab:LMWTTRPK:33:4",
+     "mammotab:LMWTTRPK:34:2",
+     "mammotab:LMWTTRPK:34:4",
+     "mammotab:LMWTTRPK:35:2",
+     "mammotab:LMWTTRPK:35:4",
+     "mammotab:LMWTTRPK:36:4",
+     "mammotab:NFTEGAUE:18:2",
+     "mammotab:NFTEGAUE:18:4",
+     "mammotab:NFTEGAUE:18:6",
+     "mammotab:NFTEGAUE:19:2",
+     "mammotab:NFTEGAUE:19:4",
+     "mammotab:NFTEGAUE:19:6",
+     "mammotab:NFTEGAUE:20:2",
+     "mammotab:NFTEGAUE:20:4",
+     "mammotab:NFTEGAUE:20:6",
+     "mammotab:NFTEGAUE:21:2",
+     "mammotab:NFTEGAUE:21:4",
+     "mammotab:NFTEGAUE:21:6",
+     "mammotab:NFTEGAUE:22:2",
+     "mammotab:NFTEGAUE:22:6",
+     "mammotab:NFTEGAUE:23:2",
+     "mammotab:NFTEGAUE:23:4",
+     "mammotab:NFTEGAUE:23:6",
+     "mammotab:NFTEGAUE:24:6",
+     "mammotab:NFTEGAUE:25:6"
+    ],
+    "treatment": "Use the associated member, election or year, table caption, and surrounding rows to identify the specific party; otherwise leave the cell unlinked.",
+    "basis": "stated",
+    "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Party Year: 1965; Member: Herbert Ludbrook; Member: Jock Granter; Party: Liberal Liberal",
+    "quote_occurrence_id": "mammotab:LMWTTRPK:29:2",
+    "requirement": {
+     "text": "Usage “Liberal” in a Member–Party pair (The cell gives the political affiliation of a named member in a table containing repeated Member and Party columns): Use the associated member, election or year, table caption, and surrounding rows to identify the specific party; otherwise leave the cell unlinked. Example: “Party Year: 1965; Member: Herbert Ludbrook; Member: Jock Granter; Party: Liberal Liberal”.",
+     "kind": "target",
+     "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the table-context rule to a party usage without changing the target or fallback behavior."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Liberal” as the named district representative’s Party",
+    "description": "The cell records the party affiliation of the person named for an electoral district.",
+    "occurrence_ids": [
+     "mammotab:SPH0U0ZG:0:2",
+     "mammotab:SPH0U0ZG:1:2",
+     "mammotab:SPH0U0ZG:3:2",
+     "mammotab:SPH0U0ZG:14:2",
+     "mammotab:SPH0U0ZG:16:2",
+     "mammotab:SPH0U0ZG:17:2",
+     "mammotab:SPH0U0ZG:18:2",
+     "mammotab:SPH0U0ZG:29:2",
+     "mammotab:SPH0U0ZG:32:2",
+     "mammotab:SPH0U0ZG:33:2",
+     "mammotab:SPH0U0ZG:34:2",
+     "mammotab:SPH0U0ZG:35:2",
+     "mammotab:SPH0U0ZG:38:2",
+     "mammotab:SPH0U0ZG:42:2",
+     "mammotab:SPH0U0ZG:43:2",
+     "mammotab:SPH0U0ZG:44:2",
+     "mammotab:SPH0U0ZG:48:2",
+     "mammotab:SPH0U0ZG:51:2",
+     "mammotab:SPH0U0ZG:58:2",
+     "mammotab:SPH0U0ZG:61:2",
+     "mammotab:SPH0U0ZG:62:2",
+     "mammotab:SPH0U0ZG:65:2",
+     "mammotab:SPH0U0ZG:67:2",
+     "mammotab:SPH0U0ZG:74:2",
+     "mammotab:SPH0U0ZG:78:2",
+     "mammotab:SPH0U0ZG:79:2"
+    ],
+    "treatment": "Use the named person, electoral district, table caption, and surrounding rows to identify the specific party; otherwise leave the cell unlinked.",
+    "basis": "stated",
+    "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Party Electoral district: Algoma East; Name: Lester B. Pearson Liberal",
+    "quote_occurrence_id": "mammotab:SPH0U0ZG:0:2",
+    "requirement": {
+     "text": "Usage “Liberal” as the named district representative’s Party (The cell records the party affiliation of the person named for an electoral district): Use the named person, electoral district, table caption, and surrounding rows to identify the specific party; otherwise leave the cell unlinked. Example: “Party Electoral district: Algoma East; Name: Lester B. Pearson Liberal”.",
+     "kind": "target",
+     "clause": "A table cell “Liberal” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the table-context rule to a representative’s party field while keeping the specific party as the target and preserving the unlinked fallback."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Liberal” table cell to the specific entity denoted by its row and table context, leaving it unlinked when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This preserves both the context-based identification rule and the requirement to leave the cell unlinked when context is insufficient."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 60,
+  "total": 60,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 12.672,
+  "P1": 10.24,
+  "fidelity": 4.393
+ }
+}

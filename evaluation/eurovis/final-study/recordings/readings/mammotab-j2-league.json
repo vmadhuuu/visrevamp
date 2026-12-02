@@ -1,0 +1,209 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-j2-league",
+ "convention": {
+  "statement": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is J2 League",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose value is “J2 League,” use the table context to identify the specific entity denoted by that cell. If the table context is inconclusive, preserve the cell’s current state rather than guessing.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "J2 League"
+    ],
+    "clause": "cells whose value is J2 League",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "the specific entity the row describes",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "the specific entity the row describes"
+  },
+  "abstain_when": "When the table does not establish which one, the cell stays as it is.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which one, the cell stays as it is.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “J2 League” cell to the specific entity denoted by its table context, and leave it unchanged only when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “J2 League” in a League column (The cell identifies the league in a season-by-club football statistics row): Link to the specific league entity established by the League header and the row’s season, club, and statistics. Example: “League Season: 2001; Club: Ventforet Kofu; Apps: 18; Goals: 1; Apps: 0; Goals: 0; Apps: 18; Goals: 1 J2 League”.",
+    "kind": "target",
+    "clause": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “J2 League” in a Division column (The cell gives a football division for a club-season appearance row): Link to the specific league or division entity established by the Division header and the rest of the row. Example: “Division Tochigi; 2019; Apps: 11; Goals: 0; Apps: 1 Appearances in the Emperor's Cup; Apps: 12; Goals: 0 J2 League”.",
+    "kind": "target",
+    "clause": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “J2 League” cell to the specific entity denoted by its table context, and leave it unchanged only when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“J2 League” in a League column",
+    "description": "The cell identifies the league in a season-by-club football statistics row.",
+    "occurrence_ids": [
+     "mammotab:0AFIQG32:2:2",
+     "mammotab:0AFIQG32:3:2",
+     "mammotab:1D3WO9T5:0:2",
+     "mammotab:1ISOMJAI:0:2",
+     "mammotab:1ISOMJAI:1:2",
+     "mammotab:1ISOMJAI:2:2",
+     "mammotab:1ISOMJAI:3:2",
+     "mammotab:28ADTSDC:2:2",
+     "mammotab:28ADTSDC:3:2",
+     "mammotab:4MJNGAJD:0:2",
+     "mammotab:4MJNGAJD:1:2",
+     "mammotab:B4PJ67HY:0:2",
+     "mammotab:B4PJ67HY:1:2",
+     "mammotab:B4PJ67HY:2:2",
+     "mammotab:B4PJ67HY:3:2",
+     "mammotab:BC9YQJKU:0:2",
+     "mammotab:BC9YQJKU:2:2",
+     "mammotab:BC9YQJKU:3:2",
+     "mammotab:H9KDAMWM:1:2",
+     "mammotab:H9KDAMWM:2:2",
+     "mammotab:H9KDAMWM:3:2",
+     "mammotab:H9KDAMWM:4:2",
+     "mammotab:H9KDAMWM:5:2",
+     "mammotab:LTNT3KOV:2:2",
+     "mammotab:LTNT3KOV:3:2",
+     "mammotab:NEZJBKNV:2:2",
+     "mammotab:NEZJBKNV:3:2",
+     "mammotab:NEZJBKNV:4:2",
+     "mammotab:SUKLLW9O:2:2",
+     "mammotab:SUKLLW9O:3:2",
+     "mammotab:SUKLLW9O:4:2",
+     "mammotab:TFCTTH1Z:3:2",
+     "mammotab:UYGI66XX:0:2",
+     "mammotab:UYGI66XX:1:2",
+     "mammotab:UYGI66XX:2:2",
+     "mammotab:UYGI66XX:3:2",
+     "mammotab:UYGI66XX:4:2",
+     "mammotab:VAGPYIQ1:1:2"
+    ],
+    "treatment": "Link to the specific league entity established by the League header and the row’s season, club, and statistics.",
+    "basis": "stated",
+    "clause": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "League Season: 2001; Club: Ventforet Kofu; Apps: 18; Goals: 1; Apps: 0; Goals: 0; Apps: 18; Goals: 1 J2 League",
+    "quote_occurrence_id": "mammotab:0AFIQG32:2:2",
+    "requirement": {
+     "text": "Usage “J2 League” in a League column (The cell identifies the league in a season-by-club football statistics row): Link to the specific league entity established by the League header and the row’s season, club, and statistics. Example: “League Season: 2001; Club: Ventforet Kofu; Apps: 18; Goals: 1; Apps: 0; Goals: 0; Apps: 18; Goals: 1 J2 League”.",
+     "kind": "target",
+     "clause": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual disambiguation rule to a League column without changing the target."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“J2 League” in a Division column",
+    "description": "The cell gives a football division for a club-season appearance row.",
+    "occurrence_ids": [
+     "mammotab:YPYVSH5L:2:2"
+    ],
+    "treatment": "Link to the specific league or division entity established by the Division header and the rest of the row.",
+    "basis": "stated",
+    "clause": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Division Tochigi; 2019; Apps: 11; Goals: 0; Apps: 1 Appearances in the Emperor's Cup; Apps: 12; Goals: 0 J2 League",
+    "quote_occurrence_id": "mammotab:YPYVSH5L:2:2",
+    "requirement": {
+     "text": "Usage “J2 League” in a Division column (The cell gives a football division for a club-season appearance row): Link to the specific league or division entity established by the Division header and the rest of the row. Example: “Division Tochigi; 2019; Apps: 11; Goals: 0; Apps: 1 Appearances in the Emperor's Cup; Apps: 12; Goals: 0 J2 League”.",
+     "kind": "target",
+     "clause": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual disambiguation rule to a Division column while retaining the entity denoted by the cell as the target."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “J2 League” cell to the specific entity denoted by its table context, and leave it unchanged only when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately restates that table context determines the specific entity and that inconclusive cells remain unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 39,
+  "total": 39,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.787,
+  "P1": 8.067,
+  "fidelity": 4.46
+ },
+ "recorded_at": "2026-11-21T07:56:01+00:00"
+}

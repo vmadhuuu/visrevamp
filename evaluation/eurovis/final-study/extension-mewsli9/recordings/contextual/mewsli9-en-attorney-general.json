@@ -1,0 +1,126 @@
+{
+ "checks": {},
+ "choices": {
+  "737a3cf2a107e22f48652926": {
+   "decision": "select",
+   "entity_id": "Q312644",
+   "evidence": [
+    "Attorney General Eric H. Holder Jr. said at a news conference"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-157851:6",
+   "reason": "The title directly precedes and identifies Eric H. Holder Jr.; Q312644 is the candidate for the U.S. Attorney General who served from 2009 to 2015."
+  },
+  "d1330f007976ebd459d661b1": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "a Georgetown law student that led a protest against a speech given by Attorney General Gonzales"
+   ],
+   "missing_referent_name": "Gonzales",
+   "occurrence_id": "mewsli:en-33030:2",
+   "reason": "The mention denotes the person Attorney General Gonzales, but no candidate represents Alberto Gonzales. The United States Attorney General candidate is the office, not the specifically named person."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "18573c853045062ddfbe51a3": {
+   "applicability": "applies",
+   "contextual_meaning": "The title “Attorney General” identifies the named Massachusetts official Tom Reilly.",
+   "evidence": [
+    "Massachusetts \"Attorney General Tom Reilly plans to sue Bechtel/Parsons Brinckerhoff and other companies"
+   ],
+   "intended_target_description": "Tom Reilly, the Massachusetts Attorney General reported as planning litigation over the highway project.",
+   "occurrence_id": "mewsli:en-40238:14",
+   "retrieval_hints": {
+    "attributes": [
+     "Massachusetts Attorney General"
+    ],
+    "names": [
+     "Tom Reilly"
+    ],
+    "relationships": [
+     "planned to sue Bechtel/Parsons Brinckerhoff and other companies over complaints of poor highway-construction work"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4639e948a995ceceedf2a254": {
+   "applicability": "applies",
+   "contextual_meaning": "The title “Attorney General” identifies Gonzales, the person whose speech was protested.",
+   "evidence": [
+    "a Georgetown law student that led a protest against a speech given by Attorney General Gonzales"
+   ],
+   "intended_target_description": "Gonzales, the Attorney General whose speech was the subject of the protest.",
+   "occurrence_id": "mewsli:en-33030:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Attorney General"
+    ],
+    "names": [
+     "Gonzales",
+     "Attorney General Gonzales"
+    ],
+    "relationships": [
+     "gave a speech protested by a Georgetown law student"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5e5aa988bce66f19bc11707a": {
+   "applicability": "applies",
+   "contextual_meaning": "The definite title “The Attorney General” refers to the person identified by the appositive name Lord Goldsmith.",
+   "evidence": [
+    "The Attorney General, Lord Goldsmith, is preparing a package of announcements to be made in November."
+   ],
+   "intended_target_description": "Lord Goldsmith, the Attorney General preparing the package of announcements.",
+   "occurrence_id": "mewsli:en-53513:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Attorney General"
+    ],
+    "names": [
+     "Lord Goldsmith"
+    ],
+    "relationships": [
+     "preparing a package of announcements to be made in November"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e1d605e9494b6546f765e5ae": {
+   "applicability": "applies",
+   "contextual_meaning": "The title “Attorney General” identifies the named officeholder Eric H. Holder Jr.",
+   "evidence": [
+    "Attorney General Eric H. Holder Jr. said at a news conference"
+   ],
+   "intended_target_description": "Eric H. Holder Jr., the Attorney General named as speaking at the news conference.",
+   "occurrence_id": "mewsli:en-157851:6",
+   "retrieval_hints": {
+    "attributes": [
+     "Attorney General"
+    ],
+    "names": [
+     "Eric H. Holder Jr.",
+     "Eric Holder"
+    ],
+    "relationships": [
+     "spoke at a news conference about the Najibullah Zazi case"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

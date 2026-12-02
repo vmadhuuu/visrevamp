@@ -1,0 +1,83 @@
+{
+ "case_id": "reddit-el-fans",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:post:7os6c3:3": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q193432",
+     "title": "Fan (person)"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q193432",
+       "title": "Fan (person)"
+      },
+      "annotators": 2,
+      "surface": "fans",
+      "start": 89,
+      "end": 93
+     }
+    ]
+   }
+  },
+  "reddit:post:7veu4r:1": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q193432",
+     "title": "Fan (person)"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q193432",
+       "title": "Fan (person)"
+      },
+      "annotators": 2,
+      "surface": "fans",
+      "start": 13,
+      "end": 17
+     }
+    ]
+   }
+  },
+  "reddit:post:8scf4w:1": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q193432",
+       "title": "Fan (person)"
+      },
+      "annotators": 1,
+      "surface": "fans",
+      "start": 9,
+      "end": 13
+     }
+    ]
+   }
+  }
+ }
+}

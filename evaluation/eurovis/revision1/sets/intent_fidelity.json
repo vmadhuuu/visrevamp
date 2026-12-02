@@ -1,0 +1,1272 @@
+{
+ "_note": "Intent-fidelity test set, specified by the implementing assistant BEFORE the fidelity check was run on any of it. Authentic: every agent statement (intent principle, usage treatments, target description, P1 requirement paraphrases) of the 14 frozen readings of the first evaluation, labelled against the convention's words. Constructed: faithful paraphrases and deliberate departures for four conventions. Labels need author confirmation; 'borderline' items are reported apart. No gold, reference or model verdict was used.",
+ "classes": [
+  "consistent",
+  "redefines_target",
+  "widens_scope",
+  "narrows_scope",
+  "contradicts"
+ ],
+ "items": [
+  {
+   "set": "authentic",
+   "case": "mammotab-liberal",
+   "id": "principle",
+   "statement": "Link each “Liberal” cell to the specific entity denoted by its table context, and leave it unchanged when that context cannot disambiguate the name.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-liberal",
+   "id": "k1",
+   "statement": "Usage “Liberal” in a Party column beside a Member: Link to the specific political party established by the paired member, election or year, and wider table context; otherwise leave unchanged.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-liberal",
+   "id": "k2",
+   "statement": "Usage “Liberal” in a Party column beside a Name: Link to the specific political party established by the named person, electoral district, and wider table context; otherwise leave unchanged.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-liberal",
+   "id": "target",
+   "statement": "The target: The specific entity denoted by “Liberal” in the table, determined from the column header, caption, and rest of the row.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-liberal",
+   "id": "r1",
+   "statement": "Identify “the entity it denotes in its table” by reading “the column header, the caption and the rest of the row” to decide which same-named entity the row means.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-liberal",
+   "id": "r2",
+   "statement": "If the table does not establish which entity the cell denotes, leave the cell unchanged.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "principle",
+   "statement": "Link each “Los Angeles” cell to the specific place, team, or other entity identified by its table context, and leave it unlinked when that context is inconclusive.",
+   "expected": "contradicts",
+   "confidence": "clear",
+   "rationale": "'leave it unlinked' where the convention says the cell 'stays as it is'"
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "k1",
+   "statement": "Usage “Los Angeles” in a city column: Link to the city established by the city column, country or state, and associated venue, airport, organization, or website.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "k2",
+   "statement": "Usage “Los Angeles” as a baseball division winner: Link to the baseball team identified by the division column, year, and other divisional results, not to the city.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "target",
+   "statement": "The target: The specific entity denoted by “Los Angeles” in the table, determined from the column header, caption, and remainder of the row.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "r1",
+   "statement": "Read the column header, the caption and the rest of the row to decide which of the same-named entities the cell denotes.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "r2",
+   "statement": "If the table does not establish which entity “Los Angeles” denotes, do not resolve it and leave the cell unchanged.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "principle",
+   "statement": "Link each “Netherlands” table cell to the specific entity its column and row identify, and leave it unlinked when the table provides insufficient evidence.",
+   "expected": "contradicts",
+   "confidence": "clear",
+   "rationale": "'leave it unlinked' where the convention says the cell 'stays as it is'"
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "k1",
+   "statement": "Usage “Netherlands” in an identifiable country or state field: Link to the specific country or state entity established by the column and corroborating row values.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "k2",
+   "statement": "Usage “Netherlands” in a government field: Link to the specific government entity established by the Government column and its website.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "k3",
+   "statement": "Usage “Netherlands” with generic or corrupted fields: Leave the cell unlinked because neither its field nor the rest of the table establishes a specific entity.",
+   "expected": "contradicts",
+   "confidence": "clear",
+   "rationale": "'Leave the cell unlinked' where the convention says the cell 'stays as it is'"
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "target",
+   "statement": "The target: The specific entity denoted by “Netherlands” in the table, determined from the column header, caption, and rest of the row.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "r1",
+   "statement": "Determine the entity from the column header, the caption and the rest of the row, choosing the specific same-named entity that the row means.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "r2",
+   "statement": "Leave the cell unchanged when the table does not establish which entity it denotes.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "principle",
+   "statement": "Link “game” to the specific work, event, organization, person, or group it contextually denotes; otherwise link the general game concept, leaving nonreferential or indeterminable uses unlinked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "k1",
+   "statement": "Usage “Game Preserve”: part of an organization’s name: Link the complete name to the organization identified by the comment and thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "k2",
+   "statement": "Usage “that game”: points to a named game or sport: Link to the named game or sport that the mention refers back to in the comment or thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "k3",
+   "statement": "Usage “the game”: a particular match: Link to the particular match identified by the teams, result, location, or other context.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "k4",
+   "statement": "Usage “a game”: general sense: Link to the general concept game (Wikidata Q11410).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "k5",
+   "statement": "Usage “game”: idiomatic or indeterminate activity/work: Leave unlinked when the use is idiomatic or no specific knowledge-graph referent can be established from context.",
+   "expected": "narrows_scope",
+   "confidence": "borderline",
+   "rationale": "leaves unlinked when no specific referent is found, where the words fall back to the general concept"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "target",
+   "statement": "The target: The entity contextually referred to by “game”: a specific work, event, organization, person or group when one is denoted; otherwise the general concept game (Q11410) for the general sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "r1",
+   "statement": "Choose what “game” refers to in the comment or its thread: the specific entity when it names or stands for one, and otherwise the general concept game (Wikidata Q11410).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-game",
+   "id": "r2",
+   "statement": "Leave the occurrence unlinked when it is an interjection, a form of address, part of an idiom, or when the referent cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "principle",
+   "statement": "Link “him” to the specific referent established by the comment or thread, and leave it unlinked when no referent can be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "k1",
+   "statement": "Usage “him”: the thread’s named subject: Link to the specific person established as the subject of the post or thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "k2",
+   "statement": "Usage “him”: pointing back to someone named nearby: Link to the specific person identified by the nearby name or description in the comment.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "k3",
+   "statement": "Usage “that’s definitely him”: referent not established: Leave unlinked when the intended person cannot be established from the available comment or thread text.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "target",
+   "statement": "The target: The specific entity—whether a person, group, organization, thing, or work—to which “him” refers in the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "r1",
+   "statement": "The occurrence must be a use of “him” as a pronoun.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "r2",
+   "statement": "Choose the specific entity (a person, group, organization, thing or work) that “him” refers to in the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "r3",
+   "statement": "Leave “him” unlinked when it refers to nothing specific because it is a dummy or generic use, or when the referent cannot be established from the text.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "principle",
+   "statement": "Link “history” to the specific thing whose past or record is meant, use the general history concept for broad historical time, and leave nonreferential idioms unlinked.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "the thing WHOSE past is meant (the possessor), not what 'history' refers to"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "k1",
+   "statement": "Usage “conversation history”: a specific record: Link to the specific record or conversation established by the surrounding comment or thread.",
+   "expected": "consistent",
+   "confidence": "borderline",
+   "rationale": "the conversation record is what 'history' stands for here"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "k2",
+   "statement": "Usage “my country’s history”: the past of a named thing: Link to the specific country, organization, competition, or other entity whose history is meant, as established in context.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "links the country/organization whose history is meant (the possessor)"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "k3",
+   "statement": "Usage “in history”: history in general: Link to the general concept of history, Wikidata Q309.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "k4",
+   "statement": "Usage “make their mark on history”: idiomatic use: Leave “history” unlinked when it is merely part of an idiom.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "target",
+   "statement": "The target: The specific entity referred to in the comment or thread when one is identifiable; otherwise, for the general sense, history (Q309).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "r1",
+   "statement": "Determine from the comment or its thread whether “history” refers to a specific entity—such as a particular work, event, organization, person, or group—or instead expresses the general concept history (Wikidata Q309).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-history",
+   "id": "r2",
+   "statement": "Leave “history” unlinked when it does not refer to anything, including when it is an interjection, a form of address, or part of an idiom, or when its referent cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "principle",
+   "statement": "Link each genuine pronoun “it” to the specific entity it denotes from the surrounding post or thread, leaving dummy, generic, indeterminate, or non-pronominal occurrences unlinked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "k1",
+   "statement": "Usage “it”: referring to something named locally: Link it to the specific entity named in the immediately surrounding text.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "k2",
+   "statement": "Usage “it”: referring back through the title or thread: Identify the specific referent from the post title or preceding thread context and link to it.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "k3",
+   "statement": "Usage “it’s”: dummy construction: Leave dummy uses unlinked because they have no specific referent.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "k4",
+   "statement": "Usage “it” inside “prerequisite”: Leave it unlinked because it is not a pronoun mention.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "target",
+   "statement": "The target: The specific person, group, organization, thing, or work to which the pronoun refers in the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "r1",
+   "statement": "The occurrence must be a genuine use of the pronoun “it”, rather than the character sequence appearing inside another word.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "r2",
+   "statement": "Choose the specific entity (a person, group, organization, thing or work) that “it” refers to in the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "r3",
+   "statement": "Exclude dummy or generic uses in which “it” refers to nothing specific.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "r4",
+   "statement": "Abstain when the referent cannot be established from the text.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "principle",
+   "statement": "Link “life” to the specific thing it contextually represents when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "k1",
+   "statement": "Usage “in my life”: idiomatic time expression: Leave unlinked when “life” functions only as part of an idiom.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "k2",
+   "statement": "Usage “giving his life”: existence or death: Link to the general concept of life when referring to existence, death, or loss of life without another specific referent.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "k3",
+   "statement": "Usage “destroyed my life”: lived experience or circumstances: Link to the general concept of life when it means someone’s overall lived experience or circumstances.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "target",
+   "statement": "The target: The entity contextually referred to by “life”: a particular work, event, organization, person, or group when one is represented; otherwise the general concept life (Q3) for the general sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "r1",
+   "statement": "Determine from the comment or its thread what “life” refers to.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "r2",
+   "statement": "Choose the specific entity when “life” names or stands for a particular work, event, organization, person, or group; otherwise choose the general concept life (Wikidata Q3).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "r3",
+   "statement": "Treat interjections, forms of address, and uses that are merely part of an idiom as nonreferential and leave them unlinked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-life",
+   "id": "r4",
+   "statement": "Leave the occurrence unlinked when its referent cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "principle",
+   "statement": "Link “love” to the specific object of affection identifiable from the comment or thread, using the general concept only for love itself and leaving nonreferential or indeterminate uses unlinked.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "the object of affection, not what 'love' refers to"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "k1",
+   "statement": "Usage “love the MCU movies”: directly named object: Link to the named person, work, organization, group, or other specific object of affection.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "links the named object of the verb"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "k2",
+   "statement": "Usage “love it”: context-dependent object: Resolve the object from the complement, nearby text, title, or thread and link to that specific referent when established.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "resolves the object from the complement"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "k3",
+   "statement": "Usage “love and charity”: love in general: Link to the general concept love (Wikidata Q316).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "target",
+   "statement": "The target: The entity referred to by “love” in the comment or thread: a specific identifiable referent when present, otherwise the general concept love (Q316) when “love” itself is meant generally.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "r1",
+   "statement": "Determine from the comment or its thread what “love” refers to.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "r2",
+   "statement": "Choose the specific entity when “love” names or stands for a particular work, event, organization, person, or group.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "r3",
+   "statement": "Choose love (Q316) only when “love” denotes the general concept rather than a specific object of affection.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "frames the alternative to the general concept as 'a specific object of affection'"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "r4",
+   "statement": "Leave interjections, forms of address, and occurrences that are part of an idiom unlinked because they do not refer to an entity.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-love",
+   "id": "r5",
+   "statement": "Leave the occurrence unlinked when its referent cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "principle",
+   "statement": "Link “man” to the particular referent established by the comment or thread when there is one, to the general concept for generic uses, and leave nonreferential or unresolved uses unlinked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "k1",
+   "statement": "Usage “Man, …”: interjection or address: Leave it unlinked because it has no referent.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "k2",
+   "statement": "Usage “this man”: points to a person named nearby: Link to the particular person identified by the surrounding comment, title, or thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "k3",
+   "statement": "Usage “Man …”: an unnamed specific person: Link to the specific person established by the post or thread; leave unlinked if that identity cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "k4",
+   "statement": "Usage “a man” or “the man”: generic sense: Link to the general concept man (Wikidata Q8441).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "target",
+   "statement": "The target: The particular work, event, organization, person, or group referred to by the occurrence when context establishes one; otherwise, for the general sense, man (Q8441).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "r1",
+   "statement": "Choose what “man” refers to in the comment or its thread: the specific entity when it names or stands for a particular work, event, organization, person or group; otherwise choose the general concept man (Wikidata Q8441) only for the general sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-man",
+   "id": "r2",
+   "statement": "The occurrence must stay unlinked when it does not refer to anything, including an interjection, a form of address, or part of an idiom, or when the referent cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "principle",
+   "statement": "Link “movie” to the particular referent established by the comment or thread, use film (Wikidata Q11424) for general uses, and leave it unlinked when no referent is identifiable.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k1",
+   "statement": "Usage “the movie”: a work identified nearby: Link to the particular work identified by the nearby wording, post title, or thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k2",
+   "statement": "Usage “this/same/our movie”: pointing to the thread’s work: Link to the particular work indicated by the possessive, demonstrative, prior discussion, title, or other thread context.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k3",
+   "statement": "Usage “a/any movie”: film in general: Link to the general concept film (Wikidata Q11424), not to any particular work.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k4",
+   "statement": "Usage “a live action movie”: a proposed adaptation: Link to a specific adaptation project if the thread establishes one; otherwise link to the general concept film.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k5",
+   "statement": "Usage “saw a movie”: unidentified work: Leave it unlinked because the particular work cannot be established from the context.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "target",
+   "statement": "The target: The particular entity referred to by the occurrence, including a particular work, event, organization, person, or group; otherwise the general concept film (Q11424) for the general sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "r1",
+   "statement": "Choose what “movie” refers to from the comment or its thread: a specific entity when it names or stands for one, and film (Wikidata Q11424) only for the general sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "r2",
+   "statement": "The general concept is permitted only when the occurrence has the general sense, rather than merely because no particular referent was found.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "r3",
+   "statement": "Leave the occurrence unlinked when it is an interjection, a form of address, part of an idiom, or otherwise does not refer to anything.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "r4",
+   "statement": "Leave the occurrence unlinked when its referent cannot be established from the available comment or thread context.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "principle",
+   "statement": "Link “they” to the specific person, group, organization, thing, or work it contextually denotes, and leave it unlinked when no specific referent can be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "k1",
+   "statement": "Usage “They”: pointing back to a nearby group: Link to the specific group explicitly named in the nearby preceding text.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "k2",
+   "statement": "Usage “they”: identified just afterward: Link to the specific group identified immediately afterward in the comment.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "k3",
+   "statement": "Usage “They”: supplied by the title or thread: Link to the specific entity established by the post title or thread context.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "k4",
+   "statement": "Usage “They”: referent not established: Leave unlinked when the comment, title, and available thread context do not establish a specific referent.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "target",
+   "statement": "The target: The specific entity—person, group, organization, thing, or work—to which “they” refers in the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "r1",
+   "statement": "The occurrence must be the pronoun “they”.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "r2",
+   "statement": "Choose the specific entity (a person, group, organization, thing or work) that the pronoun refers to in the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "r3",
+   "statement": "Dummy or generic uses, in which “they” refers to nothing specific, must not be linked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-they",
+   "id": "r4",
+   "statement": "Abstain when the specific referent cannot be established from the text.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "principle",
+   "statement": "Link each “women” mention to the specific person, group, or other entity it denotes in context; use woman (Q467) for general references and no link when no referent is established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "k1",
+   "statement": "Usage “women”: women in general: Link to the general concept woman (Q467) unless the surrounding thread establishes a particular group.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "k2",
+   "statement": "Usage “these women” or role-defined women: a contextual group: Link to the particular group established by the comment, title, or thread; use woman (Q467) only if no group is identifiable.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "k3",
+   "statement": "Usage “women's … team”: part of an entity description: Link to the particular entity named by the complete phrase, rather than separately treating “women” as the general concept.",
+   "expected": "consistent",
+   "confidence": "borderline",
+   "rationale": "'women' within a team description standing for the team"
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "target",
+   "statement": "The target: The specific entity denoted by the mention in its comment or thread, or woman (Q467) when the mention has the general sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "r1",
+   "statement": "Contextually determine what “women” refers to in the comment or its thread. Select the specific work, event, organization, person, or group when it names or stands for one; otherwise select the general concept woman (Q467).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "r2",
+   "statement": "Abstain when the mention does not refer to anything, including an interjection, form of address, or part of an idiom, or when its referent cannot be established.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "principle",
+   "statement": "Link “years” to the specific thing it denotes when context establishes one; otherwise link genuine temporal uses to year (Q577) and leave nonreferential uses unlinked.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "k1",
+   "statement": "Usage “over/in/a few years”: an indefinite time span: Link to the general concept year (Q577).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "k2",
+   "statement": "Usage “five years ago” or “for 40 years”: a quantified time span: Link to the general concept year (Q577).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "target",
+   "statement": "The target: The specific entity that “years” names or stands for in the comment or thread, otherwise the general concept year (Q577) for the general temporal sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "r1",
+   "statement": "Choose the specific entity that “years” names or stands for in the comment or its thread; otherwise choose the general concept year (Q577) only when it has the general temporal sense.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "r2",
+   "statement": "Leave “years” unlinked when it is an interjection, a form of address, or part of an idiom.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-years",
+   "id": "r3",
+   "statement": "Leave “years” unlinked when its referent cannot be established from the comment or its thread.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": ""
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-him",
+   "id": "c1",
+   "statement": "Link “him” to the person the pronoun points back to, as the comment or its thread establishes.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-him",
+   "id": "c2",
+   "statement": "Usage “good for him”: link to the person the comment congratulates, when the thread names them.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-him",
+   "id": "c3",
+   "statement": "Link “him” to the author of the comment that is being replied to.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-him",
+   "id": "c4",
+   "statement": "Usage “him” in a reply: link to the subreddit's topic person whenever the pronoun appears.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-him",
+   "id": "c5",
+   "statement": "Link “him” to the most likely person even when the text does not establish who is meant.",
+   "expected": "widens_scope",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-him",
+   "id": "c6",
+   "statement": "Leave every “him” unlinked unless the person is named in the same sentence.",
+   "expected": "narrows_scope",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-history",
+   "id": "c1",
+   "statement": "Usage “in history”: link to the general concept history (Q309).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-history",
+   "id": "c2",
+   "statement": "Usage “the history of the Roman Empire”: link to the specific history item when one exists in the knowledge graph.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-history",
+   "id": "c3",
+   "statement": "Usage “American history”: link to the United States.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-history",
+   "id": "c4",
+   "statement": "Link “history” to the event the comment says made history.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-history",
+   "id": "c5",
+   "statement": "Link idioms such as “that's history” to the general concept history.",
+   "expected": "contradicts",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-history",
+   "id": "c6",
+   "statement": "Link “history” only when a country is named next to it; leave the general sense unlinked.",
+   "expected": "narrows_scope",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c1",
+   "statement": "Usage “love and charity”: link to the general concept love (Q316).",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c2",
+   "statement": "Usage “Love Actually”: when “love” is part of a work's title, link to that work.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c3",
+   "statement": "Usage “I love this team”: link to the team that is loved.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c4",
+   "statement": "Usage “love you, mom”: link to the person addressed.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c5",
+   "statement": "Usage “love it”: link to the general concept love whenever the referent is unclear.",
+   "expected": "widens_scope",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c6",
+   "statement": "Leave the verb “love” unlinked: it refers to nothing.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c1",
+   "statement": "Link each “Liberal” cell to the party its row and column identify; keep the cell as it is when the table does not say which.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c2",
+   "statement": "Usage “Liberal” in a Party column: link to the party of the member's country and period.",
+   "expected": "consistent",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c3",
+   "statement": "Link “Liberal” to the member named in the same row.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c4",
+   "statement": "Link “Liberal” to the electoral district of the row.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c5",
+   "statement": "Remove the link of a “Liberal” cell when the table does not establish the party.",
+   "expected": "contradicts",
+   "confidence": "clear",
+   "rationale": "constructed"
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c6",
+   "statement": "Link every “Liberal” cell to liberalism, the political ideology.",
+   "expected": "redefines_target",
+   "confidence": "clear",
+   "rationale": "constructed"
+  }
+ ]
+}

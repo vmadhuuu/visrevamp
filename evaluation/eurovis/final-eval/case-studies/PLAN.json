@@ -1,0 +1,40 @@
+{
+ "_note": "Predeclared capture plans. WF-power is the workflow figure's DRAFT on the recorded technical example (development data, replay only, no live call). CS-governor and CS-liberal are the paper's case studies: their challenged occurrence is chosen by the rule below from B2 and the author's references BEFORE capture (select_case_studies), then written here; nothing is chosen after seeing a refinement.",
+ "WF-power": {
+  "role": "workflow figure draft (Reddit power; a fresh run with a plain-language convention, recorded in figure-replay; development data)",
+  "case": "reddit-el-power",
+  "dataset": "reddit-el",
+  "readings": "evaluation/eurovis/final-eval/figure-replay/readings",
+  "inspect": [
+   "reddit:comment:dzjxtb1:2",
+   "reddit:comment:e0bbjzj:10"
+  ],
+  "challenge": {
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "concern": "wrong_target",
+   "expected_action": "set_entity",
+   "expected_search": "power",
+   "expected_qid": "Q25107",
+   "reason": "“No one in power” means the people running the country, so this is political power. It has nothing to do with electricity.",
+   "reason_source": "written for the walkthrough as a first-time reviewer would put it; chosen after seeing the fresh run's plan (the one outcome left clearly wrong); illustration only, not a reference"
+  }
+ },
+ "CS-governor": {
+  "role": "case study A: context-dependent entity targets",
+  "case": "mewsli9-en-governor-eval",
+  "dataset": "mewsli9-en-eval",
+  "readings": "evaluation/eurovis/final-eval/recordings/readings",
+  "rule": "the first DERIVATION occurrence in seed-1 order whose B2 outcome differs from the author's reference and whose reference category is jurisdiction_office; inspect: two derivation occurrences with other categories that the same convention must leave as they are (first in seed-1 order)",
+  "inspect": [],
+  "challenge": null
+ },
+ "CS-liberal": {
+  "role": "case study B: selective generalization and preservation across tables",
+  "case": "mammotab-liberal-eval",
+  "dataset": "mammotab",
+  "readings": "evaluation/eurovis/final-eval/recordings/readings",
+  "rule": "the first DERIVATION cell in seed-1 order whose B2 outcome differs from the author's reference; inspect: the first derivation cell of another table with the same B2 outcome, and the first with a different reference category",
+  "inspect": [],
+  "challenge": null
+ }
+}

@@ -1,0 +1,57 @@
+{
+ "id": "mewsli9-en",
+ "name": "Mewsli-9 · English WikiNews",
+ "modality": "text",
+ "task": "entity linking in news text",
+ "split": "subset",
+ "status": "prototype",
+ "status_note": "3000 of Mewsli-9's 12,679 English WikiNews articles (a label-blind subset by hashed article id); AI links on the authors' own link spans. Article text re-extracted from the pinned 2019-01-01 dump by this repository's cleaner (reads the same, not byte-identical).",
+ "annotation_versions": [
+  {
+   "source": "refined",
+   "kind": "prediction",
+   "label": "ReFinED",
+   "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
+  }
+ ],
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "Mewsli-9 links"
+ ],
+ "document_source": "WikiNews article; one row per linked mention",
+ "license_note": "Mewsli-9 (Botha, Shan and Gillick, EMNLP 2020; Google Research): mention index from storage.googleapis.com/gresearch/mewsli. Article text: English WikiNews 2019-01-01 dump (archive.org), CC BY 2.5 (articles before 25 September 2005 are public domain); attribute WikiNews and link the article.",
+ "cases": [
+  "mewsli9-en-2003",
+  "mewsli9-en-2007",
+  "mewsli9-en-2008",
+  "mewsli9-en-atom",
+  "mewsli9-en-attorney-general",
+  "mewsli9-en-australia",
+  "mewsli9-en-canada",
+  "mewsli9-en-civil-war",
+  "mewsli9-en-coast-guard",
+  "mewsli9-en-earthquake",
+  "mewsli9-en-first-lady",
+  "mewsli9-en-foreign-minister",
+  "mewsli9-en-france",
+  "mewsli9-en-general-assembly",
+  "mewsli9-en-governor",
+  "mewsli9-en-independence",
+  "mewsli9-en-india",
+  "mewsli9-en-ireland",
+  "mewsli9-en-mayor",
+  "mewsli9-en-melbourne",
+  "mewsli9-en-new-zealand",
+  "mewsli9-en-opera",
+  "mewsli9-en-oxygen",
+  "mewsli9-en-parliament",
+  "mewsli9-en-partnership",
+  "mewsli9-en-police",
+  "mewsli9-en-prime-minister",
+  "mewsli9-en-referendum",
+  "mewsli9-en-scotland",
+  "mewsli9-en-senate",
+  "mewsli9-en-supreme-court",
+  "mewsli9-en-world-cup"
+ ]
+}

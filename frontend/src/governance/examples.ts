@@ -61,8 +61,11 @@ export const clean = (predicate: Predicate): Predicate => ({
   values: isUnary(predicate.op) ? [] : predicate.values.map((v) => v.trim()).filter(Boolean),
 });
 
-/** The target (THEN): what the intended entity must be, checked on its own Wikidata statements. */
-export type Then = { description: string; instance_of: EntityRef[]; constraints: TargetConstraint[]; abstain_when: string; assumptions: Array<{ text: string; clause: string }> };
+/** The target (THEN): what the intended entity must be, checked on its own Wikidata statements.
+ * `entity` NAMES it (one fixed entity, e.g. people Q2472587); otherwise constraints single it out. */
+/** `contextual`: the referent is read from each occurrence's own context (e.g. who a pronoun refers to), so no single
+ * entity or constraint names it; contextual inference chooses among verified Wikidata candidates, or abstains. */
+export type Then = { description: string; entity: EntityRef | null; instance_of: EntityRef[]; constraints: TargetConstraint[]; contextual: boolean; abstain_when: string; assumptions: Array<{ text: string; clause: string }> };
 
 export const blankConstraint = (): TargetConstraint => ({ properties: [""], compare: "text", clause: "", value: { source: "field", field: "surface", key: null, parse: "text", map: [] } });
 
@@ -73,6 +76,8 @@ export type Draft = {
   outside: Predicate[];
   exceptions: OccurrenceException[];
   then: Then;
+  /** Requirements no predicate can express, kept as the reading stated them for contextual inference. */
+  semantic_requirements: NonNullable<InterpretationBody["semantic_requirements"]>;
 };
 
 /** Why the draft cannot be previewed yet (empty when it can). */
@@ -82,7 +87,10 @@ export function missing(draft: Draft): string[] {
   if (!draft.when.some(complete)) out.push("Add at least one complete WHEN condition.");
   if (!draft.then.description.trim()) out.push("Describe the intended target (THEN).");
   const constraints = draft.then.constraints.filter((c) => c.properties.some((p) => /^P[1-9]\d*$/.test(p.trim())));
-  if (!constraints.length) out.push("Give the target at least one Wikidata property constraint (e.g. P225 for a taxon name).");
+  const entity = draft.then.entity;
+  if (entity && (entity.id || entity.label) && !(/^Q[1-9]\d*$/.test(entity.id) && entity.label.trim())) out.push("A named entity needs its Wikidata id (Q…) and label.");
+  if (!constraints.length && !namedEntity(draft) && !draft.then.contextual)
+    out.push("Say what the target is: name one entity, or tick “Read the target from each mention's context” when it differs per mention (e.g. who a pronoun refers to).");
   if (draft.then.instance_of.some((t) => (t.id || t.label) && !(/^Q[1-9]\d*$/.test(t.id) && t.label.trim()))) out.push("A type needs its Wikidata id (Q…) and label.");
   for (const c of constraints) {
     if (c.value.source === "literal" && !(c.value.entity?.id && c.value.entity.label)) out.push("A fixed-entity constraint needs its entity id and label.");
@@ -97,6 +105,12 @@ export function missing(draft: Draft): string[] {
  * constraint's and the target's clause is the exact wording written into the text, so grounding is
  * verifiable; assumptions keep their own (possibly empty) clause and stay visible as inferences.
  */
+/** The named target entity, when the draft names a complete one. */
+const namedEntity = (draft: Draft): EntityRef | null => {
+  const entity = draft.then.entity;
+  return entity && /^Q[1-9]\d*$/.test(entity.id.trim()) && entity.label.trim() ? { id: entity.id.trim(), label: entity.label.trim() } : null;
+};
+
 export function compose(draft: Draft): { convention: ConventionDraft; body: InterpretationBody } {
   const when = draft.when.filter(complete).map(clean).map((p) => ({ ...p, clause: describePredicate(p) }));
   const outside = draft.outside.filter(complete).map(clean).map((p) => ({ ...p, clause: describePredicate(p) }));
@@ -113,7 +127,7 @@ export function compose(draft: Draft): { convention: ConventionDraft; body: Inte
   const convention: ConventionDraft = {
     statement: draft.statement.trim(),
     applies_when: when.map((p) => p.clause).join("; "),
-    granularity: [description, ...constraints.map((c) => c.clause)].filter(Boolean).join("; "),
+    granularity: [description, ...(namedEntity(draft) ? [`${namedEntity(draft)!.label} (${namedEntity(draft)!.id})`] : []), ...constraints.map((c) => c.clause)].filter(Boolean).join("; "),
     authority: draft.authority.trim() || "taught by marked examples",
     exceptions: exceptionText,
     actor: "reviewer",
@@ -123,9 +137,12 @@ export function compose(draft: Draft): { convention: ConventionDraft; body: Inte
     applies_when: when,
     outside_scope: outside,
     exceptions: draft.exceptions,
-    target: { description, instance_of: draft.then.instance_of.filter((e) => e.id && e.label), constraints, clause: description },
+    target: { description, entity: namedEntity(draft), instance_of: draft.then.instance_of.filter((e) => e.id && e.label), constraints,
+      // Sent only when set, as the backend serialises it, so readings without it keep their digests.
+      ...(draft.then.contextual ? { contextual: true } : {}), clause: description },
     abstain_when: draft.then.abstain_when.trim(),
     assumptions: draft.then.assumptions.filter((a) => a.text.trim()),
+    ...(draft.semantic_requirements.length ? { semantic_requirements: draft.semantic_requirements } : {}),
   };
   return { convention, body };
 }
@@ -138,14 +155,18 @@ export function fromBody(body: InterpretationBody, previous: Draft): Draft {
     when: body.applies_when.map((p) => ({ ...p, values: [...p.values] })),
     outside: body.outside_scope.map((p) => ({ ...p, values: [...p.values] })),
     exceptions: body.exceptions?.length ? body.exceptions : previous.exceptions,
-    then: { description: body.target.description, instance_of: body.target.instance_of, constraints: body.target.constraints,
-      abstain_when: body.abstain_when, assumptions: body.assumptions },
+    // A body written as text may omit empty lists (a literal value has no `map`): normalize them.
+    then: { description: body.target.description ?? "", entity: body.target.entity ?? null, instance_of: body.target.instance_of ?? [],
+      constraints: (body.target.constraints ?? []).map((c) => ({ ...c, value: { ...c.value, map: c.value.map ?? [] } })),
+      contextual: Boolean(body.target.contextual), abstain_when: body.abstain_when ?? "", assumptions: body.assumptions ?? [] },
+    semantic_requirements: body.semantic_requirements ?? [],
   };
 }
 
 export const emptyDraft = (): Draft => ({
   statement: "", authority: "", when: [], outside: [], exceptions: [],
-  then: { description: "", instance_of: [], constraints: [blankConstraint()], abstain_when: "", assumptions: [] },
+  then: { description: "", entity: null, instance_of: [], constraints: [blankConstraint()], contextual: false, abstain_when: "", assumptions: [] },
+  semantic_requirements: [],
 });
 
 /** Marked examples, in the order marked, as the API stores them. */

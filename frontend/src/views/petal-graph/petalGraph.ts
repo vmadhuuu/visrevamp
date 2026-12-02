@@ -956,8 +956,10 @@ export function computeFieldLayout({
       );
     rows.forEach((row, rowIndex) => {
       const sector = sectors.get(row.key)!;
+      // An optional layout rank (View 4's origin bands) orders first; without it, distance to the pole.
+      const rankOf = (node: BoundaryInferenceNode) => (node as { layout_rank?: number }).layout_rank ?? 0;
       const ordered = [...row.nodes].sort(
-        (a, b) => toPole(a) - toPole(b) || a.case_id.localeCompare(b.case_id),
+        (a, b) => rankOf(a) - rankOf(b) || toPole(a) - toPole(b) || a.case_id.localeCompare(b.case_id),
       );
       ordered.forEach((node, index) => {
         const teacher = teacherOf(node.case_id);

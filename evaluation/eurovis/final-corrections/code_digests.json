@@ -1,0 +1,234 @@
+{
+ "note": "sha256 (first 16 hex) of each snapshotted file before (Revision 1 code, matching revision1/protocol.json) and after the corrections",
+ "files": {
+  "backend/app/api/reference_planner.py": {
+   "before": "e64fdc742b7dedca",
+   "after": "f9aae3ccb9cf6819",
+   "changed": true
+  },
+  "backend/app/reference_planner/__init__.py": {
+   "before": "a2bea49764f204f2",
+   "after": "a2bea49764f204f2",
+   "changed": false
+  },
+  "backend/app/reference_planner/assist.py": {
+   "before": "9db7745b81c4a1de",
+   "after": "9db7745b81c4a1de",
+   "changed": false
+  },
+  "backend/app/reference_planner/cases.py": {
+   "before": "1bc84284309989a9",
+   "after": "1bc84284309989a9",
+   "changed": false
+  },
+  "backend/app/reference_planner/compilation.py": {
+   "before": "7093197ba0643867",
+   "after": "31b8dc17bc100e44",
+   "changed": true
+  },
+  "backend/app/reference_planner/compiler.py": {
+   "before": "4ccd767cf9c29d4e",
+   "after": "4ccd767cf9c29d4e",
+   "changed": false
+  },
+  "backend/app/reference_planner/context_map.py": {
+   "before": "4c8ac783d2551831",
+   "after": "4c8ac783d2551831",
+   "changed": false
+  },
+  "backend/app/reference_planner/context_similarity.py": {
+   "before": "2d79589e3d5f7fb4",
+   "after": "2d79589e3d5f7fb4",
+   "changed": false
+  },
+  "backend/app/reference_planner/contextual.py": {
+   "before": "be8aecceae20e604",
+   "after": "be8aecceae20e604",
+   "changed": false
+  },
+  "backend/app/reference_planner/conventions.py": {
+   "before": "899ce73bcdeacde5",
+   "after": "899ce73bcdeacde5",
+   "changed": false
+  },
+  "backend/app/reference_planner/display.py": {
+   "before": "9cf5a927a1ca5f29",
+   "after": "9cf5a927a1ca5f29",
+   "changed": false
+  },
+  "backend/app/reference_planner/examples.py": {
+   "before": "7fd61bd945ba2999",
+   "after": "7fd61bd945ba2999",
+   "changed": false
+  },
+  "backend/app/reference_planner/experimental/__init__.py": {
+   "before": "0db6975248b5fb93",
+   "after": "0db6975248b5fb93",
+   "changed": false
+  },
+  "backend/app/reference_planner/experimental/verification.py": {
+   "before": "67053ce98661fff2",
+   "after": "67053ce98661fff2",
+   "changed": false
+  },
+  "backend/app/reference_planner/intent.py": {
+   "before": "bbf4d383ac9dba86",
+   "after": "bbf4d383ac9dba86",
+   "changed": false
+  },
+  "backend/app/reference_planner/interpretation.py": {
+   "before": "6b7c2b8b01f477e1",
+   "after": "6b7c2b8b01f477e1",
+   "changed": false
+  },
+  "backend/app/reference_planner/interpretations.py": {
+   "before": "0b94ef78cbdf614c",
+   "after": "0b94ef78cbdf614c",
+   "changed": false
+  },
+  "backend/app/reference_planner/kg.py": {
+   "before": "e55c01ef75551b16",
+   "after": "e55c01ef75551b16",
+   "changed": false
+  },
+  "backend/app/reference_planner/ledger.py": {
+   "before": "61b5f37dff9e7a36",
+   "after": "61b5f37dff9e7a36",
+   "changed": false
+  },
+  "backend/app/reference_planner/planner.py": {
+   "before": "e2c4e1682bbae9bd",
+   "after": "e2c4e1682bbae9bd",
+   "changed": false
+  },
+  "backend/app/reference_planner/refinement.py": {
+   "before": "92d64d6826637ca3",
+   "after": "e40d183b4349a329",
+   "changed": true
+  },
+  "backend/app/reference_planner/region_bridge.py": {
+   "before": "e46017b572d800e5",
+   "after": "e46017b572d800e5",
+   "changed": false
+  },
+  "backend/app/reference_planner/schemas.py": {
+   "before": "581929f122d108ba",
+   "after": "581929f122d108ba",
+   "changed": false
+  },
+  "backend/app/reference_planner/sources.py": {
+   "before": "720baf43ac1c9e01",
+   "after": "720baf43ac1c9e01",
+   "changed": false
+  },
+  "backend/app/reference_planner/versioned.py": {
+   "before": "a482511663b6b131",
+   "after": "a482511663b6b131",
+   "changed": false
+  },
+  "frontend/src/views/source-context/SourceContextExplorer.test.tsx": {
+   "before": "2bdf312928e261de",
+   "after": "2bdf312928e261de",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/ChallengeDrawer.tsx": {
+   "before": "a240d136b6c5c855",
+   "after": "b454f7337d777e71",
+   "changed": true
+  },
+  "frontend/src/views/petal-graph/consequence/ConsequenceOverlay.test.tsx": {
+   "before": "7130eacce2b56dc1",
+   "after": "f5563051e74929f8",
+   "changed": true
+  },
+  "frontend/src/views/petal-graph/consequence/ConsequenceOverlay.tsx": {
+   "before": "c2724119576f4505",
+   "after": "198c45cc5452c5e2",
+   "changed": true
+  },
+  "frontend/src/views/petal-graph/consequence/ConsequenceSummary.tsx": {
+   "before": "2da0a87f160b44eb",
+   "after": "2da0a87f160b44eb",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/RefinementWorkspace.tsx": {
+   "before": "ed78bb031e21f113",
+   "after": "08635220dadc5741",
+   "changed": true
+  },
+  "frontend/src/views/petal-graph/consequence/RepairFlow.tsx": {
+   "before": "9f3f95f022f63d2f",
+   "after": "9f3f95f022f63d2f",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/consequenceModel.ts": {
+   "before": "6f227f3487123d89",
+   "after": "0d5afb35a440ab41",
+   "changed": true
+  },
+  "frontend/src/views/petal-graph/consequence/contextualReading.test.tsx": {
+   "before": "57638e7f63a50e19",
+   "after": "57638e7f63a50e19",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/drawerUi.ts": {
+   "before": "f62c62165ffaccc2",
+   "after": "f62c62165ffaccc2",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/flowModel.test.ts": {
+   "before": "92bd837cc28150b2",
+   "after": "92bd837cc28150b2",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/flowModel.ts": {
+   "before": "0711594af253fd72",
+   "after": "0711594af253fd72",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/reviewSuggestions.test.ts": {
+   "before": "51699576e365d805",
+   "after": "51699576e365d805",
+   "changed": false
+  },
+  "frontend/src/views/petal-graph/consequence/reviewSuggestions.ts": {
+   "before": "0f42e3bc531b51bd",
+   "after": "0f42e3bc531b51bd",
+   "changed": false
+  },
+  "frontend/src/types/referencePlan.ts": {
+   "before": "3a766474926435f2",
+   "after": "eb5f3a677c37d2ba",
+   "changed": true
+  },
+  "frontend/src/services/referencePlanApi.ts": {
+   "before": "ca7fcd0463179743",
+   "after": "634c33addfc68ee7",
+   "changed": true
+  },
+  "frontend/src/hooks/useSvgSize.ts": {
+   "before": "ff90dae0248abf23",
+   "after": "2c1438bca2d004c5",
+   "changed": true
+  }
+ },
+ "new_files": {
+  "backend/tests/test_final_corrections.py": "bbc539676f5e31f5",
+  "backend/tests/test_adjudication_scoring.py": "58a7c47431121070",
+  "frontend/src/views/petal-graph/consequence/layoutStability.test.tsx": "60c4956fca5449d6",
+  "frontend/eurovis-capture-final/layout.spec.ts": "802d18879de87edb",
+  "frontend/eurovis-capture-final/challenge.spec.ts": "89b29f2a9eddb096",
+  "frontend/playwright.eurovis-final.config.ts": "01f7203b6c633f28",
+  "backend/scripts/eurovis/final_corrections/build_adjudication_package.py": "2dc7fa2c9f6f8ed9",
+  "backend/scripts/eurovis/final_corrections/exclusion_check.py": "577fef7a540fafa8",
+  "backend/scripts/eurovis/final_corrections/score_adjudication.py": "38713f4e67384f4d",
+  "backend/scripts/eurovis/final_corrections/trace_corrections.py": "8233840c3aec831f"
+ },
+ "also_changed": {
+  "backend/tests/test_revision1_mechanisms.py": "ddea35dfd8e43855",
+  "backend/tests/test_refinement.py": "42f06710ee700f50",
+  "frontend/src/views/petal-graph/consequence/ConsequenceOverlay.test.tsx": "f5563051e74929f8",
+  "docs/decisions.md": "23bb253280cee3c3",
+  "VIEW_MAP.md": "91aed8f5bf0c2a17"
+ }
+}

@@ -1,0 +1,49 @@
+{
+ "_status": "FINAL: approved by the author 2026-11-29 (convention statements as written; decision points answered from the reference policy approved with clarifications 1-4).",
+ "_note": "The annotation sheets record what each occurrence denotes (category + Wikidata referent). The policy the author sets here maps each reading to the convention-relative expected annotation; changing the policy does not require relabelling.",
+ "mewsli9-en-governor-eval": {
+  "template": "noun (Mewsli-9 news), as extension E-1",
+  "inputs": {
+   "surface": "governor",
+   "concept_qid": "Q132050",
+   "concept_label": "governor"
+  },
+  "statement": "When an article mentions a “governor”, link it to whoever or whatever the writer actually means. If it is clearly about one particular governor or governorship, link to that. If it is about governors in general, link to the general idea of a governor. If you honestly can't tell from the article, leave it unlinked.",
+  "decision_points": {
+   "DP-G1": "ANSWER: the jurisdiction's office (OFFICE, J_IN_PHRASE).",
+   "DP-G2": "ANSWER: the office, never the person, when the jurisdiction is established. If only the holder is named, Wikidata may establish the office (OFFICE, J_VIA_HOLDER_KG) only when that office corresponds to the person and to the historical period the source describes; otherwise WITHHOLD.",
+   "DP-G3": "ANSWER: the office of the named jurisdiction (OFFICE).",
+   "DP-G4": "ANSWER: an office being sought counts as the office (OFFICE).",
+   "DP-G5": "ANSWER: a non-US political governorship is an OFFICE (e.g. Governor of New South Wales). Governor-general and lieutenant governor are outside the convention (NOT_APPLICABLE, NA_OTHER_TITLE), and so is a non-political governor (NOT_APPLICABLE, NA_NON_POLITICAL).",
+   "DP-G6": "ANSWER: OFFICE when the article establishes the jurisdiction (J_IN_ARTICLE); otherwise WITHHOLD (W_NO_JURISDICTION)."
+  },
+  "decision_point_questions": {
+   "DP-G1": "A title qualified by a jurisdiction (“Texas Governor Rick Perry”, “the governor of New York”): the jurisdiction's office, or the general concept?",
+   "DP-G2": "A title in apposition to a named holder (“Governor Rick Perry”): the office, or the person?",
+   "DP-G3": "A former holder (“former Arkansas Governor Mike Huckabee”): the office, the general concept, or the person?",
+   "DP-G4": "An office sought, not held (“campaigns for governor of New Mexico”): the office, or the general concept?",
+   "DP-G5": "A non-US governorship (New South Wales, Puerto Rico) or a governor-general: inside this convention, or outside its scope?",
+   "DP-G6": "The jurisdiction is implied by the article but not named in the sentence: the office, or unresolved?"
+  }
+ },
+ "mammotab-liberal-eval": {
+  "template": "table cell, as the final study",
+  "inputs": {
+   "surface": "Liberal"
+  },
+  "statement": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+  "decision_points": {
+   "DP-L1": "ANSWER: the state division's own item (PROVINCIAL_STATE).",
+   "DP-L2": "ANSWER: riding or place names alone are geography (WITHHOLD, W_GEOGRAPHY_ONLY). A uniquely identifiable electoral district (E_DISTRICT_UNIQUE) or established legislative membership (E_MEMBER_KG) counts as electoral evidence when it corresponds to the relevant election or historical period; so does a table naming the party's level (E_PARTY_FORM_IN_TABLE).",
+   "DP-L3": "ANSWER: yes, other cells naming the party's level establish it for a bare 'Liberal' in the same table (E_PARTY_FORM_IN_TABLE).",
+   "DP-L4": "ANSWER: a historical party of the same name is its own entity (OTHER_JURISDICTION)."
+  },
+  "decision_point_questions": {
+   "DP-L1": "A state division of a federal party (Liberal Party of Australia, Western Australian Division): the division, or the federal party?",
+   "DP-L2": "Canadian riding tables without a caption or a verified party header: is the federal party established by the riding names alone, or is the cell unresolved?",
+   "DP-L3": "A table that names the party differently in other rows (“WA Liberals”, “Liberal Party of Western Australia”): does that establish the jurisdiction for a bare “Liberal” in the same table?",
+   "DP-L4": "A historical party of the same name (e.g. a pre-1949 or provincial predecessor): a separate entity, or the modern party?"
+  }
+ },
+ "_style": "Statements are written as a reviewer would say them: plain words, no Wikidata ids; the system finds the entities."
+}

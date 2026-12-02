@@ -1,0 +1,23 @@
+{
+ "_note": "Fixed BEFORE the browser capture, by protocol.json case_studies_6_3 + amendment 2, from B2's replayed plans (candidates.json) and the source text only; no reference was read. Researcher: the authors' AI assistant, on the authors' behalf; the challenge reasons are flagged for author confirmation. Inspected occurrences: the first occurrence (id order) of each distinct (action, abstention source) in case A and of each distinct (action, current link) in case B.",
+ "selection": {
+  "A": "reddit-el-children: 3 distinct B2 actions (keep 8, withhold 8, set_entity 1); ties with government, gold, power, prison broken by more occurrences (17)",
+  "B": "mammotab-cycling: the most B2 proposed changes of any table convention (28 of 36 cells)"
+ },
+ "researcher_reading": {
+  "A": "The only proposed change (reddit:comment:dz6n92h:2, NIL -> child Q7569) reads as consistent with the convention: 'we need to stop interviewing [[children]] immediately after seeing/experiencing traumatic events' speaks of children in general. None contradicts, so by amendment 2 it is challenged with the expected outcome read from the text (set_entity Q7569, equal to the proposal).",
+  "B": "All 28 proposals move the cell 'Cycling' in a 'Sport' column of Olympic results from GRASP's links (cycling Q53121, and two other links) to cycle sport Q2215841. The row's Sport column establishes the sport, so none contradicts the convention by the researcher's reading; by amendment 2 the first is challenged with the expected outcome read from the row (set_entity Q2215841, equal to the proposal)."
+ },
+ "CS-A": {
+  "case": "reddit-el-children", "dataset": "reddit-el",
+  "inspect": ["reddit:comment:dt2tige:4", "reddit:comment:du8ekcb:11", "reddit:comment:ee7i54c:2", "reddit:post:9r2d2v:2"],
+  "challenge": {"occurrence_id": "reddit:comment:dz6n92h:2", "concern": "wrong_target", "expected_action": "set_entity", "expected_qid": "Q7569", "expected_search": "child",
+                "reason": "The comment speaks of children in general ('stop interviewing children after traumatic events'), so the convention's general concept child applies."}
+ },
+ "CS-B": {
+  "case": "mammotab-cycling", "dataset": "mammotab",
+  "inspect": ["mammotab:HTYJ3NEL:54:1", "mammotab:K7SWN3P5:18:0", "mammotab:K7SWN3P5:42:0"],
+  "challenge": {"occurrence_id": "mammotab:6TM94K4F:33:1", "concern": "wrong_target", "expected_action": "set_entity", "expected_qid": "Q2215841", "expected_search": "cycle sport",
+                "reason": "The cell is in the 'Sport' column of Olympic results (event: men's 100 km team time trial), so it denotes the sport, cycle sport."}
+ }
+}

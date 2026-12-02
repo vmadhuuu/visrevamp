@@ -1,0 +1,124 @@
+{
+ "checks": {},
+ "choices": {
+  "1866ed3bc5d0e0d31d48f72d": {
+   "decision": "select",
+   "entity_id": "Q179975",
+   "evidence": [
+    "Nanjing was the former capital used by the Nationalists before they lost the civil war with the Communists and evacuated to Taiwan in 1949."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-6884:10",
+   "reason": "The Nationalist–Communist conflict culminating in the Nationalists' 1949 evacuation to Taiwan is the Chinese Civil War."
+  },
+  "635773705fff3dfab4efc10d": {
+   "decision": "select",
+   "entity_id": "Q179975",
+   "evidence": [
+    "Taiwan and mainland China split in 1949 after a civil war divided the country.",
+    "While the People's Republic of China was established on the mainland, the Nationalists fled to Taiwan and continued to cling onto the Republic of China."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-1846:8",
+   "reason": "The 1949 division, establishment of the People's Republic of China, and Nationalist flight to Taiwan identify the Chinese Civil War."
+  },
+  "83227121c5359e115124029e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "They will monitor a peace plan that ended the country's 21 year long civil war.",
+    "The peacekeeping force will enforce a ceasefire agreement between Sudan's Khartoum government and the Sudan People's Liberation Army (SPLA)."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-6398:0",
+   "reason": "The mention refers specifically to the civil war in southern Sudan between the Khartoum government and the SPLA, but that conflict is absent from the candidate set."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "1f11353a7eb1b77dc73d4060": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the Chinese Civil War, the conflict after which mainland China and Taiwan split in 1949, the People's Republic of China was established on the mainland, and the Nationalists fled to Taiwan.",
+   "evidence": [
+    "Taiwan and mainland China split in 1949 after a civil war divided the country.",
+    "While the People's Republic of China was established on the mainland, the Nationalists fled to Taiwan and continued to cling onto the Republic of China."
+   ],
+   "intended_target_description": "The Chinese Civil War ending in the 1949 division between the Communist-controlled mainland and the Nationalists in Taiwan.",
+   "occurrence_id": "mewsli:en-1846:8",
+   "retrieval_hints": {
+    "attributes": [
+     "divided China",
+     "culminated in the 1949 split between mainland China and Taiwan"
+    ],
+    "names": [
+     "Chinese Civil War"
+    ],
+    "relationships": [
+     "fought between the Communists and the Nationalists",
+     "led to the Nationalists fleeing to Taiwan",
+     "preceded establishment of the People's Republic of China on the mainland"
+    ],
+    "types": [
+     "civil war",
+     "historical conflict"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "575b2e127dfcd7f2dc4258bf": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the Chinese Civil War, which the Nationalists lost to the Communists before evacuating to Taiwan in 1949.",
+   "evidence": [
+    "Nanjing was the former capital used by the Nationalists before they lost the civil war with the Communists and evacuated to Taiwan in 1949."
+   ],
+   "intended_target_description": "The Chinese Civil War between the Nationalists and Communists, resulting in the Nationalists' 1949 evacuation to Taiwan.",
+   "occurrence_id": "mewsli:en-6884:10",
+   "retrieval_hints": {
+    "attributes": [
+     "Nationalist defeat",
+     "associated with the 1949 evacuation to Taiwan"
+    ],
+    "names": [
+     "Chinese Civil War"
+    ],
+    "relationships": [
+     "fought between the Nationalists and the Communists",
+     "led to the Nationalists evacuating to Taiwan"
+    ],
+    "types": [
+     "civil war",
+     "historical conflict"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9fb242b3907ba3cd5e1fc857": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the 21-year civil war in southern Sudan ended by a peace plan and ceasefire between Sudan's Khartoum government and the Sudan People's Liberation Army.",
+   "evidence": [
+    "They will monitor a peace plan that ended the country's 21 year long civil war.",
+    "The peacekeeping force will enforce a ceasefire agreement between Sudan's Khartoum government and the Sudan People's Liberation Army (SPLA)."
+   ],
+   "intended_target_description": "The civil war in southern Sudan between the Khartoum government and the Sudan People's Liberation Army that was ended by the peace agreement monitored in 2005.",
+   "occurrence_id": "mewsli:en-6398:0",
+   "retrieval_hints": {
+    "attributes": [
+     "lasted 21 years",
+     "ended by a peace plan monitored by United Nations peacekeepers"
+    ],
+    "names": [
+     "southern Sudan civil war"
+    ],
+    "relationships": [
+     "fought between Sudan's Khartoum government and the Sudan People's Liberation Army (SPLA)",
+     "occurred in southern Sudan"
+    ],
+    "types": [
+     "civil war",
+     "armed conflict"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

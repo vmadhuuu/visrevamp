@@ -1,0 +1,51 @@
+{
+ "id": "reddit-el",
+ "name": "Reddit Entity Linking",
+ "modality": "text",
+ "task": "entity linking in social media text",
+ "split": "all",
+ "status": "prototype",
+ "status_note": "619 posts and their comments; AI links on the union of the annotators' spans. Three anonymous annotators per text: counts per label, not who chose what.",
+ "annotation_versions": [
+  {
+   "source": "refined",
+   "kind": "prediction",
+   "label": "ReFinED",
+   "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
+  }
+ ],
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "Annotator majority (2 of 3)",
+  "annotator panel"
+ ],
+ "document_source": "Reddit post or comment; one row per mention",
+ "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0.",
+ "cases": [
+  "reddit-el-country",
+  "reddit-el-day",
+  "reddit-el-evidence",
+  "reddit-el-game",
+  "reddit-el-he",
+  "reddit-el-him",
+  "reddit-el-his",
+  "reddit-el-history",
+  "reddit-el-it",
+  "reddit-el-kids",
+  "reddit-el-life",
+  "reddit-el-love",
+  "reddit-el-man",
+  "reddit-el-money",
+  "reddit-el-movie",
+  "reddit-el-people",
+  "reddit-el-president",
+  "reddit-el-they",
+  "reddit-el-video",
+  "reddit-el-women",
+  "reddit-el-years"
+ ],
+ "provider_inference": {
+  "allowed": true,
+  "reason": "CC BY 4.0 (Zenodo 3970806): comments may be sent to the configured provider for contextual inference."
+ }
+}

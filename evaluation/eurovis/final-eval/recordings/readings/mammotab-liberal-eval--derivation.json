@@ -1,0 +1,233 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-liberal-eval--derivation",
+ "convention": {
+  "statement": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+  "applies_when": "cells whose value is Liberal",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose exact value is “Liberal,” identify from the row, column, and surrounding table the specific political party meant. If the table context is insufficient, abstain and preserve the cell unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Liberal"
+    ],
+    "clause": "cells whose value is Liberal",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific political party that the table means by the “Liberal” cell, determined from the rest of the row, the column, and the surrounding table.",
+   "entity": null,
+   "instance_of": [
+    {
+     "id": "Q7278",
+     "label": "political party"
+    }
+   ],
+   "constraints": [],
+   "contextual": true,
+   "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one."
+  },
+  "abstain_when": "When the table does not make clear which specific Liberal Party the cell means, leave the cell unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one.",
+    "kind": "target",
+    "clause": "Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table doesn't make it clear, leave the cell as it is.",
+    "kind": "abstention",
+    "clause": "If the table doesn't make it clear, leave the cell as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Liberal” affiliation to the specific political party established by its table context, and leave it unlinked when the party is unclear.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Liberal” beside a representative or candidate (The cell gives the political affiliation of a named candidate or elected representative in an electoral table): Use the associated person, election, jurisdiction, column, and nearby party names to identify the specific party; leave unlinked if unresolved. Example: “Electoral district: Saint-Maurice—Laflèche; Name: Jean Chrétien Liberal”.",
+    "kind": "target",
+    "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Liberal” beside a minister (The cell gives the political affiliation of a named minister in an office-tenure table): Use the minister, government, office dates, column, and surrounding table to identify the specific party; leave unlinked if unresolved. Example: “Order: 2; Amanda Eloise Vanstone; Howard; Title: Minister Assisting the Prime Minister for Reconciliation; Term start: 7 October 2003; Term end: 22 October 200…”.",
+    "kind": "target",
+    "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Liberal” affiliation to the specific political party established by its table context, and leave it unlinked when the party is unclear.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Liberal” beside a representative or candidate",
+    "description": "The cell gives the political affiliation of a named candidate or elected representative in an electoral table.",
+    "occurrence_ids": [
+     "mammotab:1IHDFC2Y:0:6",
+     "mammotab:1IHDFC2Y:2:6",
+     "mammotab:1IHDFC2Y:3:6",
+     "mammotab:1IHDFC2Y:7:6",
+     "mammotab:1IHDFC2Y:8:6",
+     "mammotab:1IHDFC2Y:9:6",
+     "mammotab:1IHDFC2Y:11:6",
+     "mammotab:OSPHQ8PC:4:2",
+     "mammotab:OSPHQ8PC:8:2",
+     "mammotab:OSPHQ8PC:9:2",
+     "mammotab:OSPHQ8PC:12:2",
+     "mammotab:OSPHQ8PC:13:2",
+     "mammotab:OSPHQ8PC:15:2",
+     "mammotab:OSPHQ8PC:16:2",
+     "mammotab:OSPHQ8PC:17:2",
+     "mammotab:OSPHQ8PC:19:2",
+     "mammotab:OSPHQ8PC:20:2",
+     "mammotab:OSPHQ8PC:21:2",
+     "mammotab:OSPHQ8PC:22:2",
+     "mammotab:OSPHQ8PC:23:2",
+     "mammotab:OSPHQ8PC:27:2",
+     "mammotab:OSPHQ8PC:29:2",
+     "mammotab:OSPHQ8PC:33:2",
+     "mammotab:OSPHQ8PC:34:2",
+     "mammotab:OSPHQ8PC:36:2",
+     "mammotab:OSPHQ8PC:37:2",
+     "mammotab:OSPHQ8PC:38:2",
+     "mammotab:OSPHQ8PC:40:2",
+     "mammotab:OSPHQ8PC:44:2",
+     "mammotab:OSPHQ8PC:48:2",
+     "mammotab:OSPHQ8PC:49:2",
+     "mammotab:OSPHQ8PC:52:2",
+     "mammotab:OSPHQ8PC:58:2",
+     "mammotab:OSPHQ8PC:59:2",
+     "mammotab:OSPHQ8PC:60:2",
+     "mammotab:OSPHQ8PC:63:2",
+     "mammotab:OSPHQ8PC:64:2",
+     "mammotab:OSPHQ8PC:65:2",
+     "mammotab:OSPHQ8PC:68:2",
+     "mammotab:OSPHQ8PC:72:2",
+     "mammotab:YDZQNW3U:0:10",
+     "mammotab:YDZQNW3U:1:8",
+     "mammotab:YDZQNW3U:2:8",
+     "mammotab:YDZQNW3U:4:8",
+     "mammotab:YDZQNW3U:4:10",
+     "mammotab:YDZQNW3U:6:10",
+     "mammotab:YDZQNW3U:7:8",
+     "mammotab:YDZQNW3U:7:10",
+     "mammotab:YDZQNW3U:8:10",
+     "mammotab:YDZQNW3U:9:8",
+     "mammotab:YDZQNW3U:9:10",
+     "mammotab:YDZQNW3U:10:8",
+     "mammotab:YDZQNW3U:11:8",
+     "mammotab:YDZQNW3U:11:10",
+     "mammotab:YDZQNW3U:12:6"
+    ],
+    "treatment": "Use the associated person, election, jurisdiction, column, and nearby party names to identify the specific party; leave unlinked if unresolved.",
+    "basis": "stated",
+    "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+    "literal_treatment": "",
+    "quote": "Electoral district: Saint-Maurice—Laflèche; Name: Jean Chrétien Liberal",
+    "quote_occurrence_id": "mammotab:OSPHQ8PC:72:2",
+    "requirement": {
+     "text": "Usage “Liberal” beside a representative or candidate (The cell gives the political affiliation of a named candidate or elected representative in an electoral table): Use the associated person, election, jurisdiction, column, and nearby party names to identify the specific party; leave unlinked if unresolved. Example: “Electoral district: Saint-Maurice—Laflèche; Name: Jean Chrétien Liberal”.",
+     "kind": "target",
+     "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the table-context rule to representatives or candidates without changing the target or the unresolved-case treatment."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Liberal” beside a minister",
+    "description": "The cell gives the political affiliation of a named minister in an office-tenure table.",
+    "occurrence_ids": [
+     "mammotab:BCDCA1RO:1:2",
+     "mammotab:BCDCA1RO:2:2",
+     "mammotab:BCDCA1RO:3:2"
+    ],
+    "treatment": "Use the minister, government, office dates, column, and surrounding table to identify the specific party; leave unlinked if unresolved.",
+    "basis": "stated",
+    "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+    "literal_treatment": "",
+    "quote": "Order: 2; Amanda Eloise Vanstone; Howard; Title: Minister Assisting the Prime Minister for Reconciliation; Term start: 7 October 2003; Term end: 22 October 200…",
+    "quote_occurrence_id": "mammotab:BCDCA1RO:3:2",
+    "requirement": {
+     "text": "Usage “Liberal” beside a minister (The cell gives the political affiliation of a named minister in an office-tenure table): Use the minister, government, office dates, column, and surrounding table to identify the specific party; leave unlinked if unresolved. Example: “Order: 2; Amanda Eloise Vanstone; Howard; Title: Minister Assisting the Prime Minister for Reconciliation; Term start: 7 October 2003; Term end: 22 October 200…”.",
+     "kind": "target",
+     "clause": "Each “Liberal” cell names a political party. Use the rest of the row, the column and the table around it to work out which Liberal Party the table actually means, and link to that one. If the table doesn't make it clear, leave the cell as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the table-context rule to ministers without changing the target or the unresolved-case treatment."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Liberal” affiliation to the specific political party established by its table context, and leave it unlinked when the party is unclear.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This preserves both the specific-party target and the instruction to leave unclear cells unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 58,
+  "total": 58,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 12.759,
+  "P1": 7.646,
+  "fidelity": 3.521
+ },
+ "recorded_at": "2026-11-29T16:43:46+00:00"
+}

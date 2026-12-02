@@ -1,0 +1,12 @@
+
+`reviewer_intent` is the reviewer's intent recovered from their words and this population: the principle behind the
+convention and how it applies to each usage found (its treatment, and whether the words state it or it was inferred).
+Read the convention through it. The scope (applies_when / outside_scope) must cover every usage listed: they are all
+occurrences the reviewer means to govern, including the inferred ones. When the usages need different targets (for
+example the general concept for one usage, the entity the context identifies for another), the target is CONTEXTUAL.
+Do not restate the usages under semantic_requirements: they are added from the intent automatically. Clauses still
+quote the convention verbatim; what the intent adds beyond the words is an inference, never a clause.
+reviewer_intent is an AI's reading of the words, not the reviewer's own requirement: it may tell you which usages exist,
+but it never changes WHICH entity counts as the target. The target description and every requirement follow the
+convention's words; where reviewer_intent describes a different target (the object, possessor or topic of the mention
+instead of what the mention itself refers to), follow the words and say so under assumptions.

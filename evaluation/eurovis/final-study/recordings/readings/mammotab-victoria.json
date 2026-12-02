@@ -1,0 +1,211 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-victoria",
+ "convention": {
+  "statement": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Victoria",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Victoria,” use the column header, caption, and remaining row context to identify the specific same-named entity denoted. If the table does not establish a unique entity, preserve the cell’s existing state by abstaining.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Victoria"
+    ],
+    "clause": "cells whose value is Victoria",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Victoria” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the column header, caption, and rest of the row do not establish which specific entity “Victoria” denotes, leave the decision unresolved and keep the cell’s current state.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine the specific entity that the cell denotes from its table’s column header, caption, and rest of the row, choosing among same-named entities according to that context.",
+    "kind": "target",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity the cell denotes, abstain and preserve the cell’s existing state.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Victoria” table cell to the specific entity identified by its column, caption, and row context, leaving it unlinked when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Victoria” in an electorate field (The cell is used as the name of an electorate represented by the row): Use the electorate entity established by the column header, caption, and candidate details; leave unlinked if they do not identify it. Example: “Electorate Liberal; Labor candidate: Bill Hender; Liberal candidate: Dale Baker; Democrats candidate: Roy Milne Victoria”.",
+    "kind": "target",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Victoria” in a state field (The cell is used as the state associated with a politician’s term and career notes): Use the state entity established by the State column and the row’s political context; leave unlinked if the table remains inconclusive. Example: “State Protectionist; Term expiry: 31 December 1906; 29 March 1901; Term end: 30 June 1913; Notes: Previously a member of the Victorian Legislative Council. Re-…”.",
+    "kind": "target",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Victoria” in a character field (The cell is used as the name of a film character portrayed by the listed actress): Use the character entity established by the Character column together with the film and actress; leave unlinked if no specific entity is established. Example: “Character Year: 2019 (40th); Actress: Francesca Hayward; Film: Cats Victoria”.",
+    "kind": "target",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Victoria” table cell to the specific entity identified by its column, caption, and row context, leaving it unlinked when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Victoria” in an electorate field",
+    "description": "The cell is used as the name of an electorate represented by the row.",
+    "occurrence_ids": [
+     "mammotab:MEWIXVZA:44:0"
+    ],
+    "treatment": "Use the electorate entity established by the column header, caption, and candidate details; leave unlinked if they do not identify it.",
+    "basis": "stated",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Electorate Liberal; Labor candidate: Bill Hender; Liberal candidate: Dale Baker; Democrats candidate: Roy Milne Victoria",
+    "quote_occurrence_id": "mammotab:MEWIXVZA:44:0",
+    "requirement": {
+     "text": "Usage “Victoria” in an electorate field (The cell is used as the name of an electorate represented by the row): Use the electorate entity established by the column header, caption, and candidate details; leave unlinked if they do not identify it. Example: “Electorate Liberal; Labor candidate: Bill Hender; Liberal candidate: Dale Baker; Democrats candidate: Roy Milne Victoria”.",
+     "kind": "target",
+     "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Victoria” in a state field",
+    "description": "The cell is used as the state associated with a politician’s term and career notes.",
+    "occurrence_ids": [
+     "mammotab:SNWUBHJF:1:1",
+     "mammotab:SNWUBHJF:14:1",
+     "mammotab:SNWUBHJF:32:1",
+     "mammotab:SNWUBHJF:33:1",
+     "mammotab:SNWUBHJF:40:1"
+    ],
+    "treatment": "Use the state entity established by the State column and the row’s political context; leave unlinked if the table remains inconclusive.",
+    "basis": "stated",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "State Protectionist; Term expiry: 31 December 1906; 29 March 1901; Term end: 30 June 1913; Notes: Previously a member of the Victorian Legislative Council. Re-…",
+    "quote_occurrence_id": "mammotab:SNWUBHJF:14:1",
+    "requirement": {
+     "text": "Usage “Victoria” in a state field (The cell is used as the state associated with a politician’s term and career notes): Use the state entity established by the State column and the row’s political context; leave unlinked if the table remains inconclusive. Example: “State Protectionist; Term expiry: 31 December 1906; 29 March 1901; Term end: 30 June 1913; Notes: Previously a member of the Victorian Legislative Council. Re-…”.",
+     "kind": "target",
+     "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Victoria” in a character field",
+    "description": "The cell is used as the name of a film character portrayed by the listed actress.",
+    "occurrence_ids": [
+     "mammotab:VW75LLY7:57:3"
+    ],
+    "treatment": "Use the character entity established by the Character column together with the film and actress; leave unlinked if no specific entity is established.",
+    "basis": "stated",
+    "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Character Year: 2019 (40th); Actress: Francesca Hayward; Film: Cats Victoria",
+    "quote_occurrence_id": "mammotab:VW75LLY7:57:3",
+    "requirement": {
+     "text": "Usage “Victoria” in a character field (The cell is used as the name of a film character portrayed by the listed actress): Use the character entity established by the Character column together with the film and actress; leave unlinked if no specific entity is established. Example: “Character Year: 2019 (40th); Actress: Francesca Hayward; Film: Cats Victoria”.",
+     "kind": "target",
+     "clause": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Victoria” table cell to the specific entity identified by its column, caption, and row context, leaving it unlinked when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.126,
+  "P1": 7.117,
+  "fidelity": 2.902
+ },
+ "recorded_at": "2026-11-21T07:58:22+00:00"
+}

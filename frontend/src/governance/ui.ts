@@ -8,7 +8,7 @@ export const ui = {
   /** Each view's title strip: a neutral cool grey band. Deliberately not blue: every selection and
    *  highlight inside the views is a blue tint, and a title strip must never read as one. */
   viewStrip: "border-b border-[#cdd3dc] bg-[#e8ebf0]",
-  /** The VisRevamp wordmark's face (AppBar), for view titles. */
+  /** The ConVera wordmark's face (AppBar), for view titles. */
   viewFont: "font-['Space_Grotesk','Avenir_Next',system-ui,sans-serif] tracking-[-0.01em]",
   viewHeader: "flex items-center justify-between gap-2 border-b border-[#cdd3dc] bg-[#e8ebf0] px-4 py-2",
   viewTitle: "m-0 flex items-center font-['Space_Grotesk','Avenir_Next',system-ui,sans-serif] text-[14.5px] font-semibold tracking-[-0.01em] text-slate-900",

@@ -1,0 +1,2006 @@
+{
+ "checks": {},
+ "choices": {
+  "00fad65f402d12ae6c8533e6": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Venue: Ziggo Dome",
+    "Date: 13 December 2012"
+   ],
+   "occurrence_id": "mammotab:DID22HKQ:15:2",
+   "reason": "The Country column and the Amsterdam venue identify the modern country Netherlands."
+  },
+  "08c66c7c0fd66b76c7e48e13": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "UN member state: Netherlands"
+   ],
+   "occurrence_id": "mammotab:SNOGJT7X:124:0",
+   "reason": "The field explicitly denotes the present-day country listed as a UN member state, matching Q55."
+  },
+  "0a558a5ef507864c70d56267": {
+   "decision": "select",
+   "entity_id": "Q4310949",
+   "evidence": [
+    "Government: Netherlands",
+    "Website: https://data.overheid.nl/"
+   ],
+   "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+   "reason": "The Government column and Dutch government-data website identify the executive administration body, matching Government of the Netherlands."
+  },
+  "0f81eb9bb0dbe11233d59b65": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Culemborg",
+    "Name: Gandhi"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:37:0",
+   "reason": "The Country column and the Dutch city Culemborg establish that the cell denotes the country Netherlands."
+  },
+  "0f97f46c92ea1e6f99b49acf": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Article: Coat of arms of the Netherlands",
+    "Blazon: Azure, billetty or, a lion with a coronet or armed and langued Gules holding in his dexter paw a sword Argent hilted or and in the sinister paw seven arrows Argent pointed and bound together or."
+   ],
+   "occurrence_id": "mammotab:C6WY8NSK:33:0",
+   "reason": "The Country field and explicitly named coat-of-arms article identify the present-day Netherlands, matching Q55."
+  },
+  "13475d63b4b2a3f8a156082a": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "State: Netherlands",
+    "Member: Thijs Reuten",
+    "Group (Party): S&D (PvdA)"
+   ],
+   "occurrence_id": "mammotab:O0KKTMVT:58:2",
+   "reason": "The State column identifies the present-day Netherlands associated with the European Parliament member, matching Q55 rather than the European Parliament constituency or a historical state."
+  },
+  "139d29ed4131f290ac4f2262": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "English Wikipedia entry name: Biografisch Portaal",
+    "Location: The Hague",
+    "Identifier: BPN"
+   ],
+   "occurrence_id": "mammotab:LBQEXJWH:9:3",
+   "reason": "The Country column and The Hague location identify the present-day country Netherlands."
+  },
+  "21323b689ac17ec2b6184e30": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "caption: List of concerts, showing date, city, country and venue",
+    "North America: Amsterdam",
+    "North America: AFAS Live"
+   ],
+   "occurrence_id": "mammotab:OHWD9IRM:45:2",
+   "reason": "Although the headers are corrupted, the caption establishes a country field, and Amsterdam with AFAS Live corroborates the present-day country Netherlands, Q55."
+  },
+  "2365b57e111c0b4f4f1748f2": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "occurrence_id": "mammotab:QURX3O9B:42:0",
+   "reason": "The Country field, Amsterdam, and Schiphol uniquely support the present-day Netherlands, Q55."
+  },
+  "2c5a41098ca20c9697bd6991": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Article: Coat of arms of the Netherlands"
+   ],
+   "occurrence_id": "mammotab:C6WY8NSK:33:1",
+   "reason": "The Country field and national coat-of-arms context identify the present-day Netherlands, matching Q55."
+  },
+  "3366a9da9de1759b110eb4a9": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "English Wikipedia entry name: National Library of the Netherlands",
+    "Location: The Hague",
+    "Identifier: NTA"
+   ],
+   "occurrence_id": "mammotab:LBQEXJWH:37:3",
+   "reason": "The Country column, institution name, and The Hague location identify the present-day country Netherlands."
+  },
+  "370d1b8170a13cb947892e3f": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Zaandam",
+    "Name: Gandhihof"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:38:0",
+   "reason": "The Country column and the Dutch city Zaandam establish that the cell denotes the country Netherlands."
+  },
+  "41a1718dea076f48bf109698": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Rotterdam",
+    "Name: Mahatma Gandhistraat"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:36:0",
+   "reason": "The Country column and the Dutch city Rotterdam establish that the cell denotes the country Netherlands."
+  },
+  "4af72996a2225f0dea799a98": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Town/City: Amsterdam",
+    "Name: Cacaomuseum"
+   ],
+   "occurrence_id": "mammotab:BP34NCMO:43:2",
+   "reason": "The Country header and Amsterdam row context identify the present-day constituent country Netherlands, matching Q55."
+  },
+  "4cc0a8967246089ebed3afe1": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Leg 1 - United Kingdom & Ireland: Utrecht",
+    "Leg 1 - United Kingdom & Ireland: TivoliVredenburg  (Ronda)",
+    "Leg 1 - United Kingdom & Ireland: 21 February 2023"
+   ],
+   "occurrence_id": "mammotab:FXEKOESJ:41:2",
+   "reason": "The Utrecht tour stop at TivoliVredenburg establishes that Netherlands denotes the present-day country."
+  },
+  "51bc2322c850a626ea9a18d3": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Half Marathon Rotterdam",
+    "Venue: Rotterdam",
+    "Distance: Half marathon"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:30:4",
+   "reason": "The Country column and Rotterdam competition venue identify the present-day country Netherlands."
+  },
+  "51e1004261e8df28a3b95d8e": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Artist: Marlene Dumas"
+   ],
+   "occurrence_id": "mammotab:DRKN0KQ7:34:1",
+   "reason": "The Country column identifies the country associated with the artist, matching the modern Netherlands."
+  },
+  "54c9193dab2dc03e411960d1": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Tilburg Ladies Run",
+    "Venue: Tilburg"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:28:4",
+   "reason": "The Country column and Tilburg venue identify the present-day country Netherlands."
+  },
+  "54d26f0f147b83a52ce3b0e6": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "caption: List of concerts, showing date, city, country, venue, tickets sold, number of available tickets and amount of gross revenue",
+    "North America North America box score:\n* \n* \n* \n*: Amsterdam",
+    "North America North America box score:\n* \n* \n* \n*: Heineken Music Hall"
+   ],
+   "occurrence_id": "mammotab:FNJRQ9DB:35:2",
+   "reason": "Despite corrupted headers, the caption establishes a country field and the row's Amsterdam and Heineken Music Hall values identify the modern country Netherlands."
+  },
+  "5e08a2ae8e7c7983036bb2e3": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Delft",
+    "Name: Gandhilaan"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:33:0",
+   "reason": "The Country column and the Dutch city Delft establish that the cell denotes the country Netherlands."
+  },
+  "5e67cb2f588f1bc2ec70065d": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Leiden",
+    "Name: Gandhistraat"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:34:0",
+   "reason": "The Country column and the Dutch city Leiden establish that the cell denotes the country Netherlands."
+  },
+  "5f9712afd9402634504cbe7f": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Eindhoven",
+    "Airport: Eindhoven Airport"
+   ],
+   "occurrence_id": "mammotab:YK6SQVDZ:31:0",
+   "reason": "The Country header and Eindhoven location establish the present-day country Netherlands."
+  },
+  "632b684d6388c88dc39fc25b": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Tilburg Ten Miles",
+    "Venue: Tilburg"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:29:4",
+   "reason": "The Country column and Tilburg venue identify the present-day country Netherlands."
+  },
+  "67437dc0d1cd87f5282e4fa2": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "NNA: Euroclear Netherlands NIEC"
+   ],
+   "occurrence_id": "mammotab:CEQS3AIL:65:0",
+   "reason": "The Country header identifies the country associated with the Netherlands national numbering agency, matching Q55."
+  },
+  "6f822e81d46cb957ce94757e": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Satellite: NSS-9",
+    "Operator: SES World Skies",
+    "Type: Communications"
+   ],
+   "occurrence_id": "mammotab:MYUVPJUX:20:1",
+   "reason": "The explicit Country column identifies Netherlands as the country associated with the NSS-9 satellite entry."
+  },
+  "85504471abfccd750a7571fd": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Rotterdam Marathon",
+    "Venue: Rotterdam"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:17:4",
+   "reason": "The Country column and Rotterdam venue identify the present-day country Netherlands."
+  },
+  "8975cc41d973257f15de3d3e": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Zevenheuvelenloop",
+    "Venue: Nijmegen",
+    "Distance: 15K run"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:47:4",
+   "reason": "The Country column and Nijmegen venue establish that the cell denotes the present-day country of the Netherlands, matching Q55."
+  },
+  "8ab8db25404b2fd1123ddc58": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "occurrence_id": "mammotab:VAYOZWQ6:46:0",
+   "reason": "The Country field, Amsterdam, and Schiphol establish the present-day Netherlands, matching Q55."
+  },
+  "991ef0701719b5b69787143c": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Purmerend",
+    "Name: Mahatma Gandhistraat"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:35:0",
+   "reason": "The Country column and the Dutch city Purmerend establish that the cell denotes the country Netherlands."
+  },
+  "a2323ede2bb9fa9d5afe7799": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Division: North Holland",
+    "City: Amsterdam",
+    "Website: https://data.amsterdam.nl/"
+   ],
+   "occurrence_id": "mammotab:IBAJX44L:19:0",
+   "reason": "The Country header and the corroborating North Holland and Amsterdam fields identify the present-day country Netherlands."
+  },
+  "a73795ebc9a48ca8b7f50fe5": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis City-Pier-City Run",
+    "Venue: The Hague"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:9:4",
+   "reason": "The Country column and venue in The Hague identify the present-day country Netherlands."
+  },
+  "a88258437d4062563589f4b7": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Utrecht",
+    "Name: Gandhidreef"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:32:0",
+   "reason": "The Country column and the Dutch city Utrecht establish that the cell denotes the country Netherlands."
+  },
+  "a96a5bab1fe022f9ce865313": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Rotterdam",
+    "Airport: Rotterdam The Hague Airport"
+   ],
+   "occurrence_id": "mammotab:FH0YN7Q4:35:0",
+   "reason": "The Country column, Rotterdam, and its airport uniquely support the modern country Netherlands."
+  },
+  "ae153be32ec4285a68970e1c": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "occurrence_id": "mammotab:CUHNYSVE:58:0",
+   "reason": "The Country header, Amsterdam, and Schiphol establish the present-day constituent country Netherlands, matching Q55."
+  },
+  "b1496948ad9691973536165b": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Town/City: Weesp",
+    "Name: Gemeentemuseum Weesp"
+   ],
+   "occurrence_id": "mammotab:BP34NCMO:44:2",
+   "reason": "The Country header and Weesp location establish the present-day constituent country Netherlands, matching Q55."
+  },
+  "b4679ad2605bf5b3b06954b1": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "caption: List of concerts, showing date, city, country, venue, tickets sold, number of available tickets and amount of gross revenue",
+    "North America North America box score:\n* \n* \n* \n*: Amsterdam",
+    "North America North America box score:\n* \n* \n* \n*: Heineken Music Hall"
+   ],
+   "occurrence_id": "mammotab:FNJRQ9DB:36:2",
+   "reason": "The concert-table caption includes a country field, while Amsterdam and Heineken Music Hall establish that the value denotes the present-day country Netherlands."
+  },
+  "b954b09d21c26af74f046464": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Amsterdam Marathon",
+    "Venue: Amsterdam"
+   ],
+   "occurrence_id": "mammotab:PI2SZQZ1:35:4",
+   "reason": "The Country header and Amsterdam venue establish the present-day country Netherlands, matching Q55."
+  },
+  "bb8ee8f05ad73744d6436b88": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Town/City: Amsterdam",
+    "Name: De Chocoladefabriek"
+   ],
+   "occurrence_id": "mammotab:BP34NCMO:42:2",
+   "reason": "The Country header and Amsterdam row context identify the present-day constituent country Netherlands, matching Q55."
+  },
+  "bfa016bdbc10ad616e6027a2": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Artist: Aernout Gerrit Mik"
+   ],
+   "occurrence_id": "mammotab:DRKN0KQ7:0:1",
+   "reason": "The Country column identifies the country associated with the artist, matching the modern Netherlands."
+  },
+  "c0322aa21b1f835076713514": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Leg 1 - North America: Amsterdam",
+    "Leg 1 - North America: AFAS Live",
+    "Leg 1 - North America: October 3, 2023"
+   ],
+   "occurrence_id": "mammotab:MFTOJ0HX:45:2",
+   "reason": "The Amsterdam concert stop at AFAS Live establishes that Netherlands denotes the present-day country."
+  },
+  "d69e5a3d441650eeb444185c": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Venue: Ziggo Dome",
+    "Date: 7 December 2012"
+   ],
+   "occurrence_id": "mammotab:DID22HKQ:12:2",
+   "reason": "The Country column and the Amsterdam venue identify the modern country Netherlands."
+  },
+  "dedcdabc77429752c16bee8e": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Venue: Ziggo Dome",
+    "Date: 12 December 2012"
+   ],
+   "occurrence_id": "mammotab:DID22HKQ:14:2",
+   "reason": "The Country column and the Amsterdam venue identify the modern country Netherlands."
+  },
+  "e0ec33cbb4f6a97bc7155248": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: ING Amsterdam Marathon",
+    "Venue: Amsterdam",
+    "Distance: Marathon"
+   ],
+   "occurrence_id": "mammotab:YQYY6QQZ:38:4",
+   "reason": "The Country column and Amsterdam competition venue identify the present-day country Netherlands."
+  },
+  "e29794bf5ddb6834bc5ad7bc": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "occurrence_id": "mammotab:FH0YN7Q4:34:0",
+   "reason": "The Country column, Amsterdam, and Schiphol Airport uniquely support the modern country Netherlands."
+  },
+  "e33e86ac65f306a5a8820ce3": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Town/City: Hattem",
+    "Name: Nederlands Bakkerij Museum"
+   ],
+   "occurrence_id": "mammotab:BP34NCMO:45:2",
+   "reason": "The Country header and Hattem location establish the present-day constituent country Netherlands, matching Q55."
+  },
+  "e4155c635776daca7d972b42": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country or territory: Netherlands",
+    "President and year of visit: 1989 George H. W. Bush 1989, 1991 Bill Clinton 1997 George W. Bush 2005 Barack Obama 2014"
+   ],
+   "occurrence_id": "mammotab:NGTYR7JR:119:0",
+   "reason": "The Country or territory header and the modern presidential-visit dates identify the present-day country Netherlands."
+  },
+  "eb9129240a1ddd284420e983": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "State: Netherlands",
+    "Member: Tineke Strik",
+    "Group (Party): G/EFA (GL)"
+   ],
+   "occurrence_id": "mammotab:O0KKTMVT:66:2",
+   "reason": "The State column identifies the present-day Netherlands associated with the European Parliament member, matching Q55."
+  },
+  "f081fdb26af8de5c92e82a2a": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Rotterdam Marathon",
+    "Venue: Rotterdam"
+   ],
+   "occurrence_id": "mammotab:PI2SZQZ1:13:4",
+   "reason": "The Country header and Rotterdam venue establish the present-day country Netherlands, matching Q55."
+  },
+  "f76b7435ef9ec90117c49426": {
+   "decision": "select",
+   "entity_id": "Q55",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Leiden",
+    "Name: Gandhiburg"
+   ],
+   "occurrence_id": "mammotab:6X97D7BA:31:0",
+   "reason": "The Country column and the Dutch city Leiden establish that the cell denotes the country Netherlands."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "047d7a5dafc624a246024d34": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the Rotterdam half-marathon competition took place.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Half Marathon Rotterdam",
+    "Venue: Rotterdam",
+    "Distance: Half marathon"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:YQYY6QQZ:30:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Rotterdam",
+     "country hosting the Fortis Half Marathon Rotterdam"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0642787a587f552e8de602f8": {
+   "applicability": "applies",
+   "contextual_meaning": "Despite the corrupted repeated header, the caption identifies this position as a country field in a concert row; it denotes the country Netherlands.",
+   "evidence": [
+    "List of concerts, showing date, city, country and venue",
+    "North America: April 15, 2018",
+    "North America: Amsterdam",
+    "North America: AFAS Live"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country containing Amsterdam and the concert venue AFAS Live.",
+   "occurrence_id": "mammotab:OHWD9IRM:45:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of the concert at AFAS Live"
+    ],
+    "types": [
+     "sovereign country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "06dfb06f070e69b394ae7dc8": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Zaandam",
+    "Name: Gandhihof"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:38:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Zaandam"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "07f144bf0a866c2b9aa4d93f": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "In the IATA field, “Netherlands” is a corrupted or placeholder-like value rather than an established entity reference.",
+   "evidence": [
+    "IATA: Netherlands",
+    "Country-city: Netherlands; ICAO: Netherlands; Airport name: Netherlands; Notes: Netherlands"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:MPMW39DL:25:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The repeated values across incompatible fields provide no basis for identifying a specific entity."
+  },
+  "09d29be0a02410fe3735a694": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Netherlands” appears to be geographic information for a row involving Rotterdam and Rotterdam Ahoy, but its precise field is obscured by repeated generic headers.",
+   "evidence": [
+    "Europe · Europe · Europe",
+    "header: Europe",
+    "row: Europe: Rotterdam; Europe: Rotterdam Ahoy"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:BXRZ0UVX:35:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "Rotterdam and Rotterdam Ahoy are consistent with the country Netherlands, but the table supplies only repeated “Europe” headers and no caption or explicit country field, so it does not uniquely establish the intended entity type."
+  },
+  "0fd1b4650c2f6f0eba78c61f": {
+   "applicability": "applies",
+   "contextual_meaning": "In the Artist–Country table, the cell denotes the country associated with artist Marlene Dumas.",
+   "evidence": [
+    "Artist: Marlene Dumas",
+    "Country: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the country associated with artist Marlene Dumas in this row.",
+   "occurrence_id": "mammotab:DRKN0KQ7:34:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "associated with artist Marlene Dumas"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "123271e87ce518d63774df51": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the Nijmegen 15K competition took place.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Zevenheuvelenloop",
+    "Venue: Nijmegen",
+    "Distance: 15K run"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:YQYY6QQZ:47:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Nijmegen",
+     "country hosting the Fortis Zevenheuvelenloop"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "16c6e6e9c398c5bc2adbea74": {
+   "applicability": "applies",
+   "contextual_meaning": "The country containing the Amsterdam entity named Cacaomuseum.",
+   "evidence": [
+    "header: Country",
+    "Name: Cacaomuseum",
+    "Town/City: Amsterdam",
+    "Country: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country in Europe.",
+   "occurrence_id": "mammotab:BP34NCMO:43:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Cacaomuseum"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1f7ac3cb92f7c6d75010cbfb": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country containing Amsterdam and Amsterdam Airport Schiphol.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Amsterdam and Amsterdam Airport Schiphol.",
+   "occurrence_id": "mammotab:CUHNYSVE:58:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Amsterdam Airport Schiphol"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "20e32ddc8f809a2095f8d7f9": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in a table of countries or territories and presidential visits.",
+   "evidence": [
+    "Country or territory: Netherlands",
+    "President and year of visit: 1989 George H. W. Bush 1989, 1991 Bill Clinton 1997 George W. Bush 2005 Barack Obama 2014"
+   ],
+   "intended_target_description": "The country Netherlands appearing as the destination or subject of listed presidential visits.",
+   "occurrence_id": "mammotab:NGTYR7JR:119:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "visited by George H. W. Bush",
+     "visited by Bill Clinton",
+     "visited by George W. Bush",
+     "visited by Barack Obama"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "227ec76c7900068b2b38f7a1": {
+   "applicability": "applies",
+   "contextual_meaning": "The Country cell denotes the country Netherlands, corroborated by the Rotterdam venue and competition.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Rotterdam Marathon",
+    "Venue: Rotterdam"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country containing Rotterdam.",
+   "occurrence_id": "mammotab:PI2SZQZ1:13:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Rotterdam",
+     "country of the Fortis Rotterdam Marathon venue"
+    ],
+    "types": [
+     "sovereign country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "299d67b2a1106b5cc9ec0455": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Purmerend",
+    "Name: Mahatma Gandhistraat"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:35:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Purmerend"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3005e87f7778c95f89c81a36": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country Netherlands, whose national coat of arms is described in the row.",
+   "evidence": [
+    "Country: Netherlands",
+    "Article: Coat of arms of the Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the country in Europe.",
+   "occurrence_id": "mammotab:C6WY8NSK:33:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "country associated with the Coat of arms of the Netherlands"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "32f8df8ceb492a6d5690dc1c": {
+   "applicability": "applies",
+   "contextual_meaning": "The country containing the Amsterdam entity named De Chocoladefabriek.",
+   "evidence": [
+    "header: Country",
+    "Name: De Chocoladefabriek",
+    "Town/City: Amsterdam",
+    "Country: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country in Europe.",
+   "occurrence_id": "mammotab:BP34NCMO:42:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of De Chocoladefabriek"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "35422aac150885c8140c7bf4": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country containing Eindhoven and Eindhoven Airport.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Eindhoven",
+    "Airport: Eindhoven Airport"
+   ],
+   "intended_target_description": "The Netherlands, the country associated in the row with Eindhoven and Eindhoven Airport.",
+   "occurrence_id": "mammotab:YK6SQVDZ:31:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Eindhoven",
+     "country of Eindhoven Airport"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3d82909614d4148d4997e7d8": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which North Holland and Amsterdam are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "Division: North Holland",
+    "City: Amsterdam",
+    "Website: https://data.amsterdam.nl/"
+   ],
+   "intended_target_description": "The Netherlands, the country containing the province of North Holland and the city of Amsterdam.",
+   "occurrence_id": "mammotab:IBAJX44L:19:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains North Holland",
+     "contains Amsterdam"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3e6141934e93017aae57285f": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Delft",
+    "Name: Gandhilaan"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:33:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Delft"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "47247b98905ac2c72a01262c": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the National Library of the Netherlands is located.",
+   "evidence": [
+    "Country: Netherlands",
+    "English Wikipedia entry name: National Library of the Netherlands",
+    "Location: The Hague",
+    "Identifier: NTA"
+   ],
+   "intended_target_description": "The Netherlands, the country containing The Hague and associated with the National Library of the Netherlands.",
+   "occurrence_id": "mammotab:LBQEXJWH:37:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains The Hague",
+     "country of the National Library of the Netherlands"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "515dde8a08bf48e57581b5b1": {
+   "applicability": "applies",
+   "contextual_meaning": "The Country cell denotes the country Netherlands, corroborated by Amsterdam and Amsterdam Airport Schiphol.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country containing Amsterdam and Amsterdam Airport Schiphol.",
+   "occurrence_id": "mammotab:QURX3O9B:42:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Amsterdam Airport Schiphol"
+    ],
+    "types": [
+     "sovereign country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "52997b2bc39b328a1b38493c": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The corrupted or placeholder-like row does not establish whether “Netherlands” denotes a country-city value or any specific entity.",
+   "evidence": [
+    "Country-city: Netherlands",
+    "IATA: Netherlands",
+    "ICAO: Netherlands",
+    "Airport name: Netherlands; Notes: Netherlands"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:MPMW39DL:25:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "Every field repeats “Netherlands,” including incompatible airport-code and airport-name fields, so the table does not establish a specific referent."
+  },
+  "530d6a19d076b9fe4220f339": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "In the Airport name field, “Netherlands” is a corrupted or placeholder-like value rather than an identifiable airport or other specific entity.",
+   "evidence": [
+    "Airport name: Netherlands",
+    "Country-city: Netherlands; IATA: Netherlands; ICAO: Netherlands; Notes: Netherlands"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:MPMW39DL:25:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The repeated values across incompatible fields provide no basis for identifying a specific entity."
+  },
+  "5fb9dcd50660e3149311606c": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the sovereign country in the Country column.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Rotterdam",
+    "Airport: Rotterdam The Hague Airport"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Rotterdam and Rotterdam The Hague Airport.",
+   "occurrence_id": "mammotab:FH0YN7Q4:35:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Rotterdam",
+     "contains Rotterdam The Hague Airport"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6174e58e4074a95d8ed77e39": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Utrecht",
+    "Name: Gandhidreef"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:32:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Utrecht"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "64ba84665cc48458fe67ae3b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the Amsterdam concert took place.",
+   "evidence": [
+    "List of concerts, showing date, city, country, venue, tickets sold, number of available tickets and amount of gross revenue",
+    "North America North America box score:\n* \n* \n* \n*: Amsterdam",
+    "North America North America box score:\n* \n* \n* \n*: Heineken Music Hall"
+   ],
+   "intended_target_description": "The Netherlands, the country listed for the concert in Amsterdam at Heineken Music Hall.",
+   "occurrence_id": "mammotab:FNJRQ9DB:35:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of the concert venue Heineken Music Hall"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6aa4973a41e67b15a40712f4": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Rotterdam",
+    "Name: Mahatma Gandhistraat"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:36:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Rotterdam"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "71750897b9b8bdedb257facf": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the listed marathon venue, Rotterdam, is located.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis Rotterdam Marathon",
+    "Venue: Rotterdam"
+   ],
+   "intended_target_description": "The Netherlands, the country listed for the Fortis Rotterdam Marathon venue in Rotterdam.",
+   "occurrence_id": "mammotab:YQYY6QQZ:17:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Rotterdam",
+     "country of the Fortis Rotterdam Marathon venue"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "718779b938981d53b799e908": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "In the Notes field, “Netherlands” occurs in a corrupted or placeholder-like row that does not establish a specific referent.",
+   "evidence": [
+    "Notes: Netherlands",
+    "Country-city: Netherlands; IATA: Netherlands; ICAO: Netherlands; Airport name: Netherlands"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:MPMW39DL:25:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The generic notes field and repeated values across incompatible fields do not identify an entity."
+  },
+  "752b6b3eeeab2a6f33708870": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the listed competition venue, The Hague, is located.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Fortis City-Pier-City Run",
+    "Venue: The Hague"
+   ],
+   "intended_target_description": "The Netherlands, the country listed for the Fortis City-Pier-City Run venue in The Hague.",
+   "occurrence_id": "mammotab:YQYY6QQZ:9:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains The Hague",
+     "country of the Fortis City-Pier-City Run venue"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "784ef2b9e560e946984614ad": {
+   "applicability": "applies",
+   "contextual_meaning": "The Country cell denotes the country Netherlands, corroborated by the Amsterdam venue and marathon.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Amsterdam Marathon",
+    "Venue: Amsterdam"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country containing Amsterdam.",
+   "occurrence_id": "mammotab:PI2SZQZ1:35:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of the Amsterdam Marathon venue"
+    ],
+    "types": [
+     "sovereign country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7cbff0623348d7b5c48f32f5": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country/state represented by European Parliament member Tineke Strik, namely the Netherlands.",
+   "evidence": [
+    "State: Netherlands",
+    "Member: Tineke Strik",
+    "Group (Party): G/EFA (GL)"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country represented in the State column.",
+   "occurrence_id": "mammotab:O0KKTMVT:66:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "state associated with Tineke Strik",
+     "state associated with GL"
+    ],
+    "types": [
+     "sovereign country",
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7cec72d4b1bc59e46c3d06ad": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the sovereign country that is a UN member state.",
+   "evidence": [
+    "UN member state: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country and UN member state.",
+   "occurrence_id": "mammotab:SNOGJT7X:124:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "member of the United Nations"
+    ],
+    "types": [
+     "sovereign country",
+     "UN member state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7e1d067953505baee0c10f67": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The corrupted, repeated header does not establish what type of entity “Netherlands” denotes.",
+   "evidence": [
+    "Canada, Leg #1   Support from Struc/tures and asightforsewneyes: Netherlands",
+    "Canada, Leg #1   Support from Struc/tures and asightforsewneyes: Dordrecht",
+    "Canada, Leg #1   Support from Struc/tures and asightforsewneyes: Bibelot"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:ZXDVQ1TN:47:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The column header is corrupted and repeated for unrelated row values. Although Dordrecht and Bibelot appear nearby, the table provides no meaningful field or caption that uniquely establishes whether “Netherlands” denotes the country or another same-named entity."
+  },
+  "866716db0413f60477f2aa3b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country containing Amsterdam and Amsterdam Airport Schiphol.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "intended_target_description": "The Netherlands, the country associated in the row with Amsterdam and Amsterdam Airport Schiphol.",
+   "occurrence_id": "mammotab:VAYOZWQ6:46:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Amsterdam Airport Schiphol"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8a807a4ff56a416120ba6d93": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the Amsterdam marathon competition took place.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: ING Amsterdam Marathon",
+    "Venue: Amsterdam",
+    "Distance: Marathon"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:YQYY6QQZ:38:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country hosting the ING Amsterdam Marathon"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8e56eb5343ab2d32b7a5e401": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country/state represented by European Parliament member Thijs Reuten, namely the Netherlands.",
+   "evidence": [
+    "State: Netherlands",
+    "Member: Thijs Reuten",
+    "Group (Party): S&D (PvdA)"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country represented in the State column.",
+   "occurrence_id": "mammotab:O0KKTMVT:58:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "state associated with Thijs Reuten",
+     "state associated with PvdA"
+    ],
+    "types": [
+     "sovereign country",
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "90c1449e5f72f382d62c4779": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Leiden",
+    "Name: Gandhistraat"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:34:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Leiden"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9177386d763a68e12b204e43": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the listed competition venue, Tilburg, is located.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Tilburg Ladies Run",
+    "Venue: Tilburg"
+   ],
+   "intended_target_description": "The Netherlands, the country listed for the Tilburg Ladies Run venue in Tilburg.",
+   "occurrence_id": "mammotab:YQYY6QQZ:28:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Tilburg",
+     "country of the Tilburg Ladies Run venue"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "91afefca4ed0d94ee25573d1": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country associated with the NSS-9 satellite entry.",
+   "evidence": [
+    "Country: Netherlands",
+    "Satellite: NSS-9",
+    "Operator: SES World Skies"
+   ],
+   "intended_target_description": "The country Netherlands listed for the NSS-9 communications satellite.",
+   "occurrence_id": "mammotab:MYUVPJUX:20:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "country associated with NSS-9",
+     "country associated with the SES World Skies-operated satellite entry"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9282356db0962ac198f0e9d8": {
+   "applicability": "applies",
+   "contextual_meaning": "The country whose coat of arms is described by the blazon and referenced by the article “Coat of arms of the Netherlands.”",
+   "evidence": [
+    "header: Country",
+    "Country: Netherlands",
+    "Article: Coat of arms of the Netherlands",
+    "Blazon: Azure, billetty or, a lion with a coronet or armed and langued Gules holding in his dexter paw a sword Argent hilted or and in the sinister paw seven arrows Argent pointed and bound together or."
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country represented by the specified coat of arms.",
+   "occurrence_id": "mammotab:C6WY8NSK:33:0",
+   "retrieval_hints": {
+    "attributes": [
+     "coat of arms featuring a crowned lion holding a sword and seven arrows"
+    ],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "subject of Coat of arms of the Netherlands"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "92af2d85800e1b090f9ba138": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The surrounding values are country names, but the repeated generic header does not establish what entity type this particular “Netherlands” cell is intended to denote.",
+   "evidence": [
+    "Name of entity · Name of entity · Name of entity · Name of entity",
+    "header: Name of entity",
+    "row: Name of entity: Nepal; Name of entity: New Zealand; Name of entity: Nicaragua"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:9AR80C74:31:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "All columns have the generic header “Name of entity,” there is no caption, and the supplied row representation does not preserve the Netherlands cell or its distinct field. The neighboring country names suggest—but do not uniquely establish—the country entity."
+  },
+  "943d526d0ed2910082320c08": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The table uses a generic repeated header and has no caption identifying the cell as a country field. The row therefore does not explicitly establish the entity type denoted by “Netherlands.”",
+   "evidence": [
+    "North America",
+    "North America: June 12, 2015",
+    "North America: Landgraaf",
+    "North America: Pinkpop Festival"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:RQ5LMY86:24:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "All columns have the same generic header and no caption supplies the missing column semantics, so the convention requires leaving the cell unchanged."
+  },
+  "966f56c9119cdd002372a18a": {
+   "applicability": "applies",
+   "contextual_meaning": "In the Government column, “Netherlands” denotes the national government associated with the government-data website data.overheid.nl, not merely the country as a place.",
+   "evidence": [
+    "Government: Netherlands",
+    "Website: https://data.overheid.nl/"
+   ],
+   "intended_target_description": "The national government of the Netherlands associated with data.overheid.nl.",
+   "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+   "retrieval_hints": {
+    "attributes": [
+     "website associated with https://data.overheid.nl/"
+    ],
+    "names": [
+     "Government of the Netherlands",
+     "Dutch government"
+    ],
+    "relationships": [
+     "government of the Netherlands"
+    ],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9ef7ac6bb51538e1e0f6daa5": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where Biografisch Portaal is located.",
+   "evidence": [
+    "Country: Netherlands",
+    "English Wikipedia entry name: Biografisch Portaal",
+    "Location: The Hague",
+    "Identifier: BPN"
+   ],
+   "intended_target_description": "The Netherlands, the country containing The Hague and associated here with Biografisch Portaal.",
+   "occurrence_id": "mammotab:LBQEXJWH:9:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains The Hague",
+     "country associated with Biografisch Portaal"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a35a9c70162ea117ecb11ae5": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The table uses a generic repeated header and has no caption identifying the cell as a country field. The row therefore does not explicitly establish the entity type denoted by “Netherlands.”",
+   "evidence": [
+    "Europe",
+    "Europe: 6 May 1984",
+    "Europe: Rotterdam",
+    "Europe: Ahoy Hall"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:RZPSXHVW:14:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "All columns have the same generic header and no caption supplies the missing column semantics, so the convention requires leaving the cell unchanged."
+  },
+  "a5cb7e43980f1e9d8e3bd491": {
+   "applicability": "applies",
+   "contextual_meaning": "The country containing Gemeentemuseum Weesp in Weesp.",
+   "evidence": [
+    "header: Country",
+    "Name: Gemeentemuseum Weesp",
+    "Town/City: Weesp",
+    "Country: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country in Europe.",
+   "occurrence_id": "mammotab:BP34NCMO:44:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Weesp",
+     "country of Gemeentemuseum Weesp"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "aa2b1e1f3386deb5cd25bf70": {
+   "applicability": "applies",
+   "contextual_meaning": "The Country column identifies Netherlands as the country associated with the listed national numbering agency.",
+   "evidence": [
+    "Country: Netherlands",
+    "NNA: Euroclear Netherlands NIEC"
+   ],
+   "intended_target_description": "The Netherlands, the country in Europe.",
+   "occurrence_id": "mammotab:CEQS3AIL:65:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "country associated with Euroclear Netherlands NIEC"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b1b5318dc6b8d5420eea482f": {
+   "applicability": "applies",
+   "contextual_meaning": "In the Artist–Country table, the cell denotes the country associated with artist Aernout Gerrit Mik.",
+   "evidence": [
+    "Artist: Aernout Gerrit Mik",
+    "Country: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the country associated with artist Aernout Gerrit Mik in this row.",
+   "occurrence_id": "mammotab:DRKN0KQ7:0:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "associated with artist Aernout Gerrit Mik"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b30fd13cff42796d3b036469": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country of the Amsterdam venue listed for the 13 December 2012 event.",
+   "evidence": [
+    "Date: 13 December 2012",
+    "City: Amsterdam",
+    "Country: Netherlands",
+    "Venue: Ziggo Dome"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Amsterdam and the Ziggo Dome venue.",
+   "occurrence_id": "mammotab:DID22HKQ:15:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Ziggo Dome"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b444f4c32fbab3f3e99ebf56": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Netherlands” appears to be geographic tour-stop information associated with Amsterdam and Melkweg, but the corrupted repeated header does not identify whether the cell is a country field or some other field.",
+   "evidence": [
+    "North America Sources for tour dates in North America:\n*\n*\n*",
+    "row: North America Sources for tour dates in North America:\n*\n*\n*: February 13, 2018; North America Sources for tour dates in North America:\n*\n*\n*: Amsterdam; North America Sources for tour dates in North America:\n*\n*\n*: Melkweg"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:9GAVCUPC:42:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "Amsterdam and Melkweg are consistent with the country Netherlands, but every column has the same malformed header and no caption or explicit country label establishes the cell’s semantic role."
+  },
+  "b4bae2890b9a231748cc911c": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country of the Amsterdam venue listed for the 7 December 2012 event.",
+   "evidence": [
+    "Date: 7 December 2012",
+    "City: Amsterdam",
+    "Country: Netherlands",
+    "Venue: Ziggo Dome"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Amsterdam and the Ziggo Dome venue.",
+   "occurrence_id": "mammotab:DID22HKQ:12:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Ziggo Dome"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c7c5e6aed9bc92ea4631fe7d": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "In the ICAO field, “Netherlands” is a corrupted or placeholder-like value rather than an established entity reference.",
+   "evidence": [
+    "ICAO: Netherlands",
+    "Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "mammotab:MPMW39DL:25:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The repeated values across incompatible fields provide no basis for identifying a specific entity."
+  },
+  "d49fa93b6286705bcc97406c": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country associated with the Utrecht tour date and venue.",
+   "evidence": [
+    "Leg 1 - United Kingdom & Ireland: Utrecht",
+    "Leg 1 - United Kingdom & Ireland: TivoliVredenburg  (Ronda)",
+    "Leg 1 - United Kingdom & Ireland: 21 February 2023"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Utrecht and the TivoliVredenburg concert venue.",
+   "occurrence_id": "mammotab:FXEKOESJ:41:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Utrecht",
+     "contains TivoliVredenburg"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e50e362100f17d880ad83b29": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country associated with the Amsterdam concert stop and AFAS Live venue.",
+   "evidence": [
+    "Leg 1 - North America: Amsterdam",
+    "Leg 1 - North America: AFAS Live"
+   ],
+   "intended_target_description": "The country Netherlands, identified by the Amsterdam location and AFAS Live venue in the same row.",
+   "occurrence_id": "mammotab:MFTOJ0HX:45:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of AFAS Live"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e66a382d565a7802f7289c04": {
+   "applicability": "applies",
+   "contextual_meaning": "The country containing the Nederlands Bakkerij Museum in Hattem.",
+   "evidence": [
+    "header: Country",
+    "Name: Nederlands Bakkerij Museum",
+    "Town/City: Hattem",
+    "Country: Netherlands"
+   ],
+   "intended_target_description": "The Netherlands, the sovereign country in Europe.",
+   "occurrence_id": "mammotab:BP34NCMO:45:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Hattem",
+     "country of Nederlands Bakkerij Museum"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "eb07c761ba3f3a42a7dc2281": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the sovereign country in the Country column.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Amsterdam",
+    "Airport: Amsterdam Airport Schiphol"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Amsterdam and Amsterdam Airport Schiphol.",
+   "occurrence_id": "mammotab:FH0YN7Q4:34:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "contains Amsterdam Airport Schiphol"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ee66ff4473e5feae0c68754a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Leiden",
+    "Name: Gandhiburg"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:31:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Leiden"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f625f4a048457e5f8921eafd": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country in which the listed city and named feature are located.",
+   "evidence": [
+    "Country: Netherlands",
+    "City: Culemborg",
+    "Name: Gandhi"
+   ],
+   "intended_target_description": "The country of the Netherlands.",
+   "occurrence_id": "mammotab:6X97D7BA:37:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Culemborg"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f67cf21700ca2218c1ac7c0b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the listed competition venue, Tilburg, is located.",
+   "evidence": [
+    "Country: Netherlands",
+    "Competition: Tilburg Ten Miles",
+    "Venue: Tilburg"
+   ],
+   "intended_target_description": "The Netherlands, the country listed for the Tilburg Ten Miles venue in Tilburg.",
+   "occurrence_id": "mammotab:YQYY6QQZ:29:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Tilburg",
+     "country of the Tilburg Ten Miles venue"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f928b8a6522bf9134978f7ca": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell denotes the country of the Amsterdam venue listed for the 12 December 2012 event.",
+   "evidence": [
+    "Date: 12 December 2012",
+    "City: Amsterdam",
+    "Country: Netherlands",
+    "Venue: Ziggo Dome"
+   ],
+   "intended_target_description": "The Netherlands, the country containing Amsterdam and the Ziggo Dome venue.",
+   "occurrence_id": "mammotab:DID22HKQ:14:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of Ziggo Dome"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ff384ffb8e9500bc14f21ea5": {
+   "applicability": "applies",
+   "contextual_meaning": "“Netherlands” denotes the country where the Amsterdam concert took place.",
+   "evidence": [
+    "List of concerts, showing date, city, country, venue, tickets sold, number of available tickets and amount of gross revenue",
+    "North America North America box score:\n* \n* \n* \n*: Amsterdam",
+    "North America North America box score:\n* \n* \n* \n*: Heineken Music Hall"
+   ],
+   "intended_target_description": "The Netherlands, the country listed for the concert in Amsterdam at Heineken Music Hall.",
+   "occurrence_id": "mammotab:FNJRQ9DB:36:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Netherlands"
+    ],
+    "relationships": [
+     "contains Amsterdam",
+     "country of the concert venue Heineken Music Hall"
+    ],
+    "types": [
+     "country",
+     "sovereign state"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

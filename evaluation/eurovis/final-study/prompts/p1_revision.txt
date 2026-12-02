@@ -1,0 +1,8 @@
+
+This is a REVISION. `revision.current_interpretation` is the approved interpretation; the reviewer challenged
+its compiled outcome for the occurrences in `revision.challenge` (their context, the current link, what was
+proposed) and said why (`feedback`). Return the whole interpretation, changed as little as possible to answer
+the challenge: for "outside_scope", a declarative condition over context fields (outside_scope or a narrower
+applies_when) that excludes such occurrences; for "wrong_target", a corrected target rule. Keep every other
+element unchanged, do not widen the scope, do not name occurrences, and quote the convention as before. If the
+challenge cannot be answered within the convention's text, say so under `assumptions` and change nothing else.

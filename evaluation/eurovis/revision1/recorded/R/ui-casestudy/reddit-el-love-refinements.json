@@ -1,0 +1,82 @@
+{
+ "e04648872c18f9d82cfb5a56": {
+  "challenge": {
+   "feedback": "“Love Lukaku” uses love as a verb (the commenter loves the player); the word does not refer to Lukaku, so it must not be linked to him.",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:comment:e15uj5e:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the word love",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "love"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "authority": "human",
+      "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "Choose the specific entity—a particular work, event, organization, person or group—when “love” names or stands for one; otherwise choose the general concept love (Wikidata Q316)."
+     },
+     {
+      "authority": "human",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "convention.statement",
+      "text": "An occurrence that does not refer to anything, including an interjection, form of address, or part of an idiom, or whose referent cannot be established, must carry no link."
+     },
+     {
+      "authority": "agent",
+      "clause": "",
+      "kind": "target",
+      "origin": "intent:principle",
+      "text": "The reviewer's intent: Link “love” to the specific thing it denotes when context establishes one, use the general concept for love itself, and otherwise leave it unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k4",
+      "text": "Usage “love and charity”: general sense (The noun denotes love as an abstract value or general concept rather than a particular referent): Link to the general concept love (Wikidata Q316). Example: “poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000”."
+     },
+     {
+      "authority": "refinement",
+      "clause": "“Love Lukaku” uses love as a verb (the commenter loves the player); the word does not refer to Lukaku, so it must not be linked to him.",
+      "kind": "unlink",
+      "origin": "challenge.feedback",
+      "text": "When “love” is used as a verb expressing affection toward its object, it does not thereby name or stand for that object; if no other referent is established, the occurrence must carry no link."
+     }
+    ],
+    "summary": "Govern occurrences of the word “love.” Link each occurrence to the specific entity it contextually refers to, or to the general concept love (Q316) when used in the general sense. Keep it unlinked when it has no referent or the referent cannot be established.",
+    "target": {
+     "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316).",
+     "constraints": [],
+     "contextual": true,
+     "description": "The entity referred to by “love” in the comment or thread: a contextually established specific entity when it names or stands for one; otherwise the general concept love (Q316) for the general sense.",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "This establishes a semantic distinction between “love” used to name or stand for an entity or denote love as a general concept, and “love” used as a verb expressing affection toward an object. In the latter use, the word does not refer to that object and, under the convention’s existing no-referent rule, must remain unlinked. This distinction cannot be reliably expressed by the supported lexical predicates, so it requires contextual inference.",
+   "outcome": "refinement",
+   "rationale": "The smallest reusable change is an unlink semantic requirement for verbal uses that express affection toward an object. A surface-context predicate such as checking the following word would overgeneralize from neighboring words and would not reliably identify grammatical or referential function. The target rule and all existing conditions remain unchanged.",
+   "why_included": "The occurrence was included because its surface form is “Love,” satisfying the existing applies_when predicate. Contextual inference then treated the verbal expression of admiration as the general concept love rather than recognizing it as a non-referring verbal predicate."
+  }
+ }
+}

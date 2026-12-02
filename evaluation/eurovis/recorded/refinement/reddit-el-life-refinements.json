@@ -1,0 +1,19 @@
+{
+ "83cc41ba9a596633210592dd": {
+  "challenge": {
+   "feedback": "“never wished for anything harder in my life” is an idiom (“ever”); the convention leaves idioms unlinked, but the plan keeps the existing link to Personal life.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:dth8ass:3"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The counterexample is meaningfully distinct from the accepted examples: it is an idiom rather than a reference to life, lived experience, or circumstances. However, that distinction is already explicitly captured by the interpretation’s exclusion semantic requirement and abstention rule. The accepted examples use “life” referentially in senses such as satisfaction with life or life success, so they remain eligible for contextual targeting.",
+   "outcome": "no_generalization",
+   "rationale": "No refinement is needed. The current interpretation already quotes and operationalizes the convention’s rule that uses which are “part of an idiom” stay unlinked, and it specifically records “in my life” meaning roughly “ever” as such an idiom. The reported problem concerns retention of an unverified existing annotation despite the interpretation’s correct null outcome, not a missing applicability condition or incorrect target rule.",
+   "why_included": "The occurrence initially matched the broad applicability condition because its surface form is “life.” Contextual inference then correctly recognized “never ... in my life” as a nonreferential idiomatic time expression meaning roughly “ever” and returned no target. The existing annotation “Personal life” is therefore not preserved by the current interpretation."
+  }
+ }
+}

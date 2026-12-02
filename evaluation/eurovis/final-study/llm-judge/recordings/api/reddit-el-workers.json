@@ -1,0 +1,130 @@
+{
+ "checks": {},
+ "choices": {
+  "9bff23082953a81c0041eb53": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "This is what Nike tell its Chinese factory workers"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e5c8ddr:3",
+   "reason": "The mention refers to the specific bounded group of Chinese factory workers employed by Nike. None of the candidates represents that group; “workforce” is only a general concept and the other candidates denote different entities."
+  },
+  "9e349dbf336bed8f095b2030": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "retraining and job placement for those losing their coal jobs",
+    "There's gotta be some good incentives for the workers",
+    "Germany to close all 84 of its coal-fired power plants, will rely primarily on renewable energy"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ef2boow:7",
+   "reason": "The definite phrase refers to the specific group of workers losing German coal-sector jobs because of the plant closures. No supplied candidate represents that bounded group."
+  },
+  "dc1c86bb6f66a925727d055d": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: $26 a month: Ethiopians are being paid world's lowest wages to make your Calvin Kleins",
+    "“Meanwhile, the influx of workers has driven up the cost of accommodation. A single bare room within a few kilometres of the park costs about $52 a month.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:en7jffa:2",
+   "reason": "The mention denotes the thread-specific group of Ethiopian manufacturing workers around the industrial park. The general “workforce” candidate does not represent this particular bounded group, and no suitable specific candidate is supplied."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0355800290efb0e407cdff68": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase denotes the influx of workers living near the park discussed in the quoted report, in the context of low-paid Ethiopian workers making Calvin Klein products.",
+   "evidence": [
+    "$26 a month: Ethiopians are being paid world's lowest wages to make your Calvin Kleins",
+    "“Meanwhile, the influx of workers has driven up the cost of accommodation. A single bare room within a few kilometres of the park costs about $52 a month.”"
+   ],
+   "intended_target_description": "The influx of Ethiopian manufacturing workers employed around the industrial park discussed in the report.",
+   "occurrence_id": "reddit:comment:en7jffa:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Ethiopian",
+     "low-paid",
+     "living near an industrial park"
+    ],
+    "names": [
+     "Ethiopian workers near the park",
+     "Ethiopian garment workers"
+    ],
+    "relationships": [
+     "makes Calvin Klein products",
+     "influx associated with increased accommodation costs near the park"
+    ],
+    "types": [
+     "group of workers",
+     "manufacturing workforce"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7e5a8194ab16f124cce4f1fe": {
+   "applicability": "applies",
+   "contextual_meaning": "The definite phrase refers back to the people losing coal jobs and affected by Germany's coal-plant closure initiative.",
+   "evidence": [
+    "retraining and job placement for those losing their coal jobs",
+    "they even had union representatives get behind the initiative",
+    "There's gotta be some good incentives for the workers",
+    "Germany to close all 84 of its coal-fired power plants, will rely primarily on renewable energy"
+   ],
+   "intended_target_description": "Workers in Germany who are losing coal-sector jobs because of the coal-fired power-plant closures.",
+   "occurrence_id": "reddit:comment:ef2boow:7",
+   "retrieval_hints": {
+    "attributes": [
+     "located in Germany",
+     "losing coal jobs",
+     "potential recipients of retraining, job placement, and incentives"
+    ],
+    "names": [
+     "German coal workers",
+     "workers losing their coal jobs"
+    ],
+    "relationships": [
+     "affected by Germany's coal-fired power-plant closures",
+     "represented by unions"
+    ],
+    "types": [
+     "group of workers",
+     "coal-sector workforce"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a398d11b0b41dbc75467b210": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase refers specifically to the group of Chinese factory workers described as working for Nike, rather than to workers in general.",
+   "evidence": [
+    "This is what Nike tell its Chinese factory workers"
+   ],
+   "intended_target_description": "Nike's factory workers in China.",
+   "occurrence_id": "reddit:comment:e5c8ddr:3",
+   "retrieval_hints": {
+    "attributes": [
+     "Chinese",
+     "factory-based"
+    ],
+    "names": [
+     "Nike's Chinese factory workers",
+     "Chinese factory workers"
+    ],
+    "relationships": [
+     "works for Nike"
+    ],
+    "types": [
+     "group of workers",
+     "factory workforce"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

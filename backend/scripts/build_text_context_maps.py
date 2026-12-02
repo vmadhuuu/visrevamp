@@ -26,51 +26,13 @@ from app.reference_planner.cases import load_case, load_datasets
 from app.reference_planner.context_map import (
     CONTEXT_MAP_DIR,
     CONTEXT_MAP_VERSION,
+    corpus,
     embedding_text,
     project,
     write_map,
 )
 
 ROOT = Path(__file__).resolve().parents[2]
-WINDOW = 240
-AIDA_CORPUS = ROOT / "experiments/annotation_repair_feasibility/data/corpus/aida_rf/mentions.parquet"
-
-
-def bundle_mentions(dataset_id: str) -> list[dict]:
-    for path in sorted((ROOT / "backend/data/external").glob("*/bundle.json")):
-        bundle = json.loads(path.read_text())
-        if bundle["dataset"]["id"] != dataset_id:
-            continue
-        texts = {document["id"]: document["text"] for document in bundle["documents"]}
-        return [{"id": m["id"], "document_id": m["document_id"], "surface": m["surface"],
-                 "left": texts[m["document_id"]][max(0, m["start"] - WINDOW): m["start"]],
-                 "right": texts[m["document_id"]][m["end"]: m["end"] + WINDOW]} for m in bundle["mentions"]]
-    return []
-
-
-def aida_mentions(split: str) -> list[dict]:
-    import pyarrow.parquet as pq
-
-    if not AIDA_CORPUS.is_file():
-        return []
-    rows = pq.read_table(AIDA_CORPUS, columns=["mention_id", "doc_id", "split", "mention", "left_context", "right_context"]).to_pylist()
-    return [{"id": r["mention_id"], "document_id": r["doc_id"], "surface": r["mention"], "left": r["left_context"] or "",
-             "right": r["right_context"] or ""} for r in rows if r["split"] == split]
-
-
-def corpus(manifest: dict) -> tuple[list[dict], set[str], str]:
-    mentions = bundle_mentions(manifest["id"]) or (aida_mentions(manifest["split"]) if manifest["id"].startswith("aida") else [])
-    source = "bundle" if mentions and manifest["id"] != "aida-conll-yago" else ("aida corpus" if mentions else "review items only")
-    known = {m["id"] for m in mentions}
-    review: set[str] = set()
-    for case_id in manifest["cases"]:
-        for o in load_case(case_id).occurrences:
-            review.add(o.id)
-            if o.id not in known:  # e.g. AIDA train mentions: their own fixture window
-                known.add(o.id)
-                mentions.append({"id": o.id, "document_id": o.document_id, "surface": o.surface,
-                                 "left": o.context.get("left", ""), "right": o.context.get("right", "")})
-    return sorted(mentions, key=lambda m: m["id"]), review, source
 
 
 MAMMOTAB = ROOT / "backend/data/mammotab25/benchmark/semtab-2025-round-1"

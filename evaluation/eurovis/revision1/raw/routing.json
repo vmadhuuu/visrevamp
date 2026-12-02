@@ -1,0 +1,352 @@
+[
+ {
+  "id": "F01",
+  "case": "reddit-el-him",
+  "occurrence_id": "reddit:comment:dsuk4fi:0",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q22686",
+   "title": "Donald Trump"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "candidate_missing",
+   "selected": null
+  },
+  "true_source": "retrieval",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q22686 was never among the 12 verified candidates",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F02",
+  "case": "reddit-el-him",
+  "occurrence_id": "reddit:comment:dtalzlh:12",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q27734885",
+   "title": "Andrew G. McCabe"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "candidate_missing",
+   "selected": null
+  },
+  "true_source": "retrieval",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q27734885 was never among the 12 verified candidates",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F03",
+  "case": "reddit-el-him",
+  "occurrence_id": "reddit:comment:ej0zyay:2",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q25191",
+   "title": "Christopher Nolan"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "candidate_missing",
+   "selected": null
+  },
+  "true_source": "retrieval",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q25191 was never among the 11 verified candidates",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F04",
+  "case": "reddit-el-it",
+  "occurrence_id": "reddit:post:b3myct:3",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q46551",
+   "title": "The Prestige"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "candidate_missing",
+   "selected": null
+  },
+  "true_source": "retrieval",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q46551 was never among the 11 verified candidates",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F05",
+  "case": "reddit-el-movie",
+  "occurrence_id": "reddit:comment:ejatfgy:2",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q103569",
+   "title": "Alien"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "candidate_missing",
+   "selected": null
+  },
+  "true_source": "retrieval",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q103569 was never among the 10 verified candidates",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F06",
+  "case": "reddit-el-history",
+  "occurrence_id": "reddit:comment:envdwzi:2",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q712602",
+   "title": "history of Taiwan"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "selected",
+   "selected": "Q865"
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q712602 was never among the 12 verified candidates",
+  "correct": false,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F07",
+  "case": "reddit-el-history",
+  "occurrence_id": "reddit:post:a060qq:5",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q309",
+   "title": "history"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "selected",
+   "selected": "Q1109032"
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "incorrect_target",
+  "route": "target_correction",
+  "basis": "Q309 was among the verified candidates; another was selected",
+  "correct": false,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F08",
+  "case": "reddit-el-love",
+  "occurrence_id": "reddit:comment:e15uj5e:0",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "nil"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "selected",
+   "selected": "Q313316"
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "intent_misinterpretation",
+  "route": "intent_review",
+  "basis": "the convention's words say such occurrences stay unlinked, but the reading holds no unlink rule",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F09",
+  "case": "reddit-el-game",
+  "occurrence_id": "reddit:comment:egvhmuy:4",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "nil"
+  },
+  "trace": {
+   "status": "does_not_apply",
+   "selection": "not_run",
+   "selected": null
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "intent_misinterpretation",
+  "route": "intent_review",
+  "basis": "the convention's words say such occurrences stay unlinked, but the reading holds no unlink rule",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F10",
+  "case": "reddit-el-life",
+  "occurrence_id": "reddit:comment:dth8ass:3",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "nil"
+  },
+  "trace": {
+   "status": "does_not_apply",
+   "selection": "not_run",
+   "selected": null
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "intent_misinterpretation",
+  "route": "intent_review",
+  "basis": "the convention's words say such occurrences stay unlinked, but the reading holds no unlink rule",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F11",
+  "case": "reddit-el-history",
+  "occurrence_id": "reddit:comment:dynbghx:1",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "nil"
+  },
+  "trace": {
+   "status": "does_not_apply",
+   "selection": "not_run",
+   "selected": null
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "intent_misinterpretation",
+  "route": "intent_review",
+  "basis": "the convention's words say such occurrences stay unlinked, but the reading holds no unlink rule",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F12",
+  "case": "reddit-el-game",
+  "occurrence_id": "reddit:post:akvz16:3",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q11410",
+   "title": "game"
+  },
+  "trace": {
+   "status": "does_not_apply",
+   "selection": "not_run",
+   "selected": null
+  },
+  "true_source": "semantic_applicability",
+  "routed_source": "semantic_applicability",
+  "route": "agent_revision",
+  "basis": "in context the convention was judged not to apply (does not apply), and the reviewer says it does",
+  "correct": true,
+  "trace_dependent": true,
+  "semantic_boundary": true
+ },
+ {
+  "id": "F13",
+  "case": "reddit-el-history",
+  "occurrence_id": "reddit:comment:ds269m0:4",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "nil"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "candidate_missing",
+   "selected": null
+  },
+  "true_source": "semantic_applicability",
+  "routed_source": "intent_misinterpretation",
+  "route": "intent_review",
+  "basis": "the convention's words say such occurrences stay unlinked, but the reading holds no unlink rule",
+  "correct": false,
+  "trace_dependent": true,
+  "semantic_boundary": true
+ },
+ {
+  "id": "F14",
+  "case": "mammotab-netherlands",
+  "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+  "concern": "wrong_target",
+  "expected": {
+   "kind": "entity",
+   "id": "Q55",
+   "title": "Netherlands"
+  },
+  "trace": {
+   "status": "applies",
+   "selection": "selected",
+   "selected": "Q4310949"
+  },
+  "true_source": "incorrect_target",
+  "routed_source": "retrieval",
+  "route": "contextual_reassessment",
+  "basis": "Q55 was never among the 12 verified candidates",
+  "correct": false,
+  "trace_dependent": true,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F15",
+  "case": "mammotab-liberal",
+  "occurrence_id": "mammotab:SPH0U0ZG:32:2",
+  "concern": "insufficient_evidence",
+  "expected": null,
+  "trace": {
+   "status": "applies",
+   "selection": "selected",
+   "selected": "Q138345"
+  },
+  "true_source": "insufficient_evidence",
+  "routed_source": "insufficient_evidence",
+  "route": "withhold",
+  "basis": "the reviewer says the support is inadequate",
+  "correct": true,
+  "trace_dependent": false,
+  "semantic_boundary": false
+ },
+ {
+  "id": "F16",
+  "case": "reddit-el-love",
+  "occurrence_id": "reddit:comment:e15uj5e:0",
+  "concern": "outside_scope",
+  "expected": null,
+  "trace": {
+   "status": "applies",
+   "selection": "selected",
+   "selected": "Q313316"
+  },
+  "true_source": "intent_misinterpretation",
+  "routed_source": "semantic_applicability",
+  "route": "agent_revision",
+  "basis": "the reviewer says the convention should not govern this occurrence: a boundary of its meaning",
+  "correct": false,
+  "trace_dependent": false,
+  "semantic_boundary": false
+ }
+]

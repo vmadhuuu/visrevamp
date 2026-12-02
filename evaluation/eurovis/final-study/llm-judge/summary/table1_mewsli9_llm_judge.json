@@ -1,0 +1,153 @@
+{
+ "label": "LLM-judge references (one LLM annotator, blind to system outputs, baselines and benchmark labels; no human validation); not human or independent ground truth",
+ "status": "complete",
+ "items": 67,
+ "all": {
+  "B0": {
+   "counts": {
+    "decidable": 55,
+    "correct": 35,
+    "changed": 0,
+    "changed_correct": 0,
+    "baseline_wrong": 20,
+    "corrected": 0,
+    "harmful": 0,
+    "n_rows": 55,
+    "undecidable": 12
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.6363636363636364,
+   "bootstrap95": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.5245901639344263,
+     0.75
+    ]
+   }
+  },
+  "B2": {
+   "counts": {
+    "decidable": 55,
+    "correct": 38,
+    "changed": 19,
+    "changed_correct": 8,
+    "baseline_wrong": 20,
+    "corrected": 8,
+    "harmful": 5,
+    "n_rows": 55,
+    "undecidable": 12
+   },
+   "repair_precision": 0.42105263157894735,
+   "error_correction_recall": 0.4,
+   "final_accuracy": 0.6909090909090909,
+   "bootstrap95": {
+    "repair_precision": [
+     0.16,
+     0.8461538461538461
+    ],
+    "error_correction_recall": [
+     0.17647058823529413,
+     0.6666666666666666
+    ],
+    "final_accuracy": [
+     0.5,
+     0.8688524590163934
+    ]
+   }
+  }
+ },
+ "nouns_matched": {
+  "B0": {
+   "counts": {
+    "decidable": 55,
+    "correct": 35,
+    "changed": 0,
+    "changed_correct": 0,
+    "baseline_wrong": 20,
+    "corrected": 0,
+    "harmful": 0,
+    "n_rows": 55,
+    "undecidable": 12
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.6363636363636364,
+   "bootstrap95": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.5245901639344263,
+     0.75
+    ]
+   }
+  },
+  "B1": {
+   "counts": {
+    "decidable": 55,
+    "correct": 8,
+    "changed": 33,
+    "changed_correct": 0,
+    "baseline_wrong": 20,
+    "corrected": 0,
+    "harmful": 27,
+    "n_rows": 55,
+    "undecidable": 12
+   },
+   "repair_precision": 0.0,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.14545454545454545,
+   "bootstrap95": {
+    "repair_precision": [
+     0.0,
+     0.0
+    ],
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.05,
+     0.25862068965517243
+    ]
+   }
+  },
+  "B2": {
+   "counts": {
+    "decidable": 55,
+    "correct": 38,
+    "changed": 19,
+    "changed_correct": 8,
+    "baseline_wrong": 20,
+    "corrected": 8,
+    "harmful": 5,
+    "n_rows": 55,
+    "undecidable": 12
+   },
+   "repair_precision": 0.42105263157894735,
+   "error_correction_recall": 0.4,
+   "final_accuracy": 0.6909090909090909,
+   "bootstrap95": {
+    "repair_precision": [
+     0.16,
+     0.8461538461538461
+    ],
+    "error_correction_recall": [
+     0.17647058823529413,
+     0.6666666666666666
+    ],
+    "final_accuracy": [
+     0.5,
+     0.8688524590163934
+    ]
+   }
+  }
+ }
+}

@@ -1,6 +1,7 @@
-"""Text datasets beyond AIDA, built by the generic pipeline (scripts/text_dataset_bundle.py ->
-link_text_dataset.py -> build_text_dataset_fixtures.py): every case belongs to one dataset
-manifest, AI links are the working annotation, and only the evidence a dataset has is shown."""
+"""Text datasets built by the generic pipeline (scripts/text_dataset_bundle.py -> link_text_dataset.py ->
+build_text_dataset_fixtures.py; AIDA through build_aida_text_fixtures.py): every case belongs to one dataset
+manifest, AI links are the working annotation, and only the evidence a dataset has is shown. The hand-picked
+AIDA stress tests (`aida-stress-tests`) are development fixtures, not generated."""
 
 from collections import Counter
 
@@ -12,7 +13,7 @@ from app.reference_planner.region_bridge import annotation_cases
 
 DATASETS = {d["id"]: d for d in load_datasets()}
 GENERATED = [d for d in DATASETS.values() if d.get("annotation_versions") and any(
-    v["source"] == "refined" and v["kind"] == "prediction" for v in d["annotation_versions"]) and d["id"] != "aida-conll-yago"]
+    v["source"] == "refined" and v["kind"] == "prediction" for v in d["annotation_versions"]) and d["id"] != "aida-stress-tests"]
 
 
 def test_every_case_belongs_to_exactly_one_dataset_and_every_listed_case_exists():

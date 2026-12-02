@@ -50,7 +50,6 @@ async function authorizeConvention(page: Page, convention: Record<string, string
 
 async function interpretApproveCompile(page: Page, conventionId: string, interpretation: unknown) {
   const panel = page.getByTestId(`interpretation-${conventionId}`);
-  await panel.locator("summary").first().click();
   await panel.getByTestId("write-interpretation").click();
   await panel.getByLabel("Interpretation (JSON)").fill(JSON.stringify(interpretation));
   await panel.getByTestId("save-interpretation").click();
@@ -58,7 +57,8 @@ async function interpretApproveCompile(page: Page, conventionId: string, interpr
   await expect(panel.getByTestId("clause-ungrounded")).toHaveCount(1); // the assumption is shown as inference
   await panel.getByTestId("approve-interpretation").click();
   await expect(panel.getByTestId("interpretation-state")).toHaveAttribute("data-state", "approved");
-  await panel.getByTestId("compile-interpretation").click();
+  await expect(panel.getByTestId("interpretation-live")).toBeVisible(); // approving computes its repairs
+  await panel.getByTestId("interpretation-details").locator("summary").first().click();
   const result = panel.getByTestId("compilation-result");
   await expect(result).toBeVisible();
   await expect(result.getByTestId("compilation-stale")).toHaveCount(0);
@@ -80,7 +80,7 @@ test("Table: club versus season-specific entity — interpret, approve, compile;
 
 test("Text: country versus national team — the same mechanism; a contradicted proposal needs review; nothing saved", async ({ page, request }) => {
   const { case_id, convention, interpretation } = spec("england");
-  await page.goto(`/?dataset=aida-conll-yago&plan=${case_id}`);
+  await page.goto(`/?dataset=aida-stress-tests&plan=${case_id}`);
   await expect(page.getByTestId("annotation-intent")).toBeVisible();
   const result = await interpretApproveCompile(page, await authorizeConvention(page, convention), interpretation);
   await expect(result).toContainText("27 in scope · 1 eligible proposals · 1 need review · 0 not eligible · 25 no change");

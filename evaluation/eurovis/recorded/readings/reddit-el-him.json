@@ -1,0 +1,183 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-him",
+ "convention": {
+  "statement": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun him",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the pronoun “him,” use contextual inference to identify the specific entity referred to by the comment or its thread. Leave the occurrence unlinked for dummy or generic uses and whenever the text does not establish a specific referent.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "him"
+    ],
+    "clause": "the pronoun him",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity—whether a person, group, organization, thing, or work—to which “him” refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “him” is a dummy or generic use, refers to nothing specific, or its referent cannot be established from the comment or thread text.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must be a use of “him” as a pronoun.",
+    "kind": "applicability",
+    "clause": "the pronoun him",
+    "origin": "convention.applies_when"
+   },
+   {
+    "text": "Choose the specific entity (a person, group, organization, thing or work) that “him” refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave “him” unlinked when it refers to nothing specific because it is a dummy or generic use, or when the referent cannot be established from the text.",
+    "kind": "abstention",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “him” to the specific referent established by the comment or thread, and leave it unlinked when no referent can be established.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “him”: the thread’s named subject (The pronoun refers to the person identified by the post title or broader thread context): Link to the specific person established as the subject of the post or thread. Example: “Good for him . I can't think of a”.",
+    "kind": "target",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “him”: pointing back to someone named nearby (The pronoun refers anaphorically to a person named elsewhere in the comment): Link to the specific person identified by the nearby name or description in the comment. Example: “He's attempted to oust McCabe, to get him fired and used similar tactics on”.",
+    "kind": "target",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “that’s definitely him”: referent not established (The pronoun appears to identify someone, but the supplied text does not establish who that person is): Leave unlinked when the intended person cannot be established from the available comment or thread text. Example: “Yuuup that's definitely him . Remember him from the old”.",
+    "kind": "target",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k3"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “him” to the specific referent established by the comment or thread, and leave it unlinked when no referent can be established.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“him”: the thread’s named subject",
+    "description": "The pronoun refers to the person identified by the post title or broader thread context.",
+    "occurrence_ids": [
+     "reddit:comment:dsuk4fi:0",
+     "reddit:comment:dxh7o21:2",
+     "reddit:comment:dxuu8fc:2",
+     "reddit:comment:dzifcj9:0"
+    ],
+    "treatment": "Link to the specific person established as the subject of the post or thread.",
+    "basis": "stated",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "Good for him . I can't think of a",
+    "quote_occurrence_id": "reddit:comment:dsuk4fi:0",
+    "requirement": {
+     "text": "Usage “him”: the thread’s named subject (The pronoun refers to the person identified by the post title or broader thread context): Link to the specific person established as the subject of the post or thread. Example: “Good for him . I can't think of a”.",
+     "kind": "target",
+     "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“him”: pointing back to someone named nearby",
+    "description": "The pronoun refers anaphorically to a person named elsewhere in the comment.",
+    "occurrence_ids": [
+     "reddit:comment:dtalzlh:12",
+     "reddit:comment:e6m19oa:6",
+     "reddit:comment:e6syg8v:5",
+     "reddit:comment:ebfg1li:11",
+     "reddit:comment:eghwb8e:2",
+     "reddit:comment:ej0zyay:2",
+     "reddit:comment:epm1lo3:12"
+    ],
+    "treatment": "Link to the specific person identified by the nearby name or description in the comment.",
+    "basis": "stated",
+    "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "He's attempted to oust McCabe, to get him fired and used similar tactics on",
+    "quote_occurrence_id": "reddit:comment:dtalzlh:12",
+    "requirement": {
+     "text": "Usage “him”: pointing back to someone named nearby (The pronoun refers anaphorically to a person named elsewhere in the comment): Link to the specific person identified by the nearby name or description in the comment. Example: “He's attempted to oust McCabe, to get him fired and used similar tactics on”.",
+     "kind": "target",
+     "clause": "The pronoun “him” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“that’s definitely him”: referent not established",
+    "description": "The pronoun appears to identify someone, but the supplied text does not establish who that person is.",
+    "occurrence_ids": [
+     "reddit:comment:eea5ao0:0"
+    ],
+    "treatment": "Leave unlinked when the intended person cannot be established from the available comment or thread text.",
+    "basis": "stated",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Yuuup that's definitely him . Remember him from the old",
+    "quote_occurrence_id": "reddit:comment:eea5ao0:0",
+    "requirement": {
+     "text": "Usage “that’s definitely him”: referent not established (The pronoun appears to identify someone, but the supplied text does not establish who that person is): Leave unlinked when the intended person cannot be established from the available comment or thread text. Example: “Yuuup that's definitely him . Remember him from the old”.",
+     "kind": "target",
+     "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “him” to the specific referent established by the comment or thread, and leave it unlinked when no referent can be established.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 11.439,
+  "P1": 10.465
+ }
+}

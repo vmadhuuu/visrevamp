@@ -1,0 +1,66 @@
+{
+ "_note": "AGENT-PROPOSED reading (gpt-5.6-sol, 2026-11-11) of the sentence below, kept as recorded for tests and the browser walkthrough; not reviewer-authored.",
+ "case_id": "reddit-el-money",
+ "convention": {
+  "statement": "“money” links to the United States dollar when it refers to US currency; money in general, the concept, stays as it is.",
+  "applies_when": "a mention of money",
+  "granularity": "the currency, not money in general",
+  "authority": "",
+  "exceptions": "money in general"
+ },
+ "interpretation": {
+  "summary": "For mentions of “money,” link to the United States dollar only when the mention refers specifically to US currency. Mentions of money as the general concept are excluded and retain their existing treatment.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "money"
+    ],
+    "clause": "a mention of money",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The United States dollar when “money” denotes US currency.",
+   "entity": {
+    "id": "Q4917",
+    "label": "United States dollar"
+   },
+   "instance_of": [],
+   "constraints": [],
+   "clause": "“money” links to the United States dollar when it refers to US currency"
+  },
+  "abstain_when": "Abstain from changing the link when context does not establish that “money” refers to US currency.",
+  "assumptions": [
+   {
+    "text": "If the context is insufficient to distinguish US currency from money in general, no new United States dollar link should be proposed.",
+    "clause": ""
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "The mention must refer to US currency.",
+    "kind": "applicability",
+    "clause": "when it refers to US currency",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Exclude money in general or money as a concept; it stays as it is.",
+    "kind": "exclusion",
+    "clause": "money in general, the concept, stays as it is.",
+    "origin": "convention.statement"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5",
+  "relations_checked": true,
+  "unsupported": []
+ }
+}

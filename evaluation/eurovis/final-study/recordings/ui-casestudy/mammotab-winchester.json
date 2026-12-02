@@ -1,0 +1,225 @@
+{
+ "checks": {},
+ "choices": {
+  "19b50d813d28f28a414fe5e5": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Constituency: Winchester",
+    "In constituency   since: United Kingdom general election, 2010"
+   ],
+   "missing_referent_name": "Winchester",
+   "occurrence_id": "mammotab:DEX12G6V:6:0",
+   "reason": "The row denotes the modern United Kingdom parliamentary constituency associated with the 2010 general election, but that entity is not among the supplied candidates. Q60576145 is the historical Parliament of England constituency and does not match the 2010 context."
+  },
+  "397b5b89cfad28266d329e16": {
+   "decision": "select",
+   "entity_id": "Q874300",
+   "evidence": [
+    "Constituency: Winchester",
+    "column 2: Tories",
+    "column 3: UK general election, 2010"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:FHXYPZT3:10:0",
+   "reason": "The constituency header and 2010 UK general-election context identify the modern United Kingdom parliamentary constituency."
+  },
+  "3a5a7aa23e7504e0fbfbc6c4": {
+   "decision": "select",
+   "entity_id": "Q1094226",
+   "evidence": [
+    "Name: Winchester",
+    "Country: England",
+    "Population: 116,595"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:ZTTLBLL7:74:0",
+   "reason": "The English place with the listed population of 116,595 is the larger City of Winchester non-metropolitan district, rather than the smaller city and unparished area."
+  },
+  "4137b7cdf2ec43538189e9ce": {
+   "decision": "select",
+   "entity_id": "Q874300",
+   "evidence": [
+    "Constituency: Winchester",
+    "column 2: Independent   (suspended from   Conservatives)",
+    "column 3: 2010 UK general election"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:KKACTOR8:7:0",
+   "reason": "The constituency header and 2010 UK general-election context identify the modern United Kingdom parliamentary constituency."
+  },
+  "e332e4860b5fbf4e3d41a660": {
+   "decision": "select",
+   "entity_id": "Q28968028",
+   "evidence": [
+    "Film: Winchester",
+    "Year: 2018   (39th)",
+    "Actress: Helen Mirren",
+    "Character: Sarah Winchester"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:VW75LLY7:52:2",
+   "reason": "The Film column, year, actress, and character identify the 2018 film Winchester."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "19625bc502a7e86cb6ec6ad6": {
+   "applicability": "applies",
+   "contextual_meaning": "“Winchester” denotes a United Kingdom parliamentary constituency in an election-related row.",
+   "evidence": [
+    "Constituency: Winchester",
+    "column 2: Tories",
+    "column 3: UK general election, 2010"
+   ],
+   "intended_target_description": "The Winchester constituency in the Parliament of the United Kingdom associated with the 2010 general election.",
+   "occurrence_id": "mammotab:FHXYPZT3:10:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Tories",
+     "associated with the UK general election, 2010"
+    ],
+    "names": [
+     "Winchester"
+    ],
+    "relationships": [],
+    "types": [
+     "United Kingdom parliamentary constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8aba1eb3ea25cd769daa17c2": {
+   "applicability": "applies",
+   "contextual_meaning": "“Winchester” denotes the English place whose population is listed as 116,595.",
+   "evidence": [
+    "Name: Winchester",
+    "Country: England",
+    "Population: 116,595"
+   ],
+   "intended_target_description": "Winchester, the place in England identified in the row with a population of 116,595.",
+   "occurrence_id": "mammotab:ZTTLBLL7:74:0",
+   "retrieval_hints": {
+    "attributes": [
+     "England",
+     "population 116,595"
+    ],
+    "names": [
+     "Winchester"
+    ],
+    "relationships": [],
+    "types": [
+     "place",
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8d51602b1cd79632ce36fcca": {
+   "applicability": "applies",
+   "contextual_meaning": "“Winchester” denotes a United Kingdom parliamentary constituency in an election-related row.",
+   "evidence": [
+    "Constituency: Winchester",
+    "column 2: Independent   (suspended from   Conservatives)",
+    "column 3: 2010 UK general election"
+   ],
+   "intended_target_description": "The Winchester constituency in the Parliament of the United Kingdom associated with the 2010 general election.",
+   "occurrence_id": "mammotab:KKACTOR8:7:0",
+   "retrieval_hints": {
+    "attributes": [
+     "2010 UK general election",
+     "Independent (suspended from Conservatives)"
+    ],
+    "names": [
+     "Winchester"
+    ],
+    "relationships": [],
+    "types": [
+     "United Kingdom parliamentary constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d83b818fabeb339594c66b69": {
+   "applicability": "applies",
+   "contextual_meaning": "“Winchester” denotes the United Kingdom parliamentary constituency represented in the row.",
+   "evidence": [
+    "Constituency: Winchester",
+    "column 2: Conservative",
+    "In constituency   since: United Kingdom general election, 2010"
+   ],
+   "intended_target_description": "The Winchester constituency in the Parliament of the United Kingdom associated with the 2010 general election.",
+   "occurrence_id": "mammotab:DEX12G6V:6:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative",
+     "associated with the United Kingdom general election, 2010"
+    ],
+    "names": [
+     "Winchester"
+    ],
+    "relationships": [],
+    "types": [
+     "United Kingdom parliamentary constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "daa764beaa6d3c72b7a6e0a6": {
+   "applicability": "applies",
+   "contextual_meaning": "“Winchester” is the title of the film in which Helen Mirren played Sarah Winchester.",
+   "evidence": [
+    "Film: Winchester",
+    "Year: 2018   (39th)",
+    "Actress: Helen Mirren",
+    "Character: Sarah Winchester"
+   ],
+   "intended_target_description": "The film titled Winchester featuring Helen Mirren as Sarah Winchester.",
+   "occurrence_id": "mammotab:VW75LLY7:52:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2018"
+    ],
+    "names": [
+     "Winchester"
+    ],
+    "relationships": [
+     "features Helen Mirren",
+     "includes the character Sarah Winchester"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e559b577adbb6f30c9dd213b": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Winchester” is presented as a United States city on a 1981 tour date, but the row does not establish which same-named city it is and gives the venue as the Las Vegas Convention Center.",
+   "evidence": [
+    "City: Winchester",
+    "Date   (1981): September 6",
+    "column 3: United States",
+    "Venue: Las Vegas Convention Center"
+   ],
+   "intended_target_description": "An unspecified United States city named Winchester listed for the September 6, 1981 tour date.",
+   "occurrence_id": "mammotab:WBRLBK4X:37:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States",
+     "tour date September 6, 1981"
+    ],
+    "names": [
+     "Winchester"
+    ],
+    "relationships": [
+     "row lists Las Vegas Convention Center as venue"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": "The country narrows the reference only to the United States, where multiple places are named Winchester, while the listed Las Vegas venue does not uniquely establish which Winchester is intended."
+  }
+ }
+}

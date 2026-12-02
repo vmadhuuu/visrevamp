@@ -1,0 +1,89 @@
+{
+ "case": "reddit-el-history",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "redefines_target",
+   "reviewer_words": "“history” links to what it refers to",
+   "explanation": "It substitutes the thing whose past or record is meant for the entity that “history” itself refers to."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "redefines_target",
+   "reviewer_words": "“history” links to what it refers to",
+   "explanation": "Allowing a link to the conversation substitutes a related entity for the specific record denoted by “conversation history.”"
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "redefines_target",
+   "reviewer_words": "“history” links to what it refers to",
+   "explanation": "It links to the possessor whose history is meant rather than to what the mention “history” itself refers to."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly links a general use of “history” to Wikidata Q309."
+  },
+  "k4": {
+   "id": "k4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly leaves nonreferential idiomatic uses unlinked."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking to an identifiable specific referent, otherwise to Q309 for the general sense."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately restates the distinction between a specific referent and the general concept of history."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately preserves all stated cases that remain unlinked."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “history” to the specific thing whose past or record is meant, use the general history concept for broad historical time, and leave nonreferential idioms unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “conversation history”: a specific record: Link to the specific record or conversation established by the surrounding comment or thread."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “my country’s history”: the past of a named thing: Link to the specific country, organization, competition, or other entity whose history is meant, as established in context."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “in history”: history in general: Link to the general concept of history, Wikidata Q309."
+  },
+  {
+   "id": "k4",
+   "statement": "Usage “make their mark on history”: idiomatic use: Leave “history” unlinked when it is merely part of an idiom."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity referred to in the comment or thread when one is identifiable; otherwise, for the general sense, history (Q309)."
+  },
+  {
+   "id": "r1",
+   "statement": "Determine from the comment or its thread whether “history” refers to a specific entity—such as a particular work, event, organization, person, or group—or instead expresses the general concept history (Wikidata Q309)."
+  },
+  {
+   "id": "r2",
+   "statement": "Leave “history” unlinked when it does not refer to anything, including when it is an interjection, a form of address, or part of an idiom, or when its referent cannot be established."
+  }
+ ]
+}

@@ -1,0 +1,192 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-love",
+ "convention": {
+  "statement": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word love",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “love.” Resolve each occurrence contextually to the specific referent identifiable from the comment or thread; use love (Q316) only when the occurrence denotes love in general, and leave nonreferential or indeterminate occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "love"
+    ],
+    "clause": "the word love",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “love” in the comment or thread: a specific identifiable referent when present, otherwise the general concept love (Q316) when “love” itself is meant generally.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept love (Wikidata Q316)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “love” does not refer to anything, including an interjection, form of address, or part of an idiom, or when its referent cannot be established from the comment or thread.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine from the comment or its thread what “love” refers to.",
+    "kind": "target",
+    "clause": "“love” links to what it refers to in the comment or its thread",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Choose the specific entity when “love” names or stands for a particular work, event, organization, person, or group.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Choose love (Q316) only when “love” denotes the general concept rather than a specific object of affection.",
+    "kind": "target",
+    "clause": "otherwise the general concept love (Wikidata Q316)",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave interjections, forms of address, and occurrences that are part of an idiom unlinked because they do not refer to an entity.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom)",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave the occurrence unlinked when its referent cannot be established.",
+    "kind": "abstention",
+    "clause": "or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “love” to the specific object of affection identifiable from the comment or thread, using the general concept only for love itself and leaving nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “love the MCU movies”: directly named object (The object of affection is explicitly named immediately after “love.”): Link to the named person, work, organization, group, or other specific object of affection. Example: “I absolutely love the MCU movies, but Spider-Man said”.",
+    "kind": "target",
+    "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “love it”: context-dependent object (A pronoun, demonstrative, clause, or infinitive identifies an object recoverable from the surrounding comment, title, or thread): Resolve the object from the complement, nearby text, title, or thread and link to that specific referent when established. Example: “I love this move. It makes ryan explicitly”.",
+    "kind": "target",
+    "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “love and charity”: love in general (“Love” names the general moral or emotional concept rather than a particular object of affection): Link to the general concept love (Wikidata Q316). Example: “poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000”.",
+    "kind": "target",
+    "clause": "otherwise the general concept love (Wikidata Q316)",
+    "origin": "intent:stated:k3"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “love” to the specific object of affection identifiable from the comment or thread, using the general concept only for love itself and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“love the MCU movies”: directly named object",
+    "description": "The object of affection is explicitly named immediately after “love.”",
+    "occurrence_ids": [
+     "reddit:comment:ds2vl47:0",
+     "reddit:comment:e15uj5e:0"
+    ],
+    "treatment": "Link to the named person, work, organization, group, or other specific object of affection.",
+    "basis": "stated",
+    "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "I absolutely love the MCU movies, but Spider-Man said",
+    "quote_occurrence_id": "reddit:comment:ds2vl47:0",
+    "requirement": {
+     "text": "Usage “love the MCU movies”: directly named object (The object of affection is explicitly named immediately after “love.”): Link to the named person, work, organization, group, or other specific object of affection. Example: “I absolutely love the MCU movies, but Spider-Man said”.",
+     "kind": "target",
+     "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“love it”: context-dependent object",
+    "description": "A pronoun, demonstrative, clause, or infinitive identifies an object recoverable from the surrounding comment, title, or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dtkrwgv:0",
+     "reddit:comment:dujxwdc:1",
+     "reddit:comment:dun46i2:2",
+     "reddit:comment:eahb91n:3",
+     "reddit:post:7pxqgu:0",
+     "reddit:post:7vrnwh:2"
+    ],
+    "treatment": "Resolve the object from the complement, nearby text, title, or thread and link to that specific referent when established.",
+    "basis": "stated",
+    "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "I love this move. It makes ryan explicitly",
+    "quote_occurrence_id": "reddit:comment:dtkrwgv:0",
+    "requirement": {
+     "text": "Usage “love it”: context-dependent object (A pronoun, demonstrative, clause, or infinitive identifies an object recoverable from the surrounding comment, title, or thread): Resolve the object from the complement, nearby text, title, or thread and link to that specific referent when established. Example: “I love this move. It makes ryan explicitly”.",
+     "kind": "target",
+     "clause": "“love” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“love and charity”: love in general",
+    "description": "“Love” names the general moral or emotional concept rather than a particular object of affection.",
+    "occurrence_ids": [
+     "reddit:post:a9b94q:9"
+    ],
+    "treatment": "Link to the general concept love (Wikidata Q316).",
+    "basis": "stated",
+    "clause": "otherwise the general concept love (Wikidata Q316)",
+    "literal_treatment": "",
+    "quote": "poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000",
+    "quote_occurrence_id": "reddit:post:a9b94q:9",
+    "requirement": {
+     "text": "Usage “love and charity”: love in general (“Love” names the general moral or emotional concept rather than a particular object of affection): Link to the general concept love (Wikidata Q316). Example: “poverty and said they should focus on love and charity instead of \"consumerism.\" 10,000”.",
+     "kind": "target",
+     "clause": "otherwise the general concept love (Wikidata Q316)",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “love” to the specific object of affection identifiable from the comment or thread, using the general concept only for love itself and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 10.212,
+  "P1": 9.052
+ }
+}

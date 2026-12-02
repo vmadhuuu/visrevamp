@@ -1,0 +1,420 @@
+{
+ "sheets": {
+  "R1": {
+   "file": "R1_text_referents.csv",
+   "items": 136,
+   "conventions": 21,
+   "reviewer_A_equals_reviewer_B": true,
+   "sha256": "c6eda80d35a07ab3cc32344d0ce9eef0acc1f543a4c13e0d3bd3ae4a342f70ba",
+   "judgment_cells_filled": 0,
+   "rows_reproduced_from_source": 136,
+   "exactly_one_marked_mention": 136,
+   "qids_outside_convention_concept": 0,
+   "system_or_benchmark_qids_in_sheet": 0,
+   "forbidden_terms_in_context": [
+    [
+     "T050",
+     "predicted"
+    ],
+    [
+     "T052",
+     "predicted"
+    ],
+    [
+     "T115",
+     "Gold"
+    ],
+    [
+     "T115",
+     "gold"
+    ],
+    [
+     "T119",
+     "Gold"
+    ],
+    [
+     "T119",
+     "gold"
+    ]
+   ],
+   "forbidden_terms_note": "source text: 'collective narcissism predicted ...' (T050, T052); 'win Gold in the Women's Halfpipe' (T115, T119, the she convention)",
+   "order": "grouped by convention; seeded random order inside each convention"
+  },
+  "R2": {
+   "file": "R2_table_referents.csv",
+   "items": 91,
+   "conventions": 13,
+   "reviewer_A_equals_reviewer_B": true,
+   "sha256": "e3ae836c51c724fb2d6ac2c1e76dcbdd59a1640e0b9da469548e3af70c22e2b6",
+   "judgment_cells_filled": 0,
+   "rows_reproduced_from_source": 91,
+   "exactly_one_marked_mention": 91,
+   "qids_outside_convention_concept": 0,
+   "system_or_benchmark_qids_in_sheet": 0,
+   "forbidden_terms_in_context": [
+    [
+     "C018",
+     "B1"
+    ],
+    [
+     "C021",
+     "B1"
+    ],
+    [
+     "C022",
+     "B1"
+    ],
+    [
+     "C022",
+     "B1"
+    ],
+    [
+     "C022",
+     "B1"
+    ],
+    [
+     "C022",
+     "B1"
+    ],
+    [
+     "C023",
+     "B1"
+    ],
+    [
+     "C024",
+     "B1"
+    ],
+    [
+     "C024",
+     "B1"
+    ],
+    [
+     "C025",
+     "B1"
+    ],
+    [
+     "C025",
+     "B1"
+    ],
+    [
+     "C026",
+     "B1"
+    ],
+    [
+     "C030",
+     "B1"
+    ],
+    [
+     "C030",
+     "B1"
+    ],
+    [
+     "C031",
+     "B1"
+    ],
+    [
+     "C031",
+     "B1"
+    ],
+    [
+     "C031",
+     "B1"
+    ],
+    [
+     "C033",
+     "B1"
+    ],
+    [
+     "C033",
+     "B1"
+    ],
+    [
+     "C034",
+     "B1"
+    ],
+    [
+     "C034",
+     "B1"
+    ],
+    [
+     "C035",
+     "B1"
+    ],
+    [
+     "C035",
+     "B1"
+    ],
+    [
+     "C037",
+     "B1"
+    ],
+    [
+     "C037",
+     "B1"
+    ],
+    [
+     "C037",
+     "B1"
+    ],
+    [
+     "C039",
+     "B1"
+    ],
+    [
+     "C040",
+     "B1"
+    ],
+    [
+     "C040",
+     "B1"
+    ],
+    [
+     "C043",
+     "B1"
+    ],
+    [
+     "C043",
+     "B1"
+    ],
+    [
+     "C043",
+     "B1"
+    ]
+   ],
+   "forbidden_terms_note": "source text: Paralympic classification codes such as 'Men's tandem sprint B1-3' in the Event column of the cycling tables",
+   "order": "grouped by convention; seeded random order inside each convention",
+   "conventions_whose_items_appear_sorted_by_stratum": 0
+  }
+ },
+ "conventions": {
+  "reddit-el-animals": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q729",
+   "concept_label": "animal",
+   "recorded_wikidata_label": "animal"
+  },
+  "reddit-el-children": {
+   "template": "noun",
+   "items": 17,
+   "concept_qid": "Q7569",
+   "concept_label": "child",
+   "recorded_wikidata_label": "child"
+  },
+  "reddit-el-death": {
+   "template": "noun",
+   "items": 3,
+   "concept_qid": "Q4",
+   "concept_label": "death",
+   "recorded_wikidata_label": "death"
+  },
+  "reddit-el-discussion": {
+   "template": "noun",
+   "items": 6,
+   "concept_qid": "Q3030248",
+   "concept_label": "discussion",
+   "recorded_wikidata_label": "discussion"
+  },
+  "reddit-el-fans": {
+   "template": "noun",
+   "items": 3,
+   "concept_qid": "Q193432",
+   "concept_label": "fan",
+   "recorded_wikidata_label": "fan"
+  },
+  "reddit-el-fire": {
+   "template": "noun",
+   "items": 6,
+   "concept_qid": "Q3196",
+   "concept_label": "fire",
+   "recorded_wikidata_label": "fire"
+  },
+  "reddit-el-gold": {
+   "template": "noun",
+   "items": 9,
+   "concept_qid": "Q897",
+   "concept_label": "gold",
+   "recorded_wikidata_label": "gold"
+  },
+  "reddit-el-government": {
+   "template": "noun",
+   "items": 12,
+   "concept_qid": "Q7188",
+   "concept_label": "government",
+   "recorded_wikidata_label": "government"
+  },
+  "reddit-el-high-school": {
+   "template": "noun",
+   "items": 8,
+   "concept_qid": "Q9826",
+   "concept_label": "high school",
+   "recorded_wikidata_label": "high school"
+  },
+  "reddit-el-media": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q11033",
+   "concept_label": "mass media",
+   "recorded_wikidata_label": "mass media"
+  },
+  "reddit-el-power": {
+   "template": "noun",
+   "items": 7,
+   "concept_qid": "Q25107",
+   "concept_label": "power",
+   "recorded_wikidata_label": "power"
+  },
+  "reddit-el-prison": {
+   "template": "noun",
+   "items": 9,
+   "concept_qid": "Q40357",
+   "concept_label": "prison",
+   "recorded_wikidata_label": "prison"
+  },
+  "reddit-el-product": {
+   "template": "noun",
+   "items": 7,
+   "concept_qid": "Q2424752",
+   "concept_label": "product",
+   "recorded_wikidata_label": "product"
+  },
+  "reddit-el-question": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q189756",
+   "concept_label": "question",
+   "recorded_wikidata_label": "question"
+  },
+  "reddit-el-report": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q10870555",
+   "concept_label": "report",
+   "recorded_wikidata_label": "report"
+  },
+  "reddit-el-school": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q3914",
+   "concept_label": "school",
+   "recorded_wikidata_label": "school"
+  },
+  "reddit-el-she": {
+   "template": "pronoun",
+   "items": 7
+  },
+  "reddit-el-shooter": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q109648129",
+   "concept_label": "shooter",
+   "recorded_wikidata_label": "shooter"
+  },
+  "reddit-el-story": {
+   "template": "noun",
+   "items": 5,
+   "concept_qid": "Q1318295",
+   "concept_label": "narrative",
+   "recorded_wikidata_label": "narrative"
+  },
+  "reddit-el-video-games": {
+   "template": "noun",
+   "items": 4,
+   "concept_qid": "Q7889",
+   "concept_label": "video game",
+   "recorded_wikidata_label": "video game"
+  },
+  "reddit-el-workers": {
+   "template": "noun",
+   "items": 3,
+   "concept_qid": "Q327055",
+   "concept_label": "worker",
+   "recorded_wikidata_label": "worker"
+  },
+  "mammotab-athletics": {
+   "template": "table",
+   "items": 7
+  },
+  "mammotab-bolton": {
+   "template": "table",
+   "items": 3
+  },
+  "mammotab-buckingham": {
+   "template": "table",
+   "items": 4
+  },
+  "mammotab-c-rdoba": {
+   "template": "table",
+   "items": 1
+  },
+  "mammotab-cycling": {
+   "template": "table",
+   "items": 28
+  },
+  "mammotab-george-w-bush": {
+   "template": "table",
+   "items": 11
+  },
+  "mammotab-j2-league": {
+   "template": "table",
+   "items": 18
+  },
+  "mammotab-johnson": {
+   "template": "table",
+   "items": 4
+  },
+  "mammotab-julianne-moore": {
+   "template": "table",
+   "items": 3
+  },
+  "mammotab-minnesota": {
+   "template": "table",
+   "items": 4
+  },
+  "mammotab-richmond": {
+   "template": "table",
+   "items": 3
+  },
+  "mammotab-victoria": {
+   "template": "table",
+   "items": 1
+  },
+  "mammotab-winchester": {
+   "template": "table",
+   "items": 4
+  }
+ },
+ "leakage": {},
+ "packages": {
+  "A": {
+   "zip": "distribution/Convera_review_Reviewer_A.zip",
+   "sha256": "1a51cf7b6321b8ed5cf74050a18399da86b49667e0f783dd760be7418aac39ef",
+   "members": [
+    "Reviewer_A/INSTRUCTIONS.md",
+    "Reviewer_A/R1_text_referents.csv",
+    "Reviewer_A/R2_table_referents.csv"
+   ],
+   "only_own_blank_sheets_and_instructions": true
+  },
+  "B": {
+   "zip": "distribution/Convera_review_Reviewer_B.zip",
+   "sha256": "8f3302fcabb1a281dce946b7461e4d4fd2c7c5a3b482ad652e8ac28eb0dfd49a",
+   "members": [
+    "Reviewer_B/INSTRUCTIONS.md",
+    "Reviewer_B/R1_text_referents.csv",
+    "Reviewer_B/R2_table_referents.csv"
+   ],
+   "only_own_blank_sheets_and_instructions": true
+  }
+ },
+ "inputs_unchanged": {
+  "references/README.md": "44f80686a1c8c84c625df32bbf11a7a0bc8dd15317a4e15672187055621faebf",
+  "references/keys/R1_items.json": "c7a565efe4b5125d905a1a787ca84d96252beb88d861f79852d1f4660c2387b1",
+  "references/keys/R2_items.json": "7ea0108b1d79bf3cea6ac98d1273b6535e012a8fe50148723efa22b9414b1f2a",
+  "references/reviewer_A/R1_text_referents.csv": "c6eda80d35a07ab3cc32344d0ce9eef0acc1f543a4c13e0d3bd3ae4a342f70ba",
+  "references/reviewer_A/R2_table_referents.csv": "e3ae836c51c724fb2d6ac2c1e76dcbdd59a1640e0b9da469548e3af70c22e2b6",
+  "references/reviewer_B/R1_text_referents.csv": "c6eda80d35a07ab3cc32344d0ce9eef0acc1f543a4c13e0d3bd3ae4a342f70ba",
+  "references/reviewer_B/R2_table_referents.csv": "e3ae836c51c724fb2d6ac2c1e76dcbdd59a1640e0b9da469548e3af70c22e2b6",
+  "references/sample_design.json": "5cc1ee23f53c19e8aa4a6085508287cfc4eadaa6d047c33f3992fca8f79f9b3e"
+ }
+}

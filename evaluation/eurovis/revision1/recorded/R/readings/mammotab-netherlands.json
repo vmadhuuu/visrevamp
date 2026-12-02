@@ -1,0 +1,298 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "mammotab-netherlands",
+ "condition": "R",
+ "convention": {
+  "statement": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Netherlands",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Netherlands,” use the table context to identify the specific same-named entity denoted. If the table does not establish a unique entity, preserve the existing annotation by abstaining.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Netherlands"
+    ],
+    "clause": "cells whose value is Netherlands",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Netherlands” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the column header, caption, and rest of the row do not establish which specific entity the cell denotes, leave the occurrence unresolved and preserve its current annotation.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine the entity denoted in the table by reading the column header, caption, and rest of the row, including distinctions among same-named entities such as a place, sports team, national team, or political party.",
+    "kind": "target",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity is denoted, abstain and leave the cell’s existing annotation unchanged.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Netherlands” cell to the specific entity it denotes in the table context, and leave it unlinked when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Country” or “State”: the country (The cell identifies the country or member state associated with the row’s place, person, organization, event, or object): Link to the country established by the cell’s header and the other fields in its row. Example: “Country Name: De Chocoladefabriek; Town/City: Amsterdam Netherlands”.",
+    "kind": "target",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage Tour rows: the concert’s country (The cell supplies the country for a tour date whose headers are missing, duplicated, or misleading but whose city and venue identify the role): Use the tour-row structure, city, venue, and caption to identify the country entity despite defective headers. Example: “Europe Europe: 6 May 1984; Europe: Rotterdam; Europe: Ahoy Hall Netherlands”.",
+    "kind": "target",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Government”: the national government (The cell is in a Government field and denotes the governmental entity associated with the listed official website): Link to the government entity identified by the Government header and official website, rather than automatically to the country. Example: “Government Website: https://data.overheid.nl/ Netherlands”.",
+    "kind": "target",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Netherlands” in an indeterminate entity or placeholder row (The table provides no reliable semantic role or distinguishing row information for the cell): Leave the cell unlinked when its generic or inconsistent headers and row do not establish a specific entity. Example: “ICAO Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands Netherlands”.",
+    "kind": "target",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Netherlands” cell to the specific entity it denotes in the table context, and leave it unlinked when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Country” or “State”: the country",
+    "description": "The cell identifies the country or member state associated with the row’s place, person, organization, event, or object.",
+    "occurrence_ids": [
+     "mammotab:6X97D7BA:31:0",
+     "mammotab:6X97D7BA:32:0",
+     "mammotab:6X97D7BA:33:0",
+     "mammotab:6X97D7BA:34:0",
+     "mammotab:6X97D7BA:35:0",
+     "mammotab:6X97D7BA:36:0",
+     "mammotab:6X97D7BA:37:0",
+     "mammotab:6X97D7BA:38:0",
+     "mammotab:BP34NCMO:42:2",
+     "mammotab:BP34NCMO:43:2",
+     "mammotab:BP34NCMO:44:2",
+     "mammotab:BP34NCMO:45:2",
+     "mammotab:C6WY8NSK:33:0",
+     "mammotab:C6WY8NSK:33:1",
+     "mammotab:CEQS3AIL:65:0",
+     "mammotab:CUHNYSVE:58:0",
+     "mammotab:DID22HKQ:12:2",
+     "mammotab:DID22HKQ:14:2",
+     "mammotab:DID22HKQ:15:2",
+     "mammotab:DRKN0KQ7:0:1",
+     "mammotab:DRKN0KQ7:34:1",
+     "mammotab:FH0YN7Q4:34:0",
+     "mammotab:FH0YN7Q4:35:0",
+     "mammotab:IBAJX44L:19:0",
+     "mammotab:LBQEXJWH:9:3",
+     "mammotab:LBQEXJWH:37:3",
+     "mammotab:MYUVPJUX:20:1",
+     "mammotab:NGTYR7JR:119:0",
+     "mammotab:O0KKTMVT:58:2",
+     "mammotab:O0KKTMVT:66:2",
+     "mammotab:PI2SZQZ1:13:4",
+     "mammotab:PI2SZQZ1:35:4",
+     "mammotab:QURX3O9B:42:0",
+     "mammotab:SNOGJT7X:124:0",
+     "mammotab:VAYOZWQ6:46:0",
+     "mammotab:YK6SQVDZ:31:0",
+     "mammotab:YQYY6QQZ:9:4",
+     "mammotab:YQYY6QQZ:17:4",
+     "mammotab:YQYY6QQZ:28:4",
+     "mammotab:YQYY6QQZ:29:4",
+     "mammotab:YQYY6QQZ:30:4",
+     "mammotab:YQYY6QQZ:38:4",
+     "mammotab:YQYY6QQZ:47:4"
+    ],
+    "treatment": "Link to the country established by the cell’s header and the other fields in its row.",
+    "basis": "stated",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Country Name: De Chocoladefabriek; Town/City: Amsterdam Netherlands",
+    "quote_occurrence_id": "mammotab:BP34NCMO:42:2",
+    "requirement": {
+     "text": "Usage “Country” or “State”: the country (The cell identifies the country or member state associated with the row’s place, person, organization, event, or object): Link to the country established by the cell’s header and the other fields in its row. Example: “Country Name: De Chocoladefabriek; Town/City: Amsterdam Netherlands”.",
+     "kind": "target",
+     "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly links a country-denoting occurrence to the country when the header and row establish that identity."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "Tour rows: the concert’s country",
+    "description": "The cell supplies the country for a tour date whose headers are missing, duplicated, or misleading but whose city and venue identify the role.",
+    "occurrence_ids": [
+     "mammotab:9GAVCUPC:42:2",
+     "mammotab:BXRZ0UVX:35:1",
+     "mammotab:FNJRQ9DB:35:2",
+     "mammotab:FNJRQ9DB:36:2",
+     "mammotab:FXEKOESJ:41:2",
+     "mammotab:MFTOJ0HX:45:2",
+     "mammotab:OHWD9IRM:45:2",
+     "mammotab:RQ5LMY86:24:2",
+     "mammotab:RZPSXHVW:14:2",
+     "mammotab:ZXDVQ1TN:47:2"
+    ],
+    "treatment": "Use the tour-row structure, city, venue, and caption to identify the country entity despite defective headers.",
+    "basis": "stated",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Europe Europe: 6 May 1984; Europe: Rotterdam; Europe: Ahoy Hall Netherlands",
+    "quote_occurrence_id": "mammotab:RZPSXHVW:14:2",
+    "requirement": {
+     "text": "Usage Tour rows: the concert’s country (The cell supplies the country for a tour date whose headers are missing, duplicated, or misleading but whose city and venue identify the role): Use the tour-row structure, city, venue, and caption to identify the country entity despite defective headers. Example: “Europe Europe: 6 May 1984; Europe: Rotterdam; Europe: Ahoy Hall Netherlands”.",
+     "kind": "target",
+     "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual rule to a tour table, using row and caption evidence to establish that the cell denotes the country."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Government”: the national government",
+    "description": "The cell is in a Government field and denotes the governmental entity associated with the listed official website.",
+    "occurrence_ids": [
+     "mammotab:YDJD2ZDJ:65:0"
+    ],
+    "treatment": "Link to the government entity identified by the Government header and official website, rather than automatically to the country.",
+    "basis": "stated",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Government Website: https://data.overheid.nl/ Netherlands",
+    "quote_occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+    "requirement": {
+     "text": "Usage “Government”: the national government (The cell is in a Government field and denotes the governmental entity associated with the listed official website): Link to the government entity identified by the Government header and official website, rather than automatically to the country. Example: “Government Website: https://data.overheid.nl/ Netherlands”.",
+     "kind": "target",
+     "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly allows the cell to link to a government rather than the country when the table establishes that the government is the entity denoted."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“Netherlands” in an indeterminate entity or placeholder row",
+    "description": "The table provides no reliable semantic role or distinguishing row information for the cell.",
+    "occurrence_ids": [
+     "mammotab:9AR80C74:31:1",
+     "mammotab:MPMW39DL:25:0",
+     "mammotab:MPMW39DL:25:1",
+     "mammotab:MPMW39DL:25:2",
+     "mammotab:MPMW39DL:25:3",
+     "mammotab:MPMW39DL:25:4"
+    ],
+    "treatment": "Leave the cell unlinked when its generic or inconsistent headers and row do not establish a specific entity.",
+    "basis": "stated",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "ICAO Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands Netherlands",
+    "quote_occurrence_id": "mammotab:MPMW39DL:25:2",
+    "requirement": {
+     "text": "Usage “Netherlands” in an indeterminate entity or placeholder row (The table provides no reliable semantic role or distinguishing row information for the cell): Leave the cell unlinked when its generic or inconsistent headers and row do not establish a specific entity. Example: “ICAO Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands Netherlands”.",
+     "kind": "target",
+     "clause": "When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It preserves the instruction to leave the cell unlinked when the table context does not establish a specific entity."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Netherlands” cell to the specific entity it denotes in the table context, and leave it unlinked when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both linking to the entity denoted by the cell in table context and leaving the cell unchanged when that context is inconclusive."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 60,
+  "total": 60,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 15.059,
+  "P1": 9.47,
+  "fidelity": 6.104
+ }
+}

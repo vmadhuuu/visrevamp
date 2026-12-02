@@ -1,0 +1,172 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-cycling",
+ "convention": {
+  "statement": "A table cell “Cycling” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Cycling",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose value is “Cycling”, use the table context to identify the specific entity denoted by that cell. If the table context does not establish a unique entity, abstain and leave the cell unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Cycling"
+    ],
+    "clause": "cells whose value is Cycling",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Cycling” in its table, determined from the column header, caption and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Cycling” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which entity the “Cycling” cell denotes, leave its existing state unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which one, the cell stays as it is.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Cycling” cell to the specific entity its table context denotes, leaving it unchanged only when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Cycling” in the Sport column (The column header and cycling event in each row use “Cycling” as the sport): Link to the cycling sport established by the Sport header and the cycling event described in the row. Example: “Sport Event: Men's bicycle road race/time trial CP4 Cycling”.",
+    "kind": "target",
+    "clause": "A table cell “Cycling” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Cycling” cell to the specific entity its table context denotes, leaving it unchanged only when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Cycling” in the Sport column",
+    "description": "The column header and cycling event in each row use “Cycling” as the sport.",
+    "occurrence_ids": [
+     "mammotab:6TM94K4F:33:1",
+     "mammotab:6TM94K4F:59:1",
+     "mammotab:6TM94K4F:60:1",
+     "mammotab:6TM94K4F:61:1",
+     "mammotab:6TM94K4F:62:1",
+     "mammotab:6TM94K4F:63:1",
+     "mammotab:6TM94K4F:64:1",
+     "mammotab:HTYJ3NEL:19:1",
+     "mammotab:HTYJ3NEL:20:1",
+     "mammotab:HTYJ3NEL:21:1",
+     "mammotab:HTYJ3NEL:39:1",
+     "mammotab:HTYJ3NEL:54:1",
+     "mammotab:K7SWN3P5:10:0",
+     "mammotab:K7SWN3P5:11:0",
+     "mammotab:K7SWN3P5:12:0",
+     "mammotab:K7SWN3P5:13:0",
+     "mammotab:K7SWN3P5:14:0",
+     "mammotab:K7SWN3P5:15:0",
+     "mammotab:K7SWN3P5:16:0",
+     "mammotab:K7SWN3P5:17:0",
+     "mammotab:K7SWN3P5:18:0",
+     "mammotab:K7SWN3P5:19:0",
+     "mammotab:K7SWN3P5:37:0",
+     "mammotab:K7SWN3P5:38:0",
+     "mammotab:K7SWN3P5:39:0",
+     "mammotab:K7SWN3P5:40:0",
+     "mammotab:K7SWN3P5:41:0",
+     "mammotab:K7SWN3P5:42:0",
+     "mammotab:K7SWN3P5:43:0",
+     "mammotab:K7SWN3P5:74:0",
+     "mammotab:K7SWN3P5:75:0",
+     "mammotab:K7SWN3P5:76:0",
+     "mammotab:K7SWN3P5:77:0",
+     "mammotab:K7SWN3P5:78:0",
+     "mammotab:K7SWN3P5:79:0",
+     "mammotab:K7SWN3P5:80:0"
+    ],
+    "treatment": "Link to the cycling sport established by the Sport header and the cycling event described in the row.",
+    "basis": "stated",
+    "clause": "A table cell “Cycling” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Sport Event: Men's bicycle road race/time trial CP4 Cycling",
+    "quote_occurrence_id": "mammotab:K7SWN3P5:10:0",
+    "requirement": {
+     "text": "Usage “Cycling” in the Sport column (The column header and cycling event in each row use “Cycling” as the sport): Link to the cycling sport established by the Sport header and the cycling event described in the row. Example: “Sport Event: Men's bicycle road race/time trial CP4 Cycling”.",
+     "kind": "target",
+     "clause": "A table cell “Cycling” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual disambiguation rule to a Sport-column usage, identifying the cycling sport from the header and row context."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Cycling” cell to the specific entity its table context denotes, leaving it unchanged only when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule that table context determines the specific entity and that unresolved cells remain unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 36,
+  "total": 36,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.628,
+  "P1": 9.307,
+  "fidelity": 5.037
+ },
+ "recorded_at": "2026-11-21T07:53:44+00:00"
+}

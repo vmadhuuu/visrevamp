@@ -1,0 +1,203 @@
+{
+ "reference_process": "single_author_ai_assisted",
+ "label": "author-adjudicated references (one adjudicator, the first author, assisted by preliminary AI suggestions); not independent ground truth",
+ "agreement_statistics": "none (single adjudicator)",
+ "reference_status": {
+  "R1": "not started",
+  "R2": "not started"
+ },
+ "text_all": {
+  "B0": {
+   "occurrences": 136,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  },
+  "B2": {
+   "occurrences": 136,
+   "coverage": {
+    "resolved": 0.5808823529411765,
+    "k": 79,
+    "n": 136,
+    "outside_scope": 0.0,
+    "withhold": 0.41911764705882354,
+    "actions": {
+     "withhold": 57,
+     "set_entity": 42,
+     "keep": 35,
+     "set_nil": 2
+    },
+    "wilson95": [
+     0.49685125602568986,
+     0.6604697571845244
+    ]
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  }
+ },
+ "text_nouns_matched": {
+  "B0": {
+   "occurrences": 129,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  },
+  "B2": {
+   "occurrences": 129,
+   "coverage": {
+    "resolved": 0.5891472868217055,
+    "k": 76,
+    "n": 129,
+    "outside_scope": 0.0,
+    "withhold": 0.4108527131782946,
+    "actions": {
+     "withhold": 53,
+     "set_entity": 39,
+     "keep": 35,
+     "set_nil": 2
+    },
+    "wilson95": [
+     0.5028661003673756,
+     0.6702726184760561
+    ]
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  },
+  "B1": {
+   "occurrences": 129,
+   "coverage": {
+    "resolved": 1.0,
+    "k": 129,
+    "n": 129,
+    "wilson95": [
+     0.9710823796001169,
+     1.0
+    ]
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  }
+ },
+ "text_thread_disjoint": {
+  "B0": {
+   "occurrences": 83,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  },
+  "B2": {
+   "occurrences": 83,
+   "coverage": {
+    "resolved": 0.6024096385542169,
+    "k": 50,
+    "n": 83,
+    "outside_scope": 0.0,
+    "withhold": 0.39759036144578314,
+    "actions": {
+     "withhold": 33,
+     "set_entity": 25,
+     "keep": 24,
+     "set_nil": 1
+    },
+    "wilson95": [
+     0.494848349222512,
+     0.7009106836057757
+    ]
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  }
+ },
+ "tables_weighted": {
+  "B0": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  },
+  "B2": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": 0.8131868131868132,
+    "k": 74,
+    "n": 91,
+    "outside_scope": 0.0,
+    "withhold": 0.18681318681318682,
+    "actions": {
+     "set_entity": 54,
+     "withhold": 17,
+     "keep": 20
+    },
+    "wilson95": [
+     0.7210405372363448,
+     0.8799624489296679
+    ]
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  }
+ },
+ "tables_sample_unweighted": {
+  "B0": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  },
+  "B2": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": 0.8131868131868132,
+    "k": 74,
+    "n": 91,
+    "outside_scope": 0.0,
+    "withhold": 0.18681318681318682,
+    "actions": {
+     "set_entity": 54,
+     "withhold": 17,
+     "keep": 20
+    },
+    "wilson95": [
+     0.7210405372363448,
+     0.8799624489296679
+    ]
+   },
+   "reference_dependent": "BLOCKED: the author has not confirmed the references for this sheet (single-author mode)"
+  }
+ },
+ "tables_population_coverage": {
+  "B0": {
+   "resolved": null,
+   "note": "not a decision procedure"
+  },
+  "B2": {
+   "resolved": 0.933852140077821,
+   "k": 240,
+   "n": 257,
+   "outside_scope": 0.0,
+   "withhold": 0.06614785992217899,
+   "actions": {
+    "set_entity": 54,
+    "keep": 186,
+    "withhold": 17
+   }
+  }
+ },
+ "failure_analysis_B2": {
+  "text": "BLOCKED",
+  "tables": "BLOCKED"
+ },
+ "notes": [
+  "Undecidable references are excluded from every correctness denominator and counted.",
+  "Tables: inverse-inclusion-probability weights of the predeclared stratified sample (sample_design.json); numerators and denominators of weighted rows are weighted counts; tables_sample_unweighted gives the raw sample counts.",
+  "Intervals: cluster bootstrap over conventions, 2000 resamples, seed 20261121 (score_fs.bootstrap, unchanged); coverage: Wilson.",
+  "Benchmark agreement is reported separately (summary/benchmark_agreement.json) and is not correctness under the convention."
+ ]
+}

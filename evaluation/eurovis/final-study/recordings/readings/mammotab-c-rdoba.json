@@ -1,0 +1,219 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-c-rdoba",
+ "convention": {
+  "statement": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Córdoba",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Córdoba”, infer the specific same-named entity denoted by the table’s column header, caption, and remaining row context. If that context is inconclusive, leave the current annotation unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Córdoba"
+    ],
+    "clause": "cells whose value is Córdoba",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Córdoba” in its table context, such as a place, sports team, national team, or political party.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave its current annotation unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which one, the cell stays as it is.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Córdoba” cell to the specific entity denoted by its table context, leaving it unchanged when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Córdoba” in the modern-city column (The cell names the modern city associated with the row’s Roman site and country): Link to the city identified by the column, country, notes, and other row details; leave unchanged if those details remain inconclusive. Example: “City (modern name) City (Roman name) Link to detailed circus article: Corduba; Country: Spain; Notes References (sorts on length and precision of location): lo…”.",
+    "kind": "target",
+    "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Córdoba” in the province column (The cell identifies the province associated with the political party in the other column): Link to the province indicated by the province column and the row’s party context; leave unchanged if the table cannot distinguish it. Example: “Province Party: UCR Córdoba”.",
+    "kind": "target",
+    "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Córdoba” in the city column (The cell identifies the city associated with the venue named in the other column): Link to the city indicated by the city column and venue context; leave unchanged if the table cannot distinguish the city. Example: “City Venue: Orfeo Superdomo Córdoba”.",
+    "kind": "target",
+    "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Córdoba” cell to the specific entity denoted by its table context, leaving it unchanged when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Córdoba” in the modern-city column",
+    "description": "The cell names the modern city associated with the row’s Roman site and country.",
+    "occurrence_ids": [
+     "mammotab:K1BOAA0O:41:1"
+    ],
+    "treatment": "Link to the city identified by the column, country, notes, and other row details; leave unchanged if those details remain inconclusive.",
+    "basis": "stated",
+    "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "City (modern name) City (Roman name) Link to detailed circus article: Corduba; Country: Spain; Notes References (sorts on length and precision of location): lo…",
+    "quote_occurrence_id": "mammotab:K1BOAA0O:41:1",
+    "requirement": {
+     "text": "Usage “Córdoba” in the modern-city column (The cell names the modern city associated with the row’s Roman site and country): Link to the city identified by the column, country, notes, and other row details; leave unchanged if those details remain inconclusive. Example: “City (modern name) City (Roman name) Link to detailed circus article: Corduba; Country: Spain; Notes References (sorts on length and precision of location): lo…”.",
+     "kind": "target",
+     "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a city usage using the column and row context, while preserving the inconclusive-case instruction."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Córdoba” in the province column",
+    "description": "The cell identifies the province associated with the political party in the other column.",
+    "occurrence_ids": [
+     "mammotab:WPET4XI1:57:0",
+     "mammotab:WPET4XI1:58:0",
+     "mammotab:WPET4XI1:59:0",
+     "mammotab:WPET4XI1:60:0",
+     "mammotab:WPET4XI1:61:0",
+     "mammotab:WPET4XI1:62:0",
+     "mammotab:WPET4XI1:63:0",
+     "mammotab:WPET4XI1:64:0",
+     "mammotab:WPET4XI1:65:0"
+    ],
+    "treatment": "Link to the province indicated by the province column and the row’s party context; leave unchanged if the table cannot distinguish it.",
+    "basis": "stated",
+    "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Province Party: UCR Córdoba",
+    "quote_occurrence_id": "mammotab:WPET4XI1:57:0",
+    "requirement": {
+     "text": "Usage “Córdoba” in the province column (The cell identifies the province associated with the political party in the other column): Link to the province indicated by the province column and the row’s party context; leave unchanged if the table cannot distinguish it. Example: “Province Party: UCR Córdoba”.",
+     "kind": "target",
+     "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a province usage using the column and row context, while preserving the inconclusive-case instruction."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Córdoba” in the city column",
+    "description": "The cell identifies the city associated with the venue named in the other column.",
+    "occurrence_ids": [
+     "mammotab:YMG90KP0:52:0",
+     "mammotab:YMG90KP0:53:0",
+     "mammotab:YMG90KP0:54:0",
+     "mammotab:Z4XEWHKU:57:0",
+     "mammotab:Z4XEWHKU:58:0"
+    ],
+    "treatment": "Link to the city indicated by the city column and venue context; leave unchanged if the table cannot distinguish the city.",
+    "basis": "stated",
+    "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "City Venue: Orfeo Superdomo Córdoba",
+    "quote_occurrence_id": "mammotab:YMG90KP0:52:0",
+    "requirement": {
+     "text": "Usage “Córdoba” in the city column (The cell identifies the city associated with the venue named in the other column): Link to the city indicated by the city column and venue context; leave unchanged if the table cannot distinguish the city. Example: “City Venue: Orfeo Superdomo Córdoba”.",
+     "kind": "target",
+     "clause": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a city usage using the column and row context, while preserving the inconclusive-case instruction."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Córdoba” cell to the specific entity denoted by its table context, leaving it unchanged when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the table-context target and the instruction to leave an inconclusive cell unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 15,
+  "total": 15,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.975,
+  "P1": 8.518,
+  "fidelity": 3.678
+ },
+ "recorded_at": "2026-11-21T07:57:41+00:00"
+}

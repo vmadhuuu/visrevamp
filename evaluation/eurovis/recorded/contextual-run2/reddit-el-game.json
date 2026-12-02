@@ -1,0 +1,336 @@
+{
+ "checks": {},
+ "choices": {
+  "2590fd5006a52764f380569a": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "#22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football history"
+   ],
+   "occurrence_id": "reddit:post:a060qq:3",
+   "reason": "The mention identifies the particular Texas A&M–LSU game ending 74–72 after seven overtimes. The supplied candidates include related teams and universities but not this event."
+  },
+  "2c9c94459019b77280ca0fda": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Little kid makes an impressive catch during the Pittsburgh Pirates vs San Diego Padres game"
+   ],
+   "occurrence_id": "reddit:post:8kf0m8:5",
+   "reason": "The mention denotes a particular Pirates–Padres baseball game. No candidate represents that match; Q5520118 is a pitching statistic, not the event."
+  },
+  "6713443f920b6e61d8a8b030": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Up in Spring there is a place called the Game Preserve."
+   ],
+   "occurrence_id": "reddit:comment:e47yl44:1",
+   "reason": "“Game” is part of the proper name “Game Preserve,” referring to a venue or organization in Spring. None of the supplied candidates is that organization."
+  },
+  "6865179924daa87002421b34": {
+   "decision": "select",
+   "entity_id": "Q11410",
+   "evidence": [
+    "Since the Browns returned to the NFL, teams with a turnover margin of +5 or better in a game are 132-4-1."
+   ],
+   "occurrence_id": "reddit:comment:e5oxo0m:2",
+   "reason": "The indefinite phrase “a game” is generic rather than identifying one particular match, so it denotes the general concept of a game."
+  },
+  "8fb3560d49ff59bd75f559a2": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Tua Tagovailoa takes a horrible sack, then throws the game winning TD to win the ship for Alabama"
+   ],
+   "occurrence_id": "reddit:post:7p4vtu:2",
+   "reason": "“Game” refers to the particular championship football game won by Alabama, but that event is not among the supplied candidates."
+  },
+  "c2f2011e31b63e39b9ff0ce4": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "LeBron James surprises the assistant equipment manager for the Grizzles with his game worn shoes after the win in Memphis"
+   ],
+   "occurrence_id": "reddit:post:a4kwv9:4",
+   "reason": "In “game worn shoes,” the mention refers to the particular basketball game in Memphis during which the shoes were worn. That event is not among the supplied candidates."
+  },
+  "e53d5887c6acbf072b47d8cc": {
+   "decision": "select",
+   "entity_id": "Q25220272",
+   "evidence": [
+    "Crazy rally in a 'Spikeball' match, a sport that was featured on Shark Tank and gained popularity.",
+    "TIL Spikeball got kick started on The Shark. And that game is fun as hell."
+   ],
+   "occurrence_id": "reddit:comment:e4zpj2g:4",
+   "reason": "“That game” refers back to Spikeball as a sport; Q25220272 is roundnet, the ball sport also known as spikeball."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "06c9befc49aa54b332dba6ce": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The word describes a private activity the commenter used to play with their father involving the movie, but the activity is not identified as an established game or other knowledge-graph entity.",
+   "evidence": [
+    "Used to play a game with my dad involving this movie."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:ejatfgy:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The private game is described only through the participants and its association with the movie; no established referent is supplied."
+  },
+  "2efaa97d51723d17d54c6d7b": {
+   "applicability": "uncertain",
+   "contextual_meaning": "Refers to a particular match involving Germany, but the supplied context does not identify the opponent, competition, date, or result well enough to establish which match it was.",
+   "evidence": [
+    "Swedish captain asking how Germany’s game went"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:8uj9jk:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Germany"
+    ],
+    "relationships": [
+     "involved Germany"
+    ],
+    "types": [
+     "sporting event",
+     "match"
+    ]
+   },
+   "uncertainty_reason": "The occurrence denotes a specific match, but its identity cannot be established uniquely from the supplied title and metadata."
+  },
+  "57f8de4496970fcd3a4a54e3": {
+   "applicability": "applies",
+   "contextual_meaning": "In “game worn shoes,” the word refers to the particular game during which LeBron James wore the shoes, identified contextually as a win in Memphis involving the Grizzles.",
+   "evidence": [
+    "LeBron James surprises the assistant equipment manager for the Grizzles with his game worn shoes after the win in Memphis"
+   ],
+   "intended_target_description": "The basketball game in Memphis that was won by LeBron James's team and during which he wore the shoes given to the Grizzles assistant equipment manager.",
+   "occurrence_id": "reddit:post:a4kwv9:4",
+   "retrieval_hints": {
+    "attributes": [
+     "played in Memphis",
+     "a win"
+    ],
+    "names": [
+     "LeBron James",
+     "Grizzles"
+    ],
+    "relationships": [
+     "LeBron James wore the shoes during the game",
+     "involved the Grizzles"
+    ],
+    "types": [
+     "basketball game",
+     "sporting event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5919361645ff9b65ed002321": {
+   "applicability": "applies",
+   "contextual_meaning": "In “game winning TD,” the word refers to the particular championship game Alabama won after Tua Tagovailoa threw the decisive touchdown.",
+   "evidence": [
+    "Tua Tagovailoa takes a horrible sack, then throws the game winning TD to win the ship for Alabama"
+   ],
+   "intended_target_description": "The particular championship football game won by Alabama on Tua Tagovailoa's game-winning touchdown pass.",
+   "occurrence_id": "reddit:post:7p4vtu:2",
+   "retrieval_hints": {
+    "attributes": [
+     "won by Alabama",
+     "decided by a Tua Tagovailoa touchdown pass"
+    ],
+    "names": [],
+    "relationships": [
+     "featured Tua Tagovailoa",
+     "won by Alabama"
+    ],
+    "types": [
+     "American football game",
+     "championship game"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6818e1e2fdc91108b1b4db87": {
+   "applicability": "applies",
+   "contextual_meaning": "“that game” refers back to Spikeball, described in the thread as a sport.",
+   "evidence": [
+    "Crazy rally in a 'Spikeball' match, a sport that was featured on Shark Tank and gained popularity.",
+    "TIL Spikeball got kick started on The Shark. And that game is fun as hell."
+   ],
+   "intended_target_description": "Spikeball, the game or sport discussed in the thread.",
+   "occurrence_id": "reddit:comment:e4zpj2g:4",
+   "retrieval_hints": {
+    "attributes": [
+     "featured on Shark Tank"
+    ],
+    "names": [
+     "Spikeball"
+    ],
+    "relationships": [
+     "associated with Shark Tank"
+    ],
+    "types": [
+     "sport",
+     "game"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6e971229b5115c8085a85ed5": {
+   "applicability": "applies",
+   "contextual_meaning": "“a game” is used generically in a statistical statement about any NFL game with a turnover margin of +5 or better.",
+   "evidence": [
+    "Since the Browns returned to the NFL, teams with a turnover margin of +5 or better in a game are 132-4-1."
+   ],
+   "intended_target_description": "The general concept of a game.",
+   "occurrence_id": "reddit:comment:e5oxo0m:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "game"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7027a22685b0dfd48b67ef50": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“Phillies game” denotes a particular Philadelphia Phillies game, but the opponent, date, and other identifying details are absent.",
+   "evidence": [
+    "Sisters at the Phillies game"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:81g5s8:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The context does not establish which Phillies game is meant."
+  },
+  "8e7a26caee015168294d9f39": {
+   "applicability": "applies",
+   "contextual_meaning": "“game” denotes the particular baseball match between the Pittsburgh Pirates and San Diego Padres during which a child made a catch.",
+   "evidence": [
+    "Little kid makes an impressive catch during the Pittsburgh Pirates vs San Diego Padres game"
+   ],
+   "intended_target_description": "The particular Pittsburgh Pirates versus San Diego Padres baseball game in which a child made an impressive catch.",
+   "occurrence_id": "reddit:post:8kf0m8:5",
+   "retrieval_hints": {
+    "attributes": [
+     "included an impressive catch by a child"
+    ],
+    "names": [],
+    "relationships": [
+     "between the Pittsburgh Pirates and San Diego Padres"
+    ],
+    "types": [
+     "baseball game",
+     "sporting event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9be48bb7a8665d1094589142": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“lift our game” is an idiom meaning to improve performance or effort, here in relation to security; it does not denote a game entity.",
+   "evidence": [
+    "We are going to need to lift our game generally on security."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:egvhmuy:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "a2a6432f9172e3f0f3be0903": {
+   "applicability": "applies",
+   "contextual_meaning": "Denotes the particular college football game in which Texas A&M defeated LSU 74–72 after seven overtime periods.",
+   "evidence": [
+    "#22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football history"
+   ],
+   "intended_target_description": "The Texas A&M versus LSU college football game that ended 74–72 in the seventh overtime.",
+   "occurrence_id": "reddit:post:a060qq:3",
+   "retrieval_hints": {
+    "attributes": [
+     "74–72 final score",
+     "seven overtime periods",
+     "described as the highest-scoring game in college football history"
+    ],
+    "names": [
+     "Texas A&M",
+     "LSU"
+    ],
+    "relationships": [
+     "Texas A&M defeated LSU"
+    ],
+    "types": [
+     "college football game",
+     "sporting event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a4cab40c3d9c4d2655f3a63b": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "Describes a requested hypothetical Assassin’s Creed game set in Japan, not an established specific work or the general concept of games.",
+   "evidence": [
+    "Would you kindly please develop an Assassin’s Creed game set in Japan during the Feudal and/or Edo period(s)."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:akvz16:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "ea26087301729c8299b6b8bb": {
+   "applicability": "applies",
+   "contextual_meaning": "“Game” is part of the proper name “Game Preserve,” a venue or organization in Spring.",
+   "evidence": [
+    "Up in Spring there is a place called the Game Preserve."
+   ],
+   "intended_target_description": "The venue or organization called the Game Preserve in Spring.",
+   "occurrence_id": "reddit:comment:e47yl44:1",
+   "retrieval_hints": {
+    "attributes": [
+     "located in Spring",
+     "$15 admission",
+     "allows re-entry without another charge"
+    ],
+    "names": [
+     "Game Preserve",
+     "The Game Preserve"
+    ],
+    "relationships": [],
+    "types": [
+     "arcade",
+     "venue",
+     "organization"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

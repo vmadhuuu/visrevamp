@@ -37,9 +37,11 @@ def test_table_cells_keep_their_real_tables(case_id):
         cell = o.cell
         assert cell.rows[cell.target_row_offset][cell.column_index] == o.surface
         header = cell.headers[cell.column_index]
-        assert header and not GENERIC.fullmatch(header)  # a verified, real header: never "colN"
-        assert not any(GENERIC.fullmatch(h) for h in cell.headers)
-        assert cell.provenance["header_check"] == "verified source headers"  # the source's own header, checked
+        assert not any(GENERIC.fullmatch(h) for h in cell.headers)  # never an anonymised "colN"
+        if header:  # a shown header is the source's own, checked
+            assert cell.provenance["header_check"] == "verified source headers"
+        else:  # a predeclared population keeps cells whose header the source does not verify: missing stays missing (empty)
+            assert "predeclared" in case.provenance["selection"]
         assert o.features["column_header"] == header and o.document_id == cell.table_id
         assert o.predictions[0].source == case.working_reference and not o.references
 
@@ -49,7 +51,7 @@ def test_table_cases_open_as_their_real_tables(case_id):
     case = load_case(case_id)
     for o, item in zip(case.occurrences, annotation_cases(case), strict=True):
         assert item.table_context["headers"] == o.cell.headers and item.column_index == o.cell.column_index
-        assert item.table_context["source_header_provenance"]["verified"] is True  # the renderer's "verified" mark
+        assert item.table_context["source_header_provenance"]["verified"] is bool(o.cell.headers[o.cell.column_index])  # the renderer's mark is truthful
         assert item.row_context["values"][item.column_index] == o.surface
         assert item.dataset_metadata["medium"] == "table"
         assert item.dataset_metadata["working_annotation_source"] == f"prediction:{case.working_reference}"

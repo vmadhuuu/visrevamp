@@ -1,0 +1,225 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "mammotab-netherlands",
+ "convention": {
+  "statement": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Netherlands",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose value is “Netherlands,” use the table context to identify the specific same-named entity denoted by that cell. If the table does not establish a unique entity, retain the cell unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Netherlands"
+    ],
+    "clause": "cells whose value is Netherlands",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Netherlands” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the cell as it is.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine the entity from the column header, the caption and the rest of the row, choosing the specific same-named entity that the row means.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave the cell unchanged when the table does not establish which entity it denotes.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Netherlands” table cell to the specific entity its column and row identify, and leave it unlinked when the table provides insufficient evidence.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “Netherlands” in an identifiable country or state field (The column meaning and neighboring row values establish that the cell denotes the country or state): Link to the specific country or state entity established by the column and corroborating row values. Example: “Country Name: De Chocoladefabriek; Town/City: Amsterdam Netherlands”.",
+    "kind": "target",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “Netherlands” in a government field (The cell labels the government associated with a national government-data website rather than merely naming a place): Link to the specific government entity established by the Government column and its website. Example: “Government Website: https://data.overheid.nl/ Netherlands”.",
+    "kind": "target",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “Netherlands” with generic or corrupted fields (Generic repeated headers or placeholder-like row values do not establish what kind of entity the cell denotes): Leave the cell unlinked because neither its field nor the rest of the table establishes a specific entity. Example: “ICAO Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands Netherlands”.",
+    "kind": "target",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k3"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Netherlands” table cell to the specific entity its column and row identify, and leave it unlinked when the table provides insufficient evidence.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Netherlands” in an identifiable country or state field",
+    "description": "The column meaning and neighboring row values establish that the cell denotes the country or state.",
+    "occurrence_ids": [
+     "mammotab:6X97D7BA:31:0",
+     "mammotab:6X97D7BA:32:0",
+     "mammotab:6X97D7BA:33:0",
+     "mammotab:6X97D7BA:34:0",
+     "mammotab:6X97D7BA:35:0",
+     "mammotab:6X97D7BA:36:0",
+     "mammotab:6X97D7BA:37:0",
+     "mammotab:6X97D7BA:38:0",
+     "mammotab:9GAVCUPC:42:2",
+     "mammotab:BP34NCMO:42:2",
+     "mammotab:BP34NCMO:43:2",
+     "mammotab:BP34NCMO:44:2",
+     "mammotab:BP34NCMO:45:2",
+     "mammotab:BXRZ0UVX:35:1",
+     "mammotab:C6WY8NSK:33:0",
+     "mammotab:C6WY8NSK:33:1",
+     "mammotab:CEQS3AIL:65:0",
+     "mammotab:CUHNYSVE:58:0",
+     "mammotab:DID22HKQ:12:2",
+     "mammotab:DID22HKQ:14:2",
+     "mammotab:DID22HKQ:15:2",
+     "mammotab:DRKN0KQ7:0:1",
+     "mammotab:DRKN0KQ7:34:1",
+     "mammotab:FH0YN7Q4:34:0",
+     "mammotab:FH0YN7Q4:35:0",
+     "mammotab:FNJRQ9DB:35:2",
+     "mammotab:FNJRQ9DB:36:2",
+     "mammotab:FXEKOESJ:41:2",
+     "mammotab:IBAJX44L:19:0",
+     "mammotab:LBQEXJWH:9:3",
+     "mammotab:LBQEXJWH:37:3",
+     "mammotab:MFTOJ0HX:45:2",
+     "mammotab:MYUVPJUX:20:1",
+     "mammotab:NGTYR7JR:119:0",
+     "mammotab:O0KKTMVT:58:2",
+     "mammotab:O0KKTMVT:66:2",
+     "mammotab:OHWD9IRM:45:2",
+     "mammotab:PI2SZQZ1:13:4",
+     "mammotab:PI2SZQZ1:35:4",
+     "mammotab:QURX3O9B:42:0",
+     "mammotab:RQ5LMY86:24:2",
+     "mammotab:RZPSXHVW:14:2",
+     "mammotab:SNOGJT7X:124:0",
+     "mammotab:VAYOZWQ6:46:0",
+     "mammotab:YK6SQVDZ:31:0",
+     "mammotab:YQYY6QQZ:9:4",
+     "mammotab:YQYY6QQZ:17:4",
+     "mammotab:YQYY6QQZ:28:4",
+     "mammotab:YQYY6QQZ:29:4",
+     "mammotab:YQYY6QQZ:30:4",
+     "mammotab:YQYY6QQZ:38:4",
+     "mammotab:YQYY6QQZ:47:4",
+     "mammotab:ZXDVQ1TN:47:2"
+    ],
+    "treatment": "Link to the specific country or state entity established by the column and corroborating row values.",
+    "basis": "stated",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Country Name: De Chocoladefabriek; Town/City: Amsterdam Netherlands",
+    "quote_occurrence_id": "mammotab:BP34NCMO:42:2",
+    "requirement": {
+     "text": "Usage “Netherlands” in an identifiable country or state field (The column meaning and neighboring row values establish that the cell denotes the country or state): Link to the specific country or state entity established by the column and corroborating row values. Example: “Country Name: De Chocoladefabriek; Town/City: Amsterdam Netherlands”.",
+     "kind": "target",
+     "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Netherlands” in a government field",
+    "description": "The cell labels the government associated with a national government-data website rather than merely naming a place.",
+    "occurrence_ids": [
+     "mammotab:YDJD2ZDJ:65:0"
+    ],
+    "treatment": "Link to the specific government entity established by the Government column and its website.",
+    "basis": "stated",
+    "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Government Website: https://data.overheid.nl/ Netherlands",
+    "quote_occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+    "requirement": {
+     "text": "Usage “Netherlands” in a government field (The cell labels the government associated with a national government-data website rather than merely naming a place): Link to the specific government entity established by the Government column and its website. Example: “Government Website: https://data.overheid.nl/ Netherlands”.",
+     "kind": "target",
+     "clause": "A table cell “Netherlands” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Netherlands” with generic or corrupted fields",
+    "description": "Generic repeated headers or placeholder-like row values do not establish what kind of entity the cell denotes.",
+    "occurrence_ids": [
+     "mammotab:9AR80C74:31:1",
+     "mammotab:MPMW39DL:25:0",
+     "mammotab:MPMW39DL:25:1",
+     "mammotab:MPMW39DL:25:2",
+     "mammotab:MPMW39DL:25:3",
+     "mammotab:MPMW39DL:25:4"
+    ],
+    "treatment": "Leave the cell unlinked because neither its field nor the rest of the table establishes a specific entity.",
+    "basis": "stated",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "ICAO Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands Netherlands",
+    "quote_occurrence_id": "mammotab:MPMW39DL:25:2",
+    "requirement": {
+     "text": "Usage “Netherlands” with generic or corrupted fields (Generic repeated headers or placeholder-like row values do not establish what kind of entity the cell denotes): Leave the cell unlinked because neither its field nor the rest of the table establishes a specific entity. Example: “ICAO Country-city: Netherlands; IATA: Netherlands; Airport name: Netherlands; Notes: Netherlands Netherlands”.",
+     "kind": "target",
+     "clause": "When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Netherlands” table cell to the specific entity its column and row identify, and leave it unlinked when the table provides insufficient evidence.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 60,
+  "total": 60,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 13.885,
+  "P1": 7.265
+ }
+}

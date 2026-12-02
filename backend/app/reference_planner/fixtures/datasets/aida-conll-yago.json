@@ -5,42 +5,41 @@
  "task": "entity linking in news text",
  "split": "dev",
  "status": "prototype",
- "status_note": "Selected development-split mentions prepared for the reference planner; not the full corpus.",
+ "status_note": "Development-split Reuters mentions; AI links on the dataset's mention spans. AIDA and CleanCoNLL are withheld as evaluation gold.",
  "annotation_versions": [
-  {
-   "source": "aida",
-   "kind": "reference",
-   "label": "AIDA",
-   "description": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)"
-  },
-  {
-   "source": "cleanconll",
-   "kind": "reference",
-   "label": "CleanCoNLL",
-   "description": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)"
-  },
   {
    "source": "refined",
    "kind": "prediction",
    "label": "ReFinED",
-   "description": "AI entity linker (ReFinED, aida_model)"
-  },
-  {
-   "source": "prior_linker",
-   "kind": "prediction",
-   "label": "Prior linker",
-   "description": "context-free baseline linker (feasibility experiment)"
+   "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
   }
  ],
- "cases": [
-  "england",
-  "osce",
-  "wall-street",
-  "washington",
-  "world-cup"
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "AIDA original annotation",
+  "CleanCoNLL re-annotation"
  ],
- "workspace_dataset_id": "reference-planner-aida-dev",
  "document_source": "AIDA CoNLL dev document (Reuters); one row per mention",
  "license_note": "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; keep this repository private or strip the context fields before publishing.",
- "evaluation_withheld": []
+ "cases": [
+  "aida-conll-yago-australia",
+  "aida-conll-yago-belgium",
+  "aida-conll-yago-chicago",
+  "aida-conll-yago-detroit",
+  "aida-conll-yago-florida",
+  "aida-conll-yago-france",
+  "aida-conll-yago-kurdish",
+  "aida-conll-yago-lithuania",
+  "aida-conll-yago-milwaukee",
+  "aida-conll-yago-new-york",
+  "aida-conll-yago-northampton",
+  "aida-conll-yago-romania",
+  "aida-conll-yago-scotland",
+  "aida-conll-yago-wang",
+  "aida-conll-yago-washington"
+ ],
+ "provider_inference": {
+  "allowed": false,
+  "reason": "Reuters RCV1 text (licensed): not sent to an external provider without explicit authorization (REFERENCE_PROVIDER_AUTHORIZED_DATASETS)."
+ }
 }

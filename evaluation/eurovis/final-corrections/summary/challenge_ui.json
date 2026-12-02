@@ -1,0 +1,65 @@
+{
+ "armagh": {
+  "occurrence": "mammotab:ALB1TNDZ:2:0",
+  "card_action": "set_entity",
+  "concern": "wrong_target",
+  "expected": "keep_existing",
+  "diagnosis": {
+   "source": "incorrect_target",
+   "text": "Diagnosed: the wrong candidate was chosen → Set the right entity"
+  },
+  "options": [
+   "refinement-option-target_correction"
+  ],
+  "first_option_preview": {
+   "status": "achieves",
+   "text": "Achieves what you expected: keep its current annotation."
+  },
+  "authorized": false
+ },
+ "F13": {
+  "occurrence": "reddit:comment:ds269m0:4",
+  "card_action": "withhold",
+  "concern": "wrong_target",
+  "expected": "set_nil",
+  "diagnosis": {
+   "source": "semantic_applicability",
+   "text": "Diagnosed: a boundary of the convention's meaning → Refine the convention"
+  },
+  "options": [
+   "refinement-option-nil_correction",
+   "refinement-option-exception",
+   "refinement-option-target_correction"
+  ],
+  "exception_keeps_link_note": "Keeps the current link: excluding is not “no link”.",
+  "exception_preview": {
+   "status": "incomplete",
+   "text": "Does not achieve what you expected (carry no link (NIL)) for 1 of 1: still carries its current link: the fix excludes it from the convention, which keeps the link"
+  },
+  "nil_preview": {
+   "status": "achieves",
+   "text": "Achieves what you expected: carry no link (NIL)."
+  },
+  "authorized": false,
+  "p3_shown": "A reusable refinement needs the AI, which is not configured here."
+ },
+ "F12": {
+  "occurrence": "reddit:post:akvz16:3",
+  "card_action": "withhold",
+  "concern": "wrong_target",
+  "expected": null,
+  "diagnosis": {
+   "source": "insufficient_evidence",
+   "text": "Diagnosed: the evidence does not settle it → Withhold the proposal"
+  },
+  "options": [
+   "refinement-option-withhold",
+   "refinement-option-target_correction"
+  ],
+  "withhold_preview": {
+   "status": "no expectation stated",
+   "text": "B1 withhold ±1"
+  },
+  "authorized": false
+ }
+}

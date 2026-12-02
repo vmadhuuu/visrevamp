@@ -34,6 +34,15 @@
    "description": "name (for a phylum of Gram-positive bacteria) that has been ruled out of existence",
    "label": "Actinobacteria"
   },
+  "Q25323921": {
+   "claims": {
+    "P31": [
+     "Q67101749"
+    ]
+   },
+   "description": "class of transmembrane transport proteins",
+   "label": "Actinobacterial phage holin family"
+  },
   "Q25326": {
    "claims": {
     "P105": [
@@ -101,10 +110,87 @@
    },
    "description": "software for creating, analyzing and communicating quantitative decision models",
    "label": "Analytica"
+  },
+  "Q62573436": {
+   "claims": {
+    "P105": [
+     "Q38348"
+    ],
+    "P225": [
+     "Actinomycetota"
+    ],
+    "P31": [
+     "Q16521"
+    ]
+   },
+   "description": "phylum of bacteria",
+   "label": "Actinomycetota"
+  },
+  "Q81495186": {
+   "claims": {
+    "P31": [
+     "Q898273"
+    ]
+   },
+   "description": "InterPro domain",
+   "label": "Actinobacteria/chloroflexi VLRF1 release factor"
+  },
+  "Q83174580": {
+   "claims": {
+    "P31": [
+     "Q81505329"
+    ]
+   },
+   "description": "protein family",
+   "label": "Actinobacteria/chloroflexi VLRF1 release factor, protein family"
   }
  },
  "recorded_by": "backend/scripts/record_compilation_kg.py",
- "retrieved_at": "2026-11-05",
+ "retrieved_at": "2026-11-11",
+ "searches": {
+  "actinobacteria": [
+   {
+    "description": "name (for a phylum of Gram-positive bacteria) that has been ruled out of existence",
+    "id": "Q130914",
+    "label": "Actinobacteria"
+   },
+   {
+    "description": "class of bacteria",
+    "id": "Q26262282",
+    "label": "Actinobacteria"
+   },
+   {
+    "description": "InterPro domain",
+    "id": "Q81495186",
+    "label": "Actinobacteria/chloroflexi VLRF1 release factor"
+   },
+   {
+    "description": "class of transmembrane transport proteins",
+    "id": "Q25323921",
+    "label": "Actinobacterial phage holin family"
+   },
+   {
+    "description": "protein family",
+    "id": "Q83174580",
+    "label": "Actinobacteria/chloroflexi VLRF1 release factor, protein family"
+   },
+   {
+    "description": "phylum of bacteria",
+    "id": "Q62573436",
+    "label": "Actinomycetota"
+   },
+   {
+    "description": "scientific article published in 2015",
+    "id": "Q63819562",
+    "label": "Actinobacteria"
+   },
+   {
+    "description": "scientific article published on 21 October 2009",
+    "id": "Q51646765",
+    "label": "Actinobacteria as mutualists: general healthcare for insects?"
+   }
+  ]
+ },
  "selects": {
   "{\"constraints\": [[[\"P105\"], \"entity\", \"Q37517\"], [[\"P225\"], \"text\", \"Actinobacteria\"]], \"instance_of\": []}": [
    "Q26262282"

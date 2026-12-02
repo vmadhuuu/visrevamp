@@ -1,0 +1,162 @@
+{
+ "checks": {},
+ "choices": {
+  "460b5fea9a8538b516223741": {
+   "decision": "select",
+   "entity_id": "Q1318295",
+   "evidence": [
+    "My fingers *accidentally* deleted three key words that change the story entirely, and my mouth *accidentally* started asserting that false narrative to right-wing news outlets"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:duxt8rv:2",
+   "reason": "“Story” is used in the general sense of an account or narrative, matching narrative (Q1318295)."
+  },
+  "7bd539fc58f2091697613e19": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "NFL Rejects 'Please Stand' Ad from Veterans Group ",
+    "It's amazing that a school shooting happened today yet this story has taken more attention in the news cycle."
+   ],
+   "missing_referent_name": "NFL Rejects 'Please Stand' Ad from Veterans Group",
+   "occurrence_id": "reddit:comment:dt5hzls:1",
+   "reason": "“This story” refers to the specific news item identified by the document title, not to narrative in the general sense. None of the supplied candidates represents that news item or the event it reports."
+  },
+  "c9b3f7c464bd7ef8ec9b66ee": {
+   "decision": "select",
+   "entity_id": "Q1318295",
+   "evidence": [
+    "Let me tell you a little story about the Catholic Church, my boy."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ej40l42:0",
+   "reason": "The phrase refers generally to a narrative or account and does not establish a particular named work, matching narrative (Q1318295)."
+  },
+  "e84042c3cdf7f4ddd5c41daf": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: NFL Rejects 'Please Stand' Ad from Veterans Group",
+    "It's amazing that a school shooting happened today yet this story has taken more attention in the news cycle."
+   ],
+   "missing_referent_name": "NFL Rejects 'Please Stand' Ad from Veterans Group",
+   "occurrence_id": "reddit:comment:dt5hzls:1",
+   "reason": "“This story” denotes the specific news item about the NFL rejecting the veterans group's advertisement, not the general concept of narrative. No candidate represents that news item or event."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "32d492ce9e5acce621d8d336": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“What a story” is used as a stock exclamation rather than to identify a narrative or another entity.",
+   "evidence": [
+    "What a story, The Lameloid!"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dscn15y:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "3b11eb330d87e6829e4bba55": {
+   "applicability": "applies",
+   "contextual_meaning": "“This story” denotes the news item about the NFL rejecting the veterans group's advertisement, contrasted with coverage of a school shooting.",
+   "evidence": [
+    "NFL Rejects 'Please Stand' Ad from Veterans Group",
+    "It's amazing that a school shooting happened today yet this story has taken more attention in the news cycle."
+   ],
+   "intended_target_description": "The news story or event concerning the NFL's rejection of the veterans group's “Please Stand” advertisement.",
+   "occurrence_id": "reddit:comment:dt5hzls:1",
+   "retrieval_hints": {
+    "attributes": [
+     "concerns the rejection of an advertisement from a veterans group"
+    ],
+    "names": [
+     "NFL Rejects 'Please Stand' Ad from Veterans Group",
+     "Please Stand"
+    ],
+    "relationships": [
+     "the NFL rejected the advertisement",
+     "the advertisement was submitted by a veterans group"
+    ],
+    "types": [
+     "news story",
+     "event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6715f5ecde60bd2ab1c0c797": {
+   "applicability": "applies",
+   "contextual_meaning": "“Story” means the account or narrative shaped by the wording of the email, not a separately named work or entity.",
+   "evidence": [
+    "My fingers *accidentally* deleted three key words that change the story entirely, and my mouth *accidentally* started asserting that false narrative to right-wing news outlets"
+   ],
+   "intended_target_description": "The general concept of a narrative or account.",
+   "occurrence_id": "reddit:comment:duxt8rv:2",
+   "retrieval_hints": {
+    "attributes": [
+     "an account whose meaning can be changed by omitted words"
+    ],
+    "names": [
+     "narrative",
+     "story"
+    ],
+    "relationships": [],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b8cdc5a53e320bc4da842d2d": {
+   "applicability": "applies",
+   "contextual_meaning": "“A little story” is used in the general sense of a narrative or account about the Catholic Church; no particular named work is established.",
+   "evidence": [
+    "Let me tell you a little story about the Catholic Church, my boy."
+   ],
+   "intended_target_description": "The general concept of a narrative or story.",
+   "occurrence_id": "reddit:comment:ej40l42:0",
+   "retrieval_hints": {
+    "attributes": [
+     "an account about the Catholic Church"
+    ],
+    "names": [
+     "story",
+     "narrative"
+    ],
+    "relationships": [],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ce75d4b335e74c288348579f": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The demonstrative “that story” indicates some particular account, but the available comment and title do not establish what account is meant.",
+   "evidence": [
+    "Doubt he will be able to tell that story to anyone",
+    "Wikileaks co-founder Julian Assange arrested after seven years in Ecuador's embassy in London, UK police say"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:ekm8lyb:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [
+     "possibly associated with Julian Assange, but the specific account is not established"
+    ],
+    "types": [
+     "account",
+     "narrative"
+    ]
+   },
+   "uncertainty_reason": "The referent of “that” depends on missing prior context; the document title alone does not identify the story he might tell."
+  }
+ }
+}

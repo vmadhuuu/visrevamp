@@ -1,0 +1,180 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-civil-war",
+ "convention": {
+  "statement": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word civil war",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of “civil war”: link it to the specific referent established by the article, use the general civil-war concept only for the general sense, and leave nonreferential or unestablishable cases unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "civil war"
+    ],
+    "clause": "the word civil war",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity that “civil war” names or stands for in the news article; otherwise, for the general sense, civil war (Q8465).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine from the news article what “civil war” refers to: use the specific entity when it names or stands for one, and use civil war (Q8465) only when it has the general sense.",
+    "kind": "target",
+    "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences that do not refer to anything, including an interjection, a form of address, or part of an idiom, must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences whose referent cannot be established must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “civil war” to the specific conflict it denotes in context, using the general civil-war concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the country’s 21 year long civil war”: country-specific conflict (The possessive country reference and duration identify a particular conflict discussed in the article): Link to the specific conflict identified by the country, duration, peace plan, and participants in the surrounding article. Example: “that ended the country's 21 year long civil war . The peacekeeping force will enforce”.",
+    "kind": "target",
+    "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “after a civil war” / “lost the civil war”: historical conflict (The mention denotes a particular historical conflict established by its participants, outcome, and surrounding events): Link to the specific historical conflict identified by the named sides, outcome, date, and location in context. Example: “by the Nationalists before they lost the civil war with the Communists and evacuated to”.",
+    "kind": "target",
+    "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “civil war” to the specific conflict it denotes in context, using the general civil-war concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the country’s 21 year long civil war”: country-specific conflict",
+    "description": "The possessive country reference and duration identify a particular conflict discussed in the article.",
+    "occurrence_ids": [
+     "mewsli:en-6398:0"
+    ],
+    "treatment": "Link to the specific conflict identified by the country, duration, peace plan, and participants in the surrounding article.",
+    "basis": "stated",
+    "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+    "literal_treatment": "",
+    "quote": "that ended the country's 21 year long civil war . The peacekeeping force will enforce",
+    "quote_occurrence_id": "mewsli:en-6398:0",
+    "requirement": {
+     "text": "Usage “the country’s 21 year long civil war”: country-specific conflict (The possessive country reference and duration identify a particular conflict discussed in the article): Link to the specific conflict identified by the country, duration, peace plan, and participants in the surrounding article. Example: “that ended the country's 21 year long civil war . The peacekeeping force will enforce”.",
+     "kind": "target",
+     "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual-reference rule to a country-specific conflict without changing the target."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“after a civil war” / “lost the civil war”: historical conflict",
+    "description": "The mention denotes a particular historical conflict established by its participants, outcome, and surrounding events.",
+    "occurrence_ids": [
+     "mewsli:en-1846:8",
+     "mewsli:en-6884:10"
+    ],
+    "treatment": "Link to the specific historical conflict identified by the named sides, outcome, date, and location in context.",
+    "basis": "stated",
+    "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+    "literal_treatment": "",
+    "quote": "by the Nationalists before they lost the civil war with the Communists and evacuated to",
+    "quote_occurrence_id": "mewsli:en-6884:10",
+    "requirement": {
+     "text": "Usage “after a civil war” / “lost the civil war”: historical conflict (The mention denotes a particular historical conflict established by its participants, outcome, and surrounding events): Link to the specific historical conflict identified by the named sides, outcome, date, and location in context. Example: “by the Nationalists before they lost the civil war with the Communists and evacuated to”.",
+     "kind": "target",
+     "clause": "“civil war” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept civil war (Wikidata Q8465).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual-reference rule to a historical conflict identified by contextual details without changing the target."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “civil war” to the specific conflict it denotes in context, using the general civil-war concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule to link to the contextually denoted specific conflict, use the general concept for generic senses, and leave indeterminate or nonreferential uses unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.521,
+  "P1": 8.589,
+  "fidelity": 4.374
+ },
+ "recorded_at": "2026-11-26T06:03:27+00:00"
+}

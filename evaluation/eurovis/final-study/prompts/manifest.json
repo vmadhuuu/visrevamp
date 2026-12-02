@@ -1,0 +1,75 @@
+{
+ "note": "System prompts copied verbatim from the frozen sources of the final-study run.",
+ "prompts": [
+  {
+   "file": "intent.txt",
+   "source": "reference_planner/intent.py",
+   "constant": "INTENT_SYSTEM",
+   "prompt_version": "intent-map-v3",
+   "source_sha256_16": "bbf4d383ac9dba86"
+  },
+  {
+   "file": "fidelity.txt",
+   "source": "reference_planner/intent.py",
+   "constant": "FIDELITY_SYSTEM",
+   "prompt_version": "intent-fidelity-v1",
+   "source_sha256_16": "bbf4d383ac9dba86"
+  },
+  {
+   "file": "p1_system.txt",
+   "source": "reference_planner/compiler.py",
+   "constant": "SYSTEM",
+   "prompt_version": "convention-compiler-v6",
+   "source_sha256_16": "4ccd767cf9c29d4e"
+  },
+  {
+   "file": "p1_intent.txt",
+   "source": "reference_planner/compiler.py",
+   "constant": "INTENT",
+   "prompt_version": "intent-v2",
+   "source_sha256_16": "4ccd767cf9c29d4e"
+  },
+  {
+   "file": "p1_examples.txt",
+   "source": "reference_planner/compiler.py",
+   "constant": "EXAMPLES",
+   "prompt_version": "convention-compiler-v6",
+   "source_sha256_16": "4ccd767cf9c29d4e"
+  },
+  {
+   "file": "p1_revision.txt",
+   "source": "reference_planner/compiler.py",
+   "constant": "REVISION",
+   "prompt_version": "convention-compiler-v6",
+   "source_sha256_16": "4ccd767cf9c29d4e"
+  },
+  {
+   "file": "p2a_assess.txt",
+   "source": "reference_planner/contextual.py",
+   "constant": "ASSESS_SYSTEM",
+   "prompt_version": "contextual-assess-v2",
+   "source_sha256_16": "be8aecceae20e604"
+  },
+  {
+   "file": "p2b_select.txt",
+   "source": "reference_planner/contextual.py",
+   "constant": "SELECT_SYSTEM",
+   "prompt_version": "contextual-select-v2",
+   "source_sha256_16": "be8aecceae20e604"
+  },
+  {
+   "file": "p2_check.txt",
+   "source": "reference_planner/contextual.py",
+   "constant": "CHECK_SYSTEM",
+   "prompt_version": "contextual-requirement-v1",
+   "source_sha256_16": "be8aecceae20e604"
+  },
+  {
+   "file": "p3_refine.txt",
+   "source": "reference_planner/refinement.py",
+   "constant": "REFINE_SYSTEM",
+   "prompt_version": "counterexample-refinement-v1",
+   "source_sha256_16": "e40d183b4349a329"
+  }
+ ]
+}

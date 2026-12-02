@@ -4775,7 +4775,7 @@
    "unresolved": 2
   },
   "candidate_titles": "each top-k candidate named by its own QID from the local Wikidata label store (ReFinED's top-k repeats the top entity's title); an unresolved QID is shown as the QID",
-  "selection": "kept from the earlier build, which ranked surfaces with >= 3 mentions by (mentions disputed by the dataset's gold + entity/boundary annotator splits) x log2(1 + documents): selected WITH gold, although the case no longer contains it",
+  "selection": "label-blind: surfaces with >= 3 mentions, ranked by (links off the surface's most frequent link + low-confidence links + NIL among links) x log2(1 + documents); top 15",
   "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
   "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0."
  }

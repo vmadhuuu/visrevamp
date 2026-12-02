@@ -1,0 +1,488 @@
+{
+ "_note": "Instantiated from protocol.json's templates before any inference; frozen.",
+ "frozen_at": "2026-11-21T07:36:52+00:00",
+ "cases": {
+  "reddit-el-report": {
+   "template": "noun",
+   "inputs": {
+    "surface": "report",
+    "concept_qid": "Q10870555",
+    "concept_label": "report"
+   },
+   "convention": {
+    "statement": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word report",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-animals": {
+   "template": "noun",
+   "inputs": {
+    "surface": "animals",
+    "concept_qid": "Q729",
+    "concept_label": "animal"
+   },
+   "convention": {
+    "statement": "“animals” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept animal (Wikidata Q729). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word animals",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-power": {
+   "template": "noun",
+   "inputs": {
+    "surface": "power",
+    "concept_qid": "Q25107",
+    "concept_label": "power"
+   },
+   "convention": {
+    "statement": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word power",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-government": {
+   "template": "noun",
+   "inputs": {
+    "surface": "government",
+    "concept_qid": "Q7188",
+    "concept_label": "government"
+   },
+   "convention": {
+    "statement": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word government",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-shooter": {
+   "template": "noun",
+   "inputs": {
+    "surface": "shooter",
+    "concept_qid": "Q109648129",
+    "concept_label": "shooter"
+   },
+   "convention": {
+    "statement": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept shooter (Wikidata Q109648129). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word shooter",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-discussion": {
+   "template": "noun",
+   "inputs": {
+    "surface": "Discussion",
+    "concept_qid": "Q3030248",
+    "concept_label": "discussion"
+   },
+   "convention": {
+    "statement": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word Discussion",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-school": {
+   "template": "noun",
+   "inputs": {
+    "surface": "school",
+    "concept_qid": "Q3914",
+    "concept_label": "school"
+   },
+   "convention": {
+    "statement": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept school (Wikidata Q3914). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word school",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-question": {
+   "template": "noun",
+   "inputs": {
+    "surface": "question",
+    "concept_qid": "Q189756",
+    "concept_label": "question"
+   },
+   "convention": {
+    "statement": "“question” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept question (Wikidata Q189756). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word question",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-story": {
+   "template": "noun",
+   "inputs": {
+    "surface": "story",
+    "concept_qid": "Q1318295",
+    "concept_label": "narrative"
+   },
+   "convention": {
+    "statement": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word story",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-children": {
+   "template": "noun",
+   "inputs": {
+    "surface": "children",
+    "concept_qid": "Q7569",
+    "concept_label": "child"
+   },
+   "convention": {
+    "statement": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word children",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-video-games": {
+   "template": "noun",
+   "inputs": {
+    "surface": "video games",
+    "concept_qid": "Q7889",
+    "concept_label": "video game"
+   },
+   "convention": {
+    "statement": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word video games",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-death": {
+   "template": "noun",
+   "inputs": {
+    "surface": "death",
+    "concept_qid": "Q4",
+    "concept_label": "death"
+   },
+   "convention": {
+    "statement": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word death",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-product": {
+   "template": "noun",
+   "inputs": {
+    "surface": "product",
+    "concept_qid": "Q2424752",
+    "concept_label": "product"
+   },
+   "convention": {
+    "statement": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept product (Wikidata Q2424752). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word product",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-gold": {
+   "template": "noun",
+   "inputs": {
+    "surface": "gold",
+    "concept_qid": "Q897",
+    "concept_label": "gold"
+   },
+   "convention": {
+    "statement": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept gold (Wikidata Q897). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word gold",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-high-school": {
+   "template": "noun",
+   "inputs": {
+    "surface": "high school",
+    "concept_qid": "Q9826",
+    "concept_label": "high school"
+   },
+   "convention": {
+    "statement": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word high school",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-prison": {
+   "template": "noun",
+   "inputs": {
+    "surface": "prison",
+    "concept_qid": "Q40357",
+    "concept_label": "prison"
+   },
+   "convention": {
+    "statement": "“prison” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept prison (Wikidata Q40357). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word prison",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-she": {
+   "template": "pronoun",
+   "inputs": {
+    "surface": "she"
+   },
+   "convention": {
+    "statement": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "applies_when": "the pronoun she",
+    "granularity": "the specific entity referred to",
+    "authority": "",
+    "exceptions": "dummy or generic uses; referents the text does not establish"
+   }
+  },
+  "reddit-el-fire": {
+   "template": "noun",
+   "inputs": {
+    "surface": "fire",
+    "concept_qid": "Q3196",
+    "concept_label": "fire"
+   },
+   "convention": {
+    "statement": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word fire",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-workers": {
+   "template": "noun",
+   "inputs": {
+    "surface": "workers",
+    "concept_qid": "Q327055",
+    "concept_label": "worker"
+   },
+   "convention": {
+    "statement": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word workers",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-media": {
+   "template": "noun",
+   "inputs": {
+    "surface": "media",
+    "concept_qid": "Q11033",
+    "concept_label": "mass media"
+   },
+   "convention": {
+    "statement": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word media",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "reddit-el-fans": {
+   "template": "noun",
+   "inputs": {
+    "surface": "fans",
+    "concept_qid": "Q193432",
+    "concept_label": "fan"
+   },
+   "convention": {
+    "statement": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fan (Wikidata Q193432). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "applies_when": "the word fans",
+    "granularity": "the entity referred to; the general concept only for the general sense",
+    "authority": "",
+    "exceptions": "interjections, forms of address and idioms"
+   }
+  },
+  "mammotab-cycling": {
+   "template": "table",
+   "inputs": {
+    "surface": "Cycling"
+   },
+   "convention": {
+    "statement": "A table cell “Cycling” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Cycling",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-buckingham": {
+   "template": "table",
+   "inputs": {
+    "surface": "Buckingham"
+   },
+   "convention": {
+    "statement": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Buckingham",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-johnson": {
+   "template": "table",
+   "inputs": {
+    "surface": "Johnson"
+   },
+   "convention": {
+    "statement": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Johnson",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-j2-league": {
+   "template": "table",
+   "inputs": {
+    "surface": "J2 League"
+   },
+   "convention": {
+    "statement": "A table cell “J2 League” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is J2 League",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-richmond": {
+   "template": "table",
+   "inputs": {
+    "surface": "Richmond"
+   },
+   "convention": {
+    "statement": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Richmond",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-c-rdoba": {
+   "template": "table",
+   "inputs": {
+    "surface": "Córdoba"
+   },
+   "convention": {
+    "statement": "A table cell “Córdoba” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Córdoba",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-victoria": {
+   "template": "table",
+   "inputs": {
+    "surface": "Victoria"
+   },
+   "convention": {
+    "statement": "A table cell “Victoria” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Victoria",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-george-w-bush": {
+   "template": "table",
+   "inputs": {
+    "surface": "George W. Bush"
+   },
+   "convention": {
+    "statement": "A table cell “George W. Bush” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is George W. Bush",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-julianne-moore": {
+   "template": "table",
+   "inputs": {
+    "surface": "Julianne Moore"
+   },
+   "convention": {
+    "statement": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Julianne Moore",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-minnesota": {
+   "template": "table",
+   "inputs": {
+    "surface": "Minnesota"
+   },
+   "convention": {
+    "statement": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Minnesota",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-athletics": {
+   "template": "table",
+   "inputs": {
+    "surface": "Athletics"
+   },
+   "convention": {
+    "statement": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Athletics",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-winchester": {
+   "template": "table",
+   "inputs": {
+    "surface": "Winchester"
+   },
+   "convention": {
+    "statement": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Winchester",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  },
+  "mammotab-bolton": {
+   "template": "table",
+   "inputs": {
+    "surface": "Bolton"
+   },
+   "convention": {
+    "statement": "A table cell “Bolton” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "applies_when": "cells whose value is Bolton",
+    "granularity": "the specific entity the row describes",
+    "authority": "",
+    "exceptions": "cells whose table does not establish the entity"
+   }
+  }
+ }
+}

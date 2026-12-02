@@ -1,0 +1,19 @@
+{
+ "959a611eb7e261143a543644": {
+  "challenge": {
+   "feedback": "\"he's got a heart of gold\" is an idiom.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:edpzy5t:1"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "Being part of an idiom is a meaningful semantic distinction from referential uses of “gold”, but the current interpretation already states this distinction explicitly in the human-authoritative unlink requirement: “When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.” The occurrence therefore confirms the existing rule rather than establishing a missing refinement.",
+   "outcome": "no_generalization",
+   "rationale": "The reviewer expects NIL, and the current interpretation already requires NIL for idiomatic uses. It also already records “heart of gold” as the illustrative idiomatic usage. No accepted positive example conflicts with that treatment, and no narrower executable predicate or target correction is needed.",
+   "why_included": "The occurrence matched the declarative applicability condition because its surface is “gold”. Contextual inference then recognized that “gold” is part of “heart of gold” and does not independently refer to an entity, so it proposed no target."
+  }
+ }
+}

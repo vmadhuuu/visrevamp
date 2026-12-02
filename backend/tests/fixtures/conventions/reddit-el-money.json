@@ -1,0 +1,58 @@
+{
+  "_note": "A REVIEWER-AUTHORED convention and interpretation used by tests and the View 4 walkthrough (not agent output): the broad 'every money is the US dollar' correction, written as a convention so it can be challenged. The KG answers are recorded in kg/reddit-el-money.json by scripts/record_compilation_kg.py.",
+  "case_id": "reddit-el-money",
+  "convention": {
+    "statement": "In these Reddit discussions, money links to the United States dollar, the currency the Federal Reserve issues.",
+    "applies_when": "a mention of money",
+    "granularity": "the currency, not money in general",
+    "authority": "project annotation guideline, currencies",
+    "exceptions": ""
+  },
+  "interpretation": {
+    "summary": "A mention of money links to the United States dollar.",
+    "applies_when": [
+      {
+        "field": "surface",
+        "op": "in",
+        "values": [
+          "money"
+        ],
+        "clause": "a mention of money"
+      }
+    ],
+    "outside_scope": [],
+    "target": {
+      "description": "the currency the Federal Reserve issues (the United States dollar)",
+      "instance_of": [
+        {
+          "id": "Q8142",
+          "label": "currency"
+        }
+      ],
+      "constraints": [
+        {
+          "properties": [
+            "P562"
+          ],
+          "compare": "entity",
+          "clause": "the currency the Federal Reserve issues",
+          "value": {
+            "source": "literal",
+            "entity": {
+              "id": "Q53536",
+              "label": "Federal Reserve System"
+            }
+          }
+        }
+      ],
+      "clause": "links to the United States dollar"
+    },
+    "abstain_when": "no single currency matches",
+    "assumptions": [
+      {
+        "text": "The United States dollar is identified as the currency whose issuer (P562) is the Federal Reserve System.",
+        "clause": ""
+      }
+    ]
+  }
+}

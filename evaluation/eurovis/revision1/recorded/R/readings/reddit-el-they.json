@@ -1,0 +1,257 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-they",
+ "condition": "R",
+ "convention": {
+  "statement": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun they",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the pronoun “they,” select the specific entity identified by the comment or its thread. If the use is dummy or generic, or the text does not establish a referent, the occurrence must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "they"
+    ],
+    "clause": "the pronoun they",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific person, group, organization, thing, or work to which the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The target must be the specific entity—a person, group, organization, thing, or work—to which the pronoun refers in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "A dummy or generic use must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence must stay unlinked when its referent cannot be established from the text.",
+    "kind": "unlink",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “they” to the specific person, group, organization, thing, or work identifiable from the comment or thread; otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “they … Millennials”: later-named referent (The referent is identified shortly after the pronoun in the same comment): Link to the specific entity named later in the comment. Example: “What's interesting is what they (I guess we, I'm a college”.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “they”: nearby named referent (The pronoun points back to a person, group, or thing named in the surrounding text): Link to the specific entity named in the surrounding text that the pronoun points back to. Example: “table service. Only employees are the owners. They all use Square’s “enter tip amount””.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “they”: referent established by the title or thread (The pronoun relies on the post title or thread topic to identify its referent): Link to the specific entity established by the post title or thread context. Example: “They are also pretty resistant to rabies.”.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “They”: unspecified actors (The pronoun suggests responsible people or a group, but the supplied text does not establish who they are): Leave unlinked when the responsible people or group cannot be established from the comment, title, or thread text. Example: “They sure are doing a good job”.",
+    "kind": "target",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “they” to the specific person, group, organization, thing, or work identifiable from the comment or thread; otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“they … Millennials”: later-named referent",
+    "description": "The referent is identified shortly after the pronoun in the same comment.",
+    "occurrence_ids": [
+     "reddit:comment:dt4h0id:1"
+    ],
+    "treatment": "Link to the specific entity named later in the comment.",
+    "basis": "stated",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "What's interesting is what they (I guess we, I'm a college",
+    "quote_occurrence_id": "reddit:comment:dt4h0id:1",
+    "requirement": {
+     "text": "Usage “they … Millennials”: later-named referent (The referent is identified shortly after the pronoun in the same comment): Link to the specific entity named later in the comment. Example: “What's interesting is what they (I guess we, I'm a college”.",
+     "kind": "target",
+     "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“they”: nearby named referent",
+    "description": "The pronoun points back to a person, group, or thing named in the surrounding text.",
+    "occurrence_ids": [
+     "reddit:comment:dy1x6l9:3",
+     "reddit:comment:dz1e4p5:14",
+     "reddit:comment:eaex23a:4",
+     "reddit:comment:eixecw0:11",
+     "reddit:comment:eixecw0:4",
+     "reddit:post:8hgtbt:4"
+    ],
+    "treatment": "Link to the specific entity named in the surrounding text that the pronoun points back to.",
+    "basis": "stated",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "table service. Only employees are the owners. They all use Square’s “enter tip amount”",
+    "quote_occurrence_id": "reddit:comment:eixecw0:4",
+    "requirement": {
+     "text": "Usage “they”: nearby named referent (The pronoun points back to a person, group, or thing named in the surrounding text): Link to the specific entity named in the surrounding text that the pronoun points back to. Example: “table service. Only employees are the owners. They all use Square’s “enter tip amount””.",
+     "kind": "target",
+     "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“they”: referent established by the title or thread",
+    "description": "The pronoun relies on the post title or thread topic to identify its referent.",
+    "occurrence_ids": [
+     "reddit:comment:dxlzzpc:0",
+     "reddit:comment:dz1f6mn:0",
+     "reddit:comment:ejejxs2:0"
+    ],
+    "treatment": "Link to the specific entity established by the post title or thread context.",
+    "basis": "stated",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "They are also pretty resistant to rabies.",
+    "quote_occurrence_id": "reddit:comment:dz1f6mn:0",
+    "requirement": {
+     "text": "Usage “they”: referent established by the title or thread (The pronoun relies on the post title or thread topic to identify its referent): Link to the specific entity established by the post title or thread context. Example: “They are also pretty resistant to rabies.”.",
+     "kind": "target",
+     "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“They”: unspecified actors",
+    "description": "The pronoun suggests responsible people or a group, but the supplied text does not establish who they are.",
+    "occurrence_ids": [
+     "reddit:comment:efis9ab:0",
+     "reddit:comment:er16i3y:6"
+    ],
+    "treatment": "Leave unlinked when the responsible people or group cannot be established from the comment, title, or thread text.",
+    "basis": "stated",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "They sure are doing a good job",
+    "quote_occurrence_id": "reddit:comment:efis9ab:0",
+    "requirement": {
+     "text": "Usage “They”: unspecified actors (The pronoun suggests responsible people or a group, but the supplied text does not establish who they are): Leave unlinked when the responsible people or group cannot be established from the comment, title, or thread text. Example: “They sure are doing a good job”.",
+     "kind": "target",
+     "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “they” to the specific person, group, organization, thing, or work identifiable from the comment or thread; otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 15.177,
+  "P1": 11.898,
+  "fidelity": 3.191
+ }
+}

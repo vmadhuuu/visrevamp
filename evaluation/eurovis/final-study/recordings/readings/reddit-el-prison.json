@@ -1,0 +1,220 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-prison",
+ "convention": {
+  "statement": "“prison” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept prison (Wikidata Q40357). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word prison",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “prison” and link each referential occurrence to the entity it denotes in its comment or thread. Use the general prison concept only for the general sense; explicitly leave nonreferential, idiomatic, or indeterminate occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "prison"
+    ],
+    "clause": "the word prison",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The context-dependent referent of “prison”: a particular work, event, organization, person, or group when the mention names or stands for one; otherwise the general concept prison (Wikidata Q40357) when used in the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“prison” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept prison (Wikidata Q40357)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “prison” refers to in the comment or its thread: the specific entity when it names or stands for a particular work, event, organization, person or group; otherwise choose the general concept prison (Wikidata Q40357).",
+    "kind": "target",
+    "clause": "“prison” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept prison (Wikidata Q40357).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything because it is an interjection, a form of address, or part of an idiom must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence whose referent cannot be established must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each mention of “prison” to what it actually denotes in context, using the general prison concept only for ordinary incarceration and leaving nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “go to prison”: predicted or wished-for incarceration (The mention describes someone potentially, predictably, or deservedly being incarcerated): Link to the general concept prison (Wikidata Q40357), unless the thread establishes a particular facility. Example: “know is going to end up in prison . The question is, for what?”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “sentenced to years in prison”: a legal outcome (The mention reports that a person received, or avoided, a sentence of incarceration): Link to the general concept prison (Wikidata Q40357), unless a particular correctional facility is identified. Example: “has been sentenced to six years in prison for the sexual abuse of two”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “months in prison”: incarceration as a general condition (The mention refers generically to time spent incarcerated as the subject of research): Link to the general concept prison (Wikidata Q40357). Example: “Just 3 months in prison leads to reduced self-control, measured as”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “prison” to what it actually denotes in context, using the general prison concept only for ordinary incarceration and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“go to prison”: predicted or wished-for incarceration",
+    "description": "The mention describes someone potentially, predictably, or deservedly being incarcerated.",
+    "occurrence_ids": [
+     "reddit:comment:duoe6jc:7",
+     "reddit:comment:dylq07i:1",
+     "reddit:comment:e6dki1q:2",
+     "reddit:comment:ehaawg0:6"
+    ],
+    "treatment": "Link to the general concept prison (Wikidata Q40357), unless the thread establishes a particular facility.",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "know is going to end up in prison . The question is, for what?",
+    "quote_occurrence_id": "reddit:comment:dylq07i:1",
+    "requirement": {
+     "text": "Usage “go to prison”: predicted or wished-for incarceration (The mention describes someone potentially, predictably, or deservedly being incarcerated): Link to the general concept prison (Wikidata Q40357), unless the thread establishes a particular facility. Example: “know is going to end up in prison . The question is, for what?”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It treats ordinary incarceration as the general prison concept while allowing a particular contextually established prison referent."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“sentenced to years in prison”: a legal outcome",
+    "description": "The mention reports that a person received, or avoided, a sentence of incarceration.",
+    "occurrence_ids": [
+     "reddit:post:7sosi8:2",
+     "reddit:post:93k81w:0",
+     "reddit:post:9hows8:2",
+     "reddit:post:b0f9kx:2"
+    ],
+    "treatment": "Link to the general concept prison (Wikidata Q40357), unless a particular correctional facility is identified.",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "has been sentenced to six years in prison for the sexual abuse of two",
+    "quote_occurrence_id": "reddit:post:b0f9kx:2",
+    "requirement": {
+     "text": "Usage “sentenced to years in prison”: a legal outcome (The mention reports that a person received, or avoided, a sentence of incarceration): Link to the general concept prison (Wikidata Q40357), unless a particular correctional facility is identified. Example: “has been sentenced to six years in prison for the sexual abuse of two”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the general legal-incarceration sense to the general concept and permits a specific facility when that is what the mention contextually refers to."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“months in prison”: incarceration as a general condition",
+    "description": "The mention refers generically to time spent incarcerated as the subject of research.",
+    "occurrence_ids": [
+     "reddit:post:7w42kd:0"
+    ],
+    "treatment": "Link to the general concept prison (Wikidata Q40357).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "Just 3 months in prison leads to reduced self-control, measured as",
+    "quote_occurrence_id": "reddit:post:7w42kd:0",
+    "requirement": {
+     "text": "Usage “months in prison”: incarceration as a general condition (The mention refers generically to time spent incarcerated as the subject of research): Link to the general concept prison (Wikidata Q40357). Example: “Just 3 months in prison leads to reduced self-control, measured as”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly links prison used for incarceration as a general condition to the general prison concept."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “prison” to what it actually denotes in context, using the general prison concept only for ordinary incarceration and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves contextual referent linking, use of the general prison concept for the general sense, and unlinking of nonreferential or indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.507,
+  "P1": 11.522,
+  "fidelity": 7.804
+ },
+ "recorded_at": "2026-11-21T07:49:09+00:00"
+}

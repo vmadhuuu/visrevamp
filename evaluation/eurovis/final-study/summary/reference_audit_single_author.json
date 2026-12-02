@@ -1,0 +1,168 @@
+{
+ "reference_process": "single_author_ai_assisted",
+ "author_confirmed_rows": 0,
+ "sheets": {
+  "R1": {
+   "file": "R1_text_referents_review.csv",
+   "sha256": "853876b797c03c8a2dbfd79cfb617ee3acae40c3ce2103c52505dc3ebf800213",
+   "byte_order_mark": true,
+   "rows": 136,
+   "columns_match_sheet": true,
+   "items_match_keys": true,
+   "context_columns_identical_to_blank_sheet": true,
+   "author_confirmation_column_present": false,
+   "schema_valid_rows": 136,
+   "invalid_rows": [],
+   "rows_missing_confidence": [],
+   "rows_missing_reason": [],
+   "ai_answer": {
+    "entity": 68,
+    "undecidable": 61,
+    "none": 7
+   },
+   "ai_confidence": {
+    "high": 34,
+    "low": 102
+   },
+   "ai_flag": {
+    "ai_suggestion_flagged_for_check": 68,
+    "ai_placeholder_undecidable": 61,
+    "ai_suggestion_unflagged": 7
+   },
+   "qids": {
+    "distinct": 16,
+    "well_formed": true,
+    "with_recorded_wikidata_label": 16,
+    "labels": {
+     "Q4": "death",
+     "Q729": "animal",
+     "Q3196": "fire",
+     "Q3914": "school",
+     "Q7188": "government",
+     "Q7569": "child",
+     "Q7889": "video game",
+     "Q9826": "high school",
+     "Q11033": "mass media",
+     "Q25107": "power",
+     "Q40357": "prison",
+     "Q189756": "question",
+     "Q1318295": "narrative",
+     "Q2424752": "product",
+     "Q3030248": "discussion",
+     "Q109648129": "shooter"
+    }
+   },
+   "status": {
+    "author_confirmed": 0,
+    "author_genuinely_undecidable": 0,
+    "awaiting_author_verification": 136,
+    "of_which_ai_answer_to_confirm": 75,
+    "of_which_ai_placeholder_undecidable": 61
+   },
+   "structure": {
+    "ai_qid_rows_equal_to_convention_general_concept": 68,
+    "ai_qid_rows": 68,
+    "ai_specific_entity_suggestions": 0,
+    "pronoun_rows_with_ai_answer": 0,
+    "note": "Every AI QID is the convention's named general concept; every specific-referent reading was left as an AI placeholder. Scoring the AI answers as they stand would exclude exactly the occurrences where the conventions call for a specific entity, so they cannot stand in for references."
+   }
+  },
+  "R2": {
+   "file": "R2_table_referents_review.csv",
+   "sha256": "605e45daab1b22555fe1d5b62045f679ee766444a2f68a22ef95770f52ea5141",
+   "byte_order_mark": true,
+   "rows": 91,
+   "columns_match_sheet": true,
+   "items_match_keys": true,
+   "context_columns_identical_to_blank_sheet": true,
+   "author_confirmation_column_present": false,
+   "schema_valid_rows": 91,
+   "invalid_rows": [],
+   "rows_missing_confidence": [],
+   "rows_missing_reason": [],
+   "ai_answer": {
+    "entity": 56,
+    "undecidable": 35
+   },
+   "ai_confidence": {
+    "high": 24,
+    "low": 67
+   },
+   "ai_flag": {
+    "ai_suggestion_unflagged": 52,
+    "ai_placeholder_undecidable": 35,
+    "ai_suggestion_flagged_for_check": 4
+   },
+   "qids": {
+    "distinct": 8,
+    "well_formed": true,
+    "with_recorded_wikidata_label": 8,
+    "labels": {
+     "Q207": "George W. Bush",
+     "Q542": "athletics",
+     "Q1527": "Minnesota",
+     "Q80405": "Julianne Moore",
+     "Q172157": "Winchester",
+     "Q874300": "Winchester",
+     "Q2215841": "cycle sport",
+     "Q28968028": "Winchester"
+    }
+   },
+   "status": {
+    "author_confirmed": 0,
+    "author_genuinely_undecidable": 0,
+    "awaiting_author_verification": 91,
+    "of_which_ai_answer_to_confirm": 56,
+    "of_which_ai_placeholder_undecidable": 35
+   },
+   "structure": {
+    "ai_answer_by_convention": {
+     "mammotab-athletics": {
+      "entity:Q542": 7
+     },
+     "mammotab-bolton": {
+      "undecidable": 3
+     },
+     "mammotab-buckingham": {
+      "undecidable": 4
+     },
+     "mammotab-c-rdoba": {
+      "undecidable": 1
+     },
+     "mammotab-cycling": {
+      "entity:Q2215841": 28
+     },
+     "mammotab-george-w-bush": {
+      "entity:Q207": 11
+     },
+     "mammotab-j2-league": {
+      "undecidable": 18
+     },
+     "mammotab-johnson": {
+      "undecidable": 4
+     },
+     "mammotab-julianne-moore": {
+      "entity:Q80405": 3
+     },
+     "mammotab-minnesota": {
+      "entity:Q1527": 4
+     },
+     "mammotab-richmond": {
+      "undecidable": 3
+     },
+     "mammotab-victoria": {
+      "undecidable": 1
+     },
+     "mammotab-winchester": {
+      "entity:Q172157": 1,
+      "entity:Q28968028": 1,
+      "entity:Q874300": 1,
+      "undecidable": 1
+     }
+    },
+    "not_established_used": 0,
+    "note": "All 28 cycling cells carry the AI suggestion cycle sport (Q2215841). It is the same target as B2's reusable proposal in case study B, which the author has seen. These rows need particularly careful independent checking; the table convention's other answer, not_established, was never suggested."
+   }
+  }
+ }
+}

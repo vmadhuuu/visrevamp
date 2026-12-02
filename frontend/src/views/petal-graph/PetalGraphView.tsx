@@ -44,13 +44,13 @@ export function PetalGraphView({
     <section data-testid="repair-scope-region" data-view4-mode={consequences ? "consequences" : "boundary"} className={cx(panelSurface, viewCard, "grid min-h-0 grid-cols-[minmax(0,1fr)]", "grid-rows-[auto_minmax(0,1fr)_auto]")}>
       <header className={cx("flex flex-wrap items-center justify-between gap-x-2 gap-y-1 px-3 py-2", ui.viewStrip)}>
         <div className="min-w-0"><h2 className={cx("m-0 text-[14.5px] font-semibold text-slate-900", ui.viewFont)}><span className="mr-1.5 inline-grid h-5 w-5 place-items-center rounded-full bg-[#1f5fb0] text-[10px] text-white">4</span>{consequences ? "Consequences" : "Repair Boundary"}{consequences && state
-          ? <span data-testid="view4-state" data-tone={state.tone} title={state.help} className={cx("ml-2 rounded px-1.5 py-px align-middle text-[11px] font-semibold",
+          ? <span data-testid="view4-state" data-tone={state.tone} title={state.help} hidden={state.tone === "whatif"} className={cx("ml-2 rounded px-1.5 py-px align-middle text-[11px] font-semibold",
             state.tone === "whatif" ? "bg-amber-50 text-[#7c3d06]" : state.tone === "authorized" ? "bg-[#e3f4f1] text-[#0f6b5f]" : state.tone === "proposed" ? "bg-sky-50 text-[#155d8d]" : "bg-white/70 text-slate-600")}>{state.label}</span>
           : <StepTag>Preview</StepTag>}</h2>{proposalDelta && !consequences && <ProposalDeltaBar delta={proposalDelta} onFilter={onFilter} onInspect={onInspectLinks} />}</div>
         {governance && (
-          <div role="tablist" aria-label="View 4 mode" className="inline-flex overflow-hidden rounded border border-slate-300 text-[10px]">
+          <div role="tablist" aria-label="View 4 mode" className={consequences ? "sr-only" : "inline-flex overflow-hidden rounded border border-slate-300 text-[10px]"}>
             {consequences
-              ? <span role="tab" aria-selected="true" data-testid="view4-mode-consequences" title="The planner's consequences of the human decisions" className="bg-slate-800 px-2 py-0.5 font-semibold text-white">Consequences</span>
+              ? <span role="tab" aria-selected="true" data-testid="view4-mode-consequences" title="The planner's consequences of the human decisions" className="sr-only">Consequences</span>
               : <button type="button" role="tab" aria-selected="false" data-testid="view4-mode-consequences" onClick={() => setMode("consequences")} title="Return to governed consequences" className="bg-white px-2 py-0.5 text-slate-700">← Consequences</button>}
           </div>
         )}

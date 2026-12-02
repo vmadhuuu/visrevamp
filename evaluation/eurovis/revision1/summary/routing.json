@@ -1,0 +1,72 @@
+{
+ "n": 16,
+ "correct": "11/16",
+ "trace_dependent_correct": "10/14",
+ "concern_determined_correct": "1/2",
+ "by_true_source": {
+  "semantic_applicability": "1/2",
+  "incorrect_target": "0/1",
+  "retrieval": "5/5",
+  "insufficient_evidence": "1/1",
+  "intent_misinterpretation": "4/7"
+ },
+ "confusion": {
+  "retrieval -> retrieval": 5,
+  "intent_misinterpretation -> retrieval": 1,
+  "intent_misinterpretation -> incorrect_target": 1,
+  "intent_misinterpretation -> intent_misinterpretation": 4,
+  "semantic_applicability -> semantic_applicability": 1,
+  "semantic_applicability -> intent_misinterpretation": 1,
+  "incorrect_target -> retrieval": 1,
+  "insufficient_evidence -> insufficient_evidence": 1,
+  "intent_misinterpretation -> semantic_applicability": 1
+ },
+ "p3_warranted": [
+  "F12",
+  "F16"
+ ],
+ "p3_on_true_boundaries": "1/2",
+ "p3_on_non_boundaries": "1/14",
+ "misrouted": [
+  {
+   "id": "F06",
+   "case": "reddit-el-history",
+   "concern": "wrong_target",
+   "true_source": "intent_misinterpretation",
+   "routed_source": "retrieval",
+   "basis": "Q712602 was never among the 12 verified candidates"
+  },
+  {
+   "id": "F07",
+   "case": "reddit-el-history",
+   "concern": "wrong_target",
+   "true_source": "intent_misinterpretation",
+   "routed_source": "incorrect_target",
+   "basis": "Q309 was among the verified candidates; another was selected"
+  },
+  {
+   "id": "F13",
+   "case": "reddit-el-history",
+   "concern": "wrong_target",
+   "true_source": "semantic_applicability",
+   "routed_source": "intent_misinterpretation",
+   "basis": "the convention's words say such occurrences stay unlinked, but the reading holds no unlink rule"
+  },
+  {
+   "id": "F14",
+   "case": "mammotab-netherlands",
+   "concern": "wrong_target",
+   "true_source": "incorrect_target",
+   "routed_source": "retrieval",
+   "basis": "Q55 was never among the 12 verified candidates"
+  },
+  {
+   "id": "F16",
+   "case": "reddit-el-love",
+   "concern": "outside_scope",
+   "true_source": "intent_misinterpretation",
+   "routed_source": "semantic_applicability",
+   "basis": "the reviewer says the convention should not govern this occurrence: a boundary of its meaning"
+  }
+ ]
+}

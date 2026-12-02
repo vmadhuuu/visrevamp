@@ -1,0 +1,89 @@
+{
+ "case": "reddit-el-him",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule to link “him” to its established specific referent and otherwise leave it unlinked."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "redefines_target",
+   "reviewer_words": "it refers to",
+   "explanation": "It makes the post or thread’s subject the target rather than requiring the target to be the entity to which “him” itself refers."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly links “him” to the specific person identified as its referent by nearby text."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly leaves “him” unlinked when the available comment or thread text does not establish its intended referent."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately defines the target as the specific entity to which “him” refers."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the convention’s scope as occurrences of “him” used as a pronoun."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It directly restates the rule for selecting the entity referred to by “him”."
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It directly preserves both stated conditions for leaving “him” unlinked."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “him” to the specific referent established by the comment or thread, and leave it unlinked when no referent can be established."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “him”: the thread’s named subject: Link to the specific person established as the subject of the post or thread."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “him”: pointing back to someone named nearby: Link to the specific person identified by the nearby name or description in the comment."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “that’s definitely him”: referent not established: Leave unlinked when the intended person cannot be established from the available comment or thread text."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity—whether a person, group, organization, thing, or work—to which “him” refers in the comment or its thread."
+  },
+  {
+   "id": "r1",
+   "statement": "The occurrence must be a use of “him” as a pronoun."
+  },
+  {
+   "id": "r2",
+   "statement": "Choose the specific entity (a person, group, organization, thing or work) that “him” refers to in the comment or its thread."
+  },
+  {
+   "id": "r3",
+   "statement": "Leave “him” unlinked when it refers to nothing specific because it is a dummy or generic use, or when the referent cannot be established from the text."
+  }
+ ]
+}

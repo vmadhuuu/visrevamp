@@ -1,0 +1,257 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-government",
+ "convention": {
+  "statement": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word government",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “government,” contextually identify what the mention itself refers to. Link specific referential uses to that entity, use the general government concept Q7188 only for the general sense, and require no link for nonreferential, idiomatic, or indeterminate uses.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "government"
+    ],
+    "clause": "the word government",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “government” refers in the comment or thread: a particular work, event, organization, person, or group when it names or stands for one; otherwise the general concept government (Q7188).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine from the comment or its thread what “government” refers to: select the specific entity when it names or stands for one, and otherwise select the general concept government (Wikidata Q7188).",
+    "kind": "target",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything because it is an interjection, a form of address, or part of an idiom must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence whose referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each mention of “government” to the government it contextually denotes, using the general government concept only for genuinely general uses and leaving nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the government”: government in general (The mention discusses government as a general institution rather than one country’s particular government): Link to the general concept government when no particular government is intended. Example: “New paper suggests that if the government provides what people need, they will”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “government services/agencies”: attributive use (The word modifies another noun in a generic, hypothetical, or context-specific governmental phrase): Use the contextually identified government when specific; otherwise link to the general government concept. Example: “I think a lot of government agencies are about to find out”.",
+    "kind": "target",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the/NZ government”: a contextually identified government (The definite or country-qualified mention denotes a particular government established by the comment, title, or thread): Link to the particular government identified by a country name or by the surrounding comment, title, and thread. Example: “have a strong gun culture 3) NZ government doesn't have to deal with the”.",
+    "kind": "target",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “our government”: the writer’s government (The possessive mention denotes the government the writer treats as their own): Identify the writer’s country from the comment or thread and link to its government; leave unlinked if it cannot be established. Example: “feels like a distraction tactic by our government .”.",
+    "kind": "target",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “government” to the government it contextually denotes, using the general government concept only for genuinely general uses and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the government”: government in general",
+    "description": "The mention discusses government as a general institution rather than one country’s particular government.",
+    "occurrence_ids": [
+     "reddit:post:8d1ds1:0"
+    ],
+    "treatment": "Link to the general concept government when no particular government is intended.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "New paper suggests that if the government provides what people need, they will",
+    "quote_occurrence_id": "reddit:post:8d1ds1:0",
+    "requirement": {
+     "text": "Usage “the government”: government in general (The mention discusses government as a general institution rather than one country’s particular government): Link to the general concept government when no particular government is intended. Example: “New paper suggests that if the government provides what people need, they will”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly applies the general-concept target when the usage has no particular contextual referent."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“government services/agencies”: attributive use",
+    "description": "The word modifies another noun in a generic, hypothetical, or context-specific governmental phrase.",
+    "occurrence_ids": [
+     "reddit:comment:dxjhm20:2",
+     "reddit:comment:dxvxsfb:1",
+     "reddit:comment:efx5i3t:0",
+     "reddit:post:8d1ds1:2"
+    ],
+    "treatment": "Use the contextually identified government when specific; otherwise link to the general government concept.",
+    "basis": "stated",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+    "literal_treatment": "",
+    "quote": "I think a lot of government agencies are about to find out",
+    "quote_occurrence_id": "reddit:comment:efx5i3t:0",
+    "requirement": {
+     "text": "Usage “government services/agencies”: attributive use (The word modifies another noun in a generic, hypothetical, or context-specific governmental phrase): Use the contextually identified government when specific; otherwise link to the general government concept. Example: “I think a lot of government agencies are about to find out”.",
+     "kind": "target",
+     "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the same specific-versus-general distinction to attributive uses without changing the target."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“the/NZ government”: a contextually identified government",
+    "description": "The definite or country-qualified mention denotes a particular government established by the comment, title, or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dxvxsfb:4",
+     "reddit:comment:ej27jno:6",
+     "reddit:comment:ejahmda:1",
+     "reddit:comment:eovknrv:1",
+     "reddit:post:atgll9:4"
+    ],
+    "treatment": "Link to the particular government identified by a country name or by the surrounding comment, title, and thread.",
+    "basis": "stated",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+    "literal_treatment": "",
+    "quote": "have a strong gun culture 3) NZ government doesn't have to deal with the",
+    "quote_occurrence_id": "reddit:comment:ej27jno:6",
+    "requirement": {
+     "text": "Usage “the/NZ government”: a contextually identified government (The definite or country-qualified mention denotes a particular government established by the comment, title, or thread): Link to the particular government identified by a country name or by the surrounding comment, title, and thread. Example: “have a strong gun culture 3) NZ government doesn't have to deal with the”.",
+     "kind": "target",
+     "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188).",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It uses the country name and surrounding thread to identify the particular government denoted by the mention."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“our government”: the writer’s government",
+    "description": "The possessive mention denotes the government the writer treats as their own.",
+    "occurrence_ids": [
+     "reddit:comment:eeiq7qg:1",
+     "reddit:comment:epeiv7m:4"
+    ],
+    "treatment": "Identify the writer’s country from the comment or thread and link to its government; leave unlinked if it cannot be established.",
+    "basis": "stated",
+    "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "feels like a distraction tactic by our government .",
+    "quote_occurrence_id": "reddit:comment:epeiv7m:4",
+    "requirement": {
+     "text": "Usage “our government”: the writer’s government (The possessive mention denotes the government the writer treats as their own): Identify the writer’s country from the comment or thread and link to its government; leave unlinked if it cannot be established. Example: “feels like a distraction tactic by our government .”.",
+     "kind": "target",
+     "clause": "“government” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept government (Wikidata Q7188). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It treats “our government” as denoting the writer’s government when that can be established and otherwise leaves it unlinked."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “government” to the government it contextually denotes, using the general government concept only for genuinely general uses and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking referential uses to their contextual referent, general uses to Q7188, and nonreferential or indeterminate uses to nothing."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 15.134,
+  "P1": 9.991,
+  "fidelity": 12.336
+ },
+ "recorded_at": "2026-11-21T07:39:48+00:00"
+}

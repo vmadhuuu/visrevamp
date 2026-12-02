@@ -1,0 +1,3606 @@
+{
+ "note": "post hoc; gold read only here, after inference and replay",
+ "held_out": {
+  "mammotab-liberal": {
+   "A": {
+    "n": 60,
+    "outcomes": {
+     "abstain_no_target_resolved": 60
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 60,
+    "reference_coverage": {
+     "k": 60,
+     "n": 60
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 16,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 16,
+     "ci95": [
+      0.0,
+      0.194
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 44
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 60,
+    "outcomes": {
+     "proposed_repair": 3,
+     "retained_already_target": 49,
+     "abstain_context_uncertain": 8
+    },
+    "proposed": 3,
+    "proposed_rate": 0.05,
+    "abstained": 8,
+    "reference_coverage": {
+     "k": 60,
+     "n": 60
+    },
+    "proposals_with_reference": 3,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 3,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 16,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 16,
+     "ci95": [
+      0.011,
+      0.283
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 44
+    },
+    "changed_but_still_wrong": 2,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 3,
+     "n": 3
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B_run2": {
+    "n": 60,
+    "outcomes": {
+     "proposed_repair": 5,
+     "retained_already_target": 55
+    },
+    "proposed": 5,
+    "proposed_rate": 0.083,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 60,
+     "n": 60
+    },
+    "proposals_with_reference": 5,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 5,
+     "ci95": [
+      0.036,
+      0.624
+     ]
+    },
+    "baseline_erroneous_with_reference": 16,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 16,
+     "ci95": [
+      0.011,
+      0.283
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 44
+    },
+    "changed_but_still_wrong": 4,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 5,
+     "n": 5
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "mammotab-los-angeles": {
+   "A": {
+    "n": 40,
+    "outcomes": {
+     "abstain_no_target_resolved": 40
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 40,
+    "reference_coverage": {
+     "k": 40,
+     "n": 40
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 18,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 18,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 22
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 40,
+    "outcomes": {
+     "proposed_repair": 3,
+     "retained_already_target": 37
+    },
+    "proposed": 3,
+    "proposed_rate": 0.075,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 40,
+     "n": 40
+    },
+    "proposals_with_reference": 3,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 3,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 18,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 18,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 22
+    },
+    "changed_but_still_wrong": 3,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 3,
+     "n": 3
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B_run2": {
+    "n": 40,
+    "outcomes": {
+     "proposed_repair": 1,
+     "retained_already_target": 35,
+     "abstain_no_candidate_selected": 4
+    },
+    "proposed": 1,
+    "proposed_rate": 0.025,
+    "abstained": 4,
+    "reference_coverage": {
+     "k": 40,
+     "n": 40
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 18,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 18,
+     "ci95": [
+      0.0,
+      0.176
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 22
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 1,
+     "n": 1
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "mammotab-netherlands": {
+   "A": {
+    "n": 60,
+    "outcomes": {
+     "abstain_no_target_resolved": 60
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 60,
+    "reference_coverage": {
+     "k": 60,
+     "n": 60
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 6,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 6,
+     "ci95": [
+      0.0,
+      0.39
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 54
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 60,
+    "outcomes": {
+     "proposed_repair": 2,
+     "retained_already_target": 45,
+     "does_not_apply_in_context": 6,
+     "abstain_context_uncertain": 7
+    },
+    "proposed": 2,
+    "proposed_rate": 0.033,
+    "abstained": 7,
+    "reference_coverage": {
+     "k": 60,
+     "n": 60
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 6,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 6,
+     "ci95": [
+      0.03,
+      0.564
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 1,
+     "n": 54
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 2,
+     "n": 2
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B_run2": {
+    "n": 60,
+    "outcomes": {
+     "proposed_repair": 2,
+     "retained_already_target": 47,
+     "does_not_apply_in_context": 7,
+     "abstain_context_uncertain": 4
+    },
+    "proposed": 2,
+    "proposed_rate": 0.033,
+    "abstained": 4,
+    "reference_coverage": {
+     "k": 60,
+     "n": 60
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 6,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 6,
+     "ci95": [
+      0.03,
+      0.564
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 1,
+     "n": 54
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 2,
+     "n": 2
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "reddit-el-game": {
+   "A": {
+    "n": 12,
+    "outcomes": {
+     "abstain_no_target_resolved": 12
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 2,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 8,
+     "retained_already_target": 4
+    },
+    "proposed": 8,
+    "proposed_rate": 0.667,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 2,
+     "n": 12
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 8,
+     "n": 8
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 1,
+     "agrees": 5
+    }
+   },
+   "B": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 1,
+     "retained_already_target": 1,
+     "does_not_apply_in_context": 3,
+     "abstain_context_uncertain": 2,
+     "abstain_no_candidate_selected": 5
+    },
+    "proposed": 1,
+    "proposed_rate": 0.083,
+    "abstained": 7,
+    "reference_coverage": {
+     "k": 2,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 1,
+     "n": 1
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 1
+    }
+   },
+   "B_run2": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 1,
+     "retained_already_target": 1,
+     "does_not_apply_in_context": 4,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 5
+    },
+    "proposed": 1,
+    "proposed_rate": 0.083,
+    "abstained": 6,
+    "reference_coverage": {
+     "k": 2,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 1,
+     "n": 1
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 1
+    }
+   }
+  },
+  "reddit-el-him": {
+   "A": {
+    "n": 12,
+    "outcomes": {
+     "abstain_no_target_resolved": 12
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 1,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 6,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.5,
+    "abstained": 5,
+    "reference_coverage": {
+     "k": 1,
+     "n": 12
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 5
+    }
+   },
+   "B_run2": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 10,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 1
+    },
+    "proposed": 10,
+    "proposed_rate": 0.833,
+    "abstained": 2,
+    "reference_coverage": {
+     "k": 1,
+     "n": 12
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 10,
+     "n": 10
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 9
+    }
+   }
+  },
+  "reddit-el-history": {
+   "A": {
+    "n": 12,
+    "outcomes": {
+     "abstain_no_target_resolved": 12
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 5,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 4,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 4,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 7,
+     "retained_already_target": 5
+    },
+    "proposed": 7,
+    "proposed_rate": 0.583,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 5,
+     "n": 12
+    },
+    "proposals_with_reference": 4,
+    "proposal_matches_reference": {
+     "k": 4,
+     "n": 4,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 4,
+    "erroneous_corrected": {
+     "k": 4,
+     "n": 4,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 4,
+    "evidence_grounded": {
+     "k": 7,
+     "n": 7
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3
+    }
+   },
+   "B": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 4,
+     "retained_already_target": 4,
+     "does_not_apply_in_context": 1,
+     "abstain_no_candidate_selected": 3
+    },
+    "proposed": 4,
+    "proposed_rate": 0.333,
+    "abstained": 3,
+    "reference_coverage": {
+     "k": 5,
+     "n": 12
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 4,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 4,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 2,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 4,
+     "n": 4
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 2
+    }
+   },
+   "B_run2": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 4,
+     "retained_already_target": 4,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 2
+    },
+    "proposed": 4,
+    "proposed_rate": 0.333,
+    "abstained": 3,
+    "reference_coverage": {
+     "k": 5,
+     "n": 12
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 4,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 4,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 2,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 4,
+     "n": 4
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 2
+    }
+   }
+  },
+  "reddit-el-it": {
+   "A": {
+    "n": 18,
+    "outcomes": {
+     "abstain_no_target_resolved": 18
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 18,
+    "reference_coverage": {
+     "k": 0,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 18,
+    "outcomes": {
+     "proposed_repair": 3,
+     "does_not_apply_in_context": 3,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 11
+    },
+    "proposed": 3,
+    "proposed_rate": 0.167,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 0,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 3,
+     "n": 3
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 1,
+     "agrees": 2
+    }
+   },
+   "B_run2": {
+    "n": 18,
+    "outcomes": {
+     "proposed_repair": 5,
+     "does_not_apply_in_context": 2,
+     "abstain_no_candidate_selected": 11
+    },
+    "proposed": 5,
+    "proposed_rate": 0.278,
+    "abstained": 11,
+    "reference_coverage": {
+     "k": 0,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 5,
+     "n": 5
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3,
+     "differs": 2
+    }
+   }
+  },
+  "reddit-el-life": {
+   "A": {
+    "n": 9,
+    "outcomes": {
+     "abstain_no_target_resolved": 9
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 9,
+    "reference_coverage": {
+     "k": 2,
+     "n": 9
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 9,
+    "outcomes": {
+     "proposed_repair": 7,
+     "retained_already_target": 2
+    },
+    "proposed": 7,
+    "proposed_rate": 0.778,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 2,
+     "n": 9
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 7,
+     "n": 7
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 2,
+     "agrees": 3
+    }
+   },
+   "B": {
+    "n": 9,
+    "outcomes": {
+     "proposed_repair": 4,
+     "retained_already_target": 2,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 2
+    },
+    "proposed": 4,
+    "proposed_rate": 0.444,
+    "abstained": 2,
+    "reference_coverage": {
+     "k": 2,
+     "n": 9
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 4,
+     "n": 4
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 2
+    }
+   },
+   "B_run2": {
+    "n": 9,
+    "outcomes": {
+     "proposed_repair": 4,
+     "retained_already_target": 2,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 2
+    },
+    "proposed": 4,
+    "proposed_rate": 0.444,
+    "abstained": 2,
+    "reference_coverage": {
+     "k": 2,
+     "n": 9
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 4,
+     "n": 4
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 2
+    }
+   }
+  },
+  "reddit-el-love": {
+   "A": {
+    "n": 9,
+    "outcomes": {
+     "abstain_no_target_resolved": 9
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 9,
+    "reference_coverage": {
+     "k": 3,
+     "n": 9
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 9,
+    "outcomes": {
+     "proposed_repair": 6,
+     "retained_already_target": 3
+    },
+    "proposed": 6,
+    "proposed_rate": 0.667,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 3,
+     "n": 9
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 4
+    }
+   },
+   "B": {
+    "n": 9,
+    "outcomes": {
+     "proposed_repair": 1,
+     "retained_already_target": 1,
+     "abstain_no_candidate_selected": 7
+    },
+    "proposed": 1,
+    "proposed_rate": 0.111,
+    "abstained": 7,
+    "reference_coverage": {
+     "k": 3,
+     "n": 9
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 1,
+     "n": 1
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B_run2": {
+    "n": 9,
+    "outcomes": {
+     "proposed_repair": 2,
+     "retained_already_target": 1,
+     "abstain_no_candidate_selected": 6
+    },
+    "proposed": 2,
+    "proposed_rate": 0.222,
+    "abstained": 6,
+    "reference_coverage": {
+     "k": 3,
+     "n": 9
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 2,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 2,
+     "n": 2
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "reddit-el-man": {
+   "A": {
+    "n": 12,
+    "outcomes": {
+     "abstain_no_target_resolved": 12
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 3,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 12
+    },
+    "proposed": 12,
+    "proposed_rate": 1.0,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 3,
+     "n": 12
+    },
+    "proposals_with_reference": 3,
+    "proposal_matches_reference": {
+     "k": 3,
+     "n": 3,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 3,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 3,
+    "evidence_grounded": {
+     "k": 12,
+     "n": 12
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 3,
+     "agrees": 6
+    }
+   },
+   "B": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 6,
+     "does_not_apply_in_context": 4,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 1
+    },
+    "proposed": 6,
+    "proposed_rate": 0.5,
+    "abstained": 2,
+    "reference_coverage": {
+     "k": 3,
+     "n": 12
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 4,
+     "agrees": 1
+    }
+   },
+   "B_run2": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 6,
+     "does_not_apply_in_context": 2,
+     "abstain_context_uncertain": 3,
+     "abstain_no_candidate_selected": 1
+    },
+    "proposed": 6,
+    "proposed_rate": 0.5,
+    "abstained": 4,
+    "reference_coverage": {
+     "k": 3,
+     "n": 12
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 1,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 1,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 4,
+     "agrees": 1
+    }
+   }
+  },
+  "reddit-el-movie": {
+   "A": {
+    "n": 31,
+    "outcomes": {
+     "abstain_no_target_resolved": 31
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 31,
+    "reference_coverage": {
+     "k": 18,
+     "n": 31
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 17,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 17,
+     "ci95": [
+      0.0,
+      0.184
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 31,
+    "outcomes": {
+     "proposed_repair": 29,
+     "retained_already_target": 2
+    },
+    "proposed": 29,
+    "proposed_rate": 0.935,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 18,
+     "n": 31
+    },
+    "proposals_with_reference": 17,
+    "proposal_matches_reference": {
+     "k": 17,
+     "n": 17,
+     "ci95": [
+      0.816,
+      1.0
+     ]
+    },
+    "baseline_erroneous_with_reference": 17,
+    "erroneous_corrected": {
+     "k": 17,
+     "n": 17,
+     "ci95": [
+      0.816,
+      1.0
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 17,
+    "evidence_grounded": {
+     "k": 29,
+     "n": 29
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 8,
+     "differs": 4
+    }
+   },
+   "B": {
+    "n": 31,
+    "outcomes": {
+     "proposed_repair": 13,
+     "retained_already_target": 2,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 3,
+     "abstain_no_candidate_selected": 12
+    },
+    "proposed": 13,
+    "proposed_rate": 0.419,
+    "abstained": 15,
+    "reference_coverage": {
+     "k": 18,
+     "n": 31
+    },
+    "proposals_with_reference": 9,
+    "proposal_matches_reference": {
+     "k": 3,
+     "n": 9,
+     "ci95": [
+      0.121,
+      0.646
+     ]
+    },
+    "baseline_erroneous_with_reference": 17,
+    "erroneous_corrected": {
+     "k": 3,
+     "n": 17,
+     "ci95": [
+      0.062,
+      0.41
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 6,
+    "net_beneficial": 3,
+    "evidence_grounded": {
+     "k": 13,
+     "n": 13
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3,
+     "differs": 1
+    }
+   },
+   "B_run2": {
+    "n": 31,
+    "outcomes": {
+     "proposed_repair": 12,
+     "retained_already_target": 2,
+     "does_not_apply_in_context": 2,
+     "abstain_context_uncertain": 3,
+     "abstain_no_candidate_selected": 12
+    },
+    "proposed": 12,
+    "proposed_rate": 0.387,
+    "abstained": 15,
+    "reference_coverage": {
+     "k": 18,
+     "n": 31
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 3,
+     "n": 8,
+     "ci95": [
+      0.137,
+      0.694
+     ]
+    },
+    "baseline_erroneous_with_reference": 17,
+    "erroneous_corrected": {
+     "k": 3,
+     "n": 17,
+     "ci95": [
+      0.062,
+      0.41
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 1
+    },
+    "changed_but_still_wrong": 5,
+    "net_beneficial": 3,
+    "evidence_grounded": {
+     "k": 12,
+     "n": 12
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3,
+     "differs": 1
+    }
+   }
+  },
+  "reddit-el-they": {
+   "A": {
+    "n": 12,
+    "outcomes": {
+     "abstain_no_target_resolved": 12
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 0,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 6,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.5,
+    "abstained": 5,
+    "reference_coverage": {
+     "k": 0,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3,
+     "differs": 3
+    }
+   },
+   "B_run2": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 6,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.5,
+    "abstained": 5,
+    "reference_coverage": {
+     "k": 0,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3,
+     "differs": 3
+    }
+   }
+  },
+  "reddit-el-women": {
+   "A": {
+    "n": 18,
+    "outcomes": {
+     "abstain_no_target_resolved": 18
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 18,
+    "reference_coverage": {
+     "k": 8,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 8
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 18,
+    "outcomes": {
+     "proposed_repair": 3,
+     "retained_already_target": 15
+    },
+    "proposed": 3,
+    "proposed_rate": 0.167,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 8,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 8
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 3,
+     "n": 3
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 3
+    }
+   },
+   "B": {
+    "n": 18,
+    "outcomes": {
+     "proposed_repair": 1,
+     "retained_already_target": 11,
+     "abstain_no_candidate_selected": 6
+    },
+    "proposed": 1,
+    "proposed_rate": 0.056,
+    "abstained": 6,
+    "reference_coverage": {
+     "k": 8,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 8
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 1,
+     "n": 1
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 1
+    }
+   },
+   "B_run2": {
+    "n": 18,
+    "outcomes": {
+     "retained_already_target": 11,
+     "abstain_no_candidate_selected": 7
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 7,
+    "reference_coverage": {
+     "k": 8,
+     "n": 18
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 0,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 8
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "reddit-el-years": {
+   "A": {
+    "n": 10,
+    "outcomes": {
+     "abstain_no_target_resolved": 10
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 10,
+    "reference_coverage": {
+     "k": 2,
+     "n": 10
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 10,
+    "outcomes": {
+     "proposed_repair": 6,
+     "retained_already_target": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.6,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 2,
+     "n": 10
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 4
+    }
+   },
+   "B": {
+    "n": 10,
+    "outcomes": {
+     "proposed_repair": 6,
+     "retained_already_target": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.6,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 2,
+     "n": 10
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 4
+    }
+   },
+   "B_run2": {
+    "n": 10,
+    "outcomes": {
+     "proposed_repair": 6,
+     "retained_already_target": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.6,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 2,
+     "n": 10
+    },
+    "proposals_with_reference": 2,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 2,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 2,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 2,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 4
+    }
+   }
+  }
+ },
+ "development": {
+  "biodivtab-actinobacteria": {
+   "A": {
+    "n": 52,
+    "outcomes": {
+     "proposed_repair": 52
+    },
+    "proposed": 52,
+    "proposed_rate": 1.0,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 52,
+     "n": 52
+    },
+    "proposals_with_reference": 52,
+    "proposal_matches_reference": {
+     "k": 52,
+     "n": 52,
+     "ci95": [
+      0.931,
+      1.0
+     ]
+    },
+    "baseline_erroneous_with_reference": 52,
+    "erroneous_corrected": {
+     "k": 52,
+     "n": 52,
+     "ci95": [
+      0.931,
+      1.0
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 52,
+    "evidence_grounded": {
+     "k": 52,
+     "n": 52
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 52,
+    "outcomes": {
+     "proposed_repair": 52
+    },
+    "proposed": 52,
+    "proposed_rate": 1.0,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 52,
+     "n": 52
+    },
+    "proposals_with_reference": 52,
+    "proposal_matches_reference": {
+     "k": 52,
+     "n": 52,
+     "ci95": [
+      0.931,
+      1.0
+     ]
+    },
+    "baseline_erroneous_with_reference": 52,
+    "erroneous_corrected": {
+     "k": 52,
+     "n": 52,
+     "ci95": [
+      0.931,
+      1.0
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 52,
+    "evidence_grounded": {
+     "k": 52,
+     "n": 52
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "reddit-el-he": {
+   "A": {
+    "n": 42,
+    "outcomes": {
+     "abstain_no_target_resolved": 42
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 42,
+    "reference_coverage": {
+     "k": 3,
+     "n": 42
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 42,
+    "outcomes": {
+     "proposed_repair": 24,
+     "does_not_apply_in_context": 12,
+     "abstain_context_uncertain": 2,
+     "abstain_no_candidate_selected": 4
+    },
+    "proposed": 24,
+    "proposed_rate": 0.571,
+    "abstained": 6,
+    "reference_coverage": {
+     "k": 3,
+     "n": 42
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 24,
+     "n": 24
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 22,
+     "differs": 1
+    }
+   }
+  },
+  "reddit-el-money": {
+   "A": {
+    "n": 25,
+    "outcomes": {
+     "proposed_repair": 22,
+     "retained_already_target": 3
+    },
+    "proposed": 22,
+    "proposed_rate": 0.88,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 10,
+     "n": 25
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 8,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 7,
+     "n": 7
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": -7,
+    "evidence_grounded": {
+     "k": 22,
+     "n": 22
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 14
+    }
+   },
+   "B": {
+    "n": 25,
+    "outcomes": {
+     "proposed_repair": 1,
+     "retained_already_target": 1,
+     "does_not_apply_in_context": 23
+    },
+    "proposed": 1,
+    "proposed_rate": 0.04,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 10,
+     "n": 25
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 3,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 3,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 7
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 1,
+     "n": 1
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 1
+    }
+   }
+  },
+  "reddit-el-people": {
+   "A": {
+    "n": 58,
+    "outcomes": {
+     "proposed_repair": 22,
+     "retained_already_target": 36
+    },
+    "proposed": 22,
+    "proposed_rate": 0.379,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 9,
+     "n": 58
+    },
+    "proposals_with_reference": 5,
+    "proposal_matches_reference": {
+     "k": 5,
+     "n": 5,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "baseline_erroneous_with_reference": 5,
+    "erroneous_corrected": {
+     "k": 5,
+     "n": 5,
+     "ci95": [
+      0.566,
+      1.0
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 4
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 5,
+    "evidence_grounded": {
+     "k": 22,
+     "n": 22
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 13,
+     "differs": 4
+    }
+   },
+   "B": {
+    "n": 58,
+    "outcomes": {
+     "proposed_repair": 19,
+     "retained_already_target": 31,
+     "does_not_apply_in_context": 4,
+     "abstain_context_uncertain": 4
+    },
+    "proposed": 19,
+    "proposed_rate": 0.328,
+    "abstained": 4,
+    "reference_coverage": {
+     "k": 9,
+     "n": 58
+    },
+    "proposals_with_reference": 4,
+    "proposal_matches_reference": {
+     "k": 4,
+     "n": 4,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 5,
+    "erroneous_corrected": {
+     "k": 4,
+     "n": 5,
+     "ci95": [
+      0.376,
+      0.964
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 4
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 4,
+    "evidence_grounded": {
+     "k": 19,
+     "n": 19
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 11,
+     "differs": 4
+    }
+   }
+  }
+ },
+ "pooled": {
+  "noun": {
+   "cases": [
+    "reddit-el-game",
+    "reddit-el-history",
+    "reddit-el-life",
+    "reddit-el-love",
+    "reddit-el-man",
+    "reddit-el-movie",
+    "reddit-el-women",
+    "reddit-el-years"
+   ],
+   "A": {
+    "n": 113,
+    "outcomes": {
+     "abstain_no_target_resolved": 113
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 113,
+    "reference_coverage": {
+     "k": 43,
+     "n": 113
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 32,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 32,
+     "ci95": [
+      0.0,
+      0.107
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 11
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "A_named": {
+    "n": 113,
+    "outcomes": {
+     "proposed_repair": 78,
+     "retained_already_target": 35
+    },
+    "proposed": 78,
+    "proposed_rate": 0.69,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 43,
+     "n": 113
+    },
+    "proposals_with_reference": 32,
+    "proposal_matches_reference": {
+     "k": 31,
+     "n": 32,
+     "ci95": [
+      0.843,
+      0.994
+     ]
+    },
+    "baseline_erroneous_with_reference": 32,
+    "erroneous_corrected": {
+     "k": 31,
+     "n": 32,
+     "ci95": [
+      0.843,
+      0.994
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 11
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 31,
+    "evidence_grounded": {
+     "k": 78,
+     "n": 78
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 10,
+     "agrees": 36
+    }
+   },
+   "B": {
+    "n": 113,
+    "outcomes": {
+     "proposed_repair": 36,
+     "retained_already_target": 25,
+     "does_not_apply_in_context": 10,
+     "abstain_context_uncertain": 8,
+     "abstain_no_candidate_selected": 34
+    },
+    "proposed": 36,
+    "proposed_rate": 0.319,
+    "abstained": 42,
+    "reference_coverage": {
+     "k": 43,
+     "n": 113
+    },
+    "proposals_with_reference": 17,
+    "proposal_matches_reference": {
+     "k": 8,
+     "n": 17,
+     "ci95": [
+      0.262,
+      0.69
+     ]
+    },
+    "baseline_erroneous_with_reference": 32,
+    "erroneous_corrected": {
+     "k": 8,
+     "n": 32,
+     "ci95": [
+      0.133,
+      0.421
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 11
+    },
+    "changed_but_still_wrong": 9,
+    "net_beneficial": 8,
+    "evidence_grounded": {
+     "k": 36,
+     "n": 36
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 6,
+     "agrees": 13
+    }
+   }
+  },
+  "pronoun": {
+   "cases": [
+    "reddit-el-him",
+    "reddit-el-it",
+    "reddit-el-they"
+   ],
+   "A": {
+    "n": 42,
+    "outcomes": {
+     "abstain_no_target_resolved": 42
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 42,
+    "reference_coverage": {
+     "k": 1,
+     "n": 42
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 42,
+    "outcomes": {
+     "proposed_repair": 15,
+     "does_not_apply_in_context": 5,
+     "abstain_context_uncertain": 3,
+     "abstain_no_candidate_selected": 19
+    },
+    "proposed": 15,
+    "proposed_rate": 0.357,
+    "abstained": 22,
+    "reference_coverage": {
+     "k": 1,
+     "n": 42
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 15,
+     "n": 15
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 10,
+     "differs": 4
+    }
+   }
+  },
+  "table": {
+   "cases": [
+    "mammotab-liberal",
+    "mammotab-los-angeles",
+    "mammotab-netherlands"
+   ],
+   "A": {
+    "n": 160,
+    "outcomes": {
+     "abstain_no_target_resolved": 160
+    },
+    "proposed": 0,
+    "proposed_rate": 0.0,
+    "abstained": 160,
+    "reference_coverage": {
+     "k": 160,
+     "n": 160
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 40,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 40,
+     "ci95": [
+      0.0,
+      0.088
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 120
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 0,
+     "n": 0
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "B": {
+    "n": 160,
+    "outcomes": {
+     "proposed_repair": 8,
+     "retained_already_target": 131,
+     "does_not_apply_in_context": 6,
+     "abstain_context_uncertain": 15
+    },
+    "proposed": 8,
+    "proposed_rate": 0.05,
+    "abstained": 15,
+    "reference_coverage": {
+     "k": 160,
+     "n": 160
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 8,
+     "ci95": [
+      0.071,
+      0.591
+     ]
+    },
+    "baseline_erroneous_with_reference": 40,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 40,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 1,
+     "n": 120
+    },
+    "changed_but_still_wrong": 5,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 8,
+     "n": 8
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  }
+ },
+ "variance_B_run1_vs_run2": {
+  "per_case": {
+   "reddit-el-game": {
+    "compared": 12,
+    "applicability_flip": 1,
+    "both_selected": 2,
+    "selected_target_differs": 0,
+    "outcome_flip": 1,
+    "final_label_differs": 0
+   },
+   "reddit-el-him": {
+    "compared": 12,
+    "applicability_flip": 2,
+    "both_selected": 6,
+    "selected_target_differs": 0,
+    "outcome_flip": 5,
+    "final_label_differs": 4
+   },
+   "reddit-el-history": {
+    "compared": 12,
+    "applicability_flip": 1,
+    "both_selected": 8,
+    "selected_target_differs": 0,
+    "outcome_flip": 1,
+    "final_label_differs": 0
+   },
+   "reddit-el-it": {
+    "compared": 18,
+    "applicability_flip": 2,
+    "both_selected": 3,
+    "selected_target_differs": 0,
+    "outcome_flip": 3,
+    "final_label_differs": 2
+   },
+   "reddit-el-life": {
+    "compared": 9,
+    "applicability_flip": 0,
+    "both_selected": 6,
+    "selected_target_differs": 0,
+    "outcome_flip": 0,
+    "final_label_differs": 0
+   },
+   "reddit-el-love": {
+    "compared": 9,
+    "applicability_flip": 0,
+    "both_selected": 2,
+    "selected_target_differs": 0,
+    "outcome_flip": 1,
+    "final_label_differs": 1
+   },
+   "reddit-el-man": {
+    "compared": 12,
+    "applicability_flip": 2,
+    "both_selected": 6,
+    "selected_target_differs": 0,
+    "outcome_flip": 2,
+    "final_label_differs": 0
+   },
+   "reddit-el-movie": {
+    "compared": 31,
+    "applicability_flip": 4,
+    "both_selected": 14,
+    "selected_target_differs": 0,
+    "outcome_flip": 4,
+    "final_label_differs": 1
+   },
+   "reddit-el-they": {
+    "compared": 12,
+    "applicability_flip": 0,
+    "both_selected": 6,
+    "selected_target_differs": 0,
+    "outcome_flip": 0,
+    "final_label_differs": 0
+   },
+   "reddit-el-women": {
+    "compared": 18,
+    "applicability_flip": 0,
+    "both_selected": 11,
+    "selected_target_differs": 0,
+    "outcome_flip": 1,
+    "final_label_differs": 1
+   },
+   "reddit-el-years": {
+    "compared": 10,
+    "applicability_flip": 0,
+    "both_selected": 10,
+    "selected_target_differs": 0,
+    "outcome_flip": 0,
+    "final_label_differs": 0
+   },
+   "mammotab-liberal": {
+    "compared": 60,
+    "applicability_flip": 8,
+    "both_selected": 52,
+    "selected_target_differs": 0,
+    "outcome_flip": 8,
+    "final_label_differs": 2
+   },
+   "mammotab-netherlands": {
+    "compared": 60,
+    "applicability_flip": 7,
+    "both_selected": 45,
+    "selected_target_differs": 0,
+    "outcome_flip": 7,
+    "final_label_differs": 0
+   },
+   "mammotab-los-angeles": {
+    "compared": 40,
+    "applicability_flip": 0,
+    "both_selected": 36,
+    "selected_target_differs": 0,
+    "outcome_flip": 4,
+    "final_label_differs": 2
+   }
+  },
+  "total": {
+   "compared": 315,
+   "applicability_flip": 27,
+   "both_selected": 207,
+   "selected_target_differs": 0,
+   "outcome_flip": 37,
+   "final_label_differs": 13
+  }
+ },
+ "disagreements_B": [
+  {
+   "case": "reddit-el-game",
+   "condition": "B",
+   "occurrence_id": "reddit:post:8kf0m8:5",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "entity:Q5520118",
+   "proposal": null,
+   "reference": "entity:Q5369",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "“game” denotes the particular baseball match between the Pittsburgh Pirates and San Diego Padres during which the described catch occurred."
+  },
+  {
+   "case": "reddit-el-game",
+   "condition": "B",
+   "occurrence_id": "reddit:post:8uj9jk:3",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q11410",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "Refers to a particular match involving Germany, but the available context does not identify the competition, opponent, date, or result sufficiently to establish which match."
+  },
+  {
+   "case": "reddit-el-him",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dxh7o21:2",
+   "outcome": "proposed_repair",
+   "baseline": "nil:",
+   "proposal": "entity:Q557730",
+   "reference": "entity:Q43380465",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "In the thread context, “him” refers to Sean Hannity, the named subject whom the commenter hopes will appear on the news."
+  },
+  {
+   "case": "reddit-el-history",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dynbghx:1",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "entity:Q131110",
+   "proposal": null,
+   "reference": "entity:Q309",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "“history” is part of the conventional expression “make their mark on history,” which the annotation convention explicitly treats as a nonreferential idiom."
+  },
+  {
+   "case": "reddit-el-history",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:envdwzi:2",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q131110",
+   "proposal": "entity:Q865",
+   "reference": "entity:Q309",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“my country’s history” means the past of Taiwan; the writer identifies the country by saying they are Taiwanese."
+  },
+  {
+   "case": "reddit-el-history",
+   "condition": "B",
+   "occurrence_id": "reddit:post:8518cm:1",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "entity:Q131110",
+   "proposal": null,
+   "reference": "entity:Q309",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "“NCAA tournament history” means the historical record of the NCAA tournament."
+  },
+  {
+   "case": "reddit-el-history",
+   "condition": "B",
+   "occurrence_id": "reddit:post:a060qq:5",
+   "outcome": "proposed_repair",
+   "baseline": "nil:",
+   "proposal": "entity:Q1109032",
+   "reference": "entity:Q309",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“college football history” means the historical record of the sport or field of college football."
+  },
+  {
+   "case": "reddit-el-love",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "outcome": "proposed_repair",
+   "baseline": "nil:",
+   "proposal": "entity:Q313316",
+   "reference": "entity:Q316",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "The occurrence directly expresses affection for Lukaku."
+  },
+  {
+   "case": "reddit-el-love",
+   "condition": "B",
+   "occurrence_id": "reddit:post:7pxqgu:0",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q316",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "The infinitive phrase supplies the object: the speaker values the state of being represented."
+  },
+  {
+   "case": "reddit-el-man",
+   "condition": "B",
+   "occurrence_id": "reddit:post:7ni6op:0",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q8441",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "The headline refers to a particular man who was cleared of rape after a Facebook message supported his innocence, but it does not identify him by name."
+  },
+  {
+   "case": "reddit-el-man",
+   "condition": "B",
+   "occurrence_id": "reddit:post:8gyakx:0",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q8441",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "An unnamed specific man involved in the reported bear-selfie incident, but his identity is not established by the supplied context."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dsf55rn:2",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "The first “Star Wars movie” is the upcoming film discussed by the thread, Solo: A Star Wars Story."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dsf55rn:5",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "The second “Star Wars movie” denotes the earlier Star Wars film released roughly six months before Solo: A Star Wars Story, namely Star Wars: The Last Jedi."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dth7dhj:1",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q2553458",
+   "proposal": "entity:Q42048180",
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“The movie” refers to The First Purge, the film identified by the thread title."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dtjm0t7:4",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "entity:Q2875",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "“The movie” refers to Black Panther, whose Mississippi screening is identified in the thread title."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dvvekcq:1",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q2875",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "In the quoted imagined production discussion, “our movie” refers to Bee Movie, identifiable from the bees, required romance, and human romantic interest."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dwgzweu:0",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "entity:Q573998",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "“the movie” refers to the specific film discussed by the thread, Ready Player One."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:dwh0nn7:5",
+   "outcome": "proposed_repair",
+   "baseline": "nil:",
+   "proposal": "entity:Q834799",
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“the movie” refers back to the explicitly mentioned first Pokémon movie."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:eddn31z:0",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q573998",
+   "proposal": "entity:Q2608065",
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“movie” refers to the particular Lego-based film the commenter expected to appeal only to children, namely The Lego Movie."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:eea4c4s:12",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q573998",
+   "proposal": "entity:Q52951815",
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“this movie” refers to John Wick: Chapter 3 – Parabellum, identified by the thread title."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:eghufyc:0",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "entity:Q573998",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "“this movie” refers to the Dune film whose cast is discussed in the thread title."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:ehkjkmb:0",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q573998",
+   "proposal": "entity:Q1187607",
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“same movie” anaphorically denotes Edge of Tomorrow, the film identified in the thread title."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:comment:ehkjkmb:3",
+   "outcome": "abstain_no_candidate_selected",
+   "baseline": "entity:Q573998",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "candidate_missing",
+   "meaning": "“this new movie” refers to the planned sequel to Edge of Tomorrow discussed in the thread."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:post:7nmf6a:1",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "entity:Q573998",
+   "proposal": null,
+   "reference": "entity:Q11424",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "“movie” appears to evaluate a particular film, but the supplied title does not identify which film it is."
+  },
+  {
+   "case": "reddit-el-movie",
+   "condition": "B",
+   "occurrence_id": "reddit:post:an5hxz:3",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q573998",
+   "proposal": "entity:Q48671183",
+   "reference": "entity:Q11424",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Movie” refers to the specifically named Zac Efron Ted Bundy film Extremely Wicked, Shockingly Evil and Vile."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:29:2",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1965 row with Herbert Ludbrook and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:29:4",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1965 row with Herbert Ludbrook and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:30:2",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1967 row with Fred Grimwade and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:30:4",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1967 row with Fred Grimwade and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:31:2",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q23640797",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1970 row with Fred Grimwade and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:31:4",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q23640797",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1970 row with Fred Grimwade and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:32:2",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1973 row with Fred Grimwade and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:32:4",
+   "outcome": "abstain_context_uncertain",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "uncertain",
+   "selection": "not_run",
+   "meaning": "“Liberal” is a political affiliation in the Party column, associated in this 1973 row with Fred Grimwade and Jock Granter."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:33:2",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1976 row."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:33:4",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1976 row."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:34:2",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q23640797",
+   "proposal": "entity:Q241149",
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1979 row, not the earlier historical party called the Australian Liberal Party."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:34:4",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q23640797",
+   "proposal": "entity:Q241149",
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1979 row, not the earlier historical party called the Australian Liberal Party."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:35:2",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1982 row."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:35:4",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1982 row."
+  },
+  {
+   "case": "mammotab-liberal",
+   "condition": "B",
+   "occurrence_id": "mammotab:LMWTTRPK:36:4",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q241149",
+   "proposal": null,
+   "reference": "entity:Q55616818",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Liberal” denotes Bruce Reid's Australian political party affiliation in 1985."
+  },
+  {
+   "case": "mammotab-netherlands",
+   "condition": "B",
+   "occurrence_id": "mammotab:MPMW39DL:25:1",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q55",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "The value appears in an IATA field, but the corrupted row repeats “Netherlands” in every field and does not identify a specific entity or valid IATA code."
+  },
+  {
+   "case": "mammotab-netherlands",
+   "condition": "B",
+   "occurrence_id": "mammotab:MPMW39DL:25:2",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q55",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "The value appears in an ICAO field, but the corrupted row repeats “Netherlands” in every field and does not identify a specific entity or valid ICAO code."
+  },
+  {
+   "case": "mammotab-netherlands",
+   "condition": "B",
+   "occurrence_id": "mammotab:MPMW39DL:25:3",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q55",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "The value appears as an airport name, but the corrupted row supplies no information identifying a particular airport or other entity."
+  },
+  {
+   "case": "mammotab-netherlands",
+   "condition": "B",
+   "occurrence_id": "mammotab:MPMW39DL:25:4",
+   "outcome": "does_not_apply_in_context",
+   "baseline": "nil:",
+   "proposal": null,
+   "reference": "entity:Q55",
+   "contextual_status": "does_not_apply",
+   "selection": "not_run",
+   "meaning": "The notes value belongs to a corrupted row that repeats “Netherlands” across all fields and therefore does not establish a specific entity."
+  },
+  {
+   "case": "mammotab-netherlands",
+   "condition": "B",
+   "occurrence_id": "mammotab:SNOGJT7X:124:0",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q55",
+   "proposal": null,
+   "reference": "entity:Q29999",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Netherlands” denotes the country as a United Nations member state."
+  },
+  {
+   "case": "mammotab-netherlands",
+   "condition": "B",
+   "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q55",
+   "proposal": "entity:Q4310949",
+   "reference": "entity:Q55",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Netherlands” denotes the national government associated with the government-data website data.overheid.nl, rather than merely the country."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:1:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q4267103",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "Los Angeles denotes the National League West baseball division winner for 1995, the Los Angeles Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:10:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q4267107",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "Los Angeles denotes the National League West baseball division winner for 2004, the Los Angeles Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:11:3",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q743309",
+   "proposal": null,
+   "reference": "entity:Q4604516",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "Los Angeles denotes the American League West baseball division winner for 2005, the Los Angeles Angels."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:13:3",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q334634",
+   "proposal": "entity:Q743309",
+   "reference": "entity:Q4608799",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "Los Angeles denotes the American League West baseball division winner for 2007, the Los Angeles Angels, not the Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:14:3",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q743309",
+   "proposal": null,
+   "reference": "entity:Q3466302",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "The Los Angeles entry in the AL West column denotes the Los Angeles Angels, distinguished from the Los Angeles Dodgers appearing in the NL West column of the same 2008 row."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:14:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q3466317",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "The Los Angeles entry in the NL West column denotes the Los Angeles Dodgers, distinguished from the Los Angeles Angels appearing in the AL West column of the same 2008 row."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:15:3",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q334634",
+   "proposal": "entity:Q743309",
+   "reference": "entity:Q3466470",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "The Los Angeles entry in the AL West column denotes the Los Angeles Angels, not the Dodgers represented by Los Angeles in the NL West column."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:15:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q3466480",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2009, denoting the Los Angeles Dodgers rather than the city."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:19:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q797879",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2013, denoting the Los Angeles Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:20:3",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q743309",
+   "proposal": null,
+   "reference": "entity:Q15649224",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the American League West baseball division winner for 2014, denoting the Los Angeles Angels rather than the city or the Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:20:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q15613999",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2014, denoting the Los Angeles Dodgers rather than the city or the Angels."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:21:6",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q65",
+   "proposal": "entity:Q334634",
+   "reference": "entity:Q18151300",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2015, denoting the Los Angeles Dodgers rather than the city."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:22:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q21189452",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2016, denoting the Los Angeles Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:23:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q28100407",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2017, denoting the Los Angeles Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:24:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q43401421",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” is the National League West baseball division winner for 2018, denoting the Los Angeles Dodgers."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:25:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q60525867",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” denotes the Los Angeles Dodgers as the 2019 NL West team listed in a table of baseball division results."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:26:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q73928021",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” denotes the Los Angeles Dodgers as the 2020 NL West team listed in a table of baseball division results."
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "condition": "B",
+   "occurrence_id": "mammotab:SDQMMGHJ:28:6",
+   "outcome": "retained_already_target",
+   "baseline": "entity:Q334634",
+   "proposal": null,
+   "reference": "entity:Q109278653",
+   "contextual_status": "applies",
+   "selection": "selected",
+   "meaning": "“Los Angeles” denotes the Los Angeles Dodgers as the 2022 NL West team listed in a table of baseball division results."
+  }
+ ],
+ "disagreements_A_named": [
+  {
+   "case": "reddit-el-game",
+   "condition": "A_named",
+   "occurrence_id": "reddit:post:8kf0m8:5",
+   "outcome": "proposed_repair",
+   "baseline": "entity:Q5520118",
+   "proposal": "entity:Q11410",
+   "reference": "entity:Q5369",
+   "contextual_status": null,
+   "selection": null,
+   "meaning": ""
+  }
+ ]
+}

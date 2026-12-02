@@ -1,0 +1,40 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import { expect, test } from "@playwright/test";
+import { lockSharedCases, unlockSharedCases } from "./sharedCases";
+
+const API = "/api/reference-plans";
+const OUT = process.env.FIG_OUT!;
+// eslint-disable-next-line no-empty-pattern
+test.beforeEach(async ({}, testInfo) => lockSharedCases(testInfo));
+test.afterEach(async ({ request }) => {
+  try {
+    const conventions = (await (await request.get(`${API}/cases/reddit-el-money/conventions`)).json()) as Array<{ id: string; version: number; status: string }>;
+    for (const c of conventions.filter((item) => item.status !== "retracted"))
+      await request.post(`${API}/conventions/${c.id}/retract`, { data: { expected_version: c.version, reason: "capture cleanup" } });
+  } finally { await unlockSharedCases(); }
+});
+
+test("capture money View 4", async ({ page, request }) => {
+  test.setTimeout(180_000);
+  const spec = JSON.parse(readFileSync(new URL("../../backend/tests/fixtures/conventions/reddit-el-money.json", import.meta.url), "utf-8"));
+  const made = await request.post(`${API}/cases/reddit-el-money/convention-drafts/authorize`, { data: { convention: spec.convention, body: spec.interpretation, examples: [], reason: "figure capture" } });
+  expect(made.status()).toBe(201);
+  const { convention } = (await made.json()) as { convention: { id: string } };
+  await page.goto(`/?dataset=reddit-el&plan=reddit-el-money`);
+  const panel = page.getByTestId(`interpretation-${convention.id}`);
+  await panel.getByTestId("approve-interpretation").click();
+  await expect(panel.getByTestId("interpretation-live")).toBeVisible({ timeout: 20_000 });
+  const view4 = page.getByTestId("repair-scope-region");
+  await view4.getByTestId("overlay-layout-context").click();
+  await view4.getByTestId("overlay-show-B").click();
+  await page.waitForTimeout(1500);
+  await page.screenshot({ path: `${OUT}/money-page.png` });
+  await view4.screenshot({ path: `${OUT}/money-view4.png` });
+  writeFileSync(`${OUT}/money-overlay.svg`, await view4.locator("[data-testid^='overlay-case-']").first().evaluate((n) => n.closest("svg")!.outerHTML));
+  writeFileSync(`${OUT}/money-flow-style.json`, JSON.stringify(await view4.locator("[data-testid='flow-ribbon']").evaluateAll((nodes) => nodes.map((n) => {
+    const cs = getComputedStyle(n);
+    return { key: n.getAttribute("data-flow-key"), d: n.getAttribute("d"), fill: cs.fill, opacity: cs.opacity, fillOpacity: cs.fillOpacity, stroke: cs.stroke, strokeWidth: cs.strokeWidth };
+  }))));
+  writeFileSync(`${OUT}/money-cases.json`, JSON.stringify(await request.get(`${API}/cases/reddit-el-money`).then((r) => r.json())));
+  writeFileSync(`${OUT}/money-flow.svg`, await view4.getByTestId("repair-flow").evaluate((n) => (n.tagName.toLowerCase() === "svg" ? n : n.querySelector("svg") ?? n)!.outerHTML));
+});

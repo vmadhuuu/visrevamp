@@ -1,0 +1,218 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-johnson",
+ "convention": {
+  "statement": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Johnson",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "Govern every table cell whose value is “Johnson”; use its table context to identify the specific same-named entity it denotes, and abstain without changing the cell when the table is insufficient to disambiguate it.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Johnson"
+    ],
+    "clause": "cells whose value is Johnson",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Johnson” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table context does not establish which same-named entity the cell denotes, leave the occurrence unresolved and preserve its existing state.",
+  "assumptions": [
+   {
+    "text": "“The cell stays as it is” is interpreted as abstention that preserves the current link or NIL state, rather than as a requirement that the cell carry no link.",
+    "clause": "When the table does not establish which one, the cell stays as it is."
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "Determine the entity denoted by the cell from its column header, caption, and the rest of its row, choosing the specific same-named entity meant by that table context.",
+    "kind": "target",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity “Johnson” denotes, abstain and leave the cell unchanged.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Johnson” cell to the specific entity identified by its table context, and leave it unchanged when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Johnson” in a constituency chronology (The surname appears as an entry in a constituency’s chronological sequence of representatives or candidates): Use the constituency, column heading, dates, and neighboring entries to identify the person; leave unchanged if they do not disambiguate. Example: “1906 Constituency: Gateshead; 07: Johnson; Jan 10: Elverston; 10: Elverston; Dec 10: Elverston; 12: Elverston; 13: Elverston; 14: Sir Harold Elverston; 15: Sir…”.",
+    "kind": "target",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Johnson” in a legislator row (The surname identifies a person associated with a legislative district and committee role): Use the jurisdiction, district, party, election year, and committee role to identify the legislator; leave unchanged if insufficient. Example: “Iowa senators Jurisdiction(s) represented District: 43; Party: Democratic; First elected: 1998; Standing committee leader: Appropriations (Ranking Member) John…”.",
+    "kind": "target",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Johnson” in a government-office chronology (The surname appears in rows recording officeholders, dates, parties, and the government leaders under whom they served): Use the office chronology, dates, column alignment, and neighboring leaders to identify the person; leave unchanged if the table remains ambiguous. Example: “Blair Doug Henderson: James Cleverly; 5 May 1997: 8 February 2022; 28 July 1998: 7 July 2022; Labour: Conservative; Cook: Truss Johnson”.",
+    "kind": "target",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Johnson” cell to the specific entity identified by its table context, and leave it unchanged when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Johnson” in a constituency chronology",
+    "description": "The surname appears as an entry in a constituency’s chronological sequence of representatives or candidates.",
+    "occurrence_ids": [
+     "mammotab:DHFH2HV4:8:1",
+     "mammotab:DHFH2HV4:8:2",
+     "mammotab:KZVO8OLU:8:12"
+    ],
+    "treatment": "Use the constituency, column heading, dates, and neighboring entries to identify the person; leave unchanged if they do not disambiguate.",
+    "basis": "stated",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "1906 Constituency: Gateshead; 07: Johnson; Jan 10: Elverston; 10: Elverston; Dec 10: Elverston; 12: Elverston; 13: Elverston; 14: Sir Harold Elverston; 15: Sir…",
+    "quote_occurrence_id": "mammotab:DHFH2HV4:8:1",
+    "requirement": {
+     "text": "Usage “Johnson” in a constituency chronology (The surname appears as an entry in a constituency’s chronological sequence of representatives or candidates): Use the constituency, column heading, dates, and neighboring entries to identify the person; leave unchanged if they do not disambiguate. Example: “1906 Constituency: Gateshead; 07: Johnson; Jan 10: Elverston; 10: Elverston; Dec 10: Elverston; 12: Elverston; 13: Elverston; 14: Sir Harold Elverston; 15: Sir…”.",
+     "kind": "target",
+     "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a constituency chronology while retaining the denoted person as the target and leaving unresolved cases unchanged."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Johnson” in a legislator row",
+    "description": "The surname identifies a person associated with a legislative district and committee role.",
+    "occurrence_ids": [
+     "mammotab:VADGVQRT:42:1"
+    ],
+    "treatment": "Use the jurisdiction, district, party, election year, and committee role to identify the legislator; leave unchanged if insufficient.",
+    "basis": "stated",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Iowa senators Jurisdiction(s) represented District: 43; Party: Democratic; First elected: 1998; Standing committee leader: Appropriations (Ranking Member) John…",
+    "quote_occurrence_id": "mammotab:VADGVQRT:42:1",
+    "requirement": {
+     "text": "Usage “Johnson” in a legislator row (The surname identifies a person associated with a legislative district and committee role): Use the jurisdiction, district, party, election year, and committee role to identify the legislator; leave unchanged if insufficient. Example: “Iowa senators Jurisdiction(s) represented District: 43; Party: Democratic; First elected: 1998; Standing committee leader: Appropriations (Ranking Member) John…”.",
+     "kind": "target",
+     "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It uses relevant table context to identify the legislator denoted by the cell and preserves the ambiguity fallback."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Johnson” in a government-office chronology",
+    "description": "The surname appears in rows recording officeholders, dates, parties, and the government leaders under whom they served.",
+    "occurrence_ids": [
+     "mammotab:Y4BFUQSY:16:4",
+     "mammotab:Y4BFUQSY:18:4",
+     "mammotab:Y4BFUQSY:20:4",
+     "mammotab:Y4BFUQSY:22:4",
+     "mammotab:Y4BFUQSY:24:4"
+    ],
+    "treatment": "Use the office chronology, dates, column alignment, and neighboring leaders to identify the person; leave unchanged if the table remains ambiguous.",
+    "basis": "stated",
+    "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Blair Doug Henderson: James Cleverly; 5 May 1997: 8 February 2022; 28 July 1998: 7 July 2022; Labour: Conservative; Cook: Truss Johnson",
+    "quote_occurrence_id": "mammotab:Y4BFUQSY:22:4",
+    "requirement": {
+     "text": "Usage “Johnson” in a government-office chronology (The surname appears in rows recording officeholders, dates, parties, and the government leaders under whom they served): Use the office chronology, dates, column alignment, and neighboring leaders to identify the person; leave unchanged if the table remains ambiguous. Example: “Blair Doug Henderson: James Cleverly; 5 May 1997: 8 February 2022; 28 July 1998: 7 July 2022; Labour: Conservative; Cook: Truss Johnson”.",
+     "kind": "target",
+     "clause": "A table cell “Johnson” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies contextual disambiguation to an office chronology without changing the target or treatment of ambiguous cells."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Johnson” cell to the specific entity identified by its table context, and leave it unchanged when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the table-context disambiguation rule and the instruction to leave ambiguous cells unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.97,
+  "P1": 8.547,
+  "fidelity": 5.332
+ },
+ "recorded_at": "2026-11-21T07:55:08+00:00"
+}

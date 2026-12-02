@@ -1,0 +1,69 @@
+{
+ "case": "mammotab-los-angeles",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link each “Los Angeles” cell to the specific place, team, or other entity identified by its table context, and leave it unlinked when that context is inconclusive."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “Los Angeles” in a city column: Link to the city established by the city column, country or state, and associated venue, airport, organization, or website."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “Los Angeles” as a baseball division winner: Link to the baseball team identified by the division column, year, and other divisional results, not to the city."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity denoted by “Los Angeles” in the table, determined from the column header, caption, and remainder of the row."
+  },
+  {
+   "id": "r1",
+   "statement": "Read the column header, the caption and the rest of the row to decide which of the same-named entities the cell denotes."
+  },
+  {
+   "id": "r2",
+   "statement": "If the table does not establish which entity “Los Angeles” denotes, do not resolve it and leave the cell unchanged."
+  }
+ ]
+}

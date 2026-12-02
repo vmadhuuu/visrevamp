@@ -1,0 +1,40 @@
+\section{Prompts}
+\label{app:prompts}
+
+% Prompt box style. Needs \usepackage[most]{tcolorbox}, \usepackage{xcolor} and \usepackage{enumitem} in the preamble.
+\definecolor{promptblue}{HTML}{315C9B}
+\definecolor{promptpurple}{HTML}{6950A1}
+\definecolor{promptteal}{HTML}{137C78}
+\definecolor{promptorange}{HTML}{B86414}
+\definecolor{promptred}{HTML}{A53A43}
+\definecolor{promptgray}{HTML}{5F6872}
+\newcommand{\promptheading}[2]{\par\smallskip\noindent\colorbox{#1!16}{\textcolor{#1}{\bfseries\strut #2}}\par\smallskip}
+\newcommand{\promptemph}[1]{\textcolor{promptorange}{\bfseries #1}}
+\newcommand{\promptkey}[1]{\textcolor{promptteal}{#1}}
+\newcommand{\promptfield}[1]{\textcolor{promptteal}{\bfseries #1}}
+\newcommand{\promptph}[1]{\textcolor{promptred}{\ensuremath{\langle}\textit{#1}\ensuremath{\rangle}}}
+\newtcolorbox{promptbox}[2][promptblue]{enhanced, breakable, colback=#1!5, colframe=#1, colbacktitle=#1!14,
+  coltitle=black, title={\textbf{#2}}, fonttitle=\small, boxrule=0.8pt, arc=1.5mm, left=2.5mm, right=2.5mm,
+  top=2mm, bottom=2mm, before skip=6pt, after skip=8pt, fontupper=\footnotesize\ttfamily\raggedright}
+
+We reproduce the key prompts verbatim; only the layout differs (line wraps are re-flowed, lines starting with a dash are
+set as list items, and colour marks emphasis). Each pipeline call sends the prompt as the system message and a
+label-blind JSON request as the user message, and all calls use \texttt{gpt-5.6-sol} (Appendix~\ref{app:models}). The
+remaining prompts (intent recovery, fidelity check, the P1 addenda and retry messages, the requirement check and P3)
+are included in the supplementary material.
+
+\subsection{Convention Interpretation (P1)}
+In the evaluation runs, the intent addendum (supplementary material) was appended to this prompt.
+\input{figs/prompt_p1_system}
+
+\subsection{Contextual Assessment (P2a)}
+\input{figs/prompt_p2a_assess}
+
+\subsection{Candidate Selection (P2b)}
+\input{figs/prompt_p2b_select}
+
+\subsection{LLM Judge}
+Shown for the first Reddit EL batch. The other batches differ in file names and medium-specific wording, and the second
+and third Reddit EL batches add one sentence on pronoun conventions. Local paths are replaced by
+\promptph{batch dir}, \promptph{output dir} and \promptph{repository}.
+\input{figs/prompt_judge_r1}

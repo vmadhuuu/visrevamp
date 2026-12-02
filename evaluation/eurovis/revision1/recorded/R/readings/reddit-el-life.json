@@ -1,0 +1,227 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-life",
+ "condition": "R",
+ "convention": {
+  "statement": "“life” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept life (Wikidata Q3). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word life",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “life,” linking referential uses to the contextually identified specific entity or, for the general sense, to life (Q3); nonreferential and indeterminate uses must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "life"
+    ],
+    "clause": "the word life",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “life” refers to in the comment or its thread: a specific entity when it names or stands for one, otherwise the general concept life (Q3).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“life” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept life (Wikidata Q3)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity when “life” names or stands for a particular work, event, organization, person or group; otherwise choose the general concept life (Wikidata Q3).",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept life (Wikidata Q3).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Use the entity referred to, and use the general concept only for the general sense.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "If “life” does not refer to anything because it is an interjection, a form of address, or part of an idiom, it must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the referent of “life” cannot be established, it must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “life” to the specific entity it denotes when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “in my life”: idiomatic use (“Life” occurs within a figurative or conventional expression rather than independently denoting life): Leave “life” unlinked when it is part of an idiom or figurative fixed expression. Example: “never wished for anything harder in my life .”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “giving his life”: an individual’s literal life (“Life” denotes a particular person’s living existence, usually in reference to death or sacrifice): Link to the general concept of life unless the context establishes a distinct specific entity represented by the phrase. Example: “also a school security guard, giving his life for the safety of the students”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “loss of life”: life in general (“Life” refers abstractly to living existence, well-being, or success in life rather than to another named entity): Link these general or abstract senses to the general concept life (Wikidata Q3). Example: “wealth tend to report being happier with life , according to a new psychological”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “life” to the specific entity it denotes when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“in my life”: idiomatic use",
+    "description": "“Life” occurs within a figurative or conventional expression rather than independently denoting life.",
+    "occurrence_ids": [
+     "reddit:comment:dth8ass:3",
+     "reddit:comment:dvh0xor:3",
+     "reddit:post:87icrb:8",
+     "reddit:post:8vofqg:1"
+    ],
+    "treatment": "Leave “life” unlinked when it is part of an idiom or figurative fixed expression.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "never wished for anything harder in my life .",
+    "quote_occurrence_id": "reddit:comment:dth8ass:3",
+    "requirement": {
+     "text": "Usage “in my life”: idiomatic use (“Life” occurs within a figurative or conventional expression rather than independently denoting life): Leave “life” unlinked when it is part of an idiom or figurative fixed expression. Example: “never wished for anything harder in my life .”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the explicit rule that “life” stays unlinked when it is part of an idiom."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“giving his life”: an individual’s literal life",
+    "description": "“Life” denotes a particular person’s living existence, usually in reference to death or sacrifice.",
+    "occurrence_ids": [
+     "reddit:comment:duapk27:10",
+     "reddit:comment:dwr5hox:13"
+    ],
+    "treatment": "Link to the general concept of life unless the context establishes a distinct specific entity represented by the phrase.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "also a school security guard, giving his life for the safety of the students",
+    "quote_occurrence_id": "reddit:comment:duapk27:10",
+    "requirement": {
+     "text": "Usage “giving his life”: an individual’s literal life (“Life” denotes a particular person’s living existence, usually in reference to death or sacrifice): Link to the general concept of life unless the context establishes a distinct specific entity represented by the phrase. Example: “also a school security guard, giving his life for the safety of the students”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links a literal general sense of life to Q3 while retaining the possibility of a specific target when “life” stands for one."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“loss of life”: life in general",
+    "description": "“Life” refers abstractly to living existence, well-being, or success in life rather than to another named entity.",
+    "occurrence_ids": [
+     "reddit:comment:ehdq3sq:0",
+     "reddit:post:7ylx3m:4",
+     "reddit:post:826s5x:2"
+    ],
+    "treatment": "Link these general or abstract senses to the general concept life (Wikidata Q3).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "wealth tend to report being happier with life , according to a new psychological",
+    "quote_occurrence_id": "reddit:post:7ylx3m:4",
+    "requirement": {
+     "text": "Usage “loss of life”: life in general (“Life” refers abstractly to living existence, well-being, or success in life rather than to another named entity): Link these general or abstract senses to the general concept life (Wikidata Q3). Example: “wealth tend to report being happier with life , according to a new psychological”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links general or abstract senses of “life” to the stated general concept, Wikidata Q3."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “life” to the specific entity it denotes when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between identifiable specific referents, the general concept, and nonreferential or indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.475,
+  "P1": 8.392,
+  "fidelity": 7.353
+ }
+}

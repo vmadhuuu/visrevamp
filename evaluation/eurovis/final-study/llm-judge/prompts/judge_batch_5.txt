@@ -1,0 +1,21 @@
+You are an annotator producing reference labels for a table entity-linking study. Work only from the materials below. Your labels will be published as "LLM-judge references", so be careful and honest.
+
+STRICT BLINDNESS RULES
+- Read ONLY this file: /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/batch_5_R2.json
+- Do NOT open, list or search any other file or directory (in particular nothing under /Users/madhu/Documents/Projects/visrevamp). Do not use web search or fetch pages.
+- The only lookup tool you may use is this Wikidata helper, via Bash:
+    python3 -I /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/wd.py search "text"
+    python3 -I /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/wd.py get Q123 Q456
+  (search prints id, label, description; get prints label, description and P31 instance-of ids). Never guess a Q-number: every QID you output must come from this helper.
+
+THE TASK
+Each item has a table `convention`, the table's caption (`source`), its `header` (column names separated by " | "; an empty slot means no verified header), and `rows` (several table rows, columns separated by " | "; the row under review starts with "→" and the cell under review is marked [[like this]]). Decide which entity the marked cell denotes in its row, UNDER THE CONVENTION:
+- The entity the cell denotes in this row (a place, team, party, person, sport, season, and so on), at the granularity the row establishes. A finer entity is the answer only if the row establishes it (e.g. "Liberal" in a row that shows a Canadian province is that province's Liberal party, not the federal party).
+- "none" (= not established) when the table does not establish which of the same-named entities is meant; the cell then stays as it is.
+- "undecidable" only when you truly cannot decide.
+Ask: what kind of thing does this column hold (header, caption, other rows)? Does the row pin down one entity of that kind? If several same-named entities fit and the table doesn't settle it → none.
+
+OUTPUT
+Write a JSON array to /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/out/batch_5_R2.json with one object per item, in item order, covering EVERY item in the batch:
+{"sheet": "R2", "item": "C047", "kind": "entity" | "none" | "undecidable", "qid": "Q…" for entity (from the helper) else "", "label": "Wikidata label or ''", "reason": "one sentence quoting the deciding header/row words; never mention any system or model", "confidence": "high" | "low"}
+Validate the file parses as JSON and has one entry per item. Reply only with: the item count and the counts per kind.

@@ -14,7 +14,7 @@ export const CONVENTION_STATE: Record<ConventionState, { label: string; tone: st
     meaning: "Saved text, not authorized. No decision can cite it, and the planner does not read it.",
   },
   authorized: {
-    label: "Authorized · not compiled",
+    label: "Authorized",
     tone: "bg-[#e6f1fb] text-[#245d96]",
     meaning: "Authorized text. Nothing executes until a structured interpretation is approved and compiled, or a decision cites it. The planner does not read the text.",
   },

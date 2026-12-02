@@ -1,0 +1,127 @@
+{
+ "note": "Only the held-out revision-1 cases were inferred live under BOTH conditions (O on the development cases is the first evaluation's run, measured on another day), so the matched comparison is over those. Fidelity (R only) and the recovery pass (R only; its searches are Wikidata, its re-selection is counted in R's P2 calls) are reported apart. mammotab-lincoln's R stage times come from its retry after a provider failure (only the unrecorded keys were asked), so its timings are excluded from the matched timing totals; its token counts are the sum of both attempts as metered.",
+ "matched_held_out": {
+  "O": {
+   "cases": 9,
+   "occurrences": 140,
+   "seconds_by_stage_excluding_retried": {
+    "intent": 111.5,
+    "P1": 91.0,
+    "P2_stage": 190.3,
+    "planning": 1.7
+   },
+   "seconds_total_excluding_retried": 394.5,
+   "model_calls": 62.0,
+   "tokens_by_stage": {
+    "intent": {
+     "calls": 9,
+     "input_tokens": 22990,
+     "output_tokens": 12324,
+     "reasoning_tokens": 5793,
+     "cached_input_tokens": 1822
+    },
+    "P1": {
+     "calls": 10,
+     "input_tokens": 37699,
+     "output_tokens": 8536,
+     "reasoning_tokens": 3550,
+     "cached_input_tokens": 25119
+    },
+    "P2a": {
+     "calls": 22,
+     "input_tokens": 52896,
+     "output_tokens": 26380,
+     "reasoning_tokens": 5243,
+     "cached_input_tokens": 0
+    },
+    "P2b": {
+     "calls": 21,
+     "input_tokens": 119071,
+     "output_tokens": 12864,
+     "reasoning_tokens": 1730,
+     "cached_input_tokens": 0
+    }
+   },
+   "tokens_total": {
+    "input_tokens": 232656,
+    "output_tokens": 60104,
+    "reasoning_tokens": 16316
+   }
+  },
+  "R": {
+   "cases": 9,
+   "occurrences": 140,
+   "seconds_by_stage_excluding_retried": {
+    "intent": 98.1,
+    "P1": 76.8,
+    "fidelity": 51.7,
+    "P2_stage": 211.5,
+    "planning": 1.4
+   },
+   "seconds_total_excluding_retried": 439.5,
+   "model_calls": 66.0,
+   "tokens_by_stage": {
+    "intent": {
+     "calls": 8,
+     "input_tokens": 20729,
+     "output_tokens": 9498,
+     "reasoning_tokens": 4225,
+     "cached_input_tokens": 18883
+    },
+    "P1": {
+     "calls": 8,
+     "input_tokens": 32708,
+     "output_tokens": 6689,
+     "reasoning_tokens": 2630,
+     "cached_input_tokens": 21343
+    },
+    "fidelity": {
+     "calls": 8,
+     "input_tokens": 7929,
+     "output_tokens": 3946,
+     "reasoning_tokens": 1655,
+     "cached_input_tokens": 0
+    },
+    "P2a": {
+     "calls": 20,
+     "input_tokens": 53363,
+     "output_tokens": 25751,
+     "reasoning_tokens": 5822,
+     "cached_input_tokens": 0
+    },
+    "P2b": {
+     "calls": 22,
+     "input_tokens": 123243,
+     "output_tokens": 13791,
+     "reasoning_tokens": 2218,
+     "cached_input_tokens": 0
+    }
+   },
+   "tokens_total": {
+    "input_tokens": 237972,
+    "output_tokens": 59675,
+    "reasoning_tokens": 16550
+   }
+  }
+ },
+ "R_all_cases": {
+  "cases": 23,
+  "errors": {},
+  "recovery_runs": 36,
+  "recovered": 1,
+  "fidelity_seconds": 142.8,
+  "fidelity_tokens": {
+   "calls": 22,
+   "input_tokens": 21752,
+   "output_tokens": 10848,
+   "reasoning_tokens": 4523
+  }
+ },
+ "p3": [
+  {
+   "case": "reddit-el-history",
+   "item": "F13",
+   "seconds": 23.163
+  }
+ ]
+}

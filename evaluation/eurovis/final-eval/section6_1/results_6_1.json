@@ -1,0 +1,772 @@
+{
+ "_sources": "raw predictions, benchmark_references.json (benchmark gold), llm-judge/resolved (LLM-judge references, unvalidated); no human references",
+ "reddit": {
+  "decisions_B2": {
+   "n": 136,
+   "documents": 121,
+   "decided": {
+    "k": 79,
+    "n": 136,
+    "pct": 58.1
+   },
+   "changed": {
+    "k": 44,
+    "n": 136,
+    "pct": 32.4
+   },
+   "entity_changes": 42,
+   "nil_changes": 2,
+   "kept": 35,
+   "withheld": {
+    "k": 57,
+    "n": 136,
+    "pct": 41.9
+   },
+   "withheld_reasons": {
+    "not_represented": 19,
+    "uncertain": 19,
+    "candidate_missing": 19
+   },
+   "grounding": {
+    "entity_proposals": 42,
+    "grounded_true": 42,
+    "grounded_values": {
+     "True": 42
+    }
+   }
+  },
+  "all": {
+   "B0": {
+    "n": 136,
+    "changed": {
+     "k": 0,
+     "n": 136,
+     "pct": 0.0
+    },
+    "benchmark": {
+     "n_b": 53,
+     "accuracy": {
+      "k": 37,
+      "n": 53,
+      "pct": 69.8
+     },
+     "precision": {
+      "k": 0,
+      "n": 0,
+      "pct": null
+     },
+     "recall": {
+      "k": 0,
+      "n": 16,
+      "pct": 0.0
+     },
+     "harm": {
+      "k": 0,
+      "n": 37,
+      "pct": 0.0
+     }
+    },
+    "llm_judge": {
+     "judged": 136,
+     "undecidable": 15,
+     "decidable": 121,
+     "unweighted": {
+      "accuracy": {
+       "k": 60.0,
+       "n": 121.0,
+       "pct": 49.6
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "pct": null
+      },
+      "recall": {
+       "k": 0,
+       "n": 61.0,
+       "pct": 0.0
+      },
+      "harm": {
+       "k": 0,
+       "n": 60.0,
+       "pct": 0.0
+      }
+     }
+    }
+   },
+   "B2": {
+    "n": 136,
+    "changed": {
+     "k": 44,
+     "n": 136,
+     "pct": 32.4
+    },
+    "benchmark": {
+     "n_b": 53,
+     "accuracy": {
+      "k": 38,
+      "n": 53,
+      "pct": 71.7
+     },
+     "precision": {
+      "k": 6,
+      "n": 12,
+      "pct": 50.0
+     },
+     "recall": {
+      "k": 6,
+      "n": 16,
+      "pct": 37.5
+     },
+     "harm": {
+      "k": 5,
+      "n": 37,
+      "pct": 13.5
+     }
+    },
+    "llm_judge": {
+     "judged": 136,
+     "undecidable": 15,
+     "decidable": 121,
+     "unweighted": {
+      "accuracy": {
+       "k": 91.0,
+       "n": 121.0,
+       "pct": 75.2
+      },
+      "precision": {
+       "k": 35.0,
+       "n": 41.0,
+       "pct": 85.4
+      },
+      "recall": {
+       "k": 35.0,
+       "n": 61.0,
+       "pct": 57.4
+      },
+      "harm": {
+       "k": 4.0,
+       "n": 60.0,
+       "pct": 6.7
+      }
+     }
+    },
+    "decided": {
+     "k": 79,
+     "n": 136,
+     "pct": 58.1
+    },
+    "entity_changes": 42,
+    "nil_changes": 2
+   }
+  },
+  "nouns": {
+   "B0": {
+    "n": 129,
+    "changed": {
+     "k": 0,
+     "n": 129,
+     "pct": 0.0
+    },
+    "benchmark": {
+     "n_b": 52,
+     "accuracy": {
+      "k": 37,
+      "n": 52,
+      "pct": 71.2
+     },
+     "precision": {
+      "k": 0,
+      "n": 0,
+      "pct": null
+     },
+     "recall": {
+      "k": 0,
+      "n": 15,
+      "pct": 0.0
+     },
+     "harm": {
+      "k": 0,
+      "n": 37,
+      "pct": 0.0
+     }
+    },
+    "llm_judge": {
+     "judged": 129,
+     "undecidable": 15,
+     "decidable": 114,
+     "unweighted": {
+      "accuracy": {
+       "k": 58.0,
+       "n": 114.0,
+       "pct": 50.9
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "pct": null
+      },
+      "recall": {
+       "k": 0,
+       "n": 56.0,
+       "pct": 0.0
+      },
+      "harm": {
+       "k": 0,
+       "n": 58.0,
+       "pct": 0.0
+      }
+     }
+    }
+   },
+   "B1": {
+    "n": 129,
+    "changed": {
+     "k": 67,
+     "n": 129,
+     "pct": 51.9
+    },
+    "benchmark": {
+     "n_b": 52,
+     "accuracy": {
+      "k": 40,
+      "n": 52,
+      "pct": 76.9
+     },
+     "precision": {
+      "k": 8,
+      "n": 18,
+      "pct": 44.4
+     },
+     "recall": {
+      "k": 8,
+      "n": 15,
+      "pct": 53.3
+     },
+     "harm": {
+      "k": 5,
+      "n": 37,
+      "pct": 13.5
+     }
+    },
+    "llm_judge": {
+     "judged": 129,
+     "undecidable": 15,
+     "decidable": 114,
+     "unweighted": {
+      "accuracy": {
+       "k": 84.0,
+       "n": 114.0,
+       "pct": 73.7
+      },
+      "precision": {
+       "k": 36.0,
+       "n": 59.0,
+       "pct": 61.0
+      },
+      "recall": {
+       "k": 36.0,
+       "n": 56.0,
+       "pct": 64.3
+      },
+      "harm": {
+       "k": 10.0,
+       "n": 58.0,
+       "pct": 17.2
+      }
+     }
+    },
+    "differs_from_B2": 45
+   },
+   "B2": {
+    "n": 129,
+    "changed": {
+     "k": 41,
+     "n": 129,
+     "pct": 31.8
+    },
+    "benchmark": {
+     "n_b": 52,
+     "accuracy": {
+      "k": 37,
+      "n": 52,
+      "pct": 71.2
+     },
+     "precision": {
+      "k": 5,
+      "n": 11,
+      "pct": 45.5
+     },
+     "recall": {
+      "k": 5,
+      "n": 15,
+      "pct": 33.3
+     },
+     "harm": {
+      "k": 5,
+      "n": 37,
+      "pct": 13.5
+     }
+    },
+    "llm_judge": {
+     "judged": 129,
+     "undecidable": 15,
+     "decidable": 114,
+     "unweighted": {
+      "accuracy": {
+       "k": 86.0,
+       "n": 114.0,
+       "pct": 75.4
+      },
+      "precision": {
+       "k": 32.0,
+       "n": 38.0,
+       "pct": 84.2
+      },
+      "recall": {
+       "k": 32.0,
+       "n": 56.0,
+       "pct": 57.1
+      },
+      "harm": {
+       "k": 4.0,
+       "n": 58.0,
+       "pct": 6.9
+      }
+     }
+    },
+    "decided": {
+     "k": 76,
+     "n": 129,
+     "pct": 58.9
+    },
+    "entity_changes": 39,
+    "nil_changes": 2
+   }
+  }
+ },
+ "mewsli9": {
+  "decisions_B2": {
+   "n": 67,
+   "documents": 65,
+   "decided": {
+    "k": 42,
+    "n": 67,
+    "pct": 62.7
+   },
+   "changed": {
+    "k": 19,
+    "n": 67,
+    "pct": 28.4
+   },
+   "entity_changes": 19,
+   "nil_changes": 0,
+   "kept": 23,
+   "withheld": {
+    "k": 25,
+    "n": 67,
+    "pct": 37.3
+   },
+   "withheld_reasons": {
+    "uncertain": 5,
+    "candidate_missing": 5,
+    "not_represented": 15
+   },
+   "grounding": {
+    "entity_proposals": 19,
+    "grounded_true": 19,
+    "grounded_values": {
+     "True": 19
+    }
+   }
+  },
+  "all": {
+   "B0": {
+    "n": 67,
+    "changed": {
+     "k": 0,
+     "n": 67,
+     "pct": 0.0
+    },
+    "benchmark": {
+     "n_b": 67,
+     "accuracy": {
+      "k": 49,
+      "n": 67,
+      "pct": 73.1
+     },
+     "precision": {
+      "k": 0,
+      "n": 0,
+      "pct": null
+     },
+     "recall": {
+      "k": 0,
+      "n": 18,
+      "pct": 0.0
+     },
+     "harm": {
+      "k": 0,
+      "n": 49,
+      "pct": 0.0
+     }
+    },
+    "llm_judge": {
+     "judged": 67,
+     "undecidable": 12,
+     "decidable": 55,
+     "unweighted": {
+      "accuracy": {
+       "k": 35.0,
+       "n": 55.0,
+       "pct": 63.6
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "pct": null
+      },
+      "recall": {
+       "k": 0,
+       "n": 20.0,
+       "pct": 0.0
+      },
+      "harm": {
+       "k": 0,
+       "n": 35.0,
+       "pct": 0.0
+      }
+     }
+    }
+   },
+   "B1": {
+    "n": 67,
+    "changed": {
+     "k": 36,
+     "n": 67,
+     "pct": 53.7
+    },
+    "benchmark": {
+     "n_b": 67,
+     "accuracy": {
+      "k": 27,
+      "n": 67,
+      "pct": 40.3
+     },
+     "precision": {
+      "k": 3,
+      "n": 36,
+      "pct": 8.3
+     },
+     "recall": {
+      "k": 3,
+      "n": 18,
+      "pct": 16.7
+     },
+     "harm": {
+      "k": 25,
+      "n": 49,
+      "pct": 51.0
+     }
+    },
+    "llm_judge": {
+     "judged": 67,
+     "undecidable": 12,
+     "decidable": 55,
+     "unweighted": {
+      "accuracy": {
+       "k": 8.0,
+       "n": 55.0,
+       "pct": 14.5
+      },
+      "precision": {
+       "k": 0,
+       "n": 33.0,
+       "pct": 0.0
+      },
+      "recall": {
+       "k": 0,
+       "n": 20.0,
+       "pct": 0.0
+      },
+      "harm": {
+       "k": 27.0,
+       "n": 35.0,
+       "pct": 77.1
+      }
+     }
+    },
+    "differs_from_B2": 46
+   },
+   "B2": {
+    "n": 67,
+    "changed": {
+     "k": 19,
+     "n": 67,
+     "pct": 28.4
+    },
+    "benchmark": {
+     "n_b": 67,
+     "accuracy": {
+      "k": 48,
+      "n": 67,
+      "pct": 71.6
+     },
+     "precision": {
+      "k": 6,
+      "n": 19,
+      "pct": 31.6
+     },
+     "recall": {
+      "k": 6,
+      "n": 18,
+      "pct": 33.3
+     },
+     "harm": {
+      "k": 7,
+      "n": 49,
+      "pct": 14.3
+     }
+    },
+    "llm_judge": {
+     "judged": 67,
+     "undecidable": 12,
+     "decidable": 55,
+     "unweighted": {
+      "accuracy": {
+       "k": 38.0,
+       "n": 55.0,
+       "pct": 69.1
+      },
+      "precision": {
+       "k": 8.0,
+       "n": 19.0,
+       "pct": 42.1
+      },
+      "recall": {
+       "k": 8.0,
+       "n": 20.0,
+       "pct": 40.0
+      },
+      "harm": {
+       "k": 5.0,
+       "n": 35.0,
+       "pct": 14.3
+      }
+     }
+    },
+    "decided": {
+     "k": 42,
+     "n": 67,
+     "pct": 62.7
+    },
+    "entity_changes": 19,
+    "nil_changes": 0
+   }
+  }
+ },
+ "mammotab": {
+  "decisions_B2": {
+   "n": 257,
+   "documents": 60,
+   "decided": {
+    "k": 240,
+    "n": 257,
+    "pct": 93.4
+   },
+   "changed": {
+    "k": 54,
+    "n": 257,
+    "pct": 21.0
+   },
+   "entity_changes": 54,
+   "nil_changes": 0,
+   "kept": 186,
+   "withheld": {
+    "k": 17,
+    "n": 257,
+    "pct": 6.6
+   },
+   "withheld_reasons": {
+    "uncertain": 14,
+    "candidate_missing": 3
+   },
+   "grounding": {
+    "entity_proposals": 54,
+    "grounded_true": 54,
+    "grounded_values": {
+     "True": 54
+    }
+   }
+  },
+  "all": {
+   "B0": {
+    "n": 257,
+    "changed": {
+     "k": 0,
+     "n": 257,
+     "pct": 0.0
+    },
+    "benchmark": {
+     "n_b": 257,
+     "accuracy": {
+      "k": 132,
+      "n": 257,
+      "pct": 51.4
+     },
+     "precision": {
+      "k": 0,
+      "n": 0,
+      "pct": null
+     },
+     "recall": {
+      "k": 0,
+      "n": 125,
+      "pct": 0.0
+     },
+     "harm": {
+      "k": 0,
+      "n": 132,
+      "pct": 0.0
+     }
+    },
+    "llm_judge": {
+     "judged": 91,
+     "undecidable": 7,
+     "decidable": 84,
+     "unweighted": {
+      "accuracy": {
+       "k": 37.0,
+       "n": 84.0,
+       "pct": 44.0
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "pct": null
+      },
+      "recall": {
+       "k": 0,
+       "n": 47.0,
+       "pct": 0.0
+      },
+      "harm": {
+       "k": 0,
+       "n": 37.0,
+       "pct": 0.0
+      }
+     },
+     "weighted": {
+      "accuracy": {
+       "k": 194.7,
+       "n": 250.0,
+       "pct": 77.9
+      },
+      "precision": {
+       "k": 0,
+       "n": 0,
+       "pct": null
+      },
+      "recall": {
+       "k": 0,
+       "n": 55.3,
+       "pct": 0.0
+      },
+      "harm": {
+       "k": 0,
+       "n": 194.7,
+       "pct": 0.0
+      }
+     }
+    }
+   },
+   "B2": {
+    "n": 257,
+    "changed": {
+     "k": 54,
+     "n": 257,
+     "pct": 21.0
+    },
+    "benchmark": {
+     "n_b": 257,
+     "accuracy": {
+      "k": 123,
+      "n": 257,
+      "pct": 47.9
+     },
+     "precision": {
+      "k": 7,
+      "n": 54,
+      "pct": 13.0
+     },
+     "recall": {
+      "k": 7,
+      "n": 125,
+      "pct": 5.6
+     },
+     "harm": {
+      "k": 16,
+      "n": 132,
+      "pct": 12.1
+     }
+    },
+    "llm_judge": {
+     "judged": 91,
+     "undecidable": 7,
+     "decidable": 84,
+     "unweighted": {
+      "accuracy": {
+       "k": 61.0,
+       "n": 84.0,
+       "pct": 72.6
+      },
+      "precision": {
+       "k": 39.0,
+       "n": 54.0,
+       "pct": 72.2
+      },
+      "recall": {
+       "k": 39.0,
+       "n": 47.0,
+       "pct": 83.0
+      },
+      "harm": {
+       "k": 15.0,
+       "n": 37.0,
+       "pct": 40.5
+      }
+     },
+     "weighted": {
+      "accuracy": {
+       "k": 218.7,
+       "n": 250.0,
+       "pct": 87.5
+      },
+      "precision": {
+       "k": 39.0,
+       "n": 54.0,
+       "pct": 72.2
+      },
+      "recall": {
+       "k": 39.0,
+       "n": 55.3,
+       "pct": 70.5
+      },
+      "harm": {
+       "k": 15.0,
+       "n": 194.7,
+       "pct": 7.7
+      }
+     }
+    },
+    "decided": {
+     "k": 240,
+     "n": 257,
+     "pct": 93.4
+    },
+    "entity_changes": 54,
+    "nil_changes": 0
+   }
+  }
+ }
+}

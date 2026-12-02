@@ -1,0 +1,82 @@
+{
+ "cf1aab19aee3069aa3506874": {
+  "challenge": {
+   "feedback": "'conversation history' (a stored record) is a sense the convention does not address: neither the general concept nor a knowledge-graph entity; the boundary of the convention's meaning",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:ds269m0:4"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the word history",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "history"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "authority": "human",
+      "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "As the reviewer wrote: ““history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).”"
+     },
+     {
+      "authority": "human",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "convention.statement",
+      "text": "Occurrences where “history” does not refer to anything—an interjection, a form of address, or part of an idiom—or where its referent cannot be established must carry no link."
+     },
+     {
+      "authority": "agent",
+      "clause": "otherwise the general concept history (Wikidata Q309)",
+      "kind": "target",
+      "origin": "intent:stated:k3",
+      "text": "Usage “in history”: history in the general sense (The mention broadly invokes historical time or judgment without denoting one identifiable entity’s record): Link to the general concept history (Wikidata Q309) when no particular entity’s history is identified. Example: “are right is the dumbest experiment in history by far.\"”."
+     },
+     {
+      "authority": "agent",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "target",
+      "origin": "intent:stated:k4",
+      "text": "Usage “make their mark on history”: idiomatic use (The word occurs within an idiom rather than independently naming a historical entity or concept): Leave “history” unlinked when it is merely part of an idiom. Example: “is going to make their mark on history , if nothing else, just by”."
+     },
+     {
+      "authority": "refinement",
+      "clause": "'conversation history' (a stored record) is a sense the convention does not address: neither the general concept nor a knowledge-graph entity; the boundary of the convention's meaning",
+      "kind": "exclusion",
+      "origin": "challenge.feedback",
+      "text": "Exclude occurrences where “history” means a stored log or record, such as conversation history, rather than the general concept history or a specific entity covered by the convention."
+     }
+    ],
+    "summary": "Govern occurrences of the word “history.” Resolve each occurrence contextually to the specific entity it names or stands for, or to history (Q309) when used in the general sense. Uses that refer to nothing, and uses whose referent cannot be established, must remain unlinked.",
+    "target": {
+     "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+     "constraints": [],
+     "contextual": true,
+     "description": "As the reviewer wrote: “history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "The counterexample establishes a semantic boundary between history as the general concept or as standing for a convention-covered specific entity, and “history” meaning a stored log or record, such as conversation history. This is a sense-level distinction that cannot safely be encoded from neighboring words alone. There are no explicitly accepted positive examples that conflict with this exclusion.",
+   "outcome": "refinement",
+   "rationale": "The smallest reusable change is a semantic exclusion for the stored-log/record sense. A phrase predicate such as checking for “conversation” would overfit neighboring words and would miss other expressions of the same sense. The contextual target rule and the convention’s unlink rule remain unchanged.",
+   "why_included": "The occurrence satisfied the sole declarative applicability condition because its surface was “history.” Contextual inference then treated the woman’s Facebook conversation record as the specific referent, but could not select a knowledge-graph candidate for that record."
+  }
+ }
+}

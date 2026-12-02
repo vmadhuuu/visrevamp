@@ -1,0 +1,24 @@
+You are an annotator producing reference labels for an entity-linking study. Work only from the materials below. Your labels will be published as "LLM-judge references", so be careful and honest.
+
+STRICT BLINDNESS RULES
+- Read ONLY this file: /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/batch_2_R1.json
+- Do NOT open, list or search any other file or directory (in particular nothing under /Users/madhu/Documents/Projects/visrevamp). Do not use web search or fetch pages.
+- The only lookup tool you may use is this Wikidata helper, via Bash:
+    python3 -I /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/wd.py search "text"
+    python3 -I /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/wd.py get Q123 Q456
+  (search prints id, label, description; get prints label, description and P31 instance-of ids). Never guess a Q-number: every QID you output for a specific entity must come from this helper.
+
+THE TASK
+Each item has a `convention` (the rule that decides the answer), source info (subreddit, thread title or article title), and a `text` with exactly one mention marked [[like this]]. Decide what the marked mention refers to UNDER THAT CONVENTION:
+- The specific entity when the mention names or stands for one (a particular work, event, organization, person or group): find it on Wikidata.
+- The convention's general concept (its Q-number is printed in the convention and given in the item's `concept` field) only when the general sense is meant.
+- Stays unlinked ("none") when it refers to nothing (an interjection, a form of address, part of an idiom), or when the text does not establish its referent.
+- "undecidable" only when you cannot tell which of these the convention prescribes, or you know the entity but Wikidata has no item for it.
+Ask in order; the first "yes" decides: (1) idiom/interjection/form of address → none; (2) points to one particular thing → that entity; (3) points to one particular thing but the text does not say which → none; (4) otherwise the kind of thing in general → concept.
+Some items use a pronoun convention ("she") with no general concept: the answer is then the specific person or group referred to, or none, or undecidable.
+Read the thread/article title and the whole text before deciding. Judge only under the printed convention, not by what a benchmark or entity linker would do.
+
+OUTPUT
+Write a JSON array to /private/tmp/claude-501/-Users-madhu-Documents-Projects-visrevamp/13afbd8a-fbcc-4e6c-998c-c2d8bbe3159e/scratchpad/llm_judge/out/batch_2_R1.json with one object per item, in item order, covering EVERY item in the batch:
+{"sheet": "R1", "item": "T047", "kind": "concept" | "entity" | "none" | "undecidable", "qid": "Q…" (for concept: the printed concept QID; for entity: from the helper; else ""), "label": "Wikidata label or ''", "reason": "one sentence quoting the deciding words from the text; never mention any system or model", "confidence": "high" | "low"}
+Validate the file parses as JSON and has one entry per item. Reply only with: the item count and the counts per kind.

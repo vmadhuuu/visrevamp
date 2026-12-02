@@ -1,0 +1,102 @@
+% Appendix: models, versions and settings for every LLM step and for the judge.
+% Requires: booktabs, tabularx. Uses the paper's \authnote and \syss macros.
+% Sources (all verified 2026-12-02):
+%   - pipeline model/settings/prompt versions: final-study/protocol.json ("model"),
+%     extension-mewsli9/protocol.json ("model"); prompt version constants in
+%     backend/app/reference_planner/{intent,compiler,contextual,refinement}.py
+%   - call counts: "stage" records in final-study/recordings/usage and
+%     extension-mewsli9/recordings/usage (228 + 89); P3 calls: 8 records in
+%     llm-judge/recordings/api/*-refinements.json
+%   - every recorded model field is "gpt-5.6-sol" (367 occurrences, no other model)
+%   - judge: llm-judge/PROVENANCE.json (amendment LJ-1, docs/decisions.md 314)
+%   - contextual-requirement-v1 appears in no recording, so it is listed as not invoked.
+
+\section{Models, Versions, and Settings}
+\label{app:models}
+
+All generative steps of \syss used a single model, and the references for convention-relative agreement were produced
+by an LLM judge from a different provider. Table~\ref{tab:app-models} lists each step with its model and prompt version,
+and Appendix~\ref{app:prompts} gives the prompts by version.
+
+\subsection{Pipeline Models}
+
+\begin{table*}[t]
+\centering
+\small
+\caption{LLM steps of the pipeline in the evaluation runs. Every step used OpenAI \texttt{gpt-5.6-sol} through the
+Responses API with structured output and low reasoning effort. Calls are counted per dataset group: Reddit EL and
+MammoTab (main run), and Mewsli-9 (extension run). P2a and P2b are batched, so their counts are calls, not
+occurrences.}
+\label{tab:app-models}
+\begin{tabularx}{\textwidth}{@{}l X l r r@{}}
+\toprule
+Step & Purpose & Prompt version & \multicolumn{2}{c}{Calls} \\
+\cmidrule(l){4-5}
+ & & & \scriptsize Reddit+MT & \scriptsize Mewsli \\
+\midrule
+Intent & Recovers the principle behind the convention and the usages present in the population & \texttt{intent-map-v3} & 34 & 17 \\
+Fidelity & Checks the recovered intent against the reviewer's wording; withholds departures & \texttt{intent-fidelity-v1} & 34 & 17 \\
+P1 & Compiles the convention into a structured interpretation & \texttt{convention-compiler-v6} + \texttt{intent-v2} & 34 & 17 \\
+P2a & Assesses each in-scope occurrence in its source context; quotes evidence; retrieval hints & \texttt{contextual-assess-v2} & 62 & 18 \\
+P2b & Selects one verified Wikidata candidate, or abstains with a reason & \texttt{contextual-select-v2} & 64 & 20 \\
+P2 check & Re-checks a refined requirement on dependent occurrences & \texttt{contextual-requirement-v1} & 0 & 0 \\
+P3 & Proposes an interpretation refinement from a challenged outcome & \texttt{counterexample-refinement-v1} & \multicolumn{2}{c}{8 (Q2 only)} \\
+\midrule
+Total & & & 228 & 89 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Settings.} The model identifier recorded with every answer is \texttt{gpt-5.6-sol}; the provider returned no
+dated snapshot identifier. Reasoning effort was set to \emph{low}. Temperature cannot be set for this model and no seed
+exists, so the provider default applies. To make results reproducible despite this, every answer was recorded once
+together with a dependency key: model, prompt versions, convention text, interpretation, source context, baseline
+annotation and, for P2b, the candidate set with its Wikidata evidence. All reported numbers are recomputed by replaying
+these recordings offline. No prompt, model, threshold or retrieval setting was changed during the study.
+\authnote{Add run dates (main run, Mewsli-9 extension, Q2 exploratory variant) if the venue asks for them.}
+
+\textbf{Steps not exercised.} The requirement check (P2 check) runs only after a refinement changes a requirement that
+other occurrences depend on; no recorded run invoked it. Under the default policy, the Q2 simulation routed no
+challenge to P3, so the default ConVera condition made no P3 calls. The 8 P3 calls belong to the post hoc variant of
+Sec.~\ref{sec:refinement-evaluation}. Each was recorded once and replayed across all 25 review orders.
+
+\textbf{Licensing.} Only datasets whose license permits sending text to the provider were processed: Reddit EL
+(CC~BY~4.0), MammoTab (CC~BY-SA) and Mewsli-9 (CC~BY~2.5). No benchmark label, reference or existing plan is sent to
+the model; P1 receives a label-free profile of the population.
+
+\subsection{Non-Generative Components}
+
+\begin{itemize}
+  \item \textbf{Annotations under repair.} Text: ReFinED~\cite{ayoola2022refined} (\texttt{aida\_model}, run locally),
+        for both Reddit EL and Mewsli-9; for Mewsli-9 it ran on the dataset's own mention spans. Tables: the published
+        GRASP~\cite{walter2025grasp} submission to SemTab 2025 (round~1). We did not rerun GRASP.
+        \authnote{State which LLM GRASP's submission used, citing its paper.}
+  \item \textbf{Knowledge graph.} Candidates are retrieved and verified on Wikidata (entity search plus each candidate's
+        label, description and checked statements). All Wikidata answers were recorded and are replayed with the model
+        answers.
+  \item \textbf{Interface layouts.} The Context layout and context similarity use a label-blind MiniLM sentence
+        encoder. It affects only the visual layout and contributes to no reported metric.
+\end{itemize}
+
+\subsection{LLM Judge for Convention-Relative References}
+
+\textbf{Model.} Anthropic Claude Opus~5.5 (\texttt{claude-opus-5-5}). The judge is from a different provider and model
+family than the pipeline model. This reduces, but does not rule out, shared biases between the system and its
+references.
+
+\textbf{Protocol.} Six fresh agent instances, each without conversation history, labelled one batch each: three for
+Reddit EL (136 occurrences), two for the MammoTab sample (91 cells) and one for Mewsli-9 (67 occurrences). Each item
+showed only the convention and the source context with the mention marked. The judge saw no system output, baseline
+annotation, benchmark label or earlier AI suggestion. Its only tool was a Wikidata search-and-retrieve helper, with no
+other file or web access. For each item it returned the convention's general concept, a specific Wikidata entity,
+\emph{unlinked} (the convention says the mention stays unlinked), or \emph{undecidable}, with a short reason. Its
+instructions condensed the reviewer rules and decision order originally written for human reviewers. The prompts are
+reproduced in Appendix~\ref{app:prompts-judge}. They differ across batches only in file names and medium-specific
+wording, except that the second and third Reddit EL batches included one additional sentence on pronoun conventions.
+
+\textbf{Outcome.} The judge decided every item. Items it marked undecidable (15 Reddit EL, 7 MammoTab, 12 Mewsli-9) are
+excluded from every denominator. All 92 distinct entity identifiers it returned exist on Wikidata. The references are
+\emph{not} validated against human judgments, and we report them as LLM-judge references, not ground truth.
+
+\textbf{Use in Q2.} The simulated reviewer in Sec.~\ref{sec:refinement-evaluation} is a deterministic oracle. It
+supplies the judge's expected outcome and reason for each challenged occurrence and makes no model calls of its own.

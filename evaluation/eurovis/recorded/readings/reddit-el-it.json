@@ -1,0 +1,221 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-it",
+ "convention": {
+  "statement": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun it",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of “it” as genuine pronouns, linking each to the specific entity established by the comment or thread; leave dummy, generic, indeterminate, and non-pronominal occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "it"
+    ],
+    "clause": "the pronoun it",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific person, group, organization, thing, or work to which the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “it” is a dummy or generic use, refers to nothing specific, or its referent cannot be established from the comment or thread text.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must be a genuine use of the pronoun “it”, rather than the character sequence appearing inside another word.",
+    "kind": "applicability",
+    "clause": "the pronoun it",
+    "origin": "convention.applies_when"
+   },
+   {
+    "text": "Choose the specific entity (a person, group, organization, thing or work) that “it” refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Exclude dummy or generic uses in which “it” refers to nothing specific.",
+    "kind": "exclusion",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Abstain when the referent cannot be established from the text.",
+    "kind": "abstention",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link each genuine pronoun “it” to the specific entity it denotes from the surrounding post or thread, leaving dummy, generic, indeterminate, or non-pronominal occurrences unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “it”: referring to something named locally (The pronoun points to an entity explicitly named in the same sentence or immediately surrounding text): Link it to the specific entity named in the immediately surrounding text. Example: “light moves at a constant speed, does it never need to speed up? How”.",
+    "kind": "target",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “it”: referring back through the title or thread (The pronoun denotes a specific subject or event established earlier in the post title or comment thread): Identify the specific referent from the post title or preceding thread context and link to it. Example: “Short answer, if it 's fired perfectly straight up, it”.",
+    "kind": "target",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “it’s”: dummy construction (The pronoun fills a grammatical slot without denoting any particular entity): Leave dummy uses unlinked because they have no specific referent. Example: “people started to wear masks so often, it s basically fashionalbe to wear it”.",
+    "kind": "target",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k3"
+   },
+   {
+    "text": "Usage “it” inside “prerequisite” (The character sequence is part of a larger word rather than a pronoun): Leave it unlinked because it is not a pronoun mention. Example: “This is the prerequis it e to returning American to a”.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:inferred:k4"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each genuine pronoun “it” to the specific entity it denotes from the surrounding post or thread, leaving dummy, generic, indeterminate, or non-pronominal occurrences unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“it”: referring to something named locally",
+    "description": "The pronoun points to an entity explicitly named in the same sentence or immediately surrounding text.",
+    "occurrence_ids": [
+     "reddit:comment:dxiflsq:3",
+     "reddit:comment:eixe15g:3",
+     "reddit:post:7qdvn9:2",
+     "reddit:post:7t0pu5:4",
+     "reddit:post:8mhtme:3",
+     "reddit:post:b3myct:3",
+     "reddit:post:b3myct:5"
+    ],
+    "treatment": "Link it to the specific entity named in the immediately surrounding text.",
+    "basis": "stated",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "light moves at a constant speed, does it never need to speed up? How",
+    "quote_occurrence_id": "reddit:post:7qdvn9:2",
+    "requirement": {
+     "text": "Usage “it”: referring to something named locally (The pronoun points to an entity explicitly named in the same sentence or immediately surrounding text): Link it to the specific entity named in the immediately surrounding text. Example: “light moves at a constant speed, does it never need to speed up? How”.",
+     "kind": "target",
+     "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“it”: referring back through the title or thread",
+    "description": "The pronoun denotes a specific subject or event established earlier in the post title or comment thread.",
+    "occurrence_ids": [
+     "reddit:comment:dth2qc8:0",
+     "reddit:comment:dth2qc8:16",
+     "reddit:comment:dth2qc8:2",
+     "reddit:comment:dth2qc8:4",
+     "reddit:comment:dth2qc8:5",
+     "reddit:comment:dth2qc8:9",
+     "reddit:comment:dxv31yh:0",
+     "reddit:comment:dxv31yh:2",
+     "reddit:comment:dy1x6l9:1"
+    ],
+    "treatment": "Identify the specific referent from the post title or preceding thread context and link to it.",
+    "basis": "stated",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "Short answer, if it 's fired perfectly straight up, it",
+    "quote_occurrence_id": "reddit:comment:dth2qc8:0",
+    "requirement": {
+     "text": "Usage “it”: referring back through the title or thread (The pronoun denotes a specific subject or event established earlier in the post title or comment thread): Identify the specific referent from the post title or preceding thread context and link to it. Example: “Short answer, if it 's fired perfectly straight up, it”.",
+     "kind": "target",
+     "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“it’s”: dummy construction",
+    "description": "The pronoun fills a grammatical slot without denoting any particular entity.",
+    "occurrence_ids": [
+     "reddit:comment:dug48iq:4"
+    ],
+    "treatment": "Leave dummy uses unlinked because they have no specific referent.",
+    "basis": "stated",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "people started to wear masks so often, it s basically fashionalbe to wear it",
+    "quote_occurrence_id": "reddit:comment:dug48iq:4",
+    "requirement": {
+     "text": "Usage “it’s”: dummy construction (The pronoun fills a grammatical slot without denoting any particular entity): Leave dummy uses unlinked because they have no specific referent. Example: “people started to wear masks so often, it s basically fashionalbe to wear it”.",
+     "kind": "target",
+     "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“it” inside “prerequisite”",
+    "description": "The character sequence is part of a larger word rather than a pronoun.",
+    "occurrence_ids": [
+     "reddit:comment:emuauks:0"
+    ],
+    "treatment": "Leave it unlinked because it is not a pronoun mention.",
+    "basis": "inferred",
+    "clause": "",
+    "literal_treatment": "",
+    "quote": "This is the prerequis it e to returning American to a",
+    "quote_occurrence_id": "reddit:comment:emuauks:0",
+    "requirement": {
+     "text": "Usage “it” inside “prerequisite” (The character sequence is part of a larger word rather than a pronoun): Leave it unlinked because it is not a pronoun mention. Example: “This is the prerequis it e to returning American to a”.",
+     "kind": "target",
+     "clause": "",
+     "origin": "intent:inferred:k4"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each genuine pronoun “it” to the specific entity it denotes from the surrounding post or thread, leaving dummy, generic, indeterminate, or non-pronominal occurrences unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 18,
+  "total": 18,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 15.852,
+  "P1": 9.448
+ }
+}

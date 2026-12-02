@@ -1,0 +1,209 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-minnesota",
+ "convention": {
+  "statement": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Minnesota",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "Govern table cells whose value is “Minnesota”; infer the specific same-named entity denoted by each cell from its column header, table caption, and row, and leave the cell unchanged when that context is inconclusive.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Minnesota"
+    ],
+    "clause": "cells whose value is Minnesota",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by the “Minnesota” cell in its table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the cell unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine which specific same-named entity the cell denotes by reading its column header, the caption, and the rest of the row.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity the cell denotes, abstain and preserve the cell’s existing state.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Minnesota” cell to the specific entity it denotes from the table’s headers, caption, and row context; leave it unchanged if that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Minnesota” as the only populated school entry (The mention fills a school field while the row’s other school field is empty): Use the headers, caption, and row to identify the specific school-related entity; leave unlinked if they do not distinguish it. Example: “Finalists School Year: 1981; Left wing; Position: None; School: None Minnesota”.",
+    "kind": "target",
+    "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Minnesota” alongside another school (The mention occupies one school field while another school field names Denver): Determine Minnesota’s specific entity from its school column and its relation to the other school named in the row. Example: “Finalists School Year: 2022; Right wing; School: Denver; Position: Center Minnesota”.",
+    "kind": "target",
+    "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Minnesota” repeated in both school fields (The row contains Minnesota in each of its two school columns): Resolve each cell independently from its column and row role; do not assume repeated wording necessarily denotes the same entity. Example: “Finalists School Year: 2023; Left wing; School: Minnesota; Position: Center Minnesota”.",
+    "kind": "target",
+    "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Minnesota” cell to the specific entity it denotes from the table’s headers, caption, and row context; leave it unchanged if that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Minnesota” as the only populated school entry",
+    "description": "The mention fills a school field while the row’s other school field is empty.",
+    "occurrence_ids": [
+     "mammotab:UZY4RBZ2:0:2",
+     "mammotab:UZY4RBZ2:8:2"
+    ],
+    "treatment": "Use the headers, caption, and row to identify the specific school-related entity; leave unlinked if they do not distinguish it.",
+    "basis": "stated",
+    "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Finalists School Year: 1981; Left wing; Position: None; School: None Minnesota",
+    "quote_occurrence_id": "mammotab:UZY4RBZ2:0:2",
+    "requirement": {
+     "text": "Usage “Minnesota” as the only populated school entry (The mention fills a school field while the row’s other school field is empty): Use the headers, caption, and row to identify the specific school-related entity; leave unlinked if they do not distinguish it. Example: “Finalists School Year: 1981; Left wing; Position: None; School: None Minnesota”.",
+     "kind": "target",
+     "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Minnesota” alongside another school",
+    "description": "The mention occupies one school field while another school field names Denver.",
+    "occurrence_ids": [
+     "mammotab:UZY4RBZ2:41:4"
+    ],
+    "treatment": "Determine Minnesota’s specific entity from its school column and its relation to the other school named in the row.",
+    "basis": "stated",
+    "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Finalists School Year: 2022; Right wing; School: Denver; Position: Center Minnesota",
+    "quote_occurrence_id": "mammotab:UZY4RBZ2:41:4",
+    "requirement": {
+     "text": "Usage “Minnesota” alongside another school (The mention occupies one school field while another school field names Denver): Determine Minnesota’s specific entity from its school column and its relation to the other school named in the row. Example: “Finalists School Year: 2022; Right wing; School: Denver; Position: Center Minnesota”.",
+     "kind": "target",
+     "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Minnesota” repeated in both school fields",
+    "description": "The row contains Minnesota in each of its two school columns.",
+    "occurrence_ids": [
+     "mammotab:UZY4RBZ2:42:2",
+     "mammotab:UZY4RBZ2:42:4"
+    ],
+    "treatment": "Resolve each cell independently from its column and row role; do not assume repeated wording necessarily denotes the same entity.",
+    "basis": "stated",
+    "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Finalists School Year: 2023; Left wing; School: Minnesota; Position: Center Minnesota",
+    "quote_occurrence_id": "mammotab:UZY4RBZ2:42:4",
+    "requirement": {
+     "text": "Usage “Minnesota” repeated in both school fields (The row contains Minnesota in each of its two school columns): Resolve each cell independently from its column and row role; do not assume repeated wording necessarily denotes the same entity. Example: “Finalists School Year: 2023; Left wing; School: Minnesota; Position: Center Minnesota”.",
+     "kind": "target",
+     "clause": "A table cell “Minnesota” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Minnesota” cell to the specific entity it denotes from the table’s headers, caption, and row context; leave it unchanged if that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.723,
+  "P1": 7.276,
+  "fidelity": 3.215
+ },
+ "recorded_at": "2026-11-21T08:00:26+00:00"
+}

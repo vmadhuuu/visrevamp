@@ -1,0 +1,334 @@
+{
+ "checks": {},
+ "choices": {
+  "06e18d345bfabac6a2817060": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I fucking love that he crushed Roy Moore.",
+    "Alabama chose a good man over a pedophile."
+   ],
+   "occurrence_id": "reddit:comment:dujxwdc:1",
+   "reason": "The occurrence refers to Doug Jones's defeat of Roy Moore, but that electoral event is absent from the candidates."
+  },
+  "61d3302046e585323ed01830": {
+   "decision": "select",
+   "entity_id": "Q313316",
+   "evidence": [
+    "Love Lukaku",
+    "He's been United best asset this year imo can't wait to see what this Belgium squad can do in the tourney"
+   ],
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "reason": "The explicitly named object of affection is Belgian footballer Romelu Lukaku."
+  },
+  "938acedbeab23e3b85d18c36": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Tennessee sheriff taped saying 'I love this shit' after ordering suspect's killing"
+   ],
+   "occurrence_id": "reddit:post:7vrnwh:2",
+   "reason": "The headline context associates “this shit” with the sheriff's ordering of the killing, and no candidate represents that specific activity or event."
+  },
+  "ba40e44008271438cd0d8935": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I stayed up until 2:00 AM and my heart hurts, and I love it.",
+    "document_title: USA Beats Canada for Womens Hockey Gold Medal in Pyeongchang "
+   ],
+   "occurrence_id": "reddit:comment:dun46i2:2",
+   "reason": "“It” refers to the USA's hockey victory over Canada, not love in general; no candidate represents that event."
+  },
+  "c84ad0e7c2c1ac26e7ab2d6e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I love this move.",
+    "document_title: Pelosi Sends Letter to Speaker Ryan Calling for Removal of Chairman Nunes and End to House Republicans’ Partisan Charade "
+   ],
+   "occurrence_id": "reddit:comment:dtkrwgv:0",
+   "reason": "The object is Pelosi's specific action described by the title, and none of the candidates represents that action."
+  },
+  "ca505d2fc92b8a4d02fc4827": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I absolutely love the MCU movies"
+   ],
+   "occurrence_id": "reddit:comment:ds2vl47:0",
+   "reason": "“Love” refers to the MCU movies, but no candidate represents the Marvel Cinematic Universe film series."
+  },
+  "e3bd0e3a8cd3aa75d2a7a92a": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "Pope Francis has reminded Christians that their messiah was born in poverty and said they should focus on love and charity instead of \"consumerism.\""
+   ],
+   "occurrence_id": "reddit:post:a9b94q:9",
+   "reason": "“Love” denotes the general moral and emotional concept, presented alongside charity as a value to prioritize, not a specific work, person, group, or other object of affection."
+  },
+  "fa4d8d5818dbd1e71107f1c7": {
+   "decision": "select",
+   "entity_id": "Q4393498",
+   "evidence": [
+    "We Love To Be Represented"
+   ],
+   "occurrence_id": "reddit:post:7pxqgu:0",
+   "reason": "The infinitive identifies the object as the experience or state of representation; Q4393498 is the supplied candidate for the general concept of representation."
+  },
+  "fc481f34b234f3f6691cd8ce": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "What’s up with them backing off the celebration penalties lately ? I love it."
+   ],
+   "occurrence_id": "reddit:comment:eahb91n:3",
+   "reason": "“It” refers to the backing off or reduced enforcement of celebration penalties, which none of the candidates represents."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "014507fdf3547e91120e740b": {
+   "applicability": "applies",
+   "contextual_meaning": "The object of “love” is the stated fact that a man identified in the title as Doug Jones defeated Roy Moore.",
+   "evidence": [
+    "I fucking love that he crushed Roy Moore.",
+    "Doug Jones says arming teachers is “the dumbest idea I’ve ever heard”",
+    "Alabama chose a good man over a pedophile."
+   ],
+   "intended_target_description": "Doug Jones's electoral defeat of Roy Moore in Alabama.",
+   "occurrence_id": "reddit:comment:dujxwdc:1",
+   "retrieval_hints": {
+    "attributes": [
+     "occurred in Alabama"
+    ],
+    "names": [
+     "Doug Jones defeating Roy Moore"
+    ],
+    "relationships": [
+     "winner Doug Jones",
+     "defeated Roy Moore"
+    ],
+    "types": [
+     "election result",
+     "political event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "10544bae73fc14869feb5b89": {
+   "applicability": "applies",
+   "contextual_meaning": "“Love” takes the infinitive “to be represented” as its recoverable object, denoting appreciation of being represented rather than love in general.",
+   "evidence": [
+    "We Love To Be Represented"
+   ],
+   "intended_target_description": "The state or experience of being represented.",
+   "occurrence_id": "reddit:post:7pxqgu:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "being represented",
+     "representation"
+    ],
+    "relationships": [],
+    "types": [
+     "concept",
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1b351ad9886014ae5f8da0f7": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun “it” refers to the event in the title: the USA beating Canada for the women's hockey gold medal in Pyeongchang.",
+   "evidence": [
+    "I stayed up until 2:00 AM and my heart hurts, and I love it.",
+    "USA Beats Canada for Womens Hockey Gold Medal in Pyeongchang"
+   ],
+   "intended_target_description": "The USA's victory over Canada for the women's hockey gold medal in Pyeongchang.",
+   "occurrence_id": "reddit:comment:dun46i2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "gold-medal result",
+     "in Pyeongchang"
+    ],
+    "names": [
+     "USA Beats Canada for Womens Hockey Gold Medal in Pyeongchang"
+    ],
+    "relationships": [
+     "USA defeated Canada"
+    ],
+    "types": [
+     "women's hockey game",
+     "sporting victory"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7ed150ee70064fed5924bd18": {
+   "applicability": "applies",
+   "contextual_meaning": "“Love” directly expresses affection for Lukaku, the named soccer player.",
+   "evidence": [
+    "Love Lukaku",
+    "his passion and drive can infect a dressing room",
+    "He's been United best asset this year"
+   ],
+   "intended_target_description": "Lukaku, the soccer player described as a United asset and member of Belgium's squad.",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "retrieval_hints": {
+    "attributes": [
+     "passion and drive",
+     "United best asset this year"
+    ],
+    "names": [
+     "Lukaku"
+    ],
+    "relationships": [
+     "associated with United",
+     "member of the Belgium squad"
+    ],
+    "types": [
+     "soccer player",
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "af15656674f00c32acba1903": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun “it” refers to the recently described practice of backing off celebration penalties, not to love in general.",
+   "evidence": [
+    "What’s up with them backing off the celebration penalties lately ? I love it.",
+    "The Minnesota Vikings follow up a touchdown with a limbo celebration"
+   ],
+   "intended_target_description": "The recent relaxation or reduced enforcement of penalties for touchdown celebrations.",
+   "occurrence_id": "reddit:comment:eahb91n:3",
+   "retrieval_hints": {
+    "attributes": [
+     "concerns touchdown celebrations",
+     "described as happening lately"
+    ],
+    "names": [
+     "backing off the celebration penalties"
+    ],
+    "relationships": [
+     "illustrated by the Minnesota Vikings' limbo celebration"
+    ],
+    "types": [
+     "sports officiating practice",
+     "policy trend"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c2394371ceb4e7881e61f7e9": {
+   "applicability": "applies",
+   "contextual_meaning": "Within the quoted statement, “this shit” is the object of “love”; the headline context associates it with the sheriff's ordering of a suspect's killing.",
+   "evidence": [
+    "Tennessee sheriff taped saying 'I love this shit' after ordering suspect's killing"
+   ],
+   "intended_target_description": "The sheriff's ordering of the suspect's killing, as the activity indicated by “this shit” in the headline context.",
+   "occurrence_id": "reddit:post:7vrnwh:2",
+   "retrieval_hints": {
+    "attributes": [
+     "in Tennessee"
+    ],
+    "names": [
+     "ordering suspect's killing"
+    ],
+    "relationships": [
+     "ordered by a Tennessee sheriff",
+     "directed at a suspect"
+    ],
+    "types": [
+     "killing order",
+     "event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d3e804baa241954e43d101c6": {
+   "applicability": "applies",
+   "contextual_meaning": "The verb expresses affection for the Marvel Cinematic Universe movies, which are explicitly named as its object.",
+   "evidence": [
+    "I absolutely love the MCU movies",
+    "Spider-Man said it best in Civil War"
+   ],
+   "intended_target_description": "The group of films belonging to the Marvel Cinematic Universe.",
+   "occurrence_id": "reddit:comment:ds2vl47:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "MCU movies",
+     "Marvel Cinematic Universe movies"
+    ],
+    "relationships": [
+     "includes Civil War"
+    ],
+    "types": [
+     "film series",
+     "group of films"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "da1ca0c6f22fc6ec073785d2": {
+   "applicability": "applies",
+   "contextual_meaning": "“love” denotes the general moral or emotional concept, presented alongside charity as a value Christians should prioritize over consumerism.",
+   "evidence": [
+    "Pope Francis has reminded Christians that their messiah was born in poverty and said they should focus on love and charity instead of \"consumerism.\""
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:post:a9b94q:9",
+   "retrieval_hints": {
+    "attributes": [
+     "contrasted with consumerism",
+     "presented alongside charity"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "Christians are encouraged by Pope Francis to focus on it and charity instead of consumerism"
+    ],
+    "types": [
+     "general concept",
+     "emotion",
+     "moral value"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f3c4b9b36a897c08b8e2a92b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Love” takes “this move” as its object. The title identifies that move as Pelosi sending a letter to Speaker Ryan calling for Chairman Nunes's removal and an end to the House Republicans' partisan charade.",
+   "evidence": [
+    "I love this move.",
+    "Pelosi Sends Letter to Speaker Ryan Calling for Removal of Chairman Nunes and End to House Republicans’ Partisan Charade"
+   ],
+   "intended_target_description": "Pelosi's move of sending Speaker Ryan a letter seeking Chairman Nunes's removal and an end to the House Republicans' conduct.",
+   "occurrence_id": "reddit:comment:dtkrwgv:0",
+   "retrieval_hints": {
+    "attributes": [
+     "calls for removal of Chairman Nunes",
+     "calls for an end to House Republicans’ partisan charade"
+    ],
+    "names": [
+     "Pelosi's letter to Speaker Ryan"
+    ],
+    "relationships": [
+     "sent by Pelosi",
+     "sent to Speaker Ryan",
+     "concerns Chairman Nunes",
+     "concerns House Republicans"
+    ],
+    "types": [
+     "political action",
+     "letter"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

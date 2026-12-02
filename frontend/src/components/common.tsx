@@ -47,7 +47,7 @@ export function ConventionBadge({ convention }: { convention: Pick<Convention, "
 /**
  * One annotation convention: the reviewer's statement, where it applies, at which granularity, on
  * whose authority, with which exceptions, and its state. Read-only; View 3 passes its ledger actions
- * as `actions`. `compact` (Views 2 and 4) shows the statement and state on one line, the rest on
+ * as `actions`. `compact` (Views 2 and 4) shows the statement on one line, its state and the rest on
  * hover. The card never claims that the text is compiled, checked or applied.
  */
 export function ConventionCard({ convention, compact = false, actions, footer }: {
@@ -64,7 +64,8 @@ export function ConventionCard({ convention, compact = false, actions, footer }:
         className={cx("m-0 flex min-w-0 items-center gap-1.5 text-[12px] text-slate-600", convention.state === "retracted" && "opacity-60")}>
         <ScrollText size={13} aria-hidden="true" className="shrink-0 text-[#4b6f91]" />
         <span className="min-w-0 truncate">“{conventionShort(convention, 90)}”</span>
-        <ConventionBadge convention={convention} />
+        {/* No state badge here: in Views 2 and 4 "Authorized" read as an approved repair. The state is managed (and shown) in
+            View 3; here it stays in data-state and the tooltip. */}
       </p>
     );
   return (
@@ -168,5 +169,29 @@ export function BoundaryHistoryDrawer({ open, onClose, versions, provenance, his
         </Stack>
       </Box>
     </Drawer>
+  );
+}
+
+
+/** Why a compiled convention proposes no repair: the backend's grouped reasons (exact occurrence ids), and the next step. */
+export function WhyNoRepairs({ reasons, inScope, onHighlight, next, testId = "why-no-repairs" }: {
+  reasons: Array<{ reason: string; count: number; ids: string[] }>;
+  inScope: number;
+  onHighlight?: (label: string, ids: string[]) => void;
+  next?: ReactNode;
+  testId?: string;
+}) {
+  if (!reasons.length) return null;
+  return (
+    <div data-testid={testId} className="grid gap-0.5 text-[12px] text-slate-700">
+      <p className="m-0"><b>No repair is proposed</b> for the {inScope} occurrence{inScope === 1 ? "" : "s"} in scope, because:</p>
+      <ul className="m-0 list-none p-0">
+        {reasons.map((item) => <li key={item.reason} data-testid="why-no-repairs-reason" data-count={item.count} className="flex items-baseline gap-1.5">
+          <b className="tabular-nums">{item.count}</b>
+          {onHighlight ? <button type="button" className="text-left text-[#155d8d] hover:underline" title="Highlight these occurrences" onClick={() => onHighlight(item.reason, item.ids)}>{item.reason}</button> : <span>{item.reason}</span>}
+        </li>)}
+      </ul>
+      {next && <p className="m-0 text-[11.5px] text-slate-500">{next}</p>}
+    </div>
   );
 }

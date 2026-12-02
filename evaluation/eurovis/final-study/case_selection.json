@@ -1,0 +1,493 @@
+{
+ "rule": "protocol.json `population` (label-blind builder ranks; inclusion rules R1-R4; source-level split)",
+ "text": {
+  "builder_inputs": {
+   "bundle.json": "83265c0f0343ccb1",
+   "predictions.jsonl": "cc6c711c67894efe",
+   "titles.json": "6b202a3b7e85187d"
+  },
+  "existing_reemitted_identically": 21,
+  "earlier_comments": 423,
+  "earlier_threads": 302
+ },
+ "table": {
+  "existing_reemitted_identically": 6,
+  "earlier_tables": 74
+ },
+ "cases": [
+  {
+   "case": "reddit-el-report",
+   "rank": 23,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 4,
+   "thread_shared_with_earlier_case": [
+    "reddit:post:8efpsu:0"
+   ],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "0beb48046560565c"
+  },
+  {
+   "case": "reddit-el-animals",
+   "rank": 27,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 4,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:e19t4z0:5",
+    "reddit:comment:eg6r7p2:3"
+   ],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "06087095addaf089"
+  },
+  {
+   "case": "reddit-el-power",
+   "rank": 29,
+   "modality": "text",
+   "occurrences": 7,
+   "dropped_shared_source": 0,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:e0bbjzj:10",
+    "reddit:comment:eh96umc:4"
+   ],
+   "documents": 7,
+   "threads": 6,
+   "fixture_sha256_16": "cccf91fc8a7deea7"
+  },
+  {
+   "case": "reddit-el-government",
+   "rank": 32,
+   "modality": "text",
+   "occurrences": 12,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:dxvxsfb:1",
+    "reddit:comment:dxvxsfb:4",
+    "reddit:comment:efx5i3t:0",
+    "reddit:comment:eovknrv:1",
+    "reddit:post:atgll9:4"
+   ],
+   "documents": 10,
+   "threads": 9,
+   "fixture_sha256_16": "da0c567b2c4d2872"
+  },
+  {
+   "case": "reddit-el-shooter",
+   "rank": 34,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [
+    "reddit:post:7xrgyt:7",
+    "reddit:post:89hxnm:0"
+   ],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "ffd9ad1c6976b807"
+  },
+  {
+   "case": "reddit-el-discussion",
+   "rank": 35,
+   "modality": "text",
+   "occurrences": 6,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:eifhu0s:6",
+    "reddit:post:7zqsdy:0",
+    "reddit:post:87yv63:1",
+    "reddit:post:8pg2ma:0"
+   ],
+   "documents": 6,
+   "threads": 6,
+   "fixture_sha256_16": "566a394768b85832"
+  },
+  {
+   "case": "reddit-el-school",
+   "rank": 36,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 3,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:edpx0re:3",
+    "reddit:post:8scj11:1"
+   ],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "d1c544a05d5c9c88"
+  },
+  {
+   "case": "reddit-el-question",
+   "rank": 39,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:dstryq3:9",
+    "reddit:comment:dylq07i:2",
+    "reddit:comment:es6ug0m:0"
+   ],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "e4cbfe44d1faff55"
+  },
+  {
+   "case": "reddit-el-story",
+   "rank": 40,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "12209f67c82c8645"
+  },
+  {
+   "case": "reddit-el-children",
+   "rank": 43,
+   "modality": "text",
+   "occurrences": 17,
+   "dropped_shared_source": 2,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:edpx0re:2",
+    "reddit:post:bq847c:2"
+   ],
+   "documents": 17,
+   "threads": 17,
+   "fixture_sha256_16": "329af83d8d2ab863"
+  },
+  {
+   "case": "reddit-el-video-games",
+   "rank": 48,
+   "modality": "text",
+   "occurrences": 4,
+   "dropped_shared_source": 5,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:ds5gw4v:3",
+    "reddit:post:7nybgq:3",
+    "reddit:post:7qky8p:3",
+    "reddit:post:83cyf7:3"
+   ],
+   "documents": 4,
+   "threads": 3,
+   "fixture_sha256_16": "8903861a6cc82ac1"
+  },
+  {
+   "case": "reddit-el-death",
+   "rank": 49,
+   "modality": "text",
+   "occurrences": 3,
+   "dropped_shared_source": 2,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:dtfb0fw:2",
+    "reddit:comment:epm8pvj:2"
+   ],
+   "documents": 3,
+   "threads": 3,
+   "fixture_sha256_16": "4ba7194eee996902"
+  },
+  {
+   "case": "reddit-el-product",
+   "rank": 52,
+   "modality": "text",
+   "occurrences": 7,
+   "dropped_shared_source": 0,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:dwugl51:5",
+    "reddit:comment:dwugl51:6",
+    "reddit:comment:dwugl51:8",
+    "reddit:comment:dwugl51:9",
+    "reddit:post:btkpgp:5"
+   ],
+   "documents": 4,
+   "threads": 4,
+   "fixture_sha256_16": "210bc6a3a7e6199a"
+  },
+  {
+   "case": "reddit-el-gold",
+   "rank": 56,
+   "modality": "text",
+   "occurrences": 9,
+   "dropped_shared_source": 4,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:dyrnbvk:0",
+    "reddit:comment:dyrnbvk:2",
+    "reddit:comment:eddli5l:2",
+    "reddit:comment:edpzy5t:1"
+   ],
+   "documents": 8,
+   "threads": 7,
+   "fixture_sha256_16": "6f497f3e378508bf"
+  },
+  {
+   "case": "reddit-el-high-school",
+   "rank": 57,
+   "modality": "text",
+   "occurrences": 8,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [],
+   "documents": 7,
+   "threads": 6,
+   "fixture_sha256_16": "5981924ad57063e0"
+  },
+  {
+   "case": "reddit-el-prison",
+   "rank": 59,
+   "modality": "text",
+   "occurrences": 9,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:duoe6jc:7",
+    "reddit:comment:dylq07i:1",
+    "reddit:comment:ehaawg0:6",
+    "reddit:post:93k81w:0",
+    "reddit:post:b0f9kx:2"
+   ],
+   "documents": 9,
+   "threads": 8,
+   "fixture_sha256_16": "c679878022e40bfd"
+  },
+  {
+   "case": "reddit-el-she",
+   "rank": 60,
+   "modality": "text",
+   "occurrences": 7,
+   "dropped_shared_source": 1,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:epc237e:0",
+    "reddit:comment:erndhu8:3",
+    "reddit:comment:erndhu8:4",
+    "reddit:comment:ernhu4e:0",
+    "reddit:comment:ernhu4e:1"
+   ],
+   "documents": 4,
+   "threads": 3,
+   "fixture_sha256_16": "a333d3a4c316667b"
+  },
+  {
+   "case": "reddit-el-fire",
+   "rank": 61,
+   "modality": "text",
+   "occurrences": 6,
+   "dropped_shared_source": 0,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:dt91czu:0",
+    "reddit:post:atihi3:3"
+   ],
+   "documents": 6,
+   "threads": 5,
+   "fixture_sha256_16": "64d6065ebb024a44"
+  },
+  {
+   "case": "reddit-el-workers",
+   "rank": 63,
+   "modality": "text",
+   "occurrences": 3,
+   "dropped_shared_source": 3,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:ef2boow:7"
+   ],
+   "documents": 3,
+   "threads": 3,
+   "fixture_sha256_16": "f2142a380a903b25"
+  },
+  {
+   "case": "reddit-el-media",
+   "rank": 66,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 0,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:e6lztb2:0"
+   ],
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "38f14d6b26ec78d7"
+  },
+  {
+   "case": "reddit-el-fans",
+   "rank": 69,
+   "modality": "text",
+   "occurrences": 3,
+   "dropped_shared_source": 3,
+   "thread_shared_with_earlier_case": [
+    "reddit:post:8scf4w:1"
+   ],
+   "documents": 3,
+   "threads": 3,
+   "fixture_sha256_16": "7e689f63392e023f"
+  },
+  {
+   "case": "mammotab-cycling",
+   "rank": 7,
+   "modality": "table",
+   "occurrences": 36,
+   "dropped_shared_source": 0,
+   "tables": 3,
+   "fixture_sha256_16": "04a1460df7b1769c"
+  },
+  {
+   "case": "mammotab-buckingham",
+   "rank": 8,
+   "modality": "table",
+   "occurrences": 8,
+   "dropped_shared_source": 0,
+   "tables": 5,
+   "fixture_sha256_16": "0571c771822239da"
+  },
+  {
+   "case": "mammotab-johnson",
+   "rank": 9,
+   "modality": "table",
+   "occurrences": 9,
+   "dropped_shared_source": 0,
+   "tables": 4,
+   "fixture_sha256_16": "fdf389d09726958b"
+  },
+  {
+   "case": "mammotab-j2-league",
+   "rank": 10,
+   "modality": "table",
+   "occurrences": 39,
+   "dropped_shared_source": 0,
+   "tables": 15,
+   "fixture_sha256_16": "9b846bbbdc683818"
+  },
+  {
+   "case": "mammotab-richmond",
+   "rank": 11,
+   "modality": "table",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "tables": 5,
+   "fixture_sha256_16": "98db39105c3a42f9"
+  },
+  {
+   "case": "mammotab-c-rdoba",
+   "rank": 12,
+   "modality": "table",
+   "occurrences": 15,
+   "dropped_shared_source": 0,
+   "tables": 4,
+   "fixture_sha256_16": "bde99cc6edec889a"
+  },
+  {
+   "case": "mammotab-victoria",
+   "rank": 13,
+   "modality": "table",
+   "occurrences": 7,
+   "dropped_shared_source": 2,
+   "tables": 3,
+   "fixture_sha256_16": "10e470e7aa39dfc5"
+  },
+  {
+   "case": "mammotab-george-w-bush",
+   "rank": 14,
+   "modality": "table",
+   "occurrences": 46,
+   "dropped_shared_source": 2,
+   "tables": 7,
+   "fixture_sha256_16": "b022d32cbb1bd337"
+  },
+  {
+   "case": "mammotab-julianne-moore",
+   "rank": 15,
+   "modality": "table",
+   "occurrences": 15,
+   "dropped_shared_source": 1,
+   "tables": 6,
+   "fixture_sha256_16": "90a4f72a51e3da7a"
+  },
+  {
+   "case": "mammotab-minnesota",
+   "rank": 16,
+   "modality": "table",
+   "occurrences": 5,
+   "dropped_shared_source": 9,
+   "tables": 1,
+   "fixture_sha256_16": "8ab9c0ffd964fe7f"
+  },
+  {
+   "case": "mammotab-athletics",
+   "rank": 18,
+   "modality": "table",
+   "occurrences": 60,
+   "dropped_shared_source": 0,
+   "tables": 6,
+   "fixture_sha256_16": "88f0cf739c7338a9"
+  },
+  {
+   "case": "mammotab-winchester",
+   "rank": 19,
+   "modality": "table",
+   "occurrences": 6,
+   "dropped_shared_source": 0,
+   "tables": 6,
+   "fixture_sha256_16": "e38a42e08cf44212"
+  },
+  {
+   "case": "mammotab-bolton",
+   "rank": 20,
+   "modality": "table",
+   "occurrences": 6,
+   "dropped_shared_source": 0,
+   "tables": 3,
+   "fixture_sha256_16": "5d0b0c9b33676729"
+  }
+ ],
+ "dropped_cases_fewer_than_3": [
+  {
+   "case": "reddit-el-time",
+   "rank": 22,
+   "modality": "text",
+   "occurrences": 2,
+   "dropped_shared_source": 6,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:duhjozg:5"
+   ],
+   "documents": 2,
+   "threads": 2
+  },
+  {
+   "case": "reddit-el-job",
+   "rank": 24,
+   "modality": "text",
+   "occurrences": 2,
+   "dropped_shared_source": 6,
+   "thread_shared_with_earlier_case": [
+    "reddit:comment:ef2boow:2",
+    "reddit:comment:ek3jbxo:5"
+   ],
+   "documents": 2,
+   "threads": 2
+  },
+  {
+   "case": "reddit-el-we",
+   "rank": 51,
+   "modality": "text",
+   "occurrences": 1,
+   "dropped_shared_source": 6,
+   "thread_shared_with_earlier_case": [],
+   "documents": 1,
+   "threads": 1
+  },
+  {
+   "case": "mammotab-texas",
+   "rank": 17,
+   "modality": "table",
+   "occurrences": 2,
+   "dropped_shared_source": 12,
+   "tables": 1
+  }
+ ],
+ "totals": {
+  "conventions": 34,
+  "text_conventions": 21,
+  "table_conventions": 13,
+  "occurrences": 393,
+  "text_occurrences": 136,
+  "table_cells": 257,
+  "dropped_shared_source": 83
+ }
+}

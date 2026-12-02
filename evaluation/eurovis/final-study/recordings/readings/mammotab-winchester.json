@@ -1,0 +1,244 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-winchester",
+ "convention": {
+  "statement": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Winchester",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose value is “Winchester,” use the table context to identify the specific same-named entity denoted by the cell. If the table does not establish a unique entity, leave the existing annotation unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Winchester"
+    ],
+    "clause": "cells whose value is Winchester",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by the “Winchester” cell, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the cell’s existing annotation unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which one, the cell stays as it is.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Winchester” cell to the specific entity identified by its table context, and leave it unchanged when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Winchester” as a constituency (The cell occurs in a constituency column alongside election or party information): Link to the constituency established by the header and the row’s election and party details. Example: “Constituency Conservative; In constituency since: United Kingdom general election, 2010 Winchester”.",
+    "kind": "target",
+    "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Winchester” as a character (The cell names a film character portrayed by the actress in the row): Link to the character identified by the Character column and the row’s film and actress information. Example: “Film Year: 2018 (39th); Actress: Helen Mirren; Character: Sarah Winchester Winchester”.",
+    "kind": "target",
+    "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Winchester” as an English place (The cell is a place name accompanied by country and population data): Link to the place established by the Name column, country, and population. Example: “Name Country: England; Population: 116,595 Winchester”.",
+    "kind": "target",
+    "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Winchester” in an inconclusive city row (The cell appears in a city field, but the row’s other details do not identify which same-named city is meant): Leave the cell unchanged because the table does not establish which Winchester city is intended. Example: “List of 1981 tour dates, showing date, city, country, venue, attendance, gross Box office score data: * Memphis (July 8), Dallas (July 11): * Lakeland (July 28…”.",
+    "kind": "target",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Winchester” cell to the specific entity identified by its table context, and leave it unchanged when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Winchester” as a constituency",
+    "description": "The cell occurs in a constituency column alongside election or party information.",
+    "occurrence_ids": [
+     "mammotab:DEX12G6V:6:0",
+     "mammotab:FHXYPZT3:10:0",
+     "mammotab:KKACTOR8:7:0"
+    ],
+    "treatment": "Link to the constituency established by the header and the row’s election and party details.",
+    "basis": "stated",
+    "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Constituency Conservative; In constituency since: United Kingdom general election, 2010 Winchester",
+    "quote_occurrence_id": "mammotab:DEX12G6V:6:0",
+    "requirement": {
+     "text": "Usage “Winchester” as a constituency (The cell occurs in a constituency column alongside election or party information): Link to the constituency established by the header and the row’s election and party details. Example: “Constituency Conservative; In constituency since: United Kingdom general election, 2010 Winchester”.",
+     "kind": "target",
+     "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A constituency is a specific same-named entity that may be established from the table context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Winchester” as a character",
+    "description": "The cell names a film character portrayed by the actress in the row.",
+    "occurrence_ids": [
+     "mammotab:VW75LLY7:52:2"
+    ],
+    "treatment": "Link to the character identified by the Character column and the row’s film and actress information.",
+    "basis": "stated",
+    "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Film Year: 2018 (39th); Actress: Helen Mirren; Character: Sarah Winchester Winchester",
+    "quote_occurrence_id": "mammotab:VW75LLY7:52:2",
+    "requirement": {
+     "text": "Usage “Winchester” as a character (The cell names a film character portrayed by the actress in the row): Link to the character identified by the Character column and the row’s film and actress information. Example: “Film Year: 2018 (39th); Actress: Helen Mirren; Character: Sarah Winchester Winchester”.",
+     "kind": "target",
+     "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A character is a specific same-named entity that may be established from the table context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Winchester” as an English place",
+    "description": "The cell is a place name accompanied by country and population data.",
+    "occurrence_ids": [
+     "mammotab:ZTTLBLL7:74:0"
+    ],
+    "treatment": "Link to the place established by the Name column, country, and population.",
+    "basis": "stated",
+    "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Name Country: England; Population: 116,595 Winchester",
+    "quote_occurrence_id": "mammotab:ZTTLBLL7:74:0",
+    "requirement": {
+     "text": "Usage “Winchester” as an English place (The cell is a place name accompanied by country and population data): Link to the place established by the Name column, country, and population. Example: “Name Country: England; Population: 116,595 Winchester”.",
+     "kind": "target",
+     "clause": "A table cell “Winchester” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the cell to the specific place established by the table context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“Winchester” in an inconclusive city row",
+    "description": "The cell appears in a city field, but the row’s other details do not identify which same-named city is meant.",
+    "occurrence_ids": [
+     "mammotab:WBRLBK4X:37:1"
+    ],
+    "treatment": "Leave the cell unchanged because the table does not establish which Winchester city is intended.",
+    "basis": "stated",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "List of 1981 tour dates, showing date, city, country, venue, attendance, gross Box office score data: * Memphis (July 8), Dallas (July 11): * Lakeland (July 28…",
+    "quote_occurrence_id": "mammotab:WBRLBK4X:37:1",
+    "requirement": {
+     "text": "Usage “Winchester” in an inconclusive city row (The cell appears in a city field, but the row’s other details do not identify which same-named city is meant): Leave the cell unchanged because the table does not establish which Winchester city is intended. Example: “List of 1981 tour dates, showing date, city, country, venue, attendance, gross Box office score data: * Memphis (July 8), Dallas (July 11): * Lakeland (July 28…”.",
+     "kind": "target",
+     "clause": "When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly leaves the cell unchanged when the table does not identify which same-named city is intended."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Winchester” cell to the specific entity identified by its table context, and leave it unchanged when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the context-based entity selection rule and the instruction to leave inconclusive cells unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 6,
+  "total": 6,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.567,
+  "P1": 8.684,
+  "fidelity": 4.5
+ },
+ "recorded_at": "2026-11-21T08:01:52+00:00"
+}

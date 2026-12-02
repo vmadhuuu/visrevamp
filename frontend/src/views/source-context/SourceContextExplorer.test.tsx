@@ -7,6 +7,7 @@ import { useGovernance } from "../../governance/context";
 import { ReferenceEvidenceStrip, TableContextView, PhraseTree } from "./SourceContextExplorer";
 import { theme } from "../../styles/theme";
 import type { AnnotationCase } from "../../types";
+import { referencePlanApi } from "../../services/referencePlanApi";
 
 describe("ReferenceEvidenceStrip", () => {
   afterEach(() => vi.restoreAllMocks());
@@ -150,6 +151,56 @@ describe("ReferenceEvidenceStrip", () => {
       expect(screen.getByTestId("view2-tab-document")).toHaveAttribute("aria-selected", "true");
       expect(screen.getByTestId("reference-evidence")).toHaveAttribute("data-focus-request", "1");
     });
+  });
+});
+
+describe("View 2 · Usages (decision 300)", () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it("a context clustergram: tree over label-blind order, entity strip, word streams and bars; only words written; picks highlight, dots select", async () => {
+    mockPlannerApi("england", stressPlans.england.saved, stressPlans.england.saved);
+    const ids = cases.england.occurrences.map((o) => o.id);
+    const n = ids.length;
+    // A caterpillar tree over the order, cut into two contiguous groups.
+    const tree = ids.slice(1).map((_, k): [number, number, number] => [k === 0 ? 0 : n + k - 1, k + 1, 0.1 * (k + 1)]);
+    vi.spyOn(referencePlanApi, "usages").mockResolvedValue({
+      basis: "minilm", encoder: "test", missing: [], order: ids, tree, groups: ids.map((_, i) => (i < 2 ? 0 : 1)),
+      words: [{ word: "football", members: ids.slice(0, 3) }, { word: "squad", members: ids.slice(1, 4) }, { word: "parliament", members: ids.slice(-2) }],
+    });
+    const onSelect = vi.fn();
+    renderGoverned(<ReferenceEvidenceStrip />, "england", ids[0], onSelect);
+    await userEvent.click(await screen.findByTestId("view2-tab-usages"));
+    const map = await screen.findByTestId("usage-clustergram");
+    expect(map).toHaveAttribute("data-rows", "3");
+    expect(map).toHaveAttribute("data-groups", "2");
+    // Visual only: the words are the only text drawn (names and sentences are on hover).
+    expect([...map.querySelectorAll("text")].map((node) => node.textContent).sort()).toEqual(["football", "parliament", "squad"]);
+    // One strip tick per mention, one tree merge fewer, one dot per mention around a word, a stream per row.
+    expect(screen.getByTestId("usage-strip").querySelectorAll("rect")).toHaveLength(n);
+    expect(screen.getByTestId("usage-tree").querySelectorAll("[data-testid^='usage-node-']")).toHaveLength(n - 1);
+    expect(screen.getByTestId("usage-row-football").querySelectorAll("circle")).toHaveLength(3);
+    expect(screen.getByTestId("usage-stream-football").querySelectorAll("path").length).toBeGreaterThan(0);
+    // The bar segments of a word count its mentions by current entity.
+    const segments = [...screen.getByTestId("usage-row-squad").querySelectorAll("[data-testid^='usage-bar-squad-']")];
+    expect(segments.reduce((sum, node) => sum + Number(node.getAttribute("data-count")), 0)).toBe(3);
+    fireEvent.click(screen.getByTestId("usage-word-football"));
+    expect(await screen.findByTestId("tab-highlight")).toHaveTextContent("Highlighting 3: “football”");
+    fireEvent.click(screen.getByTestId("usage-node-0"));
+    expect(screen.getByTestId("tab-highlight")).toHaveTextContent("Highlighting 2: 2 similar contexts");
+    fireEvent.click(segments[0]);
+    expect(screen.getByTestId("tab-highlight")).toHaveTextContent(/“squad” · /);
+    fireEvent.pointerEnter(screen.getByTestId(`usage-dot-squad-${ids[2]}`));
+    expect(screen.getByTestId("usage-tooltip")).toHaveTextContent(cases.england.occurrences[2].surface);
+    fireEvent.click(screen.getByTestId(`usage-dot-squad-${ids[2]}`));
+    expect(onSelect).toHaveBeenCalledWith(ids[2]);
+  });
+
+  it("says why when a dataset has no contextual vectors", async () => {
+    mockPlannerApi("england", stressPlans.england.saved, stressPlans.england.saved);
+    vi.spyOn(referencePlanApi, "usages").mockResolvedValue({ basis: null, reason: "no cached MiniLM vectors for this dataset" });
+    renderGoverned(<ReferenceEvidenceStrip />, "england", cases.england.occurrences[0].id);
+    await userEvent.click(await screen.findByTestId("view2-tab-usages"));
+    expect(await screen.findByTestId("usages-unavailable")).toHaveTextContent("no cached MiniLM vectors for this dataset");
   });
 });
 

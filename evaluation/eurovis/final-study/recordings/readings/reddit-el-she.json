@@ -1,0 +1,250 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-she",
+ "convention": {
+  "statement": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun she",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the pronoun “she”. Link each occurrence to the specific entity it contextually refers to in the comment or thread, regardless of whether that entity is a person, group, organization, thing, or work. Dummy, generic, and textually unresolved uses must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "she"
+    ],
+    "clause": "the pronoun she",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity—person, group, organization, thing, or work—to which the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "",
+  "assumptions": [
+   {
+    "text": "For usages described as referring to a person named in the document title, the title is treated as contextual material belonging to the comment’s thread.",
+    "clause": ""
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread",
+    "kind": "target",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “she” to the specific referent established by the comment, title, or thread; leave it unlinked when no specific referent can be established.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “she”: person named in the title (The pronoun refers to a person identified by the document title): Link to the specific person named in the title whom the comment is discussing. Example: “This was a run where she had already won the gold with”.",
+    "kind": "target",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “when she goes”: person named nearby (The pronoun refers back to a person explicitly named earlier in the same comment): Link to the specific person named earlier in the comment. Example: “hope her religion isn't real because when she goes, she ain't going to the”.",
+    "kind": "target",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “she”: repeated reference in the comment (The pronoun repeats an already established female reference within the same comment): Link to the same specific referent established by the preceding name or pronoun in the comment. Example: “religion isn't real because when she goes, she ain't going to the Good Place.”.",
+    "kind": "target",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “She”: referent established by the thread (The opening pronoun relies on the surrounding thread to identify its referent): Link to the specific referent established by the comment’s thread; leave unlinked if the thread does not establish one. Example: “She believes she is, but as I”.",
+    "kind": "target",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “she” to the specific referent established by the comment, title, or thread; leave it unlinked when no specific referent can be established.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“she”: person named in the title",
+    "description": "The pronoun refers to a person identified by the document title.",
+    "occurrence_ids": [
+     "reddit:comment:du5t7rp:1",
+     "reddit:comment:du5t7rp:4",
+     "reddit:comment:epc237e:0"
+    ],
+    "treatment": "Link to the specific person named in the title whom the comment is discussing.",
+    "basis": "stated",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "This was a run where she had already won the gold with",
+    "quote_occurrence_id": "reddit:comment:du5t7rp:1",
+    "requirement": {
+     "text": "Usage “she”: person named in the title (The pronoun refers to a person identified by the document title): Link to the specific person named in the title whom the comment is discussing. Example: “This was a run where she had already won the gold with”.",
+     "kind": "target",
+     "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "The title can establish the identity of the specific person to whom “she” refers in the comment."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“when she goes”: person named nearby",
+    "description": "The pronoun refers back to a person explicitly named earlier in the same comment.",
+    "occurrence_ids": [
+     "reddit:comment:erndhu8:3"
+    ],
+    "treatment": "Link to the specific person named earlier in the comment.",
+    "basis": "stated",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "hope her religion isn't real because when she goes, she ain't going to the",
+    "quote_occurrence_id": "reddit:comment:erndhu8:3",
+    "requirement": {
+     "text": "Usage “when she goes”: person named nearby (The pronoun refers back to a person explicitly named earlier in the same comment): Link to the specific person named earlier in the comment. Example: “hope her religion isn't real because when she goes, she ain't going to the”.",
+     "kind": "target",
+     "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links “she” to the specific person established earlier in the comment."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“she”: repeated reference in the comment",
+    "description": "The pronoun repeats an already established female reference within the same comment.",
+    "occurrence_ids": [
+     "reddit:comment:erndhu8:4",
+     "reddit:comment:ernhu4e:1"
+    ],
+    "treatment": "Link to the same specific referent established by the preceding name or pronoun in the comment.",
+    "basis": "stated",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "religion isn't real because when she goes, she ain't going to the Good Place.",
+    "quote_occurrence_id": "reddit:comment:erndhu8:4",
+    "requirement": {
+     "text": "Usage “she”: repeated reference in the comment (The pronoun repeats an already established female reference within the same comment): Link to the same specific referent established by the preceding name or pronoun in the comment. Example: “religion isn't real because when she goes, she ain't going to the Good Place.”.",
+     "kind": "target",
+     "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It preserves linking to the same specific referent established in the comment."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“She”: referent established by the thread",
+    "description": "The opening pronoun relies on the surrounding thread to identify its referent.",
+    "occurrence_ids": [
+     "reddit:comment:ernhu4e:0"
+    ],
+    "treatment": "Link to the specific referent established by the comment’s thread; leave unlinked if the thread does not establish one.",
+    "basis": "stated",
+    "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "She believes she is, but as I",
+    "quote_occurrence_id": "reddit:comment:ernhu4e:0",
+    "requirement": {
+     "text": "Usage “She”: referent established by the thread (The opening pronoun relies on the surrounding thread to identify its referent): Link to the specific referent established by the comment’s thread; leave unlinked if the thread does not establish one. Example: “She believes she is, but as I”.",
+     "kind": "target",
+     "clause": "The pronoun “she” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule for a referent established by the thread and retains the required unlinked fallback."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “she” to the specific referent established by the comment, title, or thread; leave it unlinked when no specific referent can be established.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links the pronoun to its textually established specific referent and leaves unresolved or nonspecific uses unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.208,
+  "P1": 9.012,
+  "fidelity": 5.644
+ },
+ "recorded_at": "2026-11-21T07:49:54+00:00"
+}

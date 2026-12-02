@@ -1,0 +1,50 @@
+{
+ "id": "aida-stress-tests",
+ "name": "AIDA reference stress tests",
+ "modality": "text",
+ "task": "entity linking in news text",
+ "split": "dev",
+ "status": "prototype",
+ "status_note": "Hand-picked development-split mentions where the AIDA and CleanCoNLL references disagree: development stress tests for the planner, not a discovered review queue.",
+ "annotation_versions": [
+  {
+   "source": "aida",
+   "kind": "reference",
+   "label": "AIDA",
+   "description": "AIDA CoNLL-YAGO original expert annotation (Hoffart et al., 2011)"
+  },
+  {
+   "source": "cleanconll",
+   "kind": "reference",
+   "label": "CleanCoNLL",
+   "description": "CleanCoNLL expert re-annotation (Rücker & Akbik, EMNLP 2023)"
+  },
+  {
+   "source": "refined",
+   "kind": "prediction",
+   "label": "ReFinED",
+   "description": "AI entity linker (ReFinED, aida_model)"
+  },
+  {
+   "source": "prior_linker",
+   "kind": "prediction",
+   "label": "Prior linker",
+   "description": "context-free baseline linker (feasibility experiment)"
+  }
+ ],
+ "cases": [
+  "england",
+  "osce",
+  "wall-street",
+  "washington",
+  "world-cup"
+ ],
+ "workspace_dataset_id": "reference-planner-aida-dev",
+ "document_source": "AIDA CoNLL dev document (Reuters); one row per mention",
+ "license_note": "Context snippets are short excerpts of Reuters RCV1 text via AIDA CoNLL-YAGO, which is licensed; keep this repository private or strip the context fields before publishing.",
+ "evaluation_withheld": [],
+ "provider_inference": {
+  "allowed": false,
+  "reason": "Reuters RCV1 text (licensed): not sent to an external provider without explicit authorization (REFERENCE_PROVIDER_AUTHORIZED_DATASETS)."
+ }
+}

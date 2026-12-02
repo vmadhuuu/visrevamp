@@ -1,0 +1,88 @@
+{
+ "_rule": "Label-blind, predeclared. Governor: articles ordered by sha256(article id), alternately derivation / test. Liberal: whole tables, stratified by GRASP's majority link per table (the existing annotation, never a reference), within each stratum ordered by sha256(table id), alternately derivation / test. Test occurrences are never queried, verified, used as examples or shown to refinement generation or acceptance.",
+ "mewsli9-en-governor-eval": {
+  "unit": "article",
+  "assignment": {
+   "mewsli:en-2786203": "derivation",
+   "mewsli:en-578671": "test",
+   "mewsli:en-270698": "derivation",
+   "mewsli:en-431239": "test",
+   "mewsli:en-337447": "derivation",
+   "mewsli:en-2792002": "test",
+   "mewsli:en-381258": "derivation",
+   "mewsli:en-310880": "test",
+   "mewsli:en-276695": "derivation",
+   "mewsli:en-401697": "test",
+   "mewsli:en-45372": "derivation",
+   "mewsli:en-112469": "test",
+   "mewsli:en-273178": "derivation",
+   "mewsli:en-102949": "test",
+   "mewsli:en-331652": "derivation",
+   "mewsli:en-298896": "test",
+   "mewsli:en-313369": "derivation",
+   "mewsli:en-54194": "test",
+   "mewsli:en-432483": "derivation",
+   "mewsli:en-502407": "test",
+   "mewsli:en-124877": "derivation",
+   "mewsli:en-340737": "test",
+   "mewsli:en-2378969": "derivation",
+   "mewsli:en-457361": "test",
+   "mewsli:en-326697": "derivation",
+   "mewsli:en-76513": "test",
+   "mewsli:en-450543": "derivation",
+   "mewsli:en-555902": "test",
+   "mewsli:en-782875": "derivation",
+   "mewsli:en-123249": "test",
+   "mewsli:en-2342319": "derivation",
+   "mewsli:en-395407": "test",
+   "mewsli:en-319971": "derivation",
+   "mewsli:en-29715": "test",
+   "mewsli:en-20623": "derivation",
+   "mewsli:en-2371484": "test",
+   "mewsli:en-162967": "derivation",
+   "mewsli:en-311268": "test",
+   "mewsli:en-500861": "derivation",
+   "mewsli:en-297364": "test",
+   "mewsli:en-112639": "derivation",
+   "mewsli:en-123545": "test",
+   "mewsli:en-476821": "derivation",
+   "mewsli:en-120943": "test"
+  },
+  "counts": {
+   "derivation/held-out": 32,
+   "test/held-out": 26
+  }
+ },
+ "mammotab-liberal-eval": {
+  "unit": "table",
+  "strata_by_grasp_majority": {
+   "Q55616819": [
+    "1IHDFC2Y",
+    "XLYQALCI",
+    "YDZQNW3U"
+   ],
+   "Q241149": [
+    "BCDCA1RO"
+   ],
+   "Q138345": [
+    "L8IM4SKR",
+    "OSPHQ8PC"
+   ]
+  },
+  "assignment": {
+   "OSPHQ8PC": "derivation",
+   "L8IM4SKR": "test",
+   "BCDCA1RO": "derivation",
+   "YDZQNW3U": "derivation",
+   "XLYQALCI": "test",
+   "1IHDFC2Y": "derivation"
+  },
+  "counts": {
+   "derivation/exposed": 3,
+   "derivation/held-out": 55,
+   "test/exposed": 9,
+   "test/held-out": 51
+  },
+  "exposed_cells": "kept in the case and in their split, but never counted in held-out metrics (population/liberal_exposed_targets.txt)"
+ }
+}

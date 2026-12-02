@@ -1,0 +1,180 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-referendum",
+ "convention": {
+  "statement": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word referendum",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “referendum,” contextually determine whether it denotes a specific entity or the general concept referendum. Specific referents take priority; the general concept is used only for the general sense. Uses with no referent or an unestablishable referent remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "referendum"
+    ],
+    "clause": "the word referendum",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “referendum”: a specific work, event, organization, person, or group when it names or stands for one; otherwise the general concept referendum (Q43109).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Select what “referendum” refers to in the news article: the specific entity when it names or stands for one, and otherwise referendum (Q43109) for the general sense.",
+    "kind": "target",
+    "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Use the general concept only for the general sense.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences that do not refer to anything, including an interjection, a form of address, or part of an idiom, must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences whose referent cannot be established must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “referendum in 1976”: a past vote identified by context (The mention denotes a particular completed referendum, identified through its subject, place, date, or result): Link to the specific referendum identified by the surrounding subject, place, date, and result. Example: “approved by 97.7% of voters in a referendum in 1976. This decision comes after”.",
+    "kind": "target",
+    "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “A binding referendum”: a planned specific vote (The mention denotes a particular forthcoming referendum whose question, location, and timing are supplied by the article): Link to the specific planned referendum identified by its question, jurisdiction, and scheduled date. Example: “Parliament (MPP) starting in 2011. A binding referendum on the question is to occur”.",
+    "kind": "target",
+    "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “referendum” to the particular vote it denotes when context identifies one; use the general concept only for genuinely generic uses.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“referendum in 1976”: a past vote identified by context",
+    "description": "The mention denotes a particular completed referendum, identified through its subject, place, date, or result.",
+    "occurrence_ids": [
+     "mewsli:en-100310:4",
+     "mewsli:en-11211:3"
+    ],
+    "treatment": "Link to the specific referendum identified by the surrounding subject, place, date, and result.",
+    "basis": "stated",
+    "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+    "literal_treatment": "",
+    "quote": "approved by 97.7% of voters in a referendum in 1976. This decision comes after",
+    "quote_occurrence_id": "mewsli:en-100310:4",
+    "requirement": {
+     "text": "Usage “referendum in 1976”: a past vote identified by context (The mention denotes a particular completed referendum, identified through its subject, place, date, or result): Link to the specific referendum identified by the surrounding subject, place, date, and result. Example: “approved by 97.7% of voters in a referendum in 1976. This decision comes after”.",
+     "kind": "target",
+     "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“A binding referendum”: a planned specific vote",
+    "description": "The mention denotes a particular forthcoming referendum whose question, location, and timing are supplied by the article.",
+    "occurrence_ids": [
+     "mewsli:en-65633:2"
+    ],
+    "treatment": "Link to the specific planned referendum identified by its question, jurisdiction, and scheduled date.",
+    "basis": "stated",
+    "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+    "literal_treatment": "",
+    "quote": "Parliament (MPP) starting in 2011. A binding referendum on the question is to occur",
+    "quote_occurrence_id": "mewsli:en-65633:2",
+    "requirement": {
+     "text": "Usage “A binding referendum”: a planned specific vote (The mention denotes a particular forthcoming referendum whose question, location, and timing are supplied by the article): Link to the specific planned referendum identified by its question, jurisdiction, and scheduled date. Example: “Parliament (MPP) starting in 2011. A binding referendum on the question is to occur”.",
+     "kind": "target",
+     "clause": "“referendum” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept referendum (Wikidata Q43109).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “referendum” to the particular vote it denotes when context identifies one; use the general concept only for genuinely generic uses.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "a particular work, event, organization, person or group",
+   "explanation": "It limits specific-reference linking to particular votes, omitting other specific entities that “referendum” may name or stand for."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.42,
+  "P1": 7.791,
+  "fidelity": 8.037
+ },
+ "recorded_at": "2026-11-26T06:11:10+00:00"
+}

@@ -1,0 +1,215 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-they",
+ "convention": {
+  "statement": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun they",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the pronoun “they”; contextually resolve each to the specific person, group, organization, thing, or work denoted by the comment or thread, and leave it unlinked for dummy or generic uses or when the text does not establish a specific referent.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "they"
+    ],
+    "clause": "the pronoun they",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity—person, group, organization, thing, or work—to which “they” refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “they” is a dummy or generic use, refers to nothing specific, or when its specific referent cannot be established from the comment, title, or available thread text.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must be the pronoun “they”.",
+    "kind": "applicability",
+    "clause": "the pronoun they",
+    "origin": "convention.applies_when"
+   },
+   {
+    "text": "Choose the specific entity (a person, group, organization, thing or work) that the pronoun refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Dummy or generic uses, in which “they” refers to nothing specific, must not be linked.",
+    "kind": "exclusion",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Abstain when the specific referent cannot be established from the text.",
+    "kind": "abstention",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “they” to the specific person, group, organization, thing, or work it contextually denotes, and leave it unlinked when no specific referent can be established.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “They”: pointing back to a nearby group (The pronoun refers back to people or animals explicitly named earlier in the comment or post): Link to the specific group explicitly named in the nearby preceding text. Example: “GOP will fight it to the death. They don't want two more Democratic senators.”.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “they”: identified just afterward (The pronoun anticipates a specific group that the writer names in the following text): Link to the specific group identified immediately afterward in the comment. Example: “What's interesting is what they (I guess we, I'm a college”.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “They”: supplied by the title or thread (The comment relies on its title or thread to identify the group denoted by the pronoun): Link to the specific entity established by the post title or thread context. Example: “Because they don't have the neurological capacity to”.",
+    "kind": "target",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k3"
+   },
+   {
+    "text": "Usage “They”: referent not established (The pronoun suggests actors or a group, but the supplied text does not establish precisely who they are): Leave unlinked when the comment, title, and available thread context do not establish a specific referent. Example: “They sure are doing a good job”.",
+    "kind": "target",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k4"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “they” to the specific person, group, organization, thing, or work it contextually denotes, and leave it unlinked when no specific referent can be established.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“They”: pointing back to a nearby group",
+    "description": "The pronoun refers back to people or animals explicitly named earlier in the comment or post.",
+    "occurrence_ids": [
+     "reddit:comment:dy1x6l9:3",
+     "reddit:comment:dz1e4p5:14",
+     "reddit:comment:eaex23a:4",
+     "reddit:comment:eixecw0:11",
+     "reddit:comment:eixecw0:4",
+     "reddit:post:8hgtbt:4"
+    ],
+    "treatment": "Link to the specific group explicitly named in the nearby preceding text.",
+    "basis": "stated",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "GOP will fight it to the death. They don't want two more Democratic senators.",
+    "quote_occurrence_id": "reddit:comment:dy1x6l9:3",
+    "requirement": {
+     "text": "Usage “They”: pointing back to a nearby group (The pronoun refers back to people or animals explicitly named earlier in the comment or post): Link to the specific group explicitly named in the nearby preceding text. Example: “GOP will fight it to the death. They don't want two more Democratic senators.”.",
+     "kind": "target",
+     "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“they”: identified just afterward",
+    "description": "The pronoun anticipates a specific group that the writer names in the following text.",
+    "occurrence_ids": [
+     "reddit:comment:dt4h0id:1"
+    ],
+    "treatment": "Link to the specific group identified immediately afterward in the comment.",
+    "basis": "stated",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "What's interesting is what they (I guess we, I'm a college",
+    "quote_occurrence_id": "reddit:comment:dt4h0id:1",
+    "requirement": {
+     "text": "Usage “they”: identified just afterward (The pronoun anticipates a specific group that the writer names in the following text): Link to the specific group identified immediately afterward in the comment. Example: “What's interesting is what they (I guess we, I'm a college”.",
+     "kind": "target",
+     "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“They”: supplied by the title or thread",
+    "description": "The comment relies on its title or thread to identify the group denoted by the pronoun.",
+    "occurrence_ids": [
+     "reddit:comment:dxlzzpc:0",
+     "reddit:comment:dz1f6mn:0",
+     "reddit:comment:ejejxs2:0"
+    ],
+    "treatment": "Link to the specific entity established by the post title or thread context.",
+    "basis": "stated",
+    "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "Because they don't have the neurological capacity to",
+    "quote_occurrence_id": "reddit:comment:dxlzzpc:0",
+    "requirement": {
+     "text": "Usage “They”: supplied by the title or thread (The comment relies on its title or thread to identify the group denoted by the pronoun): Link to the specific entity established by the post title or thread context. Example: “Because they don't have the neurological capacity to”.",
+     "kind": "target",
+     "clause": "The pronoun “they” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“They”: referent not established",
+    "description": "The pronoun suggests actors or a group, but the supplied text does not establish precisely who they are.",
+    "occurrence_ids": [
+     "reddit:comment:efis9ab:0",
+     "reddit:comment:er16i3y:6"
+    ],
+    "treatment": "Leave unlinked when the comment, title, and available thread context do not establish a specific referent.",
+    "basis": "stated",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "They sure are doing a good job",
+    "quote_occurrence_id": "reddit:comment:efis9ab:0",
+    "requirement": {
+     "text": "Usage “They”: referent not established (The pronoun suggests actors or a group, but the supplied text does not establish precisely who they are): Leave unlinked when the comment, title, and available thread context do not establish a specific referent. Example: “They sure are doing a good job”.",
+     "kind": "target",
+     "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k4"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “they” to the specific person, group, organization, thing, or work it contextually denotes, and leave it unlinked when no specific referent can be established.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 13.124,
+  "P1": 6.821
+ }
+}

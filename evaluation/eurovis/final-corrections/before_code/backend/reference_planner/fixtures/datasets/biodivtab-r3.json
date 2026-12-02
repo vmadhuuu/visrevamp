@@ -1,0 +1,31 @@
+{
+ "id": "biodivtab-r3",
+ "name": "BioDivTab",
+ "modality": "table",
+ "task": "cell entity annotation (CEA) in biodiversity tables",
+ "split": "semtab-2021-round-3",
+ "status": "prototype",
+ "status_note": "Stored gpt-5.6-terra links on BioDivTab tables (a collected original and its augmented variant are marked); verified headers.",
+ "annotation_versions": [
+  {
+   "source": "gpt-5.6-terra",
+   "kind": "prediction",
+   "label": "gpt-5.6-terra",
+   "description": "Stored CEA links of the gpt-5.6-terra annotation run: the annotation under repair"
+  }
+ ],
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "BioDivTab CEA ground truth"
+ ],
+ "workspace_dataset_id": "reference-planner-biodivtab",
+ "document_source": "BioDivTab benchmark table: ingested rows and the benchmark CSV's own headers",
+ "license_note": "BioDivTab (CC BY 4.0).",
+ "cases": [
+  "biodivtab-actinobacteria"
+ ],
+ "provider_inference": {
+  "allowed": true,
+  "reason": "CC BY 4.0: table rows may be sent to the configured provider for contextual inference."
+ }
+}

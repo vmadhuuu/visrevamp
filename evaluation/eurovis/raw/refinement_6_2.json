@@ -1,0 +1,763 @@
+{
+ "S1-game-idiom": {
+  "scenario": {
+   "id": "S1-game-idiom",
+   "case": "reddit-el-game",
+   "challenged": "reddit:comment:egvhmuy:4",
+   "kind": "wrong_target",
+   "expected_baseline": "not_applicable",
+   "reason": "“lift our game” is an idiom (improve our performance); the convention leaves idioms unlinked, but the plan keeps the existing link to game (Q11410).",
+   "accepted": [
+    "reddit:comment:e4zpj2g:4"
+   ]
+  },
+  "timing_seconds": {
+   "baseline_compile": 22.938,
+   "P3_with_what_if": 4.983
+  },
+  "baseline": {
+   "eligibility": {
+    "not_eligible": 6,
+    "eligible": 1,
+    "no_change": 1,
+    "not_applicable": 4
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 3,
+    "cached": 0,
+    "unanswered": 0,
+    "assessed": 12
+   },
+   "challenged": [
+    "not_applicable",
+    null
+   ],
+   "accepted": {
+    "reddit:comment:e4zpj2g:4": [
+     "eligible",
+     "Q25220272"
+    ]
+   }
+  },
+  "deterministic_options": [
+   {
+    "kind": "target_correction",
+    "description": null,
+    "basis": null,
+    "affected": null,
+    "extra": null
+   },
+   {
+    "kind": "unresolved",
+    "description": "Leave it unresolved: withhold the proposal until a target is established",
+    "basis": null,
+    "affected": null,
+    "extra": null
+   }
+  ],
+  "p3": {
+   "kind": "no_generalization",
+   "description": "No reusable semantic refinement is supported by the evidence; an exact exception for this occurrence remains available.",
+   "why_included": "The occurrence was initially considered because its surface is exactly “game,” satisfying the declarative applies_when condition. Contextual review then correctly treated “lift our game” as a nonreferential idiom meaning improve our performance and returned no target.",
+   "distinction": "The distinction is meaningful: unlike the accepted “that game” example, which refers back to the identifiable sport Spikeball, “lift our game” does not denote any game entity. However, this distinction is already fully represented by the existing abstention rule and semantic requirement for idioms, including an explicit intent example using this exact phrase.",
+   "rationale": "No refinement is needed. The current interpretation already says that idiomatic uses stay unlinked, and the recorded original outcome correctly found this occurrence not applicable and proposed no entity. Adding a phrase-specific predicate would merely duplicate the existing semantic abstention requirement rather than repair the interpretation.",
+   "changes": null,
+   "constraints": null,
+   "partition": null,
+   "affected": null,
+   "extra": null,
+   "unsupported_body": null
+  },
+  "tokens": {
+   "P2a": {
+    "calls": 2.0,
+    "seconds": 27.684,
+    "input_tokens": 5035.0,
+    "output_tokens": 2621.0,
+    "reasoning_tokens": 809.0,
+    "cached_input_tokens": 0.0
+   },
+   "P2b": {
+    "calls": 1.0,
+    "seconds": 6.044,
+    "input_tokens": 6124.0,
+    "output_tokens": 644.0,
+    "reasoning_tokens": 51.0,
+    "cached_input_tokens": 0.0
+   },
+   "P3": {
+    "calls": 1.0,
+    "seconds": 4.959,
+    "input_tokens": 3719.0,
+    "output_tokens": 276.0,
+    "reasoning_tokens": 73.0,
+    "cached_input_tokens": 0.0
+   }
+  }
+ },
+ "S2-him-retrieval": {
+  "scenario": {
+   "id": "S2-him-retrieval",
+   "case": "reddit-el-him",
+   "challenged": "reddit:comment:dsuk4fi:0",
+   "kind": "wrong_target",
+   "expected_baseline": "not_eligible",
+   "reason": "“him” is Donald Trump: the thread is about the Trump administration barring Haitians and the comment goes on “prove he's not a racist”. The plan keeps the link to Fidel Castro because no candidate was selected.",
+   "accepted": [
+    "reddit:comment:dxuu8fc:2",
+    "reddit:comment:dzifcj9:0"
+   ]
+  },
+  "timing_seconds": {
+   "baseline_compile": 19.783,
+   "P3_with_what_if": 4.966
+  },
+  "baseline": {
+   "eligibility": {
+    "eligible": 8,
+    "not_eligible": 3,
+    "not_applicable": 1
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 4,
+    "cached": 0,
+    "unanswered": 0,
+    "assessed": 12
+   },
+   "challenged": [
+    "eligible",
+    "Q22686"
+   ],
+   "accepted": {
+    "reddit:comment:dxuu8fc:2": [
+     "eligible",
+     "Q23505"
+    ],
+    "reddit:comment:dzifcj9:0": [
+     "eligible",
+     "Q48337"
+    ]
+   }
+  },
+  "void": "the challenged occurrence's baseline outcome is ('eligible', 'Q22686'), not not_eligible as in 6.1 (examples changed the P2 keys; model variance)",
+  "deterministic_options": [
+   {
+    "kind": "target_correction",
+    "description": null,
+    "basis": null,
+    "affected": null,
+    "extra": null
+   },
+   {
+    "kind": "unresolved",
+    "description": "Leave it unresolved: withhold the proposal until a target is established",
+    "basis": null,
+    "affected": null,
+    "extra": null
+   }
+  ],
+  "p3": {
+   "kind": "no_generalization",
+   "description": "No reusable semantic refinement is supported by the evidence; an exact exception for this occurrence remains available.",
+   "why_included": "The occurrence was correctly included because its surface is “him” and it is a pronoun referring to a specific person established by the thread title and comment. The original outcome also correctly identified Donald Trump as the referent.",
+   "distinction": "No meaningful semantic distinction from the accepted examples is established. Like the Morgan Freeman example, the pronoun refers to the person named as the thread’s subject; the subsequent phrase “prove he's not a racist” further supports that reading. Retaining Fidel Castro resulted from a candidate-selection or annotation-update failure, not from an overbroad applicability rule or an incorrect target rule.",
+   "rationale": "The current interpretation already requires contextual inference to choose the specific referent and already covers a thread’s named subject. It would select Donald Trump here. No narrower applicability condition, outside-scope rule, semantic requirement, or corrected target rule is supported; the failure must be addressed in candidate selection or annotation application rather than by changing the convention.",
+   "changes": null,
+   "constraints": null,
+   "partition": null,
+   "affected": null,
+   "extra": null,
+   "unsupported_body": null
+  },
+  "tokens": {
+   "P2a": {
+    "calls": 2.0,
+    "seconds": 22.287,
+    "input_tokens": 4826.0,
+    "output_tokens": 2544.0,
+    "reasoning_tokens": 555.0,
+    "cached_input_tokens": 0.0
+   },
+   "P2b": {
+    "calls": 2.0,
+    "seconds": 9.975,
+    "input_tokens": 9917.0,
+    "output_tokens": 1023.0,
+    "reasoning_tokens": 31.0,
+    "cached_input_tokens": 0.0
+   },
+   "P3": {
+    "calls": 1.0,
+    "seconds": 4.929,
+    "input_tokens": 3518.0,
+    "output_tokens": 290.0,
+    "reasoning_tokens": 71.0,
+    "cached_input_tokens": 1866.0
+   }
+  }
+ },
+ "S3-history-general-sense": {
+  "scenario": {
+   "id": "S3-history-general-sense",
+   "case": "reddit-el-history",
+   "challenged": "reddit:comment:dynbghx:1",
+   "kind": "wrong_target",
+   "expected_baseline": "not_applicable",
+   "reason": "In “make their mark on history”, history is the general historical record (the general sense), not an idiom the convention excludes; either way the existing link to History of the United States is wrong.",
+   "accepted": [
+    "reddit:comment:dssdis9:3",
+    "reddit:post:b1k11o:6"
+   ]
+  },
+  "timing_seconds": {
+   "baseline_compile": 20.322,
+   "P3_with_what_if": 34.331,
+   "authorized_recompile": 0.035
+  },
+  "baseline": {
+   "eligibility": {
+    "not_eligible": 4,
+    "eligible": 3,
+    "not_applicable": 1,
+    "no_change": 4
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 4,
+    "cached": 0,
+    "unanswered": 0,
+    "assessed": 12
+   },
+   "challenged": [
+    "not_applicable",
+    null
+   ],
+   "accepted": {
+    "reddit:comment:dssdis9:3": [
+     "eligible",
+     "Q309"
+    ],
+    "reddit:post:b1k11o:6": [
+     "not_eligible",
+     null
+    ]
+   }
+  },
+  "deterministic_options": [
+   {
+    "kind": "target_correction",
+    "description": null,
+    "basis": null,
+    "affected": null,
+    "extra": null
+   },
+   {
+    "kind": "unresolved",
+    "description": "Leave it unresolved: withhold the proposal until a target is established",
+    "basis": null,
+    "affected": null,
+    "extra": null
+   }
+  ],
+  "p3": {
+   "kind": "agent_revision",
+   "description": "The AI's refined reading (gpt-5.6-sol): Being part of a conventional expression is not by itself enough to make “history” nonreferential. In “make their mark on history,” it denotes the general histor",
+   "why_included": "The interpretation classified “make their mark on history” as a nonreferential idiom under the stated idiom exception, so contextual target selection was not run.",
+   "distinction": "Being part of a conventional expression is not by itself enough to make “history” nonreferential. In “make their mark on history,” it denotes the general historical record, like the accepted general-history examples, and should target history (Q309), not History of the United States. The idiom exclusion applies only when “history” itself has no referent.",
+   "rationale": "The counterexample corrects the semantic classification that caused abstention: the phrase still uses “history” referentially in its general sense. This supports a narrow semantic clarification rather than a phrase predicate, subreddit-based rule, exception, or change to the contextual target architecture.",
+   "changes": {
+    "outside_scope": [],
+    "applies_when": [],
+    "dropped": [],
+    "semantic_requirements": [
+     "A conventional expression is excluded as an idiom only when “history” itself is nonreferential. When “history” denotes the general historical record within the expression, including the sense of making one’s mark on history, link it to history (Wikidata Q309)."
+    ],
+    "dropped_requirements": [
+     "Usage “make their mark on history”: idiomatic use (“History” occurs within a conventional expression rather than identifying a referent for annotation): Leave “history” unlinked when it is merely part of an idiom. Example: “is going to make their mark on history , if nothing else, just by”."
+    ],
+    "target_changed": false,
+    "reading_text": []
+   },
+   "constraints": {
+    "addresses_counterexample": true,
+    "addressed": [
+     "reddit:comment:dynbghx:1"
+    ],
+    "preserves_positives": true,
+    "positives": [
+     "reddit:comment:dssdis9:3",
+     "reddit:post:b1k11o:6"
+    ],
+    "violated_positives": [],
+    "negatives": [],
+    "ungrounded_new_elements": [],
+    "executable": true,
+    "preview_complete": true,
+    "supported": true,
+    "reasons": []
+   },
+   "partition": {
+    "repair_changes": [
+     "reddit:comment:dynbghx:1"
+    ],
+    "scope_only": [],
+    "unresolved": [],
+    "unchanged": [
+     "reddit:comment:ds269m0:4",
+     "reddit:comment:dssdis9:3",
+     "reddit:comment:envdwzi:2",
+     "reddit:comment:eovo453:4",
+     "reddit:post:7wyw8d:3",
+     "reddit:post:8518cm:1",
+     "reddit:post:a060qq:5",
+     "reddit:post:a9v9st:9",
+     "reddit:post:b1k11o:6",
+     "reddit:post:b52864:6",
+     "reddit:post:c2v3an:2"
+    ]
+   },
+   "affected": [
+    "reddit:comment:dynbghx:1"
+   ],
+   "extra": [],
+   "unsupported_body": null,
+   "preview_contextual": {
+    "pinned": false,
+    "reused": false,
+    "reason": "the refined reading changes a semantic requirement or the target: pinned contextual judgments are stale and were not reused",
+    "re_inference": "full",
+    "scope": "the refined reading changes the target or an existing requirement: every in-scope occurrence was read again",
+    "re_evaluated": 12,
+    "kept": 0,
+    "calls": 4,
+    "cached": 0,
+    "unanswered": 0,
+    "model": "gpt-5.6-sol",
+    "kg_gaps": []
+   },
+   "preview_summary": {
+    "eligibility": null
+   },
+   "preview_complete": true,
+   "preview_reason": null,
+   "preview_diffs": [
+    {
+     "occurrence_id": "reddit:comment:dynbghx:1",
+     "changes": [
+      "newly_proposed",
+      "obligations_changed",
+      "outcome_changed"
+     ],
+     "before": [
+      "not_applicable",
+      null
+     ],
+     "after": [
+      "eligible",
+      "Q309"
+     ]
+    }
+   ]
+  },
+  "authorized": {
+   "eligibility": {
+    "not_eligible": 4,
+    "eligible": 4,
+    "no_change": 4
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 0,
+    "cached": 24,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0
+   },
+   "changed_vs_baseline": [
+    "reddit:comment:dynbghx:1"
+   ],
+   "preview_affected": [
+    "reddit:comment:dynbghx:1"
+   ],
+   "outcome_mismatches_vs_preview": [],
+   "equals_preview": true,
+   "challenged_after": [
+    "eligible",
+    "Q309"
+   ],
+   "accepted_after": {
+    "reddit:comment:dssdis9:3": [
+     "eligible",
+     "Q309"
+    ],
+    "reddit:post:b1k11o:6": [
+     "not_eligible",
+     null
+    ]
+   },
+   "per_occurrence": {
+    "reddit:comment:dynbghx:1": {
+     "before": [
+      "not_applicable",
+      null
+     ],
+     "after": [
+      "eligible",
+      "Q309"
+     ]
+    }
+   }
+  },
+  "tokens": {
+   "P2a": {
+    "calls": 4.0,
+    "seconds": 39.964,
+    "input_tokens": 10622.0,
+    "output_tokens": 4121.0,
+    "reasoning_tokens": 864.0,
+    "cached_input_tokens": 0.0
+   },
+   "P2b": {
+    "calls": 4.0,
+    "seconds": 21.575,
+    "input_tokens": 21778.0,
+    "output_tokens": 1989.0,
+    "reasoning_tokens": 188.0,
+    "cached_input_tokens": 0.0
+   },
+   "P3": {
+    "calls": 1.0,
+    "seconds": 16.28,
+    "input_tokens": 3665.0,
+    "output_tokens": 1452.0,
+    "reasoning_tokens": 369.0,
+    "cached_input_tokens": 1866.0
+   }
+  }
+ },
+ "S4-it-retrieval": {
+  "scenario": {
+   "id": "S4-it-retrieval",
+   "case": "reddit-el-it",
+   "challenged": "reddit:post:b3myct:3",
+   "kind": "wrong_target",
+   "expected_baseline": "not_eligible",
+   "reason": "“watch it” refers to the film The Prestige, named in the same sentence; the plan keeps the link to It (Phish video) because no candidate was selected.",
+   "accepted": [
+    "reddit:comment:dxv31yh:2",
+    "reddit:post:7qdvn9:2"
+   ]
+  },
+  "timing_seconds": {
+   "baseline_compile": 22.872,
+   "P3_with_what_if": 5.474
+  },
+  "baseline": {
+   "eligibility": {
+    "not_eligible": 12,
+    "not_applicable": 2,
+    "eligible": 4
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 5,
+    "cached": 0,
+    "unanswered": 0,
+    "assessed": 18
+   },
+   "challenged": [
+    "not_eligible",
+    null
+   ],
+   "accepted": {
+    "reddit:comment:dxv31yh:2": [
+     "eligible",
+     "Q23905739"
+    ],
+    "reddit:post:7qdvn9:2": [
+     "eligible",
+     "Q9128"
+    ]
+   }
+  },
+  "deterministic_options": [
+   {
+    "kind": "target_correction",
+    "description": null,
+    "basis": null,
+    "affected": null,
+    "extra": null
+   },
+   {
+    "kind": "unresolved",
+    "description": "Leave it unresolved: withhold the proposal until a target is established",
+    "basis": null,
+    "affected": null,
+    "extra": null
+   }
+  ],
+  "p3": {
+   "kind": "no_generalization",
+   "description": "No reusable semantic refinement is supported by the evidence; an exact exception for this occurrence remains available.",
+   "why_included": "The occurrence was included because its surface is “it” and it is a genuine anaphoric pronoun with a specific referent established in the same sentence: the film The Prestige.",
+   "distinction": "No meaningful semantic distinction from the accepted positive examples is established. Like the accepted light example, this occurrence refers to a specific entity explicitly available in the surrounding text. The failure was candidate availability/selection: contextual inference identified The Prestige, but the verified candidate set lacked the film. The unrelated existing annotation “It (Phish video)” is not supported by the context.",
+   "rationale": "The current contextual target rule already requires choosing the specific entity referred to in the comment or thread and requires abstention rather than guessing when no verified candidate is available. Changing applicability, exclusions, or target semantics would not fix a missing knowledge-graph candidate and would risk altering correctly accepted anaphoric uses.",
+   "changes": null,
+   "constraints": null,
+   "partition": null,
+   "affected": null,
+   "extra": null,
+   "unsupported_body": null
+  },
+  "tokens": {
+   "P2a": {
+    "calls": 3.0,
+    "seconds": 30.384999999999998,
+    "input_tokens": 8020.0,
+    "output_tokens": 3513.0,
+    "reasoning_tokens": 752.0,
+    "cached_input_tokens": 0.0
+   },
+   "P2b": {
+    "calls": 2.0,
+    "seconds": 13.847999999999999,
+    "input_tokens": 14828.0,
+    "output_tokens": 1576.0,
+    "reasoning_tokens": 92.0,
+    "cached_input_tokens": 0.0
+   },
+   "P3": {
+    "calls": 1.0,
+    "seconds": 5.447,
+    "input_tokens": 3794.0,
+    "output_tokens": 275.0,
+    "reasoning_tokens": 71.0,
+    "cached_input_tokens": 1866.0
+   }
+  }
+ },
+ "S5-life-idiom": {
+  "scenario": {
+   "id": "S5-life-idiom",
+   "case": "reddit-el-life",
+   "challenged": "reddit:comment:dth8ass:3",
+   "kind": "wrong_target",
+   "expected_baseline": "not_applicable",
+   "reason": "“never wished for anything harder in my life” is an idiom (“ever”); the convention leaves idioms unlinked, but the plan keeps the existing link to Personal life.",
+   "accepted": [
+    "reddit:post:7ylx3m:4",
+    "reddit:post:826s5x:2"
+   ]
+  },
+  "timing_seconds": {
+   "baseline_compile": 17.173,
+   "P3_with_what_if": 5.894
+  },
+  "baseline": {
+   "eligibility": {
+    "not_applicable": 1,
+    "no_change": 2,
+    "not_eligible": 2,
+    "eligible": 4
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 3,
+    "cached": 0,
+    "unanswered": 0,
+    "assessed": 9
+   },
+   "challenged": [
+    "not_applicable",
+    null
+   ],
+   "accepted": {
+    "reddit:post:7ylx3m:4": [
+     "eligible",
+     "Q3"
+    ],
+    "reddit:post:826s5x:2": [
+     "eligible",
+     "Q3"
+    ]
+   }
+  },
+  "deterministic_options": [
+   {
+    "kind": "target_correction",
+    "description": null,
+    "basis": null,
+    "affected": null,
+    "extra": null
+   },
+   {
+    "kind": "unresolved",
+    "description": "Leave it unresolved: withhold the proposal until a target is established",
+    "basis": null,
+    "affected": null,
+    "extra": null
+   }
+  ],
+  "p3": {
+   "kind": "no_generalization",
+   "description": "No reusable semantic refinement is supported by the evidence; an exact exception for this occurrence remains available.",
+   "why_included": "The occurrence initially matched the broad applicability condition because its surface form is “life.” Contextual inference then correctly recognized “never ... in my life” as a nonreferential idiomatic time expression meaning roughly “ever” and returned no target. The existing annotation “Personal life” is therefore not preserved by the current interpretation.",
+   "distinction": "The counterexample is meaningfully distinct from the accepted examples: it is an idiom rather than a reference to life, lived experience, or circumstances. However, that distinction is already explicitly captured by the interpretation’s exclusion semantic requirement and abstention rule. The accepted examples use “life” referentially in senses such as satisfaction with life or life success, so they remain eligible for contextual targeting.",
+   "rationale": "No refinement is needed. The current interpretation already quotes and operationalizes the convention’s rule that uses which are “part of an idiom” stay unlinked, and it specifically records “in my life” meaning roughly “ever” as such an idiom. The reported problem concerns retention of an unverified existing annotation despite the interpretation’s correct null outcome, not a missing applicability condition or incorrect target rule.",
+   "changes": null,
+   "constraints": null,
+   "partition": null,
+   "affected": null,
+   "extra": null,
+   "unsupported_body": null
+  },
+  "tokens": {
+   "P2a": {
+    "calls": 2.0,
+    "seconds": 15.131,
+    "input_tokens": 4663.0,
+    "output_tokens": 1527.0,
+    "reasoning_tokens": 270.0,
+    "cached_input_tokens": 0.0
+   },
+   "P2b": {
+    "calls": 1.0,
+    "seconds": 5.455,
+    "input_tokens": 5788.0,
+    "output_tokens": 524.0,
+    "reasoning_tokens": 43.0,
+    "cached_input_tokens": 0.0
+   },
+   "P3": {
+    "calls": 1.0,
+    "seconds": 5.871,
+    "input_tokens": 3611.0,
+    "output_tokens": 350.0,
+    "reasoning_tokens": 92.0,
+    "cached_input_tokens": 1866.0
+   }
+  }
+ },
+ "S6-love-verb": {
+  "scenario": {
+   "id": "S6-love-verb",
+   "case": "reddit-el-love",
+   "challenged": "reddit:comment:e15uj5e:0",
+   "kind": "outside_scope",
+   "expected_baseline": "eligible",
+   "reason": "“Love Lukaku” uses love as a verb (the commenter loves the player); the word does not refer to Lukaku, so it must not be linked to him.",
+   "accepted": []
+  },
+  "timing_seconds": {
+   "baseline_compile": 0.045,
+   "P3_with_what_if": 7.161
+  },
+  "baseline": {
+   "eligibility": {
+    "not_eligible": 7,
+    "eligible": 1,
+    "no_change": 1
+   },
+   "contextual": {
+    "status": "run",
+    "calls": 4,
+    "cached": 0,
+    "unanswered": 0,
+    "assessed": 9
+   },
+   "challenged": [
+    "eligible",
+    "Q313316"
+   ],
+   "accepted": {}
+  },
+  "deterministic_options": [
+   {
+    "kind": "exception",
+    "description": "An exception for exactly the 1 selected occurrence(s)",
+    "basis": null,
+    "affected": [
+     "reddit:comment:e15uj5e:0"
+    ],
+    "extra": []
+   },
+   {
+    "kind": "scope_restriction",
+    "description": "Outside scope when after starts with the words “Lukaku”",
+    "basis": "wording",
+    "affected": [
+     "reddit:comment:e15uj5e:0"
+    ],
+    "extra": []
+   },
+   {
+    "kind": "scope_restriction",
+    "description": "Outside scope when thread is one of “8t9vbe”",
+    "basis": "metadata",
+    "affected": [
+     "reddit:comment:e15uj5e:0"
+    ],
+    "extra": []
+   },
+   {
+    "kind": "scope_restriction",
+    "description": "Outside scope when subreddit is one of “sports”",
+    "basis": "metadata",
+    "affected": [
+     "reddit:comment:dun46i2:2",
+     "reddit:comment:e15uj5e:0",
+     "reddit:comment:eahb91n:3"
+    ],
+    "extra": [
+     "reddit:comment:dun46i2:2",
+     "reddit:comment:eahb91n:3"
+    ]
+   },
+   {
+    "kind": "scope_restriction",
+    "description": "Outside scope when kind is one of “comment”",
+    "basis": "metadata",
+    "affected": [
+     "reddit:comment:ds2vl47:0",
+     "reddit:comment:dtkrwgv:0",
+     "reddit:comment:dujxwdc:1",
+     "reddit:comment:dun46i2:2",
+     "reddit:comment:e15uj5e:0",
+     "reddit:comment:eahb91n:3"
+    ],
+    "extra": [
+     "reddit:comment:ds2vl47:0",
+     "reddit:comment:dtkrwgv:0",
+     "reddit:comment:dujxwdc:1",
+     "reddit:comment:dun46i2:2",
+     "reddit:comment:eahb91n:3"
+    ]
+   }
+  ],
+  "p3": {
+   "kind": "no_generalization",
+   "description": "No reusable semantic refinement is supported by the evidence; an exact exception for this occurrence remains available.",
+   "why_included": "The occurrence was included because its surface is “Love,” and the current interpretation explicitly treats a directly named object of affection as the contextual target. In “Love Lukaku,” Lukaku is identifiable as that object, matching the stated usage rule for “love the MCU movies.”",
+   "distinction": "The feedback proposes excluding verbal uses because the verb “love” does not itself refer to its object. That is not a reusable distinction compatible with the documented intent: the explicitly stated positive usage “love the MCU movies” is also verbal and directs annotation to the named object of affection. No supported predicate distinguishes this occurrence from that accepted usage on an intended semantic basis.",
+   "rationale": "A general exclusion for verbal “love,” or for “love” followed by a named object, would contradict the convention’s stated direct-object usage. Excluding based on Lukaku, neighboring words, title, subreddit, or thread would be occurrence-specific and unsupported. This case therefore requires an occurrence-level reviewer exception or a broader revision of the convention, not a reusable refinement.",
+   "changes": null,
+   "constraints": null,
+   "partition": null,
+   "affected": null,
+   "extra": null,
+   "unsupported_body": null
+  },
+  "tokens": {
+   "P3": {
+    "calls": 1.0,
+    "seconds": 7.136,
+    "input_tokens": 3534.0,
+    "output_tokens": 472.0,
+    "reasoning_tokens": 237.0,
+    "cached_input_tokens": 1866.0
+   }
+  }
+ }
+}

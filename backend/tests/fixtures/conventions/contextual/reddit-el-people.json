@@ -1,0 +1,67 @@
+{
+ "_note": "AGENT-PROPOSED reading (gpt-5.6-sol, 2026-11-11) of the sentence below, kept as recorded for tests and the browser walkthrough; not reviewer-authored.",
+ "case_id": "reddit-el-people",
+ "convention": {
+  "statement": "The generic plural “people” links to people (Wikidata Q2472587); a specific people, nation or group is not covered.",
+  "applies_when": "the generic plural people",
+  "granularity": "the generic sense, not a specific people",
+  "authority": "",
+  "exceptions": "a specific people, nation or group"
+ },
+ "interpretation": {
+  "summary": "Cover occurrences of the surface “people” only when it is the generic plural sense, linking them to people (Q2472587); exclude references to a specific people, nation, or group.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "people"
+    ],
+    "clause": "the generic plural people",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "people",
+   "entity": {
+    "id": "Q2472587",
+    "label": "people"
+   },
+   "instance_of": [],
+   "constraints": [],
+   "clause": "The generic plural “people” links to people (Wikidata Q2472587)"
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must use “people” in the generic plural sense.",
+    "kind": "applicability",
+    "clause": "the generic plural people",
+    "origin": "convention.applies_when"
+   },
+   {
+    "text": "A specific people, nation or group is outside this convention’s scope.",
+    "kind": "exclusion",
+    "clause": "a specific people, nation or group",
+    "origin": "convention.exceptions"
+   },
+   {
+    "text": "Apply the generic sense rather than a reference to a specific people.",
+    "kind": "applicability",
+    "clause": "the generic sense, not a specific people",
+    "origin": "convention.granularity"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5",
+  "relations_checked": true,
+  "unsupported": []
+ }
+}

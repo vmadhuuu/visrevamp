@@ -7,7 +7,9 @@ import type {
   AgentSuggestion,
   Challenge,
   ChallengeKind,
+  Expectation,
   ChallengeOption,
+  ChallengeAssist,
   ChallengeSuggestions,
   Compilation,
   CompilerStatus,
@@ -34,6 +36,14 @@ import type {
   WhatIf,
 } from "../types";
 import { request } from "./api";
+
+export type CaseUsages = {
+  basis: "minilm" | null; reason?: string; encoder?: string;
+  /** Mentions in the leaf order of the label-blind context tree; the tree's merges ([left, right, height], a leaf is its
+   * position in `order`, an inner node is order.length + merge index); each position's group; the context words. */
+  order?: string[]; tree?: Array<[number, number, number]>; groups?: number[]; similarity?: number[][];
+  words?: Array<{ word: string; members: string[] }>; missing?: string[];
+};
 
 const base = "/api/reference-plans";
 const json = (method: string, body: unknown): RequestInit => ({ method, body: JSON.stringify(body) });
@@ -82,8 +92,9 @@ export const referencePlanApi = {
   /** EXPLICIT reviewer action: Wikidata items matching a query (a target no source offered). Read-only. */
   entitySearch: (query: string) =>
     request<{ source: string; results: Array<{ id: string; label: string; description: string }> }>(`${base}/entity-search?q=${encodeURIComponent(query)}`),
-  /** Whether the compiler agent can run (a reviewer can always write an interpretation). */
-  compilerStatus: () => request<CompilerStatus>(`${base}/compiler`),
+  /** Whether the compiler agent can run (a reviewer can always write an interpretation) and, for a case,
+   *  whether contextual inference may run on its source text. */
+  compilerStatus: (caseId?: string) => request<CompilerStatus>(`${base}/compiler${caseId ? `?case_id=${id(caseId)}` : ""}`),
   interpretations: (conventionId: string) => request<Interpretation[]>(`${base}/conventions/${id(conventionId)}/interpretations`),
   /** EXPLICIT agent action: the compiler proposes a structured interpretation (stored as proposed). */
   proposeInterpretation: (conventionId: string) =>
@@ -98,15 +109,27 @@ export const referencePlanApi = {
     request<Interpretation>(`${base}/interpretations/${id(interpretationId)}/reject`, json("POST", body)),
   revertInterpretation: (interpretationId: string, body: { expected_version: number; reason: string }) =>
     request<Interpretation>(`${base}/interpretations/${id(interpretationId)}/revert`, json("POST", body)),
-  /** EXPLICIT action: resolve targets (may read live Wikidata) and verify; writes no decision or annotation. */
-  compile: (interpretationId: string) => request<Compilation>(`${base}/interpretations/${id(interpretationId)}/compile`, json("POST", {})),
+  /** EXPLICIT action: resolve targets (may read live Wikidata), run contextual inference on the in-scope occurrences
+   *  when asked (`contextual`), and verify; writes no decision or annotation. */
+  compile: (interpretationId: string, contextual?: boolean) =>
+    request<Compilation>(`${base}/interpretations/${id(interpretationId)}/compile`, json("POST", contextual === undefined ? {} : { contextual })),
   /** The latest compilation, recomputed offline against the current saved decisions (read-only). */
   latestCompilation: (interpretationId: string) => request<Compilation | null>(`${base}/interpretations/${id(interpretationId)}/compilation`),
   /** A reviewer's challenge of compiled outcomes, pinned to the compilation it was raised on. */
-  challenge: (interpretationId: string, body: { kind: ChallengeKind; occurrence_ids: string[]; feedback: string; compilation_id: string }) =>
+  challenge: (interpretationId: string, body: { kind: ChallengeKind; occurrence_ids: string[]; feedback: string; compilation_id: string } & Partial<Expectation>) =>
     request<Challenge>(`${base}/interpretations/${id(interpretationId)}/challenges`, json("POST", body)),
   /** EXPLICIT agent action: a revised interpretation answering this challenge (503 without an agent). Nothing is stored. */
-  agentRevision: (challengeId: string) => request<ChallengeOption>(`${base}/challenges/${id(challengeId)}/agent-revision`, json("POST", {})),
+  agentRevision: (challengeId: string, contextual?: boolean) =>
+    request<ChallengeOption>(`${base}/challenges/${id(challengeId)}/agent-revision`, json("POST", contextual === undefined ? {} : { contextual })),
+  /** EXPLICIT action (wrong target): the challenged occurrences reassessed in context, the rejected target excluded. Nothing is stored. */
+  reassessTarget: (challengeId: string) => request<ChallengeOption>(`${base}/challenges/${id(challengeId)}/reassess-target`, json("POST", {})),
+  /** Each occurrence's most similar occurrences in its case (cached, verified MiniLM context vectors; no model runs), or basis null with the reason. */
+  /** View 2's "Usages" (decision 300): context words around the mentions, ordered by label-blind contextual similarity. */
+  usages: (caseId: string) => request<CaseUsages>(`${base}/cases/${id(caseId)}/usages`),
+  contextNeighbours: (caseId: string) => request<{ basis: "minilm" | null; reason?: string; encoder?: string; k?: number; neighbours?: Record<string, Array<[string, number]>>; missing?: string[] }>(
+    `${base}/cases/${id(caseId)}/context-neighbours`),
+  /** Run on the reviewer's challenge: the AI's reading of it and of the other repairs (deterministic without a provider). Read-only. */
+  assistChallenge: (challengeId: string, options: { peers?: boolean } = {}) => request<ChallengeAssist>(`${base}/challenges/${id(challengeId)}/assist`, json("POST", options)),
   /** Candidate refinements (never authorized), each with the occurrences it affects. Read-only. */
   challengeSuggestions: (challengeId: string) => request<ChallengeSuggestions>(`${base}/challenges/${id(challengeId)}/suggestions`),
   draftChallengeAction: (challengeId: string, body: { expected_version: number; action: ProposedAction; preview: WhatIf["summary"] | null }) =>
@@ -124,12 +147,12 @@ export const referencePlanApi = {
   suggestConvention: (caseId: string, body: { convention: ConventionDraft; examples: Example[] }) =>
     request<AgentSuggestion>(`${base}/cases/${id(caseId)}/examples/suggest-convention`, json("POST", body)),
   /** NON-DESTRUCTIVE: a convention being authored, evaluated like a compilation; nothing is written. */
-  previewDraft: (caseId: string, body: { convention: ConventionDraft; body: InterpretationBody; examples: Example[] }) =>
+  previewDraft: (caseId: string, body: { convention: ConventionDraft; body: InterpretationBody; examples: Example[]; contextual?: boolean }) =>
     request<Compilation>(`${base}/cases/${id(caseId)}/convention-drafts/preview`, json("POST", body)),
   /** The reviewer's explicit authorization: the convention (authorized) and its interpretation (proposed). */
   authorizeDraft: (caseId: string, body: { convention: ConventionDraft; body: InterpretationBody; examples: Example[]; reason: string; suggestion_id?: string | null }) =>
     request<{ convention: Convention; interpretation: Interpretation }>(`${base}/cases/${id(caseId)}/convention-drafts/authorize`, json("POST", body)),
   /** NON-DESTRUCTIVE: the current interpretation against a refined body and/or drafted decisions. */
-  whatIf: (interpretationId: string, body: { body?: InterpretationBody | null; decisions?: DecisionDraft[]; compilation_id?: string }) =>
+  whatIf: (interpretationId: string, body: { body?: InterpretationBody | null; decisions?: DecisionDraft[]; compilation_id?: string; contextual?: boolean; challenge_id?: string }) =>
     request<WhatIf>(`${base}/interpretations/${id(interpretationId)}/what-if`, json("POST", body)),
 };

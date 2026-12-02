@@ -1,0 +1,207 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-opera",
+ "convention": {
+  "statement": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept opera (Wikidata Q1344). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word opera",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “opera,” determine the referent from the news-article context. Link to an identifiable specific entity when the mention denotes one, use the general concept opera (Q1344) for the general sense, and require no link for nonreferential uses or when the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "opera"
+    ],
+    "clause": "the word opera",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “opera”: an identifiable particular work, event, organization, person, or group for a specific use; otherwise opera (Q1344) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept opera (Wikidata Q1344)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept opera (Wikidata Q1344).",
+    "kind": "target",
+    "clause": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept opera (Wikidata Q1344).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “opera” to the specific thing it denotes when identifiable, to the general opera concept for generic uses, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “an opera”: an unidentified particular work (The mention denotes a particular opera, but the text does not identify which work it is): Link to the particular work only if its identity can be established from context; otherwise leave it unlinked. Example: “Research Ensemble in the Netherlands created an opera in Klingon. The play Hamlet by”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “opera and ballet”: the general art form (The mention refers generically to opera as a kind of performing art): Link to the general concept opera (Wikidata Q1344). Example: “car radios and certain performing arts like opera and ballet, deeming them \"unnecessary.\"”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Opera 8”: part of a product name (The capitalized mention names the Opera web browser and appears in a version designation): Link to the specific browser or product named by “Opera,” using the title and surrounding text to identify it. Example: “20, 2005 After several months in beta, Opera 8 for Windows and Linux was”.",
+    "kind": "target",
+    "clause": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “opera” to the specific thing it denotes when identifiable, to the general opera concept for generic uses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“an opera”: an unidentified particular work",
+    "description": "The mention denotes a particular opera, but the text does not identify which work it is.",
+    "occurrence_ids": [
+     "mewsli:en-146601:14"
+    ],
+    "treatment": "Link to the particular work only if its identity can be established from context; otherwise leave it unlinked.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Research Ensemble in the Netherlands created an opera in Klingon. The play Hamlet by",
+    "quote_occurrence_id": "mewsli:en-146601:14",
+    "requirement": {
+     "text": "Usage “an opera”: an unidentified particular work (The mention denotes a particular opera, but the text does not identify which work it is): Link to the particular work only if its identity can be established from context; otherwise leave it unlinked. Example: “Research Ensemble in the Netherlands created an opera in Klingon. The play Hamlet by”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "An unidentified particular work is linked only when its referent can be established; otherwise it remains unlinked."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“opera and ballet”: the general art form",
+    "description": "The mention refers generically to opera as a kind of performing art.",
+    "occurrence_ids": [
+     "mewsli:en-19475:2"
+    ],
+    "treatment": "Link to the general concept opera (Wikidata Q1344).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "car radios and certain performing arts like opera and ballet, deeming them \"unnecessary.\"",
+    "quote_occurrence_id": "mewsli:en-19475:2",
+    "requirement": {
+     "text": "Usage “opera and ballet”: the general art form (The mention refers generically to opera as a kind of performing art): Link to the general concept opera (Wikidata Q1344). Example: “car radios and certain performing arts like opera and ballet, deeming them \"unnecessary.\"”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This generic art-form use correctly links to the general opera concept, Q1344."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Opera 8”: part of a product name",
+    "description": "The capitalized mention names the Opera web browser and appears in a version designation.",
+    "occurrence_ids": [
+     "mewsli:en-8464:1"
+    ],
+    "treatment": "Link to the specific browser or product named by “Opera,” using the title and surrounding text to identify it.",
+    "basis": "stated",
+    "clause": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "20, 2005 After several months in beta, Opera 8 for Windows and Linux was",
+    "quote_occurrence_id": "mewsli:en-8464:1",
+    "requirement": {
+     "text": "Usage “Opera 8”: part of a product name (The capitalized mention names the Opera web browser and appears in a version designation): Link to the specific browser or product named by “Opera,” using the title and surrounding text to identify it. Example: “20, 2005 After several months in beta, Opera 8 for Windows and Linux was”.",
+     "kind": "target",
+     "clause": "“opera” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a product-name use while retaining the entity actually named or denoted by “Opera” as the target."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “opera” to the specific thing it denotes when identifiable, to the general opera concept for generic uses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction among identifiable specific referents, the general opera concept, and unlinked uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.99,
+  "P1": 10.517,
+  "fidelity": 6.093
+ },
+ "recorded_at": "2026-11-26T06:08:49+00:00"
+}

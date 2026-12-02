@@ -1,0 +1,211 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-product",
+ "convention": {
+  "statement": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept product (Wikidata Q2424752). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word product",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “product.” Resolve its referent from the comment or thread: use a specific entity when one is intended, otherwise use the general product concept. Nonreferential and indeterminate occurrences must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "product"
+    ],
+    "clause": "the word product",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “product” refers in the comment or thread: a particular work, event, organization, person or group when one is intended; otherwise the general concept product (Q2424752).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept product (Wikidata Q2424752)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept product (Wikidata Q2424752).",
+    "kind": "target",
+    "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept product (Wikidata Q2424752).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “product” to its contextually intended referent, using the general product concept only for generic uses and leaving nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “product demand”: products in general (The word describes products generically in discussions of manufacturing, demand, supply, or work output): Link to the general concept product because no particular product is intended. Example: “increase demand for locally manufactured product, increased product demand leads to increased product supply”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “The product”: points back to a named product (The definite phrase refers back to palm oil named in the preceding sentence): Link to the specific product identified by the nearby antecedent. Example: “cleared for this sort of shit. The product is unfortunately ubiquitous.”.",
+    "kind": "target",
+    "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “defective human product”: metaphorical epithet for a person (The word occurs in a quoted insult that metaphorically characterizes the person named in the title): Link to the person whom the quoted epithet describes. Example: “Bolton a \"war monger\" and \"defective human product \"”.",
+    "kind": "target",
+    "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “product” to its contextually intended referent, using the general product concept only for generic uses and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“product demand”: products in general",
+    "description": "The word describes products generically in discussions of manufacturing, demand, supply, or work output.",
+    "occurrence_ids": [
+     "reddit:comment:dwugl51:5",
+     "reddit:comment:dwugl51:6",
+     "reddit:comment:dwugl51:8",
+     "reddit:comment:dwugl51:9",
+     "reddit:comment:dxkdk3k:2"
+    ],
+    "treatment": "Link to the general concept product because no particular product is intended.",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "increase demand for locally manufactured product, increased product demand leads to increased product supply",
+    "quote_occurrence_id": "reddit:comment:dwugl51:6",
+    "requirement": {
+     "text": "Usage “product demand”: products in general (The word describes products generically in discussions of manufacturing, demand, supply, or work output): Link to the general concept product because no particular product is intended. Example: “increase demand for locally manufactured product, increased product demand leads to increased product supply”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A generic reference to products is correctly linked to the general product concept."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“The product”: points back to a named product",
+    "description": "The definite phrase refers back to palm oil named in the preceding sentence.",
+    "occurrence_ids": [
+     "reddit:comment:el9aide:2"
+    ],
+    "treatment": "Link to the specific product identified by the nearby antecedent.",
+    "basis": "stated",
+    "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "cleared for this sort of shit. The product is unfortunately ubiquitous.",
+    "quote_occurrence_id": "reddit:comment:el9aide:2",
+    "requirement": {
+     "text": "Usage “The product”: points back to a named product (The definite phrase refers back to palm oil named in the preceding sentence): Link to the specific product identified by the nearby antecedent. Example: “cleared for this sort of shit. The product is unfortunately ubiquitous.”.",
+     "kind": "target",
+     "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A use that stands for a particular product named by an antecedent is correctly linked to that specific entity."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“defective human product”: metaphorical epithet for a person",
+    "description": "The word occurs in a quoted insult that metaphorically characterizes the person named in the title.",
+    "occurrence_ids": [
+     "reddit:post:btkpgp:5"
+    ],
+    "treatment": "Link to the person whom the quoted epithet describes.",
+    "basis": "stated",
+    "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Bolton a \"war monger\" and \"defective human product \"",
+    "quote_occurrence_id": "reddit:post:btkpgp:5",
+    "requirement": {
+     "text": "Usage “defective human product”: metaphorical epithet for a person (The word occurs in a quoted insult that metaphorically characterizes the person named in the title): Link to the person whom the quoted epithet describes. Example: “Bolton a \"war monger\" and \"defective human product \"”.",
+     "kind": "target",
+     "clause": "“product” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "If the epithet uses “product” to stand for a particular person, linking to that person follows the contextual-referent rule."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “product” to its contextually intended referent, using the general product concept only for generic uses and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately summarizes contextual linking, generic-concept linking, and the exceptions for nonreferential or indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.876,
+  "P1": 9.043,
+  "fidelity": 6.637
+ },
+ "recorded_at": "2026-11-21T07:46:40+00:00"
+}

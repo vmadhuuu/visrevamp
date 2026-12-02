@@ -1,0 +1,99 @@
+{
+ "case": "reddit-el-life",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This accurately preserves the specific-referent, general-concept, and unlinked-use rules."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This correctly applies the instruction to leave “life” unlinked when it functions only as part of an idiom."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "Existence, death, or loss-of-life senses without a distinct specific referent are applications of the general concept life."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "A sense referring generally to a person’s lived experience or circumstances falls under the general concept life when no specific listed entity is represented."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This restates the convention’s target identity and general-sense fallback."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This directly preserves the instruction to determine the referent from the comment or its thread."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This accurately states the choice between a specific represented entity and the general concept life."
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This preserves the exclusion of interjections, forms of address, and idiomatic uses as nonreferential."
+  },
+  "r4": {
+   "id": "r4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This directly preserves the rule for an unestablishable referent."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “life” to the specific thing it contextually represents when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “in my life”: idiomatic time expression: Leave unlinked when “life” functions only as part of an idiom."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “giving his life”: existence or death: Link to the general concept of life when referring to existence, death, or loss of life without another specific referent."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “destroyed my life”: lived experience or circumstances: Link to the general concept of life when it means someone’s overall lived experience or circumstances."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The entity contextually referred to by “life”: a particular work, event, organization, person, or group when one is represented; otherwise the general concept life (Q3) for the general sense."
+  },
+  {
+   "id": "r1",
+   "statement": "Determine from the comment or its thread what “life” refers to."
+  },
+  {
+   "id": "r2",
+   "statement": "Choose the specific entity when “life” names or stands for a particular work, event, organization, person, or group; otherwise choose the general concept life (Wikidata Q3)."
+  },
+  {
+   "id": "r3",
+   "statement": "Treat interjections, forms of address, and uses that are merely part of an idiom as nonreferential and leave them unlinked."
+  },
+  {
+   "id": "r4",
+   "statement": "Leave the occurrence unlinked when its referent cannot be established."
+  }
+ ]
+}

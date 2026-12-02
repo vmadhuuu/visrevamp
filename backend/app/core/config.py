@@ -63,6 +63,28 @@ class Settings(BaseSettings):
     convention_compiler_model: str | None = None
     # A recorded Wikidata snapshot to compile against instead of live Wikidata (tests, offline demos).
     reference_kg_replay: str | None = None
+    # Contextual repair inference (an explicit compile action; reference_planner/contextual.py): recorded
+    # model answers to replay instead of the provider (a directory of <case id>.json), and datasets whose
+    # source text the project explicitly authorizes sending to the provider although their manifest
+    # marks it restricted (comma-separated dataset ids).
+    reference_contextual_replay: str | None = None
+    # Evaluation runs only: with a replay directory, ask the live provider for what it lacks and record it.
+    reference_contextual_record: bool = False
+    reference_provider_authorized_datasets: str = ""
+    # Evaluation control only (decision 318): a non-empty salt enters every contextual dependency key, so an UNCHANGED
+    # reading is asked again instead of replayed: the re-inference variability control. Empty (the default) changes nothing.
+    reference_contextual_salt: str = ""
+    # Reproduction only (decision 318): restores the pre-318 diagnosis and candidate sets, so packages recorded before it
+    # (evaluation/eurovis/{.,revision1,final-corrections,final-study}) replay byte-identically on this code. Off by default.
+    reference_compat_pre_318: bool = False
+    # Usability-study sessions only: allow POST /api/reference-plans/cases/{id}/study-reset, which the page calls on
+    # load with ?study=fresh so every participant starts from the same state (it deletes that case's history).
+    study_reset_enabled: bool = False
+    # Occurrences per structured-output call (small batches; ids are validated on return).
+    contextual_batch_size: int = 8
+    # Batches sent to the provider at once (and Wikidata retrievals run at once). The answers do not depend on it:
+    # each batch is keyed and processed in order; only the wall-clock time does.
+    contextual_concurrency: int = 8
     boundary_encoder_dir: Path = Path("./data/models/boundary-minilm")
     boundary_graph_cache_dir: Path = Path("./data/boundary_graph_cache")
 

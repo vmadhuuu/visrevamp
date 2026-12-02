@@ -1,0 +1,190 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-earthquake",
+ "convention": {
+  "statement": "“earthquake” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept earthquake (Wikidata Q7944). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word earthquake",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “earthquake,” linking each referential use to the specific entity it denotes or, for a genuinely general sense, to earthquake (Q7944); nonreferential and indeterminate uses must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "earthquake"
+    ],
+    "clause": "the word earthquake",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “earthquake” refers to in the news article: a specific entity when it names or stands for one, otherwise the general concept earthquake (Q7944).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“earthquake” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept earthquake (Wikidata Q7944)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity—a particular work, event, organization, person or group—when “earthquake” names or stands for one.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Otherwise choose the general concept earthquake (Wikidata Q7944), including only the general sense.",
+    "kind": "target",
+    "clause": "otherwise the general concept earthquake (Wikidata Q7944)",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the occurrence does not refer to anything because it is an interjection, a form of address, or part of an idiom, or if its referent cannot be established, it must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “earthquake” to the particular event it denotes in context, using the general earthquake concept only for genuinely general uses and no link for nonreferential or indeterminate uses.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “earthquake” as a particular reported event (The mention denotes a specific earthquake identified by its location, date, magnitude, or surrounding report): Link to the specific earthquake event established by the article’s title and contextual details. Example: “the United States Geological Survey (USGS) an earthquake with a preliminary magnitude 7.2 has”.",
+    "kind": "target",
+    "clause": "“earthquake” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “similar to an earthquake”: general comparison (The mention invokes earthquakes generally as a comparison rather than identifying a particular event): Link to the general earthquake concept, Wikidata Q7944. Example: “the blast as being similar to an earthquake .”.",
+    "kind": "target",
+    "clause": "otherwise the general concept earthquake (Wikidata Q7944)",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “earthquake” to the particular event it denotes in context, using the general earthquake concept only for genuinely general uses and no link for nonreferential or indeterminate uses.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“earthquake” as a particular reported event",
+    "description": "The mention denotes a specific earthquake identified by its location, date, magnitude, or surrounding report.",
+    "occurrence_ids": [
+     "mewsli:en-102539:0",
+     "mewsli:en-117746:1",
+     "mewsli:en-148486:13",
+     "mewsli:en-164133:0",
+     "mewsli:en-24384:0",
+     "mewsli:en-29769:0",
+     "mewsli:en-34290:0",
+     "mewsli:en-63320:2",
+     "mewsli:en-76364:0",
+     "mewsli:en-80124:1",
+     "mewsli:en-82530:0",
+     "mewsli:en-89306:0"
+    ],
+    "treatment": "Link to the specific earthquake event established by the article’s title and contextual details.",
+    "basis": "stated",
+    "clause": "“earthquake” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "the United States Geological Survey (USGS) an earthquake with a preliminary magnitude 7.2 has",
+    "quote_occurrence_id": "mewsli:en-102539:0",
+    "requirement": {
+     "text": "Usage “earthquake” as a particular reported event (The mention denotes a specific earthquake identified by its location, date, magnitude, or surrounding report): Link to the specific earthquake event established by the article’s title and contextual details. Example: “the United States Geological Survey (USGS) an earthquake with a preliminary magnitude 7.2 has”.",
+     "kind": "target",
+     "clause": "“earthquake” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“similar to an earthquake”: general comparison",
+    "description": "The mention invokes earthquakes generally as a comparison rather than identifying a particular event.",
+    "occurrence_ids": [
+     "mewsli:en-44987:2"
+    ],
+    "treatment": "Link to the general earthquake concept, Wikidata Q7944.",
+    "basis": "stated",
+    "clause": "otherwise the general concept earthquake (Wikidata Q7944)",
+    "literal_treatment": "",
+    "quote": "the blast as being similar to an earthquake .",
+    "quote_occurrence_id": "mewsli:en-44987:2",
+    "requirement": {
+     "text": "Usage “similar to an earthquake”: general comparison (The mention invokes earthquakes generally as a comparison rather than identifying a particular event): Link to the general earthquake concept, Wikidata Q7944. Example: “the blast as being similar to an earthquake .”.",
+     "kind": "target",
+     "clause": "otherwise the general concept earthquake (Wikidata Q7944)",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “earthquake” to the particular event it denotes in context, using the general earthquake concept only for genuinely general uses and no link for nonreferential or indeterminate uses.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 13,
+  "total": 13,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 5.999,
+  "P1": 8.83,
+  "fidelity": 2.937
+ },
+ "recorded_at": "2026-11-26T06:04:34+00:00"
+}

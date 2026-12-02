@@ -1,0 +1,291 @@
+{
+ "_status": "PREPARED. The implementation is frozen by `experiment.py freeze-code` (code digests below). The protocol is frozen by `experiment.py freeze` only once the AUTHOR items (conventions, reference_policy) are FINAL; inference refuses before that.",
+ "name": "ConVera final evaluation: occurrence-specific correction vs reusable refinement on two held-out populations",
+ "not_a_user_study": true,
+ "populations": {
+  "mewsli9-en-governor-eval": {
+   "dataset": "Mewsli-9 English WikiNews (12,679 articles), the 61 articles holding an author link with normalized surface “governor”",
+   "full_population": {
+    "mentions": 81,
+    "articles": 61
+   },
+   "development_exposed": {
+    "mentions": 23,
+    "articles": 17,
+    "where": "the development case mewsli9-en-governor (and en-496755 in mewsli9-en-2008)"
+   },
+   "evaluation_case": {
+    "mentions": 58,
+    "articles": 44
+   },
+   "existing_annotation": "ReFinED aida_model, wikipedia entity set, run locally on the authors' link spans (link_text_dataset.py --offline); reproduces the 3000-article subset's links on all 463 overlapping mentions",
+   "build": [
+    "text_dataset_bundle.py mewsli9_en backend/data/external/mewsli9 --docids population/governor_docids.txt --out backend/data/external/mewsli9-governor",
+    "link_text_dataset.py backend/data/external/mewsli9-governor --offline",
+    "final_eval/build_governor_case.py"
+   ]
+  },
+  "mammotab-liberal-eval": {
+   "dataset": "MAmmoTab SemTab 2025 round 1: every cell whose normalized value is “liberal” (322 cells, 14 tables)",
+   "excluded_tables": "the 8 tables used by any ConVera fixture or evaluation (population/exposure.json)",
+   "evaluation_case": {
+    "cells": 118,
+    "tables": 6,
+    "occurrence_level_exposed": 12,
+    "held_out": 106
+   },
+   "selection_rule": "every round-1 cell whose normalized value is “liberal” in tables 1IHDFC2Y, BCDCA1RO, L8IM4SKR, OSPHQ8PC, XLYQALCI, YDZQNW3U; no cell cap; source headers and captions only where the source alignment verifies them (none of the 118 party cells has a verified header; missing stays empty)",
+   "existing_annotation": "published GRASP (AD Freiburg, SemTab 2025)",
+   "build": [
+    "build_table_dataset_fixtures.py --value liberal --tables 1IHDFC2Y,BCDCA1RO,L8IM4SKR,OSPHQ8PC,XLYQALCI,YDZQNW3U --case-id mammotab-liberal-eval"
+   ],
+   "known_property": "GRASP agrees with MAmmoTab CEA on 111 of 118 cells (benchmark gold, read once for this population description only, never as a reference): the held-out Liberal case is mostly a preservation test"
+  }
+ },
+ "splits": "population/splits.json (label-blind; Governor by article, Liberal by table stratified by GRASP's majority link). Governor: 32 derivation / 26 test. Liberal: 58 derivation (55 held-out) / 60 test (51 held-out).",
+ "conventions": "conventions.json, the AUTHOR's finalized statements and decision-point answers (fe.py freeze-conventions refuses a draft)",
+ "reading": "One agent reading per convention (intent recovery, P1, fidelity check, as final_study/infer_fs.read), proposed on the DERIVATION view (final_eval/infer.py), recorded once and frozen for the whole case; the author may inspect it but does not edit it.",
+ "initial_state": "B2: ConVera's compiled plan with contextual inference (P2a/P2b with recovery), recorded once (infer_fs.py), replayed byte-identically twice (replay_fs.py)",
+ "model": {
+  "provider": "OpenAI Responses API, structured output",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "temperature": "provider default (not settable); no seed exists, so every answer is recorded by dependency key and replayed",
+  "prompt_versions": {
+   "intent": "intent-map-v3",
+   "fidelity": "intent-fidelity-v1",
+   "P1": "convention-compiler-v6+intent-v2",
+   "P2a": "contextual-assess-v2",
+   "P2b": "contextual-select-v2",
+   "P2_check": "contextual-requirement-v1",
+   "P3": "counterexample-refinement-v1"
+  },
+  "no_tuning": "No prompt, model, threshold or retrieval setting is changed for or during this evaluation."
+ },
+ "implementation": {
+  "decision": "docs/decisions.md 318: refinement for expected entities, no-op challenges, execution failures, P3 failure class, preview change causes, explicit convention targets in candidate sets, re-inference salt, pre-318 reproduction switch",
+  "evaluation_settings": {
+   "REFERENCE_COMPAT_PRE_318": "off",
+   "REFERENCE_CONTEXTUAL_SALT": "empty (control replicates only: final-eval-control-<k>)"
+  },
+  "changes_after_original": "CHANGES_AFTER_ORIGINAL.md",
+  "tested_on": "development cases and synthetic traces only (reddit-el-money; backend/tests/test_refinement_eligibility.py, test_final_eval_experiment.py)"
+ },
+ "reference_policy": {
+  "_status": "FINAL: approved by the author 2026-11-29, with clarifications 1-4 (see references.policy_clarifications).",
+  "_outcomes": {
+   "referent": "the row's Wikidata item: an entity link (the correct final annotation is that QID)",
+   "concept:Q…": "the named general concept: an entity link (no item is entered by the annotator)",
+   "nil": "no link: the occurrence refers to nothing (the correct final annotation is NIL)",
+   "withhold": "the decision must be withheld: the correct final state is the EXISTING annotation, unresolved; a challenge expects 'withhold'; its one-occurrence decision is 'defer'",
+   "not_applicable": "the convention does not govern the occurrence: the correct final state is the EXISTING annotation; a challenge is 'outside the convention' expecting 'keep current'; its one-occurrence decision is 'confirm_current'",
+   "undecidable": "the annotator cannot judge: excluded from every accuracy denominator; any change to it is reported as 'unresolved'"
+  },
+  "_never_conflated": "withhold and not_applicable both end at the existing annotation but are recorded, challenged, decided and reported as different kinds; neither is NIL, and neither is undecidable",
+  "mewsli9-en-governor-eval": {
+   "OFFICE": "referent",
+   "GENERIC": "concept:Q132050",
+   "NO_LINK": "nil",
+   "WITHHOLD": "withhold",
+   "NOT_APPLICABLE": "not_applicable",
+   "CANNOT_JUDGE": "undecidable"
+  },
+  "mammotab-liberal-eval": {
+   "FEDERAL": "referent",
+   "PROVINCIAL_STATE": "referent",
+   "OTHER_JURISDICTION": "referent",
+   "WITHHOLD": "withhold",
+   "NOT_APPLICABLE": "not_applicable",
+   "CANNOT_JUDGE": "undecidable"
+  }
+ },
+ "references": {
+  "source": "references/R_governor.csv and references/R_liberal.csv. Method: AI-suggested, author-confirmed (decided 2026-11-29, before the protocol freeze and before any held-out output existed). For every row a blind AI annotator (Claude subagents: a different model family and prompt from ConVera's OpenAI models) proposes a category, a Wikidata item where the category needs one, a reason code and a short note, seeing only what the review page shows (the reference policy, the occurrence and its source context; no existing annotation, benchmark link, LLM-judge label or ConVera output). The first author then confirms or overrides every row on references/review.html; the reference is the author's decision, never the suggestion alone.",
+  "never": "an unconfirmed AI suggestion, an LLM-judge label from Section 6.1, or benchmark gold is never a reference or an oracle answer; the author has not seen ConVera's held-out outputs while confirming",
+  "agreement": "one human annotator (the first author) assisted by AI suggestions; no inter-annotator statistic. Reported: the share of rows where the author kept the suggestion unchanged, changed its category, or changed only its item or reason code, per population. Suggestions can anchor the annotator; this is disclosed as a limitation.",
+  "policy_text": {
+   "governor": "Link to the jurisdiction-specific political office when the source establishes that jurisdiction, rather than to the named officeholder. An office being sought counts as the office. An officeholder may establish the jurisdiction through Wikidata only when the office corresponds to the person and the historical period described in the source. Governor-general, lieutenant governor and non-political governors are outside the convention's scope. Generic uses link to the general concept. When a specific office is intended but cannot be established from the available evidence or knowledge graph, withhold.",
+   "liberal": "Link to the party at the jurisdictional level established by the electoral context: federal, provincial/state, or other jurisdictional parties. A uniquely identifiable electoral district or established legislative membership counts as electoral evidence when it corresponds to the relevant election or historical period. Geographic location alone is insufficient to distinguish federal from provincial elections. Missing headers remain missing; unsupported decisions are withheld."
+  },
+  "not_in_the_interpretation": "These are human reference policies. They are never sent to the model: P1 receives only the computational convention statement (conventions.json), so an underspecified interpretation stays distinguishable from incorrect execution of an existing condition.",
+  "policy_clarifications": {
+   "approved": "2026-11-29",
+   "items": [
+    "1. An officeholder may establish the intended jurisdiction through Wikidata only when the office corresponds to the person and relevant historical period described in the source.",
+    "2. An office being sought counts as the office.",
+    "3. Governor-general, lieutenant governor, and non-political governors are outside the Governor convention's scope.",
+    "4. A uniquely identifiable electoral district or established legislative membership counts as electoral evidence when it corresponds to the relevant election or historical period. Geography alone remains insufficient."
+   ]
+  },
+  "suggestions": "references/suggestions.json (written once, before the author's confirmation; kept unchanged for the record)",
+  "sheets": {
+   "mewsli9-en-governor-eval": "AI_governor.csv",
+   "mammotab-liberal-eval": "AI_liberal.csv"
+  },
+  "kind": "AI references, unvalidated: blind Claude annotators (a different model family from ConVera's OpenAI models) under the approved reference policy; NOT confirmed by a human. Not human or independent ground truth."
+ },
+ "conditions": {
+  "order": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ],
+  "verification_V": 2,
+  "seeds": 25,
+  "budget": "the number of derivation occurrences (Governor 32, Liberal 58); every oracle query costs one judgment, including verifications",
+  "challenge": "an occurrence whose current annotation differs from its oracle answer (undecidable: differs from the existing annotation) is challenged as wrong_target with the expected outcome and the author's reason",
+  "held_out_rule": "TEST occurrences are never queried, verified, used as examples or read by generation or acceptance. Their source contexts are also withheld until an interpretation is frozen: the original reading (P1) is proposed on the derivation-only view; S4 and S5 generate, preview and accept refinements on the derivation-only view (splitcases.py); each authorized (frozen) interpretation is then compiled on the test-only view, the first time a test context is read under it. S2/S3 reach test occurrences by label identity only.",
+  "S1": "instance-only: the queried occurrence takes the oracle's answer (undecidable: the existing annotation)",
+  "S2": "fixed-scope propagation: as S1, and a change X -> Y also applies to every unreviewed occurrence of the convention, in either split, whose current annotation is X (by label identity: no source context is read)",
+  "S3": "S2 with matched verification: the propagation applies only if the first V unreviewed affected DERIVATION occurrences (seed order, budget-charged) all have Y as their decidable oracle answer; verified occurrences end at their answers",
+  "S4": "unguarded LLM refinement: P3 for every challenge (diagnosis bypassed in the harness process only); every executable refinement is authorized and recompiled; no expectation check, no protection check, no verification; otherwise the one-occurrence correction",
+  "S5": "ConVera verified refinement: the decision-318 diagnosis; P3 when agent_revision is among the routed actions; authorization only if (a) the expectation check achieves, (b) no reviewed occurrence is contradicted, (c) the first V unreviewed affected DERIVATION occurrences are verified correct (budget-charged); otherwise the routed one-occurrence fallback",
+  "challenge_selection": "per seed one random permutation of the DERIVATION split, shared by every condition (matched order and information); every derivation occurrence is queried in turn until the budget is spent",
+  "acceptance": "S3: all verified answers equal the propagated label. S5: clauses (a), (b), (c) above. S4: none. A failed or incomplete preview fails (a) and is reported with its reason."
+ },
+ "metrics": {
+  "primary": "per condition, on held-out TEST occurrences: counterexample resolution (derivation challenges ending at their answer), beneficial (wrong -> right), harmful (right -> wrong), lateral (wrong -> differently wrong), preservation (right and unchanged), unresolved (changed, reference undecidable), applicability_only (annotation unchanged, applicability status changed under a frozen interpretation), unchanged; summed over seeds and per-seed means",
+  "secondary": [
+   "derivation accuracy at the full budget",
+   "judgments spent",
+   "refinement accounting: challenges and diagnosed sources; P3 calls and outcomes with failure class (missing_condition / existing_condition / unexecutable_refinement); incomplete previews and their reasons; rejections by clause; authorized refinements",
+   "change causes of every refinement-induced change (added_requirement / reread / reselection / planner) against the re-inference control",
+   "verification judgments spent (S3, S5)",
+   "failed previews and rejected refinements with reasons (S4, S5)",
+   "annotation outcome agreement and semantic decision agreement (link / nil / withhold / outside), reported separately, with outcome-without-decision counted explicitly, per reference kind, at B2 and at the end (amendment A-2)"
+  ],
+  "primary_contrast": "S5 vs S3 on harmful TEST changes (pre-registered); every other contrast is descriptive",
+  "uncertainty": "per-seed paired differences with a bootstrap over seeds (2,000 resamples). Seeds are review orders over one fixed derivation/test split, so these intervals describe variability across review orders, not population-level generalizability. A cluster bootstrap over articles is added for Governor only (22 test articles); Liberal's test split has 2 tables, too few to resample.",
+  "reporting": "everything is reported whatever it shows, including failed refinements, no_generalization answers, incomplete previews and rejected refinements; no composite score",
+  "populations": "every metric is reported for Governor and Liberal separately and jointly (counts pooled by summation; the joint contrast sums each seed's harmful test changes over both populations)"
+ },
+ "re_inference_control": {
+  "replicates": 2,
+  "rule": "recompile each case with the frozen reading and REFERENCE_CONTEXTUAL_SALT=final-eval-control-<k>, so every contextual question is asked again (recorded under recordings/control-<k>/); outcome changes against B2 are re-inference variability, the baseline for reread / reselection changes"
+ },
+ "inference_estimate": {
+  "basis": "final study 734k input / 180k output tokens for 393 occurrences (tables and Reddit); E-1 221k / 51k for 67 news occurrences (89 calls); P3 prompts carry the convention, the reading and the challenged context (max 6,000 output tokens)",
+  "B2": {
+   "governor": "about 75 calls, 190k input / 45k output tokens",
+   "liberal": "about 150 calls, 225k input / 55k output tokens"
+  },
+  "P3": "at most one per challenged derivation occurrence and condition-kind (recorded by dependency key, so seeds replay): <= 32 (Governor) + <= 58 (Liberal), about 6k input / 2k output each",
+  "previews": "per executable refinement: incremental checks of the in-scope applying occurrences (batches of 8: about 8 calls Governor, 15 Liberal), or a full re-read when the target changes (about 1.3 calls per occurrence); bounded by the distinct refinements, roughly 300-2,500 calls in all",
+  "control": "2 replicates x (about 75 + 150) calls",
+  "wikidata": "live searches recorded once (KG snapshots per case)",
+  "wall_clock": "E-1 took 594 s of model time for 67 occurrences; this evaluation's B2 is of the same order per occurrence; the 25-seed simulation itself replays offline"
+ },
+ "frozen_at": "2026-11-29T16:42:02+00:00",
+ "oracle_simulation_6_2": {
+  "budgets": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   58
+  ],
+  "_note": "read only because final_study/oracle_sim.py (whose Answer, Oracle and same this evaluation imports) reads it at import; this evaluation's budget is conditions.budget"
+ },
+ "code_digests": {
+  "backend/app/reference_planner/refinement.py": "548266f000bd0363",
+  "backend/app/reference_planner/contextual.py": "fbd0eba2847e2915",
+  "backend/app/reference_planner/compilation.py": "31b8dc17bc100e44",
+  "backend/app/reference_planner/interpretations.py": "ffc112179997efc6",
+  "backend/app/reference_planner/compiler.py": "4ccd767cf9c29d4e",
+  "backend/app/reference_planner/intent.py": "bbf4d383ac9dba86",
+  "backend/app/api/reference_planner.py": "25b306324cbbbedc",
+  "backend/scripts/eurovis/final_eval/experiment.py": "08997e656449a119",
+  "backend/scripts/eurovis/final_study/api_system.py": "a730f87b32ad7445",
+  "backend/scripts/eurovis/final_study/infer_fs.py": "1fc98ff2e9f563f8",
+  "backend/scripts/eurovis/final_study/oracle_sim.py": "52c112c51a226d70",
+  "backend/scripts/eurovis/final_study/replay_fs.py": "21773dfbac1d6abf",
+  "backend/scripts/eurovis/final_eval/splitcases.py": "733b32af316a37c4",
+  "backend/scripts/eurovis/final_eval/infer.py": "f3c2bad07a6a1bdc",
+  "backend/scripts/eurovis/final_eval/fe.py": "025f9cad0feb90af",
+  "backend/app/core/config.py": "07f60cc8bf574fa5"
+ },
+ "code_frozen_at": "2026-11-29T07:33:13+00:00",
+ "amendments": [
+  {
+   "when": "2026-11-29T07:33:32+00:00",
+   "what": "added backend/app/core/config.py to the frozen digests (it defines REFERENCE_COMPAT_PRE_318 and REFERENCE_CONTEXTUAL_SALT); backend/scripts/eurovis/final_eval/experiment.py re-digested because its CODE list now names config.py (no other change)",
+   "why": "omitted from the first freeze-code list; recorded before any inference, reference or result of this evaluation existed"
+  },
+  {
+   "id": "A-1",
+   "when": "2026-11-29T08:08:33+00:00",
+   "blocker": "The author's reference policies (2026-11-29) distinguish four outcomes: a QID, NIL, not applicable, and withhold. The frozen harness represented only entity / NIL / undecidable, so withholding and non-applicability would have been merged into 'undecidable', excluded from scoring and challenged as wrong targets.",
+   "what": [
+    "experiment.py only (harness; no product code): human judgments keep their kind (entity | nil | withhold | not_applicable | undecidable)",
+    "withhold and not_applicable are scored against the occurrence's existing annotation (the correct final state), reported separately",
+    "a withholding is challenged as expected 'withhold'; a non-applicability as 'outside_scope' with expected 'keep_existing'",
+    "their one-occurrence decisions are 'defer' and 'confirm_current' (not an explicit label)",
+    "S2/S3 propagate a withholding or non-applicability per occurrence (each affected occurrence keeps its own existing annotation); S3 verification compares against that",
+    "scoring separates 'preserved' (right, unchanged) from 'unchanged_wrong' and 'unchanged_undecidable', and reports counterexamples, how each was resolved, and verification judgments"
+   ],
+   "digest": {
+    "before": "c8ec3810a37eb977",
+    "after": "ed1a3d4fcaf06e6f"
+   },
+   "timing": "before any reference, inference or result of this evaluation existed; tested on synthetic data (backend/tests/test_final_eval_experiment.py)"
+  },
+  {
+   "id": "A-2",
+   "when": "2026-11-29T08:33:46+00:00",
+   "blocker": "The author's approval (2026-11-29) asks for annotation outcome agreement to be reported separately from semantic decision agreement, because preserving an existing annotation does not establish correct applicability reasoning. The frozen harness recorded only final annotations, so a preserved annotation and a correct decision were indistinguishable.",
+   "what": [
+    "experiment.py only (harness recording and scoring; no product code, prompt or request changes)",
+    "each occurrence's semantic decision is recorded: link / nil / withhold / outside, from the planner action (set_entity, set_nil, withhold, outside_scope; keep -> link, or nil for a NIL annotation)",
+    "initial decisions come from the B2 rows' recorded planner action; instance corrections and verifications take the reviewer decision's kind (explicit label, defer -> withhold, confirm_current -> outside); propagations take the propagated judgment's kind; authorized refinements and frozen interpretations applied to the test view take the recompiled action",
+    "a decision change without an annotation change is logged per step (decision_changes)",
+    "score() reports test_agreement: outcome agreement, decision agreement, both, and outcome-without-decision, per reference kind and overall, at the start (B2) and as a per-seed mean, as counts so populations can be pooled"
+   ],
+   "digest": {
+    "before": "ed1a3d4fcaf06e6f",
+    "after": "d1ef381f82207b84"
+   },
+   "timing": "before any reference, inference or result of this evaluation existed; tested on synthetic data (backend/tests/test_final_eval_experiment.py)"
+  },
+  {
+   "id": "A-3",
+   "when": "2026-11-30T14:54:31+00:00",
+   "blocker": "On 2026-11-30 the author asked Claude to complete the evaluation without the author's row-by-row confirmation. The frozen harness read only the author's sheets (blank).",
+   "what": [
+    "experiment.py: the reference sheets are named by protocol.references.sheets (default: the author's R_*.csv); every result records protocol.references.kind",
+    "the run uses AI_governor.csv / AI_liberal.csv, written verbatim from references/suggestions.json (frozen before any result existed); the author's R_*.csv stay blank and untouched",
+    "consequence for reporting: references are AI-generated and unvalidated; results are agreement with these references, not human-validated correctness. The original 'AI-suggested, author-confirmed' method remains available: confirm the sheets, set references.sheets back, re-run"
+   ],
+   "digest": {
+    "before": "d1ef381f82207b84",
+    "after": "2cb42327184efc78"
+   },
+   "timing": "after held-out inference and the control were recorded (neither reads references), before any experiment step or score; the suggestions were generated blind to all ConVera outputs"
+  },
+  {
+   "id": "A-4",
+   "when": "2026-11-30T17:17:07+00:00",
+   "blocker": "A harness defect found while checking the first full run (2026-11-30), before any result was reported. Each authorized refinement was applied to the test view by authorizing a NEW convention there. From the second application in a run, two conventions applied to every test occurrence; the planner correctly treats that as an unresolved convention overlap and withholds, so S4/S5 test outcomes after a run's first authorized refinement measured the harness, not the refinement (Governor S5 seed 2: one refinement moved 25 of 26 test mentions from link to withhold). The planner, prompts, preview and acceptance policy are unaffected.",
+   "what": [
+    "experiment.py only (harness): the test view holds ONE convention per run; the first application authorizes it and every later one revises and re-approves that same interpretation (as the derivation view is revised)",
+    "a test compile with any unresolved convention_overlap aborts the run (assertion), so the defect cannot recur silently",
+    "the Wikidata answers a run reads beyond the pinned snapshots are kept under recordings/kg-experiment/ and replayed first on later runs (the first run read them live without keeping them, so it cannot be replayed offline); the planner's preview pinning is unchanged",
+    "the discarded run's outputs are kept under discarded/run-2026-11-30-pre-A4/; all five conditions are re-run with the same seeds, split, references and recorded provider answers (new questions are asked only where the corrected test application or a different Wikidata answer requires it)"
+   ],
+   "digest": {
+    "before": "2cb42327184efc78",
+    "after": "08997e656449a119"
+   }
+  }
+ ],
+ "pre_freeze_changes": [
+  {
+   "when": "2026-11-29T16:41:58+00:00",
+   "what": "reference method changed from 'author annotates alone' to 'AI-suggested, author-confirmed', at the author's request, so the paper can state 'AI-assisted annotation' accurately",
+   "effect": "references only; no code, condition, split or metric changes"
+  }
+ ]
+}

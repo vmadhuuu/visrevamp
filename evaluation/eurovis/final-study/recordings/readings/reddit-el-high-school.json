@@ -1,0 +1,212 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-high-school",
+ "convention": {
+  "statement": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word high school",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of “high school,” use contextual inference to identify what the phrase itself refers to: a specific work, event, organization, person, or group when it names or stands for one; otherwise the general high-school concept (Q9826). If it has no referent or the referent cannot be established, it must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "high school"
+    ],
+    "clause": "the word high school",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “high school” refers to in the comment or thread: a particular work, event, organization, person, or group when it names or stands for one; otherwise high school (Q9826).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826).",
+    "kind": "target",
+    "clause": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “high school” to the particular school or other entity it denotes when that referent is identifiable, otherwise to the general high-school concept for generic uses, and leave unresolved references unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “my high school”: a particular school (The phrase denotes a specific school associated with a person or location, but does not necessarily identify it by name): Use the specific school identifiable from the post or thread; if its identity cannot be established, leave the mention unlinked. Example: “My high school did not have a sweet big”.",
+    "kind": "target",
+    "clause": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “high school student/time”: a general category (The phrase modifies a person, material, or performance by educational level rather than naming a particular school): Link to the general concept high school (Wikidata Q9826). Example: “Tyreek Hill's high school 200m time vs. the fastest runners”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “in high school”: the educational stage (The phrase refers generally to attending high school as a stage of education): Link to the general concept high school (Wikidata Q9826). Example: “already by the time I was in high school .”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “high school” to the particular school or other entity it denotes when that referent is identifiable, otherwise to the general high-school concept for generic uses, and leave unresolved references unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“my high school”: a particular school",
+    "description": "The phrase denotes a specific school associated with a person or location, but does not necessarily identify it by name.",
+    "occurrence_ids": [
+     "reddit:comment:dtbmwtr:0",
+     "reddit:post:7ytvjj:3",
+     "reddit:post:9fh1us:1"
+    ],
+    "treatment": "Use the specific school identifiable from the post or thread; if its identity cannot be established, leave the mention unlinked.",
+    "basis": "stated",
+    "clause": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "My high school did not have a sweet big",
+    "quote_occurrence_id": "reddit:comment:dtbmwtr:0",
+    "requirement": {
+     "text": "Usage “my high school”: a particular school (The phrase denotes a specific school associated with a person or location, but does not necessarily identify it by name): Use the specific school identifiable from the post or thread; if its identity cannot be established, leave the mention unlinked. Example: “My high school did not have a sweet big”.",
+     "kind": "target",
+     "clause": "“high school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept high school (Wikidata Q9826). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly applies the rule to a particular school and leaves the mention unlinked when that school cannot be identified."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“high school student/time”: a general category",
+    "description": "The phrase modifies a person, material, or performance by educational level rather than naming a particular school.",
+    "occurrence_ids": [
+     "reddit:comment:dvs9ks8:3",
+     "reddit:comment:e9zqmz3:0",
+     "reddit:comment:edyvujx:1",
+     "reddit:post:9y8tts:1"
+    ],
+    "treatment": "Link to the general concept high school (Wikidata Q9826).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "Tyreek Hill's high school 200m time vs. the fastest runners",
+    "quote_occurrence_id": "reddit:post:9y8tts:1",
+    "requirement": {
+     "text": "Usage “high school student/time”: a general category (The phrase modifies a person, material, or performance by educational level rather than naming a particular school): Link to the general concept high school (Wikidata Q9826). Example: “Tyreek Hill's high school 200m time vs. the fastest runners”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "These uses express the general high-school sense and therefore link to Q9826."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“in high school”: the educational stage",
+    "description": "The phrase refers generally to attending high school as a stage of education.",
+    "occurrence_ids": [
+     "reddit:comment:edyvujx:3"
+    ],
+    "treatment": "Link to the general concept high school (Wikidata Q9826).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "already by the time I was in high school .",
+    "quote_occurrence_id": "reddit:comment:edyvujx:3",
+    "requirement": {
+     "text": "Usage “in high school”: the educational stage (The phrase refers generally to attending high school as a stage of education): Link to the general concept high school (Wikidata Q9826). Example: “already by the time I was in high school .”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "The educational-stage use is a general sense of high school and correctly links to Q9826."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “high school” to the particular school or other entity it denotes when that referent is identifiable, otherwise to the general high-school concept for generic uses, and leave unresolved references unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking identifiable specific referents, generic uses to Q9826, and unresolved references to nothing."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 8,
+  "total": 8,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.947,
+  "P1": 9.01,
+  "fidelity": 7.1
+ },
+ "recorded_at": "2026-11-21T07:48:21+00:00"
+}

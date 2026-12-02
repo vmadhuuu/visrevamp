@@ -43,8 +43,9 @@ describe("View 3 · A Annotation intent, B Repair decision (text)", () => {
     const create = vi.spyOn(referencePlanApi, "createConvention").mockResolvedValue(draft);
     renderGoverned(<><AnnotationIntent /><AuthorityDecisionPanel /></>, "wall-street", "aida:1008:0");
     const user = userEvent.setup();
-    expect(await screen.findByTestId("no-convention")).toBeInTheDocument();
-    await user.click(screen.getByText("More options"));
+    // No convention yet: View 3 opens on the composer.
+    expect(await screen.findByTestId("example-builder")).toBeInTheDocument();
+    expect(screen.getByTestId("annotation-intent")).toHaveTextContent("How should these mentions be annotated?");
     await user.click(screen.getByTestId("write-convention"));
     await user.type(screen.getByLabelText("Convention statement"), "Wall Street means the markets");
     await user.type(screen.getByLabelText("Authority"), "guideline §4");
@@ -77,7 +78,11 @@ describe("View 3 · A Annotation intent, B Repair decision (text)", () => {
     const api = mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview, [], [authorized]);
     renderGoverned(<><AnnotationIntent /><AuthorityDecisionPanel /></>, "wall-street", "aida:1008:0");
     const user = userEvent.setup();
-    expect(within(await screen.findByTestId("convention-conv_ok")).getByTestId("convention-state")).toHaveTextContent("Authorized · not compiled");
+    // The authorized convention is the adopted one: its authorized text, with its reading below.
+    const adopted = await screen.findByTestId("convention-conv_ok");
+    expect(adopted).toHaveAttribute("data-state", "authorized");
+    expect(within(adopted).getByTestId("convention-state")).toHaveTextContent("Authorized");
+    expect(adopted).toHaveTextContent(/text v\d/);
     await user.click(within(await screen.findByRole("radiogroup", { name: "Entity" })).getAllByTestId("entity-card")[1]);
     await user.type(screen.getByLabelText("Rationale"), "the guideline names the markets");
     await user.selectOptions(screen.getByLabelText("Convention this decision implements"), "conv_ok");
@@ -130,7 +135,8 @@ describe("Views 2-4 on a genuine-header table", () => {
     expect(await screen.findByTestId("cell-source")).toHaveTextContent("in column City");
     const beside = await screen.findByTestId("view2-conventions");
     expect(beside).toHaveTextContent("In a City column");
-    expect(within(beside).getByTestId("convention-state")).toHaveTextContent("Referenced by 1 decision");
+    expect(within(beside).queryByTestId("convention-state")).toBeNull();  // View 2 shows no state badge (it read as an approved repair)
+    expect(beside.querySelector("[data-state]")).toHaveAttribute("data-state", "referenced");  // the state is still carried
     const card = screen.getByTestId("annotation-intent");
     expect(card).toHaveTextContent("cited by dec_city");
     expect(await screen.findByTestId("cites-convention")).toHaveTextContent("In a City column");

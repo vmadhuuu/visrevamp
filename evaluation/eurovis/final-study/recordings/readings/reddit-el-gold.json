@@ -1,0 +1,247 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-gold",
+ "convention": {
+  "statement": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept gold (Wikidata Q897). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word gold",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “gold” by resolving what the mention itself refers to from the comment or thread. Link a specific referent when established, use gold (Q897) for the general sense, and leave nonreferential or unresolvable occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "gold"
+    ],
+    "clause": "the word gold",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “gold” refers to in the comment or its thread: a particular work, event, organization, person or group when it names or stands for one; otherwise the general concept gold (Q897).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept gold (Wikidata Q897)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept gold (Wikidata Q897).",
+    "kind": "target",
+    "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept gold (Wikidata Q897).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “gold” to the specific thing it denotes in context, use the general gold concept for the material, and leave nonreferential expressions unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “thanks for the gold”: a Reddit award (“Gold” names or stands for the platform award given to a comment): Link to the specific platform award identified by the comment and thread context. Example: “surprises to me. Edit: Thanks for the gold and silver kind strangers.”.",
+    "kind": "target",
+    "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “win Gold”: the medal or victory (“Gold” denotes winning the Olympic gold medal or first-place honor): Link to the specific medal or competitive honor denoted by the sporting context. Example: “first time in Olympic history to win Gold in the Women's Halfpipe with a”.",
+    "kind": "target",
+    "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “heart of gold”: an idiom (“Gold” appears within an idiom rather than referring independently to an entity): Leave unlinked because it is part of an idiom. Example: “Yeah, he's got a heart of gold , he does ... it's one”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “$1.2 Billion in Gold”: the material (“Gold” is used in its general sense as the precious material): Link to the general concept gold (Wikidata Q897). Example: “Denied Attempt to Pull $1.2 Billion in Gold from England”.",
+    "kind": "target",
+    "clause": "otherwise the general concept gold (Wikidata Q897).",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “gold” to the specific thing it denotes in context, use the general gold concept for the material, and leave nonreferential expressions unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“thanks for the gold”: a Reddit award",
+    "description": "“Gold” names or stands for the platform award given to a comment.",
+    "occurrence_ids": [
+     "reddit:comment:dspm5jo:2",
+     "reddit:comment:dyrnbvk:0",
+     "reddit:comment:dyrnbvk:2",
+     "reddit:comment:e1enivj:6",
+     "reddit:comment:eddli5l:2"
+    ],
+    "treatment": "Link to the specific platform award identified by the comment and thread context.",
+    "basis": "stated",
+    "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "surprises to me. Edit: Thanks for the gold and silver kind strangers.",
+    "quote_occurrence_id": "reddit:comment:eddli5l:2",
+    "requirement": {
+     "text": "Usage “thanks for the gold”: a Reddit award (“Gold” names or stands for the platform award given to a comment): Link to the specific platform award identified by the comment and thread context. Example: “surprises to me. Edit: Thanks for the gold and silver kind strangers.”.",
+     "kind": "target",
+     "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A platform award named by “gold” is the specific entity the mention denotes in context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“win Gold”: the medal or victory",
+    "description": "“Gold” denotes winning the Olympic gold medal or first-place honor.",
+    "occurrence_ids": [
+     "reddit:comment:du5t7rp:2",
+     "reddit:post:7x68xs:3"
+    ],
+    "treatment": "Link to the specific medal or competitive honor denoted by the sporting context.",
+    "basis": "stated",
+    "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "first time in Olympic history to win Gold in the Women's Halfpipe with a",
+    "quote_occurrence_id": "reddit:post:7x68xs:3",
+    "requirement": {
+     "text": "Usage “win Gold”: the medal or victory (“Gold” denotes winning the Olympic gold medal or first-place honor): Link to the specific medal or competitive honor denoted by the sporting context. Example: “first time in Olympic history to win Gold in the Women's Halfpipe with a”.",
+     "kind": "target",
+     "clause": "“gold” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links “gold” to the specific medal or competitive honor for which the word stands in context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“heart of gold”: an idiom",
+    "description": "“Gold” appears within an idiom rather than referring independently to an entity.",
+    "occurrence_ids": [
+     "reddit:comment:edpzy5t:1"
+    ],
+    "treatment": "Leave unlinked because it is part of an idiom.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Yeah, he's got a heart of gold , he does ... it's one",
+    "quote_occurrence_id": "reddit:comment:edpzy5t:1",
+    "requirement": {
+     "text": "Usage “heart of gold”: an idiom (“Gold” appears within an idiom rather than referring independently to an entity): Leave unlinked because it is part of an idiom. Example: “Yeah, he's got a heart of gold , he does ... it's one”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "The convention explicitly leaves uses that are part of an idiom unlinked."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“$1.2 Billion in Gold”: the material",
+    "description": "“Gold” is used in its general sense as the precious material.",
+    "occurrence_ids": [
+     "reddit:post:ajtha0:3"
+    ],
+    "treatment": "Link to the general concept gold (Wikidata Q897).",
+    "basis": "stated",
+    "clause": "otherwise the general concept gold (Wikidata Q897).",
+    "literal_treatment": "",
+    "quote": "Denied Attempt to Pull $1.2 Billion in Gold from England",
+    "quote_occurrence_id": "reddit:post:ajtha0:3",
+    "requirement": {
+     "text": "Usage “$1.2 Billion in Gold”: the material (“Gold” is used in its general sense as the precious material): Link to the general concept gold (Wikidata Q897). Example: “Denied Attempt to Pull $1.2 Billion in Gold from England”.",
+     "kind": "target",
+     "clause": "otherwise the general concept gold (Wikidata Q897).",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "Material gold is the general sense and therefore links to the general gold concept Q897."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “gold” to the specific thing it denotes in context, use the general gold concept for the material, and leave nonreferential expressions unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between specific contextual referents, the general concept of gold, and nonreferential uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.485,
+  "P1": 10.377,
+  "fidelity": 8.793
+ },
+ "recorded_at": "2026-11-21T07:47:29+00:00"
+}

@@ -1,0 +1,209 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-school",
+ "convention": {
+  "statement": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept school (Wikidata Q3914). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word school",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “school,” use contextual inference to identify what the mention refers to. Link a specific work, event, organization, person, or group when one is denoted; otherwise link the general concept school (Q3914). Uses that are nonreferential or whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "school"
+    ],
+    "clause": "the word school",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “school” in the comment or thread: a specific entity when it names or stands for one, otherwise the general concept school (Q3914).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept school (Wikidata Q3914)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept school (Wikidata Q3914).",
+    "kind": "target",
+    "clause": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept school (Wikidata Q3914).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “school” to the specific thing it denotes when context establishes one, otherwise to the general school concept, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “school funding” or “at school”: school in general (The mention refers generically to schools, schooling, or the school setting rather than to one named institution): Link to the general concept school. Example: “kids are entitled for wanting AC at school because 50 years ago when the”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “National School Walkout”: part of an event name (The mention is part of the proper name of a particular event): Link to the specific event named by the full phrase. Example: “National School Walkout: Thousands of students rallying in”.",
+    "kind": "target",
+    "clause": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “high school students”: generic modifier (The mention forms part of a generic school-level expression modifying a class of people): Link to the general concept school because no particular school is meant. Example: “newly released study of about 15,000 high school students has found that fewer are”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “school” to the specific thing it denotes when context establishes one, otherwise to the general school concept, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“school funding” or “at school”: school in general",
+    "description": "The mention refers generically to schools, schooling, or the school setting rather than to one named institution.",
+    "occurrence_ids": [
+     "reddit:comment:dtbn81a:2",
+     "reddit:comment:edpx0re:3",
+     "reddit:comment:eeii6f3:3"
+    ],
+    "treatment": "Link to the general concept school.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "kids are entitled for wanting AC at school because 50 years ago when the",
+    "quote_occurrence_id": "reddit:comment:eeii6f3:3",
+    "requirement": {
+     "text": "Usage “school funding” or “at school”: school in general (The mention refers generically to schools, schooling, or the school setting rather than to one named institution): Link to the general concept school. Example: “kids are entitled for wanting AC at school because 50 years ago when the”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "For the stated general uses, it links “school” to the general school concept."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“National School Walkout”: part of an event name",
+    "description": "The mention is part of the proper name of a particular event.",
+    "occurrence_ids": [
+     "reddit:post:84djl2:0"
+    ],
+    "treatment": "Link to the specific event named by the full phrase.",
+    "basis": "stated",
+    "clause": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "National School Walkout: Thousands of students rallying in",
+    "quote_occurrence_id": "reddit:post:84djl2:0",
+    "requirement": {
+     "text": "Usage “National School Walkout”: part of an event name (The mention is part of the proper name of a particular event): Link to the specific event named by the full phrase. Example: “National School Walkout: Thousands of students rallying in”.",
+     "kind": "target",
+     "clause": "“school” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It treats “school” as standing for the specific event named by the full phrase, as the convention permits."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“high school students”: generic modifier",
+    "description": "The mention forms part of a generic school-level expression modifying a class of people.",
+    "occurrence_ids": [
+     "reddit:post:8scj11:1"
+    ],
+    "treatment": "Link to the general concept school because no particular school is meant.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "newly released study of about 15,000 high school students has found that fewer are",
+    "quote_occurrence_id": "reddit:post:8scj11:1",
+    "requirement": {
+     "text": "Usage “high school students”: generic modifier (The mention forms part of a generic school-level expression modifying a class of people): Link to the general concept school because no particular school is meant. Example: “newly released study of about 15,000 high school students has found that fewer are”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "Because the usage is explicitly generic and does not denote a particular school, linking to the general concept preserves the convention."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “school” to the specific thing it denotes when context establishes one, otherwise to the general school concept, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately preserves the rules for specific, general, nonreferential, and indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.773,
+  "P1": 9.152,
+  "fidelity": 5.076
+ },
+ "recorded_at": "2026-11-21T07:42:15+00:00"
+}

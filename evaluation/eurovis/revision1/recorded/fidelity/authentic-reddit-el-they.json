@@ -1,0 +1,109 @@
+{
+ "case": "reddit-el-they",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k4": {
+   "id": "k4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r4": {
+   "id": "r4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “they” to the specific person, group, organization, thing, or work it contextually denotes, and leave it unlinked when no specific referent can be established."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “They”: pointing back to a nearby group: Link to the specific group explicitly named in the nearby preceding text."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “they”: identified just afterward: Link to the specific group identified immediately afterward in the comment."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “They”: supplied by the title or thread: Link to the specific entity established by the post title or thread context."
+  },
+  {
+   "id": "k4",
+   "statement": "Usage “They”: referent not established: Leave unlinked when the comment, title, and available thread context do not establish a specific referent."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity—person, group, organization, thing, or work—to which “they” refers in the comment or its thread."
+  },
+  {
+   "id": "r1",
+   "statement": "The occurrence must be the pronoun “they”."
+  },
+  {
+   "id": "r2",
+   "statement": "Choose the specific entity (a person, group, organization, thing or work) that the pronoun refers to in the comment or its thread."
+  },
+  {
+   "id": "r3",
+   "statement": "Dummy or generic uses, in which “they” refers to nothing specific, must not be linked."
+  },
+  {
+   "id": "r4",
+   "statement": "Abstain when the specific referent cannot be established from the text."
+  }
+ ]
+}

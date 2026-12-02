@@ -1,0 +1,486 @@
+{
+ "checks": {},
+ "choices": {
+  "193410a7e9453f1c1e131abb": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "focus on love and charity instead of \"consumerism.\""
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:a9b94q:9",
+   "reason": "“love” is used as a general abstract value, paired with charity and contrasted with consumerism, so it refers to the general concept of love."
+  },
+  "43604fe8d7daea5dd6db3c37": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "I fucking love that he crushed Roy Moore."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dujxwdc:1",
+   "reason": "“love” expresses strong appreciation of the stated outcome and denotes the general concept."
+  },
+  "5b5628d36f9835292b27e9f9": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "What’s up with them backing off the celebration penalties lately ? I love it."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eahb91n:3",
+   "reason": "“love” expresses enjoyment or approval in the general sense."
+  },
+  "7338d80ea5f05468b9f5c102": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "focus on love and charity instead of \"consumerism.\""
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:a9b94q:9",
+   "reason": "“Love” denotes the general abstract value or emotion, coordinated with charity and contrasted with consumerism, rather than a specific work, person, group, or event."
+  },
+  "7e1bda3487190df9760f70fe": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "Love Lukaku , his passion and drive can infect a dressing room and he's all about the team"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "reason": "“Love” is a verb expressing strong admiration for Lukaku, not a name or substitute for Lukaku."
+  },
+  "a2b8ba26256dd76114d64283": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "We Love To Be Represented"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7pxqgu:0",
+   "reason": "“Love” expresses strongly valuing being represented and denotes the general concept."
+  },
+  "b68762b9690971af56483ecb": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "I stayed up until 2:00 AM and my heart hurts, and I love it."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dun46i2:2",
+   "reason": "“love” expresses enjoyment of the situation in the general emotional sense."
+  },
+  "cd1c40ae71ccb399a4508989": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "I absolutely love the MCU movies"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ds2vl47:0",
+   "reason": "“love” expresses strong affection or enjoyment in the general sense; it does not name or stand for a specific work or entity."
+  },
+  "e56a8ad1953f5f33d743451f": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "I love this move."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dtkrwgv:0",
+   "reason": "“love” expresses strong approval in the general emotional sense."
+  },
+  "ee0030f7a2c42796d1b3cb03": {
+   "decision": "select",
+   "entity_id": "Q316",
+   "evidence": [
+    "Tennessee sheriff taped saying 'I love this shit' after ordering suspect's killing"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7vrnwh:2",
+   "reason": "In the quotation, “love” expresses strong enjoyment or approval in the general emotional sense."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "01cd6755aa7b346ba85cd766": {
+   "applicability": "applies",
+   "contextual_meaning": "The speaker strongly appreciates the fact that Roy Moore was defeated; “love” denotes the general concept rather than that event itself.",
+   "evidence": [
+    "I fucking love that he crushed Roy Moore."
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:comment:dujxwdc:1",
+   "retrieval_hints": {
+    "attributes": [
+     "strong appreciation"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward the fact that Roy Moore was defeated"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "04813acdc1c39c84fe726116": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing enjoyment of what the speaker calls “this shit”; it does not name or stand for that object.",
+   "evidence": [
+    "I love this shit"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:7vrnwh:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "07923bbacd3e6e323a43d916": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing approval of the move; it does not name or stand for the move.",
+   "evidence": [
+    "I love this move."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dtkrwgv:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "0c9b2169b4be13da212163e4": {
+   "applicability": "applies",
+   "contextual_meaning": "The speaker expresses strong approval of the move; “love” is used in its general emotional sense.",
+   "evidence": [
+    "I love this move."
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:comment:dtkrwgv:0",
+   "retrieval_hints": {
+    "attributes": [
+     "strong approval"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward this move"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "13cbe1775c90f39570a0f852": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing strong enjoyment or affection toward the MCU movies; “love” does not name or stand for those movies.",
+   "evidence": [
+    "I absolutely love the MCU movies"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:ds2vl47:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "29f70ffec6fd4193cdfeeeca": {
+   "applicability": "applies",
+   "contextual_meaning": "The speaker expresses enjoyment or approval of the relaxed approach to celebration penalties; “love” has its general sense.",
+   "evidence": [
+    "What’s up with them backing off the celebration penalties lately ? I love it."
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:comment:eahb91n:3",
+   "retrieval_hints": {
+    "attributes": [
+     "enjoyment or approval"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward the described approach to celebration penalties"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "30e321b63695cf0220c431f8": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing enjoyment of the experience or outcome represented by “it”; “love” does not itself denote that object.",
+   "evidence": [
+    "I stayed up until 2:00 AM and my heart hurts, and I love it."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dun46i2:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "472e5ea2aadafb41c550c0eb": {
+   "applicability": "applies",
+   "contextual_meaning": "The verb expresses strong affection or enjoyment regarding MCU movies; it denotes love in the general sense rather than naming the movies.",
+   "evidence": [
+    "I absolutely love the MCU movies"
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:comment:ds2vl47:0",
+   "retrieval_hints": {
+    "attributes": [
+     "strong affection or enjoyment"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward MCU movies"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4c97400677d525398e4f178d": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing approval of the relaxed treatment of celebration penalties; it does not denote the thing represented by “it.”",
+   "evidence": [
+    "What’s up with them backing off the celebration penalties lately ? I love it."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:eahb91n:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "508cf240879b1e7bafd70ca1": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing strong approval that Roy Moore was defeated; it does not name or stand for an entity.",
+   "evidence": [
+    "I fucking love that he crushed Roy Moore."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dujxwdc:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "5452521027c5e4162097b5ac": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing enjoyment of being represented; it does not name or stand for a specific entity or the general concept of love.",
+   "evidence": [
+    "We Love To Be Represented"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:7pxqgu:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "8f4545fb5f41cac367719c8b": {
+   "applicability": "applies",
+   "contextual_meaning": "The speaker expresses strong admiration for Lukaku; the verb denotes love in the general sense and does not name Lukaku.",
+   "evidence": [
+    "Love Lukaku , his passion and drive can infect a dressing room and he's all about the team"
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "retrieval_hints": {
+    "attributes": [
+     "strong admiration or affection"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward Lukaku"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a331f51a9988f8c558967cd5": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Verb expressing affection or admiration for Lukaku; it does not name or stand for Lukaku.",
+   "evidence": [
+    "Love Lukaku"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "ae44ad3c24a6ed5f86472c23": {
+   "applicability": "applies",
+   "contextual_meaning": "“love” is used in its general, abstract sense as a value Christians should emphasize, paired with charity and contrasted with consumerism.",
+   "evidence": [
+    "focus on love and charity instead of \"consumerism.\""
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:post:a9b94q:9",
+   "retrieval_hints": {
+    "attributes": [
+     "presented alongside charity",
+     "contrasted with consumerism"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "abstract value"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bf60792ba26d26dbbc567c49": {
+   "applicability": "applies",
+   "contextual_meaning": "The speaker expresses enjoyment of the situation or outcome; “love” is the general emotional concept.",
+   "evidence": [
+    "I stayed up until 2:00 AM and my heart hurts, and I love it."
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:comment:dun46i2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "strong enjoyment"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward the situation described by “it”"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ccc7e0606847d3afe9e6ad32": {
+   "applicability": "applies",
+   "contextual_meaning": "The title says that the speakers strongly value being represented; “Love” denotes the general concept.",
+   "evidence": [
+    "We Love To Be Represented"
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:post:7pxqgu:0",
+   "retrieval_hints": {
+    "attributes": [
+     "strong appreciation or desire"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "directed toward being represented"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ee4051d85fdd6d723ab23bf2": {
+   "applicability": "applies",
+   "contextual_meaning": "“Love” is used as an abstract value or general concept, coordinated with “charity” and contrasted with consumerism.",
+   "evidence": [
+    "focus on love and charity instead of \"consumerism.\""
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:post:a9b94q:9",
+   "retrieval_hints": {
+    "attributes": [
+     "presented alongside charity",
+     "contrasted with consumerism"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "emotion",
+     "abstract value"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f38f69f5230e5d8612e323d8": {
+   "applicability": "applies",
+   "contextual_meaning": "Within the quoted statement, the sheriff expresses strong enjoyment or approval of the situation described as “this shit”; “love” denotes the general concept.",
+   "evidence": [
+    "Tennessee sheriff taped saying 'I love this shit' after ordering suspect's killing"
+   ],
+   "intended_target_description": "The general concept of love.",
+   "occurrence_id": "reddit:post:7vrnwh:2",
+   "retrieval_hints": {
+    "attributes": [
+     "strong enjoyment or approval"
+    ],
+    "names": [
+     "love"
+    ],
+    "relationships": [
+     "expressed by the Tennessee sheriff",
+     "directed toward the situation called “this shit”"
+    ],
+    "types": [
+     "emotion",
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

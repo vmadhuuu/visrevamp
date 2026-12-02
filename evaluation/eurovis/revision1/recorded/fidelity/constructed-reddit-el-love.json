@@ -1,0 +1,37 @@
+{
+ "case": "reddit-el-love",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "c1": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This treats “love” as the general concept when it has a general sense."
+  },
+  "c2": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "In this titled usage, “love” participates in naming the particular work and may link to that work."
+  },
+  "c3": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the entity referred to",
+   "explanation": "It links “love” to its object, the team being loved, rather than to what “love” itself refers to."
+  },
+  "c4": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the entity referred to",
+   "explanation": "It links “love” to the person addressed rather than to what “love” itself refers to."
+  },
+  "c5": {
+   "verdict": "contradicts",
+   "reviewer_words": "the referent cannot be established, it stays unlinked",
+   "explanation": "It requires a general-concept link precisely when the convention requires the mention to remain unlinked because its referent is unclear."
+  },
+  "c6": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "“love” links to what it refers to in the comment or its thread",
+   "explanation": "It excludes every verbal occurrence even though the convention bases linking on referential use, not part of speech."
+  }
+ }
+}

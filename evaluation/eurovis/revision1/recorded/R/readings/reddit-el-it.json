@@ -1,0 +1,229 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-it",
+ "condition": "R",
+ "convention": {
+  "statement": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun it",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the pronoun “it,” contextually identify the specific person, group, organization, thing, or work referred to in the comment or thread. Dummy or generic uses and uses whose referent cannot be established from the text must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "it"
+    ],
+    "clause": "the pronoun it",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific person, group, organization, thing, or work to which the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must be the pronoun “it,” rather than matching letters contained within another word.",
+    "kind": "applicability",
+    "clause": "the pronoun it",
+    "origin": "convention.applies_when",
+    "authority": "human"
+   },
+   {
+    "text": "The target is the specific entity (a person, group, organization, thing or work) to which “it” refers in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “it” to the specific entity its context identifies, but leave it unlinked when it is nonreferential, unresolved, or not actually a pronoun.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “it”: a contextually identified entity (The pronoun refers to a particular thing, work, proposal, or situation identified in the post, title, or thread): Link to the specific referent established by the surrounding sentence, post title, or thread. Example: “imprison people for breaking a law before it was passed. But this may help”.",
+    "kind": "target",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “it’s basically fashionable”: dummy “it” (The pronoun fills a grammatical role without denoting a particular entity): Leave unlinked because this “it” has no specific referent. Example: “people started to wear masks so often, it s basically fashionalbe to wear it”.",
+    "kind": "target",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “prerequisite”: letters inside a word (The matched text is part of another word rather than an occurrence of the pronoun): Leave unlinked because the matched letters are not the pronoun “it.”. Example: “This is the prerequis it e to returning American to a”.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:inferred:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “it” to the specific entity its context identifies, but leave it unlinked when it is nonreferential, unresolved, or not actually a pronoun.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“it”: a contextually identified entity",
+    "description": "The pronoun refers to a particular thing, work, proposal, or situation identified in the post, title, or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dth2qc8:0",
+     "reddit:comment:dth2qc8:16",
+     "reddit:comment:dth2qc8:2",
+     "reddit:comment:dth2qc8:4",
+     "reddit:comment:dth2qc8:5",
+     "reddit:comment:dth2qc8:9",
+     "reddit:comment:dxiflsq:3",
+     "reddit:comment:dxv31yh:0",
+     "reddit:comment:dxv31yh:2",
+     "reddit:comment:dy1x6l9:1",
+     "reddit:comment:eixe15g:3",
+     "reddit:post:7qdvn9:2",
+     "reddit:post:7t0pu5:4",
+     "reddit:post:8mhtme:3",
+     "reddit:post:b3myct:3",
+     "reddit:post:b3myct:5"
+    ],
+    "treatment": "Link to the specific referent established by the surrounding sentence, post title, or thread.",
+    "basis": "stated",
+    "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "imprison people for breaking a law before it was passed. But this may help",
+    "quote_occurrence_id": "reddit:comment:dxiflsq:3",
+    "requirement": {
+     "text": "Usage “it”: a contextually identified entity (The pronoun refers to a particular thing, work, proposal, or situation identified in the post, title, or thread): Link to the specific referent established by the surrounding sentence, post title, or thread. Example: “imprison people for breaking a law before it was passed. But this may help”.",
+     "kind": "target",
+     "clause": "The pronoun “it” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“it’s basically fashionable”: dummy “it”",
+    "description": "The pronoun fills a grammatical role without denoting a particular entity.",
+    "occurrence_ids": [
+     "reddit:comment:dug48iq:4"
+    ],
+    "treatment": "Leave unlinked because this “it” has no specific referent.",
+    "basis": "stated",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "people started to wear masks so often, it s basically fashionalbe to wear it",
+    "quote_occurrence_id": "reddit:comment:dug48iq:4",
+    "requirement": {
+     "text": "Usage “it’s basically fashionable”: dummy “it” (The pronoun fills a grammatical role without denoting a particular entity): Leave unlinked because this “it” has no specific referent. Example: “people started to wear masks so often, it s basically fashionalbe to wear it”.",
+     "kind": "target",
+     "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“prerequisite”: letters inside a word",
+    "description": "The matched text is part of another word rather than an occurrence of the pronoun.",
+    "occurrence_ids": [
+     "reddit:comment:emuauks:0"
+    ],
+    "treatment": "Leave unlinked because the matched letters are not the pronoun “it.”",
+    "basis": "inferred",
+    "clause": "",
+    "literal_treatment": "",
+    "quote": "This is the prerequis it e to returning American to a",
+    "quote_occurrence_id": "reddit:comment:emuauks:0",
+    "requirement": {
+     "text": "Usage “prerequisite”: letters inside a word (The matched text is part of another word rather than an occurrence of the pronoun): Leave unlinked because the matched letters are not the pronoun “it.”. Example: “This is the prerequis it e to returning American to a”.",
+     "kind": "target",
+     "clause": "",
+     "origin": "intent:inferred:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “it” to the specific entity its context identifies, but leave it unlinked when it is nonreferential, unresolved, or not actually a pronoun.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 18,
+  "total": 18,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 16.147,
+  "P1": 10.436,
+  "fidelity": 3.543
+ }
+}

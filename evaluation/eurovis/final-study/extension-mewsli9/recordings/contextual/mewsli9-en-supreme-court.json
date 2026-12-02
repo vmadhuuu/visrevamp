@@ -1,0 +1,160 @@
+{
+ "checks": {},
+ "choices": {
+  "58bc66341b0890fa188b722c": {
+   "decision": "select",
+   "entity_id": "Q2458921",
+   "evidence": [
+    "document_title: Alaska Supreme Court rules in Senate election challenge",
+    "Yesterday, the Alaska Supreme Court ruled against Republican Senate candidate Joe Miller"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-230951:0",
+   "reason": "“Alaska” explicitly identifies the specific state court."
+  },
+  "72b1d042a79e81ee01850834": {
+   "decision": "select",
+   "entity_id": "Q11201",
+   "evidence": [
+    "document_title: US Chief Justice candidate John Roberts' nomination goes to full Senate",
+    "Supreme Court Chief Justice candidate John Roberts"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-22570:1",
+   "reason": "The U.S. Chief Justice nomination context identifies the Supreme Court of the United States."
+  },
+  "822e5b5dde46ce56cb896fda": {
+   "decision": "select",
+   "entity_id": "Q3001111",
+   "evidence": [
+    "document_title: New York court rules in favor of same-sex marriage",
+    "Doris Ling-Cohan, a New York state Supreme Court justice"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-4135:0",
+   "reason": "The mention identifies the New York Supreme Court through Doris Ling-Cohan's judicial office."
+  },
+  "d613a78450845184f4c79af2": {
+   "decision": "select",
+   "entity_id": "Q2989473",
+   "evidence": [
+    "document_title: Justice Iftikhar Muhammad Chaudhry reinstated as Chief Justice of Pakistan",
+    "The 13 member larger bench of the Supreme Court of Pakistan reinstated Justice Iftikhar Muhammad Chaudhry as Chief Justice of Pakistan"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-74826:0",
+   "reason": "The full phrase “Supreme Court of Pakistan” explicitly identifies the specific national court."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "363e8b72b67a7d2b217ccef1": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention is part of the name “Alaska Supreme Court” and refers to that specific state court.",
+   "evidence": [
+    "Alaska Supreme Court rules in Senate election challenge",
+    "Yesterday, the Alaska Supreme Court ruled against Republican Senate candidate Joe Miller"
+   ],
+   "intended_target_description": "The Alaska Supreme Court, the highest court of the U.S. state of Alaska.",
+   "occurrence_id": "mewsli:en-230951:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Alaska"
+    ],
+    "names": [
+     "Alaska Supreme Court"
+    ],
+    "relationships": [
+     "ruled against Joe Miller in a challenge concerning the November elections"
+    ],
+    "types": [
+     "state supreme court",
+     "court"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b3e18ee6304bf33564624795": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention forms part of “Supreme Court of Pakistan” and refers to that specific national court.",
+   "evidence": [
+    "Justice Iftikhar Muhammad Chaudhry reinstated as Chief Justice of Pakistan",
+    "The 13 member larger bench of the Supreme Court of Pakistan reinstated Justice Iftikhar Muhammad Chaudhry as Chief Justice of Pakistan"
+   ],
+   "intended_target_description": "The Supreme Court of Pakistan.",
+   "occurrence_id": "mewsli:en-74826:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Pakistan"
+    ],
+    "names": [
+     "Supreme Court of Pakistan"
+    ],
+    "relationships": [
+     "reinstated Iftikhar Muhammad Chaudhry as Chief Justice of Pakistan"
+    ],
+    "types": [
+     "national supreme court",
+     "court"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c52895dcd5969f2e8609f8d3": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention identifies the Supreme Court of the United States through the U.S. Chief Justice nomination context.",
+   "evidence": [
+    "US Chief Justice candidate John Roberts' nomination goes to full Senate",
+    "Supreme Court",
+    "Chief Justice candidate John Roberts"
+   ],
+   "intended_target_description": "The Supreme Court of the United States.",
+   "occurrence_id": "mewsli:en-22570:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States federal judiciary"
+    ],
+    "names": [
+     "Supreme Court of the United States",
+     "U.S. Supreme Court"
+    ],
+    "relationships": [
+     "court for which John Roberts was nominated as Chief Justice"
+    ],
+    "types": [
+     "national supreme court",
+     "court"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f5e3caf903c2f1c76e0dae29": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention identifies the New York State Supreme Court through Doris Ling-Cohan’s judicial office.",
+   "evidence": [
+    "New York court rules in favor of same-sex marriage",
+    "Doris Ling-Cohan, a New York state Supreme Court justice"
+   ],
+   "intended_target_description": "The New York Supreme Court, the state trial court on which Doris Ling-Cohan served as a justice.",
+   "occurrence_id": "mewsli:en-4135:0",
+   "retrieval_hints": {
+    "attributes": [
+     "New York State"
+    ],
+    "names": [
+     "New York Supreme Court",
+     "New York State Supreme Court"
+    ],
+    "relationships": [
+     "Doris Ling-Cohan served as a justice",
+     "issued the described same-sex marriage ruling"
+    ],
+    "types": [
+     "state court",
+     "court"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

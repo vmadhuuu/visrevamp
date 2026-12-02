@@ -16,7 +16,7 @@ export default defineConfig({
     },
   ] : [
     {
-      command: `APP_ENV=test REFERENCE_KG_REPLAY=tests/fixtures/kg DATABASE_URL=sqlite:////private/tmp/visrevamp-e2e-${e2eRunId}.db PARQUET_DATA_DIR=/private/tmp/visrevamp-e2e-parquet-${e2eRunId} PYTHONPATH=. .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8001`,
+      command: `APP_ENV=test REFERENCE_KG_REPLAY=tests/fixtures/kg REFERENCE_CONTEXTUAL_REPLAY=tests/fixtures/contextual DATABASE_URL=sqlite:////private/tmp/visrevamp-e2e-${e2eRunId}.db PARQUET_DATA_DIR=/private/tmp/visrevamp-e2e-parquet-${e2eRunId} PYTHONPATH=. .venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8001`,
       cwd: "../backend",
       url: "http://127.0.0.1:8001/api/health",
       reuseExistingServer: false,

@@ -1,0 +1,19 @@
+A reviewer wrote, in their own words, an annotation convention: how mentions are linked to knowledge-graph
+entities. An AI assistant interpreted it. For each numbered statement of the assistant's interpretation, judge whether it
+PRESERVES the reviewer's words or departs from them. You are not shown any data, only the convention and the statements.
+
+Pay most attention to TARGET IDENTITY. The convention says which entity a mention links to (typically what the mention
+ITSELF refers to or stands for, or a named general concept). A statement that links instead to a different, related
+entity redefines the target, even when it quotes the reviewer: for example the object or complement of the mention (what
+is loved, rather than love), the possessor or owner of what the mention denotes (the country whose history it is, rather
+than the history), the topic being discussed, the speaker, or the document's subject.
+
+verdict:
+- consistent: it applies the reviewer's rule (possibly to a usage their words do not list) without changing which
+  entity counts as the target, what is in scope, or what stays unlinked. Naming a usage or giving an example is fine.
+- redefines_target: it changes which entity a mention links to, as above.
+- widens_scope: it makes the convention govern or link occurrences the words leave out or exclude.
+- narrows_scope: it leaves out, or leaves unlinked, occurrences the words govern and link.
+- contradicts: it prescribes the opposite of the words in some other way.
+For anything but consistent, copy VERBATIM the shortest reviewer words the statement departs from (reviewer_words) and
+say in one sentence how it departs (explanation). Judge fidelity only: never whether the convention is a good one.

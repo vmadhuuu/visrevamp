@@ -1,0 +1,167 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-supreme-court",
+ "convention": {
+  "statement": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Supreme Court",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the surface “Supreme Court.” Link it contextually to the specific referent when one is intended, otherwise to the general concept supreme court (Q190752); specified nonreferential or unestablishable cases must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Supreme Court"
+    ],
+    "clause": "the word Supreme Court",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to in context: a specific entity when the mention names or stands for one, otherwise the general concept supreme court (Q190752).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+    "kind": "target",
+    "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “Alaska Supreme Court”: part of a court’s name (The mention occurs within an explicit name that identifies a particular supreme court): Link to the specific court identified by the place or country included in its name. Example: “The 13 member larger bench of the Supreme Court of Pakistan reinstated Justice Iftikhar Muhammad”.",
+    "kind": "target",
+    "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Supreme Court … justice”: court modifying an office or role (The mention identifies a particular court through the judicial office or role associated with it): Link to the specific court whose office or judicial role is described, as established by the article context. Example: “marry. Doris Ling-Cohan, a New York state Supreme Court justice, said New York’s state constitution”.",
+    "kind": "target",
+    "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “Supreme Court” to the particular court meant in context, using the general concept only when no specific court is intended.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Alaska Supreme Court”: part of a court’s name",
+    "description": "The mention occurs within an explicit name that identifies a particular supreme court.",
+    "occurrence_ids": [
+     "mewsli:en-230951:0",
+     "mewsli:en-74826:0"
+    ],
+    "treatment": "Link to the specific court identified by the place or country included in its name.",
+    "basis": "stated",
+    "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+    "literal_treatment": "",
+    "quote": "The 13 member larger bench of the Supreme Court of Pakistan reinstated Justice Iftikhar Muhammad",
+    "quote_occurrence_id": "mewsli:en-74826:0",
+    "requirement": {
+     "text": "Usage “Alaska Supreme Court”: part of a court’s name (The mention occurs within an explicit name that identifies a particular supreme court): Link to the specific court identified by the place or country included in its name. Example: “The 13 member larger bench of the Supreme Court of Pakistan reinstated Justice Iftikhar Muhammad”.",
+     "kind": "target",
+     "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the name mention to the specific court it identifies."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Supreme Court … justice”: court modifying an office or role",
+    "description": "The mention identifies a particular court through the judicial office or role associated with it.",
+    "occurrence_ids": [
+     "mewsli:en-22570:1",
+     "mewsli:en-4135:0"
+    ],
+    "treatment": "Link to the specific court whose office or judicial role is described, as established by the article context.",
+    "basis": "stated",
+    "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+    "literal_treatment": "",
+    "quote": "marry. Doris Ling-Cohan, a New York state Supreme Court justice, said New York’s state constitution",
+    "quote_occurrence_id": "mewsli:en-4135:0",
+    "requirement": {
+     "text": "Usage “Supreme Court … justice”: court modifying an office or role (The mention identifies a particular court through the judicial office or role associated with it): Link to the specific court whose office or judicial role is described, as established by the article context. Example: “marry. Doris Ling-Cohan, a New York state Supreme Court justice, said New York’s state constitution”.",
+     "kind": "target",
+     "clause": "“Supreme Court” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept supreme court (Wikidata Q190752).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "In this modifying use, “Supreme Court” refers to the specific court associated with the office or role."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “Supreme Court” to the particular court meant in context, using the general concept only when no specific court is intended.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+   "explanation": "It restricts specific targets to courts, omitting cases where “Supreme Court” names or stands for another kind of specific entity."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.705,
+  "P1": 9.628,
+  "fidelity": 5.387
+ },
+ "recorded_at": "2026-11-26T06:12:27+00:00"
+}

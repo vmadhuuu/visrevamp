@@ -1,0 +1,271 @@
+{
+ "checks": {},
+ "choices": {
+  "1abdcfe5b3361ae7438c2668": {
+   "decision": "select",
+   "entity_id": "Q36687",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously held the Victorian Legislative Assembly seat of Carlton South. Lost seat"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SNWUBHJF:1:1",
+   "reason": "The State column and reference to a Victorian Legislative Assembly seat identify the Australian state of Victoria."
+  },
+  "4b41cf684c5380475a793532": {
+   "decision": "select",
+   "entity_id": "Q36687",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously a member of the Victorian Legislative Council. Re-elected"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SNWUBHJF:14:1",
+   "reason": "The State column and reference to the Victorian Legislative Council identify the Australian state of Victoria."
+  },
+  "4f52831c5b7dd46d2f7c1d55": {
+   "decision": "select",
+   "entity_id": "Q36687",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously a member of the Victorian Legislative Council. Died in office"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SNWUBHJF:33:1",
+   "reason": "The State column and reference to the Victorian Legislative Council identify the Australian state of Victoria."
+  },
+  "5a517373bba7453b4a6883c8": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Character: Victoria",
+    "Actress: Francesca Hayward",
+    "Film: Cats",
+    "Year: 2019   (40th)"
+   ],
+   "missing_referent_name": "Victoria",
+   "occurrence_id": "mammotab:VW75LLY7:57:3",
+   "reason": "The row identifies Victoria as the character portrayed by Francesca Hayward in Cats, but none of the supplied candidates represents that character."
+  },
+  "b101549328114bea9fbd7da4": {
+   "decision": "select",
+   "entity_id": "Q36687",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously a member of the Victorian Legislative Council. Retired",
+    "column 4: Australian federal election, 1901"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SNWUBHJF:40:1",
+   "reason": "The State column, federal-election context, and reference to the Victorian Legislative Council identify the Australian state of Victoria."
+  },
+  "b7449804c53a9c1b75139f0c": {
+   "decision": "select",
+   "entity_id": "Q24189113",
+   "evidence": [
+    "Electorate: Victoria",
+    "Labor candidate: Bill Hender",
+    "Liberal candidate: Dale Baker",
+    "Democrats candidate: Roy Milne"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:MEWIXVZA:44:0",
+   "reason": "The Electorate column and candidate row identify Victoria as the former electoral district of South Australia, matching Q24189113."
+  },
+  "d9ced31cb4c3330e120b5a1f": {
+   "decision": "select",
+   "entity_id": "Q36687",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously a member of the Victorian Legislative Council. Retired"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SNWUBHJF:32:1",
+   "reason": "The State column and reference to the Victorian Legislative Council identify the Australian state of Victoria."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "01cd190a83cc4efcbda5ee0b": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria denotes the Australian state associated with this politician and prior service in its Legislative Council.",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously a member of the Victorian Legislative Council. Re-elected"
+   ],
+   "intended_target_description": "The Australian state of Victoria.",
+   "occurrence_id": "mammotab:SNWUBHJF:14:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Australian"
+    ],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "associated with the Victorian Legislative Council"
+    ],
+    "types": [
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0e6fd8738ed3cf2f2f9c515f": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria denotes the Australian state associated with this politician's term and prior Victorian parliamentary seat.",
+   "evidence": [
+    "State: Victoria",
+    "column 4: Australian federal election, 1901",
+    "Notes: Previously held the Victorian Legislative Assembly seat of Carlton South. Lost seat"
+   ],
+   "intended_target_description": "The Australian state of Victoria.",
+   "occurrence_id": "mammotab:SNWUBHJF:1:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Australian"
+    ],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "contains the Victorian Legislative Assembly seat of Carlton South"
+    ],
+    "types": [
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3f01acb5a602f764415811a6": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria is the name of an electorate in a candidate table.",
+   "evidence": [
+    "Electorate: Victoria",
+    "Labor candidate: Bill Hender",
+    "Liberal candidate: Dale Baker",
+    "Democrats candidate: Roy Milne"
+   ],
+   "intended_target_description": "The electorate named Victoria contested by Bill Hender, Dale Baker, and Roy Milne.",
+   "occurrence_id": "mammotab:MEWIXVZA:44:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "Labor candidate Bill Hender",
+     "Liberal candidate Dale Baker",
+     "Democrats candidate Roy Milne"
+    ],
+    "types": [
+     "electorate"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "46e23843257a4249a47b841b": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria denotes the Australian state associated with this politician and prior service in its Legislative Council.",
+   "evidence": [
+    "State: Victoria",
+    "Notes: Previously a member of the Victorian Legislative Council. Died in office"
+   ],
+   "intended_target_description": "The Australian state of Victoria.",
+   "occurrence_id": "mammotab:SNWUBHJF:33:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Australian"
+    ],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "associated with the Victorian Legislative Council"
+    ],
+    "types": [
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4b7355d31c4611ef05ef587f": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria is the character portrayed by Francesca Hayward in the 2019 film Cats.",
+   "evidence": [
+    "Character: Victoria",
+    "Actress: Francesca Hayward",
+    "Film: Cats",
+    "Year: 2019   (40th)"
+   ],
+   "intended_target_description": "Victoria, the character portrayed by Francesca Hayward in the 2019 film Cats.",
+   "occurrence_id": "mammotab:VW75LLY7:57:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "character in Cats",
+     "portrayed by Francesca Hayward"
+    ],
+    "types": [
+     "film character"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6893b5ff3ffc37de8fe0fa3d": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria denotes the Australian state associated with this politician and prior service in its Legislative Council.",
+   "evidence": [
+    "State: Victoria",
+    "column 1: Australian Free Trade and Liberal Association",
+    "Notes: Previously a member of the Victorian Legislative Council. Retired"
+   ],
+   "intended_target_description": "The Australian state of Victoria.",
+   "occurrence_id": "mammotab:SNWUBHJF:32:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Australian"
+    ],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "associated with the Victorian Legislative Council"
+    ],
+    "types": [
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8ad55099835409f735816f87": {
+   "applicability": "applies",
+   "contextual_meaning": "Victoria denotes the Australian state associated with this federal politician and prior service in its Legislative Council.",
+   "evidence": [
+    "State: Victoria",
+    "column 4: Australian federal election, 1901",
+    "Notes: Previously a member of the Victorian Legislative Council. Retired"
+   ],
+   "intended_target_description": "The Australian state of Victoria.",
+   "occurrence_id": "mammotab:SNWUBHJF:40:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Australian"
+    ],
+    "names": [
+     "Victoria"
+    ],
+    "relationships": [
+     "associated with the Victorian Legislative Council"
+    ],
+    "types": [
+     "state"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

@@ -1,0 +1,410 @@
+{
+ "checks": {},
+ "choices": {
+  "16617ac568c71309aa511733": {
+   "decision": "select",
+   "entity_id": "Q29468",
+   "evidence": [
+    "The GOP will fight it to the death.",
+    "They don't want two more Democratic senators."
+   ],
+   "occurrence_id": "reddit:comment:dy1x6l9:3",
+   "reason": "“They” directly refers back to the GOP, the common abbreviation for the Republican Party."
+  },
+  "18f8ace12888bfd1e4c1ade5": {
+   "decision": "select",
+   "entity_id": "Q148",
+   "evidence": [
+    "document_title: China destroys 30,000 ‘incorrect’ world maps for not mentioning Arunachal Pradesh and Taiwan as part of its territory ",
+    "Just like they destroy anything that mentions the Tienanmen square protests of 1989."
+   ],
+   "occurrence_id": "reddit:comment:ejejxs2:0",
+   "reason": "The title establishes the actor as China in a present-day political context, and “they” refers back to that actor. Among the candidates, the People's Republic of China is the matching specific state entity."
+  },
+  "ab0d32aa3d2a331ecebd45c8": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "SWAT told Olathe, KS police not to go in, body cams show.",
+    "They did anyway and killed a woman"
+   ],
+   "occurrence_id": "reddit:post:8hgtbt:4",
+   "reason": "“They” specifically refers to the Olathe, Kansas police who entered despite SWAT's instruction, but no candidate represents that police department or group of officers."
+  },
+  "b505e9afcc068068e47a9fdd": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: #22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football history",
+    "LSU dumped the cooler of gatorade on their coach thinking they had won before the first OT."
+   ],
+   "occurrence_id": "reddit:comment:eaex23a:4",
+   "reason": "“They” refers specifically to LSU's college football team. The candidates include Louisiana State University itself but not the football team, so the intended granularity is missing."
+  },
+  "df65312b7cb738bac53498ef": {
+   "decision": "select",
+   "entity_id": "Q20660854",
+   "evidence": [
+    "document_title: Teens charged with brutally killing opossum and her babies on Snapchat",
+    "They are also pretty resistant to rabies."
+   ],
+   "occurrence_id": "reddit:comment:dz1f6mn:0",
+   "reason": "The title and thread topic establish opossums as the referent. The statement is about opossums generally, matching Q20660854 rather than a particular species."
+  },
+  "ecb30e13a1e949a2f3cb27b1": {
+   "decision": "select",
+   "entity_id": "Q277633",
+   "evidence": [
+    "document_title: Wealthy millennials are saving their money instead of investing it",
+    "(I guess we, I'm a college student) do put their money into. Millennials apparently invest in the relatively volatile big tech companies, apple, facebook, amazon, tesla, netflix, snapchat, and twitter."
+   ],
+   "occurrence_id": "reddit:comment:dt4h0id:1",
+   "reason": "The pronoun anticipates the explicitly named demographic cohort Millennials, matching Q277633."
+  },
+  "ef4adb1fc36e447aa080459f": {
+   "decision": "select",
+   "entity_id": "Q20660854",
+   "evidence": [
+    "Excessive culling of opossums reliably results in a tick population explosion, causing an increase in tick-borne diseases among people, pets, and livestock.",
+    "They're just not the prettiest animals out there, so they don't get much sympathy from some people."
+   ],
+   "occurrence_id": "reddit:comment:dz1e4p5:14",
+   "reason": "The nearby plural antecedent is opossums as a general animal group, represented by Q20660854."
+  },
+  "f2f632b60c9e174937c6dbaf": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners.",
+    "They all use Square’s “enter tip amount” buttons before you can get your bill."
+   ],
+   "occurrence_id": "reddit:comment:eixecw0:4",
+   "reason": "The referent is the group of tiny owner-operated restaurants described in the comment, but no supplied candidate represents that group."
+  },
+  "f6989b3c8b17082c9cc36937": {
+   "decision": "select",
+   "entity_id": "Q859257",
+   "evidence": [
+    "document_title: ELI5: Why do flies constantly risk their lives by landing on and flying around me, even when I’ve had a few swipes at them?",
+    "Because they don't have the neurological capacity to understand what is going on."
+   ],
+   "occurrence_id": "reddit:comment:dxlzzpc:0",
+   "reason": "The title establishes flies as the animals whose behavior the comment explains; Q859257 is the matching fly concept."
+  },
+  "f8cc2b723d4f74ce81e25c52": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Only employees are the owners.",
+    "Why don’t they just pay themselves more?"
+   ],
+   "occurrence_id": "reddit:comment:eixecw0:11",
+   "reason": "The referent is the owner-employees of the restaurants, but no supplied candidate represents that group."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "23a239e9fe2e086005150fa2": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers to the Olathe, Kansas police who were told by SWAT not to enter but entered anyway.",
+   "evidence": [
+    "SWAT told Olathe, KS police not to go in, body cams show.",
+    "They did anyway and killed a woman"
+   ],
+   "intended_target_description": "The Olathe, Kansas police officers who entered despite SWAT's instruction not to do so.",
+   "occurrence_id": "reddit:post:8hgtbt:4",
+   "retrieval_hints": {
+    "attributes": [
+     "located in Olathe, Kansas",
+     "entered despite being told not to"
+    ],
+    "names": [
+     "Olathe, KS police",
+     "Olathe police"
+    ],
+    "relationships": [
+     "were told by SWAT not to go in",
+     "killed a woman after entering"
+    ],
+    "types": [
+     "police department",
+     "police officers",
+     "law-enforcement group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3c5a5cd3c8f5d8a5fd524aba": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to China, understood in context as the Chinese authorities responsible for destroying politically disfavored materials.",
+   "evidence": [
+    "China destroys 30,000 ‘incorrect’ world maps for not mentioning Arunachal Pradesh and Taiwan as part of its territory",
+    "Just like they destroy anything that mentions the Tienanmen square protests of 1989."
+   ],
+   "intended_target_description": "China, specifically the Chinese state authorities described as destroying materials that mention the 1989 Tiananmen Square protests.",
+   "occurrence_id": "reddit:comment:ejejxs2:0",
+   "retrieval_hints": {
+    "attributes": [
+     "described as destroying politically disfavored maps and materials"
+    ],
+    "names": [
+     "China",
+     "Chinese authorities"
+    ],
+    "relationships": [
+     "claims Arunachal Pradesh and Taiwan as part of its territory",
+     "suppresses mentions of the 1989 Tiananmen Square protests"
+    ],
+    "types": [
+     "country",
+     "government authorities"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5c486244807eac697bb85351": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers to the opossums established by the post title and thread topic.",
+   "evidence": [
+    "Teens charged with brutally killing opossum and her babies on Snapchat ",
+    " are also pretty resistant to rabies. "
+   ],
+   "intended_target_description": "Opossums, including the opossum and her babies mentioned in the title.",
+   "occurrence_id": "reddit:comment:dz1f6mn:0",
+   "retrieval_hints": {
+    "attributes": [
+     "described as resistant to rabies"
+    ],
+    "names": [
+     "opossum",
+     "opossums"
+    ],
+    "relationships": [
+     "the title mentions an opossum and her babies"
+    ],
+    "types": [
+     "animal"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5f13e88b4371293609a701dc": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to opossums, the animals discussed immediately beforehand.",
+   "evidence": [
+    "Excessive culling of opossums reliably results in a tick population explosion, causing an increase in tick-borne diseases among people, pets, and livestock. They're just not the prettiest animals out there, so ",
+    " don't get much sympathy from some people. "
+   ],
+   "intended_target_description": "Opossums as a group of animals.",
+   "occurrence_id": "reddit:comment:dz1e4p5:14",
+   "retrieval_hints": {
+    "attributes": [
+     "described as not the prettiest animals"
+    ],
+    "names": [
+     "opossums"
+    ],
+    "relationships": [
+     "their excessive culling is associated with tick population growth",
+     "receive little sympathy from some people"
+    ],
+    "types": [
+     "animal"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8a5534bfc1f7c19c7cf9860e": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“They” suggests unspecified people responsible for shaping the film or its promotion, but the supplied text does not identify a particular person, group, or organization.",
+   "evidence": [
+    "Fast & Furious Presents: Hobbs & Shaw - Official Trailer ",
+    " sure are doing a good job making us forget that Jason Statham was a terrorist who orchestrated multiple bombings and murdered Han "
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:efis9ab:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The comment does not establish who the implied actors behind this effort are, so no specific referent can be linked."
+  },
+  "9a6c5e1e8de2e9f01d65d371": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“They” appears to denote actors involved in the alleged effort to repeat or normalize what happened in 2016, but the supplied text does not identify that group precisely.",
+   "evidence": [
+    "Considering McConnell is blocking all election security bills, this seems like a pretty naked setup to repeat and normalize what happened in 2016.",
+    "They need to be shut down"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:er16i3y:6",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "McConnell is the only person explicitly named, but the plural pronoun cannot straightforwardly refer to him alone. The text does not name the broader group denoted by “They.”"
+  },
+  "ab1e81afa4bfda321164f737": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers back to the GOP.",
+   "evidence": [
+    "The GOP will fight it to the death. ",
+    " don't want two more Democratic senators. Especially two brown ones. "
+   ],
+   "intended_target_description": "The GOP, considered collectively as the political group opposing the anticipated additional Democratic senators.",
+   "occurrence_id": "reddit:comment:dy1x6l9:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "GOP"
+    ],
+    "relationships": [
+     "opposes the statehood bid",
+     "does not want two additional Democratic senators"
+    ],
+    "types": [
+     "political party",
+     "political group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "af4f5bb59dfcce8f3e0d1859": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to the owners who are also the only employees of the tiny restaurants.",
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners. They all use Square’s “enter tip amount” buttons before you can get your bill. Why don’t ",
+    " just pay themselves more? "
+   ],
+   "intended_target_description": "The owner-employees of the tiny restaurants being discussed.",
+   "occurrence_id": "reddit:comment:eixecw0:11",
+   "retrieval_hints": {
+    "attributes": [
+     "only employees of the restaurants",
+     "use Square's enter-tip-amount buttons"
+    ],
+    "names": [],
+    "relationships": [
+     "own and work at tiny restaurants with no table service",
+     "pay themselves"
+    ],
+    "types": [
+     "restaurant owner",
+     "employee",
+     "people"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c8c34dc915a11fb94cc2a595": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to LSU, understood as its college football team.",
+   "evidence": [
+    "LSU dumped the cooler of gatorade on their coach thinking ",
+    " had won before the first OT. He was wet and sticky for an hour and then lost. Bring back tangerine altoids "
+   ],
+   "intended_target_description": "The LSU college football team participating in the game against Texas A&M.",
+   "occurrence_id": "reddit:comment:eaex23a:4",
+   "retrieval_hints": {
+    "attributes": [
+     "mistakenly thought it had won before the first overtime"
+    ],
+    "names": [
+     "LSU"
+    ],
+    "relationships": [
+     "played Texas A&M",
+     "dumped Gatorade on its coach"
+    ],
+    "types": [
+     "college football team",
+     "sports team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f0de29ba35413ebc6c7872ef": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers to the tiny, owner-operated restaurants with no table service described immediately before it.",
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners.",
+    "They all use Square’s “enter tip amount” buttons before you can get your bill."
+   ],
+   "intended_target_description": "The group of tiny restaurants with no table service whose only employees are their owners.",
+   "occurrence_id": "reddit:comment:eixecw0:4",
+   "retrieval_hints": {
+    "attributes": [
+     "tiny",
+     "no table service",
+     "only employees are the owners",
+     "use Square’s enter-tip-amount buttons"
+    ],
+    "names": [],
+    "relationships": [
+     "owned and staffed by their owners"
+    ],
+    "types": [
+     "restaurants",
+     "small businesses"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f10abbc03ee5cbed14f0557a": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to millennials, with the parenthetical placing the writer among that group as a college student.",
+   "evidence": [
+    "Wealthy millennials are saving their money instead of investing it ",
+    "(I guess we, I'm a college student) do put their money into. Millennials apparently invest in the relatively volatile big tech companies, apple, facebook, amazon, tesla, netflix, snapchat, and twitter. "
+   ],
+   "intended_target_description": "Millennials, the demographic group whose investment choices are being discussed.",
+   "occurrence_id": "reddit:comment:dt4h0id:1",
+   "retrieval_hints": {
+    "attributes": [
+     "includes the college-student writer"
+    ],
+    "names": [
+     "Millennials"
+    ],
+    "relationships": [
+     "invest in large technology companies"
+    ],
+    "types": [
+     "demographic cohort",
+     "people"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fd2fffd69cad495abd0a3787": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to the flies discussed in the post title.",
+   "evidence": [
+    "ELI5: Why do flies constantly risk their lives by landing on and flying around me, even when I’ve had a few swipes at them? ",
+    " don't have the neurological capacity to understand what is going on. In other words, their brain only gas enough power to decide it wants to land on you (for your sweet sweat or whatever) and to make the calculations"
+   ],
+   "intended_target_description": "Flies, the insects whose behavior the comment explains.",
+   "occurrence_id": "reddit:comment:dxlzzpc:0",
+   "retrieval_hints": {
+    "attributes": [
+     "described as having limited neurological capacity"
+    ],
+    "names": [
+     "flies"
+    ],
+    "relationships": [
+     "land on and fly around people"
+    ],
+    "types": [
+     "insect",
+     "animal"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

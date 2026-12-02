@@ -1,0 +1,119 @@
+{
+ "checks": {},
+ "choices": {
+  "206c5da9ab5934125fdd23ee": {
+   "decision": "select",
+   "entity_id": "Q6294",
+   "evidence": [
+    "Earlier that day in Nevada, former Governor Mitt Romney and former First Lady Hillary Clinton won the Republican and Democratic party primaries respectively."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-96653:4",
+   "reason": "The modified title directly introduces the named person Hillary Clinton."
+  },
+  "558ebf23989b70cf283bdfcf": {
+   "decision": "select",
+   "entity_id": "Q152019",
+   "evidence": [
+    "October 23, 2007 United States First Lady Laura Bush was in Saudi Arabia today to promote breast cancer awareness."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-83104:0",
+   "reason": "The title directly introduces the named person Laura Bush."
+  },
+  "dff0a4ab930e7f848f6bb6bb": {
+   "decision": "select",
+   "entity_id": "Q13133",
+   "evidence": [
+    "First Lady Michelle LaVaughn Robinson Obama and daughters Malia Ann and Sasha"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-119533:13",
+   "reason": "The title directly introduces the named person Michelle Obama."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "2c3dd8cb047a89fca936be2a": {
+   "applicability": "applies",
+   "contextual_meaning": "The modified title “former First Lady” directly introduces Hillary Clinton, so it refers to that specific person.",
+   "evidence": [
+    "Earlier that day in Nevada, former Governor Mitt Romney and former",
+    "First Lady",
+    "Hillary Clinton won the Republican and Democratic party primaries respectively."
+   ],
+   "intended_target_description": "Hillary Clinton, identified as a former First Lady and the winner of the referenced Democratic Party primary in Nevada.",
+   "occurrence_id": "mewsli:en-96653:4",
+   "retrieval_hints": {
+    "attributes": [
+     "former First Lady",
+     "Democratic Party primary winner"
+    ],
+    "names": [
+     "Hillary Clinton"
+    ],
+    "relationships": [
+     "won the Democratic Party primary in Nevada"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "80ace70906efb849ce561436": {
+   "applicability": "applies",
+   "contextual_meaning": "The title “First Lady” directly introduces Michelle LaVaughn Robinson Obama, so it refers to that specific person rather than the office or general concept.",
+   "evidence": [
+    "First Lady",
+    "Michelle LaVaughn Robinson Obama and daughters Malia Ann and Sasha"
+   ],
+   "intended_target_description": "Michelle LaVaughn Robinson Obama, identified here as First Lady and as the mother of Malia Ann and Sasha.",
+   "occurrence_id": "mewsli:en-119533:13",
+   "retrieval_hints": {
+    "attributes": [
+     "First Lady"
+    ],
+    "names": [
+     "Michelle LaVaughn Robinson Obama",
+     "Michelle Obama"
+    ],
+    "relationships": [
+     "mother of Malia Ann Obama",
+     "mother of Sasha Obama"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d200fa4d1ec9bbfb4e123c33": {
+   "applicability": "applies",
+   "contextual_meaning": "“United States First Lady” is a title directly introducing Laura Bush, so the mention refers to Laura Bush herself.",
+   "evidence": [
+    "October 23, 2007 United States",
+    "First Lady",
+    "Laura Bush was in Saudi Arabia today to promote breast cancer awareness."
+   ],
+   "intended_target_description": "Laura Bush, the United States First Lady who was visiting Saudi Arabia to promote breast cancer awareness.",
+   "occurrence_id": "mewsli:en-83104:0",
+   "retrieval_hints": {
+    "attributes": [
+     "United States First Lady",
+     "promoted breast cancer awareness"
+    ],
+    "names": [
+     "Laura Bush"
+    ],
+    "relationships": [
+     "visited Saudi Arabia"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

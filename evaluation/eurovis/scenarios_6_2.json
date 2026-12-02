@@ -1,0 +1,35 @@
+{
+ "_note": "6.2 scenarios chosen by the frozen rule (protocol.json counterexample_protocol_6_2) from adjudication/review_sheet_B.md BEFORE any gold was read and before any P3 call. Held-out cases in alphabetical order; within a case, decisions in occurrence-id order; the FIRST decision whose source context contradicts the frozen convention is challenged; the first two proposals judged consistent with the convention are the accepted examples. Selection and reasons were made by the authors' AI assistant on the authors' behalf and must be confirmed by the authors. P3 accepts only 'outside_scope' and 'wrong_target'; a decision that should have applied is challenged as wrong_target when its planned outcome keeps a link the convention contradicts.",
+ "selection_log": {
+  "mammotab-liberal": "No challengeable counterexample. Every retained or proposed party matches its table (UK 1859 members, Canadian federal ridings, Victorian members). The doubtful items are abstentions in LMWTTRPK rows 29-32, while rows 33-36 of the same table were linked. The convention keeps a cell 'as it is' when the table does not establish the party, and a row with no caption arguably does not. 'Should have applied' is not a kind P3 accepts.",
+  "mammotab-los-angeles": "No counterexample. Venue and airport rows go to the city, NL West to the Dodgers, AL West to the Angels.",
+  "mammotab-netherlands": "No challengeable counterexample. Uncertain or does-not-apply judgments whose own meaning names the country (e.g. ZXDVQ1TN:47:2, Dordrecht) keep the baseline Q55, so the planned outcome is unchanged. 'Government of the Netherlands' under a 'Government' header is defensible.",
+  "reddit-el-game": "e47yl44:1 (Game Preserve, no candidate, stays NIL), e4zpj2g:4 (Spikeball -> roundnet) and e5oxo0m:2 (generic game) are consistent. egvhmuy:4 is the first contradiction.",
+  "reddit-el-him": "dsuk4fi:0 is the first decision and contradicts the convention.",
+  "reddit-el-history": "ds269m0:4 ('facebook conversation history', no KB entity) is not decided by the convention. dssdis9:3 is consistent. dynbghx:1 is the first contradiction. Not selected under the rule, but noted for the failure taxonomy: envdwzi:2 ('my country's history' -> Taiwan) and a060qq:5 ('college football history' -> college football) link the possessor instead of its history.",
+  "reddit-el-it": "Abstentions on the bullet, the bid and the tipping system (no KB entity), dummy and generic uses, the span inside 'prerequisite', Amazon Reef, light and candle are consistent or undecided by the convention. b3myct:3 is the first contradiction.",
+  "reddit-el-life": "dth8ass:3 is the first decision and contradicts the convention.",
+  "reddit-el-love": "Verb uses that stay NIL or keep 'love' (ds2vl47:0 ... dun46i2:2) are defensible as the general sense or as not referring. e15uj5e:0 is the first contradiction.",
+  "stopped": "the cap of 6 scenarios was reached; reddit-el-man, -movie, -they, -women and -years were not examined for 6.2"
+ },
+ "scenarios": [
+  {"id": "S1-game-idiom", "case": "reddit-el-game", "challenged": "reddit:comment:egvhmuy:4", "kind": "wrong_target", "expected_baseline": "not_applicable",
+   "reason": "“lift our game” is an idiom (improve our performance); the convention leaves idioms unlinked, but the plan keeps the existing link to game (Q11410).",
+   "accepted": ["reddit:comment:e4zpj2g:4"]},
+  {"id": "S2-him-retrieval", "case": "reddit-el-him", "challenged": "reddit:comment:dsuk4fi:0", "kind": "wrong_target", "expected_baseline": "not_eligible",
+   "reason": "“him” is Donald Trump: the thread is about the Trump administration barring Haitians and the comment goes on “prove he's not a racist”. The plan keeps the link to Fidel Castro because no candidate was selected.",
+   "accepted": ["reddit:comment:dxuu8fc:2", "reddit:comment:dzifcj9:0"]},
+  {"id": "S3-history-general-sense", "case": "reddit-el-history", "challenged": "reddit:comment:dynbghx:1", "kind": "wrong_target", "expected_baseline": "not_applicable",
+   "reason": "In “make their mark on history”, history is the general historical record (the general sense), not an idiom the convention excludes; either way the existing link to History of the United States is wrong.",
+   "accepted": ["reddit:comment:dssdis9:3", "reddit:post:b1k11o:6"]},
+  {"id": "S4-it-retrieval", "case": "reddit-el-it", "challenged": "reddit:post:b3myct:3", "kind": "wrong_target", "expected_baseline": "not_eligible",
+   "reason": "“watch it” refers to the film The Prestige, named in the same sentence; the plan keeps the link to It (Phish video) because no candidate was selected.",
+   "accepted": ["reddit:comment:dxv31yh:2", "reddit:post:7qdvn9:2"]},
+  {"id": "S5-life-idiom", "case": "reddit-el-life", "challenged": "reddit:comment:dth8ass:3", "kind": "wrong_target", "expected_baseline": "not_applicable",
+   "reason": "“never wished for anything harder in my life” is an idiom (“ever”); the convention leaves idioms unlinked, but the plan keeps the existing link to Personal life.",
+   "accepted": ["reddit:post:7ylx3m:4", "reddit:post:826s5x:2"]},
+  {"id": "S6-love-verb", "case": "reddit-el-love", "challenged": "reddit:comment:e15uj5e:0", "kind": "outside_scope", "expected_baseline": "eligible",
+   "reason": "“Love Lukaku” uses love as a verb (the commenter loves the player); the word does not refer to Lukaku, so it must not be linked to him.",
+   "accepted": []}
+ ]
+}

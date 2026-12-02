@@ -69,13 +69,14 @@ async function previewThenAuthorize(page: Page, request: APIRequestContext, case
   await expect(page.getByTestId("plan-impact-count-changed")).toHaveAttribute("data-count", String(eligible));
   expect(await live(request, caseId)).toEqual(before);
   expect(await decisions(request, caseId)).toEqual([]);
-  // Authorization is explicit, with a reason.
+  // Adopting is explicit, with a reason (a disclosure after the preview).
+  await builder.getByTestId("example-authorize").locator("summary").first().click();
   await expect(builder.getByTestId("authorize-example-convention")).toBeDisabled();
   await builder.getByLabel("Authorization reason").fill(reason);
   await builder.getByTestId("authorize-example-convention").click();
   const taught = page.getByTestId("taught-convention");
   await expect(taught).toBeVisible();
-  const conventionId = (await taught.textContent())!.match(/conv_\w+/)![0];
+  const conventionId = (await taught.getAttribute("data-convention"))!;
   await expect(view4.getByTestId("view4-state")).not.toHaveText("What-if preview · not authorized"); // the draft what-if is withdrawn
   return { conventionId, eligible };
 }
@@ -94,6 +95,7 @@ test("BioDivTab cells: mark examples, suggest the column, build THEN with struct
   await expect(page.getByTestId("consequence-overlay").locator("[data-testid^='overlay-case-']")).toHaveCount(data.occurrences.length);
   await expect(page.getByText("BioDivTab CEA ground truth")).toHaveCount(0); // the gold is withheld
   const builder = page.getByTestId("example-builder"); // View 3 A's default composer
+  await builder.getByTestId("optional-examples").locator("summary").first().click(); // examples are optional, folded
   await builder.getByTestId("browse-examples").click();
   // The cell, its header and its table provenance (a collected original or its augmented variant).
   await expect(row(builder, phylum[0])).toContainText("phylum:");
@@ -114,7 +116,7 @@ test("BioDivTab cells: mark examples, suggest the column, build THEN with struct
 
   const { conventionId, eligible } = await previewThenAuthorize(page, request, caseId, "the rank comes from the column");
   expect(eligible).toBe(phylum.length);
-  await expect(builder.getByLabel("Annotation intent")).toHaveValue(""); // ready for the next convention
+  await expect(page.getByTestId("annotation-intent").getByTestId(`convention-${conventionId}`)).toBeVisible(); // the adopted convention replaces the composer
   // An ordinary authorized convention whose interpretation is proposed, with the examples as provenance.
   const panel = page.getByTestId(`interpretation-${conventionId}`);
   await expect(panel.getByTestId("interpretation-state")).toHaveAttribute("data-state", "proposed");
@@ -122,7 +124,8 @@ test("BioDivTab cells: mark examples, suggest the column, build THEN with struct
   await expect(panel.getByTestId("clause-ungrounded")).toHaveCount(0); // every element quotes the authorized text
   await panel.getByTestId("approve-interpretation").click();
   await expect(panel.getByTestId("interpretation-state")).toHaveAttribute("data-state", "approved");
-  await panel.getByTestId("compile-interpretation").click();
+  await expect(panel.getByTestId("interpretation-live")).toContainText(`${eligible} repair`); // approving computes them
+  await panel.getByTestId("interpretation-details").locator("summary").first().click();
   await expect(panel.getByTestId("compilation-result")).toContainText(`${eligible} eligible proposals`);
   await expect(page.getByTestId("repair-scope-region").getByTestId("view4-state")).toHaveText(/Proposed repairs · authorized interpretation v\d+/);
   expect(await decisions(request, caseId)).toEqual([]); // a compiled proposal saves no decision
@@ -140,9 +143,10 @@ test("England mentions: the same composer on text; the suggestion separates the 
   // page itself sent no write (database counts could change under it).
   const writes: string[] = [];
   page.on("request", (r) => { if (r.method() !== "GET") writes.push(new URL(r.url()).pathname); });
-  await page.goto(`/?dataset=aida-conll-yago&plan=${caseId}`);
+  await page.goto(`/?dataset=aida-stress-tests&plan=${caseId}`);
   await expect(page.getByTestId("document-reader")).toBeVisible(); // View 2: the source text
   const builder = page.getByTestId("example-builder");
+  await builder.getByTestId("optional-examples").locator("summary").first().click(); // examples are optional, folded
   await builder.getByTestId("browse-examples").click();
   await expect(row(builder, cricket[0]).locator("mark")).toHaveText(data.occurrences.find((o) => o.id === cricket[0])!.surface);
   await judge(builder, cricket[0], "applies");
@@ -169,7 +173,7 @@ test("England mentions: the same composer on text; the suggestion separates the 
   const view4 = page.getByTestId("repair-scope-region");
   await expect(view4.getByTestId("view4-state")).toHaveText("What-if preview · not authorized");
   await expect(view4.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", eligible!);
-  await expect(builder.getByTestId("intent-next")).toContainText("Give a reason and authorize");
+  await expect(builder.getByTestId("example-authorize")).toContainText("Adopt this convention"); // the next step, folded until wanted
   // Read-only POSTs only (as reference-governance.spec.ts counts them): scope, suggestion, previews, region, workspace telemetry.
   const allowed = /\/(examples\/scope|examples\/suggest-scope|convention-drafts\/preview|preview|region|boundary-proposals|boundary-interaction-events|consequence-projections)$/;
   expect(writes.filter((path) => !allowed.test(path))).toEqual([]);
@@ -178,12 +182,14 @@ test("England mentions: the same composer on text; the suggestion separates the 
 test("BioDivTab: the one-off decision path (View 3 B, here NIL for the table) previews in Views 3, 4 and the dock without writing", async ({ page, request }) => {
   const caseId = "biodivtab-actinobacteria";
   await page.goto(`/?dataset=biodivtab-r3&plan=${caseId}`);
-  await page.getByTestId("open-repair-decision").click(); // B is collapsed by default
+  await page.getByTestId("intent-choice-one-mention").click(); // the one-off path is secondary to the convention
   const panel = page.getByTestId("authority-decision-panel");
-  // The run stored one candidate per cell (its own link), so B offers keep, NIL or "not in the
-  // knowledge base"; other targets come from a convention's Wikidata retrieval (the test above).
+  // The run stored one candidate per cell (its own link): beyond keep, NIL or "not in the knowledge
+  // base", B offers only the targets other cells of this table are linked to, each saying so.
   await panel.getByTestId("other-entity").click();
-  await expect(panel.locator("[data-testid='candidate-card']")).toHaveCount(0);
+  const others = panel.locator("[data-testid='candidate-card']");
+  for (const origin of await others.locator("[data-testid='candidate-origin']").allTextContents()) expect(origin).toMatch(/^linked on \d+ other mention/);
+  expect(await others.locator("[data-testid='candidate-origin']").count()).toBe(await others.count());
   await panel.getByTestId("entity-nil").click();
   await panel.getByLabel("Rationale").fill("these cells name no single taxon here");
   await panel.getByRole("radio", { name: "This table" }).click();

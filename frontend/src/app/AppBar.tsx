@@ -74,8 +74,9 @@ export function AppBar({
   onOpenHistory: () => void;
 }) {
   // Research datasets: the text planner populations and the table workspace. MAmmoTab (the table
-  // workspace's MAmmoTab25 and the planner's MAmmoTab table fixture) is a development fixture.
-  const DEVELOPMENT = new Set(["mammotab25", "mammotab"]);
+  // workspace's MAmmoTab25 and the planner's MAmmoTab table fixture) and the hand-picked AIDA reference
+  // stress tests (decision 302) are development fixtures.
+  const DEVELOPMENT = new Set(["mammotab25", "mammotab", "aida-stress-tests"]);
   const plannerText = textDatasets.filter((item) => item.modality !== "table" && !DEVELOPMENT.has(item.id));
   const plannerTable = textDatasets.filter((item) => item.modality === "table" && !DEVELOPMENT.has(item.id));
   const tableWorkspace = datasets.filter((item) => !DEVELOPMENT.has(item.key));
@@ -95,7 +96,7 @@ export function AppBar({
           fontFamily: "'Space Grotesk', 'Avenir Next', system-ui, sans-serif",
         }}
       >
-        VisRevamp
+        ConVera
       </a>
       <div className="h-6 w-px shrink-0 bg-white/25" />
       {showDatasetSelector && (
@@ -127,7 +128,7 @@ export function AppBar({
                 {item.name}{!item.available && " · unavailable"}
               </MenuItem>
             ))}
-            {/* Development fixtures (MAmmoTab, MAmmoTab25) are not research datasets: listed only while one is
+            {/* Development fixtures (MAmmoTab, MAmmoTab25, AIDA stress tests) are not research datasets: listed only while one is
                 open (their routes, e.g. ?dataset=mammotab, keep working for tests and reproducibility). MUI
                 Select needs flat children, so the groups are subheaders rather than nested lists. */}
             {(devTable.length > 0 || devPlanner.length > 0) && <ListSubheader>Development fixture (open)</ListSubheader>}

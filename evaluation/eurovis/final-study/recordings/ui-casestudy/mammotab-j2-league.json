@@ -1,0 +1,1647 @@
+{
+ "checks": {},
+ "choices": {
+  "0cdac4801f0d571bf98637c3": {
+   "decision": "select",
+   "entity_id": "Q3805125",
+   "evidence": [
+    "Season: 2005",
+    "Club: Ventforet Kofu",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:H9KDAMWM:3:2",
+   "reason": "The League cell occurs in Ventforet Kofu's 2005 club-season row, identifying the 2005 J. League Division 2 season."
+  },
+  "0cfbb9f080df584a06f7d9be": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2003",
+    "Club: Sagan Tosu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:1ISOMJAI:2:2",
+   "reason": "The League cell denotes Japan's second-level football league; none of the season-specific candidates matches 2003."
+  },
+  "17962386e84e28209e1d28e5": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Season: 2001",
+    "Club: Omiya Ardija",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:B4PJ67HY:1:2",
+   "reason": "The row denotes the 2001 season of the J2 League, but no 2001 J2 League season entity is supplied; the generic league entity is too broad."
+  },
+  "2316302bcdc9e5c340205c23": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Omiya Ardija"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:B4PJ67HY:1:2",
+   "reason": "The League column identifies the league in which Omiya Ardija competed, and Q1140581 is the matching league entity."
+  },
+  "28d65d51a3beeb559bb0d3ae": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: League",
+    "Season: 2001; Club: Albirex Niigata; Apps: 35; Goals: 4; Apps: 3; Goals: 0; Apps: 2; Goals: 0; Apps: 40; Goals: 4"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UYGI66XX:2:2",
+   "reason": "The career-statistics row uses J2 League as the league in which the club competed, matching the general Japanese second-tier league entity."
+  },
+  "2ff470c0b9b1d11957a3daf8": {
+   "decision": "select",
+   "entity_id": "Q60049974",
+   "evidence": [
+    "League: J2 League",
+    "2019; Omiya Ardija; Apps: 0; Goals: 0; Apps: 0; Goals: 0; Apps: 0; Goals: 0; Apps: 0; Goals: 0"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:TFCTTH1Z:3:2",
+   "reason": "The League cell in the 2019 Omiya Ardija row denotes the 2019 J2 League season."
+  },
+  "3163d71399b7b1b8ac5155dc": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Season: 2002",
+    "Club: Ventforet Kofu",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:28ADTSDC:3:2",
+   "reason": "The row denotes the 2002 season of the J2 League, but no 2002 J2 League season entity is supplied; the generic league entity is too broad."
+  },
+  "3623fe6dcb3fd3e9bc485b5d": {
+   "decision": "select",
+   "entity_id": "Q21707101",
+   "evidence": [
+    "Season: 2016",
+    "Club: Tokushima Vortis",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:BC9YQJKU:3:2",
+   "reason": "The League cell occurs in Tokushima Vortis's 2016 club-season row, identifying the 2016 J2 League season."
+  },
+  "3dc5d1dfcbde0edc62f865e0": {
+   "decision": "select",
+   "entity_id": "Q14629558",
+   "evidence": [
+    "Season: 2007",
+    "Club: Tokushima Vortis",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:H9KDAMWM:5:2",
+   "reason": "The League cell occurs in Tokushima Vortis's 2007 club-season row, identifying the 2007 J. League Division 2 season."
+  },
+  "410fac68271de05e5ea2eaa1": {
+   "decision": "select",
+   "entity_id": "Q21707101",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2016",
+    "Club: Zweigen Kanazawa"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SUKLLW9O:3:2",
+   "reason": "The League cell in Zweigen Kanazawa's 2016 season row denotes the 2016 J2 League season."
+  },
+  "414902f1de27b6c8287aeb1a": {
+   "decision": "select",
+   "entity_id": "Q27545028",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2017",
+    "Club: Zweigen Kanazawa",
+    "Apps: 0"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SUKLLW9O:4:2",
+   "reason": "The League cell in Zweigen Kanazawa's 2017 season row denotes the 2017 J2 League season; zero appearances do not alter that denotation."
+  },
+  "43d1b243bfe1597ba7aa8ea9": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: League",
+    "Season: 2015; Club: Zweigen Kanazawa; Apps: 0; Goals: 0; Apps: 1; Apps: 1; Goals: 0"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:VAGPYIQ1:1:2",
+   "reason": "Although the row is dated 2015, the cell in the League column names the competition/division in a club-career row, matching the general J2 League entity rather than the separate season article."
+  },
+  "51dad271be75548e62f52c92": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2003",
+    "Club: Mito HollyHock"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:NEZJBKNV:4:2",
+   "reason": "The League column denotes the J2 League competition or division, and Q1140581 matches that entity and granularity."
+  },
+  "5b1b1689e8ed8206138c920e": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Mito HollyHock"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:NEZJBKNV:3:2",
+   "reason": "The table identifies J2 League as the football division in which Mito HollyHock competed; Q1140581 is the corresponding league entity."
+  },
+  "5f002612e29e0b0781b6a668": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2006",
+    "Club: Vissel Kobe"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:1D3WO9T5:0:2",
+   "reason": "The League cell denotes Japan's second-level football league; none of the season-specific candidates matches 2006."
+  },
+  "6dcb4f0f462bca504f023950": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Ventforet Kofu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:28ADTSDC:3:2",
+   "reason": "The League column identifies J2 League as the association-football division in which Ventforet Kofu competed; Q1140581 matches that league-level granularity."
+  },
+  "7016e3a3bd5309d0c51d6887": {
+   "decision": "select",
+   "entity_id": "Q60049974",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2019",
+    "Club: Ventforet Kofu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:LTNT3KOV:3:2",
+   "reason": "The League cell in Ventforet Kofu's 2019 season row denotes the 2019 J2 League season."
+  },
+  "75d15ccc6bf8fe25b4b9ef0e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Mito HollyHock"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:NEZJBKNV:3:2",
+   "reason": "The row denotes the 2002 J2 League season, but no candidate for that season is supplied."
+  },
+  "76afd958dc0f8d6e5795ea8a": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2004",
+    "Club: Sagan Tosu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:1ISOMJAI:3:2",
+   "reason": "The League cell denotes Japan's second-level football league; none of the season-specific candidates matches 2004."
+  },
+  "77fb9918f9d8abfeafad0327": {
+   "decision": "select",
+   "entity_id": "Q21707101",
+   "evidence": [
+    "Season: 2016",
+    "Rosso Kumamoto",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:4MJNGAJD:1:2",
+   "reason": "The season and league columns identify the 2016 J2 League season."
+  },
+  "801e1a78163933576697fd09": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Omiya Ardija"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:B4PJ67HY:2:2",
+   "reason": "The row uses J2 League as Omiya Ardija's football league or division; Q1140581 has the intended league-level granularity."
+  },
+  "855af953865c6e3cfabf5a43": {
+   "decision": "select",
+   "entity_id": "Q18702256",
+   "evidence": [
+    "Season: 2015",
+    "Club: Tokushima Vortis",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:BC9YQJKU:0:2",
+   "reason": "The season and league columns identify the 2015 J2 League season."
+  },
+  "8a5598d47232fdf912e2ff78": {
+   "decision": "select",
+   "entity_id": "Q3805122",
+   "evidence": [
+    "Season: 2004",
+    "Club: Ventforet Kofu",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:H9KDAMWM:2:2",
+   "reason": "The League cell occurs in Ventforet Kofu's 2004 club-season row, identifying the 2004 J. League Division 2 season."
+  },
+  "8b31a119ef6288ca655d5e89": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "League: J2 League",
+    "Season: 2003",
+    "Club: Mito HollyHock"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:NEZJBKNV:4:2",
+   "reason": "The row denotes the 2003 J2 League season, but no candidate for that season is supplied."
+  },
+  "90c48b4e085e7f44e43f0324": {
+   "decision": "select",
+   "entity_id": "Q3805126",
+   "evidence": [
+    "Season: 2006",
+    "Club: Tokyo Verdy",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:H9KDAMWM:4:2",
+   "reason": "The League cell occurs in Tokyo Verdy's 2006 club-season row, identifying the 2006 J. League Division 2 season."
+  },
+  "9c8f0edc152f0999b426369a": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Season: 2000",
+    "Club: Omiya Ardija",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:B4PJ67HY:0:2",
+   "reason": "The row denotes the 2000 season of the J2 League, but no 2000 J2 League season entity is supplied; the generic league entity is too broad."
+  },
+  "a3c304b75207a0d9b6b90ead": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: League",
+    "Season: 1999; Club: Albirex Niigata; Apps: 24; Goals: 1; Apps: 2; Goals: 3; Apps: 2; Goals: 0; Apps: 28; Goals: 4"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UYGI66XX:0:2",
+   "reason": "The League cell denotes the Japanese second-level association football league in which Albirex Niigata competed, matching the general J2 League entity rather than an unrelated later season."
+  },
+  "a52f6342c68af56f253b08cf": {
+   "decision": "select",
+   "entity_id": "Q18702256",
+   "evidence": [
+    "Season: 2015",
+    "Roasso Kumamoto",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:4MJNGAJD:0:2",
+   "reason": "The season and league columns identify the 2015 J2 League season."
+  },
+  "aa6e1f53b65034c27df4245c": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Season: 2002",
+    "Club: Omiya Ardija",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:B4PJ67HY:2:2",
+   "reason": "The row denotes the 2002 season of the J2 League, but no 2002 J2 League season entity is supplied; the generic league entity is too broad."
+  },
+  "abe8c51f2b18202894c2b238": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Sagan Tosu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:1ISOMJAI:1:2",
+   "reason": "The League cell denotes Japan's second-level football league; none of the season-specific candidates matches 2002."
+  },
+  "ae06f81178010a7cc2caaa81": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Ventforet Kofu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:B4PJ67HY:3:2",
+   "reason": "The League column establishes the Japanese association-football division, which matches Q1140581."
+  },
+  "b17927c1b8fe6b4548956691": {
+   "decision": "select",
+   "entity_id": "Q18702256",
+   "evidence": [
+    "Season: 2015",
+    "Club: Tokushima Vortis",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:BC9YQJKU:2:2",
+   "reason": "The League cell occurs in Tokushima Vortis's 2015 club-season row, identifying the 2015 J2 League season."
+  },
+  "b69bbf4ddec7888e1d1a58cf": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2000",
+    "Club: Omiya Ardija"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:B4PJ67HY:0:2",
+   "reason": "The cell denotes the Japanese second-level association-football league, matching Q1140581 rather than any supplied season from 2015–2021."
+  },
+  "cbecf35225e4444057ffbca7": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Ventforet Kofu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:28ADTSDC:2:2",
+   "reason": "The League cell denotes Japan's second-level football league; the season-specific candidates supplied are for later years and do not match 2001."
+  },
+  "cc88efeefedfe5cf045e5177": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Mito HollyHock"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:NEZJBKNV:2:2",
+   "reason": "The row denotes the 2001 J2 League season, but no candidate for that season is supplied."
+  },
+  "cfc9060a9640a11ee91b726f": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Ventforet Kofu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:0AFIQG32:2:2",
+   "reason": "The League cell denotes Japan's second-level football league; the season-specific candidates supplied are for later years and do not match 2001."
+  },
+  "d1a5fb4de147adecbec687b6": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Mito HollyHock"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:NEZJBKNV:2:2",
+   "reason": "The cell names Mito HollyHock's association-football league or division, matching Q1140581."
+  },
+  "d1cd9b00d2ae458025a57be3": {
+   "decision": "select",
+   "entity_id": "Q45268812",
+   "evidence": [
+    "Season: 2018",
+    "Club: Ventforet Kofu",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:LTNT3KOV:2:2",
+   "reason": "The League cell occurs in Ventforet Kofu's 2018 club-season row, identifying the 2018 J2 League season."
+  },
+  "d69feb5945f00e625d0629bd": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Ventforet Kofu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:0AFIQG32:3:2",
+   "reason": "The League cell denotes Japan's second-level football league; none of the season-specific candidates matches 2002."
+  },
+  "e18776591f744f90160a2ba4": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: League",
+    "Season: 2000; Club: Albirex Niigata; Apps: 29; Goals: 1; Apps: 3; Goals: 0; Apps: 2; Goals: 0; Apps: 34; Goals: 1"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UYGI66XX:1:2",
+   "reason": "The cell names Albirex Niigata's league, matching the general J2 League entity; the supplied season-specific candidates concern later years."
+  },
+  "e96faeb42920004f0b3815df": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: Division",
+    "Tochigi; 2019; Apps: 11; Goals: 0; Apps: 1 Appearances in the Emperor's Cup; Apps: 12; Goals: 0"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:YPYVSH5L:2:2",
+   "reason": "The Division cell identifies the Japanese second-tier division in which Tochigi competed. It denotes the general J2 League entity rather than the separate 2019 season article."
+  },
+  "ea24619e543d3a35498be67d": {
+   "decision": "select",
+   "entity_id": "Q3805121",
+   "evidence": [
+    "Season: 2003",
+    "Club: Ventforet Kofu",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:H9KDAMWM:1:2",
+   "reason": "The League cell occurs in Ventforet Kofu's 2003 club-season row, identifying the 2003 J. League Division 2 season."
+  },
+  "eae5330480f52a00731a0ff5": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: League",
+    "Season: 2003; Club: Avispa Fukuoka; Apps: 28; Goals: 0; Apps: 0; Goals: 0; Apps: -; Goals: -; Apps: 28; Goals: 0"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UYGI66XX:4:2",
+   "reason": "The cell denotes Avispa Fukuoka's league, the Japanese second level represented by the general J2 League entity."
+  },
+  "eb7e2ffffd18896b20c8fec0": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "header: League",
+    "Season: 2002; Club: Albirex Niigata; Apps: 39; Goals: 6; Apps: 0; Goals: 0; Apps: -; Goals: -; Apps: 39; Goals: 6"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:UYGI66XX:3:2",
+   "reason": "The League column identifies the general J2 League competition for Albirex Niigata's 2002 club row."
+  },
+  "ef2686cf75112054599bc6de": {
+   "decision": "select",
+   "entity_id": "Q1140581",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Sagan Tosu"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:1ISOMJAI:0:2",
+   "reason": "The League cell denotes Japan's second-level football league; the season-specific candidates supplied are for later years and do not match 2001."
+  },
+  "f4c6180cba0a8f45f4e01085": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Season: 2002",
+    "Club: Ventforet Kofu",
+    "League: J2 League"
+   ],
+   "missing_referent_name": "J2 League",
+   "occurrence_id": "mammotab:B4PJ67HY:3:2",
+   "reason": "The row denotes the 2002 season of the J2 League, but no 2002 J2 League season entity is supplied; the generic league entity is too broad."
+  },
+  "fe822254071a3d909ed66a80": {
+   "decision": "select",
+   "entity_id": "Q18702256",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2015",
+    "Club: Zweigen Kanazawa"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SUKLLW9O:2:2",
+   "reason": "The League cell in Zweigen Kanazawa's 2015 season row denotes the 2015 J2 League season."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "020586ea4e44c90b1407b74b": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as the league in which Albirex Niigata played during the 1999 season.",
+   "evidence": [
+    "League",
+    "J2 League",
+    "Season: 1999; Club: Albirex Niigata; Apps: 24; Goals: 1; Apps: 2; Goals: 3; Apps: 2; Goals: 0; Apps: 28; Goals: 4"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football league in which Albirex Niigata competed in 1999.",
+   "occurrence_id": "mammotab:UYGI66XX:0:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Albirex Niigata in the 1999 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0274c9488f75bba800daf025": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as the league in which Albirex Niigata played during the 2001 season.",
+   "evidence": [
+    "League",
+    "J2 League",
+    "Season: 2001; Club: Albirex Niigata; Apps: 35; Goals: 4; Apps: 3; Goals: 0; Apps: 2; Goals: 0; Apps: 40; Goals: 4"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football league in which Albirex Niigata competed in 2001.",
+   "occurrence_id": "mammotab:UYGI66XX:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Albirex Niigata in the 2001 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "212938f840b0ad531a0c5172": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league in which Omiya Ardija competed during the 2002 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Omiya Ardija",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Omiya Ardija's 2002 season.",
+   "occurrence_id": "mammotab:B4PJ67HY:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2002 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Omiya Ardija in 2002"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "23883dfa0089cc3b8eb560d4": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Sagan Tosu competed during the 2001 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Sagan Tosu",
+    "Apps: 11. Goals: 0"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Sagan Tosu's 2001 season.",
+   "occurrence_id": "mammotab:1ISOMJAI:0:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2001 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Sagan Tosu in the 2001 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "25196efdf852ae04586f9958": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league in which Mito HollyHock competed during the 2003 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2003",
+    "Club: Mito HollyHock"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Mito HollyHock's 2003 season row.",
+   "occurrence_id": "mammotab:NEZJBKNV:4:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2003 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Mito HollyHock in the 2003 season"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "2e98e203835b975716434d04": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league in which Omiya Ardija competed during the 2000 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2000",
+    "Club: Omiya Ardija",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Omiya Ardija's 2000 season.",
+   "occurrence_id": "mammotab:B4PJ67HY:0:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2000 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Omiya Ardija in 2000"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "36d2ef50480b80984ad9c9e6": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Sagan Tosu competed during the 2003 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2003",
+    "Club: Sagan Tosu",
+    "Apps: 22. Goals: 3"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Sagan Tosu's 2003 season.",
+   "occurrence_id": "mammotab:1ISOMJAI:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2003 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Sagan Tosu in the 2003 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3eacadc527643b47387ff575": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Sagan Tosu competed during the 2002 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Sagan Tosu",
+    "Apps: 23. Goals: 1"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Sagan Tosu's 2002 season.",
+   "occurrence_id": "mammotab:1ISOMJAI:1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2002 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Sagan Tosu in the 2002 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "45bc2759ac3c57b30ec65c21": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Vissel Kobe competed during the 2006 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2006",
+    "Club: Vissel Kobe",
+    "Apps: 29. Goals: 1"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Vissel Kobe's 2006 season.",
+   "occurrence_id": "mammotab:1D3WO9T5:0:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2006 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Vissel Kobe in the 2006 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4ea773d28295ad84ec5ffd8e": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league in which Zweigen Kanazawa competed during the 2015 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2015",
+    "Club: Zweigen Kanazawa"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Zweigen Kanazawa's 2015 season row.",
+   "occurrence_id": "mammotab:SUKLLW9O:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2015 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Zweigen Kanazawa in the 2015 season"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "515b1d1a3d2ef3c826392e37": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league in which Omiya Ardija competed during the 2001 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Omiya Ardija",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Omiya Ardija's 2001 season.",
+   "occurrence_id": "mammotab:B4PJ67HY:1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2001 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Omiya Ardija in 2001"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "56763ab00fdffdd5761ad9df": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2004 season of the J2 League in Ventforet Kofu's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2004",
+    "Club: Ventforet Kofu"
+   ],
+   "intended_target_description": "The 2004 J. League Division 2 season, also called the 2004 J2 League.",
+   "occurrence_id": "mammotab:H9KDAMWM:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2004 season"
+    ],
+    "names": [
+     "2004 J. League Division 2",
+     "2004 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "580af1fe653269cf36e962ed": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as Tochigi's football division for the 2019 season.",
+   "evidence": [
+    "Division",
+    "J2 League",
+    "Tochigi; 2019; Apps: 11; Goals: 0; Apps: 1 Appearances in the Emperor's Cup; Apps: 12; Goals: 0"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football division in which Tochigi competed in 2019.",
+   "occurrence_id": "mammotab:YPYVSH5L:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "division of Tochigi in the 2019 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "59c73fdcf2999d5e46d78b83": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as the league in which Avispa Fukuoka played during the 2003 season.",
+   "evidence": [
+    "League",
+    "J2 League",
+    "Season: 2003; Club: Avispa Fukuoka; Apps: 28; Goals: 0; Apps: 0; Goals: 0; Apps: -; Goals: -; Apps: 28; Goals: 0"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football league in which Avispa Fukuoka competed in 2003.",
+   "occurrence_id": "mammotab:UYGI66XX:4:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Avispa Fukuoka in the 2003 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5b5d2da9eb5b3cdc6b256719": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league in which Ventforet Kofu competed during the 2019 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2019",
+    "Club: Ventforet Kofu"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Ventforet Kofu's 2019 season row.",
+   "occurrence_id": "mammotab:LTNT3KOV:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2019 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in the 2019 season"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7da2b8fd8a447e712e4da261": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2016 season of the J2 League in Tokushima Vortis's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2016",
+    "Club: Tokushima Vortis"
+   ],
+   "intended_target_description": "The 2016 J2 League season.",
+   "occurrence_id": "mammotab:BC9YQJKU:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2016 season"
+    ],
+    "names": [
+     "2016 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Tokushima Vortis in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "847f97a113998cff39de795f": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2003 season of the J2 League in Ventforet Kofu's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2003",
+    "Club: Ventforet Kofu"
+   ],
+   "intended_target_description": "The 2003 J. League Division 2 season, also called the 2003 J2 League.",
+   "occurrence_id": "mammotab:H9KDAMWM:1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2003 season"
+    ],
+    "names": [
+     "2003 J. League Division 2",
+     "2003 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8d17278802fe4cc8e3b35a78": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league associated with Zweigen Kanazawa's 2017 season row; zero appearances do not change the cell's league-denoting role.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2017",
+    "Club: Zweigen Kanazawa",
+    "Apps: 0"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Zweigen Kanazawa's 2017 season row.",
+   "occurrence_id": "mammotab:SUKLLW9O:4:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2017 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league associated with Zweigen Kanazawa's 2017 season row"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8f83b83c20bf140cf54e67ee": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league in which Mito HollyHock competed during the 2002 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Mito HollyHock"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Mito HollyHock's 2002 season row.",
+   "occurrence_id": "mammotab:NEZJBKNV:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2002 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Mito HollyHock in the 2002 season"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "93e4c3887c51f11cd98d3c7e": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league in which Ventforet Kofu competed during the 2002 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Ventforet Kofu",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Ventforet Kofu's 2002 season.",
+   "occurrence_id": "mammotab:28ADTSDC:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2002 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in 2002"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "94c24c82741d36127605a37c": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league in which Tokushima Vortis competed during the 2015 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2015",
+    "Club: Tokushima Vortis",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Tokushima Vortis's 2015 season.",
+   "occurrence_id": "mammotab:BC9YQJKU:0:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2015 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Tokushima Vortis in 2015"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9f03495c2687ec5d57acb832": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league in which Zweigen Kanazawa competed during the 2016 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2016",
+    "Club: Zweigen Kanazawa"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Zweigen Kanazawa's 2016 season row.",
+   "occurrence_id": "mammotab:SUKLLW9O:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2016 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Zweigen Kanazawa in the 2016 season"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a3da0f8c33672bc680156b06": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league associated with Roasso Kumamoto in the 2015 season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2015",
+    "column 2: Roasso Kumamoto",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Roasso Kumamoto's 2015 season.",
+   "occurrence_id": "mammotab:4MJNGAJD:0:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2015 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Roasso Kumamoto in 2015"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b1c93dc3b73660c69893e96f": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as the league in which Albirex Niigata played during the 2002 season.",
+   "evidence": [
+    "League",
+    "J2 League",
+    "Season: 2002; Club: Albirex Niigata; Apps: 39; Goals: 6; Apps: 0; Goals: 0; Apps: -; Goals: -; Apps: 39; Goals: 6"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football league in which Albirex Niigata competed in 2002.",
+   "occurrence_id": "mammotab:UYGI66XX:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Albirex Niigata in the 2002 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b2ffb105e8409e4bd4743905": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Sagan Tosu competed during the 2004 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2004",
+    "Club: Sagan Tosu",
+    "Apps: 1. Goals: 0"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Sagan Tosu's 2004 season.",
+   "occurrence_id": "mammotab:1ISOMJAI:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2004 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Sagan Tosu in the 2004 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b940c49527b049b7f2edcab4": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Ventforet Kofu competed during the 2001 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Ventforet Kofu",
+    "Apps: 29. Goals: 3"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Ventforet Kofu's 2001 season.",
+   "occurrence_id": "mammotab:28ADTSDC:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2001 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in the 2001 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c293e1509d67fc2d5d220d19": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league associated with Rosso Kumamoto in the 2016 season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2016",
+    "column 2: Rosso Kumamoto",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Rosso Kumamoto's 2016 season.",
+   "occurrence_id": "mammotab:4MJNGAJD:1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2016 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Rosso Kumamoto in 2016"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c97490d371c46951c797c13c": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league associated with Omiya Ardija's 2019 row.",
+   "evidence": [
+    "League: J2 League",
+    "column 1: 2019",
+    "column 2: Omiya Ardija"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by the 2019 Omiya Ardija row.",
+   "occurrence_id": "mammotab:TFCTTH1Z:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2019 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league associated with Omiya Ardija's 2019 row"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c9e564bef69841ede3cfd26b": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2007 season of the J2 League in Tokushima Vortis's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2007",
+    "Club: Tokushima Vortis"
+   ],
+   "intended_target_description": "The 2007 J. League Division 2 season, also called the 2007 J2 League.",
+   "occurrence_id": "mammotab:H9KDAMWM:5:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2007 season"
+    ],
+    "names": [
+     "2007 J. League Division 2",
+     "2007 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Tokushima Vortis in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "cdfb7ece827c683900008641": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2005 season of the J2 League in Ventforet Kofu's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2005",
+    "Club: Ventforet Kofu"
+   ],
+   "intended_target_description": "The 2005 J. League Division 2 season, also called the 2005 J2 League.",
+   "occurrence_id": "mammotab:H9KDAMWM:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2005 season"
+    ],
+    "names": [
+     "2005 J. League Division 2",
+     "2005 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ceac28037357a3a9d91e0a6c": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the football league in which Ventforet Kofu competed during the 2002 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Ventforet Kofu",
+    "header: League"
+   ],
+   "intended_target_description": "J2 League, the association football league shown for Ventforet Kofu's 2002 season.",
+   "occurrence_id": "mammotab:B4PJ67HY:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2002 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in 2002"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d3ca52f88aaffce8954fc8df": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell names the football league in which Mito HollyHock competed during the 2001 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Mito HollyHock"
+   ],
+   "intended_target_description": "The J2 League association football competition/division identified by Mito HollyHock's 2001 season row.",
+   "occurrence_id": "mammotab:NEZJBKNV:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2001 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Mito HollyHock in the 2001 season"
+    ],
+    "types": [
+     "association football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d867b94ee624e44ec3d178ab": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as the league in which Zweigen Kanazawa played during the 2015 season.",
+   "evidence": [
+    "League",
+    "J2 League",
+    "Season: 2015; Club: Zweigen Kanazawa; Apps: 0; Goals: 0; Apps: 1; Apps: 1; Goals: 0"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football league in which Zweigen Kanazawa competed in 2015.",
+   "occurrence_id": "mammotab:VAGPYIQ1:1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Zweigen Kanazawa in the 2015 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e2c361c92f4db3496351753d": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2015 season of the J2 League in Tokushima Vortis's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2015",
+    "Club: Tokushima Vortis"
+   ],
+   "intended_target_description": "The 2015 J2 League season.",
+   "occurrence_id": "mammotab:BC9YQJKU:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2015 season"
+    ],
+    "names": [
+     "2015 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Tokushima Vortis in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ee0526f201ba72b48f4b3896": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2006 season of the J2 League in Tokyo Verdy's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2006",
+    "Club: Tokyo Verdy"
+   ],
+   "intended_target_description": "The 2006 J. League Division 2 season, also called the 2006 J2 League.",
+   "occurrence_id": "mammotab:H9KDAMWM:4:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2006 season"
+    ],
+    "names": [
+     "2006 J. League Division 2",
+     "2006 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Tokyo Verdy in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f3cef7650fbb647608a9475d": {
+   "applicability": "applies",
+   "contextual_meaning": "The cell identifies the J2 League as the league in which Albirex Niigata played during the 2000 season.",
+   "evidence": [
+    "League",
+    "J2 League",
+    "Season: 2000; Club: Albirex Niigata; Apps: 29; Goals: 1; Apps: 3; Goals: 0; Apps: 2; Goals: 0; Apps: 34; Goals: 1"
+   ],
+   "intended_target_description": "J2 League, the Japanese association football league in which Albirex Niigata competed in 2000.",
+   "occurrence_id": "mammotab:UYGI66XX:1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "Japan",
+     "second tier"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Albirex Niigata in the 2000 season"
+    ],
+    "types": [
+     "association football league",
+     "Japanese professional football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f555a14c475b6c16c749f181": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Ventforet Kofu competed during the 2002 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2002",
+    "Club: Ventforet Kofu",
+    "Apps: 0. Goals: 0"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Ventforet Kofu's 2002 season.",
+   "occurrence_id": "mammotab:0AFIQG32:3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2002 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in the 2002 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f725b956ab78e279540f10a8": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies J2 League as the football league in which Ventforet Kofu competed during the 2001 season.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2001",
+    "Club: Ventforet Kofu",
+    "Apps: 18. Goals: 1"
+   ],
+   "intended_target_description": "The football league or division named J2 League associated with Ventforet Kofu's 2001 season.",
+   "occurrence_id": "mammotab:0AFIQG32:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2001 season"
+    ],
+    "names": [
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in the 2001 season"
+    ],
+    "types": [
+     "football league",
+     "football division"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f9b11293401fdc2c80fee017": {
+   "applicability": "applies",
+   "contextual_meaning": "The League cell identifies the 2018 season of the J2 League in Ventforet Kofu's club-season statistics row.",
+   "evidence": [
+    "League: J2 League",
+    "Season: 2018",
+    "Club: Ventforet Kofu"
+   ],
+   "intended_target_description": "The 2018 J2 League season.",
+   "occurrence_id": "mammotab:LTNT3KOV:2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "2018 season"
+    ],
+    "names": [
+     "2018 J2 League",
+     "J2 League"
+    ],
+    "relationships": [
+     "league of Ventforet Kofu in this row"
+    ],
+    "types": [
+     "association football league season"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

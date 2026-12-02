@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { AnnotationCase, Challenge, ChallengeOption, Compilation, ProposedAction, WhatIf } from "../types";
+import type { AnnotationCase, Challenge, ChallengeOption, Compilation, Convention, ConventionDraft, Example, InterpretationBody, ProposedAction, WhatIf } from "../types";
 import type { DecisionAction } from "./decisionForm";
 import type { ReferenceGovernance } from "./useReferenceGovernance";
 
@@ -45,6 +45,24 @@ export type Governance = ReferenceGovernance & {
   /** A reviewer-drafted refinement from a View 4 challenge, with its non-destructive preview. */
   refinement: Refinement | null;
   setRefinement: (refinement: Refinement | null) => void;
+  /**
+   * The draft convention whose preview View 4 shows (published by View 3's builder with that preview): exactly
+   * what View 4 may offer to adopt, so a challenge can begin from the preview. Null when no draft is shown.
+   */
+  draftSource: DraftSource | null;
+  setDraftSource: (source: DraftSource | null) => void;
+};
+
+/** A previewed draft convention, as it would be authorized: the text, its reading and its examples. */
+export type DraftSource = {
+  /** The preview (compilation id) this is the source of; adopting is offered only while it is the one shown. */
+  previewId: string;
+  convention: ConventionDraft;
+  body: InterpretationBody;
+  examples: Example[];
+  suggestionId: string | null;
+  /** View 3's own follow-up once the draft is authorized elsewhere (closes the builder, shows the convention). */
+  onAdopted: (convention: Convention) => void;
 };
 
 /**

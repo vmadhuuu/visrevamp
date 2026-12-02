@@ -1,0 +1,262 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-women",
+ "condition": "R",
+ "convention": {
+  "statement": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word women",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “women.” Resolve context-specific referents from the comment or thread; use woman (Q467) only for the general sense. Interjections, forms of address, idiomatic uses, and occurrences whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "women"
+    ],
+    "clause": "the word women",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “women” refers in the comment or thread: a specific work, event, organization, person, or group when applicable; otherwise the general concept woman (Q467) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “women” refers to in the comment or its thread: the specific entity when it names or stands for a particular work, event, organization, person, or group; otherwise choose the general concept woman (Wikidata Q467).",
+    "kind": "target",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Use the entity referred to, and use the general concept only for the general sense.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences that do not refer to anything because they are an interjection, a form of address, or part of an idiom must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences whose referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “these women”: a specific participant group (The mention denotes a particular set of women participating in an event, study, allegation, or relationship): Link to the particular group established by the title, thread, or nearby description. Example: “\"Why don't these women come out sooner?\" *reads about Weinstein”.",
+    "kind": "target",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “women in Saudi Arabia”: a context-qualified group (The mention denotes women restricted by a nearby location, economic category, occupation, or practice): Link to the particular context-qualified group identified nearby, rather than automatically to woman in general. Example: “driven preference. Simple fact is that most women in Saudi Arabia are religiously conservative”.",
+    "kind": "target",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “women” as women generally (The mention makes a broad statement about women or uses women as an unrestricted class): Link to the general concept woman (Wikidata Q467). Example: “reduces feelings of disgust. It works for women and men. Possible reasons for it”.",
+    "kind": "target",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “women” mention to the particular person or group it denotes in context, use woman (Q467) for general references, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“these women”: a specific participant group",
+    "description": "The mention denotes a particular set of women participating in an event, study, allegation, or relationship.",
+    "occurrence_ids": [
+     "reddit:comment:dsgssds:0",
+     "reddit:comment:dt7t3uf:1",
+     "reddit:post:7po40m:2",
+     "reddit:post:8ltbsj:0"
+    ],
+    "treatment": "Link to the particular group established by the title, thread, or nearby description.",
+    "basis": "stated",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "literal_treatment": "",
+    "quote": "\"Why don't these women come out sooner?\" *reads about Weinstein",
+    "quote_occurrence_id": "reddit:comment:dsgssds:0",
+    "requirement": {
+     "text": "Usage “these women”: a specific participant group (The mention denotes a particular set of women participating in an event, study, allegation, or relationship): Link to the particular group established by the title, thread, or nearby description. Example: “\"Why don't these women come out sooner?\" *reads about Weinstein”.",
+     "kind": "target",
+     "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the mention to the particular group it denotes as established by context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“women in Saudi Arabia”: a context-qualified group",
+    "description": "The mention denotes women restricted by a nearby location, economic category, occupation, or practice.",
+    "occurrence_ids": [
+     "reddit:comment:el1x9pn:2",
+     "reddit:comment:el21h0c:3",
+     "reddit:post:8n83pd:2",
+     "reddit:post:abixrh:0",
+     "reddit:post:abixrh:7"
+    ],
+    "treatment": "Link to the particular context-qualified group identified nearby, rather than automatically to woman in general.",
+    "basis": "stated",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "literal_treatment": "",
+    "quote": "driven preference. Simple fact is that most women in Saudi Arabia are religiously conservative",
+    "quote_occurrence_id": "reddit:comment:el21h0c:3",
+    "requirement": {
+     "text": "Usage “women in Saudi Arabia”: a context-qualified group (The mention denotes women restricted by a nearby location, economic category, occupation, or practice): Link to the particular context-qualified group identified nearby, rather than automatically to woman in general. Example: “driven preference. Simple fact is that most women in Saudi Arabia are religiously conservative”.",
+     "kind": "target",
+     "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the mention to an identifiable context-specific group rather than defaulting to the general concept."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“women” as women generally",
+    "description": "The mention makes a broad statement about women or uses women as an unrestricted class.",
+    "occurrence_ids": [
+     "reddit:comment:dt3lz30:4",
+     "reddit:post:80cpez:0",
+     "reddit:post:80cpez:2",
+     "reddit:post:80cpez:5",
+     "reddit:post:80cpez:8",
+     "reddit:post:8kr6rm:5",
+     "reddit:post:8uqbj1:1",
+     "reddit:post:bxlbat:3"
+    ],
+    "treatment": "Link to the general concept woman (Wikidata Q467).",
+    "basis": "stated",
+    "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+    "literal_treatment": "",
+    "quote": "reduces feelings of disgust. It works for women and men. Possible reasons for it",
+    "quote_occurrence_id": "reddit:comment:dt3lz30:4",
+    "requirement": {
+     "text": "Usage “women” as women generally (The mention makes a broad statement about women or uses women as an unrestricted class): Link to the general concept woman (Wikidata Q467). Example: “reduces feelings of disgust. It works for women and men. Possible reasons for it”.",
+     "kind": "target",
+     "clause": "“women” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept woman (Wikidata Q467).",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly uses woman (Q467) when the mention has the general sense."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“women's” as a category modifier",
+    "description": "The possessive form marks a team or activity as belonging to the women’s category.",
+    "occurrence_ids": [
+     "reddit:post:7r0vsk:4"
+    ],
+    "treatment": "Link “women” to the general concept woman; link the surrounding team name separately if applicable.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "flag at Winter Olympics and field joint women 's ice hockey team",
+    "quote_occurrence_id": "reddit:post:7r0vsk:4",
+    "requirement": {
+     "text": "Usage “women's” as a category modifier (The possessive form marks a team or activity as belonging to the women’s category): Link “women” to the general concept woman; link the surrounding team name separately if applicable. Example: “flag at Winter Olympics and field joint women 's ice hockey team”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "widens_scope",
+     "reviewer_words": "the word women",
+     "explanation": "It additionally prescribes linking the surrounding team name, while the convention only governs mentions of “women.”"
+    },
+    "approval_requirement": {
+     "text": "Usage “women's” as a category modifier (The possessive form marks a team or activity as belonging to the women’s category): Link “women” to the general concept woman; link the surrounding team name separately if applicable. Example: “flag at Winter Olympics and field joint women 's ice hockey team”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:approved:k4",
+     "authority": "approved"
+    }
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “women” mention to the particular person or group it denotes in context, use woman (Q467) for general references, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "a particular work, event, organization, person or group",
+   "explanation": "It limits specific targets to persons or groups and would leave mentions standing for particular works, events, or organizations unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 18,
+  "total": 18,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 17.717,
+  "P1": 10.55,
+  "fidelity": 10.15
+ }
+}

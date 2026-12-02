@@ -1,0 +1,185 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-julianne-moore",
+ "convention": {
+  "statement": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Julianne Moore",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Julianne Moore,” use the table context to identify the specific entity denoted. If the table does not establish a unique entity, preserve the cell’s current state.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Julianne Moore"
+    ],
+    "clause": "cells whose value is Julianne Moore",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Julianne Moore” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which entity the cell denotes, leave the cell’s existing link or lack of link unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine the entity denoted in the table by reading the column header, the caption and the rest of the row.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity is denoted, do not make a new linking decision and preserve the cell’s current state.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Julianne Moore” cell to the specific entity established by its table context, and leave it unlinked when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Recipients”: award recipient (The cell names the recipient of an acting award or nomination shown in the row): Link to the entity identified as the acting-award recipient by the ceremony, category, and row; leave unlinked if inconclusive. Example: “Recipients Ceremony: Golden Globe Awards; Category: Best Actress - Drama Julianne Moore”.",
+    "kind": "target",
+    "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Actress,” “Winner,” or “Nominee”: performer in a film role (The cell names the performer associated with a film and character role in the row): Link to the entity identified as the film-role performer by the column header and row; leave unlinked if inconclusive. Example: “Actress Year: 1998; Film: The Big Lebowski; Role: Maude Lebowski Julianne Moore”.",
+    "kind": "target",
+    "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Julianne Moore” cell to the specific entity established by its table context, and leave it unlinked when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Recipients”: award recipient",
+    "description": "The cell names the recipient of an acting award or nomination shown in the row.",
+    "occurrence_ids": [
+     "mammotab:5CC0VKYA:4:2",
+     "mammotab:5CC0VKYA:8:2",
+     "mammotab:5CC0VKYA:15:2",
+     "mammotab:5CC0VKYA:18:2",
+     "mammotab:5CC0VKYA:25:2",
+     "mammotab:5CC0VKYA:41:2",
+     "mammotab:5CC0VKYA:47:2",
+     "mammotab:5CC0VKYA:53:2",
+     "mammotab:5CC0VKYA:72:2",
+     "mammotab:5CC0VKYA:81:2"
+    ],
+    "treatment": "Link to the entity identified as the acting-award recipient by the ceremony, category, and row; leave unlinked if inconclusive.",
+    "basis": "stated",
+    "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Recipients Ceremony: Golden Globe Awards; Category: Best Actress - Drama Julianne Moore",
+    "quote_occurrence_id": "mammotab:5CC0VKYA:4:2",
+    "requirement": {
+     "text": "Usage “Recipients”: award recipient (The cell names the recipient of an acting award or nomination shown in the row): Link to the entity identified as the acting-award recipient by the ceremony, category, and row; leave unlinked if inconclusive. Example: “Recipients Ceremony: Golden Globe Awards; Category: Best Actress - Drama Julianne Moore”.",
+     "kind": "target",
+     "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a recipient usage while retaining the cell’s denoted entity as the target and leaving inconclusive cases unlinked."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Actress,” “Winner,” or “Nominee”: performer in a film role",
+    "description": "The cell names the performer associated with a film and character role in the row.",
+    "occurrence_ids": [
+     "mammotab:5VNEHKY7:24:1",
+     "mammotab:BNAYIK29:13:1",
+     "mammotab:MEUC86N9:25:1",
+     "mammotab:YHDV6ZBD:10:1",
+     "mammotab:YRIR4TPN:20:1"
+    ],
+    "treatment": "Link to the entity identified as the film-role performer by the column header and row; leave unlinked if inconclusive.",
+    "basis": "stated",
+    "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Actress Year: 1998; Film: The Big Lebowski; Role: Maude Lebowski Julianne Moore",
+    "quote_occurrence_id": "mammotab:BNAYIK29:13:1",
+    "requirement": {
+     "text": "Usage “Actress,” “Winner,” or “Nominee”: performer in a film role (The cell names the performer associated with a film and character role in the row): Link to the entity identified as the film-role performer by the column header and row; leave unlinked if inconclusive. Example: “Actress Year: 1998; Film: The Big Lebowski; Role: Maude Lebowski Julianne Moore”.",
+     "kind": "target",
+     "clause": "A table cell “Julianne Moore” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to performer usages while retaining the cell’s denoted entity as the target and leaving inconclusive cases unlinked."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Julianne Moore” cell to the specific entity established by its table context, and leave it unlinked when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the table-context disambiguation rule and the instruction to leave the cell unlinked when context is inconclusive."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 15,
+  "total": 15,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.938,
+  "P1": 8.026,
+  "fidelity": 4.095
+ },
+ "recorded_at": "2026-11-21T07:59:46+00:00"
+}

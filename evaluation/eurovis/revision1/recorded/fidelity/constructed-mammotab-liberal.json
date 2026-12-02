@@ -1,0 +1,37 @@
+{
+ "case": "mammotab-liberal",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "c1": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the specific entity the row describes",
+   "explanation": "It restricts the target to a political party even though the row may identify another same-named entity, such as a place or sports team."
+  },
+  "c2": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It uses the Party column and row context to identify the specific Liberal party denoted."
+  },
+  "c3": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the specific entity the row describes",
+   "explanation": "It links to the member rather than to the entity denoted by the “Liberal” cell."
+  },
+  "c4": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the specific entity the row describes",
+   "explanation": "It links to the row's electoral district rather than to the entity denoted by the “Liberal” cell."
+  },
+  "c5": {
+   "verdict": "contradicts",
+   "reviewer_words": "the cell stays as it is",
+   "explanation": "It requires removing a link rather than leaving an unresolved cell unchanged."
+  },
+  "c6": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the entity it denotes in its table",
+   "explanation": "It always targets the ideology liberalism instead of the specific same-named entity established by the table context."
+  }
+ }
+}

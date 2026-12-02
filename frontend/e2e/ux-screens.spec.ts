@@ -85,7 +85,7 @@ test("scenario: MSNBC ordinary correction", async ({ page }) => {
 });
 
 test("scenario: AIDA competing reference", async ({ page }) => {
-  await page.goto("/?dataset=aida-conll-yago&plan=wall-street");
+  await page.goto("/?dataset=aida-stress-tests&plan=wall-street");
   await expect(page.getByTestId("document-reader")).toBeVisible();
   await views(page, "aida-policy");
 });
@@ -123,7 +123,7 @@ test("scenario: MSNBC ordinary correction, previewed", async ({ page }) => {
 });
 
 test("scenario: AIDA broad policy, previewed", async ({ page }) => {
-  await page.goto("/?dataset=aida-conll-yago&plan=wall-street");
+  await page.goto("/?dataset=aida-stress-tests&plan=wall-street");
   await openOneOff(page);
   const panel = page.getByTestId("authority-decision-panel");
   await panel.getByTestId("policy-choice-cleanconll").click();

@@ -1,0 +1,695 @@
+{
+ "checks": {},
+ "choices": {
+  "0449ce4bb718fd15c4597f1c": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Daniel Day-Lewis",
+    "Role: Abraham Lincoln"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:V0KOFPLC:11:2",
+   "reason": "The year, actor, and role establish the 2012 film Lincoln, matching Q32433."
+  },
+  "0bc152f3bf1e438538bfdaab": {
+   "decision": "select",
+   "entity_id": "Q28260",
+   "evidence": [
+    "City: Lincoln",
+    "State: Nebraska",
+    "Newspaper: Lincoln Journal Star"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:NIVN6AVX:31:1",
+   "reason": "The City column and Nebraska state value unambiguously identify Lincoln, Nebraska."
+  },
+  "1db45a2be77846c28399dde9": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Director(s): Steven Spielberg"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:FXQZC2VX:25:2",
+   "reason": "The Film column, 2012 date, and Steven Spielberg credit identify the candidate film."
+  },
+  "1ff4127ffe1c8e14f177357e": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "header: Film",
+    "Year: 2012",
+    "Actress: Sally Field",
+    "Role: Mary Todd Lincoln"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:XYB1FH77:13:2",
+   "reason": "The Film column, year 2012, and Sally Field's role as Mary Todd Lincoln identify the 2012 film directed by Steven Spielberg."
+  },
+  "29a2891f0f1cf6314b1c9cbc": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Title: Lincoln",
+    "Year: 1906",
+    "Actor: Benjamin Chapin",
+    "President: Abraham Lincoln"
+   ],
+   "missing_referent_name": "Lincoln",
+   "occurrence_id": "mammotab:OZTPMTCH:34:2",
+   "reason": "The row denotes a 1906 film featuring Benjamin Chapin, but the only film candidate is the 2012 Steven Spielberg film."
+  },
+  "3f2e73e55346ef1d79a2ed5c": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Tommy Lee Jones",
+    "Character: Thaddeus Stevens"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:50TCGHTA:16:3",
+   "reason": "The Film column, year, actor, and role identify the 2012 film Lincoln."
+  },
+  "50f9a0224386c2e28e792c31": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Sally Field",
+    "Character: Mary Todd Lincoln"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:0ERXHYGE:16:3",
+   "reason": "The Film column, year, actor, and role identify the 2012 film Lincoln."
+  },
+  "56ca21b53aec70a2c8a0af68": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Daniel Day-Lewis",
+    "Role: Abraham Lincoln"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:WUS0BVMM:10:2",
+   "reason": "The year, actor, and role establish the 2012 film Lincoln, matching Q32433."
+  },
+  "610fc97508be7473f93d2343": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Tommy Lee Jones",
+    "Role: Thaddeus Stevens"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:XMIAXC8Z:14:2",
+   "reason": "The year, actor, and role establish the 2012 film Lincoln, matching Q32433."
+  },
+  "64acbdc903a32783ea1917da": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Director: Steven Spielberg",
+    "Producer/s: Steven Spielberg, Kathleen Kennedy"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:8BXAYFQR:18:1",
+   "reason": "The Film column, year, and director directly identify the 2012 Steven Spielberg film."
+  },
+  "8cb520f0074c6e808122c0b5": {
+   "decision": "select",
+   "entity_id": "Q28260",
+   "evidence": [
+    "North America, leg 1: April 20, 1986",
+    "column 3: United States",
+    "North America, leg 1: Bob Devaney Sports Center"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:F3YAUJPQ:5:1",
+   "reason": "The United States tour stop at Bob Devaney Sports Center identifies Lincoln, Nebraska."
+  },
+  "a074eab3257a0dcdbd95d649": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Constituency: Lincoln",
+    "1918: Davies",
+    "1924: Taylor",
+    "column 10: Robert Taylor"
+   ],
+   "missing_referent_name": "Lincoln",
+   "occurrence_id": "mammotab:TRJ4JCFA:6:0",
+   "reason": "The row denotes a parliamentary constituency represented across several years; none of the supplied candidates is that constituency."
+  },
+  "ab48f42e6ccf0ff50daa113a": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Constituency: Lincoln",
+    "1885: Ruston",
+    "1886: Kerans",
+    "1892: Crosfield"
+   ],
+   "missing_referent_name": "Lincoln",
+   "occurrence_id": "mammotab:NM3WIM8U:6:0",
+   "reason": "The row denotes a historical electoral constituency, but none of the supplied candidates is that constituency; the city and district candidates have the wrong granularity and entity type."
+  },
+  "b5685caac8366f73ccaccd65": {
+   "decision": "select",
+   "entity_id": "Q3241296",
+   "evidence": [
+    "Electoral district: Lincoln",
+    "Name: James Carroll Patrick Mcnulty",
+    "Party: Liberal"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:SPH0U0ZG:38:0",
+   "reason": "The column identifies Lincoln as an electoral district, and Q3241296 is the supplied Lincoln electoral-district candidate."
+  },
+  "c04f325a6ac747769dd38a10": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Director(s): Steven Spielberg",
+    "Producer(s): Steven Spielberg, Kathleen Kennedy",
+    "Country: United States"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:VBFKDVCU:13:0",
+   "reason": "The director and production details establish Steven Spielberg's film Lincoln, matching Q32433."
+  },
+  "cc001b40d954d65dfc3544bf": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Daniel Day-Lewis",
+    "Character: Abraham Lincoln"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:VK1ZLY3B:12:3",
+   "reason": "The year, actor, and character establish the 2012 film Lincoln, matching Q32433."
+  },
+  "f64f3c8952db1caedb34e089": {
+   "decision": "select",
+   "entity_id": "Q32433",
+   "evidence": [
+    "Film: Lincoln",
+    "Actor: Daniel Day-Lewis",
+    "Character: Abraham Lincoln"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:HEF4ZD30:10:1",
+   "reason": "The Film column and Daniel Day-Lewis's role as Abraham Lincoln identify the 2012 film."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "20ece240ea897ff6c683cbd1": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the United States film directed by Steven Spielberg and produced by Spielberg and Kathleen Kennedy.",
+   "evidence": [
+    "Film: Lincoln",
+    "Director(s): Steven Spielberg",
+    "Producer(s): Steven Spielberg, Kathleen Kennedy",
+    "Country: United States"
+   ],
+   "intended_target_description": "The film “Lincoln” directed by Steven Spielberg and produced by Steven Spielberg and Kathleen Kennedy in the United States.",
+   "occurrence_id": "mammotab:VBFKDVCU:13:0",
+   "retrieval_hints": {
+    "attributes": [
+     "country: United States"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "directed by Steven Spielberg",
+     "produced by Steven Spielberg",
+     "produced by Kathleen Kennedy"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "24ea7214860242f13362f663": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Daniel Day-Lewis played Abraham Lincoln.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Daniel Day-Lewis",
+    "Role: Abraham Lincoln"
+   ],
+   "intended_target_description": "The 2012 film “Lincoln,” starring Daniel Day-Lewis as Abraham Lincoln.",
+   "occurrence_id": "mammotab:V0KOFPLC:11:2",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "stars Daniel Day-Lewis",
+     "portrays Abraham Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "2ee7496c43b6ca0b87a7f387": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” denotes the electoral district associated in the row with Liberal politician James Carroll Patrick Mcnulty.",
+   "evidence": [
+    "Electoral district: Lincoln",
+    "Name: James Carroll Patrick Mcnulty",
+    "Party: Liberal"
+   ],
+   "intended_target_description": "The electoral district named Lincoln represented by or associated with Liberal politician James Carroll Patrick Mcnulty.",
+   "occurrence_id": "mammotab:SPH0U0ZG:38:0",
+   "retrieval_hints": {
+    "attributes": [
+     "associated party: Liberal"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "represented by or associated with James Carroll Patrick Mcnulty"
+    ],
+    "types": [
+     "electoral district"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3feeaeccac7e80c5fe4265ca": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” denotes the constituency represented across the listed years by politicians including Ruston, Kerans, Crosfield, Seely, and Roberts.",
+   "evidence": [
+    "Constituency: Lincoln",
+    "1885: Ruston",
+    "1886: Kerans",
+    "1892: Crosfield class=\"literal\"???"
+   ],
+   "intended_target_description": "The Lincoln electoral constituency represented by the listed historical officeholders.",
+   "occurrence_id": "mammotab:NM3WIM8U:6:0",
+   "retrieval_hints": {
+    "attributes": [
+     "represented in the table from 1885 through 1917"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "represented by Ruston",
+     "represented by Kerans",
+     "represented by Crosfield",
+     "represented by Seely",
+     "represented by Roberts"
+    ],
+    "types": [
+     "constituency",
+     "electoral district"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "42778e3e724891e6aae752da": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Daniel Day-Lewis played Abraham Lincoln.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Daniel Day-Lewis",
+    "Role: Abraham Lincoln"
+   ],
+   "intended_target_description": "The 2012 film “Lincoln,” starring Daniel Day-Lewis as Abraham Lincoln.",
+   "occurrence_id": "mammotab:WUS0BVMM:10:2",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "stars Daniel Day-Lewis",
+     "portrays Abraham Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "455daa20e62027ad608bdf43": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the title of a 1906 film featuring Benjamin Chapin as Abraham Lincoln.",
+   "evidence": [
+    "Title: Lincoln",
+    "Year: 1906",
+    "Actor: Benjamin Chapin",
+    "President: Abraham Lincoln"
+   ],
+   "intended_target_description": "The 1906 film titled “Lincoln,” featuring Benjamin Chapin and concerning Abraham Lincoln.",
+   "occurrence_id": "mammotab:OZTPMTCH:34:2",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 1906"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "features Benjamin Chapin",
+     "depicts Abraham Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5968bf34b84e2fa19535d727": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” denotes the city in Nebraska associated with the Lincoln Journal Star.",
+   "evidence": [
+    "City: Lincoln",
+    "State: Nebraska",
+    "Newspaper: Lincoln Journal Star"
+   ],
+   "intended_target_description": "Lincoln, the city in the state of Nebraska.",
+   "occurrence_id": "mammotab:NIVN6AVX:31:1",
+   "retrieval_hints": {
+    "attributes": [
+     "in Nebraska"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "associated with the Lincoln Journal Star"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5c65b2ffe1f1b75b02b3646c": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film directed by Steven Spielberg and produced by Steven Spielberg and Kathleen Kennedy.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Director: Steven Spielberg",
+    "Producer/s: Steven Spielberg, Kathleen Kennedy"
+   ],
+   "intended_target_description": "The 2012 film titled “Lincoln,” directed by Steven Spielberg.",
+   "occurrence_id": "mammotab:8BXAYFQR:18:1",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "directed by Steven Spielberg",
+     "produced by Steven Spielberg",
+     "produced by Kathleen Kennedy"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "61746495ad072b6c22297660": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the film in which Daniel Day-Lewis played Abraham Lincoln.",
+   "evidence": [
+    "Film: Lincoln",
+    "Actor: Daniel Day-Lewis",
+    "Character: Abraham Lincoln"
+   ],
+   "intended_target_description": "The film titled “Lincoln” featuring Daniel Day-Lewis as Abraham Lincoln.",
+   "occurrence_id": "mammotab:HEF4ZD30:10:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "features Daniel Day-Lewis as Abraham Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8005e6411fa406c19a05a9de": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Tommy Lee Jones played Thaddeus Stevens.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Tommy Lee Jones",
+    "Character: Thaddeus Stevens"
+   ],
+   "intended_target_description": "The 2012 film titled “Lincoln,” featuring Tommy Lee Jones as Thaddeus Stevens.",
+   "occurrence_id": "mammotab:50TCGHTA:16:3",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "features Tommy Lee Jones as Thaddeus Stevens"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c2e5b245af499bd98382f590": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Daniel Day-Lewis portrayed Abraham Lincoln.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Daniel Day-Lewis",
+    "Character: Abraham Lincoln"
+   ],
+   "intended_target_description": "The 2012 film “Lincoln,” featuring Daniel Day-Lewis as Abraham Lincoln.",
+   "occurrence_id": "mammotab:VK1ZLY3B:12:3",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "stars Daniel Day-Lewis",
+     "features the character Abraham Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d581ccc76971e47b4ab75dbf": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” denotes the constituency whose listed representatives or members across the covered years include Davies, Robert Taylor, Liddall, and Deer.",
+   "evidence": [
+    "Constituency: Lincoln",
+    "1918: Davies",
+    "1924: Taylor",
+    "column 10: Robert Taylor inputs not accepted"
+   ],
+   "intended_target_description": "The parliamentary constituency named Lincoln represented across the listed years by Davies, Robert Taylor, Liddall, and Deer.",
+   "occurrence_id": "mammotab:TRJ4JCFA:6:0",
+   "retrieval_hints": {
+    "attributes": [
+     "represented in the table from 1918 through the later listed years"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "represented by Davies",
+     "represented by Robert Taylor",
+     "represented by Liddall",
+     "represented by Deer"
+    ],
+    "types": [
+     "constituency",
+     "parliamentary constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dd2e9a73c3c08d5af8cc3a88": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film directed by Steven Spielberg.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Director(s): Steven Spielberg"
+   ],
+   "intended_target_description": "The 2012 film titled “Lincoln,” directed by Steven Spielberg.",
+   "occurrence_id": "mammotab:FXQZC2VX:25:2",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "directed by Steven Spielberg"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dfc64191a75a3654b8eacaa9": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Sally Field played Mary Todd Lincoln.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actress: Sally Field",
+    "Role: Mary Todd Lincoln"
+   ],
+   "intended_target_description": "The 2012 film titled Lincoln, featuring Sally Field as Mary Todd Lincoln.",
+   "occurrence_id": "mammotab:XYB1FH77:13:2",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "features Sally Field as Mary Todd Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e8eaaf83f14198a77ab52924": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” denotes the United States tour-stop location associated with Bob Devaney Sports Center on April 20, 1986.",
+   "evidence": [
+    "April 20, 1986",
+    "United States",
+    "Bob Devaney Sports Center"
+   ],
+   "intended_target_description": "The city of Lincoln in the United States that contains the Bob Devaney Sports Center.",
+   "occurrence_id": "mammotab:F3YAUJPQ:5:1",
+   "retrieval_hints": {
+    "attributes": [
+     "in the United States"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "location of Bob Devaney Sports Center"
+    ],
+    "types": [
+     "city",
+     "tour-stop location"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f5913731bf5f326e2fd7349b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Tommy Lee Jones played Thaddeus Stevens.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Tommy Lee Jones",
+    "Role: Thaddeus Stevens"
+   ],
+   "intended_target_description": "The 2012 film “Lincoln,” featuring Tommy Lee Jones as Thaddeus Stevens.",
+   "occurrence_id": "mammotab:XMIAXC8Z:14:2",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "stars Tommy Lee Jones",
+     "features the character Thaddeus Stevens"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fc1cb78d365d91ffbe284332": {
+   "applicability": "applies",
+   "contextual_meaning": "“Lincoln” is the 2012 film in which Sally Field played Mary Todd Lincoln.",
+   "evidence": [
+    "Film: Lincoln",
+    "Year: 2012",
+    "Actor: Sally Field",
+    "Character: Mary Todd Lincoln"
+   ],
+   "intended_target_description": "The 2012 film titled “Lincoln,” featuring Sally Field as Mary Todd Lincoln.",
+   "occurrence_id": "mammotab:0ERXHYGE:16:3",
+   "retrieval_hints": {
+    "attributes": [
+     "released in 2012"
+    ],
+    "names": [
+     "Lincoln"
+    ],
+    "relationships": [
+     "features Sally Field as Mary Todd Lincoln"
+    ],
+    "types": [
+     "film"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

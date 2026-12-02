@@ -1,0 +1,181 @@
+{
+ "checks": {},
+ "choices": {
+  "423994c3f80f45260d464c14": {
+   "decision": "select",
+   "entity_id": "Q189756",
+   "evidence": [
+    "Which raises the question.....why is she still there?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dstryq3:9",
+   "reason": "The mention introduces an ordinary request for information and does not denote a distinct named entity."
+  },
+  "499649c8f21f2da63e91011b": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Supreme Court blocks Trump administration from adding citizenship question to 2020 census",
+    "That’s amazing... do they not realize that was the whole point of the question being added in the first place?"
+   ],
+   "missing_referent_name": "citizenship question",
+   "occurrence_id": "reddit:comment:es6ug0m:0",
+   "reason": "The mention refers anaphorically to the specific citizenship question proposed for the 2020 census, but none of the supplied candidates represents that particular proposal."
+  },
+  "501521805a65526528e8b3d3": {
+   "decision": "select",
+   "entity_id": "Q189756",
+   "evidence": [
+    "George Zimmerman is one of those guys that you just know is going to end up in prison. The question is, for what?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dylq07i:2",
+   "reason": "The mention frames a rhetorical inquiry in the ordinary lexical sense, for which the convention specifies the general question concept."
+  },
+  "781afc5d21b0fd5ef7347e79": {
+   "decision": "select",
+   "entity_id": "Q189756",
+   "evidence": [
+    "The real question that needs to be answered and publicized is whether or not smoking cannabis during periods of conception or through pregnancy has detrimental consequences when it comes to the health of an infant."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dti4kck:0",
+   "reason": "This is an ordinary lexical use introducing an inquiry, so the general concept of a question applies."
+  },
+  "90cadab655fd3a64d8d15a07": {
+   "decision": "select",
+   "entity_id": "Q189756",
+   "evidence": [
+    "Real question, please don't kill me... Why don't the girl scouts start offering similar programs/courses/badges as the boy scouts if girls want to do the stuff that boy scouts do?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dyblozm:0",
+   "reason": "The mention introduces the immediately following inquiry and does not name a distinct entity."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "3af8194b6bcba9bd58237dcf": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary lexical use introducing what the commenter considers the real issue to be answered.",
+   "evidence": [
+    "The real ",
+    " that needs to be answered and publicized is whether or not smoking cannabis during periods of conception or through pregnancy has detrimental consequences when it comes to the health of an infant. "
+   ],
+   "intended_target_description": "The general concept of a question.",
+   "occurrence_id": "reddit:comment:dti4kck:0",
+   "retrieval_hints": {
+    "attributes": [
+     "an issue requiring an answer"
+    ],
+    "names": [
+     "question"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4abc3ed5bc5a6e40d901cf39": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary lexical use framing the rhetorical inquiry about what offense will eventually put George Zimmerman in prison.",
+   "evidence": [
+    "George Zimmerman is one of those guys that you just know is going to end up in prison. The ",
+    " is, for what? "
+   ],
+   "intended_target_description": "The general concept of a question.",
+   "occurrence_id": "reddit:comment:dylq07i:2",
+   "retrieval_hints": {
+    "attributes": [
+     "a rhetorical inquiry"
+    ],
+    "names": [
+     "question"
+    ],
+    "relationships": [
+     "concerns George Zimmerman"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7ee04bfa40083596b384224d": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary lexical use that introduces the immediately following inquiry about Girl Scouts offering programs similar to those of the Boy Scouts.",
+   "evidence": [
+    "Real ",
+    "Why don't the girl scouts start offering similar programs/courses/badges as the boy scouts if girls want to do the stuff that boy scouts do? "
+   ],
+   "intended_target_description": "The general concept of a question.",
+   "occurrence_id": "reddit:comment:dyblozm:0",
+   "retrieval_hints": {
+    "attributes": [
+     "an inquiry seeking an answer"
+    ],
+    "names": [
+     "question"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b18e34a1d1490a85816af516": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase refers anaphorically to the particular proposed citizenship question for the 2020 census identified by the thread title.",
+   "evidence": [
+    "Supreme Court blocks Trump administration from adding citizenship question to 2020 census ",
+    "That’s amazing... do they not realize that was the whole point of the ",
+    " being added in the first place? I hope they live in a “red” state "
+   ],
+   "intended_target_description": "The proposed citizenship question that the Trump administration sought to add to the 2020 United States census.",
+   "occurrence_id": "reddit:comment:es6ug0m:0",
+   "retrieval_hints": {
+    "attributes": [
+     "intended for the 2020 census"
+    ],
+    "names": [
+     "citizenship question",
+     "2020 census citizenship question"
+    ],
+    "relationships": [
+     "proposed by the Trump administration",
+     "blocked from being added by the Supreme Court"
+    ],
+    "types": [
+     "proposed census question"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e9f363e9438781a8ae1a5dde": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary lexical use introducing the question of why Melania remains at the White House; it does not name a distinct work, event, organization, person, or group.",
+   "evidence": [
+    "Which raises the ",
+    ".....why is she still there? edit: raises instead of begs "
+   ],
+   "intended_target_description": "The general concept of a question.",
+   "occurrence_id": "reddit:comment:dstryq3:9",
+   "retrieval_hints": {
+    "attributes": [
+     "an interrogative issue raised for consideration"
+    ],
+    "names": [
+     "question"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

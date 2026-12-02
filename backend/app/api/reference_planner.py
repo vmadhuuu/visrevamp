@@ -14,10 +14,21 @@ from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.orm import Session
 
 from app.db.session import get_db
-from app.reference_planner.cases import case_ids, dataset_of, load_case, load_datasets
+from app.reference_planner.assist import assist
+from app.reference_planner.cases import (
+    case_ids,
+    dataset_of,
+    load_case,
+    load_datasets,
+    provider_policy,
+)
 from app.reference_planner.compiler import available as compiler_available
 from app.reference_planner.compiler import propose as propose_interpretation
+from app.reference_planner.compiler import provider_client
 from app.reference_planner.context_map import load_context_map
+from app.reference_planner.context_similarity import neighbours as case_neighbours
+from app.reference_planner.context_similarity import usages as case_usages
+from app.reference_planner.contextual import provider_for
 from app.reference_planner.conventions import (
     authorize_convention,
     convention_history,
@@ -28,6 +39,7 @@ from app.reference_planner.conventions import (
     revert_convention,
     revise_convention,
 )
+from app.reference_planner.display import display_case
 from app.reference_planner.examples import (
     Example,
     ScopeDraft,
@@ -37,6 +49,10 @@ from app.reference_planner.examples import (
     suggest_scope,
 )
 from app.reference_planner.experimental.verification import verification_questions
+from app.reference_planner.intent import FIDELITY_VERSION
+from app.reference_planner.intent import apply as apply_intent
+from app.reference_planner.intent import fidelity as check_fidelity
+from app.reference_planner.intent import recover as recover_intent
 from app.reference_planner.interpretation import InterpretationBody
 from app.reference_planner.interpretations import (
     CompilationView,
@@ -80,6 +96,7 @@ from app.reference_planner.refinement import (
     create_challenge,
     draft_action,
     get_challenge,
+    reassess_target,
     resolve_challenge,
     suggestions,
     what_if,
@@ -143,6 +160,15 @@ class WhatIfRequest(BaseModel):
     body: InterpretationBody | None = None
     decisions: list[DecisionDraft] = Field(default_factory=list, max_length=50)
     compilation_id: str | None = Field(default=None, max_length=200)
+    # Re-evaluate stale contextual judgments with the provider when the candidate changes a requirement (explicit).
+    contextual: bool | None = None
+    # The challenge this fix answers: the preview then reports whether it produces the reviewer's expected outcome (decision 309).
+    challenge_id: str | None = Field(default=None, max_length=200)
+
+
+class AgentRevisionRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    contextual: bool | None = None
 
 
 class ChallengeAction(BaseModel):
@@ -177,6 +203,7 @@ class DraftConventionRequest(BaseModel):
     convention: ConventionDraft
     body: InterpretationBody
     examples: list[Example] = Field(default_factory=list, max_length=500)
+    contextual: bool | None = None
 
 
 class AuthorizeDraftRequest(DraftConventionRequest):
@@ -189,6 +216,12 @@ class AuthorizeDraftRequest(DraftConventionRequest):
 class ActorRequest(BaseModel):
     model_config = ConfigDict(extra="forbid")
     actor: str = Field(default="reviewer", min_length=1, max_length=200)
+
+
+class CompileRequest(ActorRequest):
+    # Contextual inference on the in-scope occurrences: None runs it when a provider is available and the
+    # dataset's licensing allows; False is the script-only pipeline; True demands it (reported when unavailable).
+    contextual: bool | None = None
 
 
 class VersionedAction(BaseModel):
@@ -289,9 +322,25 @@ def entity_search(q: str = Query(min_length=2, max_length=120)) -> dict[str, Any
         raise HTTPException(503, str(exc)) from exc
 
 
+@router.get("/cases/{case_id}/context-neighbours")
+def context_neighbours(case_id: str) -> dict[str, Any]:
+    """Each occurrence's most similar occurrences in its case, from the context map's cached label-blind MiniLM
+    vectors (verified against the map's corpus; no model runs), or `basis: null` with the reason. Read-only."""
+    _case(case_id)
+    return case_neighbours(case_id)
+
+
+@router.get("/cases/{case_id}/usages")
+def case_usages_route(case_id: str) -> dict[str, Any]:
+    """View 2's "Usages" (decision 300): read-only, label-blind, no model run."""
+    _case(case_id)
+    return case_usages(case_id)
+
+
 @router.get("/cases/{case_id}", response_model=Case)
 def get_case(case_id: str) -> Case:
-    return _case(case_id)
+    # Display only: bare Wikidata ids get their stored names (app/reference_planner/display.py).
+    return display_case(_case(case_id))
 
 
 @router.post("/cases/{case_id}/region")
@@ -398,15 +447,32 @@ def convention_versions(convention_id: str, db: Session = Depends(get_db)) -> li
 # ---- convention interpretation and compilation --------------------------------------------------
 
 @router.get("/compiler")
-def compiler_status() -> dict[str, Any]:
-    """Whether the convention compiler agent can run here (a reviewer can always write an interpretation)."""
+def compiler_status(case_id: str | None = Query(default=None, max_length=200)) -> dict[str, Any]:
+    """Whether the convention compiler agent can run here (a reviewer can always write an interpretation),
+    and, for a case, whether contextual inference may run on its source text (licensing and provider)."""
     ok, reason, model = compiler_available()
-    return {"available": ok, "reason": reason, "model": model}
+    out: dict[str, Any] = {"available": ok, "reason": reason, "model": model}
+    if case_id:
+        _case(case_id)
+        provider, why = provider_for(case_id)
+        allowed, policy = provider_policy(case_id)
+        out["contextual"] = {"available": provider is not None, "reason": why, "model": provider.model if provider else None,
+                             "source": provider.source if provider else None, "licensing_allows": allowed, "licensing": policy}
+    return out
 
 
 @router.get("/conventions/{convention_id}/interpretations", response_model=list[Interpretation])
 def list_interpretations(convention_id: str, db: Session = Depends(get_db)) -> list[Interpretation]:
     return _errors(interpretations_of, db, convention_id)
+
+
+def _relation_kg(case_id: str):
+    """The KG that checks an agent's proposed target relations: the one a compile action reads (live
+    Wikidata, or recorded answers in tests); None when there is none for this case."""
+    try:
+        return compile_kg(case_id)
+    except (FileNotFoundError, KGUnavailable):
+        return None
 
 
 @router.post("/conventions/{convention_id}/interpretations/propose", response_model=Interpretation, status_code=201)
@@ -416,7 +482,8 @@ def agent_interpretation(convention_id: str, request: ActorRequest, db: Session 
     if convention.status != "authorized":
         raise HTTPException(409, f"Convention {convention_id} is {convention.status}; only an authorized convention can be interpreted")
     try:
-        body, proposer = propose_interpretation(_case(convention.case_id), convention.model_dump(), convention_text(convention.model_dump()))
+        body, proposer = propose_interpretation(_case(convention.case_id), convention.model_dump(), convention_text(convention.model_dump()),
+                                                kg=_relation_kg(convention.case_id))
     except RuntimeError as exc:
         raise HTTPException(503, str(exc)) from exc
     except Exception as exc:  # the provider failed or returned an invalid structure
@@ -457,14 +524,20 @@ def interpretation_versions(interpretation_id: str, db: Session = Depends(get_db
 
 
 @router.post("/interpretations/{interpretation_id}/compile", response_model=CompilationView, status_code=201)
-def compile_(interpretation_id: str, request: ActorRequest, db: Session = Depends(get_db)) -> CompilationView:
-    """EXPLICIT action: resolve targets (may read live Wikidata), store what the KG answered, and return the
-    proposal with its verification. Writes no decision and changes no annotation."""
+def compile_(interpretation_id: str, request: CompileRequest, db: Session = Depends(get_db)) -> CompilationView:
+    """EXPLICIT action: resolve targets (may read live Wikidata), run contextual inference on the in-scope
+    occurrences when a provider is available and the dataset's licensing allows (or when requested), store
+    what the KG and the model answered, and return the proposal with its verification. Writes no decision
+    and changes no annotation."""
     try:
         case_id = _errors(get_interpretation, db, interpretation_id).case_id
-        return _errors(compile_interpretation, db, interpretation_id, compile_kg(case_id), request.actor)
+        return _errors(compile_interpretation, db, interpretation_id, compile_kg(case_id), request.actor, request.contextual)
     except (KGUnavailable, FileNotFoundError) as exc:
         raise HTTPException(503, str(exc)) from exc
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        if isinstance(exc, HTTPException):
+            raise
+        raise HTTPException(502, f"Contextual inference failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
 
 
 @router.get("/interpretations/{interpretation_id}/compilation", response_model=CompilationView | None)
@@ -508,13 +581,45 @@ def example_agent_suggestion(case_id: str, request: SuggestionRequest) -> dict[s
     case = _case(case_id)
     _example_errors(case, request.examples)
     payload = request.convention.model_dump()
+    text = convention_text(payload)
+    # The reviewer's intent, recovered from their words and the population (decision 304): one bounded call, only
+    # when the dataset's text may reach the provider. Its failure never blocks the interpretation; it is reported.
+    intent, intent_note = None, None
+    allowed, policy = provider_policy(case_id)
+    if not allowed:
+        intent_note = f"Not recovered: this dataset's text is not sent to a provider ({policy})."
+    else:
+        try:
+            client, model = provider_client()
+            intent = recover_intent(case, text, client, model)
+        except RuntimeError as exc:
+            raise HTTPException(503, str(exc)) from exc
+        except Exception as exc:  # the provider failed or returned an invalid structure: interpret from the words alone
+            intent_note = f"Not recovered ({type(exc).__name__}); the reading follows your words only."
     try:
-        body, proposer = propose_interpretation(case, payload, convention_text(payload), examples=example_prompt(case, request.examples))
+        body, proposer = propose_interpretation(case, payload, text, examples=example_prompt(case, request.examples),
+                                                kg=_relation_kg(case_id), intent=intent)
     except RuntimeError as exc:
         raise HTTPException(503, str(exc)) from exc
     except Exception as exc:  # the provider failed or returned an invalid structure
         raise HTTPException(502, f"The compiler failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
-    return {"suggestion_id": remember_suggestion(case_id, body, proposer), "body": body.model_dump(mode="json"), "proposed_by": proposer}
+    fidelity_note = None
+    if intent is not None:
+        # Decision 320: the agent's statements are checked against the reviewer's words (one bounded call); what departs
+        # is withheld or replaced by the words until the reviewer approves it. A failed check leaves every agent
+        # statement non-binding guidance, as it is anyway; it never blocks the interpretation.
+        try:
+            client, model = provider_client()
+            intent = check_fidelity(body, intent, text, client, model)
+        except Exception as exc:
+            fidelity_note = f"Not checked against your words ({type(exc).__name__}); the AI's reading only guides, it never binds."
+        body = apply_intent(body, intent, convention_text=text)
+        proposer = {**proposer, "intent": {"model": intent.model, "prompt_version": intent.prompt_version, "cached": intent.cached,
+                                           "fidelity": {"checked": intent.fidelity_checked, "prompt_version": FIDELITY_VERSION,
+                                                        "flagged": sum(1 for k in intent.kinds if k.fidelity and k.fidelity.departs)
+                                                                   + int(bool(intent.principle_fidelity and intent.principle_fidelity.departs)) + len(intent.replaced)}}}
+    return {"suggestion_id": remember_suggestion(case_id, body, proposer), "body": body.model_dump(mode="json"), "proposed_by": proposer,
+            "intent": intent.model_dump(mode="json") if intent is not None else None, "intent_note": intent_note, "fidelity_note": fidelity_note}
 
 
 @router.post("/cases/{case_id}/convention-drafts/preview")
@@ -523,9 +628,13 @@ def draft_preview(case_id: str, request: DraftConventionRequest, db: Session = D
     compilation would. Writes nothing to the database; may read Wikidata (an explicit action)."""
     _case(case_id)
     try:
-        return _errors(preview_draft, db, case_id, request.convention, request.body, request.examples, compile_kg(case_id))
+        return _errors(preview_draft, db, case_id, request.convention, request.body, request.examples, compile_kg(case_id), request.contextual)
     except (KGUnavailable, FileNotFoundError) as exc:
         raise HTTPException(503, str(exc)) from exc
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        if isinstance(exc, HTTPException):
+            raise
+        raise HTTPException(502, f"Contextual inference failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
 
 
 @router.post("/cases/{case_id}/convention-drafts/authorize", status_code=201)
@@ -547,6 +656,32 @@ def challenge(interpretation_id: str, request: ChallengeRequest, db: Session = D
     return _errors(create_challenge, db, interpretation_id, request)
 
 
+@router.post("/cases/{case_id}/study-reset")
+def study_reset(case_id: str, prepare: bool = Query(False), db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Usability-study sessions: delete this case's conventions, interpretations, compilations, challenges and decisions
+    with their history, so the next participant starts clean. With prepare=true, then authorize the case's prepared
+    convention (its exact text, proposed reading and accepted examples), as View 3's authorization does; the reading
+    still awaits approval. Refused unless the server enables it (decision 316)."""
+    from app.core.config import get_settings  # noqa: PLC0415
+    from app.reference_planner.study import prepared, reset_case  # noqa: PLC0415
+
+    if not get_settings().study_reset_enabled:
+        raise HTTPException(403, "Study reset is disabled; start the server with STUDY_RESET_ENABLED=1 for a study session.")
+    _case(case_id)
+    if prepare:
+        try:
+            spec = prepared(case_id)
+        except KeyError as exc:
+            raise HTTPException(404, f"No prepared study convention for {case_id!r}") from exc
+    removed = reset_case(db, case_id)
+    if not prepare:
+        return {"case_id": case_id, "removed": removed, "prepared": None}
+    made = authorize_draft(case_id, AuthorizeDraftRequest(**spec, reason="study setup: the prepared convention and accepted examples",
+                                                          actor="study setup"), db)
+    return {"case_id": case_id, "removed": removed, "prepared": {"convention_id": made["convention"]["id"],
+                                                                  "interpretation_id": made["interpretation"]["id"]}}
+
+
 @router.get("/cases/{case_id}/challenges", response_model=list[Challenge])
 def list_challenges(case_id: str, db: Session = Depends(get_db)) -> list[Challenge]:
     _case(case_id)
@@ -565,18 +700,52 @@ def challenge_suggestions(challenge_id: str, db: Session = Depends(get_db)) -> d
 
 
 @router.post("/challenges/{challenge_id}/agent-revision")
-def challenge_agent_revision(challenge_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
-    """EXPLICIT agent action: a revised interpretation informed by this challenge and its feedback.
-    Nothing is stored; preview it (what-if) and authorize it in View 3 like any refinement. 503 when
-    no agent is configured."""
+def challenge_agent_revision(challenge_id: str, request: AgentRevisionRequest | None = None, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """EXPLICIT agent action (P3): at most one reusable semantic refinement answering this challenge, checked
+    against the counterexample, the accepted examples and the exact what-if, or no_generalization. Nothing
+    is stored; preview it (what-if) and authorize it in View 3 like any refinement. 503 when no agent is
+    configured."""
     try:
-        return _errors(agent_revision, db, challenge_id)
+        return _errors(agent_revision, db, challenge_id, None, _relation_kg, (request.contextual if request else None))
     except RuntimeError as exc:
         raise HTTPException(503, str(exc)) from exc
     except HTTPException:
         raise
     except Exception as exc:  # the provider failed or returned an invalid structure
         raise HTTPException(502, f"The compiler failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
+
+
+class AssistRequest(BaseModel):
+    peers: bool = True  # also read the other repairs for the same problem (False: only the challenged occurrence)
+
+
+@router.post("/challenges/{challenge_id}/assist")
+def challenge_assist(challenge_id: str, request: AssistRequest | None = None, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """Runs when the reviewer challenges a repair (their click): reads the challenged occurrence and its peers for
+    them — the entity their note identifies, whether the text supports the note, a contradicted clause of the
+    convention, and the peers with the same problem — every answer checked against the candidates, the sources
+    and the convention. Read-only; deterministic (candidates and shared-context peers) without a provider."""
+    try:
+        return _errors(assist, db, challenge_id, None, _relation_kg, request.peers if request else True)
+    except HTTPException:
+        raise
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        raise HTTPException(502, f"The AI step failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
+
+
+@router.post("/challenges/{challenge_id}/reassess-target")
+def challenge_reassess_target(challenge_id: str, db: Session = Depends(get_db)) -> dict[str, Any]:
+    """EXPLICIT action for a wrong-target challenge: contextual candidate reassessment of the challenged
+    occurrences, with the rejected target excluded and the reviewer's feedback as a constraint. Returns a
+    reviewer decision to preview; nothing is stored. 503 when contextual inference is unavailable."""
+    try:
+        return _errors(reassess_target, db, challenge_id, None, _relation_kg)
+    except RuntimeError as exc:
+        raise HTTPException(503, str(exc)) from exc
+    except HTTPException:
+        raise
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        raise HTTPException(502, f"Contextual reassessment failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
 
 
 @router.patch("/challenges/{challenge_id}", response_model=Challenge)
@@ -593,7 +762,12 @@ def resolve(challenge_id: str, request: ChallengeResolution, db: Session = Depen
 def what_if_preview(interpretation_id: str, request: WhatIfRequest, db: Session = Depends(get_db)) -> dict[str, Any]:
     """NON-DESTRUCTIVE preview: the current interpretation version against a refined body and/or
     drafted decisions, over the same pinned compilation. Nothing is stored or applied."""
-    return _errors(what_if, db, interpretation_id, request.body, request.decisions, request.compilation_id)
+    try:
+        return _errors(what_if, db, interpretation_id, request.body, request.decisions, request.compilation_id, request.contextual, _relation_kg, request.challenge_id)
+    except HTTPException:
+        raise
+    except Exception as exc:  # the provider failed or returned an invalid structure
+        raise HTTPException(502, f"Contextual re-evaluation failed: {type(exc).__name__}: {str(exc)[:300]}") from exc
 
 
 @router.get("/decisions/{decision_id}/versions")

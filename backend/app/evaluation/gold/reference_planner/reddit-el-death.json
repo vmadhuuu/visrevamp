@@ -1,0 +1,71 @@
+{
+ "case_id": "reddit-el-death",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:comment:dtfb0fw:2": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q4",
+       "title": "Death"
+      },
+      "annotators": 1,
+      "surface": "death",
+      "start": 52,
+      "end": 57
+     }
+    ]
+   }
+  },
+  "reddit:comment:epm8pvj:2": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q4",
+       "title": "Death"
+      },
+      "annotators": 1,
+      "surface": "death",
+      "start": 62,
+      "end": 67
+     }
+    ]
+   }
+  },
+  "reddit:post:a0m6tr:2": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q4",
+       "title": "Death"
+      },
+      "annotators": 1,
+      "surface": "Death",
+      "start": 45,
+      "end": 50
+     }
+    ]
+   }
+  }
+ }
+}

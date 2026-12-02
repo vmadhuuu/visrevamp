@@ -1,13 +1,11 @@
 import { type ComponentProps, type ReactNode, useEffect, useRef, useState, useMemo } from "react";
-import { X, Compass } from "lucide-react";
+import { X } from "lucide-react";
 import { Tooltip } from "@mui/material";
-import { cx, panelSurface, viewCard, scrollThin } from "../../styles/boundaryUi";
+import { cx, panelSurface, viewCard } from "../../styles/boundaryUi";
 import { useGovernance } from "../../governance/context";
 import { activeArtifacts, savedArtifact, type Artifact } from "../../governance/activeArtifact";
-import { labelText } from "../../governance/decisionForm";
-import { groupingByKey, groupOf } from "../../governance/model";
 import { OUTCOME, OUTCOME_ORDER } from "../../governance/outcomeStatus";
-import type { OutcomeStatus, RepairPlan, AnnotationCase, BoundaryCorrection, ConsequenceProjection } from "../../types";
+import type { RepairPlan, AnnotationCase, BoundaryCorrection, ConsequenceProjection } from "../../types";
 import { impactSegments, type ImpactOutcome as Outcome, percent, type ImpactOutcome } from "./previewModel";
 
 // ── ConsequencePreviewPanel.tsx ───────────────────────────────────────────────────────────────
@@ -113,7 +111,7 @@ export function ConsequenceDock({ renderMachine, correctionKey }: {
     </span>
     : null;
   return (
-    <div data-testid="consequence-dock" data-dock={dock} className={cx("grid min-h-0", dock === "machine" && "h-[86px]")}>
+    <div data-testid="consequence-dock" data-dock={dock} className={cx("grid min-h-0", dock === "machine" ? "h-[86px]" : "-mt-1.5 h-0")}>
       {dock === "plan" ? <PlanConsequencePanel switcher={switcher} /> : renderMachine(switcher)}
     </div>
   );
@@ -142,86 +140,38 @@ const STATE: Record<Artifact["kind"], string> = { draft: "preview", saved: "save
  */
 export function PlanConsequencePanel({ switcher = null }: { switcher?: ReactNode }) {
   const governance = useGovernance();
-  const [open, setOpen] = useState<OutcomeStatus | null>(null);
   const artifacts = governance ? activeArtifacts(governance) : null;
-  if (!governance?.caseData || !artifacts?.primary.plan) return <section data-testid="plan-impact" className={cx(panelSurface, viewCard, "px-2.5 py-1.5 text-[10px]")}>{switcher}<span className="ml-2 text-slate-500">Loading the plan…</span></section>;
-  const { caseData, previewPending, selectOccurrence } = governance;
+  if (!governance?.caseData || !artifacts?.primary.plan) return <section data-testid="plan-impact" className="sr-only">{switcher}<span>Loading the plan…</span></section>;
+  const { previewPending } = governance;
   const { primary, baseline } = artifacts;
   const plan = primary.plan!;
   const saved = savedArtifact(governance);
   // Exploration: no decision and no compiled repair; counts would only say "nothing changes".
   const exploring = primary.kind === "saved" && !governance.decisions.some((decision) => decision.status === "active");
-  if (exploring) return <section data-testid="plan-impact" data-state="exploring" className={cx(panelSurface, viewCard, "flex min-h-0 items-center gap-2 px-3 py-2")}>
-    <Compass size={16} aria-hidden="true" className="shrink-0 text-slate-500" />
+  // View 4 already says it ("Exploring current annotations"); like every plan state, this takes no room.
+  if (exploring) return <section data-testid="plan-impact" data-state="exploring" className="sr-only">
     {switcher}
-    <p data-testid="plan-impact-exploring" className="m-0 text-[12.5px] text-slate-600">Exploring current annotations. Preview a decision or compile an approved convention to see proposed effects.</p>
+    <p data-testid="plan-impact-exploring">Exploring current annotations; nothing is proposed yet.</p>
+    {OUTCOME_ORDER.map((status) => <span key={status} data-testid={`plan-impact-count-${status}`} data-count={primary.plan!.counts[status]}>{OUTCOME[status].label} {primary.plan!.counts[status]}. </span>)}
   </section>;
-  const grouping = groupingByKey(caseData, governance.groupingKey);
-  const occurrence = new Map(caseData.occurrences.map((item) => [item.id, item]));
-  const total = plan.outcomes.length || 1;
-  const byStatus = (status: OutcomeStatus) => plan.outcomes.filter((outcome) => outcome.status === status);
-  const contextsOf = (status: OutcomeStatus) => {
-    const counts = new Map<string, number>();
-    for (const outcome of byStatus(status)) {
-      const item = occurrence.get(outcome.occurrence_id);
-      if (item) { const label = groupOf(grouping, item).label; counts.set(label, (counts.get(label) ?? 0) + 1); }
-    }
-    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
-  };
   return (
-    <section data-testid="plan-impact" data-state={STATE[primary.kind]} aria-busy={previewPending || undefined} className={cx(panelSurface, viewCard, "px-2.5 py-1.5 text-[10px]")}>
-      {/* One line, and two reserved summary lines below: the dock's height never depends on the
-          artifact shown, so View 4's field keeps its exact scale across saved, compiled, draft and A/B states. */}
-      <div className="flex min-w-0 flex-nowrap items-center gap-x-2 whitespace-nowrap">
-        {switcher}
-        <h2 className="m-0 shrink-0 text-[13px] font-semibold">Repair impact</h2>
-        <span data-testid="plan-impact-state" title={`${primary.label} · ${primary.authorization}`} className={cx("min-w-0 shrink truncate rounded px-1.5 text-[9.5px] font-semibold", primary.authorized ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-[#7c3d06]")}>
-          {baseline ? "B · " : ""}{primary.label} · {primary.authorization}{previewPending && primary.kind === "draft" ? " · updating…" : ""}
-        </span>
-        <span data-testid="plan-impact-version" className="min-w-0 truncate text-[9px] text-slate-400" title={primary.version}>{primary.version} · annotations are unchanged</span>
-        <button type="button" data-testid="apply-repairs" disabled aria-disabled="true" className="ml-auto shrink-0 rounded border border-dashed border-slate-300 px-2 py-0.5 text-[10px] font-semibold text-slate-400"
-          title="Applying saved decisions to the annotations is not implemented in this prototype. Saving a decision never changes an annotation.">Apply repairs · not available</button>
-      </div>
-      {/* Fixed height whatever it holds (the bar and counts, or the exploration note): View 4 keeps its scale. */}
-      <div className="h-[38px] overflow-hidden">
-      {exploring && <p data-testid="plan-impact-exploring" className="m-0 mt-1 text-[12px] text-slate-600">
-        No repair proposed yet: View 4 shows the current annotations. Preview a decision in View 3 (B), or compile an approved convention interpretation (View 3 A), to see its impact here.
-      </p>}
-      <div hidden={exploring} className="mt-1 flex h-3 overflow-hidden rounded" role="img" aria-label="Outcome distribution">
-        {OUTCOME_ORDER.map((status) => plan.counts[status] > 0 && <span key={status} style={{ width: `${(plan.counts[status] / total) * 100}%`, background: OUTCOME[status].color }} className="border-r border-white last:border-r-0" />)}
-      </div>
-      <div hidden={exploring} className="mt-1 flex flex-nowrap gap-1 overflow-hidden" role="group" aria-label="Outcomes">
-        {OUTCOME_ORDER.map((status) => (
-          <button key={status} type="button" data-testid={`plan-impact-count-${status}`} data-count={plan.counts[status]} aria-expanded={open === status} disabled={plan.counts[status] === 0}
-            className={cx("inline-flex items-center gap-1 rounded border px-1 font-semibold disabled:opacity-40", open === status ? "border-slate-700" : "border-slate-200")}
-            onClick={() => setOpen(open === status ? null : status)} title={OUTCOME[status].help}>
-            <span className="h-1.5 w-1.5 rounded-full" style={{ background: OUTCOME[status].color }} aria-hidden="true" />{OUTCOME[status].label} {plan.counts[status]}
-          </button>
-        ))}
-      </div>
-      </div>
-      <div className="mt-0.5 grid h-[26px] content-start">
+    // Not shown: View 4 already names the artifact (its A/B switch and status badge) and shows the counts on its
+    // boundary strip, so its room goes to View 4's task panel. The artifact, its version and authorization, the
+    // counts and the A/B provenance stay available to assistive technology (and to the views' consistency checks).
+    <section data-testid="plan-impact" data-state={STATE[primary.kind]} aria-busy={previewPending || undefined} className="sr-only">
+      {switcher}
+      <h2 className="m-0 shrink-0 text-[12.5px] font-semibold text-slate-800">Repair impact</h2>
+      <span data-testid="plan-impact-state" title={`${primary.label} · ${primary.authorization}`} className={cx("min-w-0 shrink truncate rounded px-1.5 text-[11px] font-medium", primary.authorized ? "bg-slate-100 text-slate-700" : "bg-amber-50 text-[#7c3d06]")}>
+        {baseline ? "B · " : ""}{primary.label} · {primary.authorization}{previewPending && primary.kind === "draft" ? " · updating…" : ""}
+      </span>
+      <span data-testid="plan-impact-version" className="sr-only">{primary.version} · annotations are unchanged</span>
+      <span className="sr-only" role="group" aria-label="Outcomes">
+        {OUTCOME_ORDER.map((status) => <span key={status} data-testid={`plan-impact-count-${status}`} data-count={plan.counts[status]}>{OUTCOME[status].label} {plan.counts[status]}. </span>)}
         {baseline && <CountLine artifact={baseline} prefix="A ·" testId="plan-impact-baseline" />}
         {baseline?.kind !== "saved" && primary.kind !== "saved" && <CountLine artifact={saved} prefix="Not shown above:" testId="plan-impact-saved" />}
-      </div>
-      {open && <div data-testid={`plan-impact-list-${open}`} className={cx("mt-1 max-h-[180px] overflow-auto border-t border-slate-200 pt-1", scrollThin)}>
-        <p data-testid={`plan-impact-contexts-${open}`} className="m-0 text-[9.5px] text-slate-500">In: {contextsOf(open).map(([label, count]) => `${label} ×${count}`).join(" · ")}</p>
-        <ul className="m-0 list-none space-y-0.5 p-0">
-          {byStatus(open).map((outcome) => {
-            const item = occurrence.get(outcome.occurrence_id);
-            return <li key={outcome.occurrence_id} data-testid={`plan-impact-row-${outcome.occurrence_id}`}>
-              <button type="button" className="text-left font-semibold text-[#155d8d]" onClick={() => selectOccurrence(outcome.occurrence_id)}>{outcome.occurrence_id}</button>
-              {item && <span className="text-slate-400"> · {groupOf(grouping, item).label}</span>}
-              {" "}{labelText(outcome.current)}{outcome.status === "changed" && outcome.proposed ? ` → ${labelText(outcome.proposed)}` : ""}
-              <span className="block text-slate-500">{outcome.reason}
-                {outcome.decided_by.length > 0 && ` · by ${outcome.decided_by.join(", ")}`}
-                {outcome.blocked.length > 0 && ` · blocked: ${outcome.blocked.map((block) => `${block.decision_id} (${block.by.replaceAll("_", " ")})`).join(", ")}`}
-                {outcome.conflicting.length > 0 && ` · ${outcome.conflicting.map((item) => `${item.decision_id} wants ${labelText(item.proposed)}`).join(" vs ")}`}
-              </span>
-            </li>;
-          })}
-        </ul>
-      </div>}
+      </span>
+      <button type="button" data-testid="apply-repairs" disabled aria-disabled="true" className="ml-auto shrink-0 rounded border border-dashed border-slate-300 px-2 py-0.5 text-[11px] font-medium text-slate-400"
+        title="Applying saved decisions to the annotations is not implemented in this prototype. Saving a decision never changes an annotation.">Apply repairs · not available</button>
     </section>
   );
 }

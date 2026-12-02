@@ -1,0 +1,459 @@
+{
+ "B2": {
+  "text": {
+   "occurrences": 67,
+   "conventions": 17,
+   "actions": {
+    "withhold": 25,
+    "keep": 23,
+    "set_entity": 19
+   },
+   "coverage_resolved": {
+    "k": 42,
+    "n": 67,
+    "rate": 0.6268656716417911,
+    "ci95": [
+     0.507,
+     0.733
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 25,
+    "rate": 0.373134328358209,
+    "ci95": [
+     0.267,
+     0.493
+    ]
+   },
+   "abstention_sources": {
+    "uncertain": 5,
+    "candidate_missing": 5,
+    "not_represented": 15
+   },
+   "changes": {
+    "k": 19,
+    "rate": 0.2835820895522388,
+    "ci95": [
+     0.19,
+     0.401
+    ]
+   },
+   "nil_proposals": 0,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 19,
+    "n": 19,
+    "ci95": [
+     0.832,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "uncertain": 5,
+    "applies": 62
+   },
+   "recovery": {
+    "runs": 9,
+    "re_selected": 0
+   },
+   "baseline_nil": 2
+  },
+  "text_thread_disjoint": {
+   "occurrences": 67,
+   "conventions": 17,
+   "actions": {
+    "withhold": 25,
+    "keep": 23,
+    "set_entity": 19
+   },
+   "coverage_resolved": {
+    "k": 42,
+    "n": 67,
+    "rate": 0.6268656716417911,
+    "ci95": [
+     0.507,
+     0.733
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 25,
+    "rate": 0.373134328358209,
+    "ci95": [
+     0.267,
+     0.493
+    ]
+   },
+   "abstention_sources": {
+    "uncertain": 5,
+    "candidate_missing": 5,
+    "not_represented": 15
+   },
+   "changes": {
+    "k": 19,
+    "rate": 0.2835820895522388,
+    "ci95": [
+     0.19,
+     0.401
+    ]
+   },
+   "nil_proposals": 0,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 19,
+    "n": 19,
+    "ci95": [
+     0.832,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "uncertain": 5,
+    "applies": 62
+   },
+   "recovery": {
+    "runs": 9,
+    "re_selected": 0
+   },
+   "baseline_nil": 2
+  },
+  "table": {
+   "occurrences": 0,
+   "conventions": 0,
+   "actions": {},
+   "coverage_resolved": {
+    "k": 0,
+    "n": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": null
+   },
+   "withhold": {
+    "k": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "abstention_sources": {},
+   "changes": {
+    "k": 0,
+    "rate": null,
+    "ci95": null
+   },
+   "nil_proposals": 0,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 0,
+    "n": 0,
+    "ci95": null,
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {},
+   "recovery": {
+    "runs": 0,
+    "re_selected": 0
+   },
+   "baseline_nil": 0
+  },
+  "text_nouns": {
+   "occurrences": 67,
+   "conventions": 17,
+   "actions": {
+    "withhold": 25,
+    "keep": 23,
+    "set_entity": 19
+   },
+   "coverage_resolved": {
+    "k": 42,
+    "n": 67,
+    "rate": 0.6268656716417911,
+    "ci95": [
+     0.507,
+     0.733
+    ]
+   },
+   "outside_scope": {
+    "k": 0,
+    "rate": 0.0
+   },
+   "withhold": {
+    "k": 25,
+    "rate": 0.373134328358209,
+    "ci95": [
+     0.267,
+     0.493
+    ]
+   },
+   "abstention_sources": {
+    "uncertain": 5,
+    "candidate_missing": 5,
+    "not_represented": 15
+   },
+   "changes": {
+    "k": 19,
+    "rate": 0.2835820895522388,
+    "ci95": [
+     0.19,
+     0.401
+    ]
+   },
+   "nil_proposals": 0,
+   "evidence_grounding_of_entity_proposals": {
+    "k": 19,
+    "n": 19,
+    "ci95": [
+     0.832,
+     1.0
+    ],
+    "definition": "cited quotations verify against the source and the target has a label in the recorded Wikidata facts"
+   },
+   "contextual_status": {
+    "uncertain": 5,
+    "applies": 62
+   },
+   "recovery": {
+    "runs": 9,
+    "re_selected": 0
+   },
+   "baseline_nil": 2
+  }
+ },
+ "B1_nouns": {
+  "occurrences": 67,
+  "actions": {
+   "keep": 31,
+   "set_entity": 36
+  },
+  "proposes_named_concept": 36,
+  "already_named_concept": 31,
+  "resulting_equals_B2": {
+   "k": 21,
+   "n": 67
+  }
+ },
+ "fidelity_B2_readings": {
+  "verdicts": {
+   "consistent": 43,
+   "narrows_scope": 5,
+   "widens_scope": 1
+  },
+  "flagged": {
+   "mewsli9-en-first-lady": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "It limits specific targets to people, omitting works, events, organizations, and groups that \u201cFirst Lady\u201d may name or stand for."
+    }
+   ],
+   "mewsli9-en-general-assembly": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "Restricting specific referents to a \u201cbody\u201d leaves out mentions that stand for a particular work, event, or person."
+    }
+   ],
+   "mewsli9-en-independence": [
+    {
+     "item": "k2",
+     "verdict": "widens_scope",
+     "explanation": "It adds place-name referents to the listed kinds of specific entities that receive links."
+    }
+   ],
+   "mewsli9-en-mayor": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "It restricts particular referents to people, omitting works, events, organizations, and groups that the convention also allows as targets."
+    }
+   ],
+   "mewsli9-en-referendum": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "It limits specific-reference linking to particular votes, omitting other specific entities that \u201creferendum\u201d may name or stand for."
+    }
+   ],
+   "mewsli9-en-supreme-court": [
+    {
+     "item": "principle",
+     "verdict": "narrows_scope",
+     "explanation": "It restricts specific targets to courts, omitting cases where \u201cSupreme Court\u201d names or stands for another kind of specific entity."
+    }
+   ]
+  },
+  "status": "the check's own verdicts on the frozen readings; NOT independently validated (no human has judged these items)"
+ },
+ "runtime_live_run": {
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "started_at": "2026-11-26T06:01:47+00:00",
+  "finished_at": "2026-11-26T06:12:47+00:00",
+  "cases": 17,
+  "errors": {},
+  "calls_by_stage": {
+   "intent": {
+    "calls": 17,
+    "seconds": 120.02299999999998,
+    "input_tokens": 25274,
+    "output_tokens": 9175,
+    "reasoning_tokens": 3063
+   },
+   "P1": {
+    "calls": 17,
+    "seconds": 154.136,
+    "input_tokens": 64104,
+    "output_tokens": 13817,
+    "reasoning_tokens": 5770
+   },
+   "fidelity": {
+    "calls": 17,
+    "seconds": 85.63600000000001,
+    "input_tokens": 15892,
+    "output_tokens": 5841,
+    "reasoning_tokens": 2210
+   },
+   "P2a": {
+    "calls": 18,
+    "seconds": 140.09500000000003,
+    "input_tokens": 37603,
+    "output_tokens": 14469,
+    "reasoning_tokens": 2154
+   },
+   "P2b": {
+    "calls": 20,
+    "seconds": 94.23399999999998,
+    "input_tokens": 77704,
+    "output_tokens": 7978,
+    "reasoning_tokens": 527
+   }
+  },
+  "total": {
+   "calls": 89,
+   "input_tokens": 220577,
+   "output_tokens": 51280,
+   "reasoning_tokens": 13724
+  },
+  "per_case_stage_seconds_sum": {
+   "text": 644.708,
+   "table": 0
+  },
+  "host": {
+   "machine": "arm64",
+   "platform": "macOS-26.3-arm64-arm-64bit",
+   "python": "3.12.2"
+  },
+  "call_errors": 0
+ },
+ "replay": {
+  "mewsli9-en-atom": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "4e152aa64cd9c458",
+   "replay_seconds": 0.0038
+  },
+  "mewsli9-en-attorney-general": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "354323ae61b73637",
+   "replay_seconds": 0.0023
+  },
+  "mewsli9-en-civil-war": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "c47a9b0dd204fd52",
+   "replay_seconds": 0.0021
+  },
+  "mewsli9-en-coast-guard": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "99445b7b31537760",
+   "replay_seconds": 0.0024
+  },
+  "mewsli9-en-earthquake": {
+   "rows": 13,
+   "identical_on_second_replay": true,
+   "sha256_16": "3a4c4b48c9c3ca09",
+   "replay_seconds": 0.0069
+  },
+  "mewsli9-en-first-lady": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "45d1953b6ecc4b3e",
+   "replay_seconds": 0.0022
+  },
+  "mewsli9-en-foreign-minister": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "b8b716a74cc88e3f",
+   "replay_seconds": 0.0022
+  },
+  "mewsli9-en-general-assembly": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "4cbde27a328a89c2",
+   "replay_seconds": 0.0021
+  },
+  "mewsli9-en-independence": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "4bf392f1b3481005",
+   "replay_seconds": 0.0018
+  },
+  "mewsli9-en-mayor": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "3b5f9dfcc4fdd264",
+   "replay_seconds": 0.0023
+  },
+  "mewsli9-en-opera": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "ae9665b79c0ce23e",
+   "replay_seconds": 0.0017
+  },
+  "mewsli9-en-oxygen": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "9828ef5d2b45b522",
+   "replay_seconds": 0.0019
+  },
+  "mewsli9-en-parliament": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "5200ab776814542f",
+   "replay_seconds": 0.0024
+  },
+  "mewsli9-en-partnership": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "df6cca5e1e1684b9",
+   "replay_seconds": 0.0017
+  },
+  "mewsli9-en-referendum": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "324464b237656053",
+   "replay_seconds": 0.002
+  },
+  "mewsli9-en-senate": {
+   "rows": 3,
+   "identical_on_second_replay": true,
+   "sha256_16": "8b362aff5d2a4cfa",
+   "replay_seconds": 0.0023
+  },
+  "mewsli9-en-supreme-court": {
+   "rows": 4,
+   "identical_on_second_replay": true,
+   "sha256_16": "682405b8d5d7f4b9",
+   "replay_seconds": 0.0022
+  }
+ }
+}

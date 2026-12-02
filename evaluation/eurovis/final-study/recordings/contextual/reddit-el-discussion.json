@@ -1,0 +1,226 @@
+{
+ "checks": {},
+ "choices": {
+  "508aba1ffa9dfbf942cbd93b": {
+   "decision": "select",
+   "entity_id": "Q3030248",
+   "evidence": [
+    "If all those concerned about solving the climate crisis collectively went on strike, it would change the entire discussion."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eifhu0s:6",
+   "reason": "“Discussion” is used generically for the overall discourse, matching the general concept of discussion."
+  },
+  "81ca1f5ae6af4f8c6a99f2a0": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Official Discussion: Hereditary [SPOILERS}"
+   ],
+   "missing_referent_name": "Official Discussion: Hereditary [SPOILERS}",
+   "occurrence_id": "reddit:post:8pg2ma:0",
+   "reason": "The mention denotes the particular official spoiler discussion thread, but no candidate represents that thread."
+  },
+  "9022ceccd73914f0ce78eeec": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Official Discussion: Annihilation [SPOILERS]"
+   ],
+   "missing_referent_name": "Official Discussion: Annihilation [SPOILERS]",
+   "occurrence_id": "reddit:post:7zqsdy:0",
+   "reason": "The mention denotes the particular official spoiler discussion thread, but no candidate represents that thread."
+  },
+  "b5c3b6925c048cd890f3db99": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Official Discussion: Black Panther [SPOILERS]"
+   ],
+   "missing_referent_name": "Official Discussion: Black Panther [SPOILERS]",
+   "occurrence_id": "reddit:post:7xvumf:0",
+   "reason": "The mention denotes the particular official spoiler discussion thread, but no candidate represents that thread; the Black Panther film candidate is only its subject."
+  },
+  "bc2c4f3ee458e80db8e0164c": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Official Discussion: Ready Player One [SPOILERS]"
+   ],
+   "missing_referent_name": "Official Discussion: Ready Player One [SPOILERS]",
+   "occurrence_id": "reddit:post:87yv63:1",
+   "reason": "The mention denotes the particular official spoiler discussion thread, but no candidate represents that thread; the film and novel candidates are only possible subjects."
+  },
+  "d244382c77aee6555fa34fde": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Official Discussion: The Cloverfield Paradox [SPOILERS]"
+   ],
+   "missing_referent_name": "Official Discussion: The Cloverfield Paradox [SPOILERS]",
+   "occurrence_id": "reddit:post:7vcelr:0",
+   "reason": "The mention denotes the particular official spoiler discussion thread, but no candidate represents that thread; the film and film-score candidates are not the intended entity."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "1df0a65d760f7cc937140d94": {
+   "applicability": "applies",
+   "contextual_meaning": "Part of the title of a particular official spoiler discussion concerning Ready Player One.",
+   "evidence": [
+    "Official Discussion: Ready Player One [SPOILERS] "
+   ],
+   "intended_target_description": "The specific official discussion thread about Ready Player One, marked for spoilers.",
+   "occurrence_id": "reddit:post:87yv63:1",
+   "retrieval_hints": {
+    "attributes": [
+     "official",
+     "contains spoilers"
+    ],
+    "names": [
+     "Official Discussion: Ready Player One [SPOILERS]",
+     "Ready Player One"
+    ],
+    "relationships": [
+     "about Ready Player One"
+    ],
+    "types": [
+     "discussion thread",
+     "post"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "266cf15c5eb64b832fd1c2c3": {
+   "applicability": "applies",
+   "contextual_meaning": "Part of the title of a particular official spoiler discussion concerning Black Panther.",
+   "evidence": [
+    "Official Discussion: Black Panther [SPOILERS] "
+   ],
+   "intended_target_description": "The specific official discussion thread about Black Panther, marked for spoilers.",
+   "occurrence_id": "reddit:post:7xvumf:0",
+   "retrieval_hints": {
+    "attributes": [
+     "official",
+     "contains spoilers"
+    ],
+    "names": [
+     "Official Discussion: Black Panther [SPOILERS]",
+     "Black Panther"
+    ],
+    "relationships": [
+     "about Black Panther"
+    ],
+    "types": [
+     "discussion thread",
+     "post"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "45d43bf3d84325537c4d7206": {
+   "applicability": "applies",
+   "contextual_meaning": "Part of the title of a particular official spoiler discussion concerning The Cloverfield Paradox.",
+   "evidence": [
+    "Official Discussion: The Cloverfield Paradox [SPOILERS] "
+   ],
+   "intended_target_description": "The specific official discussion thread about The Cloverfield Paradox, marked for spoilers.",
+   "occurrence_id": "reddit:post:7vcelr:0",
+   "retrieval_hints": {
+    "attributes": [
+     "official",
+     "contains spoilers"
+    ],
+    "names": [
+     "Official Discussion: The Cloverfield Paradox [SPOILERS]",
+     "The Cloverfield Paradox"
+    ],
+    "relationships": [
+     "about The Cloverfield Paradox"
+    ],
+    "types": [
+     "discussion thread",
+     "post"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "67f20a23a30fb90a37609976": {
+   "applicability": "applies",
+   "contextual_meaning": "Part of the title of a particular official spoiler discussion concerning Annihilation.",
+   "evidence": [
+    "Official Discussion: Annihilation [SPOILERS] "
+   ],
+   "intended_target_description": "The specific official discussion thread about Annihilation, marked for spoilers.",
+   "occurrence_id": "reddit:post:7zqsdy:0",
+   "retrieval_hints": {
+    "attributes": [
+     "official",
+     "contains spoilers"
+    ],
+    "names": [
+     "Official Discussion: Annihilation [SPOILERS]",
+     "Annihilation"
+    ],
+    "relationships": [
+     "about Annihilation"
+    ],
+    "types": [
+     "discussion thread",
+     "post"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "896257f164e70a7caed1cd29": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic sense of discussion: the overall discourse that would be changed by collective strike action, rather than a named event or work.",
+   "evidence": [
+    "If all those concerned about solving the climate crisis collectively went on strike, it would change the entire ",
+    "discussion"
+   ],
+   "intended_target_description": "The general concept of discussion.",
+   "occurrence_id": "reddit:comment:eifhu0s:6",
+   "retrieval_hints": {
+    "attributes": [
+     "discourse that could be changed by collective climate-strike action"
+    ],
+    "names": [
+     "discussion"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e2f21458794691dbfc99d256": {
+   "applicability": "applies",
+   "contextual_meaning": "Part of the title of a particular official spoiler discussion concerning Hereditary.",
+   "evidence": [
+    "Official Discussion: Hereditary [SPOILERS} "
+   ],
+   "intended_target_description": "The specific official discussion thread about Hereditary, marked for spoilers.",
+   "occurrence_id": "reddit:post:8pg2ma:0",
+   "retrieval_hints": {
+    "attributes": [
+     "official",
+     "marked for spoilers"
+    ],
+    "names": [
+     "Official Discussion: Hereditary [SPOILERS}",
+     "Hereditary"
+    ],
+    "relationships": [
+     "about Hereditary"
+    ],
+    "types": [
+     "discussion thread",
+     "post"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

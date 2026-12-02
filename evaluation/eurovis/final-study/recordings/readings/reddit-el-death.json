@@ -1,0 +1,173 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-death",
+ "convention": {
+  "statement": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word death",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For every occurrence of the word “death,” determine from the comment or thread what the mention itself denotes. Link it to a context-specific entity when it denotes one, use the general concept death (Q4) only for the general sense, and leave nonreferential or indeterminate occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "death"
+    ],
+    "clause": "the word death",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity denoted by “death” in the comment or thread, which may be a specific work, event, organization, person or group, or the general concept death for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+    "kind": "target",
+    "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “death” to the specific death or other entity it denotes in context, using the general concept only for genuinely general references and leaving nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “his death” or a named person’s “death” (The possessive context identifies the particular person whose death is meant): Link to the specific death associated with the person identified by the possessive name or pronoun. Example: “was added to the memorial after his death but I could be wrong about”.",
+    "kind": "target",
+    "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Before Death” in a headline (The headline uses “Death” for the particular death of the person identified elsewhere in the title): Link to the specific death of the person identified by the rest of the headline and subtitle. Example: “Woman Was Beaten in ICE Custody Before Death , Autopsy Finds -- Roxsana Rodriguez”.",
+    "kind": "target",
+    "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “death” to the specific death or other entity it denotes in context, using the general concept only for genuinely general references and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“his death” or a named person’s “death”",
+    "description": "The possessive context identifies the particular person whose death is meant.",
+    "occurrence_ids": [
+     "reddit:comment:dtfb0fw:2",
+     "reddit:comment:epm8pvj:2"
+    ],
+    "treatment": "Link to the specific death associated with the person identified by the possessive name or pronoun.",
+    "basis": "stated",
+    "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+    "literal_treatment": "",
+    "quote": "was added to the memorial after his death but I could be wrong about",
+    "quote_occurrence_id": "reddit:comment:epm8pvj:2",
+    "requirement": {
+     "text": "Usage “his death” or a named person’s “death” (The possessive context identifies the particular person whose death is meant): Link to the specific death associated with the person identified by the possessive name or pronoun. Example: “was added to the memorial after his death but I could be wrong about”.",
+     "kind": "target",
+     "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A possessive death mention can denote the specific death event associated with the identified person, consistent with linking to what the mention refers to."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Before Death” in a headline",
+    "description": "The headline uses “Death” for the particular death of the person identified elsewhere in the title.",
+    "occurrence_ids": [
+     "reddit:post:a0m6tr:2"
+    ],
+    "treatment": "Link to the specific death of the person identified by the rest of the headline and subtitle.",
+    "basis": "stated",
+    "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+    "literal_treatment": "",
+    "quote": "Woman Was Beaten in ICE Custody Before Death , Autopsy Finds -- Roxsana Rodriguez",
+    "quote_occurrence_id": "reddit:post:a0m6tr:2",
+    "requirement": {
+     "text": "Usage “Before Death” in a headline (The headline uses “Death” for the particular death of the person identified elsewhere in the title): Link to the specific death of the person identified by the rest of the headline and subtitle. Example: “Woman Was Beaten in ICE Custody Before Death , Autopsy Finds -- Roxsana Rodriguez”.",
+     "kind": "target",
+     "clause": "“death” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept death (Wikidata Q4).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the contextual-reference rule by treating the headline mention as denoting the specific death established by the surrounding headline and subtitle."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “death” to the specific death or other entity it denotes in context, using the general concept only for genuinely general references and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking to the contextual referent, using the general concept only for the general sense, and leaving nonreferential or indeterminate uses unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.541,
+  "P1": 10.099,
+  "fidelity": 4.893
+ },
+ "recorded_at": "2026-11-21T07:45:55+00:00"
+}

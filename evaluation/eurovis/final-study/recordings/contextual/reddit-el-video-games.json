@@ -1,0 +1,131 @@
+{
+ "checks": {},
+ "choices": {
+  "1fd060c8eb4b0fe43d88246f": {
+   "decision": "select",
+   "entity_id": "Q7889",
+   "evidence": [
+    "Leaked documents showing they're using AI to change video games DURING gameplay to force micro-transactions"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7qky8p:3",
+   "reason": "The phrase denotes video games as a generic class of works; no particular game is identified."
+  },
+  "55568166f8b7fcb02d6db269": {
+   "decision": "select",
+   "entity_id": "Q7889",
+   "evidence": [
+    "Told my son to play outside after a morning of video games..."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7nybgq:3",
+   "reason": "“Video games” refers generically to games played as a morning activity, not to a particular work or other specific entity."
+  },
+  "a64fca1547137cf5d9aead55": {
+   "decision": "select",
+   "entity_id": "Q7889",
+   "evidence": [
+    "80 percent of mass shooters showed no interest in video games, researcher says"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:83cyf7:3",
+   "reason": "The phrase refers generally to video games as a category of interest rather than to any specific game."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "4b8745c2a3b746c3e558d590": {
+   "applicability": "applies",
+   "contextual_meaning": "Video games generally, as an area of interest or activity that Minecraft introduced the speaker's daughter to.",
+   "evidence": [
+    "I actually appreciate minecraft, it got my daughter into video games, and it allows them to use their imagination and be creative.. i.e. virtual legos."
+   ],
+   "intended_target_description": "The general concept of a video game.",
+   "occurrence_id": "reddit:comment:ds5gw4v:3",
+   "retrieval_hints": {
+    "attributes": [
+     "interactive electronic games"
+    ],
+    "names": [
+     "video game",
+     "video games"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d53a1396dbbab3ac7eaa38a0": {
+   "applicability": "applies",
+   "contextual_meaning": "Video games generally as a category in which people may or may not show interest.",
+   "evidence": [
+    "80 percent of mass shooters showed no interest in video games, researcher says"
+   ],
+   "intended_target_description": "The general concept of a video game.",
+   "occurrence_id": "reddit:post:83cyf7:3",
+   "retrieval_hints": {
+    "attributes": [
+     "object of interest"
+    ],
+    "names": [
+     "video game",
+     "video games"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e9fdebbb46645b71c4cebf0e": {
+   "applicability": "applies",
+   "contextual_meaning": "Video games as a generic class of works allegedly being altered by AI during gameplay; no particular game or platform is identified.",
+   "evidence": [
+    "Leaked documents showing they're using AI to change video games DURING gameplay to force micro-transactions"
+   ],
+   "intended_target_description": "The general concept of a video game.",
+   "occurrence_id": "reddit:post:7qky8p:3",
+   "retrieval_hints": {
+    "attributes": [
+     "modified during gameplay",
+     "associated with micro-transactions"
+    ],
+    "names": [
+     "video game",
+     "video games"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ef660debdcf2bfe3d74a1e8d": {
+   "applicability": "applies",
+   "contextual_meaning": "Video games generally, played as a morning activity rather than any identified game.",
+   "evidence": [
+    "Told my son to play outside after a morning of video games..."
+   ],
+   "intended_target_description": "The general concept of a video game.",
+   "occurrence_id": "reddit:post:7nybgq:3",
+   "retrieval_hints": {
+    "attributes": [
+     "interactive electronic games"
+    ],
+    "names": [
+     "video game",
+     "video games"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

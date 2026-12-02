@@ -1,0 +1,174 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-attorney-general",
+ "convention": {
+  "statement": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Attorney General",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Apply to occurrences of “Attorney General.” Link each occurrence contextually to the specific entity it denotes, or to the general concept attorney general (Q1501926) when used generically. If it has no referent or its referent cannot be established, require no link.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Attorney General"
+    ],
+    "clause": "the word Attorney General",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to in context: a particular work, event, organization, person, or group when one is denoted; otherwise the general concept attorney general (Q1501926).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+    "kind": "target",
+    "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “Attorney General” to the specific person or other entity it denotes in context, using the general concept only for genuinely generic references.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Attorney General Eric H. Holder Jr.”: title before a person’s name (The mention is an official title that forms a noun phrase with the officeholder’s name): Link to the person named immediately after the title. Example: “and detonate them in the following days. Attorney General Eric H. Holder Jr. said at”.",
+    "kind": "target",
+    "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “The Attorney General, Lord Goldsmith”: office title with an appositive name (The definite office title refers to the person identified by the following appositive name): Link to the person identified by the name immediately following the title. Example: “for dealing with people wearing masks\". The Attorney General , Lord Goldsmith, is preparing a”.",
+    "kind": "target",
+    "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “Attorney General” to the specific person or other entity it denotes in context, using the general concept only for genuinely generic references.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Attorney General Eric H. Holder Jr.”: title before a person’s name",
+    "description": "The mention is an official title that forms a noun phrase with the officeholder’s name.",
+    "occurrence_ids": [
+     "mewsli:en-157851:6",
+     "mewsli:en-33030:2",
+     "mewsli:en-40238:14"
+    ],
+    "treatment": "Link to the person named immediately after the title.",
+    "basis": "stated",
+    "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+    "literal_treatment": "",
+    "quote": "and detonate them in the following days. Attorney General Eric H. Holder Jr. said at",
+    "quote_occurrence_id": "mewsli:en-157851:6",
+    "requirement": {
+     "text": "Usage “Attorney General Eric H. Holder Jr.”: title before a person’s name (The mention is an official title that forms a noun phrase with the officeholder’s name): Link to the person named immediately after the title. Example: “and detonate them in the following days. Attorney General Eric H. Holder Jr. said at”.",
+     "kind": "target",
+     "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“The Attorney General, Lord Goldsmith”: office title with an appositive name",
+    "description": "The definite office title refers to the person identified by the following appositive name.",
+    "occurrence_ids": [
+     "mewsli:en-53513:4"
+    ],
+    "treatment": "Link to the person identified by the name immediately following the title.",
+    "basis": "stated",
+    "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+    "literal_treatment": "",
+    "quote": "for dealing with people wearing masks\". The Attorney General , Lord Goldsmith, is preparing a",
+    "quote_occurrence_id": "mewsli:en-53513:4",
+    "requirement": {
+     "text": "Usage “The Attorney General, Lord Goldsmith”: office title with an appositive name (The definite office title refers to the person identified by the following appositive name): Link to the person identified by the name immediately following the title. Example: “for dealing with people wearing masks\". The Attorney General , Lord Goldsmith, is preparing a”.",
+     "kind": "target",
+     "clause": "“Attorney General” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept attorney general (Wikidata Q1501926).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “Attorney General” to the specific person or other entity it denotes in context, using the general concept only for genuinely generic references.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.708,
+  "P1": 8.799,
+  "fidelity": 3.002
+ },
+ "recorded_at": "2026-11-26T06:02:53+00:00"
+}

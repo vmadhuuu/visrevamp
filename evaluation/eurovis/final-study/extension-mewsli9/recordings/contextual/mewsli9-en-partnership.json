@@ -1,0 +1,118 @@
+{
+ "checks": {},
+ "choices": {
+  "005af075ad57ef44025922d4": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "However Tillakaratne Dilshan and Jehan Mubarak shared a partnership of 51 runs from the last five overs to help Sri Lanka reach 147-5."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-80092:9",
+   "reason": "The mention denotes the particular 51-run batting stand between Dilshan and Mubarak. Q3366996 is the general cricket term rather than this specific stand, which is absent from the candidates."
+  },
+  "4e6c1392fee12f98c8e2ed13": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Kevin Pietersen and Paul Collingwood shared a partnership of 100 runs.",
+    "Pietersen hit 79 runs off 37 balls, while Paul Collingwood was run out for 37."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-79671:3",
+   "reason": "The mention denotes the particular 100-run batting stand between Pietersen and Collingwood. Q3366996 is the general cricket term rather than this specific stand, which is absent from the candidates."
+  },
+  "af4a26b2ab70188aeb4ed8ab": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Shivnarine Chanderpaul and Devon Smith steadied the ship with a 95 run partnership."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-79659:5",
+   "reason": "The mention denotes the particular 95-run batting stand between Chanderpaul and Devon Smith, not the general cricket term, an innings, or any other supplied entity. That specific stand is absent from the candidates."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "00830b64a41c00e3abd01a9f": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific 51-run batting partnership shared by Tillakaratne Dilshan and Jehan Mubarak in the reported Sri Lanka–Bangladesh match.",
+   "evidence": [
+    "However Tillakaratne Dilshan and Jehan Mubarak shared a partnership of 51 runs from the last five overs to help Sri Lanka reach 147-5."
+   ],
+   "intended_target_description": "The particular 51-run batting stand shared by Tillakaratne Dilshan and Jehan Mubarak during the 2007 ICC World Twenty20 match between Bangladesh and Sri Lanka.",
+   "occurrence_id": "mewsli:en-80092:9",
+   "retrieval_hints": {
+    "attributes": [
+     "51 runs",
+     "made in the last five overs"
+    ],
+    "names": [],
+    "relationships": [
+     "between Tillakaratne Dilshan and Jehan Mubarak",
+     "helped Sri Lanka reach 147-5",
+     "occurred in the 2007 ICC World Twenty20 match between Bangladesh and Sri Lanka"
+    ],
+    "types": [
+     "batting partnership",
+     "cricket partnership",
+     "batting stand"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "538e70c3308d386e0a7367c2": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific 100-run batting partnership shared by Kevin Pietersen and Paul Collingwood in the reported England–Zimbabwe match.",
+   "evidence": [
+    "Kevin Pietersen and Paul Collingwood shared a partnership of 100 runs.",
+    "Pietersen hit 79 runs off 37 balls, while Paul Collingwood was run out for 37."
+   ],
+   "intended_target_description": "The particular 100-run batting stand shared by Kevin Pietersen and Paul Collingwood during the 2007 Twenty20 World Championship match between England and Zimbabwe.",
+   "occurrence_id": "mewsli:en-79671:3",
+   "retrieval_hints": {
+    "attributes": [
+     "100 runs"
+    ],
+    "names": [],
+    "relationships": [
+     "between Kevin Pietersen and Paul Collingwood",
+     "occurred in the 2007 Twenty20 World Championship match between England and Zimbabwe"
+    ],
+    "types": [
+     "batting partnership",
+     "cricket partnership",
+     "batting stand"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ce02ac48968c5d4806f77bfd": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific 95-run batting partnership between Shivnarine Chanderpaul and Devon Smith in the reported West Indies–Bangladesh match.",
+   "evidence": [
+    "Shivnarine Chanderpaul and Devon Smith steadied the ship with a 95 run partnership.",
+    "Devon Smith scored 51, while Dwayne Smith hit 29 runs off 7 balls as West Indies recovered to 164-8."
+   ],
+   "intended_target_description": "The particular 95-run batting stand shared by Shivnarine Chanderpaul and Devon Smith during the 2007 Twenty20 World Championship match between West Indies and Bangladesh.",
+   "occurrence_id": "mewsli:en-79659:5",
+   "retrieval_hints": {
+    "attributes": [
+     "95 runs"
+    ],
+    "names": [],
+    "relationships": [
+     "between Shivnarine Chanderpaul and Devon Smith",
+     "occurred in the 2007 Twenty20 World Championship match between West Indies and Bangladesh"
+    ],
+    "types": [
+     "batting partnership",
+     "cricket partnership",
+     "batting stand"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

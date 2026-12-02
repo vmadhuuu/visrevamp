@@ -1,0 +1,2381 @@
+{
+ "cases": {
+  "mewsli9-en-atom": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:01:47+00:00",
+   "finished_at": "2026-11-26T06:02:33+00:00",
+   "timing_seconds": {
+    "intent": 10.103,
+    "P1": 10.245,
+    "fidelity": 9.271,
+    "P2_stage": 15.54,
+    "planning": 0.015
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 1,
+     "no_change": 1,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "withhold": 1,
+     "keep": 1,
+     "set_entity": 1
+    },
+    "contextual": {
+     "uncertain": 1,
+     "applies": 2,
+     "assessed": 3,
+     "selected": 2,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 2,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 10.102,
+     "input_tokens": 1386.0,
+     "output_tokens": 447.0,
+     "reasoning_tokens": 132.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.244,
+     "input_tokens": 3724.0,
+     "output_tokens": 763.0,
+     "reasoning_tokens": 326.0,
+     "cached_input_tokens": 0.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 9.271,
+     "input_tokens": 919.0,
+     "output_tokens": 727.0,
+     "reasoning_tokens": 491.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.038,
+     "input_tokens": 1969.0,
+     "output_tokens": 582.0,
+     "reasoning_tokens": 127.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 3.394,
+     "input_tokens": 2664.0,
+     "output_tokens": 199.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-attorney-general": {
+   "occurrences": 4,
+   "started_at": "2026-11-26T06:02:33+00:00",
+   "finished_at": "2026-11-26T06:03:07+00:00",
+   "timing_seconds": {
+    "intent": 7.708,
+    "P1": 8.799,
+    "fidelity": 3.002,
+    "P2_stage": 13.688,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 1,
+     "not_eligible": 3
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "set_entity": 1,
+     "withhold": 3
+    },
+    "contextual": {
+     "applies": 2,
+     "uncertain": 2,
+     "assessed": 4,
+     "selected": 1,
+     "abstained": 1
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 4,
+    "calls": 2,
+    "cached": 0,
+    "selected": 1,
+    "unanswered": 0,
+    "recovery_runs": 1,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 7.705,
+     "input_tokens": 1529.0,
+     "output_tokens": 678.0,
+     "reasoning_tokens": 272.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.796,
+     "input_tokens": 3809.0,
+     "output_tokens": 811.0,
+     "reasoning_tokens": 341.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.002,
+     "input_tokens": 939.0,
+     "output_tokens": 129.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.5,
+     "input_tokens": 2206.0,
+     "output_tokens": 576.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 3.566,
+     "input_tokens": 2744.0,
+     "output_tokens": 197.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-civil-war": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:03:07+00:00",
+   "finished_at": "2026-11-26T06:03:41+00:00",
+   "timing_seconds": {
+    "intent": 6.521,
+    "P1": 8.589,
+    "fidelity": 4.374,
+    "P2_stage": 13.618,
+    "planning": 0.002
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 2,
+     "not_eligible": 1
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "keep": 2,
+     "withhold": 1
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 2,
+     "abstained": 1
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 2,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 6.52,
+     "input_tokens": 1378.0,
+     "output_tokens": 564.0,
+     "reasoning_tokens": 149.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.586,
+     "input_tokens": 3759.0,
+     "output_tokens": 807.0,
+     "reasoning_tokens": 307.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 4.374,
+     "input_tokens": 964.0,
+     "output_tokens": 288.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 6.62,
+     "input_tokens": 2021.0,
+     "output_tokens": 662.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.325,
+     "input_tokens": 3636.0,
+     "output_tokens": 337.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-coast-guard": {
+   "occurrences": 4,
+   "started_at": "2026-11-26T06:03:41+00:00",
+   "finished_at": "2026-11-26T06:04:16+00:00",
+   "timing_seconds": {
+    "intent": 7.147,
+    "P1": 8.855,
+    "fidelity": 2.842,
+    "P2_stage": 15.458,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 1,
+     "no_change": 3
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "set_entity": 1,
+     "keep": 3
+    },
+    "contextual": {
+     "applies": 4,
+     "assessed": 4,
+     "selected": 4,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 4,
+    "calls": 2,
+    "cached": 0,
+    "selected": 4,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 7.146,
+     "input_tokens": 1511.0,
+     "output_tokens": 550.0,
+     "reasoning_tokens": 139.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.853,
+     "input_tokens": 3814.0,
+     "output_tokens": 779.0,
+     "reasoning_tokens": 315.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 2.841,
+     "input_tokens": 957.0,
+     "output_tokens": 129.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.614,
+     "input_tokens": 2190.0,
+     "output_tokens": 814.0,
+     "reasoning_tokens": 108.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.685,
+     "input_tokens": 4391.0,
+     "output_tokens": 400.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-earthquake": {
+   "occurrences": 13,
+   "started_at": "2026-11-26T06:04:16+00:00",
+   "finished_at": "2026-11-26T06:05:18+00:00",
+   "timing_seconds": {
+    "intent": 5.999,
+    "P1": 8.83,
+    "fidelity": 2.937,
+    "P2_stage": 42.673,
+    "planning": 0.035
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 9,
+     "no_change": 3,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "withhold": 9,
+     "keep": 3,
+     "set_entity": 1
+    },
+    "contextual": {
+     "applies": 13,
+     "assessed": 13,
+     "selected": 4,
+     "abstained": 9
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 13,
+    "calls": 5,
+    "cached": 0,
+    "selected": 4,
+    "unanswered": 0,
+    "recovery_runs": 5,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 5.997,
+     "input_tokens": 2638.0,
+     "output_tokens": 558.0,
+     "reasoning_tokens": 109.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.829,
+     "input_tokens": 3995.0,
+     "output_tokens": 757.0,
+     "reasoning_tokens": 301.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 2.934,
+     "input_tokens": 944.0,
+     "output_tokens": 148.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 22.189999999999998,
+     "input_tokens": 5152.0,
+     "output_tokens": 3087.0,
+     "reasoning_tokens": 218.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 22.022,
+     "input_tokens": 18433.0,
+     "output_tokens": 2704.0,
+     "reasoning_tokens": 315.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-first-lady": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:05:18+00:00",
+   "finished_at": "2026-11-26T06:05:55+00:00",
+   "timing_seconds": {
+    "intent": 7.681,
+    "P1": 8.879,
+    "fidelity": 5.332,
+    "P2_stage": 14.094,
+    "planning": 0.664
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 3
+    },
+    "proposed_changes": 3,
+    "actions": {
+     "set_entity": 3
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 3,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 3,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 7.679,
+     "input_tokens": 1356.0,
+     "output_tokens": 612.0,
+     "reasoning_tokens": 268.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.877,
+     "input_tokens": 3726.0,
+     "output_tokens": 862.0,
+     "reasoning_tokens": 377.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 5.331,
+     "input_tokens": 942.0,
+     "output_tokens": 367.0,
+     "reasoning_tokens": 110.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.397,
+     "input_tokens": 1936.0,
+     "output_tokens": 633.0,
+     "reasoning_tokens": 152.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 3.44,
+     "input_tokens": 3727.0,
+     "output_tokens": 231.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-foreign-minister": {
+   "occurrences": 4,
+   "started_at": "2026-11-26T06:05:55+00:00",
+   "finished_at": "2026-11-26T06:06:28+00:00",
+   "timing_seconds": {
+    "intent": 5.288,
+    "P1": 7.947,
+    "fidelity": 3.319,
+    "P2_stage": 15.248,
+    "planning": 0.006
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 4
+    },
+    "proposed_changes": 4,
+    "actions": {
+     "set_entity": 4
+    },
+    "contextual": {
+     "applies": 4,
+     "assessed": 4,
+     "selected": 4,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 4,
+    "calls": 2,
+    "cached": 0,
+    "selected": 4,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 5.286,
+     "input_tokens": 1462.0,
+     "output_tokens": 356.0,
+     "reasoning_tokens": 124.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 7.945,
+     "input_tokens": 3706.0,
+     "output_tokens": 744.0,
+     "reasoning_tokens": 262.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.318,
+     "input_tokens": 895.0,
+     "output_tokens": 181.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 9.104,
+     "input_tokens": 2060.0,
+     "output_tokens": 982.0,
+     "reasoning_tokens": 266.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.02,
+     "input_tokens": 3938.0,
+     "output_tokens": 352.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-general-assembly": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:06:28+00:00",
+   "finished_at": "2026-11-26T06:07:09+00:00",
+   "timing_seconds": {
+    "intent": 8.432,
+    "P1": 9.042,
+    "fidelity": 8.981,
+    "P2_stage": 13.429,
+    "planning": 0.373
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 1,
+     "no_change": 2
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "set_entity": 1,
+     "keep": 2
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 3,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 3,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 8.431,
+     "input_tokens": 1332.0,
+     "output_tokens": 664.0,
+     "reasoning_tokens": 261.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.035,
+     "input_tokens": 3749.0,
+     "output_tokens": 803.0,
+     "reasoning_tokens": 361.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 8.98,
+     "input_tokens": 931.0,
+     "output_tokens": 754.0,
+     "reasoning_tokens": 449.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 6.598,
+     "input_tokens": 1901.0,
+     "output_tokens": 656.0,
+     "reasoning_tokens": 96.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 3.901,
+     "input_tokens": 3609.0,
+     "output_tokens": 324.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-independence": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:07:09+00:00",
+   "finished_at": "2026-11-26T06:07:48+00:00",
+   "timing_seconds": {
+    "intent": 6.318,
+    "P1": 10.505,
+    "fidelity": 7.385,
+    "P2_stage": 14.492,
+    "planning": 0.112
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 2,
+     "no_change": 1
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "withhold": 2,
+     "keep": 1
+    },
+    "contextual": {
+     "applies": 2,
+     "uncertain": 1,
+     "assessed": 3,
+     "selected": 1,
+     "abstained": 1
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 1,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 6.316,
+     "input_tokens": 1348.0,
+     "output_tokens": 533.0,
+     "reasoning_tokens": 228.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.503,
+     "input_tokens": 3745.0,
+     "output_tokens": 950.0,
+     "reasoning_tokens": 396.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 7.384,
+     "input_tokens": 969.0,
+     "output_tokens": 613.0,
+     "reasoning_tokens": 303.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.808,
+     "input_tokens": 1938.0,
+     "output_tokens": 719.0,
+     "reasoning_tokens": 185.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.074,
+     "input_tokens": 2615.0,
+     "output_tokens": 245.0,
+     "reasoning_tokens": 52.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-mayor": {
+   "occurrences": 4,
+   "started_at": "2026-11-26T06:07:48+00:00",
+   "finished_at": "2026-11-26T06:08:26+00:00",
+   "timing_seconds": {
+    "intent": 7.603,
+    "P1": 9.576,
+    "fidelity": 5.384,
+    "P2_stage": 13.577,
+    "planning": 0.006
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 1,
+     "eligible": 3
+    },
+    "proposed_changes": 3,
+    "actions": {
+     "withhold": 1,
+     "set_entity": 3
+    },
+    "contextual": {
+     "applies": 4,
+     "assessed": 4,
+     "selected": 3,
+     "abstained": 1
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 4,
+    "calls": 2,
+    "cached": 0,
+    "selected": 3,
+    "unanswered": 0,
+    "recovery_runs": 1,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 7.601,
+     "input_tokens": 1490.0,
+     "output_tokens": 600.0,
+     "reasoning_tokens": 224.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.574,
+     "input_tokens": 3827.0,
+     "output_tokens": 861.0,
+     "reasoning_tokens": 417.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 5.382,
+     "input_tokens": 908.0,
+     "output_tokens": 396.0,
+     "reasoning_tokens": 158.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 6.984,
+     "input_tokens": 2079.0,
+     "output_tokens": 676.0,
+     "reasoning_tokens": 94.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.353,
+     "input_tokens": 4073.0,
+     "output_tokens": 355.0,
+     "reasoning_tokens": 42.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-opera": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:08:26+00:00",
+   "finished_at": "2026-11-26T06:09:05+00:00",
+   "timing_seconds": {
+    "intent": 6.99,
+    "P1": 10.517,
+    "fidelity": 6.093,
+    "P2_stage": 14.614,
+    "planning": 0.004
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 1,
+     "no_change": 2
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "withhold": 1,
+     "keep": 2
+    },
+    "contextual": {
+     "uncertain": 1,
+     "applies": 2,
+     "assessed": 3,
+     "selected": 2,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 2,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 6.985,
+     "input_tokens": 1333.0,
+     "output_tokens": 632.0,
+     "reasoning_tokens": 172.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.511,
+     "input_tokens": 3821.0,
+     "output_tokens": 809.0,
+     "reasoning_tokens": 342.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 6.092,
+     "input_tokens": 977.0,
+     "output_tokens": 465.0,
+     "reasoning_tokens": 186.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 6.677,
+     "input_tokens": 2038.0,
+     "output_tokens": 590.0,
+     "reasoning_tokens": 133.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 3.181,
+     "input_tokens": 2697.0,
+     "output_tokens": 193.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-oxygen": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:09:05+00:00",
+   "finished_at": "2026-11-26T06:09:35+00:00",
+   "timing_seconds": {
+    "intent": 5.641,
+    "P1": 8.477,
+    "fidelity": 2.769,
+    "P2_stage": 12.138,
+    "planning": 0.009
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 3
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "keep": 3
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 3,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 3,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 5.639,
+     "input_tokens": 1377.0,
+     "output_tokens": 423.0,
+     "reasoning_tokens": 103.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.475,
+     "input_tokens": 3731.0,
+     "output_tokens": 721.0,
+     "reasoning_tokens": 314.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 2.768,
+     "input_tokens": 905.0,
+     "output_tokens": 129.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 5.386,
+     "input_tokens": 1945.0,
+     "output_tokens": 475.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 3.736,
+     "input_tokens": 3586.0,
+     "output_tokens": 276.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-parliament": {
+   "occurrences": 4,
+   "started_at": "2026-11-26T06:09:35+00:00",
+   "finished_at": "2026-11-26T06:10:15+00:00",
+   "timing_seconds": {
+    "intent": 8.942,
+    "P1": 8.842,
+    "fidelity": 3.737,
+    "P2_stage": 17.702,
+    "planning": 0.007
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 2,
+     "eligible": 2
+    },
+    "proposed_changes": 2,
+    "actions": {
+     "keep": 2,
+     "set_entity": 2
+    },
+    "contextual": {
+     "applies": 4,
+     "assessed": 4,
+     "selected": 4,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 4,
+    "calls": 2,
+    "cached": 0,
+    "selected": 4,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 8.941,
+     "input_tokens": 1431.0,
+     "output_tokens": 672.0,
+     "reasoning_tokens": 287.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.841,
+     "input_tokens": 3793.0,
+     "output_tokens": 807.0,
+     "reasoning_tokens": 346.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.734,
+     "input_tokens": 928.0,
+     "output_tokens": 216.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 9.185,
+     "input_tokens": 2071.0,
+     "output_tokens": 930.0,
+     "reasoning_tokens": 239.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 5.258,
+     "input_tokens": 4354.0,
+     "output_tokens": 367.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-partnership": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:10:16+00:00",
+   "finished_at": "2026-11-26T06:10:47+00:00",
+   "timing_seconds": {
+    "intent": 4.702,
+    "P1": 9.388,
+    "fidelity": 3.345,
+    "P2_stage": 12.979,
+    "planning": 0.007
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 3
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "withhold": 3
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 0,
+     "abstained": 3
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 0,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 4.701,
+     "input_tokens": 1470.0,
+     "output_tokens": 316.0,
+     "reasoning_tokens": 74.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.387,
+     "input_tokens": 3694.0,
+     "output_tokens": 886.0,
+     "reasoning_tokens": 387.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.343,
+     "input_tokens": 918.0,
+     "output_tokens": 129.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.346,
+     "input_tokens": 2045.0,
+     "output_tokens": 787.0,
+     "reasoning_tokens": 130.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.724,
+     "input_tokens": 3127.0,
+     "output_tokens": 396.0,
+     "reasoning_tokens": 46.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-referendum": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:10:47+00:00",
+   "finished_at": "2026-11-26T06:11:26+00:00",
+   "timing_seconds": {
+    "intent": 7.42,
+    "P1": 7.791,
+    "fidelity": 8.037,
+    "P2_stage": 15.271,
+    "planning": 0.004
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 2,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "withhold": 2,
+     "set_entity": 1
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 1,
+     "abstained": 2
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 2,
+    "cached": 0,
+    "selected": 1,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 7.419,
+     "input_tokens": 1398.0,
+     "output_tokens": 630.0,
+     "reasoning_tokens": 221.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 7.789,
+     "input_tokens": 3741.0,
+     "output_tokens": 769.0,
+     "reasoning_tokens": 212.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 8.037,
+     "input_tokens": 965.0,
+     "output_tokens": 568.0,
+     "reasoning_tokens": 361.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 7.013,
+     "input_tokens": 2025.0,
+     "output_tokens": 741.0,
+     "reasoning_tokens": 103.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 5.824,
+     "input_tokens": 3289.0,
+     "output_tokens": 469.0,
+     "reasoning_tokens": 72.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-senate": {
+   "occurrences": 3,
+   "started_at": "2026-11-26T06:11:26+00:00",
+   "finished_at": "2026-11-26T06:12:04+00:00",
+   "timing_seconds": {
+    "intent": 4.851,
+    "P1": 8.266,
+    "fidelity": 3.461,
+    "P2_stage": 19.154,
+    "planning": 0.815
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 1,
+     "not_eligible": 2
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "keep": 1,
+     "withhold": 2
+    },
+    "contextual": {
+     "applies": 3,
+     "assessed": 3,
+     "selected": 1,
+     "abstained": 2
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 3,
+    "calls": 3,
+    "cached": 0,
+    "selected": 1,
+    "unanswered": 0,
+    "recovery_runs": 2,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 4.85,
+     "input_tokens": 1389.0,
+     "output_tokens": 304.0,
+     "reasoning_tokens": 67.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.264,
+     "input_tokens": 3629.0,
+     "output_tokens": 766.0,
+     "reasoning_tokens": 304.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.459,
+     "input_tokens": 895.0,
+     "output_tokens": 191.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 6.15,
+     "input_tokens": 1938.0,
+     "output_tokens": 619.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 9.673,
+     "input_tokens": 6445.0,
+     "output_tokens": 567.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mewsli9-en-supreme-court": {
+   "occurrences": 4,
+   "started_at": "2026-11-26T06:12:04+00:00",
+   "finished_at": "2026-11-26T06:12:47+00:00",
+   "timing_seconds": {
+    "intent": 8.705,
+    "P1": 9.628,
+    "fidelity": 5.387,
+    "P2_stage": 19.075,
+    "planning": 0.006
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 3,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "keep": 3,
+     "set_entity": 1
+    },
+    "contextual": {
+     "applies": 4,
+     "assessed": 4,
+     "selected": 4,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 4,
+    "calls": 2,
+    "cached": 0,
+    "selected": 4,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 8.705,
+     "input_tokens": 1446.0,
+     "output_tokens": 636.0,
+     "reasoning_tokens": 233.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.627,
+     "input_tokens": 3841.0,
+     "output_tokens": 922.0,
+     "reasoning_tokens": 462.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 5.386,
+     "input_tokens": 936.0,
+     "output_tokens": 411.0,
+     "reasoning_tokens": 152.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 9.485,
+     "input_tokens": 2089.0,
+     "output_tokens": 940.0,
+     "reasoning_tokens": 303.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 4.058,
+     "input_tokens": 4376.0,
+     "output_tokens": 366.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  }
+ },
+ "errors": {},
+ "model": "gpt-5.6-sol",
+ "reasoning_effort": "low",
+ "started_at": "2026-11-26T06:01:47+00:00",
+ "host": {
+  "machine": "arm64",
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "python": "3.12.2"
+ },
+ "calls": [
+  {
+   "case": "mewsli9-en-atom",
+   "stage": "intent",
+   "seconds": 10.102,
+   "input_tokens": 1386,
+   "output_tokens": 447,
+   "reasoning_tokens": 132,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-atom",
+   "stage": "P1",
+   "seconds": 10.244,
+   "input_tokens": 3724,
+   "output_tokens": 763,
+   "reasoning_tokens": 326,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-atom",
+   "stage": "fidelity",
+   "seconds": 9.271,
+   "input_tokens": 919,
+   "output_tokens": 727,
+   "reasoning_tokens": 491,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-atom",
+   "stage": "P2a",
+   "seconds": 7.038,
+   "input_tokens": 1969,
+   "output_tokens": 582,
+   "reasoning_tokens": 127,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-atom",
+   "stage": "P2b",
+   "seconds": 3.394,
+   "input_tokens": 2664,
+   "output_tokens": 199,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-attorney-general",
+   "stage": "intent",
+   "seconds": 7.705,
+   "input_tokens": 1529,
+   "output_tokens": 678,
+   "reasoning_tokens": 272,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-attorney-general",
+   "stage": "P1",
+   "seconds": 8.796,
+   "input_tokens": 3809,
+   "output_tokens": 811,
+   "reasoning_tokens": 341,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-attorney-general",
+   "stage": "fidelity",
+   "seconds": 3.002,
+   "input_tokens": 939,
+   "output_tokens": 129,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-attorney-general",
+   "stage": "P2a",
+   "seconds": 7.5,
+   "input_tokens": 2206,
+   "output_tokens": 576,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-attorney-general",
+   "stage": "P2b",
+   "seconds": 3.566,
+   "input_tokens": 2744,
+   "output_tokens": 197,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-civil-war",
+   "stage": "intent",
+   "seconds": 6.52,
+   "input_tokens": 1378,
+   "output_tokens": 564,
+   "reasoning_tokens": 149,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-civil-war",
+   "stage": "P1",
+   "seconds": 8.586,
+   "input_tokens": 3759,
+   "output_tokens": 807,
+   "reasoning_tokens": 307,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-civil-war",
+   "stage": "fidelity",
+   "seconds": 4.374,
+   "input_tokens": 964,
+   "output_tokens": 288,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-civil-war",
+   "stage": "P2a",
+   "seconds": 6.62,
+   "input_tokens": 2021,
+   "output_tokens": 662,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-civil-war",
+   "stage": "P2b",
+   "seconds": 4.325,
+   "input_tokens": 3636,
+   "output_tokens": 337,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-coast-guard",
+   "stage": "intent",
+   "seconds": 7.146,
+   "input_tokens": 1511,
+   "output_tokens": 550,
+   "reasoning_tokens": 139,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-coast-guard",
+   "stage": "P1",
+   "seconds": 8.853,
+   "input_tokens": 3814,
+   "output_tokens": 779,
+   "reasoning_tokens": 315,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-coast-guard",
+   "stage": "fidelity",
+   "seconds": 2.841,
+   "input_tokens": 957,
+   "output_tokens": 129,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-coast-guard",
+   "stage": "P2a",
+   "seconds": 7.614,
+   "input_tokens": 2190,
+   "output_tokens": 814,
+   "reasoning_tokens": 108,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-coast-guard",
+   "stage": "P2b",
+   "seconds": 4.685,
+   "input_tokens": 4391,
+   "output_tokens": 400,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "intent",
+   "seconds": 5.997,
+   "input_tokens": 2638,
+   "output_tokens": 558,
+   "reasoning_tokens": 109,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "P1",
+   "seconds": 8.829,
+   "input_tokens": 3995,
+   "output_tokens": 757,
+   "reasoning_tokens": 301,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "fidelity",
+   "seconds": 2.934,
+   "input_tokens": 944,
+   "output_tokens": 148,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "P2a",
+   "seconds": 9.206,
+   "input_tokens": 2342,
+   "output_tokens": 1257,
+   "reasoning_tokens": 91,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "P2a",
+   "seconds": 12.984,
+   "input_tokens": 2810,
+   "output_tokens": 1830,
+   "reasoning_tokens": 127,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "P2b",
+   "seconds": 6.368,
+   "input_tokens": 4825,
+   "output_tokens": 752,
+   "reasoning_tokens": 73,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "P2b",
+   "seconds": 9.359,
+   "input_tokens": 7239,
+   "output_tokens": 1176,
+   "reasoning_tokens": 209,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-earthquake",
+   "stage": "P2b",
+   "seconds": 6.295,
+   "input_tokens": 6369,
+   "output_tokens": 776,
+   "reasoning_tokens": 33,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-first-lady",
+   "stage": "intent",
+   "seconds": 7.679,
+   "input_tokens": 1356,
+   "output_tokens": 612,
+   "reasoning_tokens": 268,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-first-lady",
+   "stage": "P1",
+   "seconds": 8.877,
+   "input_tokens": 3726,
+   "output_tokens": 862,
+   "reasoning_tokens": 377,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-first-lady",
+   "stage": "fidelity",
+   "seconds": 5.331,
+   "input_tokens": 942,
+   "output_tokens": 367,
+   "reasoning_tokens": 110,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-first-lady",
+   "stage": "P2a",
+   "seconds": 7.397,
+   "input_tokens": 1936,
+   "output_tokens": 633,
+   "reasoning_tokens": 152,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-first-lady",
+   "stage": "P2b",
+   "seconds": 3.44,
+   "input_tokens": 3727,
+   "output_tokens": 231,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-foreign-minister",
+   "stage": "intent",
+   "seconds": 5.286,
+   "input_tokens": 1462,
+   "output_tokens": 356,
+   "reasoning_tokens": 124,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-foreign-minister",
+   "stage": "P1",
+   "seconds": 7.945,
+   "input_tokens": 3706,
+   "output_tokens": 744,
+   "reasoning_tokens": 262,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-foreign-minister",
+   "stage": "fidelity",
+   "seconds": 3.318,
+   "input_tokens": 895,
+   "output_tokens": 181,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-foreign-minister",
+   "stage": "P2a",
+   "seconds": 9.104,
+   "input_tokens": 2060,
+   "output_tokens": 982,
+   "reasoning_tokens": 266,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-foreign-minister",
+   "stage": "P2b",
+   "seconds": 4.02,
+   "input_tokens": 3938,
+   "output_tokens": 352,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-general-assembly",
+   "stage": "intent",
+   "seconds": 8.431,
+   "input_tokens": 1332,
+   "output_tokens": 664,
+   "reasoning_tokens": 261,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-general-assembly",
+   "stage": "P1",
+   "seconds": 9.035,
+   "input_tokens": 3749,
+   "output_tokens": 803,
+   "reasoning_tokens": 361,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-general-assembly",
+   "stage": "fidelity",
+   "seconds": 8.98,
+   "input_tokens": 931,
+   "output_tokens": 754,
+   "reasoning_tokens": 449,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-general-assembly",
+   "stage": "P2a",
+   "seconds": 6.598,
+   "input_tokens": 1901,
+   "output_tokens": 656,
+   "reasoning_tokens": 96,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-general-assembly",
+   "stage": "P2b",
+   "seconds": 3.901,
+   "input_tokens": 3609,
+   "output_tokens": 324,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-independence",
+   "stage": "intent",
+   "seconds": 6.316,
+   "input_tokens": 1348,
+   "output_tokens": 533,
+   "reasoning_tokens": 228,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-independence",
+   "stage": "P1",
+   "seconds": 10.503,
+   "input_tokens": 3745,
+   "output_tokens": 950,
+   "reasoning_tokens": 396,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-independence",
+   "stage": "fidelity",
+   "seconds": 7.384,
+   "input_tokens": 969,
+   "output_tokens": 613,
+   "reasoning_tokens": 303,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-independence",
+   "stage": "P2a",
+   "seconds": 7.808,
+   "input_tokens": 1938,
+   "output_tokens": 719,
+   "reasoning_tokens": 185,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-independence",
+   "stage": "P2b",
+   "seconds": 4.074,
+   "input_tokens": 2615,
+   "output_tokens": 245,
+   "reasoning_tokens": 52,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-mayor",
+   "stage": "intent",
+   "seconds": 7.601,
+   "input_tokens": 1490,
+   "output_tokens": 600,
+   "reasoning_tokens": 224,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-mayor",
+   "stage": "P1",
+   "seconds": 9.574,
+   "input_tokens": 3827,
+   "output_tokens": 861,
+   "reasoning_tokens": 417,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-mayor",
+   "stage": "fidelity",
+   "seconds": 5.382,
+   "input_tokens": 908,
+   "output_tokens": 396,
+   "reasoning_tokens": 158,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-mayor",
+   "stage": "P2a",
+   "seconds": 6.984,
+   "input_tokens": 2079,
+   "output_tokens": 676,
+   "reasoning_tokens": 94,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-mayor",
+   "stage": "P2b",
+   "seconds": 4.353,
+   "input_tokens": 4073,
+   "output_tokens": 355,
+   "reasoning_tokens": 42,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-opera",
+   "stage": "intent",
+   "seconds": 6.985,
+   "input_tokens": 1333,
+   "output_tokens": 632,
+   "reasoning_tokens": 172,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-opera",
+   "stage": "P1",
+   "seconds": 10.511,
+   "input_tokens": 3821,
+   "output_tokens": 809,
+   "reasoning_tokens": 342,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-opera",
+   "stage": "fidelity",
+   "seconds": 6.092,
+   "input_tokens": 977,
+   "output_tokens": 465,
+   "reasoning_tokens": 186,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-opera",
+   "stage": "P2a",
+   "seconds": 6.677,
+   "input_tokens": 2038,
+   "output_tokens": 590,
+   "reasoning_tokens": 133,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-opera",
+   "stage": "P2b",
+   "seconds": 3.181,
+   "input_tokens": 2697,
+   "output_tokens": 193,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-oxygen",
+   "stage": "intent",
+   "seconds": 5.639,
+   "input_tokens": 1377,
+   "output_tokens": 423,
+   "reasoning_tokens": 103,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-oxygen",
+   "stage": "P1",
+   "seconds": 8.475,
+   "input_tokens": 3731,
+   "output_tokens": 721,
+   "reasoning_tokens": 314,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-oxygen",
+   "stage": "fidelity",
+   "seconds": 2.768,
+   "input_tokens": 905,
+   "output_tokens": 129,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-oxygen",
+   "stage": "P2a",
+   "seconds": 5.386,
+   "input_tokens": 1945,
+   "output_tokens": 475,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-oxygen",
+   "stage": "P2b",
+   "seconds": 3.736,
+   "input_tokens": 3586,
+   "output_tokens": 276,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-parliament",
+   "stage": "intent",
+   "seconds": 8.941,
+   "input_tokens": 1431,
+   "output_tokens": 672,
+   "reasoning_tokens": 287,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-parliament",
+   "stage": "P1",
+   "seconds": 8.841,
+   "input_tokens": 3793,
+   "output_tokens": 807,
+   "reasoning_tokens": 346,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-parliament",
+   "stage": "fidelity",
+   "seconds": 3.734,
+   "input_tokens": 928,
+   "output_tokens": 216,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-parliament",
+   "stage": "P2a",
+   "seconds": 9.185,
+   "input_tokens": 2071,
+   "output_tokens": 930,
+   "reasoning_tokens": 239,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-parliament",
+   "stage": "P2b",
+   "seconds": 5.258,
+   "input_tokens": 4354,
+   "output_tokens": 367,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-partnership",
+   "stage": "intent",
+   "seconds": 4.701,
+   "input_tokens": 1470,
+   "output_tokens": 316,
+   "reasoning_tokens": 74,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-partnership",
+   "stage": "P1",
+   "seconds": 9.387,
+   "input_tokens": 3694,
+   "output_tokens": 886,
+   "reasoning_tokens": 387,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-partnership",
+   "stage": "fidelity",
+   "seconds": 3.343,
+   "input_tokens": 918,
+   "output_tokens": 129,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-partnership",
+   "stage": "P2a",
+   "seconds": 7.346,
+   "input_tokens": 2045,
+   "output_tokens": 787,
+   "reasoning_tokens": 130,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-partnership",
+   "stage": "P2b",
+   "seconds": 4.724,
+   "input_tokens": 3127,
+   "output_tokens": 396,
+   "reasoning_tokens": 46,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-referendum",
+   "stage": "intent",
+   "seconds": 7.419,
+   "input_tokens": 1398,
+   "output_tokens": 630,
+   "reasoning_tokens": 221,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-referendum",
+   "stage": "P1",
+   "seconds": 7.789,
+   "input_tokens": 3741,
+   "output_tokens": 769,
+   "reasoning_tokens": 212,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-referendum",
+   "stage": "fidelity",
+   "seconds": 8.037,
+   "input_tokens": 965,
+   "output_tokens": 568,
+   "reasoning_tokens": 361,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-referendum",
+   "stage": "P2a",
+   "seconds": 7.013,
+   "input_tokens": 2025,
+   "output_tokens": 741,
+   "reasoning_tokens": 103,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-referendum",
+   "stage": "P2b",
+   "seconds": 5.824,
+   "input_tokens": 3289,
+   "output_tokens": 469,
+   "reasoning_tokens": 72,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-senate",
+   "stage": "intent",
+   "seconds": 4.85,
+   "input_tokens": 1389,
+   "output_tokens": 304,
+   "reasoning_tokens": 67,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-senate",
+   "stage": "P1",
+   "seconds": 8.264,
+   "input_tokens": 3629,
+   "output_tokens": 766,
+   "reasoning_tokens": 304,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-senate",
+   "stage": "fidelity",
+   "seconds": 3.459,
+   "input_tokens": 895,
+   "output_tokens": 191,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-senate",
+   "stage": "P2a",
+   "seconds": 6.15,
+   "input_tokens": 1938,
+   "output_tokens": 619,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-senate",
+   "stage": "P2b",
+   "seconds": 4.663,
+   "input_tokens": 3523,
+   "output_tokens": 326,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-senate",
+   "stage": "P2b",
+   "seconds": 5.01,
+   "input_tokens": 2922,
+   "output_tokens": 241,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-supreme-court",
+   "stage": "intent",
+   "seconds": 8.705,
+   "input_tokens": 1446,
+   "output_tokens": 636,
+   "reasoning_tokens": 233,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-supreme-court",
+   "stage": "P1",
+   "seconds": 9.627,
+   "input_tokens": 3841,
+   "output_tokens": 922,
+   "reasoning_tokens": 462,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mewsli9-en-supreme-court",
+   "stage": "fidelity",
+   "seconds": 5.386,
+   "input_tokens": 936,
+   "output_tokens": 411,
+   "reasoning_tokens": 152,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-supreme-court",
+   "stage": "P2a",
+   "seconds": 9.485,
+   "input_tokens": 2089,
+   "output_tokens": 940,
+   "reasoning_tokens": 303,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mewsli9-en-supreme-court",
+   "stage": "P2b",
+   "seconds": 4.058,
+   "input_tokens": 4376,
+   "output_tokens": 366,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  }
+ ],
+ "finished_at": "2026-11-26T06:12:47+00:00"
+}

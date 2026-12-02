@@ -160,30 +160,33 @@ describe("GovernanceOverview", () => {
       ({ key, name, available, unavailable_reason: available ? null : "not ingested", scope_label: "", dataset_id: key, table_count: 1, annotation_case_count: 1,
         annotation_types: ["CEA"], prediction_source: "model", provenance: {} }) as unknown as RealDatasetSummary;
 
+    // A research text dataset, and the hand-picked AIDA stress tests (`dataset`), a development fixture (decision 302).
+    const research = { ...dataset, id: "aida-conll-yago", name: "AIDA CoNLL-YAGO" };
     const mammotabFixture = { ...dataset, id: "mammotab", name: "MAmmoTab", modality: "table" as const, cases: [] };
     const biodivtab = { ...dataset, id: "biodivtab-r3", name: "BioDivTab", split: "SemTab 2021 R3", modality: "table" as const, cases: [] };
     const bar = (activeTextDataset: string | null, onText = vi.fn()) => render(
       <AppBar showDatasetSelector datasets={[table("mammotab25", "MAmmoTab25"), table("biodivtab", "BioDivTab", false)]} datasetKey="mammotab25"
-        onDatasetChange={vi.fn()} textDatasets={[dataset, mammotabFixture, biodivtab]} activeTextDataset={activeTextDataset} onTextDatasetChange={onText}
+        onDatasetChange={vi.fn()} textDatasets={[research, dataset, mammotabFixture, biodivtab]} activeTextDataset={activeTextDataset} onTextDatasetChange={onText}
         reviewMention="" taskTitle="" undoDisabled onUndo={vi.fn()} revertDisabled onRevert={vi.fn()} historyDisabled onOpenHistory={vi.fn()} />);
 
     it("groups text and table datasets, hides development fixtures, and disables unavailable ones", async () => {
       const onText = vi.fn();
-      bar(dataset.id, onText);
+      bar(research.id, onText);
       const user = userEvent.setup();
-      expect(screen.getByRole("combobox")).toHaveTextContent(`${dataset.name} · dev`);
+      expect(screen.getByRole("combobox")).toHaveTextContent(`${research.name} · dev`);
       await user.click(screen.getByRole("combobox"));
       const list = screen.getByRole("listbox");
       const items = [...list.querySelectorAll("li")].map((li) => li.textContent);
-      expect(items.indexOf("Text datasets")).toBeLessThan(items.indexOf(`${dataset.name} · dev`));
+      expect(items.indexOf("Text datasets")).toBeLessThan(items.indexOf(`${research.name} · dev`));
       // BioDivTab, a table dataset of the governed planner, is listed with the table datasets.
       expect(items.indexOf("Table datasets")).toBeLessThan(items.indexOf("BioDivTab · SemTab 2021 R3"));
       expect(items.indexOf("BioDivTab · SemTab 2021 R3")).toBeLessThan(items.indexOf("Legacy table workspace (machine boundary)"));
       expect(within(list).getByRole("option", { name: /^BioDivTab · unavailable/ })).toHaveAttribute("aria-disabled", "true");
       // MAmmoTab / MAmmoTab25 are development fixtures: not offered while another dataset is open.
       expect(within(list).queryByRole("option", { name: /MAmmoTab/ })).toBeNull();
+      expect(within(list).queryByRole("option", { name: new RegExp(dataset.name) })).toBeNull();
       expect(within(list).queryByText(/population/i)).toBeNull();
-      await user.click(within(list).getByRole("option", { name: `${dataset.name} · dev` }));
+      await user.click(within(list).getByRole("option", { name: `${research.name} · dev` }));
       expect(onText).not.toHaveBeenCalled(); // already active: nothing to switch
     });
 

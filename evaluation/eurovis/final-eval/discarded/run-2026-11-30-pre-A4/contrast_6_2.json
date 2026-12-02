@@ -1,0 +1,92 @@
+{
+ "primary_S5_vs_S3_harmful_test": {
+  "interpretation": "Seeds are review orders over one fixed derivation/test split: seed-bootstrap intervals describe variability across review orders, not population-level generalizability.",
+  "mewsli9-en-governor-eval": {
+   "mean_harmful_S3": 0.0,
+   "mean_harmful_S5": 0.72,
+   "paired_difference_mean": 0.72,
+   "ci95_seed_bootstrap": [
+    0.52,
+    0.88
+   ],
+   "note": "S5 minus S3; negative = fewer harmful test changes under S5",
+   "ci95_article_cluster_bootstrap": [
+    0.0,
+    2.16
+   ],
+   "test_articles": 22
+  },
+  "mammotab-liberal-eval": {
+   "mean_harmful_S3": 0.0,
+   "mean_harmful_S5": 0.0,
+   "paired_difference_mean": 0.0,
+   "ci95_seed_bootstrap": [
+    0.0,
+    0.0
+   ],
+   "note": "S5 minus S3; negative = fewer harmful test changes under S5"
+  },
+  "joint": {
+   "mean_harmful_S3": 0.0,
+   "mean_harmful_S5": 0.72,
+   "paired_difference_mean": 0.72,
+   "ci95_seed_bootstrap": [
+    0.52,
+    0.88
+   ],
+   "note": "S5 minus S3; negative = fewer harmful test changes under S5"
+  }
+ },
+ "accepted_without_verification": {
+  "mewsli9-en-governor-eval": {
+   "S2": {
+    "accepted": 284,
+    "accepted_without_verification": 284
+   },
+   "S3": {
+    "accepted": 284,
+    "accepted_without_verification": 184
+   },
+   "S4": {
+    "accepted": 71,
+    "accepted_without_verification": 71
+   },
+   "S5": {
+    "accepted": 40,
+    "accepted_without_verification": 13
+   }
+  },
+  "joint": {
+   "S2": {
+    "accepted": 404,
+    "accepted_without_verification": 404
+   },
+   "S3": {
+    "accepted": 291,
+    "accepted_without_verification": 190
+   },
+   "S4": {
+    "accepted": 114,
+    "accepted_without_verification": 114
+   },
+   "S5": {
+    "accepted": 40,
+    "accepted_without_verification": 13
+   }
+  },
+  "mammotab-liberal-eval": {
+   "S2": {
+    "accepted": 120,
+    "accepted_without_verification": 120
+   },
+   "S3": {
+    "accepted": 7,
+    "accepted_without_verification": 6
+   },
+   "S4": {
+    "accepted": 43,
+    "accepted_without_verification": 43
+   }
+  }
+ }
+}

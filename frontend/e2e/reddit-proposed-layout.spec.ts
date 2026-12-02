@@ -1,9 +1,9 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "@playwright/test";
 
-const occurrenceId = "reddit:comment:dvhbgn6:5";
+const occurrenceId = "reddit:comment:ds6pw05:4";
 const caseId = `reference-plan:${occurrenceId}`;
-const targetId = "Q27809653";
+const targetId = "Q3624078"; // sovereign state
 
 const geometry = (page: import("@playwright/test").Page) => page.getByTestId("consequence-overlay").evaluate((root) => JSON.stringify({
   points: [...root.querySelectorAll<SVGGElement>("[data-testid^='overlay-case-']")].map((item) => [item.dataset.caseId, item.getAttribute("transform")]),
@@ -11,7 +11,7 @@ const geometry = (page: import("@playwright/test").Page) => page.getByTestId("co
 }));
 
 test("Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspect exact arcs, and return to stable Context geometry", async ({ page, request }) => {
-  const fixture = JSON.parse(readFileSync(new URL("../../backend/app/reference_planner/fixtures/reddit-el-administration.json", import.meta.url), "utf8")) as {
+  const fixture = JSON.parse(readFileSync(new URL("../../backend/app/reference_planner/fixtures/reddit-el-country.json", import.meta.url), "utf8")) as {
     occurrences: Array<{ id: string; references: Record<string, { id?: string }>; predictions: Array<{ label: { id?: string }; candidates: Array<{ label: { id?: string } }> }> }>;
   };
   const occurrence = fixture.occurrences.find((item) => item.id === occurrenceId)!;
@@ -22,15 +22,15 @@ test("Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspec
     const path = new URL(item.url()).pathname;
     if (item.method() !== "GET" && !path.endsWith("/preview") && /\/decisions(?:\/|$)|\/corrections(?:\/|$)|\/(?:apply|undo)$/.test(path)) writes.push(path);
   });
-  await page.goto("/?dataset=reddit-el&plan=reddit-el-administration");
+  await page.goto("/?dataset=reddit-el&plan=reddit-el-country");
   const field = page.getByTestId("consequence-overlay");
   await expect(field.getByTestId(`overlay-case-${caseId}`)).toBeVisible();
   await field.getByTestId(`overlay-case-${caseId}`).click();
-  await expect(page.getByTestId("reference-evidence")).toContainText("administration");
+  await expect(page.getByTestId("reference-evidence")).toContainText("country");
   await page.getByTestId("intent-choice-one-mention").click();
   const panel = page.getByTestId("authority-decision-panel");
   await panel.getByTestId("other-entity").click();
-  await panel.getByTestId("candidate-search").fill("first presidency of donald trump");
+  await panel.getByTestId("candidate-search").fill("sovereign state");
   const search = page.waitForResponse((response) => response.url().includes("/entity-search") && response.ok());
   await panel.getByTestId("search-wikidata").click();
   const results = await (await search).json() as { results: Array<{ id: string }> };
@@ -38,14 +38,12 @@ test("Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspec
   await expect(panel.getByTestId("search-note")).toContainText("listed above");
   await panel.locator(`[data-testid='candidate-card'][data-key='entity:${targetId}']`).click();
   await panel.getByTestId("scope-choice-corpus").click();
-  await panel.getByLabel("Justification for applying to every mention").fill("The expression refers to the presidential administration in this scope.");
-  await panel.getByLabel("Rationale").fill("Use the retrieved presidency entity for applicable administration mentions.");
+  await panel.getByLabel("Justification for applying to every mention").fill("The expression refers to a sovereign state in this scope.");
+  await panel.getByLabel("Rationale").fill("Use the retrieved sovereign-state entity for applicable country mentions.");
   await panel.getByTestId("preview-reference-decision").click();
   await expect(field.getByTestId("overlay-count-changed")).toHaveAttribute("data-count", /[1-9]\d*/);
   const legend = field.getByTestId("entity-legend");
   await expect(legend).toContainText("before → after");
-  if (await legend.getAttribute("data-open") === "false") await legend.getByRole("button", { name: /Entities/ }).click();
-  if (await legend.getByRole("button", { name: /Show all/ }).count()) await legend.getByRole("button", { name: /Show all/ }).click();
   await expect(legend.getByTestId(`legend-entity-entity:${targetId}`)).toContainText(/\d+ → \d+/);
   const contextBefore = await geometry(page);
   await field.getByTestId("overlay-show-A").click();
@@ -78,6 +76,6 @@ test("Reddit: retrieve an off-list Wikidata entity, preview all mentions, inspec
   await field.getByTestId("overlay-layout-context").click();
   await expect(field.getByTestId("consequence-field")).toHaveAttribute("data-layout-mode", "context");
   expect(await geometry(page)).toBe(contextBefore);
-  expect(await (await request.get("/api/reference-plans/cases/reddit-el-administration/decisions")).json()).toEqual([]);
+  expect(await (await request.get("/api/reference-plans/cases/reddit-el-country/decisions")).json()).toEqual([]);
   expect(writes).toEqual([]);
 });

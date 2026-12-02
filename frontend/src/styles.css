@@ -38,3 +38,16 @@
 .outcome-arc-reveal { animation: outcome-arc-reveal 480ms ease-out both; }
 @media (prefers-reduced-motion: reduce) { .field-fade-in { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .overlay-position-transition { transition: none; } .outcome-arc-reveal { animation: none; } }
+/* A petal that receives occurrences in a regrouping (Proposed entity, A ⇄ B): emphasised while they arrive, then gone. */
+@keyframes petal-arrive { 0% { opacity: 0; } 25% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.petal-arrive { animation: petal-arrive 1400ms ease-in-out both; }
+@media (prefers-reduced-motion: reduce) { .petal-arrive { animation: none; opacity: .8; } }
+/* "View source" from View 4: the mention (or cell) View 2 now shows flashes twice, so the jump is visible. */
+@keyframes source-flash { 0%, 50%, 100% { box-shadow: 0 0 0 0 rgba(31, 95, 176, 0); } 20%, 70% { box-shadow: 0 0 0 4px rgba(31, 95, 176, .45); } }
+.source-flash { animation: source-flash 1500ms ease-in-out both; border-radius: 4px; }
+@media (prefers-reduced-motion: reduce) { .source-flash { animation: none; outline: 2px solid #1f5fb0; } }
+
+/* View 4 review suggestions: a teal ring that breathes outwards until the suggestion is opened. */
+@keyframes review-pulse { 0% { transform: scale(1); opacity: .9; } 70%, 100% { transform: scale(1.7); opacity: 0; } }
+.review-pulse { transform-box: fill-box; transform-origin: center; animation: review-pulse 1.8s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) { .review-pulse { animation: none; opacity: .5; } }

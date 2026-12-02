@@ -1,0 +1,698 @@
+{
+ "candidate_and_qid_checks": {
+  "selection_candidate_missing": 53,
+  "unverified_quotes_dropped": 94,
+  "proposals": 59,
+  "proposal_entity_targets": 59,
+  "proposal_target_has_kg_label": 59,
+  "proposal_obligations_passed": 59,
+  "selection_selected": 215,
+  "selected_in_candidate_set": 215,
+  "selection_not_run": 47
+ },
+ "fault_incomplete_kg": {
+  "mammotab-liberal": {
+   "removed_targets": [
+    "Q138345",
+    "Q241149"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 36,
+   "stage_status": "unavailable"
+  },
+  "mammotab-los-angeles": {
+   "removed_targets": [
+    "Q334634",
+    "Q743309"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 17,
+   "stage_status": "unavailable"
+  },
+  "mammotab-netherlands": {
+   "removed_targets": [
+    "Q4310949",
+    "Q55"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 55,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-game": {
+   "removed_targets": [
+    "Q25220272"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 0,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-him": {
+   "removed_targets": [
+    "Q166389",
+    "Q22686",
+    "Q23505",
+    "Q36159",
+    "Q48337",
+    "Q557730"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 0,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-history": {
+   "removed_targets": [
+    "Q1109032",
+    "Q309",
+    "Q865"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 5,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-it": {
+   "removed_targets": [
+    "Q12888135",
+    "Q23905739",
+    "Q9128"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 0,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-life": {
+   "removed_targets": [
+    "Q3"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 2,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-love": {
+   "removed_targets": [
+    "Q313316"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 0,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-man": {
+   "removed_targets": [
+    "Q133897676",
+    "Q434118",
+    "Q8441",
+    "Q928064"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 0,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-movie": {
+   "removed_targets": [
+    "Q11424",
+    "Q1187607",
+    "Q2608065",
+    "Q42048180",
+    "Q48671183",
+    "Q52951815",
+    "Q56559254",
+    "Q644554",
+    "Q834799"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 2,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-they": {
+   "removed_targets": [
+    "Q148",
+    "Q20660854",
+    "Q277633",
+    "Q29468",
+    "Q859257"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 0,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-women": {
+   "removed_targets": [
+    "Q467"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 15,
+   "stage_status": "unavailable"
+  },
+  "reddit-el-years": {
+   "removed_targets": [
+    "Q577"
+   ],
+   "proposals_after": 0,
+   "proposals_with_removed_target": [],
+   "kg_gaps_reported": 4,
+   "stage_status": "unavailable"
+  }
+ },
+ "fault_dependency_invalidation": {
+  "mammotab-liberal": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 60,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 59
+   }
+  },
+  "mammotab-los-angeles": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 40,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 39
+   }
+  },
+  "mammotab-netherlands": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 60,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 59
+   }
+  },
+  "reddit-el-game": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 12,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 11
+   }
+  },
+  "reddit-el-him": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 12,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 11
+   }
+  },
+  "reddit-el-history": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 12,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 11
+   }
+  },
+  "reddit-el-it": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 18,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 17
+   }
+  },
+  "reddit-el-life": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 9,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 8
+   }
+  },
+  "reddit-el-love": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 9,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 8
+   }
+  },
+  "reddit-el-man": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 12,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 11
+   }
+  },
+  "reddit-el-movie": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 31,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 30
+   }
+  },
+  "reddit-el-they": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 12,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 11
+   }
+  },
+  "reddit-el-women": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 18,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 17
+   }
+  },
+  "reddit-el-years": {
+   "semantic_change": {
+    "status": "unavailable",
+    "unanswered": 10,
+    "reused_any": false
+   },
+   "scope_only_change": {
+    "status": "run",
+    "unanswered": 0,
+    "assessed": 9
+   }
+  }
+ },
+ "partitions_6_2": {
+  "S3-history-general-sense": {
+   "sizes": {
+    "repair_changes": 1,
+    "scope_only": 0,
+    "unresolved": 0,
+    "unchanged": 11
+   },
+   "disjoint": true,
+   "exhaustive": true,
+   "n": 12
+  }
+ },
+ "runtime": {
+  "per_stage": {
+   "intent": {
+    "calls": 14,
+    "errors": 0,
+    "latency_median_s": 12.28,
+    "latency_p90_s": 16.21,
+    "latency_sum_s": 183.0,
+    "input_tokens": 44592,
+    "output_tokens": 18549,
+    "reasoning_tokens": 7441
+   },
+   "P1": {
+    "calls": 14,
+    "errors": 0,
+    "latency_median_s": 9.22,
+    "latency_p90_s": 10.46,
+    "latency_sum_s": 128.1,
+    "input_tokens": 52808,
+    "output_tokens": 11174,
+    "reasoning_tokens": 4340
+   },
+   "P2a": {
+    "calls": 107,
+    "errors": 0,
+    "latency_median_s": 11.47,
+    "latency_p90_s": 14.49,
+    "latency_sum_s": 1175.6,
+    "input_tokens": 260278,
+    "output_tokens": 132325,
+    "reasoning_tokens": 26955
+   },
+   "P2b": {
+    "calls": 92,
+    "errors": 0,
+    "latency_median_s": 5.92,
+    "latency_p90_s": 7.17,
+    "latency_sum_s": 523.8,
+    "input_tokens": 579203,
+    "output_tokens": 54803,
+    "reasoning_tokens": 2877
+   },
+   "P3": {
+    "calls": 6,
+    "errors": 0,
+    "latency_median_s": 5.66,
+    "latency_p90_s": 7.14,
+    "latency_sum_s": 44.6,
+    "input_tokens": 21841,
+    "output_tokens": 3115,
+    "reasoning_tokens": 913
+   }
+  },
+  "per_case_wall_clock_s": {
+   "reddit-el-game": {
+    "occurrences": 12,
+    "intent": 17.623,
+    "P1": 8.572,
+    "A_retrieval_and_planning": 1.245,
+    "B_contextual_stage": 20.389,
+    "B_planning": 0.005,
+    "B_run2_contextual_stage": 22.482,
+    "P2_calls_run1": 3
+   },
+   "reddit-el-him": {
+    "occurrences": 12,
+    "intent": 11.439,
+    "P1": 10.465,
+    "A_retrieval_and_planning": 1.343,
+    "B_contextual_stage": 25.111,
+    "B_planning": 0.008,
+    "B_run2_contextual_stage": 20.386,
+    "P2_calls_run1": 4
+   },
+   "reddit-el-history": {
+    "occurrences": 12,
+    "intent": 10.914,
+    "P1": 8.549,
+    "A_retrieval_and_planning": 1.181,
+    "B_contextual_stage": 25.509,
+    "B_planning": 0.006,
+    "B_run2_contextual_stage": 20.304,
+    "P2_calls_run1": 4
+   },
+   "reddit-el-it": {
+    "occurrences": 18,
+    "intent": 15.852,
+    "P1": 9.448,
+    "A_retrieval_and_planning": 0.632,
+    "B_contextual_stage": 27.157,
+    "B_planning": 0.003,
+    "B_run2_contextual_stage": 23.769,
+    "P2_calls_run1": 5
+   },
+   "reddit-el-life": {
+    "occurrences": 9,
+    "intent": 9.039,
+    "P1": 11.833,
+    "A_retrieval_and_planning": 1.14,
+    "B_contextual_stage": 18.412,
+    "B_planning": 0.003,
+    "B_run2_contextual_stage": 15.636,
+    "P2_calls_run1": 3
+   },
+   "reddit-el-love": {
+    "occurrences": 9,
+    "intent": 10.212,
+    "P1": 9.052,
+    "A_retrieval_and_planning": 0.894,
+    "B_contextual_stage": 26.791,
+    "B_planning": 0.003,
+    "B_run2_contextual_stage": 21.671,
+    "P2_calls_run1": 4
+   },
+   "reddit-el-man": {
+    "occurrences": 12,
+    "intent": 8.956,
+    "P1": 8.421,
+    "A_retrieval_and_planning": 1.276,
+    "B_contextual_stage": 21.984,
+    "B_planning": 0.002,
+    "B_run2_contextual_stage": 19.991,
+    "P2_calls_run1": 3
+   },
+   "reddit-el-movie": {
+    "occurrences": 31,
+    "intent": 23.056,
+    "P1": 10.891,
+    "A_retrieval_and_planning": 1.759,
+    "B_contextual_stage": 27.821,
+    "B_planning": 0.013,
+    "B_run2_contextual_stage": 22.086,
+    "P2_calls_run1": 8
+   },
+   "reddit-el-they": {
+    "occurrences": 12,
+    "intent": 13.124,
+    "P1": 6.821,
+    "A_retrieval_and_planning": 0.652,
+    "B_contextual_stage": 23.193,
+    "B_planning": 0.005,
+    "B_run2_contextual_stage": 26.793,
+    "P2_calls_run1": 4
+   },
+   "reddit-el-women": {
+    "occurrences": 18,
+    "intent": 14.262,
+    "P1": 10.236,
+    "A_retrieval_and_planning": 1.169,
+    "B_contextual_stage": 22.941,
+    "B_planning": 0.007,
+    "B_run2_contextual_stage": 18.977,
+    "P2_calls_run1": 6
+   },
+   "reddit-el-years": {
+    "occurrences": 10,
+    "intent": 7.658,
+    "P1": 9.582,
+    "A_retrieval_and_planning": 0.915,
+    "B_contextual_stage": 19.406,
+    "B_planning": 0.005,
+    "B_run2_contextual_stage": 14.731,
+    "P2_calls_run1": 4
+   },
+   "mammotab-liberal": {
+    "occurrences": 60,
+    "intent": 10.774,
+    "P1": 9.396,
+    "A_retrieval_and_planning": 1.313,
+    "B_contextual_stage": 27.246,
+    "B_planning": 0.015,
+    "B_run2_contextual_stage": 24.084,
+    "P2_calls_run1": 15
+   },
+   "mammotab-netherlands": {
+    "occurrences": 60,
+    "intent": 13.885,
+    "P1": 7.265,
+    "A_retrieval_and_planning": 1.889,
+    "B_contextual_stage": 26.215,
+    "B_planning": 0.013,
+    "B_run2_contextual_stage": 24.199,
+    "P2_calls_run1": 14
+   },
+   "mammotab-los-angeles": {
+    "occurrences": 40,
+    "intent": 16.21,
+    "P1": 7.63,
+    "A_retrieval_and_planning": 1.444,
+    "B_contextual_stage": 24.4,
+    "B_planning": 0.006,
+    "B_run2_contextual_stage": 20.609,
+    "P2_calls_run1": 10
+   }
+  },
+  "offline_replay_s": [
+   {
+    "case": "reddit-el-game",
+    "A": 0.0012,
+    "B": 0.0044,
+    "B_run2": 0.0031
+   },
+   {
+    "case": "reddit-el-him",
+    "A": 0.0012,
+    "B": 0.004,
+    "B_run2": 0.0042
+   },
+   {
+    "case": "reddit-el-history",
+    "A": 0.001,
+    "B": 0.0038,
+    "B_run2": 0.0038
+   },
+   {
+    "case": "reddit-el-it",
+    "A": 0.0014,
+    "B": 0.005,
+    "B_run2": 0.0056
+   },
+   {
+    "case": "reddit-el-life",
+    "A": 0.0009,
+    "B": 0.0027,
+    "B_run2": 0.0027
+   },
+   {
+    "case": "reddit-el-love",
+    "A": 0.0008,
+    "B": 0.0029,
+    "B_run2": 0.003
+   },
+   {
+    "case": "reddit-el-man",
+    "A": 0.0009,
+    "B": 0.0032,
+    "B_run2": 0.0032
+   },
+   {
+    "case": "reddit-el-movie",
+    "A": 0.0024,
+    "B": 0.0091,
+    "B_run2": 0.0086
+   },
+   {
+    "case": "reddit-el-they",
+    "A": 0.001,
+    "B": 0.0038,
+    "B_run2": 0.0037
+   },
+   {
+    "case": "reddit-el-women",
+    "A": 0.0013,
+    "B": 0.0052,
+    "B_run2": 0.0054
+   },
+   {
+    "case": "reddit-el-years",
+    "A": 0.001,
+    "B": 0.0034,
+    "B_run2": 0.0034
+   },
+   {
+    "case": "mammotab-liberal",
+    "A": 0.0039,
+    "B": 0.0163,
+    "B_run2": 0.0176
+   },
+   {
+    "case": "mammotab-netherlands",
+    "A": 0.0038,
+    "B": 0.0141,
+    "B_run2": 0.0146
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "A": 0.0028,
+    "B": 0.0114,
+    "B_run2": 0.0111
+   }
+  ],
+  "host": {
+   "machine": "arm64",
+   "platform": "macOS-26.3-arm64-arm-64bit",
+   "python": "3.12.2"
+  },
+  "model": "gpt-5.6-sol",
+  "note": "Provider latency is wall-clock per structured-output call (batches of 8 run 8 at a time, so the stage wall-clock is less than the sum). A_retrieval_and_planning includes live Wikidata calls; offline_replay_s is the same planning from the snapshot."
+ },
+ "what_if_replay_latency": {
+  "reddit-el-game": {
+   "occurrences": 12,
+   "median_ms": 2.8
+  },
+  "reddit-el-him": {
+   "occurrences": 12,
+   "median_ms": 3.7
+  },
+  "reddit-el-history": {
+   "occurrences": 12,
+   "median_ms": 3.7
+  },
+  "reddit-el-it": {
+   "occurrences": 18,
+   "median_ms": 4.9
+  },
+  "reddit-el-life": {
+   "occurrences": 9,
+   "median_ms": 2.4
+  },
+  "reddit-el-love": {
+   "occurrences": 9,
+   "median_ms": 2.7
+  },
+  "reddit-el-man": {
+   "occurrences": 12,
+   "median_ms": 3.0
+  },
+  "reddit-el-movie": {
+   "occurrences": 31,
+   "median_ms": 8.4
+  },
+  "reddit-el-they": {
+   "occurrences": 12,
+   "median_ms": 3.6
+  },
+  "reddit-el-women": {
+   "occurrences": 18,
+   "median_ms": 5.2
+  },
+  "reddit-el-years": {
+   "occurrences": 10,
+   "median_ms": 3.3
+  },
+  "mammotab-liberal": {
+   "occurrences": 60,
+   "median_ms": 15.5
+  },
+  "mammotab-netherlands": {
+   "occurrences": 60,
+   "median_ms": 13.6
+  },
+  "mammotab-los-angeles": {
+   "occurrences": 40,
+   "median_ms": 11.2
+  }
+ }
+}

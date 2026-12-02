@@ -1,0 +1,440 @@
+{
+ "checks": {},
+ "choices": {
+  "0c1f7ae5d793160f2afba315": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "But researchers provide the first evidence that bacteria in the gut – governed by diet – could be the key driving force behind osteoarthritis."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8dpue5:8",
+   "reason": "This is the general sense of information supporting a scientific claim, and no distinct evidentiary entity is identified."
+  },
+  "0c72e433366ac52392e6477e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "the cops used the womans facebook conversation history as evidence"
+   ],
+   "missing_referent_name": "the womans facebook conversation history",
+   "occurrence_id": "reddit:comment:ds269m0:5",
+   "reason": "“Evidence” refers specifically to the woman's Facebook conversation history used by police, not to Facebook itself or the general concept of evidence. That specific material is not among the candidates."
+  },
+  "161edb137db80536917bf284": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "There is evidence that unstable communities are more often present along with other illnesses"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxpdilo:8",
+   "reason": "The occurrence has a genuine general sense and does not stand for an identified study or other specific entity."
+  },
+  "4beee3f1b355a22b018aa3d3": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "A look at the available evidence for civilization on Earth before humans - The Silurian Hypothesis"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8cbozf:0",
+   "reason": "“Evidence” generally denotes information that could support the proposition; it does not stand for a particular named item or work."
+  },
+  "881548fe06d0b384e871b8be": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "Pulitzer-winning reporter David Cay Johnston: “The evidence suggests Trump is a traitor”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8earc2:2",
+   "reason": "The phrase refers generally to a body of supporting information rather than a particular named item, person, organization, event, or work."
+  },
+  "8ed9c1b27c1e9413360ba18c": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "using movie plots as evidence for a scientific claim about a public opinion"
+   ],
+   "missing_referent_name": "movie plots",
+   "occurrence_id": "reddit:comment:dt5tzy8:12",
+   "reason": "“Evidence” refers to the movie plots being used to support the claim, not to the general concept or scientific evidence as a category; those plots are absent from the candidates."
+  },
+  "99009b081d730922d9ca7822": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "The argument that higher state taxes somehow reduce the need for federal taxes - I'd love to see what evidence for that in CA vs Texas."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:em57cj8:8",
+   "reason": "The commenter requests evidence generally; no particular supporting material is identified."
+  },
+  "a29eb8c5fac52b179323996f": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "the cops used the womans facebook conversation history as evidence"
+   ],
+   "missing_referent_name": "the womans facebook conversation history",
+   "occurrence_id": "reddit:comment:ds269m0:5",
+   "reason": "“Evidence” refers specifically to the woman's Facebook conversation history, but that material is not among the candidates."
+  },
+  "aa6847500bf15abec4fefff6": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "what kind of evidence you have to have to 1) get a no knock raid approved"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dx3dbh0:1",
+   "reason": "No particular item is identified; the word denotes evidence generally in a legal or investigative context."
+  },
+  "afaed017e1aff36dea251469": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Growth is down because of a widening trade deficit and imports soaring by 13.9%, way faster than exports. Perhaps this is evidence that a weak currency is in fact bad for the trade deficit and GDP growth?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dt9vjbc:4",
+   "reason": "“This” makes the preceding reported economic developments the specific evidence, and that unnamed set of facts is not represented by a candidate."
+  },
+  "d2ed9a06d9ec3c275279f337": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "Researchers at the University of York have found no evidence to support the theory that video games make players more violent."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7s6a9z:5",
+   "reason": "This is a general use referring to information that could support the theory, not to a separately identified work or item."
+  },
+  "f49dbb698e972d92bbc0dfab": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "No evidence to support link between violent video games and behaviour"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7s6a9z:0",
+   "reason": "This is a general use referring to information that could support the proposed link, with no specific evidentiary entity identified."
+  },
+  "f7dedaf2d3e6464284a3b5f6": {
+   "decision": "select",
+   "entity_id": "Q176763",
+   "evidence": [
+    "The study also found evidence that millionaires who earned their wealth were happier than those who inherited it."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7ylx3m:7",
+   "reason": "This is a general use denoting information supporting a proposition, with no separately identified evidentiary entity."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "19f26360354e8bc1d337a11e": {
+   "applicability": "applies",
+   "contextual_meaning": "“This” makes the preceding economic developments the evidence for the proposed relationship between a weak currency, the trade deficit, and GDP growth.",
+   "evidence": [
+    "Growth is down because of a widening trade deficit and imports soaring by 13.9%, way faster than exports. Perhaps this is evidence that a weak currency is in fact bad for the trade deficit and GDP growth?"
+   ],
+   "intended_target_description": "The reported decline in growth, widening trade deficit, and 13.9% surge in imports relative to exports.",
+   "occurrence_id": "reddit:comment:dt9vjbc:4",
+   "retrieval_hints": {
+    "attributes": [
+     "growth was down",
+     "trade deficit was widening",
+     "imports rose by 13.9 percent faster than exports"
+    ],
+    "names": [],
+    "relationships": [
+     "presented as support for the claim that a weak currency harms the trade deficit and GDP growth"
+    ],
+    "types": [
+     "economic developments",
+     "economic figures"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1bac5fef4c7c8bfd9e42d0bc": {
+   "applicability": "applies",
+   "contextual_meaning": "The word refers to movie plots being used as support for a scientific claim about public opinion.",
+   "evidence": [
+    "using movie plots as evidence for a scientific claim about a public opinion"
+   ],
+   "intended_target_description": "The plots of the disaster films used as evidence for the scientific claim about public opinion.",
+   "occurrence_id": "reddit:comment:dt5tzy8:12",
+   "retrieval_hints": {
+    "attributes": [
+     "plots from disaster films",
+     "used to make a claim about public opinion"
+    ],
+    "names": [
+     "movie plots"
+    ],
+    "relationships": [
+     "analyzed in a scientific method criticized by the commenter"
+    ],
+    "types": [
+     "film plots",
+     "study material"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "63812d8b09eeaf33f8dcb50a": {
+   "applicability": "applies",
+   "contextual_meaning": "Information or findings supporting the conclusion that self-made millionaires were happier than those who inherited wealth; no separately named evidentiary entity is identified.",
+   "evidence": [
+    "The study also found evidence that millionaires who earned their wealth were happier than those who inherited it."
+   ],
+   "intended_target_description": "The general concept of evidence.",
+   "occurrence_id": "reddit:post:7ylx3m:7",
+   "retrieval_hints": {
+    "attributes": [
+     "supports a conclusion about the happiness of millionaires who earned versus inherited wealth"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "reported as a finding of a psychological study of more than 4,000 millionaires"
+    ],
+    "types": [
+     "general concept",
+     "supporting information"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6855d0d1eec1af341fd339d0": {
+   "applicability": "applies",
+   "contextual_meaning": "The word is used generally for whatever supporting information would be required to obtain approval for the described raid; no particular item of evidence is named.",
+   "evidence": [
+    "what kind of evidence you have to have to 1) get a no knock raid approved"
+   ],
+   "intended_target_description": "The general concept of evidence, in the sense of information sufficient to obtain approval for the no-knock raid.",
+   "occurrence_id": "reddit:comment:dx3dbh0:1",
+   "retrieval_hints": {
+    "attributes": [
+     "capable of supporting approval for a no-knock raid"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "associated with the raid on the office of Michael Cohen"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6abd902cc38f181251b61aeb": {
+   "applicability": "applies",
+   "contextual_meaning": "The word is used generally for information that would support the theory that video games make players more violent; the researchers reportedly found none.",
+   "evidence": [
+    "Researchers at the University of York have found no evidence to support the theory that video games make players more violent."
+   ],
+   "intended_target_description": "The general concept of evidence concerning the theory that video games make players more violent.",
+   "occurrence_id": "reddit:post:7s6a9z:5",
+   "retrieval_hints": {
+    "attributes": [
+     "reported as not found by researchers"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "would support the theory that video games make players more violent",
+     "sought by researchers at the University of York"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "770901e5370f184d3587ca65": {
+   "applicability": "applies",
+   "contextual_meaning": "The word is used in the general sense of information supporting an association between unstable gut communities and other illnesses; no particular study or work is identified.",
+   "evidence": [
+    "There is evidence that unstable communities are more often present along with other illnesses"
+   ],
+   "intended_target_description": "The general concept of evidence supporting an association between unstable gut communities and other illnesses.",
+   "occurrence_id": "reddit:comment:dxpdilo:8",
+   "retrieval_hints": {
+    "attributes": [
+     "supports an associative rather than clearly causal link"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "supports the claim that unstable gut communities occur more often with other illnesses"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a6cc65777adc313e1e2302c9": {
+   "applicability": "applies",
+   "contextual_meaning": "Research findings supporting the claim that diet-governed gut bacteria could drive osteoarthritis; the text does not name a distinct evidentiary entity.",
+   "evidence": [
+    "But researchers provide the first evidence that bacteria in the gut – governed by diet – could be the key driving force behind osteoarthritis."
+   ],
+   "intended_target_description": "The general concept of evidence.",
+   "occurrence_id": "reddit:post:8dpue5:8",
+   "retrieval_hints": {
+    "attributes": [
+     "described as the first evidence",
+     "supports a possible causal role for gut bacteria in osteoarthritis"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "provided by researchers",
+     "concerns gut bacteria governed by diet"
+    ],
+    "types": [
+     "general concept",
+     "research evidence",
+     "supporting information"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b42e8a2e8d612138c417d7c0": {
+   "applicability": "applies",
+   "contextual_meaning": "Available information that could support the proposition that a civilization existed on Earth before humans; no particular evidentiary work or item is named.",
+   "evidence": [
+    "A look at the available evidence for civilization on Earth before humans - The Silurian Hypothesis"
+   ],
+   "intended_target_description": "The general concept of evidence.",
+   "occurrence_id": "reddit:post:8cbozf:0",
+   "retrieval_hints": {
+    "attributes": [
+     "available",
+     "concerning possible civilization on Earth before humans"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "considered in relation to the Silurian Hypothesis"
+    ],
+    "types": [
+     "general concept",
+     "supporting information"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bd2ef9669f14d957bad0acfd": {
+   "applicability": "applies",
+   "contextual_meaning": "A general body of supporting information said to indicate that Trump is a traitor; no particular evidence item, work, event, organization, person, or group is identified.",
+   "evidence": [
+    "Pulitzer-winning reporter David Cay Johnston: “The evidence suggests Trump is a traitor”"
+   ],
+   "intended_target_description": "The general concept of evidence.",
+   "occurrence_id": "reddit:post:8earc2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "said to suggest that Trump is a traitor"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "characterized by David Cay Johnston"
+    ],
+    "types": [
+     "general concept",
+     "body of supporting information"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c753a82475b3079ed7e4471d": {
+   "applicability": "applies",
+   "contextual_meaning": "The word is used generally for information that would support a link between violent video games and behavior; the title says none was found.",
+   "evidence": [
+    "No evidence to support link between violent video games and behaviour"
+   ],
+   "intended_target_description": "The general concept of evidence concerning a proposed link between violent video games and behavior.",
+   "occurrence_id": "reddit:post:7s6a9z:0",
+   "retrieval_hints": {
+    "attributes": [
+     "reported as absent"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "would support a link between violent video games and behavior"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ee12231ef564ef5218cfebc4": {
+   "applicability": "applies",
+   "contextual_meaning": "The commenter asks generally for supporting information for the argument about state and federal taxes; no particular evidence is named.",
+   "evidence": [
+    "The argument that higher state taxes somehow reduce the need for federal taxes - I'd love to see what evidence for that in CA vs Texas."
+   ],
+   "intended_target_description": "The general concept of evidence that would support the argument that higher state taxes reduce the need for federal taxes, particularly in a California-versus-Texas comparison.",
+   "occurrence_id": "reddit:comment:em57cj8:8",
+   "retrieval_hints": {
+    "attributes": [
+     "requested for a comparison of California and Texas"
+    ],
+    "names": [
+     "evidence"
+    ],
+    "relationships": [
+     "would support the argument that higher state taxes reduce the need for federal taxes"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fae2c721818b5e45bcc0ae7b": {
+   "applicability": "applies",
+   "contextual_meaning": "The word characterizes the woman's Facebook conversation history as the evidence used by police.",
+   "evidence": [
+    "the cops used the womans facebook conversation history as evidence"
+   ],
+   "intended_target_description": "The woman's Facebook conversation history that police used as evidence in the rape case.",
+   "occurrence_id": "reddit:comment:ds269m0:5",
+   "retrieval_hints": {
+    "attributes": [
+     "edited by deleting certain messages"
+    ],
+    "names": [
+     "the woman's Facebook conversation history"
+    ],
+    "relationships": [
+     "used by police as evidence",
+     "associated with the rape case described in the comment"
+    ],
+    "types": [
+     "Facebook conversation history",
+     "digital record"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

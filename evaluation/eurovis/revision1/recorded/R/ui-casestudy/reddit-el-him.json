@@ -1,0 +1,409 @@
+{
+ "checks": {},
+ "choices": {
+  "18f717e3552c56ac1305f73f": {
+   "decision": "select",
+   "entity_id": "Q23505",
+   "evidence": [
+    "document_title: Report: President George H.W. Bush is in intensive care",
+    "He's still got one term in him. Carter/Bush 2020"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxuu8fc:2",
+   "reason": "The pronoun refers to the thread subject, former president George H. W. Bush."
+  },
+  "311c568c3ae8f199172d614a": {
+   "decision": "select",
+   "entity_id": "Q25191",
+   "evidence": [
+    "It's my favourite Nolan movie. I'd love for him to do something on a smaller scale like this again.",
+    "Bale, Jackman, Serkis and Bowie all knocked it out of the park."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ej0zyay:2",
+   "reason": "“Him” refers back to Nolan as the filmmaker who could make another smaller-scale movie; Q25191 is the English-American filmmaker Christopher Nolan."
+  },
+  "3726cb086f8e36bd88cce2e2": {
+   "decision": "select",
+   "entity_id": "Q22686",
+   "evidence": [
+    "document_title: Navy official confirms White House requested USS McCain be kept away during Trump visit",
+    "President Snowflake doesn't understand why black kids don't want a Confederate memorial outside their school, but can't function while the name of a dead war hero that didn't like him appears in his line of sight."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:epm1lo3:12",
+   "reason": "“Him” refers to Trump, identified by the title and the epithet “President Snowflake”; Q22686 is U.S. President Donald Trump."
+  },
+  "4520ff8881bba4ac9ac05ed1": {
+   "decision": "select",
+   "entity_id": "Q557730",
+   "evidence": [
+    "document_title: Megathread: Sean Hannity named as Michael Cohen's third client",
+    "I'm hoping he magically appears on the news somewhere tonight though I haven't been able to confirm that anybody intends to bring him in."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxh7o21:2",
+   "reason": "The thread establishes Sean Hannity as the person whom the commenter hopes will be brought in for a news appearance."
+  },
+  "5dea6cd0f8e5c88c32d5b9b0": {
+   "decision": "select",
+   "entity_id": "Q166389",
+   "evidence": [
+    "Daniel Day Lewis? I would cast him as the Guild Navigator just to see what he would do to prepare for the role."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eghwb8e:2",
+   "reason": "The pronoun directly refers back to the named actor Daniel Day-Lewis."
+  },
+  "8a0ffadac366d28b1637c6b1": {
+   "decision": "select",
+   "entity_id": "Q22686",
+   "evidence": [
+    "Trump doesn't care if you know he's a sack of crap or if you call him out for lying or flip flopping 24/7"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e6m19oa:6",
+   "reason": "The immediately preceding explicit name “Trump” establishes Donald Trump as the pronoun's referent."
+  },
+  "93776a84bba2714e5665daff": {
+   "decision": "select",
+   "entity_id": "Q48337",
+   "evidence": [
+    "document_title: Women accuse Morgan Freeman of inappropriate behavior, harassment",
+    "meh I've always found him over rated and a bit of a douchebag. this proves it"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dzifcj9:0",
+   "reason": "The pronoun refers to Morgan Freeman, the actor who is the subject of the thread title."
+  },
+  "c4ad336328b7e991ad9b2564": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "He's attempted to oust McCabe, to get him fired"
+   ],
+   "missing_referent_name": "McCabe",
+   "occurrence_id": "reddit:comment:dtalzlh:12",
+   "reason": "The pronoun refers directly to the FBI official McCabe, but no candidate represents that person; the supplied McCabe candidates are a library, names, an episode, an entomologist, and a creek."
+  },
+  "d3e93fe48c0c8d34f8d55d5b": {
+   "decision": "select",
+   "entity_id": "Q22686",
+   "evidence": [
+    "document_title: Trump administration bars Haitians from U.S. visas for low-skilled work",
+    "Good for him. I can't think of a better way to prove he's not a racist than to block the people he just insulted from entering the country."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dsuk4fi:0",
+   "reason": "The thread title and subsequent reference to what “he” did establish Donald Trump, the U.S. president, as the referent."
+  },
+  "dbfd5ea76722e36e3b9b99ae": {
+   "decision": "select",
+   "entity_id": "Q36159",
+   "evidence": [
+    "document_title: LeBron James surprises the assistant equipment manager for the Grizzles with his game worn shoes after the win in Memphis",
+    "Very cool moment and a small gesture for him that clearly had a big impact on her."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ebfg1li:11",
+   "reason": "The gesture was performed by LeBron James and was small for him but impactful for the equipment manager."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "04a3e70a2972d7b53a85b481": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers back to George H. W. Bush, the thread subject, in the expression that he still has another presidential term in him.",
+   "evidence": [
+    "Report: President George H.W. Bush is in intensive care ",
+    "He's still got one term in him. Carter/Bush 2020 "
+   ],
+   "intended_target_description": "George H. W. Bush, the former president named as the subject of the thread.",
+   "occurrence_id": "reddit:comment:dxuu8fc:2",
+   "retrieval_hints": {
+    "attributes": [
+     "reported to be in intensive care"
+    ],
+    "names": [
+     "George H.W. Bush",
+     "Bush"
+    ],
+    "relationships": [
+     "paired with Carter in the joking slogan “Carter/Bush 2020”"
+    ],
+    "types": [
+     "person",
+     "U.S. president"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "083392961105fb2faa02e494": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to Morgan Freeman, the subject of the thread whom the commenter calls overrated.",
+   "evidence": [
+    "Women accuse Morgan Freeman of inappropriate behavior, harassment ",
+    "meh I've always found him over rated and a bit of a douchebag."
+   ],
+   "intended_target_description": "Morgan Freeman, the person accused in the thread title and evaluated by the commenter.",
+   "occurrence_id": "reddit:comment:dzifcj9:0",
+   "retrieval_hints": {
+    "attributes": [
+     "accused by women of inappropriate behavior and harassment"
+    ],
+    "names": [
+     "Morgan Freeman"
+    ],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0e855b2562776429c770c4a7": {
+   "applicability": "applies",
+   "contextual_meaning": "“Him” refers to Nolan, the filmmaker whom the commenter wants to make another smaller-scale work like The Prestige.",
+   "evidence": [
+    "It's my favourite Nolan movie. I'd love for him to do something on a smaller scale like this again."
+   ],
+   "intended_target_description": "Nolan, the filmmaker associated with The Prestige—Christopher Nolan.",
+   "occurrence_id": "reddit:comment:ej0zyay:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Nolan",
+     "Christopher Nolan"
+    ],
+    "relationships": [
+     "made The Prestige"
+    ],
+    "types": [
+     "person",
+     "filmmaker"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "45c7710987852151f5d04bad": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to McCabe, whom Trump allegedly attempted to have fired.",
+   "evidence": [
+    "He's attempted to oust McCabe, to get him fired"
+   ],
+   "intended_target_description": "McCabe, the FBI official whom Trump allegedly attempted to oust and have fired.",
+   "occurrence_id": "reddit:comment:dtalzlh:12",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "McCabe"
+    ],
+    "relationships": [
+     "targeted by Donald Trump for removal or firing"
+    ],
+    "types": [
+     "person",
+     "FBI official"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7859a5964eeba28225b34e29": {
+   "applicability": "applies",
+   "contextual_meaning": "“Him” refers to Trump, called “President Snowflake” in the comment; John McCain is described as the dead war hero who did not like him.",
+   "evidence": [
+    "Navy official confirms White House requested USS McCain be kept away during Trump visit",
+    "President Snowflake doesn't understand why black kids don't want a Confederate memorial outside their school, but can't function while the name of a dead war hero that didn't like him appears in his line of sight."
+   ],
+   "intended_target_description": "Donald Trump, the president discussed in the title and called “President Snowflake” in the comment.",
+   "occurrence_id": "reddit:comment:epm1lo3:12",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Trump",
+     "President Snowflake",
+     "Donald Trump"
+    ],
+    "relationships": [
+     "was disliked by the dead war hero whose name appeared on USS McCain"
+    ],
+    "types": [
+     "person",
+     "president"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8c0743e6404d991a30bc85ec": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to LeBron James; giving the shoes was a small gesture for him but had a large impact on the equipment manager.",
+   "evidence": [
+    "LeBron James surprises the assistant equipment manager for the Grizzles with his game worn shoes after the win in Memphis ",
+    "Very cool moment and a small gesture for him that clearly had a big impact on her."
+   ],
+   "intended_target_description": "LeBron James, who gave his game-worn shoes to the Grizzlies' assistant equipment manager.",
+   "occurrence_id": "reddit:comment:ebfg1li:11",
+   "retrieval_hints": {
+    "attributes": [
+     "gave away his game-worn shoes"
+    ],
+    "names": [
+     "LeBron James",
+     "Lebron"
+    ],
+    "relationships": [
+     "gave shoes to an assistant equipment manager for the Grizzlies"
+    ],
+    "types": [
+     "person",
+     "basketball player"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "98c7927d944468dbd41cb138": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to Trump, who is explicitly named immediately before the pronoun.",
+   "evidence": [
+    "Trump doesn't care if you know he's a sack of crap or if you call him out for lying or flip flopping 24/7"
+   ],
+   "intended_target_description": "Donald Trump, the person whom others may call out for lying or flip-flopping.",
+   "occurrence_id": "reddit:comment:e6m19oa:6",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Donald Trump",
+     "Trump"
+    ],
+    "relationships": [
+     "subject of accusations mentioned by the commenter"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b488879f026432bb3eacc1d5": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to Steve-O, who is explicitly named at the start of the sentence.",
+   "evidence": [
+    "Steve-O is now sober, vegan and running triathlons, good for him."
+   ],
+   "intended_target_description": "Steve-O, described as sober, vegan, and running triathlons.",
+   "occurrence_id": "reddit:comment:e6syg8v:5",
+   "retrieval_hints": {
+    "attributes": [
+     "sober",
+     "vegan",
+     "runs triathlons"
+    ],
+    "names": [
+     "Steve-O"
+    ],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c9619254e3b7f746e1b3672b": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to Sean Hannity, the male subject identified by the thread title whom the commenter hopes someone will bring in for a news appearance.",
+   "evidence": [
+    "Megathread: Sean Hannity named as Michael Cohen's third client ",
+    "I'm hoping he magically appears on the news somewhere tonight though I haven't been able to confirm that anybody intends to bring him in."
+   ],
+   "intended_target_description": "Sean Hannity, identified in the thread title as Michael Cohen's third client.",
+   "occurrence_id": "reddit:comment:dxh7o21:2",
+   "retrieval_hints": {
+    "attributes": [
+     "named as Michael Cohen's third client"
+    ],
+    "names": [
+     "Sean Hannity"
+    ],
+    "relationships": [
+     "client of Michael Cohen"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dd3bb8277b2ca0de59f5fcf0": {
+   "applicability": "applies",
+   "contextual_meaning": "“him” refers to Donald Trump, whose administration's action is discussed and who is subsequently described as proving “he's not a racist.”",
+   "evidence": [
+    "Trump administration bars Haitians from U.S. visas for low-skilled work ",
+    "Good for him. I can't think of a better way to prove he's not a racist than to block the people he just insulted from entering the country."
+   ],
+   "intended_target_description": "Donald Trump, the U.S. president whose administration barred Haitians from visas for low-skilled work.",
+   "occurrence_id": "reddit:comment:dsuk4fi:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Donald Trump",
+     "Trump"
+    ],
+    "relationships": [
+     "headed the Trump administration discussed in the thread"
+    ],
+    "types": [
+     "person",
+     "U.S. president"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ef873c286426b35a8cf49fb0": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Him” points to a specific male person recognized by the commenter, apparently someone also remembered from an old Double Dragon movie, but the supplied text does not identify him.",
+   "evidence": [
+    "Yuuup that's definitely him. Remember him from the old cheesy Double Dragon movie as well?"
+   ],
+   "intended_target_description": "The unidentified male person recognized by the commenter and remembered from an old Double Dragon movie.",
+   "occurrence_id": "reddit:comment:eea5ao0:0",
+   "retrieval_hints": {
+    "attributes": [
+     "recognized from unseen material"
+    ],
+    "names": [],
+    "relationships": [
+     "appeared in an old Double Dragon movie"
+    ],
+    "types": [
+     "person",
+     "male performer"
+    ]
+   },
+   "uncertainty_reason": "The occurrence appears referential, but neither the comment nor the supplied thread title names the person or otherwise establishes a unique referent."
+  },
+  "fb028f53301288dbf5887346": {
+   "applicability": "applies",
+   "contextual_meaning": "“Him” refers to Daniel Day-Lewis, whom the commenter would cast as the Guild Navigator.",
+   "evidence": [
+    "Daniel Day Lewis? I would cast him as the Guild Navigator just to see what he would do to prepare for the role."
+   ],
+   "intended_target_description": "Actor Daniel Day-Lewis.",
+   "occurrence_id": "reddit:comment:eghwb8e:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Daniel Day Lewis",
+     "Daniel Day-Lewis"
+    ],
+    "relationships": [
+     "hypothetically cast as the Guild Navigator"
+    ],
+    "types": [
+     "person",
+     "actor"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

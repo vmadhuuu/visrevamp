@@ -1,0 +1,832 @@
+{
+ "run_at": "2026-11-30T17:07:52.818486+00:00",
+ "references": "AI references, unvalidated: blind Claude annotators (a different model family from ConVera's OpenAI models) under the approved reference policy; NOT confirmed by a human. Not human or independent ground truth.",
+ "conditions": {
+  "mewsli9-en-governor-eval": {
+   "S1": {
+    "seeds": 25,
+    "test_held_out": 26,
+    "test_outcomes_summed_over_seeds": {
+     "unchanged_wrong": 625,
+     "preserved": 25
+    },
+    "test_outcomes_per_seed_mean": {
+     "unchanged_wrong": 25.0,
+     "preserved": 1.0
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 32.0,
+    "propagations": 0,
+    "test_reference_kinds": {
+     "entity": 26
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 26.0,
+       "outcome": 1.0,
+       "decision": 24.0,
+       "both": 1.0,
+       "outcome_without_decision": 0.0
+      },
+      "entity": {
+       "n": 26.0,
+       "outcome": 1.0,
+       "decision": 24.0,
+       "both": 1.0,
+       "outcome_without_decision": 0.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      },
+      "all": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 725,
+    "resolved_by": {
+     "instance": 725
+    },
+    "verification_judgments": 0,
+    "challenges": 0,
+    "diagnosed": {},
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {},
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S2": {
+    "seeds": 25,
+    "test_held_out": 26,
+    "test_outcomes_summed_over_seeds": {
+     "unchanged_wrong": 200,
+     "lateral": 34,
+     "beneficial": 391,
+     "preserved": 25
+    },
+    "test_outcomes_per_seed_mean": {
+     "unchanged_wrong": 8.0,
+     "lateral": 1.36,
+     "beneficial": 15.64,
+     "preserved": 1.0
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 32.0,
+    "propagations": 284,
+    "test_reference_kinds": {
+     "entity": 26
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 26.0,
+       "outcome": 16.64,
+       "decision": 25.0,
+       "both": 16.64,
+       "outcome_without_decision": 0.0
+      },
+      "entity": {
+       "n": 26.0,
+       "outcome": 16.64,
+       "decision": 25.0,
+       "both": 16.64,
+       "outcome_without_decision": 0.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      },
+      "all": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 575,
+    "resolved_by": {
+     "propagation": 284,
+     "instance": 291
+    },
+    "verification_judgments": 0,
+    "challenges": 0,
+    "diagnosed": {},
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {
+     "propagation": 584
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S3": {
+    "seeds": 25,
+    "test_held_out": 26,
+    "test_outcomes_summed_over_seeds": {
+     "unchanged_wrong": 200,
+     "lateral": 34,
+     "beneficial": 391,
+     "preserved": 25
+    },
+    "test_outcomes_per_seed_mean": {
+     "unchanged_wrong": 8.0,
+     "lateral": 1.36,
+     "beneficial": 15.64,
+     "preserved": 1.0
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 32.0,
+    "propagations": 284,
+    "test_reference_kinds": {
+     "entity": 26
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 26.0,
+       "outcome": 16.64,
+       "decision": 25.0,
+       "both": 16.64,
+       "outcome_without_decision": 0.0
+      },
+      "entity": {
+       "n": 26.0,
+       "outcome": 16.64,
+       "decision": 25.0,
+       "both": 16.64,
+       "outcome_without_decision": 0.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      },
+      "all": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 575,
+    "resolved_by": {
+     "propagation": 284,
+     "instance": 291
+    },
+    "verification_judgments": 150,
+    "challenges": 0,
+    "diagnosed": {},
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {
+     "propagation": 434
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S4": {
+    "seeds": 25,
+    "test_held_out": 26,
+    "test_outcomes_summed_over_seeds": {
+     "lateral": 450,
+     "applicability_only": 4,
+     "beneficial": 125,
+     "unchanged_wrong": 46,
+     "harmful": 25
+    },
+    "test_outcomes_per_seed_mean": {
+     "lateral": 18.0,
+     "applicability_only": 0.16,
+     "beneficial": 5.0,
+     "unchanged_wrong": 1.84,
+     "harmful": 1.0
+    },
+    "derivation_accuracy_final_mean": 0.985,
+    "judgments_mean": 32.0,
+    "propagations": 0,
+    "test_reference_kinds": {
+     "entity": 26
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 26.0,
+       "outcome": 5.0,
+       "decision": 0.0,
+       "both": 0.0,
+       "outcome_without_decision": 5.0
+      },
+      "entity": {
+       "n": 26.0,
+       "outcome": 5.0,
+       "decision": 0.0,
+       "both": 0.0,
+       "outcome_without_decision": 5.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      },
+      "all": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 90,
+    "resolved_by": {
+     "refinement_authorized": 71,
+     "instance_fallback": 19
+    },
+    "verification_judgments": 0,
+    "challenges": 90,
+    "diagnosed": {
+     "semantic_applicability": 48,
+     "retrieval": 42
+    },
+    "p3_called": 90,
+    "p3_outcomes": {
+     "agent_revision/None": 43,
+     "no_generalization/existing_condition": 14,
+     "agent_revision/missing_condition": 28,
+     "no_generalization/None": 5
+    },
+    "preview_incomplete": 42,
+    "preview_incomplete_reasons": {
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 3,
+     "13 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-20623:0, mewsli:en-234231": 1,
+     "8 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 2,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 4,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 2,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-476821:11, mewsli:en-47682": 1,
+     "9 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 3,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-432483:22). Compile the re": 2,
+     "10 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-32669": 12,
+     "23 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-20623:0, mewsli:en-234231": 1,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0). Compile the ref": 1,
+     "4 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 3,
+     "8 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-162967:2, mewsli:en-476821": 1,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:23, mewsli:en-38125": 1,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 1,
+     "11 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-32669": 1,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-20623:0). Compile the refi": 1
+    },
+    "rejected_by_clause": {},
+    "authorized": 71,
+    "change_causes": {
+     "reselection": 796
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S5": {
+    "seeds": 25,
+    "test_held_out": 26,
+    "test_outcomes_summed_over_seeds": {
+     "lateral": 272,
+     "unchanged_wrong": 233,
+     "beneficial": 119,
+     "harmful": 18,
+     "applicability_only": 1,
+     "preserved": 7
+    },
+    "test_outcomes_per_seed_mean": {
+     "lateral": 10.88,
+     "unchanged_wrong": 9.32,
+     "beneficial": 4.76,
+     "harmful": 0.72,
+     "applicability_only": 0.04,
+     "preserved": 0.28
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 32.0,
+    "propagations": 0,
+    "test_reference_kinds": {
+     "entity": 26
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 26.0,
+       "outcome": 5.04,
+       "decision": 9.8,
+       "both": 2.04,
+       "outcome_without_decision": 3.0
+      },
+      "entity": {
+       "n": 26.0,
+       "outcome": 5.04,
+       "decision": 9.8,
+       "both": 2.04,
+       "outcome_without_decision": 3.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      },
+      "all": {
+       "n": 26,
+       "outcome": 1,
+       "decision": 24,
+       "both": 1,
+       "outcome_without_decision": 0
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 650,
+    "resolved_by": {
+     "instance_fallback": 214,
+     "instance_route": 396,
+     "refinement_authorized": 40
+    },
+    "verification_judgments": 65,
+    "challenges": 650,
+    "diagnosed": {
+     "semantic_applicability": 254,
+     "retrieval": 396
+    },
+    "p3_called": 254,
+    "p3_outcomes": {
+     "agent_revision/None": 242,
+     "no_generalization/None": 11,
+     "None/None": 1
+    },
+    "preview_incomplete": 173,
+    "preview_incomplete_reasons": {
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 3,
+     "9 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 11,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 6,
+     "7 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-38125": 1,
+     "7 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 3,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:23). Compile the re": 2,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:31, mewsli:en-38125": 2,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:31, mewsli:en-38125": 9,
+     "7 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0, mewsli:en-381258": 1,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-337447": 3,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0). Compile the ref": 9,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-337447": 2,
+     "8 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 2,
+     "8 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 7,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 5,
+     "4 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-326697": 1,
+     "10 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-32669": 5,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:23, mewsli:en-38125": 5,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 2,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 5,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11). Compile the re": 6,
+     "4 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-381258": 3,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-381258": 3,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 2,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3). Compile the ref": 2,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-337447": 1,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:33). Compile the re": 2,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-432483": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-476821": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:31, mewsli:en-47682": 3,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:31). Compile the re": 3,
+     "7 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-331652": 4,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-476821": 1,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-331652": 2,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:23, mewsli:en-38125": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-381258": 3,
+     "4 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-337447": 4,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0, mewsli:en-381258": 1,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0). Compile the ref": 1,
+     "4 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 3,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-38125": 6,
+     "1 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:4). Compile the ref": 10,
+     "4 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:31, mewsli:en-38125": 2,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-337447": 1,
+     "7 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-33744": 1,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-331652": 4,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-337447": 1,
+     "7 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-337447": 1,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:33, mewsli:en-38125": 1,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-38125": 1,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-326697:0, mewsli:en-381258": 3,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-381258:23, mewsli:en-38125": 1,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-331652:11, mewsli:en-38125": 2,
+     "2 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-313369:3, mewsli:en-381258": 4,
+     "6 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0, mewsli:en-381258": 1,
+     "5 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0, mewsli:en-381258": 1,
+     "3 occurrence(s) need knowledge-graph answers the pinned compilation did not record (mewsli:en-337447:0, mewsli:en-381258": 1
+    },
+    "rejected_by_clause": {
+     "a": 192,
+     "c": 10
+    },
+    "authorized": 40,
+    "change_causes": {
+     "reselection": 56
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   }
+  },
+  "mammotab-liberal-eval": {
+   "S1": {
+    "seeds": 25,
+    "test_held_out": 51,
+    "test_outcomes_summed_over_seeds": {
+     "preserved": 1275
+    },
+    "test_outcomes_per_seed_mean": {
+     "preserved": 51.0
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 58.0,
+    "propagations": 0,
+    "test_reference_kinds": {
+     "entity": 51
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 18.0,
+       "both": 18.0,
+       "outcome_without_decision": 33.0
+      },
+      "entity": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 18.0,
+       "both": 18.0,
+       "outcome_without_decision": 33.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      },
+      "all": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 25,
+    "resolved_by": {
+     "instance": 50
+    },
+    "verification_judgments": 0,
+    "challenges": 0,
+    "diagnosed": {},
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {},
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S2": {
+    "seeds": 25,
+    "test_held_out": 51,
+    "test_outcomes_summed_over_seeds": {
+     "preserved": 1191,
+     "harmful": 84
+    },
+    "test_outcomes_per_seed_mean": {
+     "preserved": 47.64,
+     "harmful": 3.36
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 58.0,
+    "propagations": 120,
+    "test_reference_kinds": {
+     "entity": 51
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 51.0,
+       "outcome": 47.64,
+       "decision": 29.52,
+       "both": 26.16,
+       "outcome_without_decision": 21.48
+      },
+      "entity": {
+       "n": 51.0,
+       "outcome": 47.64,
+       "decision": 29.52,
+       "both": 26.16,
+       "outcome_without_decision": 21.48
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      },
+      "all": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 105,
+    "resolved_by": {
+     "propagation": 120
+    },
+    "verification_judgments": 0,
+    "challenges": 0,
+    "diagnosed": {},
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {
+     "propagation": 2462
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S3": {
+    "seeds": 25,
+    "test_held_out": 51,
+    "test_outcomes_summed_over_seeds": {
+     "preserved": 1275
+    },
+    "test_outcomes_per_seed_mean": {
+     "preserved": 51.0
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 58.0,
+    "propagations": 7,
+    "test_reference_kinds": {
+     "entity": 51
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 18.0,
+       "both": 18.0,
+       "outcome_without_decision": 33.0
+      },
+      "entity": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 18.0,
+       "both": 18.0,
+       "outcome_without_decision": 33.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      },
+      "all": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 15,
+    "resolved_by": {
+     "instance": 27,
+     "propagation": 7
+    },
+    "verification_judgments": 52,
+    "challenges": 0,
+    "diagnosed": {},
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {
+     "propagation": 14
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S4": {
+    "seeds": 25,
+    "test_held_out": 51,
+    "test_outcomes_summed_over_seeds": {
+     "applicability_only": 387,
+     "preserved": 888
+    },
+    "test_outcomes_per_seed_mean": {
+     "applicability_only": 15.48,
+     "preserved": 35.52
+    },
+    "derivation_accuracy_final_mean": 0.9840000000000001,
+    "judgments_mean": 58.0,
+    "propagations": 0,
+    "test_reference_kinds": {
+     "entity": 51
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 9.08,
+       "both": 9.08,
+       "outcome_without_decision": 41.92
+      },
+      "entity": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 9.08,
+       "both": 9.08,
+       "outcome_without_decision": 41.92
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      },
+      "all": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 25,
+    "resolved_by": {
+     "refinement_authorized": 43,
+     "instance_fallback": 16
+    },
+    "verification_judgments": 0,
+    "challenges": 59,
+    "diagnosed": {
+     "insufficient_evidence": 59
+    },
+    "p3_called": 59,
+    "p3_outcomes": {
+     "agent_revision/missing_condition": 43,
+     "no_generalization/existing_condition": 12,
+     "None/None": 4
+    },
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 43,
+    "change_causes": {
+     "reread": 9
+    },
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   },
+   "S5": {
+    "seeds": 25,
+    "test_held_out": 51,
+    "test_outcomes_summed_over_seeds": {
+     "preserved": 1275
+    },
+    "test_outcomes_per_seed_mean": {
+     "preserved": 51.0
+    },
+    "derivation_accuracy_final_mean": 1.0,
+    "judgments_mean": 58.0,
+    "propagations": 0,
+    "test_reference_kinds": {
+     "entity": 51
+    },
+    "test_agreement": {
+     "final_per_seed_mean": {
+      "all": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 18.0,
+       "both": 18.0,
+       "outcome_without_decision": 33.0
+      },
+      "entity": {
+       "n": 51.0,
+       "outcome": 51.0,
+       "decision": 18.0,
+       "both": 18.0,
+       "outcome_without_decision": 33.0
+      }
+     },
+     "initial_B2": {
+      "entity": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      },
+      "all": {
+       "n": 51,
+       "outcome": 51,
+       "decision": 18,
+       "both": 18,
+       "outcome_without_decision": 33
+      }
+     },
+     "note": "counts on decidable held-out test occurrences; rates = count / n; withhold and not_applicable outcomes are right when the existing annotation stays"
+    },
+    "counterexamples": 25,
+    "resolved_by": {
+     "instance_route": 50
+    },
+    "verification_judgments": 0,
+    "challenges": 50,
+    "diagnosed": {
+     "insufficient_evidence": 50
+    },
+    "p3_called": 0,
+    "p3_outcomes": {},
+    "preview_incomplete": 0,
+    "preview_incomplete_reasons": {},
+    "rejected_by_clause": {},
+    "authorized": 0,
+    "change_causes": {},
+    "note": "counts summed over seeds; a refinement recorded once is replayed in every seed that reaches it"
+   }
+  }
+ }
+}

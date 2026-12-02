@@ -1,0 +1,360 @@
+{
+ "checks": {},
+ "choices": {
+  "156e6e12a517ea5aaa53e393": {
+   "decision": "select",
+   "entity_id": "Q180589",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: James Cleverly",
+    "5 May 1997: 8 February 2022",
+    "28 July 1998: 7 July 2022"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:Y4BFUQSY:22:4",
+   "reason": "The UK government-office chronology and 2022 dates identify Prime Minister Boris Johnson."
+  },
+  "1b939afd4f0f22ccc1b90c01": {
+   "decision": "select",
+   "entity_id": "Q180589",
+   "evidence": [
+    "Blair: Johnson",
+    "Cook: Truss",
+    "Labour: Conservative",
+    "Doug Henderson: Graham Stuart"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:Y4BFUQSY:24:4",
+   "reason": "The Conservative UK government chronology places Johnson immediately before Truss, identifying Boris Johnson."
+  },
+  "2beb4a0ca1f5b36bd71d120a": {
+   "decision": "select",
+   "entity_id": "Q180589",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: Christopher Pincher",
+    "5 May 1997: 25 July 2019",
+    "28 July 1998: 13 February 2020"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:Y4BFUQSY:16:4",
+   "reason": "The UK government-office chronology and 2019–2020 dates identify Prime Minister Boris Johnson."
+  },
+  "bd6d141e127013427cbe149c": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "caption: Iowa senators",
+    "Jurisdiction(s) represented: Johnson",
+    "District: 43",
+    "Party: Democratic"
+   ],
+   "missing_referent_name": "Johnson",
+   "occurrence_id": "mammotab:VADGVQRT:42:1",
+   "reason": "The row denotes the Iowa jurisdiction named Johnson, i.e. Johnson County, Iowa, but that county is not among the supplied candidates."
+  },
+  "c9b1b08279fb596b52cbd83f": {
+   "decision": "select",
+   "entity_id": "Q180589",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: Wendy Morton",
+    "5 May 1997: 13 February 2020",
+    "28 July 1998: 19 December 2021"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:Y4BFUQSY:18:4",
+   "reason": "The UK government-office chronology and 2020–2021 dates identify Prime Minister Boris Johnson."
+  },
+  "cf4352be16a1d4ef44f4e8ea": {
+   "decision": "select",
+   "entity_id": "Q180589",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: Chris Heaton-Harris",
+    "5 May 1997: 19 December 2021",
+    "28 July 1998: 8 February 2022"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:Y4BFUQSY:20:4",
+   "reason": "The UK government-office chronology and 2021–2022 dates identify Prime Minister Boris Johnson."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "044cadbff3d73c96578a9d27": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Johnson” is a surname in a dated Gateshead constituency chronology, apparently denoting a person associated with the constituency in 1906.",
+   "evidence": [
+    "1906: Johnson",
+    "Constituency: Gateshead",
+    "07: Johnson",
+    "Jan 10: Elverston"
+   ],
+   "intended_target_description": "The person surnamed Johnson recorded for Gateshead in 1906.",
+   "occurrence_id": "mammotab:DHFH2HV4:8:1",
+   "retrieval_hints": {
+    "attributes": [
+     "recorded in 1906"
+    ],
+    "names": [
+     "Johnson"
+    ],
+    "relationships": [
+     "associated with the Gateshead constituency",
+     "followed in the chronology by Elverston"
+    ],
+    "types": [
+     "person",
+     "constituency representative or candidate"
+    ]
+   },
+   "uncertainty_reason": "The table has no caption or explicit description of the role, and the surname, constituency, and date do not by themselves establish which person named Johnson is intended."
+  },
+  "16364ae9d30dc37e4fbe218a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Johnson” denotes the Conservative UK government leader in office before Truss during Graham Stuart’s 2022 tenure—Boris Johnson.",
+   "evidence": [
+    "Blair: Johnson",
+    "Cook: Truss",
+    "Labour: Conservative",
+    "Doug Henderson: Graham Stuart"
+   ],
+   "intended_target_description": "Boris Johnson, the Conservative UK prime minister succeeded by Liz Truss in 2022.",
+   "occurrence_id": "mammotab:Y4BFUQSY:24:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative",
+     "in office during 2022"
+    ],
+    "names": [
+     "Boris Johnson",
+     "Johnson"
+    ],
+    "relationships": [
+     "predecessor of Liz Truss as UK prime minister",
+     "government leader associated with Graham Stuart’s tenure"
+    ],
+    "types": [
+     "person",
+     "UK prime minister",
+     "politician"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3064ec888d6b96d094a025d3": {
+   "applicability": "applies",
+   "contextual_meaning": "“Johnson” denotes the Iowa jurisdiction represented by the senator in district 43, namely Johnson County.",
+   "evidence": [
+    "Iowa senators",
+    "Jurisdiction(s) represented: Johnson",
+    "District: 43",
+    "Party: Democratic"
+   ],
+   "intended_target_description": "Johnson County, Iowa, the jurisdiction represented in Iowa Senate district 43.",
+   "occurrence_id": "mammotab:VADGVQRT:42:1",
+   "retrieval_hints": {
+    "attributes": [
+     "in Iowa",
+     "associated with Iowa Senate district 43"
+    ],
+    "names": [
+     "Johnson County",
+     "Johnson"
+    ],
+    "relationships": [
+     "represented by an Iowa senator from district 43"
+    ],
+    "types": [
+     "county",
+     "represented jurisdiction"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "338c256c5ac940ac42cec688": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Johnson” is a surname in a dated Gateshead constituency chronology, apparently denoting a person associated with the constituency in 1907.",
+   "evidence": [
+    "07: Johnson",
+    "Constituency: Gateshead",
+    "1906: Johnson",
+    "Jan 10: Elverston"
+   ],
+   "intended_target_description": "The person surnamed Johnson recorded for Gateshead in 1907.",
+   "occurrence_id": "mammotab:DHFH2HV4:8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "recorded in 1907"
+    ],
+    "names": [
+     "Johnson"
+    ],
+    "relationships": [
+     "associated with the Gateshead constituency",
+     "also recorded in 1906",
+     "followed in the chronology by Elverston"
+    ],
+    "types": [
+     "person",
+     "constituency representative or candidate"
+    ]
+   },
+   "uncertainty_reason": "The table has no caption or explicit description of the role, and the surname, constituency, and date do not by themselves establish which person named Johnson is intended."
+  },
+  "402e7482f2108d2e7bf23f6e": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Johnson” is a surname in a Gateshead constituency chronology under the abbreviated year 04, apparently denoting a person associated with the constituency then.",
+   "evidence": [
+    "04: Johnson",
+    "Constituency: Gateshead",
+    "03: Allan",
+    "1900: Allan"
+   ],
+   "intended_target_description": "The person surnamed Johnson recorded for Gateshead under the year 04.",
+   "occurrence_id": "mammotab:KZVO8OLU:8:12",
+   "retrieval_hints": {
+    "attributes": [
+     "recorded under 04, apparently 1904"
+    ],
+    "names": [
+     "Johnson"
+    ],
+    "relationships": [
+     "associated with the Gateshead constituency",
+     "succeeds Allan in the chronology"
+    ],
+    "types": [
+     "person",
+     "constituency representative or candidate"
+    ]
+   },
+   "uncertainty_reason": "The table lacks a caption and explicit role, while “04” is abbreviated; this context does not conclusively establish the person's identity."
+  },
+  "457d1e3305b6df1b66bb5cac": {
+   "applicability": "applies",
+   "contextual_meaning": "“Johnson” denotes Boris Johnson as the Conservative government leader during Christopher Pincher's listed service from 25 July 2019 to 13 February 2020.",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: Christopher Pincher",
+    "5 May 1997: 25 July 2019",
+    "28 July 1998: 13 February 2020"
+   ],
+   "intended_target_description": "Boris Johnson, the UK government leader under whom Christopher Pincher served during the listed period.",
+   "occurrence_id": "mammotab:Y4BFUQSY:16:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative",
+     "in office during 25 July 2019–13 February 2020"
+    ],
+    "names": [
+     "Boris Johnson",
+     "Johnson"
+    ],
+    "relationships": [
+     "government leader during Christopher Pincher's listed service",
+     "preceded the period associated with Raab in this chronology"
+    ],
+    "types": [
+     "person",
+     "UK government leader"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b54a232806becb1524b3660b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Johnson” denotes Boris Johnson as the Conservative government leader during Chris Heaton-Harris's listed service from 19 December 2021 to 8 February 2022.",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: Chris Heaton-Harris",
+    "5 May 1997: 19 December 2021",
+    "28 July 1998: 8 February 2022"
+   ],
+   "intended_target_description": "Boris Johnson, the UK government leader under whom Chris Heaton-Harris served during the listed period.",
+   "occurrence_id": "mammotab:Y4BFUQSY:20:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative",
+     "in office during 19 December 2021–8 February 2022"
+    ],
+    "names": [
+     "Boris Johnson",
+     "Johnson"
+    ],
+    "relationships": [
+     "government leader during Chris Heaton-Harris's listed service",
+     "the row associates the subsequent position with Truss"
+    ],
+    "types": [
+     "person",
+     "UK government leader"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e49384a49c62ff8a3b5a19c4": {
+   "applicability": "applies",
+   "contextual_meaning": "“Johnson” denotes Boris Johnson as the Conservative government leader during James Cleverly's listed service from 8 February 2022 to 7 July 2022.",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: James Cleverly",
+    "5 May 1997: 8 February 2022",
+    "28 July 1998: 7 July 2022"
+   ],
+   "intended_target_description": "Boris Johnson, the UK government leader under whom James Cleverly served during the listed period.",
+   "occurrence_id": "mammotab:Y4BFUQSY:22:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative",
+     "in office during 8 February 2022–7 July 2022"
+    ],
+    "names": [
+     "Boris Johnson",
+     "Johnson"
+    ],
+    "relationships": [
+     "government leader during James Cleverly's listed service",
+     "the row associates the subsequent position with Truss"
+    ],
+    "types": [
+     "person",
+     "UK government leader"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fa6cb6c0df7daf49d3955d50": {
+   "applicability": "applies",
+   "contextual_meaning": "“Johnson” denotes Boris Johnson as the Conservative government leader during Wendy Morton's listed service from 13 February 2020 to 19 December 2021.",
+   "evidence": [
+    "Blair: Johnson",
+    "Doug Henderson: Wendy Morton",
+    "5 May 1997: 13 February 2020",
+    "28 July 1998: 19 December 2021"
+   ],
+   "intended_target_description": "Boris Johnson, the UK government leader under whom Wendy Morton served during the listed period.",
+   "occurrence_id": "mammotab:Y4BFUQSY:18:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative",
+     "in office during 13 February 2020–19 December 2021"
+    ],
+    "names": [
+     "Boris Johnson",
+     "Johnson"
+    ],
+    "relationships": [
+     "government leader during Wendy Morton's listed service",
+     "preceded the period associated with Raab in this chronology"
+    ],
+    "types": [
+     "person",
+     "UK government leader"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "amendment": "SA-1",
+ "date": "2026-11-23",
+ "protocol_sha256_unchanged": "bacabe82143e21b435410dea8253f01d5b7a88be3bb386ef5679542d043aa3dd",
+ "when": "Made after the AI-assisted suggestion files were received. No row had been confirmed by the author, and no reference-dependent number had been computed (only synthetic tests).",
+ "replaces": "protocol.json references._principle and references.agreement, for this study's 6.1 correctness and 6.2 simulation: two independent reviewers blind to every system output, Cohen's kappa, and disagreement resolution.",
+ "with": {
+  "adjudicator": "one person: the first author, who built the system and has seen system outputs, including case studies A and B",
+  "assistance": "preliminary AI suggestions supplied by the author (received/), shown beside each item in the confirmation sheet",
+  "reference_rule": "a row is a reference only if the author records author_status = confirmed (adopt the AI's QID or no-link answer), corrected (the author's own answer) or undecidable (genuinely undecidable, with a reason); an AI 'undecidable' placeholder cannot be confirmed",
+  "agreement_statistics": "none; there is one adjudicator",
+  "oracle_reason": "the author's reason when written; otherwise the AI's reason with its review instructions removed verbatim (single_author.BOILERPLATE)"
+ },
+ "unchanged": [
+  "inference results and conditions B0/B1/B2",
+  "metric definitions",
+  "undecidable excluded from denominators",
+  "the stratified table sample and its inverse-inclusion-probability weights",
+  "the convention-cluster bootstrap (2000 resamples, seed 20261121)",
+  "the oracle policy, budgets, seeds, V = 2 and routing"
+ ],
+ "added": "6.2 uncertainty as the protocol specifies it (paired differences per seed; cluster bootstrap over conventions of the seed-averaged curves), which the frozen summarize() did not compute",
+ "consequences_for_claims": [
+  "the references are author-adjudicated and AI-assisted, not independent ground truth; correctness numbers must carry this label",
+  "the adjudicator is not blind to the system, so agreement between the references and Convera may be inflated, especially for the 28 cycling cells of case study B",
+  "the AI suggestions decide only general-concept text readings and leave every specific referent open, so the author's own answers for those rows decide most of the contrast between conditions"
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "case": "reddit-el-game",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the specific-versus-general target rule and the exclusions for nonreferential or indeterminable uses."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links the name containing “Game” to the organization that the name denotes, consistent with the rule for organization references."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links the mention to the game or sport that it contextually refers back to."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It treats a contextually identifiable match as the particular event denoted by “the game.”"
+  },
+  "k4": {
+   "id": "k4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It applies the prescribed general-concept target to a general use."
+  },
+  "k5": {
+   "id": "k5",
+   "verdict": "narrows_scope",
+   "reviewer_words": "otherwise the general concept game (Wikidata Q11410)",
+   "explanation": "Requiring a specific knowledge-graph referent can leave a general-sense use unlinked even though the convention links it to the general game concept."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately restates the target as the contextually denoted specific entity or, for the general sense, Q11410."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the convention’s contextual-reference rule and specific-versus-general distinction."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It exactly preserves the listed cases that remain unlinked."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “game” to the specific work, event, organization, person, or group it contextually denotes; otherwise link the general game concept, leaving nonreferential or indeterminable uses unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “Game Preserve”: part of an organization’s name: Link the complete name to the organization identified by the comment and thread."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “that game”: points to a named game or sport: Link to the named game or sport that the mention refers back to in the comment or thread."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “the game”: a particular match: Link to the particular match identified by the teams, result, location, or other context."
+  },
+  {
+   "id": "k4",
+   "statement": "Usage “a game”: general sense: Link to the general concept game (Wikidata Q11410)."
+  },
+  {
+   "id": "k5",
+   "statement": "Usage “game”: idiomatic or indeterminate activity/work: Leave unlinked when the use is idiomatic or no specific knowledge-graph referent can be established from context."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The entity contextually referred to by “game”: a specific work, event, organization, person or group when one is denoted; otherwise the general concept game (Q11410) for the general sense."
+  },
+  {
+   "id": "r1",
+   "statement": "Choose what “game” refers to in the comment or its thread: the specific entity when it names or stands for one, and otherwise the general concept game (Wikidata Q11410)."
+  },
+  {
+   "id": "r2",
+   "statement": "Leave the occurrence unlinked when it is an interjection, a form of address, part of an idiom, or when the referent cannot be established."
+  }
+ ]
+}

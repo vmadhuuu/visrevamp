@@ -394,6 +394,12 @@ def main() -> None:
                 qid = qid_of(current)
                 if qid and is_placeholder(current.get("label"), qid):
                     qids.add(qid)
+        # The reference planner's stored candidates and labels (ids only are sent; never source text).
+        from app.reference_planner.cases import case_ids, load_case
+        from app.reference_planner.display import bare_entity_ids
+
+        for case_id in case_ids():
+            qids |= bare_entity_ids(load_case(case_id).model_dump(mode="json"))
         print(json.dumps(refresh_entity_labels(qids), indent=2))
     elif args.command == "refresh-row-context":
         from app.real_data.discovery import refresh_row_context_windows

@@ -1,0 +1,196 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-athletics",
+ "convention": {
+  "statement": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Athletics",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Athletics”, use the table’s header, caption, and row context to identify the specific entity denoted. If the table does not establish a unique entity, preserve the cell’s existing state by abstaining.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Athletics"
+    ],
+    "clause": "cells whose value is Athletics",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Athletics” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the cell unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Identify “the entity it denotes in its table” by reading “the column header, the caption and the rest of the row” and deciding which same-named entity the row means.",
+    "kind": "target",
+    "clause": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity is denoted, leave the existing cell state unresolved and unchanged.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Athletics” table cell to the specific entity it denotes from the table context, and leave it unchanged when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Athletics” in a Sport column (The mention is a table value identifying the sport associated with the row’s athlete, event, or games): Use the headers, caption, and row to identify the denoted entity; if they do not establish one, leave the cell unchanged. Example: “Sport Event: Men's 100 m T38 Athletics”.",
+    "kind": "target",
+    "clause": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Athletics” table cell to the specific entity it denotes from the table context, and leave it unchanged when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Athletics” in a Sport column",
+    "description": "The mention is a table value identifying the sport associated with the row’s athlete, event, or games.",
+    "occurrence_ids": [
+     "mammotab:6TM94K4F:0:1",
+     "mammotab:6TM94K4F:1:1",
+     "mammotab:6TM94K4F:2:1",
+     "mammotab:6TM94K4F:3:1",
+     "mammotab:6TM94K4F:4:1",
+     "mammotab:6TM94K4F:5:1",
+     "mammotab:6TM94K4F:6:1",
+     "mammotab:6TM94K4F:7:1",
+     "mammotab:6TM94K4F:8:1",
+     "mammotab:6TM94K4F:9:1",
+     "mammotab:6TM94K4F:10:1",
+     "mammotab:6TM94K4F:11:1",
+     "mammotab:HTYJ3NEL:0:1",
+     "mammotab:HTYJ3NEL:1:1",
+     "mammotab:HTYJ3NEL:2:1",
+     "mammotab:HTYJ3NEL:3:1",
+     "mammotab:HTYJ3NEL:4:1",
+     "mammotab:HTYJ3NEL:5:1",
+     "mammotab:HTYJ3NEL:6:1",
+     "mammotab:HTYJ3NEL:7:1",
+     "mammotab:HTYJ3NEL:8:1",
+     "mammotab:HTYJ3NEL:9:1",
+     "mammotab:HTYJ3NEL:10:1",
+     "mammotab:K7SWN3P5:0:0",
+     "mammotab:K7SWN3P5:1:0",
+     "mammotab:K7SWN3P5:2:0",
+     "mammotab:K7SWN3P5:3:0",
+     "mammotab:K7SWN3P5:4:0",
+     "mammotab:K7SWN3P5:5:0",
+     "mammotab:K7SWN3P5:6:0",
+     "mammotab:K7SWN3P5:7:0",
+     "mammotab:K7SWN3P5:8:0",
+     "mammotab:K7SWN3P5:9:0",
+     "mammotab:K7SWN3P5:26:0",
+     "mammotab:OMUSECMM:4:1",
+     "mammotab:OMUSECMM:7:1",
+     "mammotab:OMUSECMM:12:1",
+     "mammotab:OMUSECMM:13:1",
+     "mammotab:OMUSECMM:14:1",
+     "mammotab:OMUSECMM:15:1",
+     "mammotab:OMUSECMM:16:1",
+     "mammotab:OMUSECMM:17:1",
+     "mammotab:OMUSECMM:18:1",
+     "mammotab:OMUSECMM:19:1",
+     "mammotab:OMUSECMM:23:1",
+     "mammotab:SAHSK5CH:0:1",
+     "mammotab:SAHSK5CH:1:1",
+     "mammotab:SAHSK5CH:2:1",
+     "mammotab:SAHSK5CH:3:1",
+     "mammotab:SAHSK5CH:4:1",
+     "mammotab:SAHSK5CH:5:1",
+     "mammotab:SAHSK5CH:6:1",
+     "mammotab:SAHSK5CH:7:1",
+     "mammotab:SAHSK5CH:8:1",
+     "mammotab:SAHSK5CH:9:1",
+     "mammotab:SAHSK5CH:10:1",
+     "mammotab:WFX3E0TH:0:1",
+     "mammotab:WFX3E0TH:1:1",
+     "mammotab:WFX3E0TH:2:1",
+     "mammotab:WFX3E0TH:3:1"
+    ],
+    "treatment": "Use the headers, caption, and row to identify the denoted entity; if they do not establish one, leave the cell unchanged.",
+    "basis": "stated",
+    "clause": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Sport Event: Men's 100 m T38 Athletics",
+    "quote_occurrence_id": "mammotab:K7SWN3P5:0:0",
+    "requirement": {
+     "text": "Usage “Athletics” in a Sport column (The mention is a table value identifying the sport associated with the row’s athlete, event, or games): Use the headers, caption, and row to identify the denoted entity; if they do not establish one, leave the cell unchanged. Example: “Sport Event: Men's 100 m T38 Athletics”.",
+     "kind": "target",
+     "clause": "A table cell “Athletics” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the same rule to an “Athletics” cell in a Sport column without changing the target or the fallback for inconclusive context."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Athletics” table cell to the specific entity it denotes from the table context, and leave it unchanged when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This preserves both the table-context disambiguation rule and the instruction to leave inconclusive cells unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 60,
+  "total": 60,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.498,
+  "P1": 9.21,
+  "fidelity": 3.96
+ },
+ "recorded_at": "2026-11-21T08:01:09+00:00"
+}

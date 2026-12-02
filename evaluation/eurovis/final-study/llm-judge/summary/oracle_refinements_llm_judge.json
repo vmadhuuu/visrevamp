@@ -1,0 +1,54 @@
+{
+ "reference_process": "llm_judge",
+ "label": "LLM-judge references (one LLM annotator, blind to system outputs, baselines and benchmark labels; no human validation); not human or independent ground truth",
+ "pool": 136,
+ "undecidable_in_pool": 15,
+ "not_a_user_study": true,
+ "seconds_by_condition": {
+  "S1": 0.0,
+  "S2": 0.0,
+  "S3": 14.1,
+  "S3_no_reason": 12.8
+ },
+ "run_at": "2026-11-27T15:14:44.376136+00:00",
+ "accounting": {
+  "S3": {
+   "judgments": 1500,
+   "confirmed": 1110,
+   "challenges": 390,
+   "diagnosed_source": {
+    "insufficient_evidence": 86,
+    "semantic_applicability": 92,
+    "retrieval": 212
+   },
+   "routed_to_P3": 0,
+   "executable_refinement": 0,
+   "affects_unreviewed": 0,
+   "rejected_by_policy": {},
+   "authorized": 0,
+   "extra_changes_beneficial": 0,
+   "extra_changes_harmful": 0,
+   "resolved_by_instance_correction": 390,
+   "note": "counts are summed over seeds; a refinement repeated in several seeds counts once per seed"
+  },
+  "S3_no_reason": {
+   "judgments": 1500,
+   "confirmed": 1110,
+   "challenges": 390,
+   "diagnosed_source": {
+    "insufficient_evidence": 86,
+    "semantic_applicability": 92,
+    "retrieval": 212
+   },
+   "routed_to_P3": 0,
+   "executable_refinement": 0,
+   "affects_unreviewed": 0,
+   "rejected_by_policy": {},
+   "authorized": 0,
+   "extra_changes_beneficial": 0,
+   "extra_changes_harmful": 0,
+   "resolved_by_instance_correction": 390,
+   "note": "counts are summed over seeds; a refinement repeated in several seeds counts once per seed"
+  }
+ }
+}

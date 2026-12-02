@@ -1,0 +1,359 @@
+{
+ "checks": {},
+ "choices": {
+  "297822482f776b49da8e950e": {
+   "decision": "select",
+   "entity_id": "Q8441",
+   "evidence": [
+    "Imagine if a man had said that, like Federer says, \"I could not have cheated, I have 4 kids. They're twins!\"."
+   ],
+   "occurrence_id": "reddit:comment:e5ocpag:1",
+   "reason": "The hypothetical phrase “a man” is generic rather than a reference to a particular individual, so it denotes the general concept of an adult male human."
+  },
+  "2bf314e37f772e0bf2cebcf6": {
+   "decision": "select",
+   "entity_id": "Q434118",
+   "evidence": [
+    "Cardinal George Pell, once the third most powerful man in the Vatican and Australia’s most senior Catholic"
+   ],
+   "occurrence_id": "reddit:post:auscbe:1",
+   "reason": "“Man” is part of a description of the specifically named Cardinal George Pell, matching the Australian Catholic cardinal candidate."
+  },
+  "2d3ac2010b7791b7561e1e78": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Doug Jones says arming teachers is “the dumbest idea I’ve ever heard”",
+    "I fucking love that he crushed Roy Moore.",
+    "Alabama chose a good man over a pedophile."
+   ],
+   "occurrence_id": "reddit:comment:dujxwdc:15",
+   "reason": "The referent is Doug Jones, the Alabama politician who defeated Roy Moore, but that person is absent from the supplied candidates; the listed Doug Jones candidates are other people."
+  },
+  "70bbd80f07e257793fbacd89": {
+   "decision": "select",
+   "entity_id": "Q133897676",
+   "evidence": [
+    "Aaron Feis, an assistant football coach at Marjory Stoneman Douglas High School, died a hero yesterday as he saved countless students by shielding them from the shooter.",
+    "This man died doing his job, as he was also a school security guard, giving his life for the safety of the students"
+   ],
+   "occurrence_id": "reddit:comment:duapk27:7",
+   "reason": "“This man” directly refers to Aaron Feis, identified in the title and preceding comment."
+  },
+  "8e072680beffa4e55b5e791b": {
+   "decision": "select",
+   "entity_id": "Q8441",
+   "evidence": [
+    "The smarter the man, the better for your relationship",
+    "Intelligence in male individuals predicts both likelihood to get married and likelihood to stay married."
+   ],
+   "occurrence_id": "reddit:post:7svcim:0",
+   "reason": "“The man” is used generically in a comparative claim about male individuals, so the intended entity is the general concept man."
+  },
+  "ba41c0bd0a314cec89bb4c31": {
+   "decision": "select",
+   "entity_id": "Q133897676",
+   "evidence": [
+    "Aaron Feis, an assistant football coach at Marjory Stoneman Douglas High School, died a hero yesterday as he saved countless students by shielding them from the shooter.",
+    "He was one of my high school football coaches. A great man always stressed day in and day out to DO YOUR JOB."
+   ],
+   "occurrence_id": "reddit:comment:duapk27:4",
+   "reason": "“A great man” refers to the specifically identified coach Aaron Feis, matching the candidate described as the American football coach."
+  },
+  "d3248bf5ad52ee10abe84f5d": {
+   "decision": "select",
+   "entity_id": "Q928064",
+   "evidence": [
+    "James Harden drops Wesley Johnson and hits the 3",
+    "That silent introspection when you have just murdered a man."
+   ],
+   "occurrence_id": "reddit:comment:dv0idug:2",
+   "reason": "In the basketball context, “a man” figuratively refers to Wesley Johnson, and Q928064 is the American basketball player."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "2d3fd2c5dd2e367dff77dd42": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Man” denotes a particular unnamed person whose life was reportedly destroyed following a classmate’s false rape allegation, but the supplied context does not establish his identity.",
+   "evidence": [
+    "Man’s life ‘destroyed’ following classmate’s false rape allegation"
+   ],
+   "intended_target_description": "The specific but unidentified man described as harmed by a classmate’s false rape allegation.",
+   "occurrence_id": "reddit:post:8vofqg:0",
+   "retrieval_hints": {
+    "attributes": [
+     "life described as destroyed following a false rape allegation"
+    ],
+    "names": [],
+    "relationships": [
+     "classmate made the allegation"
+    ],
+    "types": [
+     "person",
+     "man"
+    ]
+   },
+   "uncertainty_reason": "The headline establishes a specific person but does not name him or provide enough information to identify him reliably."
+  },
+  "53c50f4ebb66f5abc7fa1375": {
+   "applicability": "applies",
+   "contextual_meaning": "A hypothetical, generic male person rather than an established individual; Federer is supplied only as an example of what such a man might say.",
+   "evidence": [
+    "Imagine if a man had said that, like Federer says, \"I could not have cheated, I have 4 kids. They're twins!\"."
+   ],
+   "intended_target_description": "The general concept of a man: an adult male human.",
+   "occurrence_id": "reddit:comment:e5ocpag:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "man"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "adult male human"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "53ca1b20f3f846567ecb93c5": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "An interjection expressing frustration or emphasis, not a reference to a male person.",
+   "evidence": [
+    "man I hate when I have to run away from a tiger"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dsekfbn:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "6058ac5990f818564f30f15d": {
+   "applicability": "applies",
+   "contextual_meaning": "“This man” refers directly to Aaron Feis, who is identified by the post title and earlier description.",
+   "evidence": [
+    "Aaron Feis, an assistant football coach at Marjory Stoneman Douglas High School, died a hero yesterday as he saved countless students by shielding them from the shooter.",
+    "This man died doing his job, as he was also a school security guard, giving his life for the safety of the students"
+   ],
+   "intended_target_description": "Aaron Feis, the assistant football coach and school security guard who died protecting students.",
+   "occurrence_id": "reddit:comment:duapk27:7",
+   "retrieval_hints": {
+    "attributes": [
+     "worked at Marjory Stoneman Douglas High School",
+     "gave his life for the safety of students"
+    ],
+    "names": [
+     "Aaron Feis"
+    ],
+    "relationships": [
+     "assistant football coach at Marjory Stoneman Douglas High School"
+    ],
+    "types": [
+     "person",
+     "assistant football coach",
+     "school security guard"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8e7e0b7015b1b0bc91aa25c3": {
+   "applicability": "applies",
+   "contextual_meaning": "“A good man” refers to Doug Jones, contrasted with Roy Moore in the comment and named in the title.",
+   "evidence": [
+    "Doug Jones says arming teachers is “the dumbest idea I’ve ever heard”",
+    "I fucking love that he crushed Roy Moore.",
+    "Alabama chose a good man over a pedophile."
+   ],
+   "intended_target_description": "Doug Jones, the person whom Alabama chose over Roy Moore.",
+   "occurrence_id": "reddit:comment:dujxwdc:15",
+   "retrieval_hints": {
+    "attributes": [
+     "described as chosen by Alabama"
+    ],
+    "names": [
+     "Doug Jones"
+    ],
+    "relationships": [
+     "defeated Roy Moore"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9ba2714783ae0d16ee07d3b2": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Man” denotes a particular unnamed person who was reportedly mauled to death while trying to take a selfie with a bear, but the supplied context does not establish his identity.",
+   "evidence": [
+    "Man ‘trying to take selfie' with bear gets mauled to death"
+   ],
+   "intended_target_description": "The specific but unidentified man reportedly mauled to death while trying to take a selfie with a bear.",
+   "occurrence_id": "reddit:post:8gyakx:0",
+   "retrieval_hints": {
+    "attributes": [
+     "mauled to death",
+     "trying to take a selfie"
+    ],
+    "names": [],
+    "relationships": [
+     "involved with a bear"
+    ],
+    "types": [
+     "person",
+     "man"
+    ]
+   },
+   "uncertainty_reason": "The headline establishes a specific person but supplies no name or other information sufficient to identify that person reliably."
+  },
+  "9fe97b91bd93c3d86ffcbabf": {
+   "applicability": "applies",
+   "contextual_meaning": "“man” is used generically for male people in a comparative claim, not for a particular individual.",
+   "evidence": [
+    "The smarter the man, the better for your relationship",
+    "Intelligence in male individuals predicts both likelihood to get married and likelihood to stay married."
+   ],
+   "intended_target_description": "The general concept of a man: an adult male human.",
+   "occurrence_id": "reddit:post:7svcim:0",
+   "retrieval_hints": {
+    "attributes": [
+     "male"
+    ],
+    "names": [
+     "man"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "adult male human"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a8bdd6a43f47a4ca4ff8ce1a": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "A conversational interjection or form of address in “Man, you ain't kidding,” without an established referent.",
+   "evidence": [
+    "Man, you ain't kidding."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:duq0z30:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "b24d798e68b06d6914991a20": {
+   "applicability": "applies",
+   "contextual_meaning": "“man” refers specifically to Cardinal George Pell, who is named at the start of the sentence.",
+   "evidence": [
+    "Cardinal George Pell, once the third most powerful man in the Vatican and Australia’s most senior Catholic"
+   ],
+   "intended_target_description": "Cardinal George Pell, the Australian Catholic cardinal named in the title.",
+   "occurrence_id": "reddit:post:auscbe:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Australia’s most senior Catholic",
+     "once the third most powerful man in the Vatican",
+     "found guilty of child sexual abuse"
+    ],
+    "names": [
+     "Cardinal George Pell",
+     "George Pell"
+    ],
+    "relationships": [
+     "associated with the Vatican",
+     "trial in Melbourne"
+    ],
+    "types": [
+     "person",
+     "Catholic cardinal"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b70e3786dd6030a8d732cc50": {
+   "applicability": "applies",
+   "contextual_meaning": "In the figurative description of the basketball play, “a man” refers to Wesley Johnson, whom James Harden dropped before making the shot.",
+   "evidence": [
+    "James Harden drops Wesley Johnson and hits the 3",
+    "That silent introspection when you have just murdered a man."
+   ],
+   "intended_target_description": "Wesley Johnson, the player dropped by James Harden during the referenced basketball play.",
+   "occurrence_id": "reddit:comment:dv0idug:2",
+   "retrieval_hints": {
+    "attributes": [
+     "was dropped during the referenced play"
+    ],
+    "names": [
+     "Wesley Johnson"
+    ],
+    "relationships": [
+     "dropped by James Harden"
+    ],
+    "types": [
+     "person",
+     "basketball player"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d9c7102c1a1e9746f8e0bcc4": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The headline refers to a particular man who was cleared of rape, but the supplied context does not establish his identity.",
+   "evidence": [
+    "Man cleared of rape after Facebook message proves his innocence"
+   ],
+   "intended_target_description": "The unnamed specific man cleared of rape after a Facebook message reportedly proved his innocence.",
+   "occurrence_id": "reddit:post:7ni6op:0",
+   "retrieval_hints": {
+    "attributes": [
+     "male",
+     "cleared of rape after a Facebook message reportedly proved his innocence"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": "The occurrence denotes a specific person, but no name or other sufficient identifying context is provided; the convention requires unresolved specific referents to remain unlinked."
+  },
+  "f35b3c693976378e69e69d3e": {
+   "applicability": "applies",
+   "contextual_meaning": "“A great man” refers to Aaron Feis, the coach and school security guard identified by the title and comment.",
+   "evidence": [
+    "Aaron Feis, an assistant football coach at Marjory Stoneman Douglas High School, died a hero yesterday as he saved countless students by shielding them from the shooter.",
+    "He was one of my high school football coaches. A great man always stressed day in and day out to DO YOUR JOB."
+   ],
+   "intended_target_description": "Aaron Feis, the assistant football coach and school security guard who died protecting students.",
+   "occurrence_id": "reddit:comment:duapk27:4",
+   "retrieval_hints": {
+    "attributes": [
+     "worked at Marjory Stoneman Douglas High School",
+     "died shielding students from the shooter"
+    ],
+    "names": [
+     "Aaron Feis"
+    ],
+    "relationships": [
+     "assistant football coach at Marjory Stoneman Douglas High School"
+    ],
+    "types": [
+     "person",
+     "assistant football coach",
+     "school security guard"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

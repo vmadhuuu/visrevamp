@@ -1,0 +1,184 @@
+{
+ "_note": "AGENT-PROPOSED reading (O code), recorded once; no reviewer approval was given.",
+ "case_id": "mammotab-lincoln",
+ "condition": "O",
+ "convention": {
+  "statement": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Lincoln",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose exact value is “Lincoln”, use the column header, caption, and other row cells to identify the specific same-named entity denoted there. If the table context is insufficient to identify exactly one entity, preserve the cell’s current state.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Lincoln"
+    ],
+    "clause": "cells whose value is Lincoln",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Lincoln” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the column header, caption, and rest of the row do not establish exactly which entity the “Lincoln” cell denotes, leave the cell as it is.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine the specific entity denoted by the cell from its table context, including the column header, caption, and rest of the row.",
+    "kind": "target",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "If the table does not establish which same-named entity the cell denotes, preserve its current state rather than guessing.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Lincoln” cell to the specific entity denoted by its table context, leaving it unlinked only when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “Lincoln” as a film or title (The cell occupies a film or title field, with nearby cast, director, producer, role, or year details identifying the work): Link to the work identified by the film or title column and the row’s cast, creators, roles, and year. Example: “Film Year: 2012; Actor: Daniel Day-Lewis; Character: Abraham Lincoln Lincoln”.",
+    "kind": "target",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “Lincoln” as a place (The cell denotes a city or tour location, established by geographic or venue information elsewhere in the row): Link to the place identified by the state, country, venue, or other geographic details in the row. Example: “City State: Nebraska; Newspaper: Lincoln Journal Star Lincoln”.",
+    "kind": "target",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “Lincoln” as a constituency or electoral district (The cell names a political constituency or electoral district associated with candidates, officeholders, or a party): Link to the political district identified by the constituency or electoral-district column and the row’s candidate or party information. Example: “Electoral district Name: James Carroll Patrick Mcnulty; Party: Liberal Lincoln”.",
+    "kind": "target",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k3"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Lincoln” cell to the specific entity denoted by its table context, leaving it unlinked only when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Lincoln” as a film or title",
+    "description": "The cell occupies a film or title field, with nearby cast, director, producer, role, or year details identifying the work.",
+    "occurrence_ids": [
+     "mammotab:0ERXHYGE:16:3",
+     "mammotab:50TCGHTA:16:3",
+     "mammotab:8BXAYFQR:18:1",
+     "mammotab:FXQZC2VX:25:2",
+     "mammotab:HEF4ZD30:10:1",
+     "mammotab:OZTPMTCH:34:2",
+     "mammotab:V0KOFPLC:11:2",
+     "mammotab:VBFKDVCU:13:0",
+     "mammotab:VK1ZLY3B:12:3",
+     "mammotab:WUS0BVMM:10:2",
+     "mammotab:XMIAXC8Z:14:2",
+     "mammotab:XYB1FH77:13:2"
+    ],
+    "treatment": "Link to the work identified by the film or title column and the row’s cast, creators, roles, and year.",
+    "basis": "stated",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Film Year: 2012; Actor: Daniel Day-Lewis; Character: Abraham Lincoln Lincoln",
+    "quote_occurrence_id": "mammotab:VK1ZLY3B:12:3",
+    "requirement": {
+     "text": "Usage “Lincoln” as a film or title (The cell occupies a film or title field, with nearby cast, director, producer, role, or year details identifying the work): Link to the work identified by the film or title column and the row’s cast, creators, roles, and year. Example: “Film Year: 2012; Actor: Daniel Day-Lewis; Character: Abraham Lincoln Lincoln”.",
+     "kind": "target",
+     "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Lincoln” as a place",
+    "description": "The cell denotes a city or tour location, established by geographic or venue information elsewhere in the row.",
+    "occurrence_ids": [
+     "mammotab:F3YAUJPQ:5:1",
+     "mammotab:NIVN6AVX:31:1"
+    ],
+    "treatment": "Link to the place identified by the state, country, venue, or other geographic details in the row.",
+    "basis": "stated",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "City State: Nebraska; Newspaper: Lincoln Journal Star Lincoln",
+    "quote_occurrence_id": "mammotab:NIVN6AVX:31:1",
+    "requirement": {
+     "text": "Usage “Lincoln” as a place (The cell denotes a city or tour location, established by geographic or venue information elsewhere in the row): Link to the place identified by the state, country, venue, or other geographic details in the row. Example: “City State: Nebraska; Newspaper: Lincoln Journal Star Lincoln”.",
+     "kind": "target",
+     "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Lincoln” as a constituency or electoral district",
+    "description": "The cell names a political constituency or electoral district associated with candidates, officeholders, or a party.",
+    "occurrence_ids": [
+     "mammotab:NM3WIM8U:6:0",
+     "mammotab:SPH0U0ZG:38:0",
+     "mammotab:TRJ4JCFA:6:0"
+    ],
+    "treatment": "Link to the political district identified by the constituency or electoral-district column and the row’s candidate or party information.",
+    "basis": "stated",
+    "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Electoral district Name: James Carroll Patrick Mcnulty; Party: Liberal Lincoln",
+    "quote_occurrence_id": "mammotab:SPH0U0ZG:38:0",
+    "requirement": {
+     "text": "Usage “Lincoln” as a constituency or electoral district (The cell names a political constituency or electoral district associated with candidates, officeholders, or a party): Link to the political district identified by the constituency or electoral-district column and the row’s candidate or party information. Example: “Electoral district Name: James Carroll Patrick Mcnulty; Party: Liberal Lincoln”.",
+     "kind": "target",
+     "clause": "A table cell “Lincoln” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Lincoln” cell to the specific entity denoted by its table context, leaving it unlinked only when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 17,
+  "total": 17,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.29,
+  "P1": 8.118
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-parliament",
+ "convention": {
+  "statement": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word parliament",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “parliament”: link each referential use to the entity it denotes in context, using the general concept parliament (Q35749) only for the general sense; explicitly leave nonreferential, idiomatic, or unresolvable uses unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "parliament"
+    ],
+    "clause": "the word parliament",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “parliament” in the news article, which may be a specific entity or, for the general sense, the general concept parliament (Q35749).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+    "kind": "target",
+    "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each mention of “parliament” to the specific legislature or other entity it refers to in the article, using the general concept only for genuinely generic uses.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Ukrainian parliament”: explicitly identified legislature (A national modifier directly identifies the particular parliament being mentioned): Link to the specific parliament identified by the national modifier. Example: “The Ukrainian parliament passed a vote of no-confidence in”.",
+    "kind": "target",
+    "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Parliament”: legislature established by article context (The bare term denotes a particular legislature recoverable from the surrounding national and political context): Link to the specific parliament established by the article’s surrounding country and political context. Example: “of this year and in Scotland, the Parliament hopes to have a ban in”.",
+    "kind": "target",
+    "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “parliament” to the specific legislature or other entity it refers to in the article, using the general concept only for genuinely generic uses.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Ukrainian parliament”: explicitly identified legislature",
+    "description": "A national modifier directly identifies the particular parliament being mentioned.",
+    "occurrence_ids": [
+     "mewsli:en-1337:0",
+     "mewsli:en-39014:3"
+    ],
+    "treatment": "Link to the specific parliament identified by the national modifier.",
+    "basis": "stated",
+    "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+    "literal_treatment": "",
+    "quote": "The Ukrainian parliament passed a vote of no-confidence in",
+    "quote_occurrence_id": "mewsli:en-1337:0",
+    "requirement": {
+     "text": "Usage “Ukrainian parliament”: explicitly identified legislature (A national modifier directly identifies the particular parliament being mentioned): Link to the specific parliament identified by the national modifier. Example: “The Ukrainian parliament passed a vote of no-confidence in”.",
+     "kind": "target",
+     "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A nationally modified parliament can be linked to the specific legislature that the mention identifies."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Parliament”: legislature established by article context",
+    "description": "The bare term denotes a particular legislature recoverable from the surrounding national and political context.",
+    "occurrence_ids": [
+     "mewsli:en-2813852:2",
+     "mewsli:en-6686:5"
+    ],
+    "treatment": "Link to the specific parliament established by the article’s surrounding country and political context.",
+    "basis": "stated",
+    "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+    "literal_treatment": "",
+    "quote": "of this year and in Scotland, the Parliament hopes to have a ban in",
+    "quote_occurrence_id": "mewsli:en-6686:5",
+    "requirement": {
+     "text": "Usage “Parliament”: legislature established by article context (The bare term denotes a particular legislature recoverable from the surrounding national and political context): Link to the specific parliament established by the article’s surrounding country and political context. Example: “of this year and in Scotland, the Parliament hopes to have a ban in”.",
+     "kind": "target",
+     "clause": "“parliament” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept parliament (Wikidata Q35749).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule by resolving the specific parliament from the article context."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “parliament” to the specific legislature or other entity it refers to in the article, using the general concept only for genuinely generic uses.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking to the specific referred-to entity and using the general concept only for generic senses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.942,
+  "P1": 8.842,
+  "fidelity": 3.737
+ },
+ "recorded_at": "2026-11-26T06:09:57+00:00"
+}

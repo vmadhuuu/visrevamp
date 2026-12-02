@@ -1,0 +1,338 @@
+{
+ "checks": {},
+ "choices": {
+  "06add790058225200a78d1df": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "it has been theorized for over 40 years"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxv31yh:9",
+   "reason": "“For over 40 years” expresses a general duration, not a specific entity."
+  },
+  "2944f46d9b47499cb817c3d6": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "Damn this court is gonna be conservative for at least 30-40 years."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e1e5eln:3",
+   "reason": "The mention measures an anticipated duration using the general concept year."
+  },
+  "320ecb4e95da570c98d0bc01": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "The bear skeleton with a human voice is the creepiest fucking thing I've seen and *heard* in years."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:duq0v6a:6",
+   "reason": "“In years” denotes a general span of time rather than a specific named entity."
+  },
+  "588ffbdc8de6eaa6044b76a0": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "more people than 36 years ago"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dw5jcp6:9",
+   "reason": "“36 years ago” measures ordinary elapsed time and therefore refers to the general concept year."
+  },
+  "60c60a90bd61751a4b57f95c": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "sees his mom for the first time in 5 years"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:817elz:7",
+   "reason": "The mention measures the elapsed time since the prior meeting and thus uses year in its general temporal sense."
+  },
+  "6ee08df735373de5cfa9619c": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "a steel plant in the US now that will be ready in 3 years"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dwsdyly:2",
+   "reason": "“In 3 years” expresses an expected future duration in general temporal units."
+  },
+  "8731521be03f31ec02409b02": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "compared even with five years ago"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:86igcf:12",
+   "reason": "“Years” is used in the general elapsed-time sense, so the convention specifies the general concept year (Q577)."
+  },
+  "980382dc86f1de13e62fd1e5": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "all the pizza boxes i’ve “recycled” over the years"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dt0oat3:2",
+   "reason": "“Years” expresses a general elapsed duration, so the convention selects the general concept year."
+  },
+  "a4fa0b0af82f187b67297ebf": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "extreme weather events have become more frequent over the past 36 years"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:86igcf:7",
+   "reason": "“Years” measures a general duration rather than naming or standing for a specific entity, so Q577 applies."
+  },
+  "eefa31cf7675a170676d34bd": {
+   "decision": "select",
+   "entity_id": "Q577",
+   "evidence": [
+    "It feels like that for a few years now."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eem5xmh:1",
+   "reason": "The phrase denotes a continuing general duration up to the present."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "034a19585b44e1d013870338": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary temporal use indicating the long period since the commenter last saw and heard something comparably creepy.",
+   "evidence": [
+    "the creepiest fucking thing I've seen and *heard* in years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:duq0v6a:6",
+   "retrieval_hints": {
+    "attributes": [
+     "used to express an elapsed duration"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "20086c1dcea0d28970b6defc": {
+   "applicability": "applies",
+   "contextual_meaning": "A general unit of elapsed time indicating that the comparison is with conditions five years earlier.",
+   "evidence": [
+    "compared even with five years ago"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:post:86igcf:12",
+   "retrieval_hints": {
+    "attributes": [
+     "used to measure elapsed time"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time",
+     "temporal concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "39edd8242c4bfa7c164854c5": {
+   "applicability": "applies",
+   "contextual_meaning": "A future duration of three years until a proposed steel plant would be ready.",
+   "evidence": [
+    "a steel plant in the US now that will be ready in 3 years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:dwsdyly:2",
+   "retrieval_hints": {
+    "attributes": [
+     "used to measure a future duration",
+     "three-year quantity"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4846142bf504375daa832bc6": {
+   "applicability": "applies",
+   "contextual_meaning": "A quantity of elapsed time measured backward from the relevant present: more than 36 years ago.",
+   "evidence": [
+    "more people than 36 years ago"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:dw5jcp6:9",
+   "retrieval_hints": {
+    "attributes": [
+     "used to measure elapsed time",
+     "36-year quantity"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7b4bb6eddf7de471eab04c04": {
+   "applicability": "applies",
+   "contextual_meaning": "An anticipated duration of at least thirty to forty years during which the court will be conservative.",
+   "evidence": [
+    "this court is gonna be conservative for at least 30-40 years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:e1e5eln:3",
+   "retrieval_hints": {
+    "attributes": [
+     "used to express a future duration",
+     "thirty-to-forty-year range"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "986a5df78b3efaabcd77e82c": {
+   "applicability": "applies",
+   "contextual_meaning": "A continuing duration of a few years up to the present.",
+   "evidence": [
+    "It feels like that for a few years now"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:eem5xmh:1",
+   "retrieval_hints": {
+    "attributes": [
+     "used to express a continuing duration",
+     "a few years"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ae63029186b1e5fd09d9edd4": {
+   "applicability": "applies",
+   "contextual_meaning": "A five-year elapsed duration since Norbertas Giga last saw his mother.",
+   "evidence": [
+    "sees his mom for the first time in 5 years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:post:817elz:7",
+   "retrieval_hints": {
+    "attributes": [
+     "used to express an elapsed duration",
+     "five-year quantity"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [
+     "measures the time since Norbertas Giga last saw his mother"
+    ],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b4da3e6cdbd8f16dbfa5f60c": {
+   "applicability": "applies",
+   "contextual_meaning": "A duration of more than forty years during which the reef's existence had been theorized.",
+   "evidence": [
+    "it has been theorized for over 40 years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:dxv31yh:9",
+   "retrieval_hints": {
+    "attributes": [
+     "used to express a duration",
+     "more than forty years"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d0ff83e988996c48240efcf9": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary temporal-duration use referring to the span during which the commenter recycled pizza boxes.",
+   "evidence": [
+    "all the pizza boxes i’ve “recycled” over the years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:comment:dt0oat3:2",
+   "retrieval_hints": {
+    "attributes": [
+     "used to express an elapsed duration"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f0dcdb3e80d2cd77a9812da2": {
+   "applicability": "applies",
+   "contextual_meaning": "A general unit of duration measuring the 36-year period over which extreme weather events became more frequent.",
+   "evidence": [
+    "extreme weather events have become more frequent over the past 36 years"
+   ],
+   "intended_target_description": "The general concept of a year as a unit of time.",
+   "occurrence_id": "reddit:post:86igcf:7",
+   "retrieval_hints": {
+    "attributes": [
+     "used to measure duration"
+    ],
+    "names": [
+     "year"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time",
+     "temporal concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

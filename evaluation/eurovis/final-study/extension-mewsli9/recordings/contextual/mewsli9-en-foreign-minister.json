@@ -1,0 +1,163 @@
+{
+ "checks": {},
+ "choices": {
+  "403bbccb5db42aef5faf9dd3": {
+   "decision": "select",
+   "entity_id": "Q206327",
+   "evidence": [
+    "September 16, 2007 French Foreign Minister Bernard Kouchner warned on Sunday of the possibility of a war over Iran's nuclear program."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-79966:0",
+   "reason": "The occupational title directly identifies the named person Bernard Kouchner."
+  },
+  "44a9245ac2327b5eba5ccf0f": {
+   "decision": "select",
+   "entity_id": "Q4214210",
+   "evidence": [
+    "August 10, 2008 Deputy Foreign Minister Grigory Karasin accused Western countries and media of anti-Russian bias"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-111230:0",
+   "reason": "The occupational title directly identifies the named person Grigory Karasin."
+  },
+  "88c76c741429c17fc40f0886": {
+   "decision": "select",
+   "entity_id": "Q1722282",
+   "evidence": [
+    "July 1, 2005 Fiji's Foreign Minister, Kaliopate Tavola, said that the letter being sent to Vanuatu's prime minister would be the final gesture of Fiji's friendship."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-13222:1",
+   "reason": "The title and appositive name identify Kaliopate Tavola as the specific referent."
+  },
+  "e2f83b8961475688244521f1": {
+   "decision": "select",
+   "entity_id": "Q697258",
+   "evidence": [
+    "Japanese Foreign Minister Nobutaka Machimura, and Japan's defense chief Yoshinori Ono."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-4910:4",
+   "reason": "The occupational title directly identifies the named Japanese official Nobutaka Machimura."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0d504cdc19339e469298724a": {
+   "applicability": "applies",
+   "contextual_meaning": "The occupational title identifies the named Japanese official Nobutaka Machimura.",
+   "evidence": [
+    "Japanese ",
+    "Foreign Minister",
+    " Nobutaka Machimura, and Japan's defense chief Yoshinori Ono."
+   ],
+   "intended_target_description": "Nobutaka Machimura, identified as the Japanese foreign minister attending the US–Japan meeting.",
+   "occurrence_id": "mewsli:en-4910:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Japanese foreign minister"
+    ],
+    "names": [
+     "Nobutaka Machimura"
+    ],
+    "relationships": [
+     "attended a US-Japan meeting",
+     "appeared alongside Yoshinori Ono, Donald Rumsfeld, and Condoleezza Rice"
+    ],
+    "types": [
+     "person",
+     "government minister",
+     "foreign minister"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4dcd22323a5e3f9634a63871": {
+   "applicability": "applies",
+   "contextual_meaning": "The title identifies the named person Bernard Kouchner, France's foreign minister.",
+   "evidence": [
+    "September 16, 2007 French ",
+    "Foreign Minister",
+    " Bernard Kouchner warned on Sunday of the possibility of a war over Iran's nuclear program."
+   ],
+   "intended_target_description": "Bernard Kouchner, identified as the French foreign minister who warned about possible war over Iran's nuclear program in 2007.",
+   "occurrence_id": "mewsli:en-79966:0",
+   "retrieval_hints": {
+    "attributes": [
+     "French foreign minister in 2007"
+    ],
+    "names": [
+     "Bernard Kouchner"
+    ],
+    "relationships": [
+     "warned of possible war over Iran's nuclear program",
+     "associated with France"
+    ],
+    "types": [
+     "person",
+     "government minister",
+     "foreign minister"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bb16df4c74ebd6baeacee042": {
+   "applicability": "applies",
+   "contextual_meaning": "The occupational title identifies the named person Grigory Karasin, rather than referring generically to the office.",
+   "evidence": [
+    "August 10, 2008 Deputy ",
+    "Foreign Minister",
+    " Grigory Karasin accused Western countries and media of anti-Russian bias"
+   ],
+   "intended_target_description": "Grigory Karasin, the deputy foreign minister who accused Western countries and media of anti-Russian bias in 2008.",
+   "occurrence_id": "mewsli:en-111230:0",
+   "retrieval_hints": {
+    "attributes": [
+     "held the title Deputy Foreign Minister in 2008"
+    ],
+    "names": [
+     "Grigory Karasin"
+    ],
+    "relationships": [
+     "accused Western countries and media of anti-Russian bias concerning the South Ossetia–Georgia conflict"
+    ],
+    "types": [
+     "person",
+     "government official",
+     "deputy foreign minister"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ff109cdad20e1c760e2760e5": {
+   "applicability": "applies",
+   "contextual_meaning": "The title identifies the named person Kaliopate Tavola, Fiji's foreign minister.",
+   "evidence": [
+    "July 1, 2005 Fiji's ",
+    "Foreign Minister",
+    ", Kaliopate Tavola, said that the letter being sent to Vanuatu's prime minister would be the final gesture of Fiji's friendship."
+   ],
+   "intended_target_description": "Kaliopate Tavola, identified as Fiji's foreign minister in 2005.",
+   "occurrence_id": "mewsli:en-13222:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Fiji's foreign minister in 2005"
+    ],
+    "names": [
+     "Kaliopate Tavola"
+    ],
+    "relationships": [
+     "associated with Fiji",
+     "discussed a letter to Vanuatu's prime minister"
+    ],
+    "types": [
+     "person",
+     "government minister",
+     "foreign minister"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

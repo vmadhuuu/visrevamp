@@ -1,0 +1,183 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-buckingham",
+ "convention": {
+  "statement": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Buckingham",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose value is “Buckingham,” use the table context to identify the specific same-named entity denoted by that cell. If the table does not establish a unique entity, preserve the existing annotation by abstaining.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Buckingham"
+    ],
+    "clause": "cells whose value is Buckingham",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Buckingham” in its table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the decision unresolved and preserve the cell's current annotation.",
+  "assumptions": [
+   {
+    "text": "“The cell stays as it is” is interpreted as abstention that preserves the current annotation, whether linked or unlinked, rather than as a requirement to make the cell NIL.",
+    "clause": "When the table does not establish which one, the cell stays as it is."
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "Read the column header, the caption and the rest of the row to decide which of the same-named entities the row means.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which one, the cell stays as it is.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Buckingham” cell to the specific entity it denotes in the table, leaving it unlinked when the surrounding table cannot disambiguate it.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Buckingham” as a constituency (The cell appears in a constituency field and denotes the constituency identified by the row): Link to the constituency established by the column header and the rest of the row; otherwise leave it unlinked. Example: “Constituency Name: Robert Maxwell; Defeated by: William Benyon Buckingham”.",
+    "kind": "target",
+    "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Buckingham” as surname shorthand (The cell abbreviates a person whose full name appears elsewhere in the same row): Link to the person identified by the nearby full-name cells in the same row; otherwise leave it unlinked. Example: “1924 Constituency: Guildford; 1918: Horne; 19: Horne; 22: Horne; 1922: Sir Henry Cecil Buckingham; 23: Buckingham; 1923: Sir Henry Cecil Buckingham; 28: Buckin…”.",
+    "kind": "target",
+    "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Buckingham” cell to the specific entity it denotes in the table, leaving it unlinked when the surrounding table cannot disambiguate it.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Buckingham” as a constituency",
+    "description": "The cell appears in a constituency field and denotes the constituency identified by the row.",
+    "occurrence_ids": [
+     "mammotab:DEX12G6V:73:0",
+     "mammotab:FHXYPZT3:4:0",
+     "mammotab:KKACTOR8:3:0",
+     "mammotab:VA8E9CG9:16:1"
+    ],
+    "treatment": "Link to the constituency established by the column header and the rest of the row; otherwise leave it unlinked.",
+    "basis": "stated",
+    "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Constituency Name: Robert Maxwell; Defeated by: William Benyon Buckingham",
+    "quote_occurrence_id": "mammotab:VA8E9CG9:16:1",
+    "requirement": {
+     "text": "Usage “Buckingham” as a constituency (The cell appears in a constituency field and denotes the constituency identified by the row): Link to the constituency established by the column header and the rest of the row; otherwise leave it unlinked. Example: “Constituency Name: Robert Maxwell; Defeated by: William Benyon Buckingham”.",
+     "kind": "target",
+     "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a constituency entity and retains the contextual-disambiguation and fallback requirements."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Buckingham” as surname shorthand",
+    "description": "The cell abbreviates a person whose full name appears elsewhere in the same row.",
+    "occurrence_ids": [
+     "mammotab:GEJ23Y8C:5:5",
+     "mammotab:GEJ23Y8C:5:7",
+     "mammotab:GEJ23Y8C:5:8",
+     "mammotab:GEJ23Y8C:5:9"
+    ],
+    "treatment": "Link to the person identified by the nearby full-name cells in the same row; otherwise leave it unlinked.",
+    "basis": "stated",
+    "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "1924 Constituency: Guildford; 1918: Horne; 19: Horne; 22: Horne; 1922: Sir Henry Cecil Buckingham; 23: Buckingham; 1923: Sir Henry Cecil Buckingham; 28: Buckin…",
+    "quote_occurrence_id": "mammotab:GEJ23Y8C:5:7",
+    "requirement": {
+     "text": "Usage “Buckingham” as surname shorthand (The cell abbreviates a person whose full name appears elsewhere in the same row): Link to the person identified by the nearby full-name cells in the same row; otherwise leave it unlinked. Example: “1924 Constituency: Guildford; 1918: Horne; 19: Horne; 22: Horne; 1922: Sir Henry Cecil Buckingham; 23: Buckingham; 1923: Sir Henry Cecil Buckingham; 28: Buckin…”.",
+     "kind": "target",
+     "clause": "A table cell “Buckingham” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the same denoted-entity rule to surname shorthand resolved by other cells in the row, while leaving unresolved cases unlinked."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Buckingham” cell to the specific entity it denotes in the table, leaving it unlinked when the surrounding table cannot disambiguate it.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the denoted-entity target and the requirement to leave ambiguous cells unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 8,
+  "total": 8,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.039,
+  "P1": 8.225,
+  "fidelity": 4.32
+ },
+ "recorded_at": "2026-11-21T07:54:22+00:00"
+}

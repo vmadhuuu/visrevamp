@@ -1,0 +1,200 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-workers",
+ "convention": {
+  "statement": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word workers",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of “workers” by linking to the referent established by the comment or thread, using the general worker concept only for the general sense; leave occurrences unlinked when they have no established referent.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "workers"
+    ],
+    "clause": "the word workers",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “workers” refers to in the comment or its thread: a particular work, event, organization, person or group when it names or stands for one; otherwise the general concept worker (Wikidata Q327055).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “workers” refers to from the comment or its thread: the specific entity when it names or stands for a particular work, event, organization, person or group; otherwise choose the general concept worker (Wikidata Q327055).",
+    "kind": "target",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything, including an interjection, a form of address, or part of an idiom, or whose referent cannot be established, must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “Chinese factory workers”: a directly described group (The surrounding noun phrase identifies workers by location, workplace, or another defining attribute): Link to the specific group identified by the complete noun phrase and thread context. Example: “is what Nike tell its Chinese factory workers .”.",
+    "kind": "target",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the workers”: a group described just before (The definite phrase points back to people previously characterized by their jobs and circumstances): Link to the specific group established by the preceding description in the comment. Example: “gotta be some good incentives for the workers .”.",
+    "kind": "target",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “influx of workers”: a thread-specific local group (The bare plural denotes workers understood from the quoted report and its thread rather than workers generally): Link to the specific worker group established by the quoted passage, title, and thread context. Example: ““Meanwhile, the influx of workers has driven up the cost of”.",
+    "kind": "target",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “workers” to the particular group identified by the comment or thread, using the general worker concept only for genuinely generic uses and no link when no referent is established.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Chinese factory workers”: a directly described group",
+    "description": "The surrounding noun phrase identifies workers by location, workplace, or another defining attribute.",
+    "occurrence_ids": [
+     "reddit:comment:e5c8ddr:3"
+    ],
+    "treatment": "Link to the specific group identified by the complete noun phrase and thread context.",
+    "basis": "stated",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "literal_treatment": "",
+    "quote": "is what Nike tell its Chinese factory workers .",
+    "quote_occurrence_id": "reddit:comment:e5c8ddr:3",
+    "requirement": {
+     "text": "Usage “Chinese factory workers”: a directly described group (The surrounding noun phrase identifies workers by location, workplace, or another defining attribute): Link to the specific group identified by the complete noun phrase and thread context. Example: “is what Nike tell its Chinese factory workers .”.",
+     "kind": "target",
+     "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the mention to the specific group it refers to, as established by the full phrase and thread context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“the workers”: a group described just before",
+    "description": "The definite phrase points back to people previously characterized by their jobs and circumstances.",
+    "occurrence_ids": [
+     "reddit:comment:ef2boow:7"
+    ],
+    "treatment": "Link to the specific group established by the preceding description in the comment.",
+    "basis": "stated",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "literal_treatment": "",
+    "quote": "gotta be some good incentives for the workers .",
+    "quote_occurrence_id": "reddit:comment:ef2boow:7",
+    "requirement": {
+     "text": "Usage “the workers”: a group described just before (The definite phrase points back to people previously characterized by their jobs and circumstances): Link to the specific group established by the preceding description in the comment. Example: “gotta be some good incentives for the workers .”.",
+     "kind": "target",
+     "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the mention to the specific group established by the preceding context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“influx of workers”: a thread-specific local group",
+    "description": "The bare plural denotes workers understood from the quoted report and its thread rather than workers generally.",
+    "occurrence_ids": [
+     "reddit:comment:en7jffa:2"
+    ],
+    "treatment": "Link to the specific worker group established by the quoted passage, title, and thread context.",
+    "basis": "stated",
+    "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+    "literal_treatment": "",
+    "quote": "“Meanwhile, the influx of workers has driven up the cost of",
+    "quote_occurrence_id": "reddit:comment:en7jffa:2",
+    "requirement": {
+     "text": "Usage “influx of workers”: a thread-specific local group (The bare plural denotes workers understood from the quoted report and its thread rather than workers generally): Link to the specific worker group established by the quoted passage, title, and thread context. Example: ““Meanwhile, the influx of workers has driven up the cost of”.",
+     "kind": "target",
+     "clause": "“workers” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept worker (Wikidata Q327055).",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the mention to a thread-established specific worker group rather than automatically using the general concept."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “workers” to the particular group identified by the comment or thread, using the general worker concept only for genuinely generic uses and no link when no referent is established.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "the specific entity (a particular work, event, organization, person or group)",
+   "explanation": "It limits specific referents to groups, omitting particular works, events, organizations, and persons that the convention also permits."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.558,
+  "P1": 8.029,
+  "fidelity": 6.182
+ },
+ "recorded_at": "2026-11-21T07:51:38+00:00"
+}

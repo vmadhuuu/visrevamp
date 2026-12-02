@@ -1,0 +1,173 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-oxygen",
+ "convention": {
+  "statement": "“oxygen” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept oxygen (Wikidata Q629). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word oxygen",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “oxygen”; choose the entity it refers to from context, using oxygen (Q629) for the general sense, and require no link for nonreferential or indeterminate uses.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "oxygen"
+    ],
+    "clause": "the word oxygen",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “oxygen”: a specific entity when it names or stands for one, otherwise the general concept oxygen (Q629).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“oxygen” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept oxygen (Wikidata Q629)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity when “oxygen” names or stands for a particular work, event, organization, person or group; otherwise choose the general concept oxygen (Wikidata Q629).",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept oxygen (Wikidata Q629).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything, including an interjection, form of address, or part of an idiom, or whose referent cannot be established, must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “oxygen” to the specific thing it names in context, use the general oxygen concept for the substance, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “oxygen” as the substance (The word denotes oxygen in its ordinary chemical or medical sense): Link to the general concept oxygen (Wikidata Q629). Example: “the intake of carbon dioxide, and produces oxygen as a byproduct. With fewer trees”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Oxygen” as a named work (The capitalized word is the name of a specific component associated with KDE 4): Link to the specific named entity identified by the article context, not the chemical concept. Example: “API, Solid, a device integration framework and Oxygen , a new style guide and”.",
+    "kind": "target",
+    "clause": "“oxygen” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “oxygen” to the specific thing it names in context, use the general oxygen concept for the substance, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“oxygen” as the substance",
+    "description": "The word denotes oxygen in its ordinary chemical or medical sense.",
+    "occurrence_ids": [
+     "mewsli:en-10246:5",
+     "mewsli:en-124487:1"
+    ],
+    "treatment": "Link to the general concept oxygen (Wikidata Q629).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "the intake of carbon dioxide, and produces oxygen as a byproduct. With fewer trees",
+    "quote_occurrence_id": "mewsli:en-10246:5",
+    "requirement": {
+     "text": "Usage “oxygen” as the substance (The word denotes oxygen in its ordinary chemical or medical sense): Link to the general concept oxygen (Wikidata Q629). Example: “the intake of carbon dioxide, and produces oxygen as a byproduct. With fewer trees”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Oxygen” as a named work",
+    "description": "The capitalized word is the name of a specific component associated with KDE 4.",
+    "occurrence_ids": [
+     "mewsli:en-90969:4"
+    ],
+    "treatment": "Link to the specific named entity identified by the article context, not the chemical concept.",
+    "basis": "stated",
+    "clause": "“oxygen” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "API, Solid, a device integration framework and Oxygen , a new style guide and",
+    "quote_occurrence_id": "mewsli:en-90969:4",
+    "requirement": {
+     "text": "Usage “Oxygen” as a named work (The capitalized word is the name of a specific component associated with KDE 4): Link to the specific named entity identified by the article context, not the chemical concept. Example: “API, Solid, a device integration framework and Oxygen , a new style guide and”.",
+     "kind": "target",
+     "clause": "“oxygen” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “oxygen” to the specific thing it names in context, use the general oxygen concept for the substance, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 5.641,
+  "P1": 8.477,
+  "fidelity": 2.769
+ },
+ "recorded_at": "2026-11-26T06:09:22+00:00"
+}

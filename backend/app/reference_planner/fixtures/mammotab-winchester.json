@@ -1,0 +1,918 @@
+{
+ "id": "mammotab-winchester",
+ "title": "“Winchester”",
+ "description": "GRASP's links for “Winchester” in 6 tables under review: 5 distinct links.",
+ "medium": "table",
+ "working_reference": "grasp",
+ "references": {},
+ "occurrences": [
+  {
+   "id": "mammotab:DEX12G6V:6:0",
+   "document_id": "DEX12G6V",
+   "document_title": "Constituency · In constituency   since",
+   "surface": "Winchester",
+   "context": {},
+   "features": {
+    "column_header": "Constituency",
+    "layout": "Constituency · ? · In constituency   since"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q1094226",
+      "title": "Winchester",
+      "description": "non-metropolitan district in Hampshire, England, with city status"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q172157",
+        "title": "Winchester"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1094226",
+        "title": "Winchester",
+        "description": "non-metropolitan district in Hampshire, England, with city status"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2012613",
+        "title": "Winchester"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60576145",
+        "title": "Winchester"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1951567",
+        "title": "Winchester"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q113951262",
+        "title": "Winchester"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492355",
+        "title": "Winchester",
+        "description": "independent city in Virginia, United States"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q991443",
+        "title": "Winchester"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-f8607ffb90f8d95830a53abd"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "DEX12G6V",
+    "row_index": 6,
+    "column_index": 0,
+    "headers": [
+     "Constituency",
+     "",
+     "In constituency   since"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "Reigate",
+      "Independent",
+      "1997 general election"
+     ],
+     [
+      "Worthing West",
+      "Conservative",
+      "United Kingdom general election, 1997"
+     ],
+     [
+      "Winchester",
+      "Conservative",
+      "United Kingdom general election, 2010"
+     ],
+     [
+      "Aylesbury",
+      "Conservative Party (Great Britain) -- Elections",
+      "2019"
+     ],
+     [
+      "Lewes",
+      "Conservative",
+      "2015"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.816,
+     "challenge_tags": [
+      "header",
+      "mixed_types",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:FHXYPZT3:10:0",
+   "document_id": "FHXYPZT3",
+   "document_title": "Constituency",
+   "surface": "Winchester",
+   "context": {},
+   "features": {
+    "column_header": "Constituency",
+    "layout": "Constituency · ? · ?"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q874300",
+      "title": "Winchester",
+      "description": "Parliamentary constituency in the United Kingdom, 1885 onwards"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q172157",
+        "title": "Winchester"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1094226",
+        "title": "Winchester",
+        "description": "non-metropolitan district in Hampshire, England, with city status"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2012613",
+        "title": "Winchester"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60576145",
+        "title": "Winchester"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1951567",
+        "title": "Winchester"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q113951262",
+        "title": "Winchester"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492355",
+        "title": "Winchester",
+        "description": "independent city in Virginia, United States"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q991443",
+        "title": "Winchester"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-8c3f8cc8096a687d6379f474"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "FHXYPZT3",
+    "row_index": 10,
+    "column_index": 0,
+    "headers": [
+     "Constituency",
+     "",
+     ""
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "Worthing West",
+      "Conservative Party (Great Britain) -- Records and correspondence",
+      "1997"
+     ],
+     [
+      "Canterbury",
+      "Conservative and Unionist Party",
+      "1987"
+     ],
+     [
+      "Winchester",
+      "Tories",
+      "UK general election, 2010"
+     ],
+     [
+      "Witney",
+      "Conservative",
+      "2016 by-election"
+     ],
+     [
+      "Lewes",
+      "Conservative and Unionist Party",
+      "2015"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.81,
+     "challenge_tags": [
+      "header",
+      "mixed_types",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:KKACTOR8:7:0",
+   "document_id": "KKACTOR8",
+   "document_title": "Constituency",
+   "surface": "Winchester",
+   "context": {},
+   "features": {
+    "column_header": "Constituency",
+    "layout": "Constituency · ? · ?"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q874300",
+      "title": "Winchester",
+      "description": "Parliamentary constituency in the United Kingdom, 1885 onwards"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q172157",
+        "title": "Winchester"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1094226",
+        "title": "Winchester",
+        "description": "non-metropolitan district in Hampshire, England, with city status"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2012613",
+        "title": "Winchester"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60576145",
+        "title": "Winchester"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1951567",
+        "title": "Winchester"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q113951262",
+        "title": "Winchester"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492355",
+        "title": "Winchester",
+        "description": "independent city in Virginia, United States"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q991443",
+        "title": "Winchester"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-760b32e897382f9670befeae"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "KKACTOR8",
+    "row_index": 7,
+    "column_index": 0,
+    "headers": [
+     "Constituency",
+     "",
+     ""
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "Reigate",
+      "UK Conservative Party",
+      "UK general election, 1997"
+     ],
+     [
+      "Worthing West",
+      "Conservative Party (Great Britain) -- Elections",
+      "1997"
+     ],
+     [
+      "Winchester",
+      "Independent   (suspended from   Conservatives)",
+      "2010 UK general election"
+     ],
+     [
+      "Lewes",
+      "Tories",
+      "2015"
+     ],
+     [
+      "Gillingham and Rainham",
+      "Conservative",
+      "2010 general election"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.821,
+     "challenge_tags": [
+      "header",
+      "mixed_types",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:VW75LLY7:52:2",
+   "document_id": "VW75LLY7",
+   "document_title": "Year · Actress · Film · Character",
+   "surface": "Winchester",
+   "context": {},
+   "features": {
+    "column_header": "Film",
+    "layout": "Year · Actress · Film · Character"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q28968028",
+      "title": "Winchester",
+      "description": "2018 film directed by Michael Spierig and Peter Spierig"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q172157",
+        "title": "Winchester"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1094226",
+        "title": "Winchester",
+        "description": "non-metropolitan district in Hampshire, England, with city status"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2012613",
+        "title": "Winchester"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60576145",
+        "title": "Winchester"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1951567",
+        "title": "Winchester"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q113951262",
+        "title": "Winchester"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492355",
+        "title": "Winchester",
+        "description": "independent city in Virginia, United States"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q991443",
+        "title": "Winchester"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-0d28d613fb5c6a5df39490d1"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "VW75LLY7",
+    "row_index": 52,
+    "column_index": 2,
+    "headers": [
+     "Year",
+     "Actress",
+     "Film",
+     "Character"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "2018   (39th)",
+      "Jennifer Garner",
+      "Peppermint",
+      "Riley North"
+     ],
+     [
+      "2018   (39th)",
+      "Amber Heard",
+      "London Fields",
+      "Nicola Six"
+     ],
+     [
+      "2018   (39th)",
+      "Helen Mirren",
+      "Winchester",
+      "Sarah Winchester"
+     ],
+     [
+      "2018   (39th)",
+      "Amanda Seyfried",
+      "The Clapper",
+      "Judy"
+     ],
+     [
+      "2019   (40th)",
+      "Hilary Duff",
+      "The Haunting of Sharon Tate",
+      "Sharon Tate"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 1.0,
+     "challenge_tags": [
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:WBRLBK4X:37:1",
+   "document_id": "WBRLBK4X",
+   "document_title": "Date   (1981) · City · Venue",
+   "surface": "Winchester",
+   "context": {},
+   "features": {
+    "column_header": "City",
+    "layout": "Date   (1981) · City · ? · Venue"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q492355",
+      "title": "Winchester",
+      "description": "independent city in Virginia, United States"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q172157",
+        "title": "Winchester"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1094226",
+        "title": "Winchester",
+        "description": "non-metropolitan district in Hampshire, England, with city status"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2012613",
+        "title": "Winchester"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60576145",
+        "title": "Winchester"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1951567",
+        "title": "Winchester"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q113951262",
+        "title": "Winchester"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492355",
+        "title": "Winchester",
+        "description": "independent city in Virginia, United States"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q991443",
+        "title": "Winchester"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-400837d0f89b582e28126f60"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "WBRLBK4X",
+    "row_index": 37,
+    "column_index": 1,
+    "headers": [
+     "Date   (1981)",
+     "City",
+     "",
+     "Venue"
+    ],
+    "caption": "List of 1981 tour dates, showing date, city, country, venue, attendance, gross     Box office score data:\n* Memphis (July 8), Dallas (July 11): \n* Lakeland (July 28), Cincinnati (August 8): \n* Atlanta (August 12), Philadelphia (August 14), Hartford (August 15): \n* Providence (August 21), Buffalo (August 2): \n* Tempe (September 15): \n* Oakland (September 22): \n* Inglewood (September 18-19, 25-26):",
+    "rows": [
+     [
+      "September 3",
+      "Denver",
+      "United States",
+      "McNichols Sports Arena"
+     ],
+     [
+      "September 5",
+      "Chicago",
+      "United States",
+      "Chicago Stadium"
+     ],
+     [
+      "September 6",
+      "Winchester",
+      "United States",
+      "Las Vegas Convention Center"
+     ],
+     [
+      "September 8",
+      "San Diego",
+      "the US",
+      "San Diego Sports Arena"
+     ],
+     [
+      "September 10",
+      "Daly City",
+      "US of America",
+      "Cow Palace"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.902,
+     "challenge_tags": [
+      "caption",
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:ZTTLBLL7:74:0",
+   "document_id": "ZTTLBLL7",
+   "document_title": "Name · Country · Population",
+   "surface": "Winchester",
+   "context": {},
+   "features": {
+    "column_header": "Name",
+    "layout": "Name · Country · Population"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q172157",
+      "title": "Winchester"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q172157",
+        "title": "Winchester"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1094226",
+        "title": "Winchester",
+        "description": "non-metropolitan district in Hampshire, England, with city status"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2012613",
+        "title": "Winchester"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q60576145",
+        "title": "Winchester"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1951567",
+        "title": "Winchester"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q113951262",
+        "title": "Winchester"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q492355",
+        "title": "Winchester",
+        "description": "independent city in Virginia, United States"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q991443",
+        "title": "Winchester"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-93c12e1f9bf13cd6febde99e"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "ZTTLBLL7",
+    "row_index": 74,
+    "column_index": 0,
+    "headers": [
+     "Name",
+     "Country",
+     "Population"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "Warrington",
+      "England",
+      "209,547"
+     ],
+     [
+      "Wigan",
+      "England",
+      "326,088"
+     ],
+     [
+      "Winchester",
+      "England",
+      "116,595"
+     ],
+     [
+      "Wolverhampton",
+      "England",
+      "262,008"
+     ],
+     [
+      "Worcester",
+      "England",
+      "101,891"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.983,
+     "challenge_tags": [
+      "header",
+      "mixed_types",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_table_dataset_fixtures.py",
+  "dataset_source": "MAmmoTab, SemTab 2025 round 1 (benchmark rows; original tables for headers and captions)",
+  "working_annotation": "published GRASP submission (AD Freiburg, SemTab 2025), adfr_grasp_published",
+  "evidence": "Wikidata candidates from the label-blind KG candidate cache (cell text)",
+  "selection": "label-blind: values in >= 3 tables with verified headers, ranked by (cells off the value's most frequent GRASP link + NIL among links) x log2(1 + tables); top 20; at most 60 cells",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
+  "license_note": "Wikipedia tables via MAmmoTab (CC BY-SA)"
+ }
+}

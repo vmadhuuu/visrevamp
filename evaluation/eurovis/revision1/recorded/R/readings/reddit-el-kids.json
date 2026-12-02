@@ -1,0 +1,271 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-kids",
+ "condition": "R",
+ "convention": {
+  "statement": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word kids",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of “kids”: link it to the contextually identified specific entity when it denotes one, otherwise to the general concept child (Q7569), and require no link for nonreferential or unestablishable uses.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "kids"
+    ],
+    "clause": "the word kids",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “kids” refers in the comment or thread: a specific work, event, organization, person or group when it names or stands for one; otherwise child (Q7569) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine from the comment or its thread what “kids” refers to.",
+    "kind": "target",
+    "clause": "“kids” links to what it refers to in the comment or its thread",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When “kids” names or stands for a specific entity, the target is that particular work, event, organization, person or group.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When “kids” has the general sense rather than naming or standing for a specific entity, the target is child (Q7569).",
+    "kind": "target",
+    "clause": "otherwise the general concept child (Wikidata Q7569)",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything because it is an interjection, a form of address, or part of an idiom must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence whose referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “kids” to the particular person or group it denotes when identifiable, use the child concept for general references, and leave nonreferential uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “my kids”: a named person’s children (The possessive identifies the children of a particular person mentioned in the comment): Link to the specific children or group identified through the possessor in context. Example: “to think about. I've already got three kids and haven't saved shit, so a”.",
+    "kind": "target",
+    "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “992 kids”: a particular contextual group (A definite quantified group is identified through the event or source being discussed): Link to the specific group established by the surrounding comment or thread. Example: “if you read up on this, 992 kids have died, the vast majority in”.",
+    "kind": "target",
+    "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “kids”: children in general (The word refers generically to children, including broad categories and children of generic parents): Link to the general child concept, Wikidata Q7569. Example: “Raising kids on French fries and chicken nuggets”.",
+    "kind": "target",
+    "clause": "otherwise the general concept child (Wikidata Q7569)",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “my 90s gamer kids”: form of address (The speaker uses the phrase to call out rhetorically to an audience rather than identify a referent): Leave unlinked because it is a form of address. Example: “yelled, “Woooooooo! Where are my 90s gamer kids at?”, and everyone just shuffled out”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “kids” to the particular person or group it denotes when identifiable, use the child concept for general references, and leave nonreferential uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“my kids”: a named person’s children",
+    "description": "The possessive identifies the children of a particular person mentioned in the comment.",
+    "occurrence_ids": [
+     "reddit:comment:ds5gt03:0",
+     "reddit:comment:dwdhzwg:4",
+     "reddit:comment:e5ocpag:4",
+     "reddit:comment:edqjg87:9"
+    ],
+    "treatment": "Link to the specific children or group identified through the possessor in context.",
+    "basis": "stated",
+    "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "to think about. I've already got three kids and haven't saved shit, so a",
+    "quote_occurrence_id": "reddit:comment:edqjg87:9",
+    "requirement": {
+     "text": "Usage “my kids”: a named person’s children (The possessive identifies the children of a particular person mentioned in the comment): Link to the specific children or group identified through the possessor in context. Example: “to think about. I've already got three kids and haven't saved shit, so a”.",
+     "kind": "target",
+     "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“992 kids”: a particular contextual group",
+    "description": "A definite quantified group is identified through the event or source being discussed.",
+    "occurrence_ids": [
+     "reddit:comment:egye9e7:2"
+    ],
+    "treatment": "Link to the specific group established by the surrounding comment or thread.",
+    "basis": "stated",
+    "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "if you read up on this, 992 kids have died, the vast majority in",
+    "quote_occurrence_id": "reddit:comment:egye9e7:2",
+    "requirement": {
+     "text": "Usage “992 kids”: a particular contextual group (A definite quantified group is identified through the event or source being discussed): Link to the specific group established by the surrounding comment or thread. Example: “if you read up on this, 992 kids have died, the vast majority in”.",
+     "kind": "target",
+     "clause": "“kids” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“kids”: children in general",
+    "description": "The word refers generically to children, including broad categories and children of generic parents.",
+    "occurrence_ids": [
+     "reddit:comment:e0ygr3h:3",
+     "reddit:comment:eiecigg:1",
+     "reddit:comment:eo23uqr:1",
+     "reddit:comment:eo24z0p:2",
+     "reddit:comment:epm1lo3:4",
+     "reddit:post:aek0hj:4"
+    ],
+    "treatment": "Link to the general child concept, Wikidata Q7569.",
+    "basis": "stated",
+    "clause": "otherwise the general concept child (Wikidata Q7569)",
+    "literal_treatment": "",
+    "quote": "Raising kids on French fries and chicken nuggets",
+    "quote_occurrence_id": "reddit:comment:eo23uqr:1",
+    "requirement": {
+     "text": "Usage “kids”: children in general (The word refers generically to children, including broad categories and children of generic parents): Link to the general child concept, Wikidata Q7569. Example: “Raising kids on French fries and chicken nuggets”.",
+     "kind": "target",
+     "clause": "otherwise the general concept child (Wikidata Q7569)",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“my 90s gamer kids”: form of address",
+    "description": "The speaker uses the phrase to call out rhetorically to an audience rather than identify a referent.",
+    "occurrence_ids": [
+     "reddit:comment:dwgzweu:6"
+    ],
+    "treatment": "Leave unlinked because it is a form of address.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "yelled, “Woooooooo! Where are my 90s gamer kids at?”, and everyone just shuffled out",
+    "quote_occurrence_id": "reddit:comment:dwgzweu:6",
+    "requirement": {
+     "text": "Usage “my 90s gamer kids”: form of address (The speaker uses the phrase to call out rhetorically to an audience rather than identify a referent): Leave unlinked because it is a form of address. Example: “yelled, “Woooooooo! Where are my 90s gamer kids at?”, and everyone just shuffled out”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “kids” to the particular person or group it denotes when identifiable, use the child concept for general references, and leave nonreferential uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.765,
+  "P1": 11.091,
+  "fidelity": 3.788
+ }
+}

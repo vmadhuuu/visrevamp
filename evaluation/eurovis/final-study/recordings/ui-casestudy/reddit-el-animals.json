@@ -1,0 +1,181 @@
+{
+ "checks": {},
+ "choices": {
+  "3ff290375a74e93e045866e1": {
+   "decision": "select",
+   "entity_id": "Q729",
+   "evidence": [
+    "‘Self-domesticating’ mice suggest some animals tamed themselves without human intervention"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:82uyiv:3",
+   "reason": "“some animals” denotes an indefinite subset of animals rather than a particular named or fixed group."
+  },
+  "69cf88e103059850e152d144": {
+   "decision": "select",
+   "entity_id": "Q729",
+   "evidence": [
+    "I just do basic care for juniors in schools, taking care of animals and the elderly but I feel helping disabled is a tad tougher."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e19t4z0:5",
+   "reason": "The mention generically refers to animals as recipients of care, with no specific named group established."
+  },
+  "b7a862fa104d47b6b24957b1": {
+   "decision": "select",
+   "entity_id": "Q729",
+   "evidence": [
+    "The lack of respect and general decency towards animals there was absolutely heartbreaking.",
+    "You would see guys on the street with a hamster cage literally Tetris-packed with puppies or kittens for sale, small plastic balls with fish or terrapins in them essentially as toys"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxob7ab:1",
+   "reason": "The mention broadly denotes animals, illustrated by puppies, kittens, fish, and terrapins."
+  },
+  "e5f9f564a3ef35c12dd12be9": {
+   "decision": "select",
+   "entity_id": "Q729",
+   "evidence": [
+    "Sometimes when I see things like this, makes me disappointed to be a human and how poorly we treat the earth and animals"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eg6r7p2:3",
+   "reason": "The plural is a broad reference to animals affected by human treatment."
+  },
+  "ff6d0996a0c089db17cf4e80": {
+   "decision": "select",
+   "entity_id": "Q729",
+   "evidence": [
+    "I am all for rearing animals ethically and don't condone abuse."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dtzf3e9:3",
+   "reason": "“animals” is used generally for animals being reared, not as the name of a specific entity."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "163f69f826db544b213503ad": {
+   "applicability": "applies",
+   "contextual_meaning": "An indefinite general class of animals that may have domesticated themselves; it does not identify a particular named entity or fixed group.",
+   "evidence": [
+    "‘Self-domesticating’ mice suggest some ",
+    " tamed themselves without human intervention "
+   ],
+   "intended_target_description": "The general concept of an animal.",
+   "occurrence_id": "reddit:post:82uyiv:3",
+   "retrieval_hints": {
+    "attributes": [
+     "capable of self-domestication"
+    ],
+    "names": [
+     "animal",
+     "animals"
+    ],
+    "relationships": [
+     "includes mice"
+    ],
+    "types": [
+     "general biological concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "76bdc171eaebc9883ceef247": {
+   "applicability": "applies",
+   "contextual_meaning": "A general use referring broadly to animals affected by poor human treatment, alongside the Earth.",
+   "evidence": [
+    "makes me disappointed to be a human and how poorly we treat the earth and "
+   ],
+   "intended_target_description": "The general concept of an animal.",
+   "occurrence_id": "reddit:comment:eg6r7p2:3",
+   "retrieval_hints": {
+    "attributes": [
+     "affected by human treatment"
+    ],
+    "names": [
+     "animal",
+     "animals"
+    ],
+    "relationships": [],
+    "types": [
+     "general biological concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "77b3d4ef9d46c886d48d0cf4": {
+   "applicability": "applies",
+   "contextual_meaning": "A general use referring broadly to animals toward which people should show respect and decency.",
+   "evidence": [
+    "The lack of respect and general decency towards ",
+    " there was absolutely heartbreaking.",
+    "You would see guys on the street with a hamster cage literally Tetris-packed with puppies or kittens for sale, small plastic balls with fish or terrapins in them essentially as toys"
+   ],
+   "intended_target_description": "The general concept of an animal.",
+   "occurrence_id": "reddit:comment:dxob7ab:1",
+   "retrieval_hints": {
+    "attributes": [
+     "includes puppies, kittens, fish, and terrapins"
+    ],
+    "names": [
+     "animal",
+     "animals"
+    ],
+    "relationships": [],
+    "types": [
+     "general biological concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "85d59fd6909521358d06a0c4": {
+   "applicability": "applies",
+   "contextual_meaning": "A general use referring to animals raised by people, not a particular named entity or established group.",
+   "evidence": [
+    "I am all for rearing ",
+    " ethically and don't condone abuse."
+   ],
+   "intended_target_description": "The general concept of an animal.",
+   "occurrence_id": "reddit:comment:dtzf3e9:3",
+   "retrieval_hints": {
+    "attributes": [
+     "living organisms reared by people"
+    ],
+    "names": [
+     "animal",
+     "animals"
+    ],
+    "relationships": [],
+    "types": [
+     "general biological concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b2c385d54841b1691d2e4e79": {
+   "applicability": "applies",
+   "contextual_meaning": "A general use referring to animals as recipients of care, contrasted with juniors and elderly people.",
+   "evidence": [
+    "I just do basic care for juniors in schools, taking care of ",
+    " and the elderly but I feel helping disabled is a tad tougher."
+   ],
+   "intended_target_description": "The general concept of an animal.",
+   "occurrence_id": "reddit:comment:e19t4z0:5",
+   "retrieval_hints": {
+    "attributes": [
+     "recipients of care"
+    ],
+    "names": [
+     "animal",
+     "animals"
+    ],
+    "relationships": [],
+    "types": [
+     "general biological concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

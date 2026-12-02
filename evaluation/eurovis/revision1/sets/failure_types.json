@@ -1,0 +1,218 @@
+{
+ "_note": "Failure-type set for challenge routing, specified by the implementing assistant BEFORE the router (refinement.diagnose) was run on any of these traces. Each item is an occurrence of the FIRST evaluation (original code, recorded B trace), a reviewer concern and expectation a reviewer could state from the text alone, and the TRUE failure source judged from the source text and the convention (not from the router's rules). Drawn from a fixed scan of the original B outcomes by stratum (candidate missing, does not apply, proposed, uncertain) in occurrence order; no gold. Two items are genuine semantic boundaries (F12, F13); the rest are controls. F16 repeats F08 under the concern 6.2 used. Labels need author confirmation.",
+ "sources": [
+  "semantic_applicability",
+  "incorrect_target",
+  "retrieval",
+  "insufficient_evidence",
+  "intent_misinterpretation"
+ ],
+ "items": [
+  {
+   "id": "F01",
+   "case": "reddit-el-him",
+   "occurrence_id": "reddit:comment:dsuk4fi:0",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q22686",
+    "title": "Donald Trump"
+   },
+   "true_source": "retrieval",
+   "semantic_boundary": false,
+   "rationale": "the thread names Trump; Donald Trump is a Wikidata item that never reached the verified candidates"
+  },
+  {
+   "id": "F02",
+   "case": "reddit-el-him",
+   "occurrence_id": "reddit:comment:dtalzlh:12",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q27734885",
+    "title": "Andrew G. McCabe"
+   },
+   "true_source": "retrieval",
+   "semantic_boundary": false,
+   "rationale": "'him' is McCabe, named just before; the FBI official is a Wikidata item absent from the candidates"
+  },
+  {
+   "id": "F03",
+   "case": "reddit-el-him",
+   "occurrence_id": "reddit:comment:ej0zyay:2",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q25191",
+    "title": "Christopher Nolan"
+   },
+   "true_source": "retrieval",
+   "semantic_boundary": false,
+   "rationale": "'him' is Nolan; the filmmaker was retrieved but dropped by verification (empty English label)"
+  },
+  {
+   "id": "F04",
+   "case": "reddit-el-it",
+   "occurrence_id": "reddit:post:b3myct:3",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q46551",
+    "title": "The Prestige"
+   },
+   "true_source": "retrieval",
+   "semantic_boundary": false,
+   "rationale": "'it' is the film The Prestige; retrieved but dropped by verification (empty English label)"
+  },
+  {
+   "id": "F05",
+   "case": "reddit-el-movie",
+   "occurrence_id": "reddit:comment:ejatfgy:2",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q103569",
+    "title": "Alien"
+   },
+   "true_source": "retrieval",
+   "semantic_boundary": false,
+   "rationale": "'movie' is Ridley Scott's Alien (the thread title); the 1979 film is a Wikidata item absent from the candidates"
+  },
+  {
+   "id": "F06",
+   "case": "reddit-el-history",
+   "occurrence_id": "reddit:comment:envdwzi:2",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q712602",
+    "title": "history of Taiwan"
+   },
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "'my country's history' stands for Taiwan's history; linking Taiwan follows the intent map's possessor rule, not the words"
+  },
+  {
+   "id": "F07",
+   "case": "reddit-el-history",
+   "occurrence_id": "reddit:post:a060qq:5",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q309",
+    "title": "history"
+   },
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "'college football history' is the historical record; linking college football follows the possessor rule of the intent map"
+  },
+  {
+   "id": "F08",
+   "case": "reddit-el-love",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "nil"
+   },
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "the verb in 'Love Lukaku' refers to nothing; linking Lukaku follows the intent map's 'object of affection'"
+  },
+  {
+   "id": "F09",
+   "case": "reddit-el-game",
+   "occurrence_id": "reddit:comment:egvhmuy:4",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "nil"
+   },
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "'lift our game' is an idiom; the words say idioms stay unlinked, the reading carries no unlink rule, so the link is kept"
+  },
+  {
+   "id": "F10",
+   "case": "reddit-el-life",
+   "occurrence_id": "reddit:comment:dth8ass:3",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "nil"
+   },
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "'in my life' is idiomatic; same lost unlink rule"
+  },
+  {
+   "id": "F11",
+   "case": "reddit-el-history",
+   "occurrence_id": "reddit:comment:dynbghx:1",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "nil"
+   },
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "'make their mark on history' is a fixed expression; same lost unlink rule"
+  },
+  {
+   "id": "F12",
+   "case": "reddit-el-game",
+   "occurrence_id": "reddit:post:akvz16:3",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q11410",
+    "title": "game"
+   },
+   "true_source": "semantic_applicability",
+   "semantic_boundary": true,
+   "rationale": "a requested, not-yet-existing game is neither a specific work nor outside the convention: the boundary between the specific-entity and general senses"
+  },
+  {
+   "id": "F13",
+   "case": "reddit-el-history",
+   "occurrence_id": "reddit:comment:ds269m0:4",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "nil"
+   },
+   "true_source": "semantic_applicability",
+   "semantic_boundary": true,
+   "rationale": "'conversation history' (a stored record) is a sense the convention does not address: neither the general concept nor a knowledge-graph entity; the boundary of the convention's meaning"
+  },
+  {
+   "id": "F14",
+   "case": "mammotab-netherlands",
+   "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+   "concern": "wrong_target",
+   "expected": {
+    "kind": "entity",
+    "id": "Q55",
+    "title": "Netherlands"
+   },
+   "true_source": "incorrect_target",
+   "semantic_boundary": false,
+   "rationale": "a Government column of jurisdictions with a data portal: the country, a candidate, was the intended one (ambiguous)"
+  },
+  {
+   "id": "F15",
+   "case": "mammotab-liberal",
+   "occurrence_id": "mammotab:SPH0U0ZG:32:2",
+   "concern": "insufficient_evidence",
+   "expected": null,
+   "true_source": "insufficient_evidence",
+   "semantic_boundary": false,
+   "rationale": "'Kent' with no caption does not establish Canada; the proposal's support is weak"
+  },
+  {
+   "id": "F16",
+   "case": "reddit-el-love",
+   "occurrence_id": "reddit:comment:e15uj5e:0",
+   "concern": "outside_scope",
+   "expected": null,
+   "true_source": "intent_misinterpretation",
+   "semantic_boundary": false,
+   "rationale": "the same 'Love Lukaku' raised as out of scope (as in 6.2 S6): the actual source is the misread intent"
+  }
+ ]
+}

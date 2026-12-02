@@ -1,0 +1,164 @@
+{
+ "checks": {},
+ "choices": {
+  "0b0eb64fc0ee9d23e245b84e": {
+   "decision": "select",
+   "entity_id": "Q206171",
+   "evidence": [
+    "in Scotland, the Parliament hopes to have a ban in effect by early 2006"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-6686:5",
+   "reason": "The surrounding reference to Scotland establishes the specific referent as the Scottish Parliament."
+  },
+  "529ab23c24ec63b02b967fbc": {
+   "decision": "select",
+   "entity_id": "Q11010",
+   "evidence": [
+    "the UK Prime Minister Theresa May announced on Tuesday her plans to seek a general election for June 8",
+    "Parliament to unite during the negotiations over the specifics of the Brexit, the UK's exit from the European Union",
+    "members of Parliament must approve the snap election by a two-thirds vote"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-2813852:2",
+   "reason": "The UK political, Brexit, and snap-election context establishes the referent as the Parliament of the United Kingdom."
+  },
+  "be89427d7d61388172868518": {
+   "decision": "select",
+   "entity_id": "Q176296",
+   "evidence": [
+    "document_title: Ukraine parliament sacks government",
+    "The Ukrainian parliament passed a vote of no-confidence in the government of Prime Minister Viktor Yanukovych"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-1337:0",
+   "reason": "The national modifier “Ukrainian” identifies Ukraine’s national legislature, matching the Verkhovna Rada."
+  },
+  "e6f00b790c24938128d112c6": {
+   "decision": "select",
+   "entity_id": "Q695252",
+   "evidence": [
+    "speaker of the Indian parliament Somnath Chatterjee"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-39014:3",
+   "reason": "“Indian parliament” explicitly denotes India’s national legislature, matching the Parliament of India."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "1b569fa6114b088f54b481c7": {
+   "applicability": "applies",
+   "contextual_meaning": "“parliament” denotes Ukraine’s specific national legislature, which passed a no-confidence vote.",
+   "evidence": [
+    "Ukraine parliament sacks government",
+    "The Ukrainian parliament passed a vote of no-confidence in the government of Prime Minister Viktor Yanukovych"
+   ],
+   "intended_target_description": "The Ukrainian parliament, Ukraine’s national legislature (the Verkhovna Rada).",
+   "occurrence_id": "mewsli:en-1337:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Ukrainian"
+    ],
+    "names": [
+     "Ukrainian parliament",
+     "Verkhovna Rada"
+    ],
+    "relationships": [
+     "passed a vote of no-confidence in the government of Prime Minister Viktor Yanukovych"
+    ],
+    "types": [
+     "national legislature",
+     "parliament"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "85b1dc6756a58e6746960314": {
+   "applicability": "applies",
+   "contextual_meaning": "“parliament” denotes India’s specific national legislature in the phrase identifying Somnath Chatterjee as its speaker.",
+   "evidence": [
+    "speaker of the Indian parliament Somnath Chatterjee"
+   ],
+   "intended_target_description": "The Indian parliament, India’s national legislature.",
+   "occurrence_id": "mewsli:en-39014:3",
+   "retrieval_hints": {
+    "attributes": [
+     "Indian"
+    ],
+    "names": [
+     "Indian parliament",
+     "Parliament of India"
+    ],
+    "relationships": [
+     "identified in the article as having Somnath Chatterjee as speaker"
+    ],
+    "types": [
+     "national legislature",
+     "parliament"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "de9ed496b1d72deeee1b6d42": {
+   "applicability": "applies",
+   "contextual_meaning": "“Parliament” denotes the United Kingdom’s specific national legislature in the context of a UK general election and Brexit.",
+   "evidence": [
+    "Theresa May calls for June general election",
+    "the UK Prime Minister Theresa May announced on Tuesday her plans to seek a general election for June 8",
+    "Parliament to unite during the negotiations over the specifics of the Brexit, the UK's exit from the European Union",
+    "members of Parliament must approve the snap election by a two-thirds vote"
+   ],
+   "intended_target_description": "The Parliament of the United Kingdom, the national legislature whose members were required to approve the proposed snap election.",
+   "occurrence_id": "mewsli:en-2813852:2",
+   "retrieval_hints": {
+    "attributes": [
+     "United Kingdom",
+     "members must approve the snap election by a two-thirds vote"
+    ],
+    "names": [
+     "Parliament",
+     "Parliament of the United Kingdom",
+     "UK Parliament"
+    ],
+    "relationships": [
+     "associated with UK Prime Minister Theresa May",
+     "involved in Brexit negotiations"
+    ],
+    "types": [
+     "national legislature",
+     "parliament"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f254a99b3eed4200878c04c2": {
+   "applicability": "applies",
+   "contextual_meaning": "“Parliament” denotes Scotland’s specific legislature, which hoped to enact a smoking ban by early 2006.",
+   "evidence": [
+    "Ireland's smoking ban a success after first year",
+    "in Scotland, the Parliament hopes to have a ban in effect by early 2006"
+   ],
+   "intended_target_description": "The Scottish Parliament, Scotland’s legislature.",
+   "occurrence_id": "mewsli:en-6686:5",
+   "retrieval_hints": {
+    "attributes": [
+     "Scottish",
+     "hoped to have a smoking ban in effect by early 2006"
+    ],
+    "names": [
+     "Parliament",
+     "Scottish Parliament"
+    ],
+    "relationships": [
+     "legislature of Scotland"
+    ],
+    "types": [
+     "legislature",
+     "parliament"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

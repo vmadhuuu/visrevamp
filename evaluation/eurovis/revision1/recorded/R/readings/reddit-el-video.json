@@ -1,0 +1,209 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-video",
+ "condition": "R",
+ "convention": {
+  "statement": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video recording (Wikidata Q34508). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word video",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “video”. Resolve contextually to the specific entity it names or stands for; use the general concept video (Q34508) only for the general sense. Leave occurrences unlinked when they refer to nothing or their referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "video"
+    ],
+    "clause": "the word video",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “video” refers to in the comment or thread: a particular work, event, organization, person or group when it names or stands for one; otherwise the general concept video (Q34508).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video recording (Wikidata Q34508)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “video” refers to in the comment or its thread: the specific entity when it names or stands for one, and otherwise the general concept video recording (Wikidata Q34508).",
+    "kind": "target",
+    "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video recording (Wikidata Q34508).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything, including an interjection, a form of address, or part of an idiom, or whose referent cannot be established, must stay unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “video” to the specific thing it identifies or contextually stands for, using the general video-recording concept only for genuinely nonspecific uses.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the video”: the thread’s media (The definite phrase points back to the video associated with the post or thread): Resolve the mention from the post or thread and link to the specific entity the video stands for. Example: “both the Christians and Satanists in the video were all actually pretty decent about”.",
+    "kind": "target",
+    "clause": "“video” links to what it refers to in the comment or its thread",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “video” to the specific thing it identifies or contextually stands for, using the general video-recording concept only for genuinely nonspecific uses.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“video of…”: a specified recording or subject",
+    "description": "The mention identifies a particular recording or its subject through a description or direct link.",
+    "occurrence_ids": [
+     "reddit:comment:dtoe2tm:3",
+     "reddit:comment:e0y9zsy:3",
+     "reddit:comment:ebjh0tw:3",
+     "reddit:comment:eoo9nnp:2"
+    ],
+    "treatment": "Link to the specific entity identified by the description, link target, or surrounding thread.",
+    "basis": "stated",
+    "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "for any reason, click and watch the video of her crash in the Kill",
+    "quote_occurrence_id": "reddit:comment:dtoe2tm:3",
+    "requirement": {
+     "text": "Usage “video of…”: a specified recording or subject (The mention identifies a particular recording or its subject through a description or direct link): Link to the specific entity identified by the description, link target, or surrounding thread. Example: “for any reason, click and watch the video of her crash in the Kill”.",
+     "kind": "target",
+     "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "what it refers to",
+     "explanation": "It permits linking “video” to the subject described after “of,” even when that subject is merely the object or content of the video rather than what “video” itself refers to or stands for."
+    },
+    "approval_requirement": {
+     "text": "Usage “video of…”: a specified recording or subject (The mention identifies a particular recording or its subject through a description or direct link): Link to the specific entity identified by the description, link target, or surrounding thread. Example: “for any reason, click and watch the video of her crash in the Kill”.",
+     "kind": "target",
+     "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k1",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k2",
+    "name": "“the video”: the thread’s media",
+    "description": "The definite phrase points back to the video associated with the post or thread.",
+    "occurrence_ids": [
+     "reddit:comment:e4cnjjj:2"
+    ],
+    "treatment": "Resolve the mention from the post or thread and link to the specific entity the video stands for.",
+    "basis": "stated",
+    "clause": "“video” links to what it refers to in the comment or its thread",
+    "literal_treatment": "",
+    "quote": "both the Christians and Satanists in the video were all actually pretty decent about",
+    "quote_occurrence_id": "reddit:comment:e4cnjjj:2",
+    "requirement": {
+     "text": "Usage “the video”: the thread’s media (The definite phrase points back to the video associated with the post or thread): Resolve the mention from the post or thread and link to the specific entity the video stands for. Example: “both the Christians and Satanists in the video were all actually pretty decent about”.",
+     "kind": "target",
+     "clause": "“video” links to what it refers to in the comment or its thread",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It resolves “the video” from the surrounding post or thread and links it to the entity the mention stands for."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“some/no video”: a nonspecific recording",
+    "description": "The mention refers generically to an unspecified video rather than an identifiable recording or subject.",
+    "occurrence_ids": [
+     "reddit:comment:dxdgx0h:1",
+     "reddit:comment:eh6c2vf:7"
+    ],
+    "treatment": "Link to the general video-recording concept when no particular video or represented entity is identifiable.",
+    "basis": "stated",
+    "clause": "otherwise the general concept video recording (Wikidata Q34508)",
+    "literal_treatment": "",
+    "quote": "they're destitute, not because they watched some video on youtube.",
+    "quote_occurrence_id": "reddit:comment:eh6c2vf:7",
+    "requirement": {
+     "text": "Usage “some/no video”: a nonspecific recording (The mention refers generically to an unspecified video rather than an identifiable recording or subject): Link to the general video-recording concept when no particular video or represented entity is identifiable. Example: “they're destitute, not because they watched some video on youtube.”.",
+     "kind": "target",
+     "clause": "otherwise the general concept video recording (Wikidata Q34508)",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "widens_scope",
+     "reviewer_words": "the referent cannot be established, it stays unlinked",
+     "explanation": "It links to the general concept whenever no particular referent is identifiable, thereby including unresolved occurrences that the convention requires to remain unlinked."
+    },
+    "approval_requirement": {
+     "text": "Usage “some/no video”: a nonspecific recording (The mention refers generically to an unspecified video rather than an identifiable recording or subject): Link to the general video-recording concept when no particular video or represented entity is identifiable. Example: “they're destitute, not because they watched some video on youtube.”.",
+     "kind": "target",
+     "clause": "otherwise the general concept video recording (Wikidata Q34508)",
+     "origin": "intent:approved:k3",
+     "authority": "approved"
+    }
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “video” to the specific thing it identifies or contextually stands for, using the general video-recording concept only for genuinely nonspecific uses.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between a specific contextual referent and the general video-recording concept."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.552,
+  "P1": 8.444,
+  "fidelity": 8.924
+ }
+}

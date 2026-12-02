@@ -1,0 +1,169 @@
+{
+ "case_id": "reddit-el-shooter",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:comment:e4vl1u4:2": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2252077",
+       "title": "Shooting"
+      },
+      "annotators": 1,
+      "surface": "shooter",
+      "start": 31,
+      "end": 38
+     }
+    ]
+   }
+  },
+  "reddit:comment:edaan0y:3": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2252077",
+       "title": "Shooting"
+      },
+      "annotators": 1,
+      "surface": "shooter",
+      "start": 400,
+      "end": 407
+     }
+    ]
+   }
+  },
+  "reddit:post:7xrgyt:7": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q2252077",
+     "title": "Shooting"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2252077",
+       "title": "Shooting"
+      },
+      "annotators": 2,
+      "surface": "shooter",
+      "start": 161,
+      "end": 168
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q48714898",
+       "title": "Stoneman Douglas High School shooting § Nikolas Cruz"
+      },
+      "annotators": 1,
+      "surface": "shooter",
+      "start": 161,
+      "end": 168
+     }
+    ]
+   }
+  },
+  "reddit:post:89hxnm:0": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1029371",
+       "title": "Active shooter"
+      },
+      "annotators": 1,
+      "surface": "active shooter",
+      "start": 9,
+      "end": 23
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q7500536",
+       "title": "Shooter (1988 film)"
+      },
+      "annotators": 1,
+      "surface": "shooter",
+      "start": 16,
+      "end": 23
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q2252077",
+       "title": "Shooting"
+      },
+      "annotators": 1,
+      "surface": "shooter",
+      "start": 16,
+      "end": 23
+     }
+    ]
+   }
+  },
+  "reddit:post:9fh1us:2": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q24262082",
+     "title": "Shooter (TV series)"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q24262082",
+       "title": "Shooter (TV series)"
+      },
+      "annotators": 2,
+      "surface": "shooter",
+      "start": 45,
+      "end": 52
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q85850166",
+       "title": "Active shooter training"
+      },
+      "annotators": 1,
+      "surface": "active shooter drill",
+      "start": 38,
+      "end": 58
+     }
+    ]
+   }
+  }
+ }
+}

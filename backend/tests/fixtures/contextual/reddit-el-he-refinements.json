@@ -1,0 +1,19 @@
+{
+ "8afbc0fa96be24155bfe6ad2": {
+  "challenge": {
+   "feedback": "this one refers to a person the comment never names; it should stay unlinked",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:comment:dsitmn5:4"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The feedback distinguishes a person not named in the comment from one named there, but that is not an intended scope distinction under the convention. The accepted examples likewise permit resolution through the thread title, including an accepted “he” whose surrounding comment does not name Trump while the title does.",
+   "outcome": "no_generalization",
+   "rationale": "No reusable refinement is supported. Excluding pronouns whose referent is absent from the comment would contradict “in the comment or its thread” and would risk excluding accepted positive examples. The existing abstention rule already covers cases where the referent cannot be established from either source.",
+   "why_included": "The occurrence matched “the pronoun he,” and the original interpretation established its referent from the thread title: “Trump breaks with American tradition…”. This follows the convention’s explicit allowance to resolve the person from “the comment or its thread.”"
+  }
+ }
+}

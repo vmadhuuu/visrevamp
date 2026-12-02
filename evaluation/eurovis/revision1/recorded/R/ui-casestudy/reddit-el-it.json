@@ -1,0 +1,661 @@
+{
+ "checks": {},
+ "choices": {
+  "065cb9322d9b6bc1be0cf541": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "Short answer, if it's fired perfectly straight up, it will tumble end over end on the way down and probably won't do any damage."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dth2qc8:0",
+   "reason": "“it” refers to the particular bullet fired straight upward. None of the supplied candidates represents that physical bullet."
+  },
+  "0d069820d40cae5dd91965be": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Newly discovered Amazon reef is six times bigger than previously thought, and it extends into oil drilling concessions. Researchers are now calling on the oil company to cancel its drilling project ",
+    "Yeah it seems crazy."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxv31yh:0",
+   "reason": "“it” refers to the overall situation involving the reef and proposed drilling, not merely to the Amazon Reef itself. No supplied candidate represents that situation at the intended granularity."
+  },
+  "4789876254d72a7015c8b291": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "Short answer, if it's fired perfectly straight up, it will tumble end over end on the way down and probably won't do any damage."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dth2qc8:2",
+   "reason": "“it” refers to the particular bullet fired straight upward. None of the supplied candidates represents that physical bullet."
+  },
+  "4bab34bb5516f65395394733": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Lack of paid sick leave increases poverty. It also increases medical care costs and use of welfare."
+   ],
+   "missing_referent_name": "Lack of paid sick leave",
+   "occurrence_id": "reddit:post:8mhtme:3",
+   "reason": "“It” refers to the lack of paid sick leave, not to the candidate scientific article about preventive health care services."
+  },
+  "4d65d278ad9a08d5652407b7": {
+   "decision": "select",
+   "entity_id": "Q46551",
+   "evidence": [
+    "Christian Bale’s performance in The Prestige is fantastic the first time you watch it and unbelievably brilliant the 2nd time you watch it. (SPOILERS)"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:b3myct:5",
+   "reason": "The second “it” likewise refers to the 2006 film The Prestige."
+  },
+  "504e073c3fa1863fbbef3b29": {
+   "decision": "select",
+   "entity_id": "Q46551",
+   "evidence": [
+    "Christian Bale’s performance in The Prestige is fantastic the first time you watch it and unbelievably brilliant the 2nd time you watch it. (SPOILERS)"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:b3myct:3",
+   "reason": "The first “it” refers to the 2006 film The Prestige, identified by the reference to Christian Bale's performance."
+  },
+  "6b6cf0591155edf218486241": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis ",
+    "Just to be clear, you can't retroactively imprison people for breaking a law before it was passed."
+   ],
+   "missing_referent_name": "Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis",
+   "occurrence_id": "reddit:comment:dxiflsq:3",
+   "reason": "“it” refers to the bill proposed by Bernie Sanders, but none of the supplied candidates represents that bill."
+  },
+  "6ea4df17463c3942cc7954e8": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "If it's not perfectly straight, it will travel in an arc and can still be at lethal speeds when it comes down."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dth2qc8:4",
+   "reason": "“it” refers to the bullet under the condition that its trajectory is not perfectly straight. No supplied candidate represents that physical bullet."
+  },
+  "798932722a5272a9f104fe47": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Puerto Rico opens bid for statehood, enlists 5.6 million islanders in US",
+    "The GOP will fight it to the death."
+   ],
+   "missing_referent_name": "bid for statehood",
+   "occurrence_id": "reddit:comment:dy1x6l9:1",
+   "reason": "“it” refers to Puerto Rico's bid for statehood, but no candidate represents that bid."
+  },
+  "8f6ac471196140090796d70b": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Lack of paid sick leave increases poverty. It also increases medical care costs and use of welfare."
+   ],
+   "missing_referent_name": "Lack of paid sick leave",
+   "occurrence_id": "reddit:post:8mhtme:3",
+   "reason": "“It” refers to the lack of paid sick leave. The scientific-article candidate is a distinct work, while the generic absence and deficiency candidates do not match the intended specific situation."
+  },
+  "9250176d82e515140b84a936": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: America’s system of tipping at restaurants defies all economic logic",
+    "What to me is weird is more the tipping culture that it has created."
+   ],
+   "missing_referent_name": "America’s system of tipping at restaurants",
+   "occurrence_id": "reddit:comment:eixe15g:3",
+   "reason": "“it” refers to America’s system of tipping at restaurants, which none of the supplied candidates represents."
+  },
+  "96e15a4c37fad9bd26b0394a": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Puerto Rico opens bid for statehood, enlists 5.6 million islanders in US",
+    "The GOP will fight it to the death."
+   ],
+   "missing_referent_name": "bid for statehood",
+   "occurrence_id": "reddit:comment:dy1x6l9:1",
+   "reason": "“it” refers specifically to Puerto Rico's bid for statehood, not to Puerto Rico itself; that bid is absent from the candidates."
+  },
+  "a1234f36f5e6d02fe5375971": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "A couple years ago a 12 year old died on the Fourth of July because a neighbor fired a gun in the air and it came down into the boy's head."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dth2qc8:16",
+   "reason": "“it” refers to the particular bullet fired by the neighbor. None of the supplied candidates represents that physical bullet."
+  },
+  "ad34f9f97ac1795855b4ff29": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "America’s system of tipping at restaurants defies all economic logic",
+    "What to me is weird is more the tipping culture that it has created."
+   ],
+   "missing_referent_name": "America’s system of tipping at restaurants",
+   "occurrence_id": "reddit:comment:eixe15g:3",
+   "reason": "“it” refers to America’s system of tipping at restaurants, which is not among the candidates."
+  },
+  "bb96f55c13463fac1c302777": {
+   "decision": "select",
+   "entity_id": "Q9128",
+   "evidence": [
+    "ELI5: If light moves at a constant speed, does it never need to speed up? How can it be instantly at 300,000km/s?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7qdvn9:2",
+   "reason": "“it” directly refers to light as electromagnetic radiation; Q9128 matches that referent."
+  },
+  "be9a8388f3ca4f6a717ded58": {
+   "decision": "select",
+   "entity_id": "Q12888135",
+   "evidence": [
+    "ELI5: Why does a candle not create smoke when burning but lots of smoke when you blow it out?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7t0pu5:4",
+   "reason": "“it” refers to the candle being blown out; Q12888135 is the ordinary wax-and-wick object."
+  },
+  "c35e104151bfa9e2d6f44ad3": {
+   "decision": "select",
+   "entity_id": "Q23905739",
+   "evidence": [
+    "Newly discovered Amazon reef is six times bigger than previously thought, and it extends into oil drilling concessions.",
+    "It's not like some deep trench in the middle of nowhere ocean."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxv31yh:2",
+   "reason": "“It” refers to the Amazon Reef discussed in the thread title; Q23905739 is the reef system in the Atlantic Ocean."
+  },
+  "cc6013230bb5451a1dc9371e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis",
+    "Just to be clear, you can't retroactively imprison people for breaking a law before it was passed."
+   ],
+   "missing_referent_name": "bill to impose jail time for execs behind opioid crisis",
+   "occurrence_id": "reddit:comment:dxiflsq:3",
+   "reason": "“it” refers to the bill discussed in the title, but none of the supplied candidates represents that bill."
+  },
+  "d6af6353affeddafb3e887d5": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "If it's not perfectly straight, it will travel in an arc and can still be at lethal speeds when it comes down."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dth2qc8:5",
+   "reason": "“it” refers to the particular bullet traveling in an arc. None of the supplied candidates represents that physical bullet."
+  },
+  "ea7d1c32eb99cd4706288b2e": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "If it's not perfectly straight, it will travel in an arc and can still be at lethal speeds when it comes down."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dth2qc8:9",
+   "reason": "“it” refers to the particular bullet as it comes down. None of the supplied candidates represents that physical bullet."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "08d246dad4c61706eddf61e2": {
+   "applicability": "applies",
+   "contextual_meaning": "“it” refers to the candle that is blown out.",
+   "evidence": [
+    "Why does a candle not create smoke when burning but lots of smoke when you blow it out?"
+   ],
+   "intended_target_description": "The candle mentioned earlier in the question.",
+   "occurrence_id": "reddit:post:7t0pu5:4",
+   "retrieval_hints": {
+    "attributes": [
+     "creates little or no smoke while burning",
+     "creates lots of smoke when blown out"
+    ],
+    "names": [
+     "candle"
+    ],
+    "relationships": [],
+    "types": [
+     "candle",
+     "object"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0977a0a8d4e56ff4ceef2dfb": {
+   "applicability": "applies",
+   "contextual_meaning": "“it” refers to America’s system of tipping at restaurants, which the commenter says created the broader tipping culture.",
+   "evidence": [
+    "America’s system of tipping at restaurants defies all economic logic",
+    "What to me is weird is more the tipping culture that it has created."
+   ],
+   "intended_target_description": "America’s system of tipping at restaurants.",
+   "occurrence_id": "reddit:comment:eixe15g:3",
+   "retrieval_hints": {
+    "attributes": [
+     "used at restaurants in America"
+    ],
+    "names": [
+     "America’s system of tipping at restaurants"
+    ],
+    "relationships": [
+     "created the tipping culture described by the commenter"
+    ],
+    "types": [
+     "tipping system",
+     "social practice"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0df792f16e4be28c3eac0a4d": {
+   "applicability": "applies",
+   "contextual_meaning": "“it” refers to Puerto Rico's bid for U.S. statehood.",
+   "evidence": [
+    "Puerto Rico opens bid for statehood, enlists 5.6 million islanders in US",
+    "The GOP will fight it to the death."
+   ],
+   "intended_target_description": "Puerto Rico's bid to become a U.S. state.",
+   "occurrence_id": "reddit:comment:dy1x6l9:1",
+   "retrieval_hints": {
+    "attributes": [
+     "seeks statehood in the US"
+    ],
+    "names": [
+     "Puerto Rico statehood bid"
+    ],
+    "relationships": [
+     "opened by Puerto Rico",
+     "opposed by the GOP"
+    ],
+    "types": [
+     "statehood bid",
+     "political proposal"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "14831b44c1667b57f6c19da8": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The matched letters are part of the word “prerequisite,” not the pronoun “it.”",
+   "evidence": [
+    "This is the prerequisite to returning American to a basic level of sanity."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:emuauks:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "1b09f304d9f3950614bf4706": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the bullet traveling in an arc and subsequently coming down.",
+   "evidence": [
+    "ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "If it's not perfectly straight, it will travel in an arc and can still be at lethal speeds when ",
+    " comes down."
+   ],
+   "intended_target_description": "The bullet traveling in an arc after being fired into the air.",
+   "occurrence_id": "reddit:comment:dth2qc8:9",
+   "retrieval_hints": {
+    "attributes": [
+     "travels in an arc",
+     "can descend at lethal speed"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "bullet",
+     "projectile"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "276dd5207a61b22cf7ad6549": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the bullet being fired straight upward.",
+   "evidence": [
+    "ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "Short answer, if ",
+    "'s fired perfectly straight up, it will tumble end over end on the way down and probably won't do any damage."
+   ],
+   "intended_target_description": "The bullet fired perfectly straight up into the air.",
+   "occurrence_id": "reddit:comment:dth2qc8:0",
+   "retrieval_hints": {
+    "attributes": [
+     "fired perfectly straight up into the air"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "bullet",
+     "projectile"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "40b103f128d6112f15a17396": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the bullet whose trajectory is not perfectly straight upward.",
+   "evidence": [
+    "ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "If it's not perfectly straight, ",
+    " will travel in an arc and can still be at lethal speeds when it comes down."
+   ],
+   "intended_target_description": "The bullet fired into the air on a trajectory that is not perfectly straight upward.",
+   "occurrence_id": "reddit:comment:dth2qc8:5",
+   "retrieval_hints": {
+    "attributes": [
+     "not fired perfectly straight up",
+     "travels in an arc",
+     "can descend at lethal speed"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "bullet",
+     "projectile"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4981c4b9d1cdcec37cccbfdc": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the bullet from the neighbor's gun that came down into the boy's head.",
+   "evidence": [
+    "A couple years ago a 12 year old died on the Fourth of July because a neighbor fired a gun in the air and ",
+    " came down into the boy's head. "
+   ],
+   "intended_target_description": "The bullet fired into the air by a neighbor that came down into a 12-year-old boy's head.",
+   "occurrence_id": "reddit:comment:dth2qc8:16",
+   "retrieval_hints": {
+    "attributes": [
+     "fired into the air",
+     "came down into a 12-year-old boy's head"
+    ],
+    "names": [],
+    "relationships": [
+     "fired by a neighbor"
+    ],
+    "types": [
+     "bullet",
+     "projectile"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "663216e5b547b0447bed2252": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the bullet fired perfectly straight upward.",
+   "evidence": [
+    "ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "Short answer, if it's fired perfectly straight up, ",
+    " will tumble end over end on the way down and probably won't do any damage."
+   ],
+   "intended_target_description": "The bullet fired perfectly straight up into the air.",
+   "occurrence_id": "reddit:comment:dth2qc8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "fired perfectly straight up into the air",
+     "tumbles end over end while falling"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "bullet",
+     "projectile"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6bdf7b30a347297d45247b48": {
+   "applicability": "applies",
+   "contextual_meaning": "“it” refers to the situation described in the thread title: the Amazon reef extending into oil-drilling concessions while researchers call for cancellation of the drilling project.",
+   "evidence": [
+    "Newly discovered Amazon reef is six times bigger than previously thought, and it extends into oil drilling concessions. Researchers are now calling on the oil company to cancel its drilling project",
+    "Yeah it seems crazy."
+   ],
+   "intended_target_description": "The situation involving the newly discovered Amazon reef, the overlapping oil-drilling concessions, and the proposed drilling project.",
+   "occurrence_id": "reddit:comment:dxv31yh:0",
+   "retrieval_hints": {
+    "attributes": [
+     "reef extends into oil drilling concessions",
+     "researchers are calling for cancellation of a drilling project"
+    ],
+    "names": [
+     "Amazon reef"
+    ],
+    "relationships": [
+     "involves the newly discovered Amazon reef",
+     "involves an oil company's drilling project"
+    ],
+    "types": [
+     "situation"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8b8b32c444bc3e416a0126fe": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the film The Prestige when watched for a second time.",
+   "evidence": [
+    "Christian Bale’s performance in The Prestige is fantastic the first time you watch it and unbelievably brilliant the 2nd time you watch it. (SPOILERS) "
+   ],
+   "intended_target_description": "The film The Prestige, featuring Christian Bale’s performance.",
+   "occurrence_id": "reddit:post:b3myct:5",
+   "retrieval_hints": {
+    "attributes": [
+     "features a performance by Christian Bale"
+    ],
+    "names": [
+     "The Prestige"
+    ],
+    "relationships": [
+     "watched by the viewer for a second time",
+     "contains Christian Bale’s performance"
+    ],
+    "types": [
+     "film",
+     "work"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "951a6240c706c64d05dd4f81": {
+   "applicability": "applies",
+   "contextual_meaning": "“It” refers to the newly discovered Amazon reef, which the comment contrasts with a deep trench and locates near a river mouth and coastline.",
+   "evidence": [
+    "Newly discovered Amazon reef is six times bigger than previously thought",
+    "It's not like some deep trench in the middle of nowhere ocean. It's off the mouth of the largest river in the world and off the coast of the largest country on the continent."
+   ],
+   "intended_target_description": "The newly discovered Amazon reef discussed in the thread title.",
+   "occurrence_id": "reddit:comment:dxv31yh:2",
+   "retrieval_hints": {
+    "attributes": [
+     "newly discovered",
+     "six times bigger than previously thought",
+     "off the mouth of the largest river in the world",
+     "off the coast of the largest country on the continent"
+    ],
+    "names": [
+     "Amazon reef"
+    ],
+    "relationships": [
+     "extends into oil drilling concessions"
+    ],
+    "types": [
+     "reef",
+     "geographic feature"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9c2658c404e737a0bd623afb": {
+   "applicability": "non_referential",
+   "contextual_meaning": "This is a dummy grammatical subject in the construction meaning that wearing a mask is fashionable; it does not denote a specific entity.",
+   "evidence": [
+    "Because people started to wear masks so often, ",
+    "s basically fashionalbe to wear it now."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dug48iq:4",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "a8586c5fb421f70ee4e5b4fc": {
+   "applicability": "applies",
+   "contextual_meaning": "“It” refers to the lack of paid sick leave described in the preceding sentence.",
+   "evidence": [
+    "Lack of paid sick leave increases poverty. It also increases medical care costs and use of welfare."
+   ],
+   "intended_target_description": "The lack of paid sick leave.",
+   "occurrence_id": "reddit:post:8mhtme:3",
+   "retrieval_hints": {
+    "attributes": [
+     "increases poverty",
+     "increases medical care costs",
+     "increases use of welfare"
+    ],
+    "names": [
+     "lack of paid sick leave"
+    ],
+    "relationships": [],
+    "types": [
+     "absence of an employment benefit",
+     "social condition"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ad82bf6334dcb9c59bab1de3": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the film The Prestige, which the viewer watches for the first time.",
+   "evidence": [
+    "Christian Bale’s performance in The Prestige is fantastic the first time you watch it and unbelievably brilliant the 2nd time you watch it. (SPOILERS) "
+   ],
+   "intended_target_description": "The film The Prestige, featuring Christian Bale’s performance.",
+   "occurrence_id": "reddit:post:b3myct:3",
+   "retrieval_hints": {
+    "attributes": [
+     "features a performance by Christian Bale"
+    ],
+    "names": [
+     "The Prestige"
+    ],
+    "relationships": [
+     "watched by the viewer",
+     "contains Christian Bale’s performance"
+    ],
+    "types": [
+     "film",
+     "work"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "aef8b827fb01c2e26b73fe1f": {
+   "applicability": "applies",
+   "contextual_meaning": "“it” refers to light.",
+   "evidence": [
+    "If light moves at a constant speed, does it never need to speed up?"
+   ],
+   "intended_target_description": "Light, whose constant speed and acceleration are being asked about.",
+   "occurrence_id": "reddit:post:7qdvn9:2",
+   "retrieval_hints": {
+    "attributes": [
+     "moves at a constant speed",
+     "described as being instantly at 300,000km/s"
+    ],
+    "names": [
+     "light"
+    ],
+    "relationships": [],
+    "types": [
+     "physical phenomenon",
+     "electromagnetic radiation"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b98e1bf9dbcd9f7ca417537f": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the proposed law or bill discussed in the thread, whose passage cannot make earlier conduct retroactively punishable.",
+   "evidence": [
+    "Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis ",
+    "Just to be clear, you can't retroactively imprison people for breaking a law before ",
+    " was passed. But this may help stop the predatory practices from continuing. "
+   ],
+   "intended_target_description": "Bernie Sanders's proposed bill imposing jail time on executives responsible for the opioid crisis.",
+   "occurrence_id": "reddit:comment:dxiflsq:3",
+   "retrieval_hints": {
+    "attributes": [
+     "imposes jail time for executives behind the opioid crisis",
+     "intended to stop predatory practices"
+    ],
+    "names": [
+     "Bernie Sanders bill to impose jail time for execs behind opioid crisis"
+    ],
+    "relationships": [
+     "introduced by Bernie Sanders"
+    ],
+    "types": [
+     "bill",
+     "proposed law",
+     "legislative work"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bf14d75d40081365b11ebfb2": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun refers to the bullet, under the condition that it was not fired perfectly straight upward.",
+   "evidence": [
+    "ELI5: When you shoot a gun up into the air, does the bullet fall down with a force strong enough to kill? ",
+    "If ",
+    "'s not perfectly straight, it will travel in an arc and can still be at lethal speeds when it comes down."
+   ],
+   "intended_target_description": "The bullet fired into the air on a trajectory that is not perfectly straight upward.",
+   "occurrence_id": "reddit:comment:dth2qc8:4",
+   "retrieval_hints": {
+    "attributes": [
+     "not fired perfectly straight up",
+     "travels in an arc",
+     "can descend at lethal speed"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "bullet",
+     "projectile"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

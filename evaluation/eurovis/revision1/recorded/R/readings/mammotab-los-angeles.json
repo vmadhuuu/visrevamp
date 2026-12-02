@@ -1,0 +1,210 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "mammotab-los-angeles",
+ "condition": "R",
+ "convention": {
+  "statement": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Los Angeles",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Los Angeles,” use the table’s column header, caption, and remaining row context to identify the specific same-named entity denoted. If those cues do not establish a unique entity, leave the existing annotation unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Los Angeles"
+    ],
+    "clause": "cells whose value is Los Angeles",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Los Angeles” in the table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the column header, caption, and rest of the row do not establish which same-named entity the cell denotes, leave the cell as it is.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Identify the entity denoted in the table by reading the column header, caption, and rest of the row, including distinctions among same-named entities such as a place, sports team, national team, or political party.",
+    "kind": "target",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity “Los Angeles” denotes, leave the cell unchanged rather than guessing.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Los Angeles” cell to the specific entity it represents according to the table’s headers, caption, and row context, leaving it unchanged when those cues are inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Los Angeles” as the city (The cell supplies a city for a concert, airport, organization, theatre, or civic-data row): Link to the city established by the city column and corroborating country, state, venue, airport, or organization context; otherwise leave unchanged. Example: “City Country: United States; Airport: Los Angeles International Airport Los Angeles”.",
+    "kind": "target",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Los Angeles” as a divisional baseball team (The cell names a baseball team associated with Los Angeles in a season-and-division standings row): Use the division column and season to identify the particular Los Angeles baseball team; leave unchanged if they do not distinguish it. Example: “AL West Year: 2008; AL East: Tampa Bay; AL Central: Chicago; NL East: Philadelphia; NL Central: Chicago; NL West: Los Angeles Los Angeles”.",
+    "kind": "target",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Los Angeles” cell to the specific entity it represents according to the table’s headers, caption, and row context, leaving it unchanged when those cues are inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Los Angeles” as the city",
+    "description": "The cell supplies a city for a concert, airport, organization, theatre, or civic-data row.",
+    "occurrence_ids": [
+     "mammotab:2YJWEWJG:30:1",
+     "mammotab:7E6XS9QL:2:1",
+     "mammotab:9GAVCUPC:8:1",
+     "mammotab:9GAVCUPC:9:1",
+     "mammotab:CUHNYSVE:77:1",
+     "mammotab:DID22HKQ:55:1",
+     "mammotab:DID22HKQ:56:1",
+     "mammotab:DV8WZBMM:13:1",
+     "mammotab:FGOFW6GX:69:1",
+     "mammotab:FXEKOESJ:17:1",
+     "mammotab:IBAJX44L:31:2",
+     "mammotab:MFTOJ0HX:21:1",
+     "mammotab:NEZ8GQWM:71:1",
+     "mammotab:NILL1LWO:56:1",
+     "mammotab:OHWD9IRM:4:1",
+     "mammotab:RQ5LMY86:5:1",
+     "mammotab:RQ5LMY86:6:1",
+     "mammotab:SVAUIUOO:18:1",
+     "mammotab:SVAUIUOO:30:1",
+     "mammotab:WU2R42UI:27:1",
+     "mammotab:WU2R42UI:28:1",
+     "mammotab:WU2R42UI:29:1"
+    ],
+    "treatment": "Link to the city established by the city column and corroborating country, state, venue, airport, or organization context; otherwise leave unchanged.",
+    "basis": "stated",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "City Country: United States; Airport: Los Angeles International Airport Los Angeles",
+    "quote_occurrence_id": "mammotab:CUHNYSVE:77:1",
+    "requirement": {
+     "text": "Usage “Los Angeles” as the city (The cell supplies a city for a concert, airport, organization, theatre, or civic-data row): Link to the city established by the city column and corroborating country, state, venue, airport, or organization context; otherwise leave unchanged. Example: “City Country: United States; Airport: Los Angeles International Airport Los Angeles”.",
+     "kind": "target",
+     "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the rule to a city usage and uses table context to establish the denoted entity, while retaining the fallback for inconclusive cases."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Los Angeles” as a divisional baseball team",
+    "description": "The cell names a baseball team associated with Los Angeles in a season-and-division standings row.",
+    "occurrence_ids": [
+     "mammotab:SDQMMGHJ:1:6",
+     "mammotab:SDQMMGHJ:10:6",
+     "mammotab:SDQMMGHJ:11:3",
+     "mammotab:SDQMMGHJ:13:3",
+     "mammotab:SDQMMGHJ:14:3",
+     "mammotab:SDQMMGHJ:14:6",
+     "mammotab:SDQMMGHJ:15:3",
+     "mammotab:SDQMMGHJ:15:6",
+     "mammotab:SDQMMGHJ:19:6",
+     "mammotab:SDQMMGHJ:20:3",
+     "mammotab:SDQMMGHJ:20:6",
+     "mammotab:SDQMMGHJ:21:6",
+     "mammotab:SDQMMGHJ:22:6",
+     "mammotab:SDQMMGHJ:23:6",
+     "mammotab:SDQMMGHJ:24:6",
+     "mammotab:SDQMMGHJ:25:6",
+     "mammotab:SDQMMGHJ:26:6",
+     "mammotab:SDQMMGHJ:28:6"
+    ],
+    "treatment": "Use the division column and season to identify the particular Los Angeles baseball team; leave unchanged if they do not distinguish it.",
+    "basis": "stated",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "AL West Year: 2008; AL East: Tampa Bay; AL Central: Chicago; NL East: Philadelphia; NL Central: Chicago; NL West: Los Angeles Los Angeles",
+    "quote_occurrence_id": "mammotab:SDQMMGHJ:14:3",
+    "requirement": {
+     "text": "Usage “Los Angeles” as a divisional baseball team (The cell names a baseball team associated with Los Angeles in a season-and-division standings row): Use the division column and season to identify the particular Los Angeles baseball team; leave unchanged if they do not distinguish it. Example: “AL West Year: 2008; AL East: Tampa Bay; AL Central: Chicago; NL East: Philadelphia; NL Central: Chicago; NL West: Los Angeles Los Angeles”.",
+     "kind": "target",
+     "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "This applies the same context-based disambiguation rule to a baseball-team usage and leaves the cell unchanged when the context does not distinguish the entity."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Los Angeles” cell to the specific entity it represents according to the table’s headers, caption, and row context, leaving it unchanged when those cues are inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "This preserves both the context-based entity disambiguation rule and the instruction to leave inconclusive cells unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 40,
+  "total": 40,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.675,
+  "P1": 7.246,
+  "fidelity": 3.75
+ }
+}

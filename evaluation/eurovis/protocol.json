@@ -1,0 +1,140 @@
+{
+ "_note": "FROZEN before any inference of this evaluation (2026-11-20). Written without opening any gold file; the conventions come from two fixed templates, not from reading individual occurrences. Changing anything here after the measured run invalidates the comparison.",
+ "frozen_at": "2026-11-20",
+ "code": {
+  "base_commit": "2edf7370d1ff0b977ecfd78eb965687888aceb56",
+  "working_tree": "uncommitted changes on branch v2 (101 tracked files modified, new modules contextual.py, intent.py, assist.py, ...); source digests below identify the evaluated code",
+  "source_sha256_16": {
+   "app.reference_planner.contextual": "a72d5a418d911e0f",
+   "app.reference_planner.compiler": "a798190ebd07145c",
+   "app.reference_planner.intent": "827ea27deee9a521",
+   "app.reference_planner.refinement": "4263a4ffc4b282bb"
+  }
+ },
+ "model": {
+  "provider": "OpenAI Responses API, structured output",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "temperature": "provider default (not settable for this model); no seed is available, so runs are recorded and replayed instead",
+  "prompt_versions": {
+   "intent": "intent-map-v2",
+   "P1": "convention-compiler-v5+intent-v1",
+   "P2a": "contextual-assess-v1",
+   "P2b": "contextual-select-v1",
+   "P2_check": "contextual-requirement-v1",
+   "P3": "counterexample-refinement-v1"
+  },
+  "contextual_batch_size": 8,
+  "contextual_concurrency": 8
+ },
+ "kg": {
+  "source": "live Wikidata (wbgetentities, wbsearchentities, SPARQL), recorded once per case during the measured run into recorded/kg/<case>.json; every A/B comparison and every score is computed by offline replay of that snapshot"
+ },
+ "conditions": {
+  "A_deterministic": "the frozen reading of the case compiled by the deterministic planner (scope predicates, KG target resolution, obligations), contextual stage not requested",
+  "B_contextual": "the SAME frozen reading and the SAME KG snapshot, plus P2a assess -> verified KG candidates -> P2b select, recorded once (run 1) and replayed",
+  "C_refined": "6.2 only: the B pipeline after an explicit researcher challenge and accepted examples; reported separately (extra supervision), never as a zero-shot comparison with A or B",
+  "reading": "the reading of each case is produced ONCE by the system's own 'Interpret with AI' path (intent recovery, then P1 with the intent, then the intent's requirements added), and frozen; A and B use it unchanged so differences are attributable to P2 alone"
+ },
+ "variance_run": "P2 is run a second time on every held-out case with an empty cache (recorded/contextual-run2) ONLY to estimate run-to-run variance; run 2 is never used as the primary result and never chosen between",
+ "splits": {
+  "held_out_contextual": {
+   "reason": "label-blind selected (decisions 268, MAmmoTab: GRASP inconsistency across tables), provider inference allowed by the dataset manifest, never used to develop or tune the contextual pipeline",
+   "cases": ["reddit-el-game", "reddit-el-him", "reddit-el-history", "reddit-el-it", "reddit-el-life", "reddit-el-love", "reddit-el-man", "reddit-el-movie", "reddit-el-they", "reddit-el-women", "reddit-el-years", "mammotab-liberal", "mammotab-netherlands", "mammotab-los-angeles"],
+   "flags": {"mammotab-los-angeles": "used earlier as a deterministic-planner test fixture with a different (season-entity) convention and a recorded KG snapshot; never used with P2. Reported with the held-out set and flagged."}
+  },
+  "development": {
+   "reason": "used while building/tuning the contextual pipeline (decisions 281-290, 304); reported only as development replay of their existing recordings, never pooled with held-out results",
+   "cases": ["reddit-el-he", "reddit-el-money", "reddit-el-people", "reddit-el-country", "biodivtab-actinobacteria"]
+  },
+  "not_supported_for_A_vs_B": {
+   "aida-conll-yago": "Reuters RCV1 (licensed): manifest forbids provider inference; no project authorization. Only the deterministic path (P1 from convention words and field names) is permitted, so B cannot be run.",
+   "msnbc": "copyrighted news text: same restriction as AIDA.",
+   "mewsli9-en": "the manifest declares no provider_inference policy, so the code treats it as restricted. Article text is CC BY 2.5, so authorizing it is a project decision; it was NOT authorized for this evaluation.",
+   "aida-stress-tests": "hand-picked development stress tests with reviewer-visible references.",
+   "wikihow-wikidata": "not integrated in the planner (no fixtures, no manifest).",
+   "tough-tables": "no baseline annotation run to repair (decision 264).",
+   "biodivtab-r3": "a single case (biodivtab-actinobacteria), which is a development fixture."
+  }
+ },
+ "convention_templates": {
+  "_rule": "Every held-out text case gets the template for its word class; the only per-case inputs are the surface form and, for nouns, the Wikidata item of the word's general sense (verified on Wikidata by label/description, not by any annotation). Table cases share one template.",
+  "pronoun": {
+   "statement": "The pronoun “{surface}” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+   "applies_when": "the pronoun {surface}",
+   "granularity": "the specific entity referred to",
+   "authority": "",
+   "exceptions": "dummy or generic uses; referents the text does not establish"
+  },
+  "noun": {
+   "statement": "“{surface}” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept {concept_label} (Wikidata {concept_qid}). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+   "applies_when": "the word {surface}",
+   "granularity": "the entity referred to; the general concept only for the general sense",
+   "authority": "",
+   "exceptions": "interjections, forms of address and idioms"
+  },
+  "table": {
+   "statement": "A table cell “{surface}” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+   "applies_when": "cells whose value is {surface}",
+   "granularity": "the specific entity the row describes",
+   "authority": "",
+   "exceptions": "cells whose table does not establish the entity"
+  }
+ },
+ "case_inputs": {
+  "reddit-el-game": {"template": "noun", "surface": "game", "concept_qid": "Q11410", "concept_label": "game"},
+  "reddit-el-history": {"template": "noun", "surface": "history", "concept_qid": "Q309", "concept_label": "history"},
+  "reddit-el-life": {"template": "noun", "surface": "life", "concept_qid": "Q3", "concept_label": "life"},
+  "reddit-el-love": {"template": "noun", "surface": "love", "concept_qid": "Q316", "concept_label": "love"},
+  "reddit-el-man": {"template": "noun", "surface": "man", "concept_qid": "Q8441", "concept_label": "man"},
+  "reddit-el-movie": {"template": "noun", "surface": "movie", "concept_qid": "Q11424", "concept_label": "film"},
+  "reddit-el-women": {"template": "noun", "surface": "women", "concept_qid": "Q467", "concept_label": "woman"},
+  "reddit-el-years": {"template": "noun", "surface": "years", "concept_qid": "Q577", "concept_label": "year"},
+  "reddit-el-him": {"template": "pronoun", "surface": "him"},
+  "reddit-el-it": {"template": "pronoun", "surface": "it"},
+  "reddit-el-they": {"template": "pronoun", "surface": "they"},
+  "mammotab-liberal": {"template": "table", "surface": "Liberal"},
+  "mammotab-netherlands": {"template": "table", "surface": "Netherlands"},
+  "mammotab-los-angeles": {"template": "table", "surface": "Los Angeles"}
+ },
+ "scoring": {
+  "gold_access": "gold is read only by score.py, after inference.py has written every prediction; inference.py fails if app.evaluation.reference_gold is imported in its process",
+  "reference_per_dataset": {
+   "reddit-el": "the 2-of-3 annotator majority (the dataset's held-out reference). A single annotator's vote is NOT gold and is reported apart. Occurrences without a majority label are 'no reference'.",
+   "mammotab": "MAmmoTab CEA ground truth for the cell."
+  },
+  "policy_compatibility": {
+   "_rule": "Decided here, before scoring: a gold-based precision/recall is reported only where the convention's policy and the benchmark's annotation policy agree on what a correct link is.",
+   "pronoun": "compatible in principle (both link a mention to its referent), but the benchmark's majority rarely labels pronouns (Reddit 'he': 3 of 42), so the denominator is expected to be too small; reported as coverage first.",
+   "noun": "partially compatible: the benchmark links what annotators judged an entity mention; whether a general-sense use should link to the concept item is not stated by the benchmark, and interjection/idiom uses that the convention leaves unlinked may carry a gold link. Gold agreement is therefore reported as agreement, with disagreements broken down, never as precision of the convention.",
+   "table": "compatible: CEA ground truth links each cell to the entity it denotes, which is what the table convention asks."
+  },
+  "metrics": [
+   "outcome classes per occurrence (each sums to the population)",
+   "proposed repairs, retained, does-not-apply, abstentions by reason",
+   "gold coverage: occurrences with a reference label",
+   "where compatible and covered: repair precision = proposed changes whose target equals the reference / proposed changes with a reference; erroneous baseline = baseline != reference; repair recall = erroneous baseline occurrences whose proposed target equals the reference / erroneous baseline occurrences with a reference; newly corrected; broken (baseline == reference, proposal != reference); net = corrected - broken",
+   "evidence grounding: proposals whose cited quotations verify against the source and whose target id is present in the recorded KG facts with a label",
+   "Wilson 95% intervals on proportions with denominators >= 5; otherwise counts only",
+   "run-to-run variance of P2 between run 1 and run 2 (applicability and selected target)"
+  ],
+  "independent_review": "precision/recall that need a human judgment (convention-policy disagreements, uncovered occurrences) are NOT filled in by the authors' assistant; adjudication/ holds a blinded packet and rubric for independent reviewers"
+ },
+ "counterexample_protocol_6_2": {
+  "selection": "After the run-1 B results exist and BEFORE any gold is read: for each held-out case in alphabetical order, the researcher reads B's proposed repairs and contextual decisions in occurrence-id order and challenges the FIRST one whose source context contradicts the frozen convention, writing the reason from the source text. The two first proposals judged consistent with the convention become the accepted examples. At most 6 scenarios; P3's outcome on earlier scenarios does not affect later choices.",
+  "challenger": "researcher-driven (performed by the authors' AI assistant on the authors' behalf and flagged for author confirmation); not a study participant",
+  "comparisons": ["exact occurrence exception", "deterministic shared-context suggestions", "P3 refinement or no_generalization"],
+  "rubric": "adjudication/refinement-rubric.md (applied by independent reviewers, never from P3's own explanation)"
+ },
+ "amendments": [
+  {"when": "after the run-1/run-2 inference and the 6.2 selection, BEFORE any gold was read",
+   "what": "Added condition A_named (scripts/eurovis/named_baseline.py).",
+   "why": "As specified, A abstains on all 315 held-out occurrences because P1 made every target contextual ('no target established'), so A-vs-B is degenerate. A_named compiles, deterministically and with no model, the one part of each noun convention a deterministic planner can execute: its named general-sense target. It does not exist for pronoun or table conventions. Both A and A_named are reported."},
+  {"when": "same",
+   "what": "The rubric path is adjudication/rubric.md, which holds both R-6.1 and R-6.2 (not adjudication/refinement-rubric.md).",
+   "why": "file naming only"},
+  {"when": "during 6.2 selection, before any gold was read",
+   "what": "review_sheet.py now also shows each text occurrence's thread title and a wider window (400/300 characters).",
+   "why": "Several pronoun referents can be judged only with the thread title. This affects only what the researcher reads, not any system input."}
+ ]
+}

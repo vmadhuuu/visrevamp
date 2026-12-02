@@ -1,0 +1,314 @@
+{
+ "_note": "SYNTHETIC mechanics check with a scripted P3 stand-in and synthetic answers; not a result, not evidence",
+ "case": "reddit-el-power",
+ "challenged": "reddit:comment:dzzqidu:2",
+ "stand_in_predicate": {
+  "field": "after",
+  "op": "has_word",
+  "values": [
+   "engine",
+   "engines",
+   "shot",
+   "controllers"
+  ]
+ },
+ "p3_stand_in_calls": 1,
+ "variants": [
+  {
+   "variant": "accept",
+   "kinds": [
+    "refinement_authorized"
+   ],
+   "challenge": {
+    "challenge_id": "chl_3266b3243e0a",
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "routed_actions": [
+     "agent_revision",
+     "exception",
+     "target_correction"
+    ],
+    "p3_called": true,
+    "p3_kind": "agent_revision",
+    "expectation": {
+     "expected_action": "set_entity",
+     "expected": {
+      "kind": "entity",
+      "id": "Q25039726",
+      "title": null,
+      "description": null
+     },
+     "status": "achieves",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:dzzqidu:2",
+       "effective": {
+        "kind": "entity",
+        "id": "Q25039726",
+        "title": "Power hitter",
+        "description": null
+       },
+       "action": "outside_scope",
+       "achieved": true,
+       "detail": "carries the expected entity"
+      }
+     ],
+     "summary": "Achieves what you expected: link it to the named entity."
+    },
+    "extra": [
+     "reddit:comment:ds7npa2:5",
+     "reddit:comment:e0bbjzj:10",
+     "reddit:post:7o8ncn:1"
+    ],
+    "p3_http": 200,
+    "error": null
+   },
+   "authorization": {
+    "accepted": true,
+    "rejected_because": []
+   },
+   "verification": [
+    {
+     "occurrence_id": "reddit:comment:ds7npa2:5",
+     "answer": "nil:",
+     "proposed": "nil:",
+     "ends_correct": true
+    },
+    {
+     "occurrence_id": "reddit:comment:e0bbjzj:10",
+     "answer": "entity:Q12725",
+     "proposed": "entity:Q12725",
+     "ends_correct": true
+    }
+   ],
+   "changes": [
+    {
+     "occurrence_id": "reddit:comment:ds7npa2:5",
+     "from": "entity:Q25107",
+     "to": "nil:",
+     "queried": true,
+     "propagated": false
+    },
+    {
+     "occurrence_id": "reddit:comment:dzzqidu:2",
+     "from": "nil:",
+     "to": "entity:Q25039726",
+     "queried": true,
+     "propagated": false
+    },
+    {
+     "occurrence_id": "reddit:comment:e0bbjzj:10",
+     "from": "entity:Q25107",
+     "to": "entity:Q12725",
+     "queried": true,
+     "propagated": false
+    },
+    {
+     "occurrence_id": "reddit:post:7o8ncn:1",
+     "from": "entity:Q25107",
+     "to": "entity:Q2276380",
+     "queried": false,
+     "propagated": true
+    }
+   ],
+   "queried": [
+    "reddit:comment:dzzqidu:2",
+    "reddit:comment:ds7npa2:5",
+    "reddit:comment:e0bbjzj:10"
+   ],
+   "unqueried_never_read": true,
+   "recompiled": {
+    "actions": {
+     "reddit:comment:ds7npa2:5": "outside_scope",
+     "reddit:comment:dsjt8uz:1": "set_entity",
+     "reddit:comment:dzjxtb1:2": "withhold",
+     "reddit:comment:dzzqidu:2": "outside_scope",
+     "reddit:comment:e0bbjzj:10": "outside_scope",
+     "reddit:comment:eh96umc:4": "withhold",
+     "reddit:post:7o8ncn:1": "outside_scope"
+    },
+    "labels": {
+     "reddit:comment:ds7npa2:5": "nil:",
+     "reddit:comment:dsjt8uz:1": "entity:Q25107",
+     "reddit:comment:dzjxtb1:2": "entity:Q25107",
+     "reddit:comment:dzzqidu:2": "entity:Q25039726",
+     "reddit:comment:e0bbjzj:10": "entity:Q12725",
+     "reddit:comment:eh96umc:4": "entity:Q12725",
+     "reddit:post:7o8ncn:1": "entity:Q2276380"
+    },
+    "preview_after_labels": {
+     "reddit:comment:ds7npa2:5": "nil:",
+     "reddit:comment:dzzqidu:2": "entity:Q25039726",
+     "reddit:comment:e0bbjzj:10": "entity:Q12725",
+     "reddit:post:7o8ncn:1": "entity:Q2276380"
+    }
+   },
+   "recompile_equals_preview_on_affected": true,
+   "unaffected_unchanged": true,
+   "final_state": {
+    "reddit:comment:ds7npa2:5": "nil:",
+    "reddit:comment:dsjt8uz:1": "entity:Q25107",
+    "reddit:comment:dzjxtb1:2": "entity:Q25107",
+    "reddit:comment:dzzqidu:2": "entity:Q25039726",
+    "reddit:comment:e0bbjzj:10": "entity:Q12725",
+    "reddit:comment:eh96umc:4": "entity:Q12725",
+    "reddit:post:7o8ncn:1": "entity:Q2276380"
+   }
+  },
+  {
+   "variant": "reject_b_contradiction",
+   "kinds": [
+    "confirmed",
+    "instance_fallback"
+   ],
+   "challenge": {
+    "challenge_id": "chl_156b187379b1",
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "routed_actions": [
+     "agent_revision",
+     "exception",
+     "target_correction"
+    ],
+    "p3_called": true,
+    "p3_kind": "agent_revision",
+    "expectation": {
+     "expected_action": "set_entity",
+     "expected": {
+      "kind": "entity",
+      "id": "Q25039726",
+      "title": null,
+      "description": null
+     },
+     "status": "achieves",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:dzzqidu:2",
+       "effective": {
+        "kind": "entity",
+        "id": "Q25039726",
+        "title": "Power hitter",
+        "description": null
+       },
+       "action": "outside_scope",
+       "achieved": true,
+       "detail": "carries the expected entity"
+      }
+     ],
+     "summary": "Achieves what you expected: link it to the named entity."
+    },
+    "extra": [
+     "reddit:comment:ds7npa2:5",
+     "reddit:comment:e0bbjzj:10",
+     "reddit:post:7o8ncn:1"
+    ],
+    "p3_http": 200,
+    "error": null
+   },
+   "authorization": {
+    "accepted": false,
+    "rejected_because": [
+     "b: contradicts 1 reviewed occurrence(s)"
+    ]
+   },
+   "verification": [],
+   "changes": [
+    {
+     "occurrence_id": "reddit:comment:dzzqidu:2",
+     "from": "nil:",
+     "to": "entity:Q25039726",
+     "queried": true
+    }
+   ],
+   "queried": [
+    "reddit:comment:ds7npa2:5",
+    "reddit:comment:dzzqidu:2"
+   ],
+   "unqueried_never_read": true
+  },
+  {
+   "variant": "reject_c_verification",
+   "kinds": [
+    "instance_fallback"
+   ],
+   "challenge": {
+    "challenge_id": "chl_77849089e555",
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "routed_actions": [
+     "agent_revision",
+     "exception",
+     "target_correction"
+    ],
+    "p3_called": true,
+    "p3_kind": "agent_revision",
+    "expectation": {
+     "expected_action": "set_entity",
+     "expected": {
+      "kind": "entity",
+      "id": "Q25039726",
+      "title": null,
+      "description": null
+     },
+     "status": "achieves",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:dzzqidu:2",
+       "effective": {
+        "kind": "entity",
+        "id": "Q25039726",
+        "title": "Power hitter",
+        "description": null
+       },
+       "action": "outside_scope",
+       "achieved": true,
+       "detail": "carries the expected entity"
+      }
+     ],
+     "summary": "Achieves what you expected: link it to the named entity."
+    },
+    "extra": [
+     "reddit:comment:ds7npa2:5",
+     "reddit:comment:e0bbjzj:10",
+     "reddit:post:7o8ncn:1"
+    ],
+    "p3_http": 200,
+    "error": null
+   },
+   "authorization": {
+    "accepted": false,
+    "rejected_because": [
+     "c: a verified affected occurrence would not end at its oracle answer"
+    ]
+   },
+   "verification": [
+    {
+     "occurrence_id": "reddit:comment:ds7npa2:5",
+     "answer": "entity:Q25107",
+     "proposed": "nil:",
+     "ends_correct": false
+    },
+    {
+     "occurrence_id": "reddit:comment:e0bbjzj:10",
+     "answer": "entity:Q25107",
+     "proposed": "entity:Q12725",
+     "ends_correct": false
+    }
+   ],
+   "changes": [
+    {
+     "occurrence_id": "reddit:comment:dzzqidu:2",
+     "from": "nil:",
+     "to": "entity:Q25039726",
+     "queried": true
+    }
+   ],
+   "queried": [
+    "reddit:comment:dzzqidu:2",
+    "reddit:comment:ds7npa2:5",
+    "reddit:comment:e0bbjzj:10"
+   ],
+   "unqueried_never_read": true
+  }
+ ]
+}

@@ -1,0 +1,224 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-power",
+ "convention": {
+  "statement": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word power",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “power”: link it contextually to the specific entity it denotes, use the general concept power (Q25107) for a general sense, and leave it unlinked when it has no referent or the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "power"
+    ],
+    "clause": "the word power",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “power” refers in the comment or thread, using the general concept power (Q25107) only when no specific entity is denoted.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "As the reviewer wrote: ““power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).”",
+    "kind": "target",
+    "clause": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "the entity referred to; the general concept only for the general sense",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “power” to the specific thing or group it denotes when context establishes one, use the general power concept for generic senses, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “power”: the general sense (The word describes energy, capacity, influence, or control without naming a particular entity): Link generic uses to the general concept power (Wikidata Q25107). Example: “keeping it on and idle, it'll consume power . and controllers can also do”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “in power”: the contextually identified authorities (The phrase stands for the people or group governing the country discussed in the thread): Link to the governing people or group identifiable from the comment and thread context. Example: “out. I can't believe no one in power is taking the climate crisis seriously.”.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “power shot”: part of a descriptive phrase (The word modifies “shot” rather than independently referring to an entity or concept): Leave unlinked when “power” only forms part of a phrase and has no independent referent. Example: “try to get up, taking another uncontested power shot to the head and slumping”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “power” to the specific thing or group it denotes when context establishes one, use the general power concept for generic senses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“power”: the general sense",
+    "description": "The word describes energy, capacity, influence, or control without naming a particular entity.",
+    "occurrence_ids": [
+     "reddit:comment:ds7npa2:5",
+     "reddit:comment:dsjt8uz:1",
+     "reddit:comment:dzjxtb1:2",
+     "reddit:comment:e0bbjzj:10",
+     "reddit:post:7o8ncn:1"
+    ],
+    "treatment": "Link generic uses to the general concept power (Wikidata Q25107).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "keeping it on and idle, it'll consume power . and controllers can also do",
+    "quote_occurrence_id": "reddit:comment:e0bbjzj:10",
+    "requirement": {
+     "text": "Usage “power”: the general sense (The word describes energy, capacity, influence, or control without naming a particular entity): Link generic uses to the general concept power (Wikidata Q25107). Example: “keeping it on and idle, it'll consume power . and controllers can also do”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly links generic senses to the general concept power."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“in power”: the contextually identified authorities",
+    "description": "The phrase stands for the people or group governing the country discussed in the thread.",
+    "occurrence_ids": [
+     "reddit:comment:eh96umc:4"
+    ],
+    "treatment": "Link to the governing people or group identifiable from the comment and thread context.",
+    "basis": "stated",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "out. I can't believe no one in power is taking the climate crisis seriously.",
+    "quote_occurrence_id": "reddit:comment:eh96umc:4",
+    "requirement": {
+     "text": "Usage “in power”: the contextually identified authorities (The phrase stands for the people or group governing the country discussed in the thread): Link to the governing people or group identifiable from the comment and thread context. Example: “out. I can't believe no one in power is taking the climate crisis seriously.”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "When “power” contextually stands for identifiable governing people or a group, linking to that group applies the specific-entity rule."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“power shot”: part of a descriptive phrase",
+    "description": "The word modifies “shot” rather than independently referring to an entity or concept.",
+    "occurrence_ids": [
+     "reddit:comment:dzzqidu:2"
+    ],
+    "treatment": "Leave unlinked when “power” only forms part of a phrase and has no independent referent.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "try to get up, taking another uncontested power shot to the head and slumping",
+    "quote_occurrence_id": "reddit:comment:dzzqidu:2",
+    "requirement": {
+     "text": "Usage “power shot”: part of a descriptive phrase (The word modifies “shot” rather than independently referring to an entity or concept): Leave unlinked when “power” only forms part of a phrase and has no independent referent. Example: “try to get up, taking another uncontested power shot to the head and slumping”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It leaves “power” unlinked when it has no independent referent within the phrase."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “power” to the specific thing or group it denotes when context establishes one, use the general power concept for generic senses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the specific-entity, general-concept, and unlinked cases."
+  },
+  "replaced": {
+   "semantic_requirements:“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).": {
+    "verdict": "widens_scope",
+    "reviewer_words": "or the referent cannot be established, it stays unlinked",
+    "explanation": "By ending with “otherwise” the general concept, it would link cases with no established referent that the convention says must remain unlinked."
+   }
+  },
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.826,
+  "P1": 9.521,
+  "fidelity": 9.634
+ },
+ "recorded_at": "2026-11-21T07:38:45+00:00"
+}

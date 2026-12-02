@@ -1,0 +1,131 @@
+{
+ "checks": {},
+ "choices": {
+  "1d822b2edd05893133656bb9": {
+   "decision": "select",
+   "entity_id": "Q131412667",
+   "evidence": [
+    "Pablo Escobars death sent. It wasn't cocaine is bad."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dtfb0fw:2",
+   "reason": "The possessive phrase identifies the particular death of Pablo Escobar, which is represented by Q131412667."
+  },
+  "2f4fa53dc7002283c3ecd8f6": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I believe John McCain III was added to the memorial after his death but I could be wrong about that"
+   ],
+   "missing_referent_name": "John McCain III",
+   "occurrence_id": "reddit:comment:epm8pvj:2",
+   "reason": "The mention denotes John McCain III's particular death, but no candidate represents that event; Q4 is only the general concept."
+  },
+  "a18eda068c6242dd0cbbee3f": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Trans Woman Was Beaten in ICE Custody Before Death, Autopsy Finds -- Roxsana Rodriguez died following lack of medical treatment in a privately run immigration detention center."
+   ],
+   "missing_referent_name": "Roxsana Rodriguez",
+   "occurrence_id": "reddit:post:a0m6tr:2",
+   "reason": "The headline denotes the particular death of Roxsana Rodriguez, but no supplied candidate represents it; Q4 is only the general concept."
+  },
+  "be882b553e3352cb57b47a63": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I believe John McCain III was added to the memorial after his death but I could be wrong about that"
+   ],
+   "missing_referent_name": "John McCain III",
+   "occurrence_id": "reddit:comment:epm8pvj:2",
+   "reason": "The possessive “his death” refers to the particular death of John McCain III. No candidate represents that specific death; Q4 is only the general concept, and USS John S. McCain is not the event denoted by the mention."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "146f1022c1fe450acab4c0ef": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular death of Roxsana Rodriguez following detention and lack of medical treatment.",
+   "evidence": [
+    "Trans Woman Was Beaten in ICE Custody Before ",
+    "Death",
+    ", Autopsy Finds -- Roxsana Rodriguez died following lack of medical treatment in a privately run immigration detention center. An autopsy concludes that she was beaten. "
+   ],
+   "intended_target_description": "The death of Roxsana Rodriguez.",
+   "occurrence_id": "reddit:post:a0m6tr:2",
+   "retrieval_hints": {
+    "attributes": [
+     "followed lack of medical treatment in a privately run immigration detention center",
+     "subject of an autopsy concluding that she was beaten"
+    ],
+    "names": [
+     "death of Roxsana Rodriguez",
+     "Roxsana Rodriguez's death"
+    ],
+    "relationships": [
+     "death of Roxsana Rodriguez",
+     "occurred after she was held in ICE custody"
+    ],
+    "types": [
+     "death event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3f69c2180b5f6e3419242dbe": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular death of Pablo Escobar, figuratively described as sending a message.",
+   "evidence": [
+    "Pablo Escobars ",
+    "death",
+    " sent. It wasn't cocaine is bad. It's you better keep quiet and only kill other drug dealers or we'll send delta after your ass."
+   ],
+   "intended_target_description": "The death of Pablo Escobar.",
+   "occurrence_id": "reddit:comment:dtfb0fw:2",
+   "retrieval_hints": {
+    "attributes": [
+     "described as sending a warning message"
+    ],
+    "names": [
+     "death of Pablo Escobar",
+     "Pablo Escobar's death"
+    ],
+    "relationships": [
+     "death of Pablo Escobar"
+    ],
+    "types": [
+     "death event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5b098437853f399652824ffe": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular death of John McCain III, after which he was reportedly added to a memorial.",
+   "evidence": [
+    "I believe John McCain III was added to the memorial after his ",
+    "death",
+    " but I could be wrong about that "
+   ],
+   "intended_target_description": "The death of John McCain III.",
+   "occurrence_id": "reddit:comment:epm8pvj:2",
+   "retrieval_hints": {
+    "attributes": [
+     "occurred before John McCain III was reportedly added to a memorial"
+    ],
+    "names": [
+     "death of John McCain III",
+     "John McCain III's death"
+    ],
+    "relationships": [
+     "death of John McCain III"
+    ],
+    "types": [
+     "death event"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

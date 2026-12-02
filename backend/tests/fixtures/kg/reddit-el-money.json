@@ -1,0 +1,221 @@
+{
+ "convention": "reddit-el-money.json",
+ "facts": {
+  "Q10424479": {
+   "claims": {
+    "P31": [
+     "Q482994"
+    ]
+   },
+   "description": "1992 studio album by KMFDM",
+   "label": "Money"
+  },
+  "Q114778501": {
+   "claims": {
+    "P31": [
+     "Q1148747",
+     "Q14083"
+    ]
+   },
+   "description": "Distinct currency with ISO 4217 code \"USN\", defined for trade purposes",
+   "label": "US Dollar (Next day)"
+  },
+  "Q115216101": {
+   "claims": {
+    "P31": [
+     "Q28783456"
+    ]
+   },
+   "description": "former ISO 4217-defined trade currency (–2014)",
+   "label": "US Dollar (Same day)"
+  },
+  "Q1186710": {
+   "claims": {
+    "P31": [
+     "Q113813711"
+    ]
+   },
+   "description": "one-dollar coin issued by the United States",
+   "label": "dollar coin"
+  },
+  "Q12808238": {
+   "claims": {
+    "P31": [
+     "Q17524420"
+    ]
+   },
+   "description": "aspect of history",
+   "label": "history of the United States dollar"
+  },
+  "Q1368": {
+   "claims": {
+    "P31": [
+     "Q931483",
+     "Q11105360"
+    ]
+   },
+   "description": "object or record accepted as payment",
+   "label": "money"
+  },
+  "Q17671094": {
+   "claims": {
+    "P31": [
+     "Q17633526"
+    ]
+   },
+   "description": "Wikinews article",
+   "label": "US dollar no longer accepted at Taj Mahal and other Indian historical sites"
+  },
+  "Q18161929": {
+   "claims": {
+    "P31": [
+     "Q215380"
+    ]
+   },
+   "description": "UK musical group",
+   "label": "MONEY"
+  },
+  "Q4917": {
+   "claims": {
+    "P31": [
+     "Q8142",
+     "Q14083",
+     "Q756202"
+    ],
+    "P562": [
+     "Q53536"
+    ]
+   },
+   "description": "official currency of the United States",
+   "label": "United States dollar"
+  },
+  "Q53536": {
+   "claims": {
+    "P31": [
+     "Q66344",
+     "Q1752939"
+    ]
+   },
+   "description": "central banking system of the United States",
+   "label": "Federal Reserve System"
+  },
+  "Q536652": {
+   "claims": {
+    "P31": [
+     "Q1167393",
+     "Q1758955",
+     "Q2038409"
+    ]
+   },
+   "description": "economic measure of US dollar exchange rates",
+   "label": "U.S. Dollar Index"
+  },
+  "Q61692784": {
+   "claims": {
+    "P31": [
+     "Q61196211"
+    ]
+   },
+   "description": "currency unit and unit of account of the United States Dollar (currency)",
+   "label": "United States dollar (currency unit)"
+  },
+  "Q64725760": {
+   "claims": {
+    "P31": [
+     "Q47574"
+    ]
+   },
+   "description": "repesenting the value of something per gallon in current United States dollars",
+   "label": "current United States dollar per gallon"
+  },
+  "Q8142": {
+   "claims": {},
+   "description": "generally accepted medium of exchange for goods or services",
+   "label": "currency"
+  }
+ },
+ "recorded_by": "backend/scripts/record_compilation_kg.py",
+ "retrieved_at": "2026-11-11",
+ "searches": {
+  "united states dollar": [
+   {
+    "description": "official currency of the United States",
+    "id": "Q4917",
+    "label": "United States dollar"
+   },
+   {
+    "description": "one-dollar coin issued by the United States",
+    "id": "Q1186710",
+    "label": "dollar coin"
+   },
+   {
+    "description": "repesenting the value of something per gallon in current United States dollars",
+    "id": "Q64725760",
+    "label": "current United States dollar per gallon"
+   },
+   {
+    "description": "currency unit and unit of account of the United States Dollar (currency)",
+    "id": "Q61692784",
+    "label": "United States dollar (currency unit)"
+   },
+   {
+    "description": "aspect of history",
+    "id": "Q12808238",
+    "label": "history of the United States dollar"
+   },
+   {
+    "description": "Distinct currency with ISO 4217 code \"USN\", defined for trade purposes",
+    "id": "Q114778501",
+    "label": "US Dollar (Next day)"
+   }
+  ],
+  "us dollar": [
+   {
+    "description": "official currency of the United States",
+    "id": "Q4917",
+    "label": "United States dollar"
+   },
+   {
+    "description": "one-dollar coin issued by the United States",
+    "id": "Q1186710",
+    "label": "dollar coin"
+   },
+   {
+    "description": "economic measure of US dollar exchange rates",
+    "id": "Q536652",
+    "label": "U.S. Dollar Index"
+   },
+   {
+    "description": "Distinct currency with ISO 4217 code \"USN\", defined for trade purposes",
+    "id": "Q114778501",
+    "label": "US Dollar (Next day)"
+   },
+   {
+    "description": "former ISO 4217-defined trade currency (–2014)",
+    "id": "Q115216101",
+    "label": "US Dollar (Same day)"
+   },
+   {
+    "description": "Wikinews article",
+    "id": "Q17671094",
+    "label": "US dollar no longer accepted at Taj Mahal and other Indian historical sites"
+   },
+   {
+    "description": "scientific article published in Nature",
+    "id": "Q58977821",
+    "label": "US dollars for sale"
+   },
+   {
+    "description": "",
+    "id": "Q119945557",
+    "label": "US Dollar in East Asian Monetary Cooperation"
+   }
+  ]
+ },
+ "selects": {
+  "{\"constraints\": [[[\"P562\"], \"entity\", \"Q53536\"]], \"instance_of\": [\"Q8142\"]}": [
+   "Q4917"
+  ]
+ },
+ "source": "Wikidata (live)"
+}

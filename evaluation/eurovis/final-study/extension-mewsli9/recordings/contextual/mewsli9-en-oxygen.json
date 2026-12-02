@@ -1,0 +1,127 @@
+{
+ "checks": {},
+ "choices": {
+  "3672e073d539e128707ae4a5": {
+   "decision": "select",
+   "entity_id": "Q629",
+   "evidence": [
+    "an unnamed elderly woman in Buffalo, New York was receiving oxygen for medical problems in her home",
+    "The oxygen coming from her mask then facilitated the ignition of her clothing"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-124487:1",
+   "reason": "The mention denotes oxygen supplied as a medical gas, so the general oxygen concept applies rather than the treatment itself."
+  },
+  "3ef3b83213e36b169481fae6": {
+   "decision": "select",
+   "entity_id": "Q629",
+   "evidence": [
+    "The respiration of trees involves the intake of carbon dioxide, and produces oxygen as a byproduct.",
+    "With fewer trees a balance of CO2 and O2 in the atmosphere is harder to maintain."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-10246:5",
+   "reason": "The mention refers to oxygen in its ordinary chemical sense."
+  },
+  "7af0e83d9e493ba29087bf1c": {
+   "decision": "select",
+   "entity_id": "Q15657",
+   "evidence": [
+    "Oxygen, a new style guide and default icon set",
+    "document_title: KDE 4 desktop environment released"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-90969:4",
+   "reason": "Oxygen names the KDE 4 interface project described as its style guide and default icon set."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "3b7c8fa977352bac68f3704a": {
+   "applicability": "applies",
+   "contextual_meaning": "Oxygen is the name of KDE 4's new style guide and default icon set.",
+   "evidence": [
+    "Oxygen",
+    ", a new style guide and default icon set",
+    "KDE 4 desktop environment released"
+   ],
+   "intended_target_description": "The specific Oxygen project or visual-design component associated with KDE 4, comprising its style guide and default icon set.",
+   "occurrence_id": "mewsli:en-90969:4",
+   "retrieval_hints": {
+    "attributes": [
+     "new style guide and default icon set"
+    ],
+    "names": [
+     "Oxygen"
+    ],
+    "relationships": [
+     "component of KDE 4"
+    ],
+    "types": [
+     "software design project",
+     "style guide",
+     "icon set"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "56f7e8063725c540fd7ba352": {
+   "applicability": "applies",
+   "contextual_meaning": "Oxygen supplied to a woman for medical treatment through a mask.",
+   "evidence": [
+    "an unnamed elderly woman in Buffalo, New York was receiving ",
+    "oxygen",
+    " for medical problems in her home",
+    "The oxygen coming from her mask then facilitated the ignition of her clothing"
+   ],
+   "intended_target_description": "The general concept of the chemical element oxygen, here used as a medically supplied gas.",
+   "occurrence_id": "mewsli:en-124487:1",
+   "retrieval_hints": {
+    "attributes": [
+     "supports combustion",
+     "administered through a mask"
+    ],
+    "names": [
+     "oxygen"
+    ],
+    "relationships": [
+     "supplied to an elderly woman for medical problems"
+    ],
+    "types": [
+     "chemical element",
+     "medical gas"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b765fedb025c8872965bc759": {
+   "applicability": "applies",
+   "contextual_meaning": "Oxygen in the ordinary chemical sense, produced by trees as a byproduct of respiration.",
+   "evidence": [
+    "The respiration of trees involves the intake of carbon dioxide, and produces ",
+    "oxygen",
+    " as a byproduct.",
+    "With fewer trees a balance of CO2 and O2 in the atmosphere is harder to maintain."
+   ],
+   "intended_target_description": "The general concept of the chemical element oxygen.",
+   "occurrence_id": "mewsli:en-10246:5",
+   "retrieval_hints": {
+    "attributes": [
+     "produced by trees as a byproduct",
+     "present in the atmosphere"
+    ],
+    "names": [
+     "oxygen",
+     "O2"
+    ],
+    "relationships": [
+     "contrasted with carbon dioxide in the atmospheric balance"
+    ],
+    "types": [
+     "chemical element"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

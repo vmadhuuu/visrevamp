@@ -1,0 +1,36 @@
+{
+ "amendment": "LJ-1 (docs/decisions.md 314)",
+ "collected_at": "2026-11-27T13:30:04.098105+00:00",
+ "label": "LLM-judge references (one LLM annotator, blind to system outputs, baselines and benchmark labels; no human validation); not human or independent ground truth",
+ "judge": "Claude (claude-opus-5-5), six fresh agents with no conversation history, one batch each (R1 x3, R2 x2, R3 x1)",
+ "inputs": "review_page.items() only: convention, source, text or table with the mention marked; no AI suggestion, system output, baseline or benchmark label",
+ "tools": "a Wikidata search/get helper; no other file or web access",
+ "instructions": "the reviewer rules of distribution/Reviewer_A/INSTRUCTIONS.md and the review page's decision order, condensed",
+ "wikidata_check": "all 92 answer QIDs exist on Wikidata",
+ "counts": {
+  "R1": {
+   "items": 136,
+   "decided": 136,
+   "concept": 84,
+   "undecidable": 15,
+   "entity": 17,
+   "none": 20,
+   "undecidable_excluded_from_denominators": 15
+  },
+  "R2": {
+   "items": 91,
+   "decided": 91,
+   "entity": 84,
+   "undecidable": 7,
+   "undecidable_excluded_from_denominators": 7
+  },
+  "R3": {
+   "items": 67,
+   "decided": 67,
+   "concept": 8,
+   "entity": 47,
+   "undecidable": 12,
+   "undecidable_excluded_from_denominators": 12
+  }
+ }
+}

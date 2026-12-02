@@ -1,0 +1,19 @@
+{
+ "5a83dc48f527fc73c292db2c": {
+  "challenge": {
+   "feedback": "“Love Lukaku” uses love as a verb (the commenter loves the player); the word does not refer to Lukaku, so it must not be linked to him.",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:comment:e15uj5e:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The feedback proposes excluding verbal uses because the verb “love” does not itself refer to its object. That is not a reusable distinction compatible with the documented intent: the explicitly stated positive usage “love the MCU movies” is also verbal and directs annotation to the named object of affection. No supported predicate distinguishes this occurrence from that accepted usage on an intended semantic basis.",
+   "outcome": "no_generalization",
+   "rationale": "A general exclusion for verbal “love,” or for “love” followed by a named object, would contradict the convention’s stated direct-object usage. Excluding based on Lukaku, neighboring words, title, subreddit, or thread would be occurrence-specific and unsupported. This case therefore requires an occurrence-level reviewer exception or a broader revision of the convention, not a reusable refinement.",
+   "why_included": "The occurrence was included because its surface is “Love,” and the current interpretation explicitly treats a directly named object of affection as the contextual target. In “Love Lukaku,” Lukaku is identifiable as that object, matching the stated usage rule for “love the MCU movies.”"
+  }
+ }
+}

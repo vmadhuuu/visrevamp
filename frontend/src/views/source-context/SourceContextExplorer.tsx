@@ -9,8 +9,10 @@ import { ui } from "../../governance/ui";
 import { ConventionCard, Summary } from "../../components/common";
 import { activeArtifacts } from "../../governance/activeArtifact";
 import { matrixUseful, compareSource, panelSupport, sourceMatrix, type MatrixCell, type PanelCell } from "../../governance/inspection";
-import { groupingByKey, groupingOptions, sourceRoles, candidateLabels, evidenceRows, type SourceRole, groupOf, currentLabel, type Grouping } from "../../governance/model";
+import { groupingByKey, groupingOptions, sourceRoles, evidenceRows, type SourceRole, groupOf, currentLabel, type Grouping } from "../../governance/model";
 import { useSourceNames, entityName, roleName } from "../../governance/vocabulary";
+import { CandidateBars } from "./CandidateBars";
+import { UsageMap } from "./UsageMap";
 import type { PlanOccurrence, PlanCase, PlanLabel, PlanOutcome, AnnotationCase } from "../../types";
 import { targetLegend, type OverlayTarget } from "../petal-graph/consequence/consequenceModel";
 import { segment } from "./sourceContext";
@@ -70,7 +72,7 @@ export function SourceContextExplorer({
 }
 
 // ── ReferenceEvidenceStrip.tsx ────────────────────────────────────────────────────────────────
-type Tab = "document" | "tree" | "sources";
+type Tab = "document" | "tree" | "usages" | "sources";
 
 /**
  * View 2 for a governed text region, as three tabs that each fill the view:
@@ -78,6 +80,7 @@ type Tab = "document" | "tree" | "sources";
  *   what each source (and an annotator panel's counts) says about it; model details on demand.
  *   Exploring the item's other mentions is the other two tabs' job.
  * - Phrase tree: a word tree of the literal words after (or before) every mention of the item.
+ * - Usages: a context clustergram (tree over label-blind order, entity strip, word streams, bars) filling the panel (UsageMap.tsx, decision 300).
  * - Sources: every source against every mention (agrees, another entity, NIL, no label; an
  *   annotator panel as aggregate counts), grouped by the shared context grouping.
  * A table case has no running text: its first tab ("Cell") is the same comparison for the selected
@@ -104,6 +107,20 @@ export function ReferenceEvidenceStrip() {
     if (request?.target !== "evidence") return;
     setTab("document");
     root.current?.scrollIntoView?.({ block: "nearest" });
+    // After the Document tab renders the requested occurrence: bring its mention (or cell) into view and flash it,
+    // so the jump is visible even when View 2 was already showing this source.
+    let timer = 0;
+    const frame = requestAnimationFrame(() => requestAnimationFrame(() => {
+      const target = root.current?.querySelector<HTMLElement>("[data-testid='reader-mention'][data-selected='true'], [data-testid='cell-source']");
+      if (!target) return;
+      target.scrollIntoView?.({ block: "center", behavior: "smooth" });
+      target.classList.remove("source-flash");
+      void target.offsetWidth; // restart the animation on a repeated request
+      target.classList.add("source-flash");
+      target.setAttribute("data-flash", String(request.nonce));
+      timer = window.setTimeout(() => target.classList.remove("source-flash"), 1600);
+    }));
+    return () => { cancelAnimationFrame(frame); window.clearTimeout(timer); };
   }, [request]);
   const caseData = governance?.caseData;
   // View 4's letters and colours, extended (after them) with entities only an annotator panel chose.
@@ -122,6 +139,7 @@ export function ReferenceEvidenceStrip() {
   const tabs: Array<{ id: Tab; label: string; count?: number }> = [
     { id: "document", label: table ? "Cell" : "Document" },
     ...(!table && caseData.occurrences.length >= 2 ? [{ id: "tree" as const, label: "Phrase tree", count: caseData.occurrences.length }] : []),
+    ...(!table && caseData.occurrences.length >= 3 ? [{ id: "usages" as const, label: "Usages" }] : []),
     ...(matrixUseful(caseData) ? [{ id: "sources" as const, label: "Sources", count: sourceRoles(caseData).length }] : []),
   ];
   const active = tabs.some((item) => item.id === tab) ? tab : "document";
@@ -177,6 +195,12 @@ export function ReferenceEvidenceStrip() {
             <span className="inline-flex items-center gap-1"><span aria-hidden="true" className="h-1.5 w-1.5 rounded-full" style={{ background: ui.disagree }} />sources disagree</span>
             <span>Click a phrase to highlight its mentions</span>
           </p>
+        </>}
+
+        {active === "usages" && <>
+          {highlightLine}
+          <UsageMap caseId={governance.caseId} caseData={caseData} selectedId={occurrence.id} legend={legend} highlighted={lit} onSelect={selectOccurrence}
+            onPick={(label, ids) => pick(label, ids)} />
         </>}
 
         {active === "sources" && <>
@@ -278,6 +302,7 @@ export function AnnotationComparison({ caseData, occurrence, legend, names }: Pr
         </li>}
         {suggestions.map(row)}
       </ul>
+      <CandidateBars key={occurrence.id} caseData={caseData} occurrence={occurrence} sourceName={names} />
       <ModelDetails caseData={caseData} occurrence={occurrence} names={names} />
     </section>
   );
@@ -312,12 +337,11 @@ function HowToRead({ missing, nil, noMention, panel }: { missing: boolean; nil: 
   </span>;
 }
 
-/** Scores, KB ids and the AI's other candidates, closed by default. */
+/** Each source's label with its KB id and model score, closed by default (the candidates are plotted above). */
 function ModelDetails({ caseData, occurrence, names }: Omit<Props, "legend">) {
   const rows = evidenceRows(caseData, occurrence);
-  const candidates = candidateLabels(occurrence).filter((candidate) => !rows.some((row) => labelKey(row.label) === labelKey(candidate.label)));
   return <details data-testid="reference-sources-details" className="group">
-    <Summary className="py-1.5">Model details{candidates.length > 0 && " · other candidates"} <span className="font-normal text-slate-500">{candidates.length > 0 && candidates.length}</span></Summary>
+    <Summary className="py-1.5">Model details</Summary>
     <table className="w-full border-collapse text-[12.5px]" aria-label="Each source's label with its id and model score">
       <tbody>
         {rows.map((row) => (
@@ -328,11 +352,6 @@ function ModelDetails({ caseData, occurrence, names }: Omit<Props, "legend">) {
         ))}
       </tbody>
     </table>
-    {candidates.length > 0 && <div data-testid="reference-candidates" className={cx("mt-1.5", ui.meta)}>
-      <p className="m-0">Other entities the AI considered:</p>
-      <ul className="m-0 list-none p-0 text-slate-600">{candidates.slice(0, 8).map((candidate) => <li key={labelKey(candidate.label)}>{labelText(candidate.label)} <span className="tabular-nums text-slate-500">{names(candidate.source)} {candidate.score.toFixed(2)}</span></li>)}</ul>
-      {candidates.length > 8 && <p className="m-0">and {candidates.length - 8} more</p>}
-    </div>}
     {rows.some((row) => row.score !== null) && <p className={cx("m-0 mt-1.5", ui.meta)}>Scores are the model's own ranking scores, not calibrated probabilities.</p>}
   </details>;
 }
@@ -433,10 +452,11 @@ export function DocumentReader({ caseData, occurrence, outcomes, groupingKey, hi
     return parts;
   };
 
-  return <article data-testid="document-reader" aria-label="Source document" className="flex min-h-[max(10rem,58%)] shrink flex-col pt-2">
-    <header className="flex shrink-0 items-center gap-2">
+  // Sized to its text, up to 58% of View 2 (longer passages scroll inside the card): no empty space under a short comment.
+  return <article data-testid="document-reader" aria-label="Source document" className="flex max-h-[58%] min-h-0 shrink-0 flex-col pt-2">
+    <header className="flex shrink-0 items-start gap-2">
       <h3 title={occurrence.document_title ? `${occurrence.document_title}\n${occurrence.document_id}` : occurrence.document_id}
-        className="m-0 min-w-0 flex-1 truncate text-[14px] font-semibold leading-snug text-slate-900">
+        className="m-0 min-w-0 flex-1 whitespace-normal break-words text-[14px] font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">
         {occurrence.document_title || occurrence.document_id}
       </h3>
       {selectedOutcome && selectedOutcome.decided_by.length > 0 && <StatusChip outcome={selectedOutcome} testId="selected-plan-status" />}
@@ -451,7 +471,7 @@ export function DocumentReader({ caseData, occurrence, outcomes, groupingKey, hi
       </span>}
     </header>
 
-    <div className="mt-1.5 flex min-h-0 flex-1 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]">
+    <div className="mt-1.5 flex min-h-0 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]">
       <div className="mb-1 flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500">
         <FileText size={13} aria-hidden="true" className="shrink-0" />
         <span data-testid="reader-context" className="min-w-0 truncate" title={grouping.feature ? `${grouping.label}: ${group.label}` : undefined}>{grouping.feature ? `${grouping.label}: ${group.label}` : "Source text"}</span>

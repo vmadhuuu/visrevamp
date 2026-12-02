@@ -1,0 +1,249 @@
+{
+ "10aeca5e8783064edb02a754": {
+  "challenge": {
+   "feedback": "here “people” means the citizens of one country, a specific people, not the generic plural",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:post:8ejz8f:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The convention already makes the meaningful distinction: generic plural people are covered, while a specific people, nation, or group is excluded. The challenge asserts that this occurrence means citizens of one country, but the quoted context does not establish that reading; it can naturally refer to people of any nationality who hold the stated belief. The accepted example “people with terminal cancer” also shows that restricting generic people by a relative or descriptive phrase does not by itself make them a specific people or group.",
+   "outcome": "no_generalization",
+   "rationale": "No narrower supported predicate separates this occurrence from the accepted generic examples without relying on incidental neighboring words or topic metadata. The current semantic requirements already direct contextual inference to exclude references to a specific people, nation, or group. Because the evidence does not support an additional reusable semantic distinction, the interpretation should remain unchanged.",
+   "why_included": "The occurrence matched the surface predicate for “people,” and contextual inference read it as a generic plural restricted by a belief (“people who believe…”), rather than as the name of a nation or a specific people."
+  }
+ },
+ "608ddb13da2d91043a67cbc2": {
+  "challenge": {
+   "feedback": "here “people” is a form of address to the readers (vocative), not a reference to a group of humans",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:post:7p0qjq:1"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the generic plural people",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "people"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "clause": "the generic plural people",
+      "kind": "applicability",
+      "origin": "convention.applies_when",
+      "text": "The occurrence must use “people” in the generic plural sense."
+     },
+     {
+      "clause": "a specific people, nation or group",
+      "kind": "exclusion",
+      "origin": "convention.exceptions",
+      "text": "A specific people, nation or group is outside this convention’s scope."
+     },
+     {
+      "clause": "the generic sense, not a specific people",
+      "kind": "applicability",
+      "origin": "convention.granularity",
+      "text": "Apply the generic sense rather than a reference to a specific people."
+     },
+     {
+      "clause": "here “people” is a form of address to the readers (vocative), not a reference to a group of humans",
+      "kind": "exclusion",
+      "origin": "challenge.feedback",
+      "text": "Exclude occurrences where “people” is a form of address to the readers (vocative), not a reference to a group of humans."
+     }
+    ],
+    "summary": "Cover occurrences of the surface “people” only when it is the generic plural sense, linking them to people (Q2472587); exclude references to a specific people, nation, or group.",
+    "target": {
+     "clause": "The generic plural “people” links to people (Wikidata Q2472587)",
+     "constraints": [],
+     "description": "people",
+     "entity": {
+      "id": "Q2472587",
+      "label": "people"
+     },
+     "instance_of": []
+    }
+   },
+   "distinction": "The accepted examples use “people” referentially to denote human persons, whereas the counterexample uses it vocatively as a direct form of address to the readers. This is a meaningful semantic distinction, but it cannot be reliably expressed using the available deterministic fields and operators without overfitting to neighboring punctuation or wording.",
+   "outcome": "refinement",
+   "rationale": "Add only a contextual semantic exclusion for vocative use. No supported predicate cleanly identifies vocatives, and using the comma, surrounding phrase, document title, or subreddit would overgeneralize from incidental features. The named target and all existing applicability and exclusion semantics remain unchanged.",
+   "why_included": "The occurrence matched the surface predicate for “people,” and the original contextual review treated a generic plural vocative addressing the audience as the generic human sense rather than as a specific people, nation, or group."
+  }
+ },
+ "8119ceeb65de8f62d8d3ad9b": {
+  "challenge": {
+   "feedback": "",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:post:7yez56:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "No reusable semantic distinction is established. Geographic qualification alone does not show that “people” denotes a specific people, nation, or group, and the accepted examples likewise permit contextually qualified subsets such as “people with terminal cancer.” Excluding this occurrence based on “in Asian countries” would generalize from neighboring words without evidence of an intended semantic distinction.",
+   "outcome": "no_generalization",
+   "rationale": "The current interpretation already requires contextual exclusion of references to a specific people, nation, or group. The challenge supplies no evidence that this occurrence has that excluded sense, and no supported predicate or semantic requirement can separate it from the accepted generic uses without contradicting those examples or inventing a new location-based rule.",
+   "why_included": "The occurrence has the surface “people” and uses it for persons located in Asian countries, rather than naming a specific ethnic people, nation, or collective. This supported the existing interpretation’s generic-plural reading."
+  }
+ },
+ "9f0a594f71a7d5b6d98df786": {
+  "challenge": {
+   "feedback": "",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:post:7p0qjq:1"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the generic plural people",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "people"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "clause": "the generic plural people",
+      "kind": "applicability",
+      "origin": "convention.applies_when",
+      "text": "The occurrence must use “people” in the generic plural sense."
+     },
+     {
+      "clause": "a specific people, nation or group",
+      "kind": "exclusion",
+      "origin": "convention.exceptions",
+      "text": "A specific people, nation or group is outside this convention’s scope."
+     },
+     {
+      "clause": "the generic sense, not a specific people",
+      "kind": "applicability",
+      "origin": "convention.granularity",
+      "text": "Apply the generic sense rather than a reference to a specific people."
+     },
+     {
+      "clause": "a specific people, nation or group",
+      "kind": "exclusion",
+      "origin": "challenge.confirmed_outside_scope",
+      "text": "A contextually bounded audience directly addressed as “people” counts as a specific group and is outside scope, even when the group is unnamed."
+     }
+    ],
+    "summary": "Cover occurrences of the surface “people” only when it is the generic plural sense, linking them to people (Q2472587); exclude references to a specific people, nation, or group.",
+    "target": {
+     "clause": "The generic plural “people” links to people (Wikidata Q2472587)",
+     "constraints": [],
+     "description": "people",
+     "entity": {
+      "id": "Q2472587",
+      "label": "people"
+     },
+     "instance_of": []
+    }
+   },
+   "distinction": "Unlike the accepted examples, which make general statements about indefinite people, this occurrence directly addresses a contextually bounded audience. The confirmed outside-scope judgment establishes that such an addressed audience counts as a specific group, even when unnamed. Punctuation or neighboring words are not a reliable declarative test, so this distinction must be checked semantically.",
+   "outcome": "refinement",
+   "rationale": "The existing semantic exclusion was too underspecified to prevent contextual inference from classifying an unnamed vocative audience as generic. Clarifying that a directly addressed, contextually bounded audience is a specific group is the smallest reusable change supported by the confirmed counterexample and does not exclude the accepted indefinite third-person uses.",
+   "why_included": "The occurrence passed the surface test and contextual inference treated the vocative “people” as referring to persons generically rather than to a named group."
+  }
+ },
+ "dccd9426e6e11874c310a24b": {
+  "challenge": {
+   "feedback": "“people” here is a population bounded by a place, not people in general",
+   "kind": "outside_scope",
+   "occurrences": [
+    "reddit:post:7yez56:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the generic plural people",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "people"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "clause": "the generic plural people",
+      "kind": "applicability",
+      "origin": "convention.applies_when",
+      "text": "The occurrence must use “people” in the generic plural sense."
+     },
+     {
+      "clause": "a specific people, nation or group",
+      "kind": "exclusion",
+      "origin": "convention.exceptions",
+      "text": "A specific people, nation or group is outside this convention’s scope."
+     },
+     {
+      "clause": "the generic sense, not a specific people",
+      "kind": "applicability",
+      "origin": "convention.granularity",
+      "text": "Apply the generic sense rather than a reference to a specific people."
+     },
+     {
+      "clause": "a specific people, nation or group",
+      "kind": "exclusion",
+      "origin": "challenge.feedback",
+      "text": "A reference to a population bounded by a particular place counts as a specific group and is outside this convention’s scope."
+     }
+    ],
+    "summary": "Cover occurrences of the surface “people” only when it is the generic plural sense, linking them to people (Q2472587); exclude references to a specific people, nation, or group.",
+    "target": {
+     "clause": "The generic plural “people” links to people (Wikidata Q2472587)",
+     "constraints": [],
+     "description": "people",
+     "entity": {
+      "id": "Q2472587",
+      "label": "people"
+     },
+     "instance_of": []
+    }
+   },
+   "distinction": "The reviewer treats a geographically bounded population as a specific group, unlike the accepted examples, which refer to people characterized by circumstances or behavior without delimiting a place-based population. This supports a semantic exclusion for place-bounded populations, but not a lexical predicate based on neighboring words.",
+   "outcome": "refinement",
+   "rationale": "The distinction depends on whether context denotes a geographically delimited population, not merely on phrases such as “in” followed by a place. A semantic requirement is therefore the smallest reusable refinement. It preserves accepted references to circumstantially characterized people, such as people with terminal cancer or people who use games to unwind.",
+   "why_included": "The occurrence passed the surface test and was originally interpreted as generic persons merely located in Asian countries, rather than as a specific ethnic people or nation."
+  }
+ }
+}

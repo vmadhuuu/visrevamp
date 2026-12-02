@@ -1,0 +1,1152 @@
+{
+ "reference_process": "llm_judge",
+ "label": "LLM-judge references (one LLM annotator, blind to system outputs, baselines and benchmark labels; no human validation); not human or independent ground truth",
+ "agreement_statistics": "none (one LLM judge; no human validation)",
+ "reference_status": {
+  "R1": "complete",
+  "R2": "complete"
+ },
+ "text_all": {
+  "B0": {
+   "occurrences": 136,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "counts": {
+    "decidable": 121.0,
+    "correct": 60.0,
+    "changed": 0.0,
+    "changed_correct": 0.0,
+    "baseline_wrong": 61.0,
+    "corrected": 0.0,
+    "harmful": 0.0,
+    "n_rows": 121.0,
+    "undecidable": 15.0
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.49586776859504134,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.3300970873786408,
+     0.6453900709219859
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     0.0,
+     0.0
+    ],
+    "error_correction_recall": [
+     0.0,
+     61.0
+    ],
+    "final_accuracy": [
+     60.0,
+     121.0
+    ],
+    "harmful_changes": 0.0
+   }
+  },
+  "B2": {
+   "occurrences": 136,
+   "coverage": {
+    "resolved": 0.5808823529411765,
+    "k": 79,
+    "n": 136,
+    "outside_scope": 0.0,
+    "withhold": 0.41911764705882354,
+    "actions": {
+     "withhold": 57,
+     "set_entity": 42,
+     "keep": 35,
+     "set_nil": 2
+    },
+    "wilson95": [
+     0.49685125602568986,
+     0.6604697571845244
+    ]
+   },
+   "counts": {
+    "decidable": 121.0,
+    "correct": 91.0,
+    "changed": 41.0,
+    "changed_correct": 35.0,
+    "baseline_wrong": 61.0,
+    "corrected": 35.0,
+    "harmful": 4.0,
+    "n_rows": 121.0,
+    "undecidable": 15.0
+   },
+   "repair_precision": 0.8536585365853658,
+   "error_correction_recall": 0.5737704918032787,
+   "final_accuracy": 0.7520661157024794,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": [
+     0.72,
+     1.0
+    ],
+    "error_correction_recall": [
+     0.4117647058823529,
+     0.725
+    ],
+    "final_accuracy": [
+     0.6090909090909091,
+     0.8560606060606061
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     35.0,
+     41.0
+    ],
+    "error_correction_recall": [
+     35.0,
+     61.0
+    ],
+    "final_accuracy": [
+     91.0,
+     121.0
+    ],
+    "harmful_changes": 4.0
+   }
+  }
+ },
+ "text_nouns_matched": {
+  "B0": {
+   "occurrences": 129,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "counts": {
+    "decidable": 114.0,
+    "correct": 58.0,
+    "changed": 0.0,
+    "changed_correct": 0.0,
+    "baseline_wrong": 56.0,
+    "corrected": 0.0,
+    "harmful": 0.0,
+    "n_rows": 114.0,
+    "undecidable": 15.0
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.5087719298245614,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.3333333333333333,
+     0.6642857142857143
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     0.0,
+     0.0
+    ],
+    "error_correction_recall": [
+     0.0,
+     56.0
+    ],
+    "final_accuracy": [
+     58.0,
+     114.0
+    ],
+    "harmful_changes": 0.0
+   }
+  },
+  "B2": {
+   "occurrences": 129,
+   "coverage": {
+    "resolved": 0.5891472868217055,
+    "k": 76,
+    "n": 129,
+    "outside_scope": 0.0,
+    "withhold": 0.4108527131782946,
+    "actions": {
+     "withhold": 53,
+     "set_entity": 39,
+     "keep": 35,
+     "set_nil": 2
+    },
+    "wilson95": [
+     0.5028661003673756,
+     0.6702726184760561
+    ]
+   },
+   "counts": {
+    "decidable": 114.0,
+    "correct": 86.0,
+    "changed": 38.0,
+    "changed_correct": 32.0,
+    "baseline_wrong": 56.0,
+    "corrected": 32.0,
+    "harmful": 4.0,
+    "n_rows": 114.0,
+    "undecidable": 15.0
+   },
+   "repair_precision": 0.8421052631578947,
+   "error_correction_recall": 0.5714285714285714,
+   "final_accuracy": 0.7543859649122807,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": [
+     0.696969696969697,
+     1.0
+    ],
+    "error_correction_recall": [
+     0.4032258064516129,
+     0.7323943661971831
+    ],
+    "final_accuracy": [
+     0.6060606060606061,
+     0.8688524590163934
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     32.0,
+     38.0
+    ],
+    "error_correction_recall": [
+     32.0,
+     56.0
+    ],
+    "final_accuracy": [
+     86.0,
+     114.0
+    ],
+    "harmful_changes": 4.0
+   }
+  },
+  "B1": {
+   "occurrences": 129,
+   "coverage": {
+    "resolved": 1.0,
+    "k": 129,
+    "n": 129,
+    "wilson95": [
+     0.9710823796001169,
+     1.0
+    ]
+   },
+   "counts": {
+    "decidable": 114.0,
+    "correct": 84.0,
+    "changed": 59.0,
+    "changed_correct": 36.0,
+    "baseline_wrong": 56.0,
+    "corrected": 36.0,
+    "harmful": 10.0,
+    "n_rows": 114.0,
+    "undecidable": 15.0
+   },
+   "repair_precision": 0.6101694915254238,
+   "error_correction_recall": 0.6428571428571429,
+   "final_accuracy": 0.7368421052631579,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": [
+     0.417910447761194,
+     0.7878787878787878
+    ],
+    "error_correction_recall": [
+     0.43902439024390244,
+     0.8181818181818182
+    ],
+    "final_accuracy": [
+     0.5798319327731093,
+     0.8761904761904762
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     36.0,
+     59.0
+    ],
+    "error_correction_recall": [
+     36.0,
+     56.0
+    ],
+    "final_accuracy": [
+     84.0,
+     114.0
+    ],
+    "harmful_changes": 10.0
+   }
+  }
+ },
+ "text_thread_disjoint": {
+  "B0": {
+   "occurrences": 83,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "counts": {
+    "decidable": 74.0,
+    "correct": 41.0,
+    "changed": 0.0,
+    "changed_correct": 0.0,
+    "baseline_wrong": 33.0,
+    "corrected": 0.0,
+    "harmful": 0.0,
+    "n_rows": 74.0,
+    "undecidable": 9.0
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.5540540540540541,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.373134328358209,
+     0.7128712871287128
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     0.0,
+     0.0
+    ],
+    "error_correction_recall": [
+     0.0,
+     33.0
+    ],
+    "final_accuracy": [
+     41.0,
+     74.0
+    ],
+    "harmful_changes": 0.0
+   }
+  },
+  "B2": {
+   "occurrences": 83,
+   "coverage": {
+    "resolved": 0.6024096385542169,
+    "k": 50,
+    "n": 83,
+    "outside_scope": 0.0,
+    "withhold": 0.39759036144578314,
+    "actions": {
+     "withhold": 33,
+     "set_entity": 25,
+     "keep": 24,
+     "set_nil": 1
+    },
+    "wilson95": [
+     0.494848349222512,
+     0.7009106836057757
+    ]
+   },
+   "counts": {
+    "decidable": 74.0,
+    "correct": 59.0,
+    "changed": 24.0,
+    "changed_correct": 20.0,
+    "baseline_wrong": 33.0,
+    "corrected": 20.0,
+    "harmful": 2.0,
+    "n_rows": 74.0,
+    "undecidable": 9.0
+   },
+   "repair_precision": 0.8333333333333334,
+   "error_correction_recall": 0.6060606060606061,
+   "final_accuracy": 0.7972972972972973,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": [
+     0.6428571428571429,
+     1.0
+    ],
+    "error_correction_recall": [
+     0.42857142857142855,
+     0.7666666666666667
+    ],
+    "final_accuracy": [
+     0.6417910447761194,
+     0.8987341772151899
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     20.0,
+     24.0
+    ],
+    "error_correction_recall": [
+     20.0,
+     33.0
+    ],
+    "final_accuracy": [
+     59.0,
+     74.0
+    ],
+    "harmful_changes": 2.0
+   }
+  }
+ },
+ "tables_weighted": {
+  "B0": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "counts": {
+    "decidable": 250.0000000000001,
+    "correct": 194.70000000000007,
+    "changed": 0.0,
+    "changed_correct": 0.0,
+    "baseline_wrong": 55.3,
+    "corrected": 0.0,
+    "harmful": 0.0,
+    "n_rows": 84.0,
+    "undecidable": 7.0
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.7787999999999999,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.38339222614840984,
+     0.9398883641047661
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     0.0,
+     0.0
+    ],
+    "error_correction_recall": [
+     0.0,
+     55.3
+    ],
+    "final_accuracy": [
+     194.70000000000007,
+     250.0000000000001
+    ],
+    "harmful_changes": 0.0
+   }
+  },
+  "B2": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": 0.8131868131868132,
+    "k": 74,
+    "n": 91,
+    "outside_scope": 0.0,
+    "withhold": 0.18681318681318682,
+    "actions": {
+     "set_entity": 54,
+     "withhold": 17,
+     "keep": 20
+    },
+    "wilson95": [
+     0.7210405372363448,
+     0.8799624489296679
+    ]
+   },
+   "counts": {
+    "decidable": 250.0000000000001,
+    "correct": 218.70000000000007,
+    "changed": 54.0,
+    "changed_correct": 39.0,
+    "baseline_wrong": 55.3,
+    "corrected": 39.0,
+    "harmful": 15.0,
+    "n_rows": 84.0,
+    "undecidable": 7.0
+   },
+   "repair_precision": 0.7222222222222222,
+   "error_correction_recall": 0.705244122965642,
+   "final_accuracy": 0.8747999999999999,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": [
+     0.2037037037037037,
+     1.0
+    ],
+    "error_correction_recall": [
+     0.21428571428571427,
+     0.9590163934426229
+    ],
+    "final_accuracy": [
+     0.6599870717517775,
+     0.983038526774897
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     39.0,
+     54.0
+    ],
+    "error_correction_recall": [
+     39.0,
+     55.3
+    ],
+    "final_accuracy": [
+     218.70000000000007,
+     250.0000000000001
+    ],
+    "harmful_changes": 15.0
+   }
+  }
+ },
+ "tables_sample_unweighted": {
+  "B0": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": null,
+    "note": "not a decision procedure"
+   },
+   "counts": {
+    "decidable": 84.0,
+    "correct": 37.0,
+    "changed": 0.0,
+    "changed_correct": 0.0,
+    "baseline_wrong": 47.0,
+    "corrected": 0.0,
+    "harmful": 0.0,
+    "n_rows": 84.0,
+    "undecidable": 7.0
+   },
+   "repair_precision": null,
+   "error_correction_recall": 0.0,
+   "final_accuracy": 0.44047619047619047,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": null,
+    "error_correction_recall": [
+     0.0,
+     0.0
+    ],
+    "final_accuracy": [
+     0.10434782608695652,
+     0.7840909090909091
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     0.0,
+     0.0
+    ],
+    "error_correction_recall": [
+     0.0,
+     47.0
+    ],
+    "final_accuracy": [
+     37.0,
+     84.0
+    ],
+    "harmful_changes": 0.0
+   }
+  },
+  "B2": {
+   "occurrences": 91,
+   "coverage": {
+    "resolved": 0.8131868131868132,
+    "k": 74,
+    "n": 91,
+    "outside_scope": 0.0,
+    "withhold": 0.18681318681318682,
+    "actions": {
+     "set_entity": 54,
+     "withhold": 17,
+     "keep": 20
+    },
+    "wilson95": [
+     0.7210405372363448,
+     0.8799624489296679
+    ]
+   },
+   "counts": {
+    "decidable": 84.0,
+    "correct": 61.0,
+    "changed": 54.0,
+    "changed_correct": 39.0,
+    "baseline_wrong": 47.0,
+    "corrected": 39.0,
+    "harmful": 15.0,
+    "n_rows": 84.0,
+    "undecidable": 7.0
+   },
+   "repair_precision": 0.7222222222222222,
+   "error_correction_recall": 0.8297872340425532,
+   "final_accuracy": 0.7261904761904762,
+   "ci95_cluster_bootstrap": {
+    "repair_precision": [
+     0.2037037037037037,
+     1.0
+    ],
+    "error_correction_recall": [
+     0.3333333333333333,
+     0.968421052631579
+    ],
+    "final_accuracy": [
+     0.4125,
+     0.9565217391304348
+    ]
+   },
+   "fractions": {
+    "repair_precision": [
+     39.0,
+     54.0
+    ],
+    "error_correction_recall": [
+     39.0,
+     47.0
+    ],
+    "final_accuracy": [
+     61.0,
+     84.0
+    ],
+    "harmful_changes": 15.0
+   }
+  }
+ },
+ "tables_population_coverage": {
+  "B0": {
+   "resolved": null,
+   "note": "not a decision procedure"
+  },
+  "B2": {
+   "resolved": 0.933852140077821,
+   "k": 240,
+   "n": 257,
+   "outside_scope": 0.0,
+   "withhold": 0.06614785992217899,
+   "actions": {
+    "set_entity": 54,
+    "keep": 186,
+    "withhold": 17
+   }
+  }
+ },
+ "failure_analysis_B2": {
+  "text": {
+   "counts": {
+    "entity proposed where the reference is no link / not established": 4,
+    "granularity mismatch (broader/narrower entity than the reference)": 14,
+    "incorrect abstention (withheld on a wrong annotation)": 11,
+    "intent mismatch (reading kind flagged redefines_target)": 1
+   },
+   "weighted": null,
+   "items": [
+    {
+     "occurrence_id": "reddit:post:7yq4zf:5",
+     "case": "reddit-el-report",
+     "action": "set_entity",
+     "resulting": "entity:Q10870555",
+     "reference": "nil:",
+     "category": "entity proposed where the reference is no link / not established",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:86aqe6:2",
+     "case": "reddit-el-report",
+     "action": "set_entity",
+     "resulting": "entity:Q10870555",
+     "reference": "nil:",
+     "category": "entity proposed where the reference is no link / not established",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:ds7npa2:5",
+     "case": "reddit-el-power",
+     "action": "set_entity",
+     "resulting": "entity:Q25107",
+     "reference": "nil:",
+     "category": "entity proposed where the reference is no link / not established",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:eh96umc:4",
+     "case": "reddit-el-power",
+     "action": "withhold",
+     "resulting": "entity:Q12725",
+     "reference": "entity:Q25107",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:7o8ncn:1",
+     "case": "reddit-el-power",
+     "action": "set_entity",
+     "resulting": "entity:Q25107",
+     "reference": "nil:",
+     "category": "entity proposed where the reference is no link / not established",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:dxvxsfb:4",
+     "case": "reddit-el-government",
+     "action": "set_entity",
+     "resulting": "entity:Q48525",
+     "reference": "entity:Q7188",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:efx5i3t:0",
+     "case": "reddit-el-government",
+     "action": "set_entity",
+     "resulting": "entity:Q48525",
+     "reference": "entity:Q7188",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:eovknrv:1",
+     "case": "reddit-el-government",
+     "action": "withhold",
+     "resulting": "entity:Q7188",
+     "reference": "entity:Q936190",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:edaan0y:3",
+     "case": "reddit-el-shooter",
+     "action": "withhold",
+     "resulting": "entity:Q2252077",
+     "reference": "nil:",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:7xrgyt:7",
+     "case": "reddit-el-shooter",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q48886558",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:89hxnm:0",
+     "case": "reddit-el-shooter",
+     "action": "withhold",
+     "resulting": "entity:Q2252077",
+     "reference": "entity:Q51380223",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:9fh1us:2",
+     "case": "reddit-el-shooter",
+     "action": "withhold",
+     "resulting": "entity:Q2252077",
+     "reference": "entity:Q109648129",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:7vcelr:0",
+     "case": "reddit-el-discussion",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q3030248",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:7xvumf:0",
+     "case": "reddit-el-discussion",
+     "action": "withhold",
+     "resulting": "entity:Q179875",
+     "reference": "entity:Q3030248",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:7zqsdy:0",
+     "case": "reddit-el-discussion",
+     "action": "withhold",
+     "resulting": "entity:Q52943",
+     "reference": "entity:Q3030248",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:87yv63:1",
+     "case": "reddit-el-discussion",
+     "action": "withhold",
+     "resulting": "entity:Q179875",
+     "reference": "entity:Q3030248",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:8pg2ma:0",
+     "case": "reddit-el-discussion",
+     "action": "withhold",
+     "resulting": "entity:Q179875",
+     "reference": "entity:Q3030248",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:dscn15y:0",
+     "case": "reddit-el-story",
+     "action": "withhold",
+     "resulting": "entity:Q49084",
+     "reference": "nil:",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:btkpgp:5",
+     "case": "reddit-el-product",
+     "action": "withhold",
+     "resulting": "entity:Q44106",
+     "reference": "entity:Q311269",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:edpzy5t:1",
+     "case": "reddit-el-gold",
+     "action": "withhold",
+     "resulting": "entity:Q897",
+     "reference": "nil:",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:dtbmwtr:0",
+     "case": "reddit-el-high-school",
+     "action": "withhold",
+     "resulting": "entity:Q159334",
+     "reference": "nil:",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:edyvujx:3",
+     "case": "reddit-el-high-school",
+     "action": "withhold",
+     "resulting": "entity:Q159334",
+     "reference": "entity:Q9826",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:erndhu8:3",
+     "case": "reddit-el-she",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q266863",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:erndhu8:4",
+     "case": "reddit-el-she",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q266863",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:bdilj8:0",
+     "case": "reddit-el-fire",
+     "action": "withhold",
+     "resulting": "entity:Q3196",
+     "reference": "entity:Q63167656",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:e5c8ddr:3",
+     "case": "reddit-el-workers",
+     "action": "withhold",
+     "resulting": "entity:Q656365",
+     "reference": "entity:Q327055",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:ef2boow:7",
+     "case": "reddit-el-workers",
+     "action": "withhold",
+     "resulting": "entity:Q656365",
+     "reference": "entity:Q327055",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:en7jffa:2",
+     "case": "reddit-el-workers",
+     "action": "withhold",
+     "resulting": "entity:Q13440398",
+     "reference": "entity:Q327055",
+     "category": "granularity mismatch (broader/narrower entity than the reference)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:comment:dvznfq4:2",
+     "case": "reddit-el-media",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q11033",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "reddit:post:8scf4w:1",
+     "case": "reddit-el-fans",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q193432",
+     "category": "intent mismatch (reading kind flagged redefines_target)",
+     "weight": 1.0
+    }
+   ],
+   "rules": "score_fs.failure_categories (frozen), refined mechanically: an error inside a fidelity-flagged reading kind is an intent mismatch; an entity-for-entity error where one side is the convention's general concept, or the two are directly linked (P31/P279/P361/P3450) in the recorded Wikidata facts, is a granularity mismatch. 'incorrect abstention' covers withhold or outside_scope on a wrong annotation (inappropriate abstention)."
+  },
+  "tables": {
+   "counts": {
+    "wrong contextual target (candidate present)": 15,
+    "wrong annotation confirmed as the target": 1,
+    "incorrect abstention (withheld on a wrong annotation)": 7
+   },
+   "weighted": {
+    "wrong contextual target (candidate present)": 15.0,
+    "wrong annotation confirmed as the target": 9.3,
+    "incorrect abstention (withheld on a wrong annotation)": 7.0
+   },
+   "items": [
+    {
+     "occurrence_id": "mammotab:4MJNGAJD:0:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q18702256",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:4MJNGAJD:1:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q21707101",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:BC9YQJKU:0:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q18702256",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:BC9YQJKU:2:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q18702256",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:BC9YQJKU:3:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q21707101",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:H9KDAMWM:1:2",
+     "case": "mammotab-j2-league",
+     "action": "keep",
+     "resulting": "entity:Q3805121",
+     "reference": "entity:Q1140581",
+     "category": "wrong annotation confirmed as the target",
+     "weight": 9.3
+    },
+    {
+     "occurrence_id": "mammotab:H9KDAMWM:2:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q3805122",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:H9KDAMWM:3:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q3805125",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:H9KDAMWM:4:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q3805126",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:H9KDAMWM:5:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q14629558",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:LTNT3KOV:3:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q60049974",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:SUKLLW9O:2:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q18702256",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:SUKLLW9O:3:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q21707101",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:SUKLLW9O:4:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q27545028",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:TFCTTH1Z:3:2",
+     "case": "mammotab-j2-league",
+     "action": "set_entity",
+     "resulting": "entity:Q60049974",
+     "reference": "entity:Q1140581",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:K1BOAA0O:41:1",
+     "case": "mammotab-c-rdoba",
+     "action": "set_entity",
+     "resulting": "entity:Q101948176",
+     "reference": "entity:Q5818",
+     "category": "wrong contextual target (candidate present)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:VW75LLY7:57:3",
+     "case": "mammotab-victoria",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q769447",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:WHA2VLFX:45:1",
+     "case": "mammotab-george-w-bush",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q207",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:WHA2VLFX:45:3",
+     "case": "mammotab-george-w-bush",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q207",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:WBRLBK4X:37:1",
+     "case": "mammotab-winchester",
+     "action": "withhold",
+     "resulting": "entity:Q492355",
+     "reference": "entity:Q774784",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:VEFX3OFM:10:2",
+     "case": "mammotab-bolton",
+     "action": "withhold",
+     "resulting": "entity:Q16860207",
+     "reference": "entity:Q6282103",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:VEFX3OFM:10:3",
+     "case": "mammotab-bolton",
+     "action": "withhold",
+     "resulting": "nil:",
+     "reference": "entity:Q6282103",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    },
+    {
+     "occurrence_id": "mammotab:VEFX3OFM:10:5",
+     "case": "mammotab-bolton",
+     "action": "withhold",
+     "resulting": "entity:Q16860207",
+     "reference": "entity:Q6282103",
+     "category": "incorrect abstention (withheld on a wrong annotation)",
+     "weight": 1.0
+    }
+   ],
+   "rules": "score_fs.failure_categories (frozen), refined mechanically: an error inside a fidelity-flagged reading kind is an intent mismatch; an entity-for-entity error where one side is the convention's general concept, or the two are directly linked (P31/P279/P361/P3450) in the recorded Wikidata facts, is a granularity mismatch. 'incorrect abstention' covers withhold or outside_scope on a wrong annotation (inappropriate abstention)."
+  }
+ },
+ "notes": [
+  "Undecidable references are excluded from every correctness denominator and counted.",
+  "Tables: inverse-inclusion-probability weights of the predeclared stratified sample (sample_design.json); numerators and denominators of weighted rows are weighted counts; tables_sample_unweighted gives the raw sample counts.",
+  "Intervals: cluster bootstrap over conventions, 2000 resamples, seed 20261121 (score_fs.bootstrap, unchanged); coverage: Wilson.",
+  "Benchmark agreement is reported separately (summary/benchmark_agreement.json) and is not correctness under the convention."
+ ]
+}

@@ -1,0 +1,26 @@
+{
+ "id": "mewsli9-en-eval",
+ "name": "Mewsli-9 · English WikiNews (final evaluation)",
+ "modality": "text",
+ "task": "entity linking in news text",
+ "split": "articles",
+ "status": "prototype",
+ "status_note": "The 61 Mewsli-9 English WikiNews articles holding an author link whose surface is “governor”, extracted with an explicit article list from the same pinned 2019-01-01 dump, cleaner and alignment as the 3000-article subset; AI links (ReFinED) on the authors' own link spans. Kept apart from mewsli9-en because 17 of these articles are also in that dataset's development cases.",
+ "annotation_versions": [
+  {
+   "source": "refined",
+   "kind": "prediction",
+   "label": "ReFinED",
+   "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
+  }
+ ],
+ "annotator_panel": null,
+ "evaluation_withheld": [
+  "Mewsli-9 links"
+ ],
+ "document_source": "WikiNews article; one row per linked mention",
+ "license_note": "Mewsli-9 (Botha, Shan and Gillick, EMNLP 2020; Google Research): mention index from storage.googleapis.com/gresearch/mewsli. Article text: English WikiNews 2019-01-01 dump (archive.org), CC BY 2.5 (articles before 25 September 2005 are public domain); attribute WikiNews and link the article.",
+ "cases": [
+  "mewsli9-en-governor-eval"
+ ]
+}

@@ -1,0 +1,252 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-history",
+ "condition": "R",
+ "convention": {
+  "statement": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word history",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “history.” Resolve each occurrence contextually to the specific entity it names or stands for, or to history (Q309) when used in the general sense. Uses that refer to nothing, and uses whose referent cannot be established, must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "history"
+    ],
+    "clause": "the word history",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "As the reviewer wrote: “history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "As the reviewer wrote: ““history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).”",
+    "kind": "target",
+    "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences where “history” does not refer to anything—an interjection, a form of address, or part of an idiom—or where its referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “in history”: history in the general sense (The mention broadly invokes historical time or judgment without denoting one identifiable entity’s record): Link to the general concept history (Wikidata Q309) when no particular entity’s history is identified. Example: “are right is the dumbest experiment in history by far.\"”.",
+    "kind": "target",
+    "clause": "otherwise the general concept history (Wikidata Q309)",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “make their mark on history”: idiomatic use (The word occurs within an idiom rather than independently naming a historical entity or concept): Leave “history” unlinked when it is merely part of an idiom. Example: “is going to make their mark on history , if nothing else, just by”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “history” to the specific thing whose past or record is meant when context identifies one, to general history for genuinely broad uses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“my country’s history”: a specific thing’s past or record",
+    "description": "The mention denotes the history or record belonging to a country, countries, or a particular conversation.",
+    "occurrence_ids": [
+     "reddit:comment:ds269m0:4",
+     "reddit:comment:envdwzi:2",
+     "reddit:comment:eovo453:4"
+    ],
+    "treatment": "Link to the specific entity identified by the possessive or nearby context, such as the conversation, country, person, organization, or group.",
+    "basis": "stated",
+    "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "is truly a milestone in my country's history . And it's worth mentioning that",
+    "quote_occurrence_id": "reddit:comment:envdwzi:2",
+    "requirement": {
+     "text": "Usage “my country’s history”: a specific thing’s past or record (The mention denotes the history or record belonging to a country, countries, or a particular conversation): Link to the specific entity identified by the possessive or nearby context, such as the conversation, country, person, organization, or group. Example: “is truly a milestone in my country's history . And it's worth mentioning that”.",
+     "kind": "target",
+     "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "the entity referred to",
+     "explanation": "It targets the possessor or contextually associated entity, such as the country in “my country’s history,” rather than the entity referred to by “history” itself."
+    },
+    "approval_requirement": {
+     "text": "Usage “my country’s history”: a specific thing’s past or record (The mention denotes the history or record belonging to a country, countries, or a particular conversation): Link to the specific entity identified by the possessive or nearby context, such as the conversation, country, person, organization, or group. Example: “is truly a milestone in my country's history . And it's worth mentioning that”.",
+     "kind": "target",
+     "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k1",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k2",
+    "name": "“tournament history”: a named field’s record",
+    "description": "A modifier restricts history to the record of a particular competition or sport.",
+    "occurrence_ids": [
+     "reddit:post:8518cm:1",
+     "reddit:post:a060qq:5"
+    ],
+    "treatment": "Link to the specific competition, sport, organization, or other field named immediately before “history.”",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "For the first time in NCAA tournament history a 16 seed has beat a",
+    "quote_occurrence_id": "reddit:post:8518cm:1",
+    "requirement": {
+     "text": "Usage “tournament history”: a named field’s record (A modifier restricts history to the record of a particular competition or sport): Link to the specific competition, sport, organization, or other field named immediately before “history.”. Example: “For the first time in NCAA tournament history a 16 seed has beat a”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "the entity referred to",
+     "explanation": "It targets the competition, sport, organization, or field whose history is discussed rather than requiring that “history” itself name or stand for that entity."
+    },
+    "approval_requirement": {
+     "text": "Usage “tournament history”: a named field’s record (A modifier restricts history to the record of a particular competition or sport): Link to the specific competition, sport, organization, or other field named immediately before “history.”. Example: “For the first time in NCAA tournament history a 16 seed has beat a”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:approved:k2",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k3",
+    "name": "“in history”: history in the general sense",
+    "description": "The mention broadly invokes historical time or judgment without denoting one identifiable entity’s record.",
+    "occurrence_ids": [
+     "reddit:comment:dssdis9:3",
+     "reddit:post:7wyw8d:3",
+     "reddit:post:a9v9st:9",
+     "reddit:post:b1k11o:6",
+     "reddit:post:b52864:6",
+     "reddit:post:c2v3an:2"
+    ],
+    "treatment": "Link to the general concept history (Wikidata Q309) when no particular entity’s history is identified.",
+    "basis": "stated",
+    "clause": "otherwise the general concept history (Wikidata Q309)",
+    "literal_treatment": "",
+    "quote": "are right is the dumbest experiment in history by far.\"",
+    "quote_occurrence_id": "reddit:post:a9v9st:9",
+    "requirement": {
+     "text": "Usage “in history”: history in the general sense (The mention broadly invokes historical time or judgment without denoting one identifiable entity’s record): Link to the general concept history (Wikidata Q309) when no particular entity’s history is identified. Example: “are right is the dumbest experiment in history by far.\"”.",
+     "kind": "target",
+     "clause": "otherwise the general concept history (Wikidata Q309)",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly links a general-sense use with no particular referent to the general concept history."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“make their mark on history”: idiomatic use",
+    "description": "The word occurs within an idiom rather than independently naming a historical entity or concept.",
+    "occurrence_ids": [
+     "reddit:comment:dynbghx:1"
+    ],
+    "treatment": "Leave “history” unlinked when it is merely part of an idiom.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "is going to make their mark on history , if nothing else, just by",
+    "quote_occurrence_id": "reddit:comment:dynbghx:1",
+    "requirement": {
+     "text": "Usage “make their mark on history”: idiomatic use (The word occurs within an idiom rather than independently naming a historical entity or concept): Leave “history” unlinked when it is merely part of an idiom. Example: “is going to make their mark on history , if nothing else, just by”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly leaves “history” unlinked when it is part of an idiom and does not independently refer to anything."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “history” to the specific thing whose past or record is meant when context identifies one, to general history for genuinely broad uses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "redefines_target",
+   "reviewer_words": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+   "explanation": "It links “history” to the thing whose past or record is meant, rather than only to an entity that “history” itself names or stands for."
+  },
+  "replaced": {
+   "semantic_requirements:Determine from the comment or its thread whether “history” names or stands for a specific entity; if so, link to that entity, and otherwise link to the general concept history (Wikidata Q309).": {
+    "verdict": "widens_scope",
+    "reviewer_words": "or the referent cannot be established, it stays unlinked.",
+    "explanation": "Its unconditional “otherwise” rule links unresolved or nonreferential occurrences to general history instead of leaving them unlinked."
+   },
+   "target.description": {
+    "verdict": "widens_scope",
+    "reviewer_words": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "explanation": "By saying all cases without a specific entity target general history, it includes occurrences that the convention requires to remain unlinked."
+   }
+  },
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 13.062,
+  "P1": 8.75,
+  "fidelity": 9.506
+ }
+}

@@ -1,0 +1,337 @@
+{
+ "checks": {},
+ "choices": {
+  "020d22a9fd0330b751de1b7a": {
+   "decision": "select",
+   "entity_id": "Q897",
+   "evidence": [
+    "Maduro Denied Attempt to Pull $1.2 Billion in Gold from England"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:ajtha0:3",
+   "reason": "The valued reserves being withdrawn are gold as a precious material or commodity, so the general gold concept Q897 applies."
+  },
+  "08fd04e44a788558a2eeedbe": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Thanks for spotting me some gold for this guy stranger!",
+    "Wow that is a perfect ELI5 worthy of gold."
+   ],
+   "missing_referent_name": "gold",
+   "occurrence_id": "reddit:comment:dyrnbvk:2",
+   "reason": "Here “gold” denotes the Reddit platform award supplied for a comment or answer. No matching Reddit Gold award entity is among the candidates."
+  },
+  "2a2b606a7676ab37eb44c147": {
+   "decision": "select",
+   "entity_id": "Q15243387",
+   "evidence": [
+    "Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7x68xs:3",
+   "reason": "“Gold” is the Olympic gold medal or first-place honor won in the women's halfpipe, matching the Olympic-specific candidate Q15243387."
+  },
+  "38d8764a48115d407c13e392": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Wow that is a perfect ELI5 worthy of gold.",
+    "Edit: Thanks for spotting me some gold for this guy stranger!"
+   ],
+   "missing_referent_name": "gold",
+   "occurrence_id": "reddit:comment:dyrnbvk:0",
+   "reason": "Here “gold” denotes the Reddit platform award, not the precious metal or any other supplied candidate. No Reddit Gold award entity is among the candidates."
+  },
+  "3a71131b432a45e87b0cbcc2": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Edit: Thanks for the gold and silver kind strangers."
+   ],
+   "missing_referent_name": "gold",
+   "occurrence_id": "reddit:comment:eddli5l:2",
+   "reason": "Here “gold” is a Reddit platform award, contrasted with a silver award. No supplied candidate represents Reddit Gold."
+  },
+  "46b1e10ddbe652b6cbc48c76": {
+   "decision": "select",
+   "entity_id": "Q15243387",
+   "evidence": [
+    "This was a run where she had already won the gold with a 93.75",
+    "Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:du5t7rp:2",
+   "reason": "The sporting and Olympic context identifies the referent as an Olympic gold medal or first-place Olympic honor; Q15243387 has the matching Olympic-specific granularity."
+  },
+  "66b5e663068902125bbfae81": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Thank you kind stranger for the Gold"
+   ],
+   "missing_referent_name": "Gold",
+   "occurrence_id": "reddit:comment:e1enivj:6",
+   "reason": "The thanks-to-a-stranger construction identifies Gold as the Reddit platform award. None of the supplied candidates represents that award."
+  },
+  "9692cc12034a329ae4806664": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Wow that is a perfect ELI5 worthy of gold.",
+    "Edit: Thanks for spotting me some gold for this guy stranger!"
+   ],
+   "missing_referent_name": "gold",
+   "occurrence_id": "reddit:comment:dyrnbvk:0",
+   "reason": "The mention denotes a Reddit Gold platform award, but none of the supplied candidates represents that award. Q897 is the precious metal, and Q98628938 is a podcast."
+  },
+  "b45d5cefe37b57ee26810dcd": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Edit: Thanks for the gold and silver kind strangers."
+   ],
+   "missing_referent_name": "gold",
+   "occurrence_id": "reddit:comment:eddli5l:2",
+   "reason": "The mention denotes the Reddit Gold award alongside a silver award, but no Reddit Gold award entity is supplied."
+  },
+  "b7f6d264c5cfacb4e399da19": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Wow that is a perfect ELI5 worthy of gold.",
+    "Thanks for spotting me some gold for this guy stranger!"
+   ],
+   "missing_referent_name": "gold",
+   "occurrence_id": "reddit:comment:dyrnbvk:2",
+   "reason": "The mention denotes a Reddit Gold platform award supplied for another user's contribution, but that award is absent from the candidate set."
+  },
+  "bc584e4cd5a83fb50e8e39b3": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Thank you kind stranger for the Gold"
+   ],
+   "missing_referent_name": "Gold",
+   "occurrence_id": "reddit:comment:e1enivj:6",
+   "reason": "The thanks-to-a-stranger construction identifies the Reddit Gold award, which is not among the supplied candidates."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "19efcfc88eda8f53d1935fd0": {
+   "applicability": "applies",
+   "contextual_meaning": "“gold” denotes a Reddit Gold award supplied for another user's comment or answer.",
+   "evidence": [
+    "Thanks for spotting me some gold for this guy stranger!",
+    "Wow that is a perfect ELI5 worthy of gold."
+   ],
+   "intended_target_description": "The Reddit Gold platform award supplied for the referenced ELI5 contributor's comment or answer.",
+   "occurrence_id": "reddit:comment:dyrnbvk:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Reddit Gold"
+    ],
+    "relationships": [
+     "given for a Reddit comment or answer"
+    ],
+    "types": [
+     "platform award",
+     "Reddit award"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "48f71b3c775f447bfeef7ea5": {
+   "applicability": "applies",
+   "contextual_meaning": "“Gold” denotes the Reddit Gold award received from another user.",
+   "evidence": [
+    "Thank you kind stranger for the Gold"
+   ],
+   "intended_target_description": "The Reddit Gold platform award given to the comment.",
+   "occurrence_id": "reddit:comment:e1enivj:6",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Reddit Gold"
+    ],
+    "relationships": [
+     "awarded to a Reddit comment"
+    ],
+    "types": [
+     "platform award",
+     "Reddit award"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "613dac6e8a635d0546ff0a9a": {
+   "applicability": "applies",
+   "contextual_meaning": "“gold” denotes the Olympic gold medal or first-place honor Chloe Kim had already secured in the women's halfpipe.",
+   "evidence": [
+    "This was a run where she had already won the gold with a 93.75",
+    "Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25"
+   ],
+   "intended_target_description": "The Olympic gold medal or first-place honor in the women's halfpipe won by Chloe Kim.",
+   "occurrence_id": "reddit:comment:du5t7rp:2",
+   "retrieval_hints": {
+    "attributes": [
+     "gold",
+     "first place",
+     "women's halfpipe"
+    ],
+    "names": [
+     "Olympic gold medal"
+    ],
+    "relationships": [
+     "won by Chloe Kim"
+    ],
+    "types": [
+     "medal",
+     "competitive honor"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "63475ddc27fc18d36cfd96e7": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“gold” is part of the idiom “heart of gold” and does not independently refer to gold or another entity.",
+   "evidence": [
+    "Yeah, he's got a heart of gold, he does"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:edpzy5t:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "651fb532472c5abb4694bbe6": {
+   "applicability": "applies",
+   "contextual_meaning": "“gold” denotes a Reddit Gold award for a worthy comment or answer.",
+   "evidence": [
+    "Wow that is a perfect ELI5 worthy of gold. Thank you!",
+    "Edit: Thanks for spotting me some gold for this guy stranger!"
+   ],
+   "intended_target_description": "The Reddit Gold platform award proposed for the referenced ELI5 answer.",
+   "occurrence_id": "reddit:comment:dyrnbvk:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Reddit Gold"
+    ],
+    "relationships": [
+     "awarded to a Reddit comment or answer"
+    ],
+    "types": [
+     "platform award",
+     "Reddit award"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8f7f3e9207b3dd919fccd848": {
+   "applicability": "applies",
+   "contextual_meaning": "“gold” denotes the Reddit Gold award received by the commenter, alongside a silver award.",
+   "evidence": [
+    "Edit: Thanks for the gold and silver kind strangers."
+   ],
+   "intended_target_description": "The Reddit Gold platform award given to the comment.",
+   "occurrence_id": "reddit:comment:eddli5l:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Reddit Gold"
+    ],
+    "relationships": [
+     "awarded to a Reddit comment",
+     "mentioned alongside a silver award"
+    ],
+    "types": [
+     "platform award",
+     "Reddit award"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e0f83257f8501d21bd9f36ea": {
+   "applicability": "applies",
+   "contextual_meaning": "“Gold” denotes the Olympic gold medal or first-place honor won by Chloe Kim in the women's halfpipe.",
+   "evidence": [
+    "Chloe Kim land back-to-back 1080s for the first time in Olympic history to win Gold in the Women's Halfpipe with a 98.25"
+   ],
+   "intended_target_description": "The Olympic gold medal or first-place honor in the women's halfpipe won by Chloe Kim.",
+   "occurrence_id": "reddit:post:7x68xs:3",
+   "retrieval_hints": {
+    "attributes": [
+     "gold",
+     "first place",
+     "women's halfpipe",
+     "98.25 score"
+    ],
+    "names": [
+     "Olympic gold medal"
+    ],
+    "relationships": [
+     "won by Chloe Kim"
+    ],
+    "types": [
+     "medal",
+     "competitive honor"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e692da399d9ae8c165c58541": {
+   "applicability": "applies",
+   "contextual_meaning": "“gold” denotes the Reddit Gold award received by the commenter, not the precious material.",
+   "evidence": [
+    "Thank you for the gold, stranger!"
+   ],
+   "intended_target_description": "The Reddit Gold platform award given to the comment.",
+   "occurrence_id": "reddit:comment:dspm5jo:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Reddit Gold"
+    ],
+    "relationships": [
+     "awarded to a Reddit comment"
+    ],
+    "types": [
+     "platform award",
+     "Reddit award"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f3b4a599673ec1f7bbc48807": {
+   "applicability": "applies",
+   "contextual_meaning": "Gold denotes the precious material or commodity valued at $1.2 billion that Maduro allegedly attempted to withdraw from England.",
+   "evidence": [
+    "Maduro Denied Attempt to Pull $1.2 Billion in Gold from England "
+   ],
+   "intended_target_description": "The general concept of gold, the precious material.",
+   "occurrence_id": "reddit:post:ajtha0:3",
+   "retrieval_hints": {
+    "attributes": [
+     "valued at $1.2 billion in the title"
+    ],
+    "names": [
+     "gold"
+    ],
+    "relationships": [],
+    "types": [
+     "chemical element",
+     "precious metal",
+     "commodity"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

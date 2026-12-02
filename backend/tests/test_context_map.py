@@ -43,14 +43,14 @@ def test_the_api_serves_the_cached_map_and_says_when_it_is_missing(client, tmp_p
     monkeypatch.setattr(api, "load_context_map", lambda dataset_id: load_context_map(dataset_id, tmp_path))
     missing = client.get("/api/reference-plans/datasets/msnbc/context-map").json()
     assert missing["available"] is False
-    occurrence = load_case("msnbc-saban").occurrences[0]
+    occurrence = load_case("msnbc-alabama").occurrences[0]
     write_map("msnbc", {"dataset_id": "msnbc", "corpus": {"xs": [0.5, 0.1], "ys": [0.5, 0.9]},
                         "review": {"ids": [occurrence.id], "xs": [0.5], "ys": [0.5]}}, tmp_path)
     served = client.get("/api/reference-plans/datasets/msnbc/context-map").json()
     assert served["available"] is True and served["corpus"]["xs"] == [0.5, 0.1]
     # Evidence is attached to the review mentions for drawing, at their cached positions.
     [point] = served["review"]
-    assert point["id"] == occurrence.id and point["case_id"] == "msnbc-saban" and (point["x"], point["y"]) == (0.5, 0.5)
+    assert point["id"] == occurrence.id and point["case_id"] == "msnbc-alabama" and (point["x"], point["y"]) == (0.5, 0.5)
     assert isinstance(point["disputed"], bool) and point["targets"] >= 1 and point["split"] is None
     assert client.get("/api/reference-plans/datasets/nope/context-map").status_code == 404
     load_context_map.cache_clear()

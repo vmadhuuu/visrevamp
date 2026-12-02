@@ -1,0 +1,2138 @@
+{
+ "definitions": "scripts/eurovis/score.py (first evaluation), unchanged; agreement with the benchmark majority reference is not convention-relative correctness",
+ "by_split_family": {
+  "development/noun": {
+   "O": {
+    "n": 113,
+    "outcomes": {
+     "proposed_repair": 36,
+     "retained_already_target": 25,
+     "does_not_apply_in_context": 10,
+     "abstain_context_uncertain": 8,
+     "abstain_no_candidate_selected": 34
+    },
+    "proposed": 36,
+    "proposed_rate": 0.319,
+    "abstained": 42,
+    "reference_coverage": {
+     "k": 43,
+     "n": 113
+    },
+    "proposals_with_reference": 17,
+    "proposal_matches_reference": {
+     "k": 8,
+     "n": 17,
+     "ci95": [
+      0.262,
+      0.69
+     ]
+    },
+    "baseline_erroneous_with_reference": 32,
+    "erroneous_corrected": {
+     "k": 8,
+     "n": 32,
+     "ci95": [
+      0.133,
+      0.421
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 11
+    },
+    "changed_but_still_wrong": 9,
+    "net_beneficial": 8,
+    "evidence_grounded": {
+     "k": 36,
+     "n": 36
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 6,
+     "agrees": 13
+    }
+   },
+   "R": {
+    "n": 113,
+    "outcomes": {
+     "proposed_repair": 42,
+     "retained_already_target": 26,
+     "abstain_context_uncertain": 15,
+     "abstain_no_candidate_selected": 30
+    },
+    "proposed": 42,
+    "proposed_rate": 0.372,
+    "abstained": 45,
+    "reference_coverage": {
+     "k": 43,
+     "n": 113
+    },
+    "proposals_with_reference": 19,
+    "proposal_matches_reference": {
+     "k": 9,
+     "n": 19,
+     "ci95": [
+      0.273,
+      0.683
+     ]
+    },
+    "baseline_erroneous_with_reference": 32,
+    "erroneous_corrected": {
+     "k": 9,
+     "n": 32,
+     "ci95": [
+      0.156,
+      0.454
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 11
+    },
+    "changed_but_still_wrong": 10,
+    "net_beneficial": 9,
+    "evidence_grounded": {
+     "k": 40,
+     "n": 42
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 8,
+     "agrees": 15
+    }
+   },
+   "A_named": {
+    "n": 113,
+    "outcomes": {
+     "proposed_repair": 78,
+     "retained_already_target": 35
+    },
+    "proposed": 78,
+    "proposed_rate": 0.69,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 43,
+     "n": 113
+    },
+    "proposals_with_reference": 32,
+    "proposal_matches_reference": {
+     "k": 31,
+     "n": 32,
+     "ci95": [
+      0.843,
+      0.994
+     ]
+    },
+    "baseline_erroneous_with_reference": 32,
+    "erroneous_corrected": {
+     "k": 31,
+     "n": 32,
+     "ci95": [
+      0.843,
+      0.994
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 11
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 31,
+    "evidence_grounded": {
+     "k": 78,
+     "n": 78
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 10,
+     "agrees": 36
+    }
+   }
+  },
+  "development/pronoun": {
+   "O": {
+    "n": 42,
+    "outcomes": {
+     "proposed_repair": 15,
+     "does_not_apply_in_context": 5,
+     "abstain_context_uncertain": 3,
+     "abstain_no_candidate_selected": 19
+    },
+    "proposed": 15,
+    "proposed_rate": 0.357,
+    "abstained": 22,
+    "reference_coverage": {
+     "k": 1,
+     "n": 42
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 15,
+     "n": 15
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 10,
+     "differs": 4
+    }
+   },
+   "R": {
+    "n": 42,
+    "outcomes": {
+     "proposed_repair": 20,
+     "retained_already_target": 1,
+     "does_not_apply_in_context": 1,
+     "abstain_context_uncertain": 4,
+     "abstain_no_candidate_selected": 16
+    },
+    "proposed": 20,
+    "proposed_rate": 0.476,
+    "abstained": 20,
+    "reference_coverage": {
+     "k": 1,
+     "n": 42
+    },
+    "proposals_with_reference": 1,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 20,
+     "n": 20
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 15,
+     "differs": 4
+    }
+   }
+  },
+  "development/table": {
+   "O": {
+    "n": 160,
+    "outcomes": {
+     "proposed_repair": 8,
+     "retained_already_target": 131,
+     "does_not_apply_in_context": 6,
+     "abstain_context_uncertain": 15
+    },
+    "proposed": 8,
+    "proposed_rate": 0.05,
+    "abstained": 15,
+    "reference_coverage": {
+     "k": 160,
+     "n": 160
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 8,
+     "ci95": [
+      0.071,
+      0.591
+     ]
+    },
+    "baseline_erroneous_with_reference": 40,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 40,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 1,
+     "n": 120
+    },
+    "changed_but_still_wrong": 5,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 8,
+     "n": 8
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "R": {
+    "n": 160,
+    "outcomes": {
+     "proposed_repair": 10,
+     "retained_already_target": 131,
+     "abstain_context_uncertain": 19
+    },
+    "proposed": 10,
+    "proposed_rate": 0.062,
+    "abstained": 19,
+    "reference_coverage": {
+     "k": 160,
+     "n": 160
+    },
+    "proposals_with_reference": 10,
+    "proposal_matches_reference": {
+     "k": 2,
+     "n": 10,
+     "ci95": [
+      0.057,
+      0.51
+     ]
+    },
+    "baseline_erroneous_with_reference": 40,
+    "erroneous_corrected": {
+     "k": 2,
+     "n": 40,
+     "ci95": [
+      0.014,
+      0.165
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 1,
+     "n": 120
+    },
+    "changed_but_still_wrong": 7,
+    "net_beneficial": 1,
+    "evidence_grounded": {
+     "k": 10,
+     "n": 10
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  },
+  "held_out/noun": {
+   "O": {
+    "n": 70,
+    "outcomes": {
+     "proposed_repair": 31,
+     "retained_already_target": 8,
+     "does_not_apply_in_context": 6,
+     "abstain_context_uncertain": 1,
+     "abstain_no_candidate_selected": 24
+    },
+    "proposed": 31,
+    "proposed_rate": 0.443,
+    "abstained": 25,
+    "reference_coverage": {
+     "k": 17,
+     "n": 70
+    },
+    "proposals_with_reference": 9,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 9,
+     "ci95": [
+      0.0,
+      0.299
+     ]
+    },
+    "baseline_erroneous_with_reference": 9,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 9,
+     "ci95": [
+      0.0,
+      0.299
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 6,
+     "n": 8
+    },
+    "changed_but_still_wrong": 3,
+    "net_beneficial": -6,
+    "evidence_grounded": {
+     "k": 31,
+     "n": 31
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 15,
+     "agrees": 7
+    }
+   },
+   "R": {
+    "n": 70,
+    "outcomes": {
+     "proposed_repair": 24,
+     "retained_already_target": 14,
+     "abstain_context_uncertain": 5,
+     "abstain_no_candidate_selected": 27
+    },
+    "proposed": 24,
+    "proposed_rate": 0.343,
+    "abstained": 32,
+    "reference_coverage": {
+     "k": 17,
+     "n": 70
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 8,
+     "ci95": [
+      0.0,
+      0.324
+     ]
+    },
+    "baseline_erroneous_with_reference": 9,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 9,
+     "ci95": [
+      0.0,
+      0.299
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 5,
+     "n": 8
+    },
+    "changed_but_still_wrong": 3,
+    "net_beneficial": -5,
+    "evidence_grounded": {
+     "k": 24,
+     "n": 24
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 11,
+     "agrees": 5
+    }
+   },
+   "A_named": {
+    "n": 70,
+    "outcomes": {
+     "proposed_repair": 52,
+     "retained_already_target": 18
+    },
+    "proposed": 52,
+    "proposed_rate": 0.743,
+    "abstained": 0,
+    "reference_coverage": {
+     "k": 17,
+     "n": 70
+    },
+    "proposals_with_reference": 15,
+    "proposal_matches_reference": {
+     "k": 4,
+     "n": 15,
+     "ci95": [
+      0.109,
+      0.52
+     ]
+    },
+    "baseline_erroneous_with_reference": 9,
+    "erroneous_corrected": {
+     "k": 4,
+     "n": 9,
+     "ci95": [
+      0.189,
+      0.733
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 7,
+     "n": 8
+    },
+    "changed_but_still_wrong": 4,
+    "net_beneficial": -3,
+    "evidence_grounded": {
+     "k": 52,
+     "n": 52
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "differs": 26,
+     "agrees": 11
+    }
+   }
+  },
+  "held_out/pronoun": {
+   "O": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 8,
+     "abstain_no_candidate_selected": 2,
+     "out_of_scope": 2
+    },
+    "proposed": 8,
+    "proposed_rate": 0.667,
+    "abstained": 2,
+    "reference_coverage": {
+     "k": 1,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 8,
+     "n": 8
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 8
+    }
+   },
+   "R": {
+    "n": 12,
+    "outcomes": {
+     "proposed_repair": 6,
+     "does_not_apply_in_context": 2,
+     "abstain_no_candidate_selected": 4
+    },
+    "proposed": 6,
+    "proposed_rate": 0.5,
+    "abstained": 4,
+    "reference_coverage": {
+     "k": 1,
+     "n": 12
+    },
+    "proposals_with_reference": 0,
+    "proposal_matches_reference": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "baseline_erroneous_with_reference": 1,
+    "erroneous_corrected": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 0
+    },
+    "changed_but_still_wrong": 0,
+    "net_beneficial": 0,
+    "evidence_grounded": {
+     "k": 6,
+     "n": 6
+    },
+    "proposals_without_majority_vs_single_vote": {
+     "agrees": 6
+    }
+   }
+  },
+  "held_out/table": {
+   "O": {
+    "n": 58,
+    "outcomes": {
+     "proposed_repair": 8,
+     "retained_already_target": 21,
+     "does_not_apply_in_context": 1,
+     "abstain_no_candidate_selected": 28
+    },
+    "proposed": 8,
+    "proposed_rate": 0.138,
+    "abstained": 28,
+    "reference_coverage": {
+     "k": 58,
+     "n": 58
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 7,
+     "n": 8,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    },
+    "baseline_erroneous_with_reference": 22,
+    "erroneous_corrected": {
+     "k": 7,
+     "n": 22,
+     "ci95": [
+      0.164,
+      0.527
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 36
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 7,
+    "evidence_grounded": {
+     "k": 8,
+     "n": 8
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   },
+   "R": {
+    "n": 58,
+    "outcomes": {
+     "proposed_repair": 8,
+     "retained_already_target": 38,
+     "abstain_context_uncertain": 9,
+     "abstain_no_candidate_selected": 3
+    },
+    "proposed": 8,
+    "proposed_rate": 0.138,
+    "abstained": 12,
+    "reference_coverage": {
+     "k": 58,
+     "n": 58
+    },
+    "proposals_with_reference": 8,
+    "proposal_matches_reference": {
+     "k": 7,
+     "n": 8,
+     "ci95": [
+      0.529,
+      0.978
+     ]
+    },
+    "baseline_erroneous_with_reference": 22,
+    "erroneous_corrected": {
+     "k": 7,
+     "n": 22,
+     "ci95": [
+      0.164,
+      0.527
+     ]
+    },
+    "previously_correct_broken": {
+     "k": 0,
+     "n": 36
+    },
+    "changed_but_still_wrong": 1,
+    "net_beneficial": 7,
+    "evidence_grounded": {
+     "k": 8,
+     "n": 8
+    },
+    "proposals_without_majority_vs_single_vote": {}
+   }
+  }
+ },
+ "candidate_recall": {
+  "development/noun": {
+   "O": {
+    "applies_with_entity_reference": 37,
+    "reference_in_candidates": {
+     "k": 30,
+     "n": 37,
+     "ci95": [
+      0.658,
+      0.905
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 16,
+     "n": 30,
+     "ci95": [
+      0.361,
+      0.698
+     ]
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 36,
+    "reference_in_candidates": {
+     "k": 28,
+     "n": 36,
+     "ci95": [
+      0.619,
+      0.883
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 15,
+     "n": 28,
+     "ci95": [
+      0.358,
+      0.705
+     ]
+    }
+   }
+  },
+  "development/pronoun": {
+   "O": {
+    "applies_with_entity_reference": 1,
+    "reference_in_candidates": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "selected_reference_when_present": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 1,
+    "reference_in_candidates": {
+     "k": 0,
+     "n": 1,
+     "ci95": null
+    },
+    "selected_reference_when_present": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    }
+   }
+  },
+  "development/table": {
+   "O": {
+    "applies_with_entity_reference": 139,
+    "reference_in_candidates": {
+     "k": 120,
+     "n": 139,
+     "ci95": [
+      0.796,
+      0.911
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 112,
+     "n": 120,
+     "ci95": [
+      0.874,
+      0.966
+     ]
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 141,
+    "reference_in_candidates": {
+     "k": 123,
+     "n": 141,
+     "ci95": [
+      0.807,
+      0.918
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 106,
+     "n": 123,
+     "ci95": [
+      0.79,
+      0.912
+     ]
+    }
+   }
+  },
+  "development/matched_both_apply": {
+   "O": {
+    "applies_with_entity_reference": 164,
+    "reference_in_candidates": {
+     "k": 137,
+     "n": 164,
+     "ci95": [
+      0.771,
+      0.884
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 116,
+     "n": 137,
+     "ci95": [
+      0.777,
+      0.898
+     ]
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 164,
+    "reference_in_candidates": {
+     "k": 137,
+     "n": 164,
+     "ci95": [
+      0.771,
+      0.884
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 115,
+     "n": 137,
+     "ci95": [
+      0.769,
+      0.891
+     ]
+    }
+   }
+  },
+  "held_out/noun": {
+   "O": {
+    "applies_with_entity_reference": 15,
+    "reference_in_candidates": {
+     "k": 13,
+     "n": 15,
+     "ci95": [
+      0.621,
+      0.963
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 1,
+     "n": 13,
+     "ci95": [
+      0.014,
+      0.333
+     ]
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 15,
+    "reference_in_candidates": {
+     "k": 12,
+     "n": 15,
+     "ci95": [
+      0.548,
+      0.93
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 1,
+     "n": 12,
+     "ci95": [
+      0.015,
+      0.354
+     ]
+    }
+   }
+  },
+  "held_out/pronoun": {
+   "O": {
+    "applies_with_entity_reference": 0,
+    "reference_in_candidates": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "selected_reference_when_present": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 0,
+    "reference_in_candidates": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    },
+    "selected_reference_when_present": {
+     "k": 0,
+     "n": 0,
+     "ci95": null
+    }
+   }
+  },
+  "held_out/table": {
+   "O": {
+    "applies_with_entity_reference": 57,
+    "reference_in_candidates": {
+     "k": 34,
+     "n": 57,
+     "ci95": [
+      0.467,
+      0.714
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 25,
+     "n": 34,
+     "ci95": [
+      0.569,
+      0.854
+     ]
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 49,
+    "reference_in_candidates": {
+     "k": 43,
+     "n": 49,
+     "ci95": [
+      0.758,
+      0.943
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 42,
+     "n": 43,
+     "ci95": [
+      0.879,
+      0.996
+     ]
+    }
+   }
+  },
+  "held_out/matched_both_apply": {
+   "O": {
+    "applies_with_entity_reference": 63,
+    "reference_in_candidates": {
+     "k": 38,
+     "n": 63,
+     "ci95": [
+      0.48,
+      0.715
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 25,
+     "n": 38,
+     "ci95": [
+      0.499,
+      0.788
+     ]
+    }
+   },
+   "R": {
+    "applies_with_entity_reference": 63,
+    "reference_in_candidates": {
+     "k": 55,
+     "n": 63,
+     "ci95": [
+      0.769,
+      0.934
+     ]
+    },
+    "selected_reference_when_present": {
+     "k": 43,
+     "n": 55,
+     "ci95": [
+      0.656,
+      0.871
+     ]
+    }
+   }
+  }
+ },
+ "actions_R": {
+  "development/noun": {
+   "withhold": 45,
+   "set_entity": 40,
+   "keep": 26,
+   "set_nil": 2
+  },
+  "development/pronoun": {
+   "set_entity": 20,
+   "withhold": 20,
+   "keep": 2
+  },
+  "development/table": {
+   "keep": 131,
+   "set_entity": 10,
+   "withhold": 19
+  },
+  "held_out/noun": {
+   "withhold": 32,
+   "set_entity": 24,
+   "keep": 14
+  },
+  "held_out/pronoun": {
+   "withhold": 4,
+   "keep": 2,
+   "set_entity": 6
+  },
+  "held_out/table": {
+   "keep": 38,
+   "set_entity": 8,
+   "withhold": 12
+  }
+ },
+ "abstention_R": {
+  "development/noun": {
+   "candidate_missing": 15,
+   "not_represented": 15,
+   "uncertain": 15
+  },
+  "development/pronoun": {
+   "candidate_missing": 7,
+   "uncertain": 4,
+   "not_represented": 9
+  },
+  "development/table": {
+   "uncertain": 19
+  },
+  "held_out/noun": {
+   "uncertain": 5,
+   "candidate_missing": 13,
+   "not_represented": 14
+  },
+  "held_out/pronoun": {
+   "candidate_missing": 3,
+   "not_represented": 1
+  },
+  "held_out/table": {
+   "uncertain": 9,
+   "candidate_missing": 3
+  }
+ },
+ "recovery_R": {
+  "runs": 36,
+  "re_selected": 1,
+  "by_split": {
+   "development": 18,
+   "held_out": 18
+  },
+  "recovered_vs_reference": {
+   "no reference": 1
+  },
+  "items": [
+   {
+    "case": "reddit-el-game",
+    "occurrence_id": "reddit:comment:e47yl44:1",
+    "missing_name": "Game Preserve",
+    "steps": [
+     "trigger: candidate missing; the referent “Game Preserve” is verbatim in the source",
+     "search “Game Preserve”: 4 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-him",
+    "occurrence_id": "reddit:comment:dtalzlh:12",
+    "missing_name": "McCabe",
+    "steps": [
+     "trigger: candidate missing; the referent “McCabe” is verbatim in the source",
+     "search “McCabe”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-history",
+    "occurrence_id": "reddit:comment:ds269m0:4",
+    "missing_name": "the womans facebook conversation history",
+    "steps": [
+     "trigger: candidate missing; the referent “the womans facebook conversation history” is verbatim in the source",
+     "search “the womans facebook conversation history”: 0 item(s), 0 new",
+     "search “Facebook”: 8 item(s), 6 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-history",
+    "occurrence_id": "reddit:post:8518cm:1",
+    "missing_name": "NCAA tournament history",
+    "steps": [
+     "trigger: candidate missing; the referent “NCAA tournament history” is verbatim in the source",
+     "search “NCAA tournament history”: 0 item(s), 0 new",
+     "search “NCAA”: 8 item(s), 6 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-history",
+    "occurrence_id": "reddit:post:a060qq:5",
+    "missing_name": "college football history",
+    "steps": [
+     "trigger: candidate missing; the referent “college football history” is verbatim in the source",
+     "search “college football history”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-it",
+    "occurrence_id": "reddit:comment:dxiflsq:3",
+    "missing_name": "bill to impose jail time for execs behind opioid crisis",
+    "steps": [
+     "trigger: candidate missing; the referent “Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis” is verbatim in the source",
+     "search “Bernie Sanders introduces bill to impose jail time for execs behind opioid crisis”: 0 item(s), 0 new",
+     "search “Bernie Sanders”: 8 item(s), 6 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-it",
+    "occurrence_id": "reddit:comment:dy1x6l9:1",
+    "missing_name": "bid for statehood",
+    "steps": [
+     "trigger: candidate missing; the referent “bid for statehood” is verbatim in the source",
+     "search “bid for statehood”: 0 item(s), 0 new",
+     "search “Puerto Rico”: 8 item(s), 6 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-it",
+    "occurrence_id": "reddit:comment:eixe15g:3",
+    "missing_name": "America’s system of tipping at restaurants",
+    "steps": [
+     "trigger: candidate missing; the referent “America’s system of tipping at restaurants” is verbatim in the source",
+     "search “America’s system of tipping at restaurants”: 0 item(s), 0 new",
+     "search “America’s”: 8 item(s), 6 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-it",
+    "occurrence_id": "reddit:post:8mhtme:3",
+    "missing_name": "Lack of paid sick leave",
+    "steps": [
+     "trigger: candidate missing; the referent “Lack of paid sick leave” is verbatim in the source",
+     "search “Lack of paid sick leave”: 1 item(s), 0 new",
+     "search “Lack”: 8 item(s), 6 new",
+     "re-asked once over 15 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-man",
+    "occurrence_id": "reddit:comment:dujxwdc:15",
+    "missing_name": "Doug Jones",
+    "steps": [
+     "trigger: candidate missing; the referent “Doug Jones” is verbatim in the source",
+     "search “Doug Jones”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-movie",
+    "occurrence_id": "reddit:comment:e0b5u6i:3",
+    "missing_name": "Hereditary",
+    "steps": [
+     "trigger: candidate missing; the referent “Hereditary” is verbatim in the source",
+     "search “Hereditary”: 8 item(s), 0 new",
+     "search “Official Discussion: Hereditary SPOILERS}”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-movie",
+    "occurrence_id": "reddit:comment:edfzon7:1",
+    "missing_name": "Horizon Zero Dawn movie",
+    "steps": [
+     "trigger: candidate missing; the referent “Horizon Zero Dawn movie” is verbatim in the source",
+     "search “Horizon Zero Dawn movie”: 0 item(s), 0 new",
+     "search “Horizon Zero Dawn”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-movie",
+    "occurrence_id": "reddit:comment:eea5ao0:2",
+    "missing_name": "Double Dragon movie",
+    "steps": [
+     "trigger: candidate missing; the referent “Double Dragon movie” is verbatim in the source",
+     "search “Double Dragon movie”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-movie",
+    "occurrence_id": "reddit:post:addjkl:3",
+    "missing_name": "Horizon Zero Dawn movie",
+    "steps": [
+     "trigger: candidate missing; the referent “Horizon Zero Dawn movie” is verbatim in the source",
+     "search “Horizon Zero Dawn movie”: 0 item(s), 0 new",
+     "search “Horizon Zero Dawn”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-they",
+    "occurrence_id": "reddit:comment:eaex23a:4",
+    "missing_name": "LSU",
+    "steps": [
+     "trigger: candidate missing; the referent “LSU” is verbatim in the source",
+     "search “LSU”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-they",
+    "occurrence_id": "reddit:post:8hgtbt:4",
+    "missing_name": "Olathe, KS police",
+    "steps": [
+     "trigger: candidate missing; the referent “Olathe, KS police” is verbatim in the source",
+     "search “Olathe, KS police”: 0 item(s), 0 new",
+     "search “Olathe KS”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-women",
+    "occurrence_id": "reddit:comment:el21h0c:3",
+    "missing_name": "",
+    "steps": [
+     "trigger: candidate missing; the referent “women in Saudi Arabia” is verbatim in the source",
+     "search “women in Saudi Arabia”: 7 item(s), 6 new",
+     "search “Saudi Arabia”: 8 item(s), 6 new",
+     "re-asked once over 20 candidates: candidate_missing → selected (women in Saudi Arabia, Q20402289)"
+    ],
+    "selected": "Q20402289",
+    "outcome": "proposed_repair"
+   },
+   {
+    "case": "reddit-el-women",
+    "occurrence_id": "reddit:post:7r0vsk:4",
+    "missing_name": "joint women's ice hockey team",
+    "steps": [
+     "trigger: candidate missing; the referent “joint women's ice hockey team” is verbatim in the source",
+     "search “joint women's ice hockey team”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-president",
+    "occurrence_id": "reddit:comment:epbiabg:3",
+    "missing_name": "the President",
+    "steps": [
+     "trigger: candidate missing; the referent “the President” is verbatim in the source",
+     "search “the President”: 8 item(s), 0 new",
+     "search “We Had Confidence That the President Did Not Commit a Crime We Would Have Said So’”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-president",
+    "occurrence_id": "reddit:comment:epbiabg:5",
+    "missing_name": "the President",
+    "steps": [
+     "trigger: candidate missing; the referent “the President” is verbatim in the source",
+     "search “the President”: 8 item(s), 0 new",
+     "search “We Had Confidence That the President Did Not Commit a Crime We Would Have Said So’”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-president",
+    "occurrence_id": "reddit:post:bufwgf:3",
+    "missing_name": "the President",
+    "steps": [
+     "trigger: candidate missing; the referent “the President” is verbatim in the source",
+     "search “the President”: 8 item(s), 0 new",
+     "search “We Had Confidence That the President Did Not Commit a Crime We Would Have Said So’”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-president",
+    "occurrence_id": "reddit:post:c1lzj9:0",
+    "missing_name": "President",
+    "steps": [
+     "trigger: candidate missing; the referent “President” is verbatim in the source",
+     "search “President”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-his",
+    "occurrence_id": "reddit:comment:dsitmn5:1",
+    "missing_name": "Trump",
+    "steps": [
+     "trigger: candidate missing; the referent “Trump” is verbatim in the source",
+     "search “Trump”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-his",
+    "occurrence_id": "reddit:comment:dsitmn5:5",
+    "missing_name": "Trump",
+    "steps": [
+     "trigger: candidate missing; the referent “Trump” is verbatim in the source",
+     "search “Trump”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-his",
+    "occurrence_id": "reddit:post:9irh40:3",
+    "missing_name": "Trump",
+    "steps": [
+     "trigger: candidate missing; the referent “Trump” is verbatim in the source",
+     "search “Trump”: 8 item(s), 0 new",
+     "search “Trump But”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-kids",
+    "occurrence_id": "reddit:comment:e0ygr3h:3",
+    "missing_name": "kids",
+    "steps": [
+     "trigger: candidate missing; the referent “kids” is verbatim in the source",
+     "search “kids”: 8 item(s), 2 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-kids",
+    "occurrence_id": "reddit:comment:eiecigg:1",
+    "missing_name": "kids",
+    "steps": [
+     "trigger: candidate missing; the referent “kids” is verbatim in the source",
+     "search “kids”: 8 item(s), 2 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-kids",
+    "occurrence_id": "reddit:comment:eo23uqr:1",
+    "missing_name": "kids",
+    "steps": [
+     "trigger: candidate missing; the referent “kids” is verbatim in the source",
+     "search “kids”: 8 item(s), 2 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-kids",
+    "occurrence_id": "reddit:comment:eo24z0p:2",
+    "missing_name": "kids",
+    "steps": [
+     "trigger: candidate missing; the referent “kids” is verbatim in the source",
+     "search “kids”: 8 item(s), 2 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-kids",
+    "occurrence_id": "reddit:comment:epm1lo3:4",
+    "missing_name": "kids",
+    "steps": [
+     "trigger: candidate missing; the referent “kids” is verbatim in the source",
+     "search “kids”: 8 item(s), 2 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-kids",
+    "occurrence_id": "reddit:post:aek0hj:4",
+    "missing_name": "Kids",
+    "steps": [
+     "trigger: candidate missing; the referent “Kids” is verbatim in the source",
+     "search “Kids”: 8 item(s), 2 new",
+     "search “Homeschool Their Kids European Rights Court Rules”: 0 item(s), 0 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-evidence",
+    "occurrence_id": "reddit:comment:ds269m0:5",
+    "missing_name": "the womans facebook conversation history",
+    "steps": [
+     "trigger: candidate missing; the referent “the womans facebook conversation history” is verbatim in the source",
+     "search “the womans facebook conversation history”: 0 item(s), 0 new",
+     "search “Facebook”: 8 item(s), 6 new",
+     "re-asked once over 14 candidates: candidate_missing → candidate_missing"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "reddit-el-evidence",
+    "occurrence_id": "reddit:comment:dt5tzy8:12",
+    "missing_name": "movie plots",
+    "steps": [
+     "trigger: candidate missing; the referent “movie plots” is verbatim in the source",
+     "search “movie plots”: 0 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "mammotab-lincoln",
+    "occurrence_id": "mammotab:NM3WIM8U:6:0",
+    "missing_name": "Lincoln",
+    "steps": [
+     "trigger: candidate missing; the referent “Lincoln” is verbatim in the source",
+     "search “Lincoln”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "mammotab-lincoln",
+    "occurrence_id": "mammotab:OZTPMTCH:34:2",
+    "missing_name": "Lincoln",
+    "steps": [
+     "trigger: candidate missing; the referent “Lincoln” is verbatim in the source",
+     "search “Lincoln”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   },
+   {
+    "case": "mammotab-lincoln",
+    "occurrence_id": "mammotab:TRJ4JCFA:6:0",
+    "missing_name": "Lincoln",
+    "steps": [
+     "trigger: candidate missing; the referent “Lincoln” is verbatim in the source",
+     "search “Lincoln”: 8 item(s), 0 new",
+     "no new verified candidate: the abstention stands"
+    ],
+    "selected": null,
+    "outcome": "abstain_no_candidate_selected"
+   }
+  ]
+ },
+ "nil_R": [
+  {
+   "case": "reddit-el-game",
+   "occurrence_id": "reddit:comment:egvhmuy:4",
+   "baseline": "entity:Q11410",
+   "meaning": "“Lift our game” is an idiom meaning to improve performance or effort, not a reference to an actual game.",
+   "reference": null
+  },
+  {
+   "case": "reddit-el-history",
+   "occurrence_id": "reddit:comment:dynbghx:1",
+   "baseline": "entity:Q131110",
+   "meaning": "The word occurs in the idiom “make their mark on history,” meaning to have a lasting impact or legacy; under the convention, idiomatic occurrences remain unlinked.",
+   "reference": "entity:Q309"
+  }
+ ],
+ "disagreements": {
+  "O": [
+   {
+    "case": "reddit-el-him",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:dxh7o21:2",
+    "outcome": "proposed_repair",
+    "baseline": "nil:",
+    "proposal": "entity:Q557730",
+    "reference": "entity:Q43380465",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "In the thread context, “him” refers to Sean Hannity, the named subject whom the commenter hopes will appear on the news."
+   },
+   {
+    "case": "reddit-el-history",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:envdwzi:2",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q131110",
+    "proposal": "entity:Q865",
+    "reference": "entity:Q309",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“my country’s history” means the past of Taiwan; the writer identifies the country by saying they are Taiwanese."
+   },
+   {
+    "case": "reddit-el-history",
+    "condition": "O",
+    "occurrence_id": "reddit:post:a060qq:5",
+    "outcome": "proposed_repair",
+    "baseline": "nil:",
+    "proposal": "entity:Q1109032",
+    "reference": "entity:Q309",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“college football history” means the historical record of the sport or field of college football."
+   },
+   {
+    "case": "reddit-el-love",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:e15uj5e:0",
+    "outcome": "proposed_repair",
+    "baseline": "nil:",
+    "proposal": "entity:Q313316",
+    "reference": "entity:Q316",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The occurrence directly expresses affection for Lukaku."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:dth7dhj:1",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q2553458",
+    "proposal": "entity:Q42048180",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“The movie” refers to The First Purge, the film identified by the thread title."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:dwh0nn7:5",
+    "outcome": "proposed_repair",
+    "baseline": "nil:",
+    "proposal": "entity:Q834799",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“the movie” refers back to the explicitly mentioned first Pokémon movie."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:eddn31z:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q2608065",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“movie” refers to the particular Lego-based film the commenter expected to appeal only to children, namely The Lego Movie."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:eea4c4s:12",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q52951815",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“this movie” refers to John Wick: Chapter 3 – Parabellum, identified by the thread title."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:ehkjkmb:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q1187607",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“same movie” anaphorically denotes Edge of Tomorrow, the film identified in the thread title."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "O",
+    "occurrence_id": "reddit:post:an5hxz:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q48671183",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Movie” refers to the specifically named Zac Efron Ted Bundy film Extremely Wicked, Shockingly Evil and Vile."
+   },
+   {
+    "case": "mammotab-liberal",
+    "condition": "O",
+    "occurrence_id": "mammotab:LMWTTRPK:34:2",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q23640797",
+    "proposal": "entity:Q241149",
+    "reference": "entity:Q55616818",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1979 row, not the earlier historical party called the Australian Liberal Party."
+   },
+   {
+    "case": "mammotab-liberal",
+    "condition": "O",
+    "occurrence_id": "mammotab:LMWTTRPK:34:4",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q23640797",
+    "proposal": "entity:Q241149",
+    "reference": "entity:Q55616818",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Liberal” denotes the Australian political party affiliation shown for the members in this 1979 row, not the earlier historical party called the Australian Liberal Party."
+   },
+   {
+    "case": "mammotab-netherlands",
+    "condition": "O",
+    "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q55",
+    "proposal": "entity:Q4310949",
+    "reference": "entity:Q55",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Netherlands” denotes the national government associated with the government-data website data.overheid.nl, rather than merely the country."
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "condition": "O",
+    "occurrence_id": "mammotab:SDQMMGHJ:13:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q334634",
+    "proposal": "entity:Q743309",
+    "reference": "entity:Q4608799",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Los Angeles denotes the American League West baseball division winner for 2007, the Los Angeles Angels, not the Dodgers."
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "condition": "O",
+    "occurrence_id": "mammotab:SDQMMGHJ:15:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q334634",
+    "proposal": "entity:Q743309",
+    "reference": "entity:Q3466470",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The Los Angeles entry in the AL West column denotes the Los Angeles Angels, not the Dodgers represented by Los Angeles in the NL West column."
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "condition": "O",
+    "occurrence_id": "mammotab:SDQMMGHJ:21:6",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q65",
+    "proposal": "entity:Q334634",
+    "reference": "entity:Q18151300",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Los Angeles” is the National League West baseball division winner for 2015, denoting the Los Angeles Dodgers rather than the city."
+   },
+   {
+    "case": "reddit-el-president",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:dx3dbh0:4",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q11696",
+    "proposal": "entity:Q22686",
+    "reference": "entity:Q30461",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“the president” denotes the specific officeholder whose lawyer was Michael Cohen; the title identifies that officeholder as Donald Trump."
+   },
+   {
+    "case": "reddit-el-president",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:dxutmgh:6",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q11696",
+    "proposal": "entity:Q30461",
+    "reference": "entity:Q11696",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word states a role formerly held by George H. W. Bush rather than standing for Bush himself."
+   },
+   {
+    "case": "reddit-el-president",
+    "condition": "O",
+    "occurrence_id": "reddit:post:8llg0x:1",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q11696",
+    "proposal": "entity:Q22686",
+    "reference": "entity:Q11696",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The definite title denotes the particular president subject to the judicial ruling about blocking Twitter critics, Donald Trump."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:dx3dbh0:1",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word is used generally for the unspecified proof presumed necessary to obtain approval for the FBI raid."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "O",
+    "occurrence_id": "reddit:comment:em57cj8:8",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word means support in general for the argument that higher state taxes reduce the need for federal taxes, specifically in a California-versus-Texas comparison."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "O",
+    "occurrence_id": "reddit:post:7s6a9z:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q83021",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word means support in general for an alleged link between violent video games and violent behavior; the title asserts that no such support was found."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "O",
+    "occurrence_id": "reddit:post:7s6a9z:5",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q83021",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word means support in general for the theory that video games make players more violent; researchers are reported to have found none."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "O",
+    "occurrence_id": "reddit:post:7ylx3m:7",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Evidence supporting the proposition that self-made millionaires were happier than those who inherited their wealth; no particular evidentiary object is identified."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "O",
+    "occurrence_id": "reddit:post:8dpue5:8",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Support for the proposition that diet-governed gut bacteria could be a key driving force behind osteoarthritis; no particular evidentiary object is named."
+   },
+   {
+    "case": "mammotab-fargo",
+    "condition": "O",
+    "occurrence_id": "mammotab:8GMO7NU8:35:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q5398426",
+    "proposal": "entity:Q15931555",
+    "reference": "entity:Q28146414",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Fargo” denotes the FX television program in which Ewan McGregor portrayed Emmit and Raymond Ray Stussy in 2017."
+   }
+  ],
+  "R": [
+   {
+    "case": "reddit-el-him",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dxh7o21:2",
+    "outcome": "proposed_repair",
+    "baseline": "nil:",
+    "proposal": "entity:Q557730",
+    "reference": "entity:Q43380465",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“him” refers to Sean Hannity, the male subject identified by the thread title whom the commenter hopes someone will bring in for a news appearance."
+   },
+   {
+    "case": "reddit-el-history",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dynbghx:1",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q131110",
+    "proposal": "nil:",
+    "reference": "entity:Q309",
+    "contextual_status": "non_referential",
+    "selection": "not_run",
+    "meaning": "The word occurs in the idiom “make their mark on history,” meaning to have a lasting impact or legacy; under the convention, idiomatic occurrences remain unlinked."
+   },
+   {
+    "case": "reddit-el-history",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:envdwzi:2",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q131110",
+    "proposal": "entity:Q712602",
+    "reference": "entity:Q309",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“My country's history” denotes the particular history of Taiwan; the speaker explicitly identifies as Taiwanese."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dsf55rn:2",
+    "outcome": "proposed_repair",
+    "baseline": "nil:",
+    "proposal": "entity:Q27038847",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The particular forthcoming Star Wars film discussed by the thread: Solo: A Star Wars Story."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dth7dhj:1",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q2553458",
+    "proposal": "entity:Q42048180",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The film promoted by the poster and viral marketing discussed in the thread, The First Purge."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dtjm0t7:4",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q2875",
+    "proposal": "entity:Q23780734",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The film Black Panther, whose Mississippi screening is discussed in the thread."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dwgzweu:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q22000542",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“movie” refers to the specific film under discussion, Ready Player One."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:eea4c4s:12",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q52951815",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“this movie” refers to John Wick: Chapter 3 - Parabellum, the film featured in the thread."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:ehkjkmb:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q1187607",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Same movie” refers to Edge of Tomorrow, with the comment discussing its naming and marketing."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:ehkjkmb:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q1187607",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“This new movie” refers to the same specifically discussed film, Edge of Tomorrow, imagined as newly named and marketed to new fans."
+   },
+   {
+    "case": "reddit-el-movie",
+    "condition": "R",
+    "occurrence_id": "reddit:post:an5hxz:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q573998",
+    "proposal": "entity:Q48671183",
+    "reference": "entity:Q11424",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The mention refers to the specifically titled Ted Bundy film Extremely Wicked, Shockingly Evil and Vile."
+   },
+   {
+    "case": "mammotab-liberal",
+    "condition": "R",
+    "occurrence_id": "mammotab:LMWTTRPK:31:2",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q23640797",
+    "proposal": "entity:Q241149",
+    "reference": "entity:Q55616818",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Political-party affiliation of Fred Grimwade in 1970."
+   },
+   {
+    "case": "mammotab-liberal",
+    "condition": "R",
+    "occurrence_id": "mammotab:LMWTTRPK:31:4",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q23640797",
+    "proposal": "entity:Q241149",
+    "reference": "entity:Q55616818",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Political-party affiliation of Jock Granter in 1970."
+   },
+   {
+    "case": "mammotab-liberal",
+    "condition": "R",
+    "occurrence_id": "mammotab:LMWTTRPK:34:2",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q23640797",
+    "proposal": "entity:Q241149",
+    "reference": "entity:Q55616818",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Liberal” denotes the Australian political party affiliated with the member in this 1979 row."
+   },
+   {
+    "case": "mammotab-liberal",
+    "condition": "R",
+    "occurrence_id": "mammotab:LMWTTRPK:34:4",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q23640797",
+    "proposal": "entity:Q241149",
+    "reference": "entity:Q55616818",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Liberal” denotes the Australian political party affiliated with Bruce Reid in this 1979 row."
+   },
+   {
+    "case": "mammotab-netherlands",
+    "condition": "R",
+    "occurrence_id": "mammotab:YDJD2ZDJ:65:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q55",
+    "proposal": "entity:Q4310949",
+    "reference": "entity:Q55",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Because the column is Government and the row gives the official data.overheid.nl website, “Netherlands” denotes the national government rather than merely the country."
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "condition": "R",
+    "occurrence_id": "mammotab:SDQMMGHJ:13:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q334634",
+    "proposal": "entity:Q743309",
+    "reference": "entity:Q4608799",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "In the 2007 AL West column, Los Angeles denotes the Los Angeles Angels baseball team, not the Dodgers."
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "condition": "R",
+    "occurrence_id": "mammotab:SDQMMGHJ:15:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q334634",
+    "proposal": "entity:Q743309",
+    "reference": "entity:Q3466470",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The AL West occurrence of Los Angeles denotes the Los Angeles Angels; the separate NL West occurrence denotes the Dodgers."
+   },
+   {
+    "case": "mammotab-los-angeles",
+    "condition": "R",
+    "occurrence_id": "mammotab:SDQMMGHJ:21:6",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q65",
+    "proposal": "entity:Q334634",
+    "reference": "entity:Q18151300",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Los Angeles” denotes the Los Angeles National League baseball club in the NL West for 2015, i.e. the Los Angeles Dodgers, rather than the city itself."
+   },
+   {
+    "case": "reddit-el-president",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dx3dbh0:4",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q11696",
+    "proposal": "entity:Q22686",
+    "reference": "entity:Q30461",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "A definite reference to Donald Trump in the phrase describing Michael Cohen as a lawyer to the president."
+   },
+   {
+    "case": "reddit-el-president",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dxutmgh:6",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q11696",
+    "proposal": "entity:Q30461",
+    "reference": "entity:Q11696",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "A general description of George H. W. Bush having held the role of president, rather than “president” standing in for him."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:dx3dbh0:1",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word is used generally for whatever supporting information would be required to obtain approval for the described raid; no particular item of evidence is named."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "R",
+    "occurrence_id": "reddit:comment:em57cj8:8",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The commenter asks generally for supporting information for the argument about state and federal taxes; no particular evidence is named."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "R",
+    "occurrence_id": "reddit:post:7s6a9z:0",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q83021",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word is used generally for information that would support a link between violent video games and behavior; the title says none was found."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "R",
+    "occurrence_id": "reddit:post:7s6a9z:5",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q83021",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "The word is used generally for information that would support the theory that video games make players more violent; the researchers reportedly found none."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "R",
+    "occurrence_id": "reddit:post:7ylx3m:7",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Information or findings supporting the conclusion that self-made millionaires were happier than those who inherited wealth; no separately named evidentiary entity is identified."
+   },
+   {
+    "case": "reddit-el-evidence",
+    "condition": "R",
+    "occurrence_id": "reddit:post:8dpue5:8",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q1347572",
+    "proposal": "entity:Q176763",
+    "reference": "entity:Q1347572",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "Research findings supporting the claim that diet-governed gut bacteria could drive osteoarthritis; the text does not name a distinct evidentiary entity."
+   },
+   {
+    "case": "mammotab-fargo",
+    "condition": "R",
+    "occurrence_id": "mammotab:8GMO7NU8:35:3",
+    "outcome": "proposed_repair",
+    "baseline": "entity:Q5398426",
+    "proposal": "entity:Q15931555",
+    "reference": "entity:Q28146414",
+    "contextual_status": "applies",
+    "selection": "selected",
+    "meaning": "“Fargo” is the FX television program in which Ewan McGregor played Emmit and Raymond Ray Stussy."
+   }
+  ]
+ }
+}

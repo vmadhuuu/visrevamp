@@ -1,0 +1,244 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-fire",
+ "convention": {
+  "statement": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word fire",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “fire”. Resolve its referent contextually: use a specific entity when the mention names or stands for one, otherwise use the general concept fire (Q3196) for the general sense. Interjections, forms of address, idiomatic uses, and occurrences whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "fire"
+    ],
+    "clause": "the word fire",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “fire” refers in the comment or thread: a particular work, event, organization, person, or group when applicable; otherwise the general concept fire (Q3196).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196).",
+    "kind": "target",
+    "clause": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “fire” to the particular referent established by its context, use the general fire concept for ordinary combustion, and leave nonreferential or unresolved uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Fire breaks out”: a particular incident (The mention identifies a specific fire occurring at a named place): Link to the particular fire event established by the title and thread. Example: “Fire breaks out at historic Notre-Dame cathedral”.",
+    "kind": "target",
+    "clause": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “on fire” or “set fire”: ordinary combustion (The mention expresses actual burning generally rather than naming a distinct established event): Link to the general concept fire (Wikidata Q3196). Example: “850 year old building, it's been on fire a few times before. It'll survive”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “opens fire”: part of an idiom (The mention occurs in the fixed expression “open fire,” meaning to begin shooting): Leave the mention unlinked because it is part of an idiom. Example: “multiple injured after Venezuelan national guard opens fire on opposition supporters”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “fire Mueller”: dismiss someone (The mention is a verb meaning to remove a person from employment or office, not combustion): Leave it unlinked because it does not denote fire and no linkable referent is established. Example: “Given enough time, ~~I think~~ he will fire Mueller”.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:inferred:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “fire” to the particular referent established by its context, use the general fire concept for ordinary combustion, and leave nonreferential or unresolved uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Fire breaks out”: a particular incident",
+    "description": "The mention identifies a specific fire occurring at a named place.",
+    "occurrence_ids": [
+     "reddit:post:bdilj8:0"
+    ],
+    "treatment": "Link to the particular fire event established by the title and thread.",
+    "basis": "stated",
+    "clause": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196).",
+    "literal_treatment": "",
+    "quote": "Fire breaks out at historic Notre-Dame cathedral",
+    "quote_occurrence_id": "reddit:post:bdilj8:0",
+    "requirement": {
+     "text": "Usage “Fire breaks out”: a particular incident (The mention identifies a specific fire occurring at a named place): Link to the particular fire event established by the title and thread. Example: “Fire breaks out at historic Notre-Dame cathedral”.",
+     "kind": "target",
+     "clause": "“fire” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fire (Wikidata Q3196).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“on fire” or “set fire”: ordinary combustion",
+    "description": "The mention expresses actual burning generally rather than naming a distinct established event.",
+    "occurrence_ids": [
+     "reddit:comment:ekyfkkz:2",
+     "reddit:post:7veu4r:2"
+    ],
+    "treatment": "Link to the general concept fire (Wikidata Q3196).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "850 year old building, it's been on fire a few times before. It'll survive",
+    "quote_occurrence_id": "reddit:comment:ekyfkkz:2",
+    "requirement": {
+     "text": "Usage “on fire” or “set fire”: ordinary combustion (The mention expresses actual burning generally rather than naming a distinct established event): Link to the general concept fire (Wikidata Q3196). Example: “850 year old building, it's been on fire a few times before. It'll survive”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“opens fire”: part of an idiom",
+    "description": "The mention occurs in the fixed expression “open fire,” meaning to begin shooting.",
+    "occurrence_ids": [
+     "reddit:post:9ahlj3:1",
+     "reddit:post:atihi3:3"
+    ],
+    "treatment": "Leave the mention unlinked because it is part of an idiom.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "multiple injured after Venezuelan national guard opens fire on opposition supporters",
+    "quote_occurrence_id": "reddit:post:atihi3:3",
+    "requirement": {
+     "text": "Usage “opens fire”: part of an idiom (The mention occurs in the fixed expression “open fire,” meaning to begin shooting): Leave the mention unlinked because it is part of an idiom. Example: “multiple injured after Venezuelan national guard opens fire on opposition supporters”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“fire Mueller”: dismiss someone",
+    "description": "The mention is a verb meaning to remove a person from employment or office, not combustion.",
+    "occurrence_ids": [
+     "reddit:comment:dt91czu:0"
+    ],
+    "treatment": "Leave it unlinked because it does not denote fire and no linkable referent is established.",
+    "basis": "inferred",
+    "clause": "",
+    "literal_treatment": "",
+    "quote": "Given enough time, ~~I think~~ he will fire Mueller",
+    "quote_occurrence_id": "reddit:comment:dt91czu:0",
+    "requirement": {
+     "text": "Usage “fire Mueller”: dismiss someone (The mention is a verb meaning to remove a person from employment or office, not combustion): Leave it unlinked because it does not denote fire and no linkable referent is established. Example: “Given enough time, ~~I think~~ he will fire Mueller”.",
+     "kind": "target",
+     "clause": "",
+     "origin": "intent:inferred:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “fire” to the particular referent established by its context, use the general fire concept for ordinary combustion, and leave nonreferential or unresolved uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 6,
+  "total": 6,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 14.423,
+  "P1": 10.479,
+  "fidelity": 6.282
+ },
+ "recorded_at": "2026-11-21T07:50:49+00:00"
+}

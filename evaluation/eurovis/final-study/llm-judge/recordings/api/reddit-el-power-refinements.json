@@ -1,0 +1,204 @@
+{
+ "037e7b8bdf4c4a93dc1388b9": {
+  "challenge": {
+   "feedback": "\"can power engines\" is a verb about fuel, not the printed concept, the ability to influence others.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:post:7o8ncn:1"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the word power",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "power"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "authority": "human",
+      "clause": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "As the reviewer wrote: ““power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).”"
+     },
+     {
+      "authority": "human",
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "convention.granularity",
+      "text": "the entity referred to; the general concept only for the general sense"
+     },
+     {
+      "authority": "human",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "convention.statement",
+      "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "",
+      "kind": "target",
+      "origin": "intent:principle",
+      "text": "The reviewer's intent: Link “power” to the specific thing or group it denotes when context establishes one, use the general power concept for generic senses, and otherwise leave it unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k1",
+      "text": "Usage “power”: the general sense (The word describes energy, capacity, influence, or control without naming a particular entity): Link generic uses to the general concept power (Wikidata Q25107). Example: “keeping it on and idle, it'll consume power . and controllers can also do”."
+     },
+     {
+      "authority": "agent",
+      "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+      "kind": "target",
+      "origin": "intent:stated:k2",
+      "text": "Usage “in power”: the contextually identified authorities (The phrase stands for the people or group governing the country discussed in the thread): Link to the governing people or group identifiable from the comment and thread context. Example: “out. I can't believe no one in power is taking the climate crisis seriously.”."
+     },
+     {
+      "authority": "agent",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "target",
+      "origin": "intent:stated:k3",
+      "text": "Usage “power shot”: part of a descriptive phrase (The word modifies “shot” rather than independently referring to an entity or concept): Leave unlinked when “power” only forms part of a phrase and has no independent referent. Example: “try to get up, taking another uncontested power shot to the head and slumping”."
+     },
+     {
+      "authority": "refinement",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "challenge:wrong_target",
+      "text": "When “power” is used as a verb meaning to supply energy to or make something operate, it does not independently refer to an entity or to the general concept power and must stay unlinked."
+     }
+    ],
+    "summary": "Govern every occurrence of the word “power”: link it contextually to the specific entity it denotes, use the general concept power (Q25107) for a general sense, and leave it unlinked when it has no referent or the referent cannot be established.",
+    "target": {
+     "clause": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).",
+     "constraints": [],
+     "contextual": true,
+     "description": "The entity to which “power” refers in the comment or thread, using the general concept power (Q25107) only when no specific entity is denoted.",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "This is a meaningful semantic distinction: verbal “power” meaning to supply energy or make something operate does not independently refer to the general concept power or to a specific entity. Under the reviewer’s convention, it therefore has no referent and must remain unlinked. The distinction is semantic and cannot safely be reduced to neighboring words such as “engines.” No accepted positive example conflicts with this refinement.",
+   "outcome": "refinement",
+   "rationale": "The smallest reusable change is an unlink semantic requirement for the verbal, non-referential use. A lexical predicate based on “engines,” “fuel,” the title, or subreddit would overfit this occurrence and would not express the intended semantic distinction. The target rule remains correct for referential and genuinely generic nominal uses.",
+   "why_included": "The occurrence matched the declarative scope because its surface is “power.” Contextual inference then treated the verb meaning “supply energy to make engines operate” as a general sense and selected power (Q25107)."
+  }
+ },
+ "07e26da6c80d1707250ed193": {
+  "challenge": {
+   "feedback": "\"lots of things can power an internal combustion engine\" is a verb meaning to drive an engine; it does not refer to the printed concept, the ability to influence others.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:ds7npa2:5"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the word power",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "power"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "authority": "human",
+      "clause": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "As the reviewer wrote: ““power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).”"
+     },
+     {
+      "authority": "human",
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "convention.granularity",
+      "text": "the entity referred to; the general concept only for the general sense"
+     },
+     {
+      "authority": "human",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "convention.statement",
+      "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "",
+      "kind": "target",
+      "origin": "intent:principle",
+      "text": "The reviewer's intent: Link “power” to the specific thing or group it denotes when context establishes one, use the general power concept for generic senses, and otherwise leave it unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k1",
+      "text": "Usage “power”: the general sense (The word describes energy, capacity, influence, or control without naming a particular entity): Link generic uses to the general concept power (Wikidata Q25107). Example: “keeping it on and idle, it'll consume power . and controllers can also do”."
+     },
+     {
+      "authority": "agent",
+      "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+      "kind": "target",
+      "origin": "intent:stated:k2",
+      "text": "Usage “in power”: the contextually identified authorities (The phrase stands for the people or group governing the country discussed in the thread): Link to the governing people or group identifiable from the comment and thread context. Example: “out. I can't believe no one in power is taking the climate crisis seriously.”."
+     },
+     {
+      "authority": "agent",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "target",
+      "origin": "intent:stated:k3",
+      "text": "Usage “power shot”: part of a descriptive phrase (The word modifies “shot” rather than independently referring to an entity or concept): Leave unlinked when “power” only forms part of a phrase and has no independent referent. Example: “try to get up, taking another uncontested power shot to the head and slumping”."
+     },
+     {
+      "authority": "refinement",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "challenge.feedback",
+      "text": "When “power” is used as a verb meaning to supply the energy needed to operate or drive something, rather than referring to an entity or to the general concept power, it stays unlinked."
+     }
+    ],
+    "summary": "Govern every occurrence of the word “power”: link it contextually to the specific entity it denotes, use the general concept power (Q25107) for a general sense, and leave it unlinked when it has no referent or the referent cannot be established.",
+    "target": {
+     "clause": "“power” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept power (Wikidata Q25107).",
+     "constraints": [],
+     "contextual": true,
+     "description": "The entity to which “power” refers in the comment or thread, using the general concept power (Q25107) only when no specific entity is denoted.",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "The counterexample establishes a semantic distinction between “power” used referentially or as the general noun concept and “power” used as a verb meaning to supply the energy needed to operate or drive something. In the latter use, it does not refer to the general concept or another linkable entity and must remain unlinked. There are no explicitly accepted positive examples to compare against; the stored generic example is an agent interpretation rather than an approved example. This distinction cannot be stated reliably using the available deterministic fields without overfitting to neighboring words such as “engine,” so it is represented as a semantic unlink requirement.",
+   "outcome": "refinement",
+   "rationale": "The smallest reusable change is an authoritative semantic unlink requirement for the nonreferential verbal sense. A target correction is inappropriate because the reviewer requires NIL, and a lexical predicate based on “engine” or adjacent wording would overfit the single occurrence rather than capture the intended semantic distinction.",
+   "why_included": "The occurrence matched the sole applicability predicate because its surface is “power.” Contextual inference then treated the verb meaning “supply energy to/drive an engine” as a generic use of power and selected the general concept Q25107."
+  }
+ }
+}

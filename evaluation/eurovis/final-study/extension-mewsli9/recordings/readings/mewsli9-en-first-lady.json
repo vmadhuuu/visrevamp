@@ -1,0 +1,166 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-first-lady",
+ "convention": {
+  "statement": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept First Lady (Wikidata Q203184). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word First Lady",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the words “First Lady.” Resolve the mention contextually to the specific work, event, organization, person, or group it denotes; use the general concept first lady (Q203184) only for a genuinely general sense. Nonreferential uses and uses whose referent cannot be established must carry no link.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "First Lady"
+    ],
+    "clause": "the word First Lady",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “First Lady” in the article: a particular work, event, organization, person, or group when context identifies one; otherwise the general concept first lady (Q203184) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept First Lady (Wikidata Q203184)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept First Lady (Wikidata Q203184).",
+    "kind": "target",
+    "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept First Lady (Wikidata Q203184).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “First Lady” followed by the officeholder’s name (The title directly introduces a specifically named person): Link to the person named immediately after “First Lady.”. Example: “October 23, 2007 United States First Lady Laura Bush was in Saudi Arabia”.",
+    "kind": "target",
+    "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “former First Lady” followed by the person’s name (The modified former title directly identifies a specifically named person): Link to the person named immediately after the former title. Example: “Nevada, former Governor Mitt Romney and former First Lady Hillary Clinton won the Republican and”.",
+    "kind": "target",
+    "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “First Lady” to the specific person it identifies in context, using the general concept only for genuinely generic uses and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“First Lady” followed by the officeholder’s name",
+    "description": "The title directly introduces a specifically named person.",
+    "occurrence_ids": [
+     "mewsli:en-119533:13",
+     "mewsli:en-83104:0"
+    ],
+    "treatment": "Link to the person named immediately after “First Lady.”",
+    "basis": "stated",
+    "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "October 23, 2007 United States First Lady Laura Bush was in Saudi Arabia",
+    "quote_occurrence_id": "mewsli:en-83104:0",
+    "requirement": {
+     "text": "Usage “First Lady” followed by the officeholder’s name (The title directly introduces a specifically named person): Link to the person named immediately after “First Lady.”. Example: “October 23, 2007 United States First Lady Laura Bush was in Saudi Arabia”.",
+     "kind": "target",
+     "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule by linking the title mention to the specific person it identifies in context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“former First Lady” followed by the person’s name",
+    "description": "The modified former title directly identifies a specifically named person.",
+    "occurrence_ids": [
+     "mewsli:en-96653:4"
+    ],
+    "treatment": "Link to the person named immediately after the former title.",
+    "basis": "stated",
+    "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Nevada, former Governor Mitt Romney and former First Lady Hillary Clinton won the Republican and",
+    "quote_occurrence_id": "mewsli:en-96653:4",
+    "requirement": {
+     "text": "Usage “former First Lady” followed by the person’s name (The modified former title directly identifies a specifically named person): Link to the person named immediately after the former title. Example: “Nevada, former Governor Mitt Romney and former First Lady Hillary Clinton won the Republican and”.",
+     "kind": "target",
+     "clause": "“First Lady” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a former-title construction by linking the mention to the specific named person."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “First Lady” to the specific person it identifies in context, using the general concept only for genuinely generic uses and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "specific entity (a particular work, event, organization, person or group)",
+   "explanation": "It limits specific targets to people, omitting works, events, organizations, and groups that “First Lady” may name or stand for."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.681,
+  "P1": 8.879,
+  "fidelity": 5.332
+ },
+ "recorded_at": "2026-11-26T06:05:40+00:00"
+}

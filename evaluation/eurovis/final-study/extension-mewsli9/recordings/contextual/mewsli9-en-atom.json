@@ -1,0 +1,107 @@
+{
+ "checks": {},
+ "choices": {
+  "965f0938c828585e66dbc162": {
+   "decision": "select",
+   "entity_id": "Q9121",
+   "evidence": [
+    "A subatomic particle is an elementary or composite particle smaller than an atom.",
+    "Subatomic particles include the atomic constituents electrons, protons, and neutrons."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-120489:55",
+   "reason": "The mention is used in the general scientific sense of an atom, matching Q9121."
+  },
+  "ed11375d88127aca0f89ef9a": {
+   "decision": "select",
+   "entity_id": "Q267956",
+   "evidence": [
+    "Google Reader, which is an aggregator for web feeds.",
+    "The browser-based reader lets users add RSS and Atom feeds and search for them too."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-23777:0",
+   "reason": "In the web-feed context, “Atom” denotes the Atom Syndication Format, matching Q267956 rather than the text editor or scientific concept."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "5417f667663d5a4101d66b4c": {
+   "applicability": "applies",
+   "contextual_meaning": "“Atom” is part of the name of the Atom web-feed format supported by Google Reader, not the Atom text editor or the scientific concept.",
+   "evidence": [
+    "Google Reader, which is an aggregator for web feeds.",
+    "The browser-based reader lets users add RSS and Atom feeds and search for them too."
+   ],
+   "intended_target_description": "The Atom web-feed syndication format.",
+   "occurrence_id": "mewsli:en-23777:0",
+   "retrieval_hints": {
+    "attributes": [
+     "supported by Google Reader",
+     "used for web feeds"
+    ],
+    "names": [
+     "Atom",
+     "Atom feeds"
+    ],
+    "relationships": [
+     "offered alongside RSS feeds in Google Reader"
+    ],
+    "types": [
+     "web-feed format",
+     "web syndication format"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bb4811c8958d72a9b4969565": {
+   "applicability": "applies",
+   "contextual_meaning": "“atom” is used in its general scientific sense as a unit of matter and a size comparison.",
+   "evidence": [
+    "information, if reduced in size smaller than an atom, can be stored in more compact form than previously thought."
+   ],
+   "intended_target_description": "The general scientific concept of an atom.",
+   "occurrence_id": "mewsli:en-120489:17",
+   "retrieval_hints": {
+    "attributes": [
+     "used as a scale for subatomic size"
+    ],
+    "names": [
+     "atom"
+    ],
+    "relationships": [],
+    "types": [
+     "physical concept",
+     "constituent of matter"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c5e35b2f9d1778e6b2080e27": {
+   "applicability": "applies",
+   "contextual_meaning": "“atom” denotes the general scientific concept in a definition comparing subatomic particles with atoms.",
+   "evidence": [
+    "A subatomic particle is an elementary or composite particle smaller than an atom.",
+    "Subatomic particles include the atomic constituents electrons, protons, and neutrons."
+   ],
+   "intended_target_description": "The general scientific concept of an atom.",
+   "occurrence_id": "mewsli:en-120489:55",
+   "retrieval_hints": {
+    "attributes": [
+     "larger than the subatomic particles discussed"
+    ],
+    "names": [
+     "atom"
+    ],
+    "relationships": [
+     "has atomic constituents including electrons, protons, and neutrons"
+    ],
+    "types": [
+     "physical concept",
+     "constituent of matter"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

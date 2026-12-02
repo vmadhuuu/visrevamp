@@ -1,0 +1,175 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mammotab-richmond",
+ "convention": {
+  "statement": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Richmond",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose entire value is “Richmond,” use the table context to identify the specific same-named entity denoted by the cell. If the table does not establish a unique entity, preserve the existing annotation rather than guessing.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Richmond"
+    ],
+    "clause": "cells whose value is Richmond",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Richmond” in its table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the existing annotation unchanged.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Identify the entity denoted by the cell from its table context, including the column header, caption, and rest of the row.",
+    "kind": "target",
+    "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which entity is meant, do not make a new linking decision; preserve the cell’s current state.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Richmond” cell to the specific entity indicated by its table context, and leave it unlinked when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Richmond” in a riding row (The mention identifies the riding associated with a candidate and party): Use the riding entity established by the table heading and the candidate-and-party row; otherwise leave the cell unlinked. Example: “Riding Riding: Léonel Beaudoin; Social Credit Party Richmond”.",
+    "kind": "target",
+    "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Richmond” in a city-and-venue row (The mention supplies a city alongside a dated event and its venue): Use the place entity established by the City column, country, and venue; otherwise leave the cell unlinked. Example: “City Date: August 23, 2009; United States; Venue: Richmond Coliseum Richmond”.",
+    "kind": "target",
+    "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Richmond” cell to the specific entity indicated by its table context, and leave it unlinked when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Richmond” in a riding row",
+    "description": "The mention identifies the riding associated with a candidate and party.",
+    "occurrence_ids": [
+     "mammotab:58PBNSGQ:53:0",
+     "mammotab:AHRXXWAU:55:2",
+     "mammotab:HIQTTJZY:61:2",
+     "mammotab:N3EXNLWE:56:2"
+    ],
+    "treatment": "Use the riding entity established by the table heading and the candidate-and-party row; otherwise leave the cell unlinked.",
+    "basis": "stated",
+    "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Riding Riding: Léonel Beaudoin; Social Credit Party Richmond",
+    "quote_occurrence_id": "mammotab:58PBNSGQ:53:0",
+    "requirement": {
+     "text": "Usage “Richmond” in a riding row (The mention identifies the riding associated with a candidate and party): Use the riding entity established by the table heading and the candidate-and-party row; otherwise leave the cell unlinked. Example: “Riding Riding: Léonel Beaudoin; Social Credit Party Richmond”.",
+     "kind": "target",
+     "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A riding is a possible specific entity denoted by the cell, and the statement conditions linking on the table establishing that identity."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Richmond” in a city-and-venue row",
+    "description": "The mention supplies a city alongside a dated event and its venue.",
+    "occurrence_ids": [
+     "mammotab:WMPAN04J:30:1"
+    ],
+    "treatment": "Use the place entity established by the City column, country, and venue; otherwise leave the cell unlinked.",
+    "basis": "stated",
+    "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "City Date: August 23, 2009; United States; Venue: Richmond Coliseum Richmond",
+    "quote_occurrence_id": "mammotab:WMPAN04J:30:1",
+    "requirement": {
+     "text": "Usage “Richmond” in a city-and-venue row (The mention supplies a city alongside a dated event and its venue): Use the place entity established by the City column, country, and venue; otherwise leave the cell unlinked. Example: “City Date: August 23, 2009; United States; Venue: Richmond Coliseum Richmond”.",
+     "kind": "target",
+     "clause": "A table cell “Richmond” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a place usage using relevant table context and retains the unresolved-cell exception."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Richmond” cell to the specific entity indicated by its table context, and leave it unlinked when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the table-context disambiguation rule and the instruction to leave unresolved cells unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.833,
+  "P1": 8.484,
+  "fidelity": 5.129
+ },
+ "recorded_at": "2026-11-21T07:56:57+00:00"
+}

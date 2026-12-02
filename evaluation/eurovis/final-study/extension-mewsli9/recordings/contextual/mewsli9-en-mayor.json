@@ -1,0 +1,150 @@
+{
+ "checks": {},
+ "choices": {
+  "09e01e96ecbe356deb791fb8": {
+   "decision": "select",
+   "entity_id": "Q1343350",
+   "evidence": [
+    "Former Salt Lake City, Utah mayor and human rights activist Rocky Anderson"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-318322:1",
+   "reason": "The occupational title identifies Rocky Anderson, the American politician."
+  },
+  "2925066f271bc5e0d12a4161": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Its current Mayor is Roberto Córdova Carreño"
+   ],
+   "missing_referent_name": "Roberto Córdova Carreño",
+   "occurrence_id": "mewsli:en-215128:1",
+   "reason": "The mention stands for the specifically identified incumbent, Roberto Córdova Carreño. The candidates include the office of mayor of Pichilemu but not the person."
+  },
+  "5a938c08343b954143a91abf": {
+   "decision": "select",
+   "entity_id": "Q180589",
+   "evidence": [
+    "Former London Mayor Boris Johnson, a leading proponent of Brexit"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-2794166:43",
+   "reason": "The title directly identifies Boris Johnson, and Q180589 is the candidate for that person."
+  },
+  "c75648cc328f6ccb795794d6": {
+   "decision": "select",
+   "entity_id": "Q74144",
+   "evidence": [
+    "Bern mayor Alexander Tschäppät"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-9259:8",
+   "reason": "The occupational title directly identifies Alexander Tschäppät, whose candidate is described as Mayor of Bern."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "2fb5a0688554d95a2abb6ce6": {
+   "applicability": "applies",
+   "contextual_meaning": "“mayor” is the occupational title identifying Alexander Tschäppät.",
+   "evidence": [
+    "Bern mayor Alexander Tschäppät"
+   ],
+   "intended_target_description": "Alexander Tschäppät, identified as the mayor of Bern.",
+   "occurrence_id": "mewsli:en-9259:8",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Alexander Tschäppät"
+    ],
+    "relationships": [
+     "mayor of Bern",
+     "spoke during the Saturday and Sunday period of protests"
+    ],
+    "types": [
+     "person",
+     "mayor"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "35ee60283bba94424e3034ee": {
+   "applicability": "applies",
+   "contextual_meaning": "“Mayor” denotes the current mayor of Pichilemu, explicitly identified as Roberto Córdova Carreño.",
+   "evidence": [
+    "Pichilemu is a coastal city in the O'Higgins Region of Chile",
+    "Its current Mayor is Roberto Córdova Carreño"
+   ],
+   "intended_target_description": "Roberto Córdova Carreño, the current mayor of Pichilemu at the time of the 2010 article.",
+   "occurrence_id": "mewsli:en-215128:1",
+   "retrieval_hints": {
+    "attributes": [
+     "current mayor at the time of the article"
+    ],
+    "names": [
+     "Roberto Córdova Carreño"
+    ],
+    "relationships": [
+     "mayor of Pichilemu",
+     "elected internally by the Councillors of the city in September 2009"
+    ],
+    "types": [
+     "person",
+     "mayor"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "38bfcd78e1a4f95d4acfb25a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Mayor” is Boris Johnson's former occupational title and therefore identifies Boris Johnson.",
+   "evidence": [
+    "Former London Mayor Boris Johnson, a leading proponent of Brexit"
+   ],
+   "intended_target_description": "Boris Johnson, identified as a former Mayor of London.",
+   "occurrence_id": "mewsli:en-2794166:43",
+   "retrieval_hints": {
+    "attributes": [
+     "leading proponent of Brexit"
+    ],
+    "names": [
+     "Boris Johnson"
+    ],
+    "relationships": [
+     "former mayor of London"
+    ],
+    "types": [
+     "person",
+     "former mayor"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c0cd216445c1f7ee9caa4e74": {
+   "applicability": "applies",
+   "contextual_meaning": "“mayor” is a former occupational title identifying Rocky Anderson.",
+   "evidence": [
+    "Former Salt Lake City, Utah mayor and human rights activist Rocky Anderson"
+   ],
+   "intended_target_description": "Rocky Anderson, identified as a former mayor of Salt Lake City, Utah.",
+   "occurrence_id": "mewsli:en-318322:1",
+   "retrieval_hints": {
+    "attributes": [
+     "presidential candidate announced in 2011"
+    ],
+    "names": [
+     "Rocky Anderson"
+    ],
+    "relationships": [
+     "former mayor of Salt Lake City, Utah"
+    ],
+    "types": [
+     "person",
+     "former mayor",
+     "human rights activist"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

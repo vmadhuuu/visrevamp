@@ -1,0 +1,342 @@
+{
+ "_note": "FROZEN before any inference of the final study and before any held-out reference of the new population was read. Written 2026-11-21. Earlier packages (evaluation/eurovis/, revision1/, final-corrections/) are not modified. Changing any rule here after inference invalidates the comparison; an amendment must be appended to `amendments` with its time and reason.",
+ "frozen_at": "2026-11-21",
+ "author": "the authors' AI assistant (Claude), on the authors' behalf; flagged for author confirmation",
+ "code": {
+  "base_commit": "2edf7370d1ff0b977ecfd78eb965687888aceb56",
+  "working_tree": "uncommitted changes on branch v2 (Revision 1 + final corrections); the evaluated code is identified by these digests (sha256, first 16 hex)",
+  "source_sha256_16": {
+   "backend/app/reference_planner/intent.py": "bbf4d383ac9dba86",
+   "backend/app/reference_planner/compiler.py": "4ccd767cf9c29d4e",
+   "backend/app/reference_planner/contextual.py": "be8aecceae20e604",
+   "backend/app/reference_planner/compilation.py": "31b8dc17bc100e44",
+   "backend/app/reference_planner/refinement.py": "e40d183b4349a329",
+   "backend/app/reference_planner/interpretation.py": "6b7c2b8b01f477e1",
+   "backend/app/reference_planner/kg.py": "e55c01ef75551b16",
+   "backend/app/reference_planner/interpretations.py": "0b94ef78cbdf614c",
+   "backend/app/reference_planner/cases.py": "1bc84284309989a9",
+   "backend/app/api/reference_planner.py": "f9aae3ccb9cf6819",
+   "frontend/src/views/petal-graph/consequence/RefinementWorkspace.tsx": "08635220dadc5741",
+   "frontend/src/views/petal-graph/consequence/ConsequenceOverlay.tsx": "198c45cc5452c5e2",
+   "frontend/src/views/petal-graph/consequence/ChallengeDrawer.tsx": "b454f7337d777e71"
+  },
+  "relation_to_revision1": "intent, compiler, contextual, interpretation, kg and interpretations are byte-identical to Revision 1's revised code (R); compilation, refinement and the API differ only by the final-corrections changes (decision 309: outside_scope action, expectation check, routed actions)."
+ },
+ "model": {
+  "provider": "OpenAI Responses API, structured output",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "temperature": "provider default (not settable); no seed exists, so every answer is recorded by dependency key and replayed",
+  "prompt_versions": {
+   "intent": "intent-map-v3",
+   "fidelity": "intent-fidelity-v1",
+   "P1": "convention-compiler-v6+intent-v2",
+   "P2a": "contextual-assess-v2",
+   "P2b": "contextual-select-v2",
+   "P2_check": "contextual-requirement-v1",
+   "P3": "counterexample-refinement-v1"
+  },
+  "no_tuning": "No prompt, model, threshold or retrieval setting is changed for or during this study."
+ },
+ "licensing": {
+  "provider_inference": "Only datasets whose manifest allows provider inference are sent: Reddit EL (CC BY 4.0) and MAmmoTab (CC BY-SA). AIDA CoNLL-YAGO and MSNBC are never sent. Mewsli-9 is not authorized in its manifest and is NOT used (authorizing it is a project decision, not taken here).",
+  "assertion": "the inference script asserts provider_policy(case) is allowed for every case"
+ },
+ "population": {
+  "_principle": "Label-blind: the repository's own builders rank repair opportunities by the EXISTING annotator's inconsistency and uncertainty only (docs/decisions.md 268, 302). No benchmark gold, reference, model output or earlier result is read to choose cases. Cases are taken in rank order after those already used, subject to the predeclared inclusion rules below.",
+  "text": {
+   "dataset": "Reddit EL (Botzer et al.), baseline under repair = ReFinED aida_model (local)",
+   "builder": "backend/scripts/build_text_dataset_fixtures.py, label_blind_priority, MIN_MENTIONS = 3",
+   "ranks_considered": "22-70 (ranks 1-21 are the earlier evaluations' development and held-out cases)",
+   "inclusion_rules": [
+    "R1 word class: the surface must be a personal pronoun (pronoun template) or a common noun whose dominant everyday sense is a noun (noun template). Verbs and verb forms (win, killed, fired, kill, killing), adjectives (public, male, good), interjections (fuck), discourse markers (edit) and proper names (ryan, black-panther) are excluded: no template applies.",
+    "R2 no earlier use: a surface that appears in any earlier fixture, test, recording or committed version of the repository is excluded (administration, investigation: they were in the earlier gold-selected build), as is a contraction or lemma variant of an earlier case (he-s ~ he; year ~ years; gun ~ guns, which was in the gold-selected build).",
+    "R3 one convention per lemma: when two surfaces share a lemma, only the higher-ranked one is kept (school over schools; job over jobs).",
+    "R4 instantiable noun convention: the noun template names the word's general concept. The researcher picks, from the WORD ALONE and Wikidata's label and description (wbsearchentities, 2026-11-21), the item for its dominant everyday general sense. A surface is excluded when Wikidata has no item for that sense (guy) or when two unrelated senses are equally dominant, so that no single general concept can be named (bill: legislation / banknote; labor: work / childbirth / the party; campaign: political / military / advertising; party: social event / political party)."
+   ],
+   "included": [
+    "time",
+    "report",
+    "job",
+    "animals",
+    "power",
+    "government",
+    "shooter",
+    "discussion",
+    "school",
+    "question",
+    "story",
+    "children",
+    "video-games",
+    "death",
+    "we",
+    "product",
+    "gold",
+    "high-school",
+    "prison",
+    "she",
+    "fire",
+    "workers",
+    "media",
+    "fans"
+   ],
+   "excluded_with_rule": {
+    "administration": "R2",
+    "investigation": "R2",
+    "bill": "R4",
+    "win": "R1",
+    "he-s": "R2",
+    "killed": "R1",
+    "labor": "R4",
+    "year": "R2",
+    "gun": "R2",
+    "edit": "R1",
+    "fired": "R1",
+    "campaign": "R4",
+    "guy": "R4",
+    "male": "R1",
+    "public": "R1",
+    "party": "R4",
+    "ryan": "R1",
+    "schools": "R3",
+    "good": "R1",
+    "kill": "R1",
+    "ban": "R1 (dominant sense is the verb)",
+    "killing": "R1",
+    "black-panther": "R1",
+    "jobs": "R3",
+    "fuck": "R1"
+   },
+   "source_level_split": "An occurrence whose Reddit COMMENT (document) appears in any earlier Reddit case (the 21 current fixtures and every committed earlier fixture) is excluded, so no source document is shared between development and test (amendment 1). Occurrences whose THREAD an earlier case used are flagged and every 6.1 metric is also reported on the thread-disjoint subset (sensitivity). A case left with fewer than 3 occurrences (the builder's MIN_MENTIONS) after the exclusion is dropped."
+  },
+  "table": {
+   "dataset": "MAmmoTab (SemTab 2025 round 1), baseline under repair = GRASP's published submission (AD Freiburg)",
+   "builder": "backend/scripts/build_table_dataset_fixtures.py, label-blind ranking by GRASP's own inconsistency, verified authentic source headers only, MAX_CELLS = 60",
+   "ranks_included": "7-20 (ranks 1-6 are the earlier evaluations' cases): cycling, buckingham, johnson, j2-league, richmond, c-rdoba, victoria, george-w-bush, julianne-moore, minnesota, texas, athletics, winchester, bolton",
+   "source_level_split": "A cell whose TABLE appears in any earlier MAmmoTab case is excluded; a case left with fewer than 3 cells is dropped."
+  },
+  "not_used": {
+   "biodivtab-r3": "Its documented baseline run (gpt-5.6-terra) annotated 52 cells, all in its development case. A new BioDivTab population would need a new baseline run; generating one with an LLM from the same provider family, chosen by us, would make the baseline a design choice of the evaluation. Not done.",
+   "tough-tables, wikidatatables2024": "No stored baseline annotation to repair (decision 64; WikidataTables 2024 R2 has coordinate-only targets). A lookup baseline (top Wikidata search hit) could be generated, but it is a strawman whose errors Convera's own retrieval would mirror. Not done; the table claim is restricted to MAmmoTab.",
+   "aida-conll-yago, msnbc": "licensed / copyrighted text: provider inference forbidden",
+   "mewsli9-en": "not authorized in its manifest"
+  },
+  "case_inputs_noun_concepts": {
+   "time": [
+    "Q11471",
+    "time"
+   ],
+   "report": [
+    "Q10870555",
+    "report"
+   ],
+   "job": [
+    "Q192581",
+    "job activity"
+   ],
+   "animals": [
+    "Q729",
+    "animal"
+   ],
+   "power": [
+    "Q25107",
+    "power"
+   ],
+   "government": [
+    "Q7188",
+    "government"
+   ],
+   "shooter": [
+    "Q109648129",
+    "shooter"
+   ],
+   "discussion": [
+    "Q3030248",
+    "discussion"
+   ],
+   "school": [
+    "Q3914",
+    "school"
+   ],
+   "question": [
+    "Q189756",
+    "question"
+   ],
+   "story": [
+    "Q1318295",
+    "narrative"
+   ],
+   "children": [
+    "Q7569",
+    "child"
+   ],
+   "video-games": [
+    "Q7889",
+    "video game"
+   ],
+   "death": [
+    "Q4",
+    "death"
+   ],
+   "product": [
+    "Q2424752",
+    "product"
+   ],
+   "gold": [
+    "Q897",
+    "gold"
+   ],
+   "high-school": [
+    "Q9826",
+    "high school"
+   ],
+   "prison": [
+    "Q40357",
+    "prison"
+   ],
+   "fire": [
+    "Q3196",
+    "fire"
+   ],
+   "workers": [
+    "Q327055",
+    "worker"
+   ],
+   "media": [
+    "Q11033",
+    "mass media"
+   ],
+   "fans": [
+    "Q193432",
+    "fan"
+   ]
+  },
+  "pronoun_cases": [
+   "we",
+   "she"
+  ]
+ },
+ "convention_templates": {
+  "_rule": "Unchanged from the first evaluation (evaluation/eurovis/protocol.json). Every text case gets the template of its word class; the only per-case inputs are the surface and, for nouns, the general concept above. Table cases share one template.",
+  "pronoun": {
+   "statement": "The pronoun “{surface}” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+   "applies_when": "the pronoun {surface}",
+   "granularity": "the specific entity referred to",
+   "authority": "",
+   "exceptions": "dummy or generic uses; referents the text does not establish"
+  },
+  "noun": {
+   "statement": "“{surface}” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept {concept_label} (Wikidata {concept_qid}). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+   "applies_when": "the word {surface}",
+   "granularity": "the entity referred to; the general concept only for the general sense",
+   "authority": "",
+   "exceptions": "interjections, forms of address and idioms"
+  },
+  "table": {
+   "statement": "A table cell “{surface}” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+   "applies_when": "cells whose value is {surface}",
+   "granularity": "the specific entity the row describes",
+   "authority": "",
+   "exceptions": "cells whose table does not establish the entity"
+  }
+ },
+ "conditions_6_1": {
+  "B0_existing": "The recorded annotation under repair: ReFinED (text), GRASP (tables). Resulting annotation = the baseline label.",
+  "B1_fixed_target": "Noun conventions only: the convention's named general concept, compiled deterministically (no model) wherever B2's frozen reading's scope predicates hold; resulting annotation = that concept where the plan proposes it, else the baseline. Not defined for pronoun or table conventions, which name no fixed target; it is never invented for them.",
+  "B2_convera_automatic": "The final pipeline, no human feedback: intent recovery -> P1 reading with the intent -> fidelity check -> the intent applied with NO reviewer approval (flagged items stay withheld) -> P2a/P2b contextual inference with verified Wikidata candidates and the one recovery pass -> planning with actions keep / outside_scope / set_entity / set_nil / withhold. Run live ONCE per case, recorded, and every number is recomputed by offline replay. Resulting annotation: set_entity -> the proposed entity; set_nil -> NIL; keep, outside_scope, withhold -> the baseline label retained.",
+  "historical_context": "Revision 1's O vs R benchmark-agreement results are cited only as earlier, separate evidence on different cases; they are never pooled with this study."
+ },
+ "references": {
+  "_principle": "Convention-relative references come ONLY from two independent human reviewers who did not build the system, working blind to every system output (B0, B1, B2 and the benchmark), followed by recorded disagreement resolution. Model-generated labels are never references. Benchmark gold is used only for clearly labelled secondary 'benchmark agreement' and candidate-recall diagnostics, post hoc.",
+  "reviewer_answer": {
+   "text": "referent_qid (a Wikidata QID) | referent_is_none ('yes': the convention says it stays unlinked, including referents the text does not establish) | undecidable ('yes': the reviewer cannot decide even with the thread); plus confidence and the decisive words (reason).",
+   "table": "referent_qid | not_established ('yes': the table does not establish which entity, so under the convention the cell stays as it is) | undecidable; plus confidence and reason."
+  },
+  "correct_outcome": {
+   "entity reference Q": "the resulting annotation is entity Q (exact QID; a coarser or finer entity is incorrect: the convention fixes granularity)",
+   "text none": "the resulting annotation is NIL (no link)",
+   "table not_established": "the resulting annotation equals the baseline label (the cell 'stays as it is')",
+   "undecidable": "excluded from correctness denominators, counted and reported"
+  },
+  "sample": {
+   "text": "ALL included text occurrences are adjudicated (they are also the oracle-simulation population of 6.2).",
+   "table": "Stratified by B2's action, fixed seed 20261121: stratum T1 = every cell where B2 proposes a change (set_entity or set_nil), capped at 60 by simple random sampling; T2 = withhold, 20 by simple random sampling (all if fewer); T3 = keep or outside_scope, 20 by simple random sampling (all if fewer). Population estimates for tables use inverse-inclusion-probability weights; the sample is a function of B2's actions only, never of any label."
+  },
+  "agreement": "Cohen's kappa per sheet on the categorical answer (QID / none or not_established / undecidable), percent agreement, then disagreement resolution recorded with a reason; a third person who saw neither answer settles a deadlock. Kappa is reported before resolution."
+ },
+ "metrics_6_1": {
+  "resulting_annotation": "per condition, as defined in conditions_6_1",
+  "repair_precision": "changes (resulting != baseline) whose resulting annotation is correct / changes with a decidable reference",
+  "error_correction_recall": "occurrences whose baseline is incorrect and whose resulting annotation is correct / occurrences with a decidable reference whose baseline is incorrect",
+  "final_accuracy": "occurrences whose resulting annotation is correct / occurrences with a decidable reference",
+  "harmful_changes": "occurrences whose baseline is correct and whose resulting annotation is incorrect (absolute count)",
+  "coverage": "B2: (set_entity + set_nil + keep) / all occurrences, where keep is the planner's affirmative judgement that the current link already is the convention's target. outside_scope (the convention does not govern the occurrence; the current link stays) and withhold (abstention) are reported separately and NOT counted as resolved. B1: occurrences where it proposes or confirms the named concept / all noun occurrences. B0: not a decision procedure; reported as 'n/a' (every occurrence carries its baseline label by construction).",
+  "reference_independent_now": "action distribution, coverage, abstention by source, change rate, NIL proposals, evidence grounding (cited quotations verify against the source and the target id has a label in the recorded Wikidata facts), fidelity flags, B1-B2 disagreement",
+  "supporting": "candidate recall@k (the reference entity among the first k verified candidates, k = 1, 3, 5, all) and selection accuracy when the reference is present, where P2a judged the convention applies; computed against the adjudicated reference when it exists, and separately, labelled 'benchmark', against the benchmark",
+  "uncertainty": "Wilson 95% intervals for single proportions; for pooled metrics a cluster bootstrap over conventions (2000 resamples, seed 20261121) to account for occurrences clustered within conventions (and documents/tables nested in them). Text and tables are always reported separately. F1 is NOT reported: B2 abstains by design and the references are convention-relative, so a linking F1 would mix policies.",
+  "failure_categories": "for every incorrect B2 resulting annotation with a reference, one of: intent mismatch (the frozen reading departs from the convention's words), wrong contextual target (the reference was among the verified candidates; another was selected), missing candidate (the reference was not among the verified candidates), incorrect granularity (the selected entity is a broader/narrower entity of the reference), unsupported evidence (proposal whose cited evidence does not verify), incorrect NIL or abstention (NIL proposed where an entity is the reference, or withheld/outside_scope where the baseline is wrong and the reference is decidable). Assigned by a script from the trace where mechanical; the rest are listed for the human reviewers."
+ },
+ "oracle_simulation_6_2": {
+  "_status_rule": "Runs ONLY on occurrences with resolved independent references. Without them it is reported as BLOCKED; benchmark labels are never substituted.",
+  "population": "the adjudicated text occurrences (all 24 text conventions), one review POOL; each convention is a review population for propagation scope. Tables are not simulated (they are adjudicated by sample, not fully).",
+  "initial_state": "Primary: B2's automatic resulting annotations, identical for S1, S2 and S3. Secondary (reported apart): S1 and S2 starting from B0.",
+  "oracle": "Queried on ONE occurrence at a time; returns that occurrence's resolved reference (entity Q, none, or undecidable -> 'withhold') and the reviewers' recorded reason for it. Unqueried references are never read by any condition or by the authorization policy.",
+  "selection": "A random permutation of the pool per seed; seeds 1..25 (predeclared). The same permutation is used by every condition. Already-reviewed occurrences are skipped.",
+  "budgets": [
+   0,
+   10,
+   20,
+   30,
+   40,
+   50,
+   60
+  ],
+  "budget_unit": "one oracle judgment = one queried occurrence, whether it confirms the current state, corrects it, or verifies a proposed propagation",
+  "S1_instance_only": "the queried occurrence takes the oracle's answer (withhold -> unchanged, marked reviewed)",
+  "S2_fixed_scope": "S1, plus: when the oracle changes the occurrence from annotation X to Y, every UNREVIEWED occurrence of the same convention whose current annotation is X also becomes Y (same surface convention, same current annotation). Defined before any result; uses no label of an unqueried occurrence.",
+  "S3_convera": {
+   "confirm": "if the current state equals the oracle's answer: recorded as a confirmed example (no challenge)",
+   "challenge": "else a 'wrong_target' challenge through the API with expected_action set_entity (with the QID) / set_nil / withhold and the oracle's reason as feedback",
+   "route": "the system's own diagnosis; P3 is called ONLY when the routed first action is agent_revision (semantic applicability); P3 answers are recorded by dependency key and replayed",
+   "authorization_policy": "A P3 refinement is authorized iff ALL hold: (a) its expectation check on the challenged occurrence is 'achieves'; (b) no previously reviewed occurrence changes to anything other than its known oracle answer; (c) if it changes unreviewed occurrences, the first V = 2 of them in the seed's order are verified by oracle queries charged to the budget (stopping when the budget is exhausted), and every verified one ends at its oracle answer. Otherwise it is rejected and recorded.",
+   "fallback": "a rejected or no_generalization refinement, and every non-semantic route (target_correction, nil_correction, withhold, contextual_reassessment, exception), resolves the challenged occurrence alone to the oracle's answer, as the corresponding one-occurrence correction would. Every attempt, rejected or failed, is kept in the per-step log.",
+   "ablation": "S3_no_reason: the same with empty feedback (expected outcome only), to measure what the free-text reason adds."
+  },
+  "metrics": "final accuracy at each budget (decidable references), area under the learning curve (trapezoid over the budgets, divided by the budget range), repair precision of all changes made, harmful propagated changes (occurrences correct before a propagation and incorrect after, excluding the queried occurrence) as counts and percentages; refinement accounting: challenges, routed to P3, executable refinements, refinements affecting unreviewed occurrences, beneficial and harmful extra changes, rejected by policy (by clause), resolved by instance correction.",
+  "uncertainty": "paired differences between conditions per seed; 95% interval by a cluster bootstrap over conventions (2000 resamples) of the seed-averaged curves",
+  "no_composite_score": true
+ },
+ "case_studies_6_3": {
+  "selection_rule": "Predeclared, from B2's replayed plans only (no references): A (text) = the text convention whose B2 plan has the most distinct actions, ties by more occurrences then alphabetical; B (table) = the table convention with the most B2 proposed changes (set_entity), ties alphabetical. In B the researcher challenges the FIRST proposed change (occurrence-id order) whose table row, read by the researcher, contradicts it; if none contradicts, the first proposed change is challenged with the expected outcome the researcher reads from the row, and the walkthrough reports whatever the system does.",
+  "status": "researcher-driven analytical walkthroughs by the authors' AI assistant on genuine data with recorded inference; no participants",
+  "nothing_authorized_without_preview": "every walkthrough stops at or reports the authorization boundary"
+ },
+ "verification_6_3": [
+  "API compile = offline replay (every case)",
+  "authorized plan = preview (every case, drafts saved as decisions)",
+  "outcome partition sums to the population",
+  "explicit NIL distinct from scope exclusion (decision 309 tests + trace)",
+  "A/B and inspector layout stability (final-corrections measurement, rechecked on one new case)",
+  "previews write nothing",
+  "evidence and candidate validation (grounding)"
+ ],
+ "separation": {
+  "development": "every case of the earlier evaluations",
+  "evaluation": "the population above",
+  "oracle_visible": "one queried reference at a time inside the simulation",
+  "held_out_scoring": "all other references, read only by the scoring scripts after inference"
+ },
+ "stopping_rules": "one live inference run per case (one predeclared retry for a provider/transport error, asking only unrecorded keys); no reruns to change results; no changes to earlier packages; nothing committed without the authors' approval",
+ "amendments": [
+  {
+   "when": "2026-11-21, after building the population and BEFORE any inference or any reference of the new population was read",
+   "what": "Text source-level split changed from thread level to comment (document) level; the thread-disjoint subset becomes a predeclared sensitivity analysis.",
+   "why": "Reddit EL has few threads: the earlier cases already use 302 threads, and the thread-level split removed 127 of 197 text occurrences and 11 of 24 conventions (70 occurrences in 13 conventions left), too few for the text analyses and the 6.2 simulation. The comment-level split still guarantees that no comment read during development is a test item; what a test item can share with development is at most its thread's title and other comments. Only population sizes were seen when deciding (no inference output, no reference)."
+  },
+  {
+   "when": "2026-11-21, during inference, BEFORE any per-occurrence B2 output or any reference was read (only the per-case action counts printed by the inference log were visible)",
+   "what": "Case study A uses the same challenge rule as case study B: the researcher challenges the FIRST B2 proposed change (set_entity or set_nil, occurrence-id order) whose source context, read by the researcher, contradicts it, with the expected outcome read from the text; if none contradicts, the first proposed change is challenged with the expected outcome the researcher reads, and the walkthrough reports whatever the system does. Both walkthroughs stop at the authorization boundary (preview), authorizing nothing. Screens: View 1 (governance-overview / opportunity-explorer), View 2 (source-diagnosis), View 3 (entity-diagnosis-panel), View 4 (repair-scope-region).",
+   "why": "The case-study rule specified A's selection but not its challenge; fixed here so the challenge is not chosen by its outcome."
+  }
+ ]
+}

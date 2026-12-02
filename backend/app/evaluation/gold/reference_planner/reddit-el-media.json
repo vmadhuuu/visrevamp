@@ -1,0 +1,147 @@
+{
+ "case_id": "reddit-el-media",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:comment:dvznfq4:2": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q340169",
+     "title": "Media (communication)"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q340169",
+       "title": "Media (communication)"
+      },
+      "annotators": 2,
+      "surface": "media",
+      "start": 156,
+      "end": 161
+     }
+    ]
+   }
+  },
+  "reddit:comment:e6lztb2:0": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "mixed",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q7019528",
+       "title": "News media in the United States"
+      },
+      "annotators": 1,
+      "surface": "media",
+      "start": 23,
+      "end": 28
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q340169",
+       "title": "Media (communication)"
+      },
+      "annotators": 1,
+      "surface": "media",
+      "start": 23,
+      "end": 28
+     }
+    ]
+   }
+  },
+  "reddit:comment:edadsdx:0": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1193236",
+       "title": "News media"
+      },
+      "annotators": 1,
+      "surface": "media",
+      "start": 13,
+      "end": 18
+     }
+    ]
+   }
+  },
+  "reddit:comment:ei9slx5:0": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q1727518",
+     "title": "Media"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "entity",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1727518",
+       "title": "Media"
+      },
+      "annotators": 2,
+      "surface": "media",
+      "start": 11,
+      "end": 16
+     },
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q340169",
+       "title": "Media (communication)"
+      },
+      "annotators": 1,
+      "surface": "media",
+      "start": 11,
+      "end": 16
+     }
+    ]
+   }
+  },
+  "reddit:post:8iwood:2": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1727518",
+       "title": "Media"
+      },
+      "annotators": 1,
+      "surface": "media",
+      "start": 40,
+      "end": 45
+     }
+    ]
+   }
+  }
+ }
+}

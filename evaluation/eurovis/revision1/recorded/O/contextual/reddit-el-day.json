@@ -1,0 +1,254 @@
+{
+ "checks": {},
+ "choices": {
+  "0d2a50ffde01ffecab137e96": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Sea World has been forced to cancel two of its performing dolphin shows in a dramatic day on the Gold Coast",
+    "where protesters invaded the pools as part of a co-ordinated sting, leading to several arrests"
+   ],
+   "occurrence_id": "reddit:post:a6ec0k:4",
+   "reason": "“day” stands for the specific Gold Coast protest occasion, but that event is absent from the candidates. New Year's Day is unsupported, and Q573 is too general."
+  },
+  "4d0a411fdcbdde93793948b2": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "You could stand there all day and be fine."
+   ],
+   "occurrence_id": "reddit:comment:dyrkeb3:1",
+   "reason": "“all day” denotes an ordinary temporal duration, matching the general concept day (Q573)."
+  },
+  "6ad2a6863e1d45912c7016b4": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "we’ve had 1 day with more than 1 cm of snow this winter"
+   ],
+   "occurrence_id": "reddit:comment:dur0rw2:2",
+   "reason": "“day” is an ordinary unit or span of time, matching the general concept day (Q573)."
+  },
+  "73a651c21496429f656c4fb8": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "if you left it on all day it would drain the batteries even while not in use?"
+   ],
+   "occurrence_id": "reddit:post:8phmk8:9",
+   "reason": "“all day” denotes an ordinary temporal duration, matching the general concept day (Q573)."
+  },
+  "a3c4a62b6d6b1d51511bb1ed": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Dad was was proud that day.",
+    "Little kid makes an impressive catch during the Pittsburgh Pirates vs San Diego Padres game"
+   ],
+   "occurrence_id": "reddit:comment:dz7l3ap:2",
+   "reason": "“that day” refers to the particular occasion of the child's catch, but that event is not among the candidates. New Year's Day is unsupported, and the general day concept has the wrong granularity."
+  },
+  "a8dbaf49814114c2261328be": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "how can a tv remote sit around all day not wasting it’s batteries"
+   ],
+   "occurrence_id": "reddit:post:8phmk8:2",
+   "reason": "“all day” denotes an ordinary temporal duration, matching the general concept day (Q573)."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "11ca16bdbdf0654b3a6e8b1f": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“Any day now” is an idiomatic expression meaning very soon, rather than a reference to a day or specific entity.",
+   "evidence": [
+    "China will liberalize into a market economy any day now."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:eobkzhx:9",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The mention is part of the idiom “any day now.”"
+  },
+  "1dbdf03aa58e7a870d57c3c5": {
+   "applicability": "applies",
+   "contextual_meaning": "“day” denotes the specific dramatic occasion on the Gold Coast during which protesters invaded Sea World pools, dolphin shows were cancelled, and arrests followed. It does not denote New Year's Day or merely the general concept of a day.",
+   "evidence": [
+    "Sea World has been forced to cancel two of its performing dolphin shows in a dramatic day on the Gold Coast",
+    "where protesters invaded the pools as part of a co-ordinated sting, leading to several arrests"
+   ],
+   "intended_target_description": "The specific Gold Coast occasion or event involving the coordinated protest at Sea World, cancellation of two dolphin shows, pool invasions, and several arrests.",
+   "occurrence_id": "reddit:post:a6ec0k:4",
+   "retrieval_hints": {
+    "attributes": [
+     "occurred on the Gold Coast",
+     "involved protesters invading pools",
+     "led to cancellation of two performing dolphin shows",
+     "led to several arrests"
+    ],
+    "names": [],
+    "relationships": [
+     "involved Sea World"
+    ],
+    "types": [
+     "protest",
+     "event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "2e23d16125b6de3b6c5a4982": {
+   "applicability": "applies",
+   "contextual_meaning": "In “all day,” day denotes an ordinary duration during which a game controller is left on.",
+   "evidence": [
+    "if you left it on all day it would drain the batteries even while not in use?"
+   ],
+   "intended_target_description": "The general concept of a day as a span or unit of time.",
+   "occurrence_id": "reddit:post:8phmk8:9",
+   "retrieval_hints": {
+    "attributes": [
+     "ordinary temporal duration"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit or span of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "52380ba17670998257515496": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“Day one” is an idiomatic expression meaning from the very beginning, not a reference to a day or named occasion.",
+   "evidence": [
+    "Nunes has been running interference for Trump since day one."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:efwazz4:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The mention is part of the idiom “day one.”"
+  },
+  "704a60708b78da1999520dab": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular day or occasion on which the child made the catch during the Pittsburgh Pirates versus San Diego Padres game.",
+   "evidence": [
+    "Little kid makes an impressive catch during the Pittsburgh Pirates vs San Diego Padres game",
+    "Dad was was proud that day."
+   ],
+   "intended_target_description": "The specific occasion of the child's impressive catch during the Pittsburgh Pirates versus San Diego Padres game.",
+   "occurrence_id": "reddit:comment:dz7l3ap:2",
+   "retrieval_hints": {
+    "attributes": [
+     "included a little kid making an impressive catch"
+    ],
+    "names": [
+     "Pittsburgh Pirates vs San Diego Padres game"
+    ],
+    "relationships": [
+     "involved the Pittsburgh Pirates",
+     "involved the San Diego Padres"
+    ],
+    "types": [
+     "baseball game",
+     "sporting event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "70b1c20349606340394ca29b": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“That day” deictically suggests some day when Netflix created the genres, but no particular day or identifiable occasion is established.",
+   "evidence": [
+    "lost in the myriad weirdly specific genres Netflix has decided to make up that day."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:e5js40z:5",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The particular day cannot be established from the available context."
+  },
+  "75d6e5249873f7bab97ad608": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary temporal use counting a day on which more than one centimetre of snow fell.",
+   "evidence": [
+    "we’ve had 1 day with more than 1 cm of snow this winter"
+   ],
+   "intended_target_description": "The general concept of a day as a span or unit of time.",
+   "occurrence_id": "reddit:comment:dur0rw2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "ordinary temporal sense"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit or span of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9a71f4b0a3c4fcd2790628a3": {
+   "applicability": "applies",
+   "contextual_meaning": "In “all day,” day denotes an ordinary duration or span of time.",
+   "evidence": [
+    "You could stand there all day and be fine."
+   ],
+   "intended_target_description": "The general concept of a day as a span or unit of time.",
+   "occurrence_id": "reddit:comment:dyrkeb3:1",
+   "retrieval_hints": {
+    "attributes": [
+     "ordinary temporal duration"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit or span of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "eb56e047cca03f05e1a96101": {
+   "applicability": "applies",
+   "contextual_meaning": "In “all day,” day denotes an ordinary duration during which a television remote can remain idle.",
+   "evidence": [
+    "how can a tv remote sit around all day not wasting it’s batteries"
+   ],
+   "intended_target_description": "The general concept of a day as a span or unit of time.",
+   "occurrence_id": "reddit:post:8phmk8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "ordinary temporal duration"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit or span of time"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

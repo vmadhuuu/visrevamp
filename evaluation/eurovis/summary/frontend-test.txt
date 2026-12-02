@@ -1,0 +1,704 @@
+
+> visrevamp-frontend@0.1.0 test
+> vitest run --run
+
+
+ RUN  v2.1.9 /Users/madhu/Documents/Projects/visrevamp/frontend
+
+stderr | src/app/RealBoundaryEditorPage.test.tsx > real coordinated workspace > finds corpus opportunities and opens an explored source-backed task
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+
+ ✓ src/views/opportunity-overview/OpportunityOverview.test.tsx (13 tests) 1085ms
+stderr | src/app/RealBoundaryEditorPage.test.tsx > real coordinated workspace > links graph selection to the same source inspector without authorizing a change
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+
+ ✓ src/views/petal-graph/BoundaryField.test.tsx (44 tests) 2102ms
+   ✓ BoundaryInspectionView > Boundary Spectrum inspection contract > renders all 561 cases individually inside the evidence plane, without subsampling or scrolling 1362ms
+stderr | src/app/RealBoundaryEditorPage.test.tsx > real coordinated workspace > keeps source and graph present while impact expands
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+MUI: You have provided an out-of-range value `mammotab25` for the select component.
+Consider providing a value that matches one of the available options or ''.
+The available values are "".
+
+ ✓ src/app/RealBoundaryEditorPage.test.tsx (3 tests) 2447ms
+   ✓ real coordinated workspace > finds corpus opportunities and opens an explored source-backed task 790ms
+   ✓ real coordinated workspace > links graph selection to the same source inspector without authorizing a change 997ms
+   ✓ real coordinated workspace > keeps source and graph present while impact expands 658ms
+ ✓ src/governance/textDatasets.test.tsx (31 tests) 1203ms
+ ✓ src/governance/conventions.test.tsx (6 tests) 1586ms
+   ✓ View 3 · A Annotation intent, B Repair decision (text) > records a written convention as a draft only: no preview, plan or decision call 396ms
+   ✓ View 3 · A Annotation intent, B Repair decision (text) > lets a decision cite an authorized convention; the preview and the saved decision carry the citation 670ms
+   ✓ Views 2-4 on a genuine-header table > shows the same convention beside the cell, as referenced by its decision, and as the intent View 4 evaluates 333ms
+ ❯ src/views/source-context/SourceContextExplorer.test.tsx (17 tests | 1 failed) 6780ms
+   ✓ ReferenceEvidenceStrip > View 2: source context (Wall Street, England, Washington) > reads the mention in its passage and compares each source's label in one row, details on demand 477ms
+   × ReferenceEvidenceStrip > View 2: source context (Wall Street, England, Washington) > names the AI annotation by role and says plainly when there is no human reference 5023ms
+     → Unable to find an element by: [data-testid="evidence-no-reference"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]"[39m
+      [33mdata-tab[39m=[32m"document"[39m
+      [33mdata-testid[39m=[32m"reference-evidence"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Show in View 2"[39m
+        [33mclass[39m=[32m"flex gap-5 border-b border-slate-200 px-5"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-[#1f5fb0] text-slate-900"[39m
+          [33mdata-testid[39m=[32m"view2-tab-document"[39m
+          [33mid[39m=[32m"view2-tab-document"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mDocument[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-tree"[39m
+          [33mid[39m=[32m"view2-tab-tree"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mPhrase tree[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"ml-1.5 font-normal tabular-nums text-slate-400"[39m
+          [36m>[39m
+            [0m16[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages"[39m
+          [33mid[39m=[32m"view2-tab-usages"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages2"[39m
+          [33mid[39m=[32m"view2-tab-usages2"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages V2[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"view2-tab-document"[39m
+        [33mclass[39m=[32m"min-h-0 min-w-0 overflow-auto px-5 pb-4 flex flex-col pb-2 [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+        [33mid[39m=[32m"view2-panel"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m>[39m
+        [36m<article[39m
+          [33maria-label[39m=[32m"Source document"[39m
+          [33mclass[39m=[32m"flex max-h-[58%] min-h-0 shrink-0 flex-col pt-2"[39m
+          [33mdata-testid[39m=[32m"document-reader"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"flex shrink-0 items-start gap-2"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"m-0 min-w-0 flex-1 whitespace-normal break-words text-[14px] font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]"[39m
+              [33mtitle[39m=[32m"Twilight zone for Wall Street as political race heats up .
+aida-doc:1008"[39m
+            [36m>[39m
+              [0mTwilight zone for Wall Street as political race heats up .[0m
+            [36m</h3>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex min-h-0 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mb-1 flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-file-text shrink-0"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"13"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"13"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M14 2v5a1 1 0 0 0 1 1h5"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M10 9H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 13H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 17H8"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 truncate"[39m
+                [33mdata-testid[39m=[32m"reader-context"[39m
+                [33mtitle[39m=[32m"Desk: NEWS"[39m
+              [36m>[39m
+                [0mDesk: NEWS[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative min-h-0 space-y-3 overflow-auto pr-1 font-[Georgia,Cambria,serif] text-[16px] italic leading-[1.85] tracking-[0.005em] [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+              [33mdata-testid[3...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]"[39m
+      [33mdata-tab[39m=[32m"document"[39m
+      [33mdata-testid[39m=[32m"reference-evidence"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Show in View 2"[39m
+        [33mclass[39m=[32m"flex gap-5 border-b border-slate-200 px-5"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-[#1f5fb0] text-slate-900"[39m
+          [33mdata-testid[39m=[32m"view2-tab-document"[39m
+          [33mid[39m=[32m"view2-tab-document"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mDocument[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-tree"[39m
+          [33mid[39m=[32m"view2-tab-tree"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mPhrase tree[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"ml-1.5 font-normal tabular-nums text-slate-400"[39m
+          [36m>[39m
+            [0m16[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages"[39m
+          [33mid[39m=[32m"view2-tab-usages"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages2"[39m
+          [33mid[39m=[32m"view2-tab-usages2"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages V2[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"view2-tab-document"[39m
+        [33mclass[39m=[32m"min-h-0 min-w-0 overflow-auto px-5 pb-4 flex flex-col pb-2 [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+        [33mid[39m=[32m"view2-panel"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m>[39m
+        [36m<article[39m
+          [33maria-label[39m=[32m"Source document"[39m
+          [33mclass[39m=[32m"flex max-h-[58%] min-h-0 shrink-0 flex-col pt-2"[39m
+          [33mdata-testid[39m=[32m"document-reader"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"flex shrink-0 items-start gap-2"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"m-0 min-w-0 flex-1 whitespace-normal break-words text-[14px] font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]"[39m
+              [33mtitle[39m=[32m"Twilight zone for Wall Street as political race heats up .
+aida-doc:1008"[39m
+            [36m>[39m
+              [0mTwilight zone for Wall Street as political race heats up .[0m
+            [36m</h3>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex min-h-0 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mb-1 flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-file-text shrink-0"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"13"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"13"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M14 2v5a1 1 0 0 0 1 1h5"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M10 9H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 13H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 17H8"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 truncate"[39m
+                [33mdata-testid[39m=[32m"reader-context"[39m
+                [33mtitle[39m=[32m"Desk: NEWS"[39m
+              [36m>[39m
+                [0mDesk: NEWS[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative min-h-0 space-y-3 overflow-auto pr-1 font-[Georgia,Cambria,serif] text-[16px] italic leading-[1.85] tracking-[0.005em] [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+              [33mdata-testid[3...
+ ✓ src/governance/examples.test.ts (8 tests) 6ms
+ ✓ src/views/petal-graph/consequence/reviewSuggestions.test.ts (8 tests) 6ms
+ ✓ src/governance/decisionForm.test.ts (8 tests) 6ms
+ ✓ src/views/petal-graph/consequence/flowModel.test.ts (4 tests) 15ms
+ ✓ src/governance/inspection.test.ts (4 tests) 67ms
+ ✓ src/governance/uxFlow.test.tsx (15 tests) 1646ms
+   ✓ review workflow presentation (england) > shows one kind of consequence at a time, following the latest action, with Apply disabled 374ms
+   ✓ review workflow presentation (england) > inspecting a petal highlights its mentions and selects one (linked to View 2) 423ms
+   ✓ review workflow presentation (washington) > shows one kind of consequence at a time, following the latest action, with Apply disabled 303ms
+ ✓ src/governance/stressCases.test.tsx (17 tests) 6832ms
+   ✓ 'osce' ('NIL / reference disagreement') > offers entity cards, scope chips and policies on demand, and previews without writing 713ms
+   ✓ 'osce' ('NIL / reference disagreement') > shows the same consequences in View 4 and the consequence panel, per context group, on stable positions 456ms
+   ✓ 'world-cup' ('granularity ambiguity') > offers entity cards, scope chips and policies on demand, and previews without writing 920ms
+   ✓ 'world-cup' ('granularity ambiguity') > shows the same consequences in View 4 and the consequence panel, per context group, on stable positions 770ms
+   ✓ 'england' ('multi-target interpretation') > offers entity cards, scope chips and policies on demand, and previews without writing 888ms
+   ✓ 'england' ('multi-target interpretation') > shows the same consequences in View 4 and the consequence panel, per context group, on stable positions 898ms
+   ✓ 'washington' ('ordinary corrections, one AI source, …') > offers entity cards, scope chips and policies on demand, and previews without writing 1164ms
+   ✓ 'washington' ('ordinary corrections, one AI source, …') > shows the same consequences in View 4 and the consequence panel, per context group, on stable positions 471ms
+ ✓ src/governance/textModel.test.ts (5 tests) 16ms
+ ✓ src/views/source-context/CandidateBars.test.tsx (5 tests) 241ms
+ ✓ src/views/consequence-preview/ConsequencePreview.test.tsx (4 tests) 68ms
+ ✓ src/governance/useReferenceGovernance.test.tsx (3 tests) 407ms
+   ✓ reference governance state > previews a draft without writing, and writes only on save 342ms
+ ✓ src/state/boundaryState.test.ts (4 tests) 5ms
+ ✓ src/app/BoundaryEditorPage.test.tsx (11 tests) 10954ms
+   ✓ coordinated repair workspace > keeps opportunity, source, and graph accessible in one workspace 1184ms
+   ✓ coordinated repair workspace > keeps teaching separate from authorization and saves a version 1038ms
+   ✓ coordinated repair workspace > records the seed's correction as its initial supporting example through the proposal request 639ms
+   ✓ coordinated repair workspace > does not duplicate the seed judgment or override explicit decisions when the same correction is chosen again 1450ms
+   ✓ coordinated repair workspace > moves the seed support to a changed correction and can undo the reset decisions 1375ms
+   ✓ coordinated repair workspace > switches the seed support when another cell's correction is chosen 873ms
+   ✓ coordinated repair workspace > opens and closes consequences without requesting inference or changing the boundary 2273ms
+   ✓ coordinated repair workspace > keeps proposals free of header conditions and authorizes nothing on its own 614ms
+   ✓ coordinated repair workspace > coordinates a selected graph cell with the source table 660ms
+   ✓ coordinated repair workspace > starts the Enquiry Lens for the selected case and does not authorize a repair 687ms
+ ✓ src/views/petal-graph/consequence/contextualReading.test.tsx (4 tests) 35ms
+ ✓ src/views/petal-graph/consequence/ConsequenceOverlay.test.tsx (49 tests) 10939ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > shows conflicts on the field, in the petal and in the A/B list, without writing anything (OSCE) 370ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > keeps every position when switching between candidate A and candidate B 407ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > draws exact planner outcome arcs, opens their occurrences, and restores Context coordinates after entity regrouping 427ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > encodes blocked and unresolved outcomes with the decision that stopped them (Wall Street) 337ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > selects through the shared selection only (links View 2) and pins a draft as candidate A by preview 425ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > shows where A and B apply only from the planner's scope membership, apart from conflicts and outcome differences (OSCE) 302ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > says plainly when the planner reports no scope membership, and does not guess applicability from outcomes 324ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > summarizes A/B as a context-to-entity repair flow: exact occurrence accounting, click-to-highlight, scope-only as a note 341ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > offers petals by similar context, built from text alone, without moving any mention between A and B 356ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > highlights the mentions of an outcome from its count, and releases them on a second click 308ms
+   ✓ ConsequenceOverlay > View 4 consequence overlay > inspects a petal (labels, source disagreements, outcomes) and a mention (context, current → proposed, outcome); its actions only navigate 396ms
+   ✓ Counterexample workflow > outside scope: one click records the challenge once; A (exact exception) and B (general rule) are previewed without writing, drawn on stable positions from the exact diffs, kept in a history, and handed to View 3 1135ms
+   ✓ Counterexample workflow > P3 runs on the recorded challenge where a provider may read the text: its one reusable refinement is B, previewed like any refinement, with its suggestion id 359ms
+   ✓ Counterexample workflow > when P3 finds no generalization, only the exact exception is offered; where P3 cannot run, the shared-context conditions stand in 364ms
+   ✓ Counterexample workflow > an incomplete preview shows the backend's reason and no counts, and cannot be handed over 327ms
+   ✓ Counterexample workflow > a failed adoption says what state it left and keeps the drawer open to retry 306ms
+   ✓ Counterexample workflow > wrong target: a reviewer's decision for that occurrence (not a convention change); the AI step prefills the entity its note names, never the rejected one 421ms
+   ✓ Counterexample workflow > review suggestions: at most three teal halos on existing glyphs; one opens its occurrence (and a contrast its partner); nothing is written 340ms
+   ✓ Counterexample workflow > discarding the challenge clears its previews from the field 311ms
+   ✓ VerificationQuestions > decision-sensitive verification (experimental) > is hidden from the main interface and never asked for, unless ?exp=verify 568ms
+   ✓ VerificationQuestions > decision-sensitive verification (experimental) > asks about the previewed draft only, and an answer edits View 3's draft, which is re-previewed; nothing is saved 611ms
+   ✓ consequenceLayout > context groups (petals when metadata cannot separate mentions) > cluster every mention deterministically from its text alone, into a few readable petals 380ms
+ ✓ src/views/petal-graph/PetalGraphView.test.tsx (4 tests) 668ms
+   ✓ View 4 modes > opens a planner region in Consequences and keeps legacy boundary controls out of normal mode 493ms
+ ✓ src/lib/recordComparison.test.ts (3 tests) 3ms
+ ✓ src/governance/medium.test.ts (3 tests) 9ms
+ ✓ src/app/proposalState.test.ts (3 tests) 2ms
+ ✓ src/governance/activeArtifact.test.ts (2 tests) 2ms
+ ✓ src/views/evidence-workbench/EvidenceWorkbench.test.tsx (65 tests) 20722ms
+   ✓ ExampleBuilder > View 3 A · the intent composer (Teach by examples) > on real table cells: shows each cell in its row with provenance, marks examples, and suggests the separating column 303ms
+   ✓ ExampleBuilder > View 3 A · the intent composer (Teach by examples) > without an agent, says so and the reviewer authors WHEN / THEN by hand; preview is non-destructive and shown as a what-if; authorizing is explicit 2037ms
+   ✓ ExampleBuilder > View 3 A · the intent composer (Teach by examples) > Interpret with AI: one explicit request; the answer is summarized as WHEN / THEN, editable, and only a proposal (nothing approved) 337ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > asks one policy question where references disagree, validates scope, previews without writing, then saves version 1 795ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > draws each scope's reach and summarises the preview as saved vs draft outcomes and from → to changes, linked to Views 2 and 4 961ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > keeps policies behind Policy & authority and shows their conflicts with a saved authority (OSCE) 524ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > makes an ordinary correction a card, a reason and Preview: this mention by default, no Defer 395ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > keeps the current entity with one click, and marks NIL as a mention with no entity, not a removal 380ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > re-previews an edit once a draft has been previewed (read-only, so View 4 follows), and Save saves exactly the previewed draft 838ms
+   ✓ AuthorityDecisionPanel > View 3 reference authority decisions > keeps a previewed draft while another mention is selected to inspect its evidence, until it is discarded 544ms
+   ✓ EntityDiagnosisView > entity diagnosis: one workspace > shows the recorded checks at once and asks the lens only after the case settles 544ms
+   ✓ EntityDiagnosisView > entity diagnosis: one workspace > falls back to the recorded checks when the lens fails, and Retry asks again 533ms
+   ✓ EntityDiagnosisView > entity diagnosis: one workspace > never shows another case's result, and returning to a case reuses its cached result 1031ms
+   ✓ EntityDiagnosisView > entity diagnosis: one workspace > does not ask for a case the reviewer only passes through 464ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > compares both interpretations on the same evidence dimensions, one glyph per cell 516ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > names dimensions by what they compare and keeps AI readings distinct and inspectable 519ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > folds the excluded population into one line instead of a branch 513ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > reveals the rule, values and identifiers of a selected finding 557ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > states competing interpretations without a verdict, and a dimension highlights its source in View 2 516ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > shows a grounded preference as an advisory assessment and opens its exact evidence 515ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > does not display an unsupported AI preference 499ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > shows View 1's dominant existing link without treating its count as a verdict 504ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > keeps a lone remaining candidate unverified 500ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > shows at most three evidence dimensions, the same for both candidates 497ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > lists exclusions on demand, and a disputed exclusion returns to consideration until undone 604ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > offers a found entity for inspection; the reviewer still decides 518ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > challenges the stated claim and asks for a different direction 550ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > states abstention without inventing a question 490ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > does not present an unavailable AI response as an evidence finding 484ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > shows an intentionally disabled AI as a quiet note, without Retry 972ms
+   ✓ AiEvidenceDetective > Categorical evidence matrix > reports the validated boundary hypothesis for View 4 without showing another panel 504ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/views/source-context/SourceContextExplorer.test.tsx > ReferenceEvidenceStrip > View 2: source context (Wall Street, England, Washington) > names the AI annotation by role and says plainly when there is no human reference
+TestingLibraryElementError: Unable to find an element by: [data-testid="evidence-no-reference"]
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]"[39m
+      [33mdata-tab[39m=[32m"document"[39m
+      [33mdata-testid[39m=[32m"reference-evidence"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Show in View 2"[39m
+        [33mclass[39m=[32m"flex gap-5 border-b border-slate-200 px-5"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-[#1f5fb0] text-slate-900"[39m
+          [33mdata-testid[39m=[32m"view2-tab-document"[39m
+          [33mid[39m=[32m"view2-tab-document"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mDocument[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-tree"[39m
+          [33mid[39m=[32m"view2-tab-tree"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mPhrase tree[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"ml-1.5 font-normal tabular-nums text-slate-400"[39m
+          [36m>[39m
+            [0m16[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages"[39m
+          [33mid[39m=[32m"view2-tab-usages"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages2"[39m
+          [33mid[39m=[32m"view2-tab-usages2"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages V2[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"view2-tab-document"[39m
+        [33mclass[39m=[32m"min-h-0 min-w-0 overflow-auto px-5 pb-4 flex flex-col pb-2 [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+        [33mid[39m=[32m"view2-panel"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m>[39m
+        [36m<article[39m
+          [33maria-label[39m=[32m"Source document"[39m
+          [33mclass[39m=[32m"flex max-h-[58%] min-h-0 shrink-0 flex-col pt-2"[39m
+          [33mdata-testid[39m=[32m"document-reader"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"flex shrink-0 items-start gap-2"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"m-0 min-w-0 flex-1 whitespace-normal break-words text-[14px] font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]"[39m
+              [33mtitle[39m=[32m"Twilight zone for Wall Street as political race heats up .
+aida-doc:1008"[39m
+            [36m>[39m
+              [0mTwilight zone for Wall Street as political race heats up .[0m
+            [36m</h3>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex min-h-0 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mb-1 flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-file-text shrink-0"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"13"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"13"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M14 2v5a1 1 0 0 0 1 1h5"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M10 9H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 13H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 17H8"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 truncate"[39m
+                [33mdata-testid[39m=[32m"reader-context"[39m
+                [33mtitle[39m=[32m"Desk: NEWS"[39m
+              [36m>[39m
+                [0mDesk: NEWS[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative min-h-0 space-y-3 overflow-auto pr-1 font-[Georgia,Cambria,serif] text-[16px] italic leading-[1.85] tracking-[0.005em] [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+              [33mdata-testid[3...
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] grid-rows-[auto_minmax(0,1fr)]"[39m
+      [33mdata-tab[39m=[32m"document"[39m
+      [33mdata-testid[39m=[32m"reference-evidence"[39m
+    [36m>[39m
+      [36m<div[39m
+        [33maria-label[39m=[32m"Show in View 2"[39m
+        [33mclass[39m=[32m"flex gap-5 border-b border-slate-200 px-5"[39m
+        [33mrole[39m=[32m"tablist"[39m
+      [36m>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"true"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-[#1f5fb0] text-slate-900"[39m
+          [33mdata-testid[39m=[32m"view2-tab-document"[39m
+          [33mid[39m=[32m"view2-tab-document"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mDocument[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-tree"[39m
+          [33mid[39m=[32m"view2-tab-tree"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mPhrase tree[0m
+          [36m<span[39m
+            [33mclass[39m=[32m"ml-1.5 font-normal tabular-nums text-slate-400"[39m
+          [36m>[39m
+            [0m16[0m
+          [36m</span>[39m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages"[39m
+          [33mid[39m=[32m"view2-tab-usages"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages[0m
+        [36m</button>[39m
+        [36m<button[39m
+          [33maria-controls[39m=[32m"view2-panel"[39m
+          [33maria-selected[39m=[32m"false"[39m
+          [33mclass[39m=[32m"-mb-px border-b-2 px-0.5 pb-1.5 pt-1 text-[13.5px] font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#176ca6] border-transparent text-slate-500 hover:text-slate-800"[39m
+          [33mdata-testid[39m=[32m"view2-tab-usages2"[39m
+          [33mid[39m=[32m"view2-tab-usages2"[39m
+          [33mrole[39m=[32m"tab"[39m
+          [33mtype[39m=[32m"button"[39m
+        [36m>[39m
+          [0mUsages V2[0m
+        [36m</button>[39m
+      [36m</div>[39m
+      [36m<div[39m
+        [33maria-labelledby[39m=[32m"view2-tab-document"[39m
+        [33mclass[39m=[32m"min-h-0 min-w-0 overflow-auto px-5 pb-4 flex flex-col pb-2 [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+        [33mid[39m=[32m"view2-panel"[39m
+        [33mrole[39m=[32m"tabpanel"[39m
+      [36m>[39m
+        [36m<article[39m
+          [33maria-label[39m=[32m"Source document"[39m
+          [33mclass[39m=[32m"flex max-h-[58%] min-h-0 shrink-0 flex-col pt-2"[39m
+          [33mdata-testid[39m=[32m"document-reader"[39m
+        [36m>[39m
+          [36m<header[39m
+            [33mclass[39m=[32m"flex shrink-0 items-start gap-2"[39m
+          [36m>[39m
+            [36m<h3[39m
+              [33mclass[39m=[32m"m-0 min-w-0 flex-1 whitespace-normal break-words text-[14px] font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]"[39m
+              [33mtitle[39m=[32m"Twilight zone for Wall Street as political race heats up .
+aida-doc:1008"[39m
+            [36m>[39m
+              [0mTwilight zone for Wall Street as political race heats up .[0m
+            [36m</h3>[39m
+          [36m</header>[39m
+          [36m<div[39m
+            [33mclass[39m=[32m"mt-1.5 flex min-h-0 flex-col rounded-xl border border-[#e8e2d6] bg-[#fcfbf8] px-4 py-2.5 shadow-[0_2px_10px_rgba(75,65,45,0.035)]"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"mb-1 flex shrink-0 items-center gap-1.5 text-[11px] font-medium text-slate-500"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-file-text shrink-0"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"13"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"13"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M14 2v5a1 1 0 0 0 1 1h5"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M10 9H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 13H8"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M16 17H8"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [36m<span[39m
+                [33mclass[39m=[32m"min-w-0 truncate"[39m
+                [33mdata-testid[39m=[32m"reader-context"[39m
+                [33mtitle[39m=[32m"Desk: NEWS"[39m
+              [36m>[39m
+                [0mDesk: NEWS[0m
+              [36m</span>[39m
+            [36m</div>[39m
+            [36m<div[39m
+              [33mclass[39m=[32m"relative min-h-0 space-y-3 overflow-auto pr-1 font-[Georgia,Cambria,serif] text-[16px] italic leading-[1.85] tracking-[0.005em] [scrollbar-color:#cbd5e1_transparent] [scrollbar-width:thin]"[39m
+              [33mdata-testid[3...
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/views/source-context/SourceContextExplorer.test.tsx:68:27
+     66|       mockPlannerApi("washington", stressPlans.washington.saved, stres…
+     67|       renderGoverned(<ReferenceEvidenceStrip />, "washington", cases.w…
+     68|       expect(await screen.findByTestId("evidence-no-reference")).toHav…
+       |                           ^
+     69|       expect(comparisonRows()).toHaveLength(1);
+     70|       expect(comparisonRows()[0]).toHaveAttribute("data-current", "tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 342 passed (343)
+   Start at  23:55:43
+   Duration  24.26s (transform 4.30s, setup 3.27s, collect 25.93s, tests 67.85s, environment 11.33s, prepare 1.72s)
+
+test exit 1

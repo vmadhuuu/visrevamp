@@ -1,0 +1,185 @@
+{
+ "_note": "AGENT-PROPOSED reading (O code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-video",
+ "condition": "O",
+ "convention": {
+  "statement": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video recording (Wikidata Q34508). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word video",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “video”: contextually link an identifiable specific referent, use the general video-recording concept for a nonspecific video sense, and leave nonreferential or unresolved occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "video"
+    ],
+    "clause": "the word video",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The contextually determined referent of “video”: a specific entity when one is identified, otherwise the general concept video recording (Q34508) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video recording (Wikidata Q34508)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when it does not refer to anything, including an interjection, form of address, or part of an idiom, or when its referent cannot be established.",
+  "assumptions": [
+   {
+    "text": "A contextual target is required because different covered occurrences may resolve either to different specific entities or to the general video-recording concept, based on the comment, thread, nearby description, or adjacent hyperlink.",
+    "clause": ""
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity—a particular work, event, organization, person or group—when “video” names or stands for one; otherwise choose the general concept video recording (Wikidata Q34508).",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video recording (Wikidata Q34508).",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Exclude nonreferential uses of “video,” including interjections, forms of address, and parts of idioms.",
+    "kind": "exclusion",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom)",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Abstain when the referent of “video” cannot be established.",
+    "kind": "abstention",
+    "clause": "or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “video” to the particular thing it denotes when context identifies one, use the general video-recording concept for nonspecific uses, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “the video”: identified by the thread or nearby description (The mention points to a particular recording identified by the surrounding discussion or thread): Link to the specific entity identified by the thread and nearby description. Example: “for any reason, click and watch the video of her crash in the Kill”.",
+    "kind": "target",
+    "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “a video”: a particular linked work (The mention labels a particular recording supplied through an adjacent hyperlink): Use the hyperlink and its description to identify and link the particular work. Example: “explosions since 1945. [Here is a stunning video summarizing them all.](https://www.youtube.com/watch?v=LLCF7vPanrY)”.",
+    "kind": "target",
+    "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “no/some/a full video”: nonspecific recording (The mention refers generically or hypothetically to an unspecified recording rather than an identifiable work): Link to the general video-recording concept because no particular recording is identified. Example: “they're destitute, not because they watched some video on youtube.”.",
+    "kind": "target",
+    "clause": "otherwise the general concept video recording (Wikidata Q34508)",
+    "origin": "intent:stated:k3"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “video” to the particular thing it denotes when context identifies one, use the general video-recording concept for nonspecific uses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the video”: identified by the thread or nearby description",
+    "description": "The mention points to a particular recording identified by the surrounding discussion or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dtoe2tm:3",
+     "reddit:comment:e4cnjjj:2"
+    ],
+    "treatment": "Link to the specific entity identified by the thread and nearby description.",
+    "basis": "stated",
+    "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "for any reason, click and watch the video of her crash in the Kill",
+    "quote_occurrence_id": "reddit:comment:dtoe2tm:3",
+    "requirement": {
+     "text": "Usage “the video”: identified by the thread or nearby description (The mention points to a particular recording identified by the surrounding discussion or thread): Link to the specific entity identified by the thread and nearby description. Example: “for any reason, click and watch the video of her crash in the Kill”.",
+     "kind": "target",
+     "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“a video”: a particular linked work",
+    "description": "The mention labels a particular recording supplied through an adjacent hyperlink.",
+    "occurrence_ids": [
+     "reddit:comment:e0y9zsy:3",
+     "reddit:comment:eoo9nnp:2"
+    ],
+    "treatment": "Use the hyperlink and its description to identify and link the particular work.",
+    "basis": "stated",
+    "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "explosions since 1945. [Here is a stunning video summarizing them all.](https://www.youtube.com/watch?v=LLCF7vPanrY)",
+    "quote_occurrence_id": "reddit:comment:eoo9nnp:2",
+    "requirement": {
+     "text": "Usage “a video”: a particular linked work (The mention labels a particular recording supplied through an adjacent hyperlink): Use the hyperlink and its description to identify and link the particular work. Example: “explosions since 1945. [Here is a stunning video summarizing them all.](https://www.youtube.com/watch?v=LLCF7vPanrY)”.",
+     "kind": "target",
+     "clause": "“video” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“no/some/a full video”: nonspecific recording",
+    "description": "The mention refers generically or hypothetically to an unspecified recording rather than an identifiable work.",
+    "occurrence_ids": [
+     "reddit:comment:dxdgx0h:1",
+     "reddit:comment:ebjh0tw:3",
+     "reddit:comment:eh6c2vf:7"
+    ],
+    "treatment": "Link to the general video-recording concept because no particular recording is identified.",
+    "basis": "stated",
+    "clause": "otherwise the general concept video recording (Wikidata Q34508)",
+    "literal_treatment": "",
+    "quote": "they're destitute, not because they watched some video on youtube.",
+    "quote_occurrence_id": "reddit:comment:eh6c2vf:7",
+    "requirement": {
+     "text": "Usage “no/some/a full video”: nonspecific recording (The mention refers generically or hypothetically to an unspecified recording rather than an identifiable work): Link to the general video-recording concept because no particular recording is identified. Example: “they're destitute, not because they watched some video on youtube.”.",
+     "kind": "target",
+     "clause": "otherwise the general concept video recording (Wikidata Q34508)",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “video” to the particular thing it denotes when context identifies one, use the general video-recording concept for nonspecific uses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.031,
+  "P1": 10.582
+ }
+}

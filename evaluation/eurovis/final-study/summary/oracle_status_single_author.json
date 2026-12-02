@@ -1,0 +1,21 @@
+{
+ "status": "BLOCKED",
+ "reason": "the author has not confirmed every R1 text reference (single-author-references/resolved/R1_text.json is not complete); AI suggestions are never used as oracle answers",
+ "conditions": [
+  "S1",
+  "S2",
+  "S3",
+  "S3_no_reason"
+ ],
+ "seeds": 25,
+ "budgets": [
+  0,
+  10,
+  20,
+  30,
+  40,
+  50,
+  60
+ ],
+ "accept_path_check": "summary/harness_accept_S3_synthetic.json"
+}

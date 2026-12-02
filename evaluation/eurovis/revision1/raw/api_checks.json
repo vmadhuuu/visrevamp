@@ -1,0 +1,730 @@
+{
+ "reddit-el-game": {
+  "case": "reddit-el-game",
+  "timing_seconds": {
+   "compile": 1.296
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 3
+  },
+  "actions": {
+   "keep": 2,
+   "set_entity": 1,
+   "set_nil": 1,
+   "withhold": 8
+  },
+  "boundaries": [
+   {
+    "item": "F12",
+    "occurrence_id": "reddit:post:akvz16:3",
+    "expected": "entity:Q11410",
+    "R_outcome": {
+     "action": "withhold",
+     "final": "entity:Q1610017",
+     "contextual": {
+      "status": "uncertain",
+      "selection": "not_run",
+      "selected": null,
+      "meaning": "“game” describes a requested future Assassin’s Creed work set in Japan, rather than an established identifiable work."
+     }
+    },
+    "diagnosis": {
+     "source": "insufficient_evidence",
+     "route": "withhold",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:post:akvz16:3",
+       "source": "insufficient_evidence",
+       "route": "withhold",
+       "basis": "in context the convention's applicability was not settled"
+      }
+     ],
+     "p3_warranted": false,
+     "rules": "decision 308: the reviewer's concern and expectation, then the pinned trace (contextual status, selection, candidate set)"
+    }
+   }
+  ],
+  "authorization": {
+   "drafts": 2,
+   "set_nil_drafts": 1,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-him": {
+  "case": "reddit-el-him",
+  "timing_seconds": {
+   "compile": 0.048
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 4
+  },
+  "actions": {
+   "keep": 0,
+   "set_entity": 9,
+   "set_nil": 0,
+   "withhold": 3
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 7,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-history": {
+  "case": "reddit-el-history",
+  "timing_seconds": {
+   "compile": 0.038
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 5
+  },
+  "actions": {
+   "keep": 4,
+   "set_entity": 3,
+   "set_nil": 1,
+   "withhold": 4
+  },
+  "boundaries": [
+   {
+    "item": "F13",
+    "occurrence_id": "reddit:comment:ds269m0:4",
+    "expected": "nil:",
+    "R_outcome": {
+     "action": "withhold",
+     "final": "entity:Q309",
+     "contextual": {
+      "status": "applies",
+      "selection": "candidate_missing",
+      "selected": null,
+      "meaning": "The word denotes the woman's record of Facebook conversations/messages, which police used as evidence and which she allegedly edited."
+     }
+    },
+    "diagnosis": {
+     "source": "semantic_applicability",
+     "route": "agent_revision",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:ds269m0:4",
+       "source": "semantic_applicability",
+       "route": "agent_revision",
+       "basis": "the reviewer says it should carry no link: a boundary of the convention's meaning"
+      }
+     ],
+     "p3_warranted": true,
+     "rules": "decision 308: the reviewer's concern and expectation, then the pinned trace (contextual status, selection, candidate set)"
+    },
+    "p3_seconds": 23.163,
+    "p3": {
+     "http": 200,
+     "kind": "agent_revision",
+     "description": "The AI's refined reading (gpt-5.6-sol): The counterexample establishes a semantic boundary between history as the general concept or as standing for a convention-covered specific entity, and “history”",
+     "distinction": "The counterexample establishes a semantic boundary between history as the general concept or as standing for a convention-covered specific entity, and “history” meaning a stored log or record, such as conversation history. This is a sense-level distinction that cannot safely be encoded from neighboring words alone. There are no explicitly accepted positive examples that conflict with this exclusion.",
+     "why_included": "The occurrence satisfied the sole declarative applicability condition because its surface was “history.” Contextual inference then treated the woman’s Facebook conversation record as the specific referent, but could not select a knowledge-graph candidate for that record.",
+     "changes": {
+      "outside_scope": [],
+      "applies_when": [],
+      "dropped": [],
+      "semantic_requirements": [
+       "Exclude occurrences where “history” means a stored log or record, such as conversation history, rather than the general concept history or a specific entity covered by the convention."
+      ],
+      "dropped_requirements": [],
+      "target_changed": false,
+      "reading_text": []
+     },
+     "constraints": {
+      "addresses_counterexample": false,
+      "addressed": [],
+      "preserves_positives": true,
+      "positives": [],
+      "violated_positives": [],
+      "negatives": [],
+      "ungrounded_new_elements": [],
+      "executable": true,
+      "preview_complete": true,
+      "supported": false,
+      "reasons": [
+       "does not address every challenged occurrence"
+      ]
+     },
+     "partition": {
+      "repair_changes": [],
+      "scope_only": [
+       "reddit:comment:ds269m0:4"
+      ],
+      "unresolved": [],
+      "unchanged": [
+       "reddit:comment:dssdis9:3",
+       "reddit:comment:dynbghx:1",
+       "reddit:comment:envdwzi:2",
+       "reddit:comment:eovo453:4",
+       "reddit:post:7wyw8d:3",
+       "reddit:post:8518cm:1",
+       "reddit:post:a060qq:5",
+       "reddit:post:a9v9st:9",
+       "reddit:post:b1k11o:6",
+       "reddit:post:b52864:6",
+       "reddit:post:c2v3an:2"
+      ]
+     },
+     "affected": [
+      "reddit:comment:ds269m0:4"
+     ],
+     "extra": [],
+     "detail": null
+    },
+    "authorized": {
+     "recompile_equals_preview": true,
+     "mismatches": [],
+     "contextual": {
+      "re_inference": "added_requirement",
+      "calls": 0,
+      "cached": 10,
+      "checked": 10,
+      "kept": 2
+     },
+     "challenged_after": [
+      "not_applicable",
+      "keep",
+      null,
+      null
+     ]
+    }
+   }
+  ],
+  "authorization": {
+   "drafts": 3,
+   "set_nil_drafts": 1,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {
+   "P3": {
+    "calls": 1.0,
+    "seconds": 12.425,
+    "input_tokens": 3464.0,
+    "output_tokens": 1219.0,
+    "reasoning_tokens": 224.0,
+    "cached_input_tokens": 0.0
+   },
+   "P2_check": {
+    "calls": 2.0,
+    "seconds": 15.138,
+    "input_tokens": 3117.0,
+    "output_tokens": 732.0,
+    "reasoning_tokens": 52.0,
+    "cached_input_tokens": 0.0
+   }
+  }
+ },
+ "reddit-el-it": {
+  "case": "reddit-el-it",
+  "timing_seconds": {
+   "compile": 0.04
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 6
+  },
+  "actions": {
+   "keep": 2,
+   "set_entity": 5,
+   "set_nil": 0,
+   "withhold": 11
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 4,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-life": {
+  "case": "reddit-el-life",
+  "timing_seconds": {
+   "compile": 0.033
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 3
+  },
+  "actions": {
+   "keep": 2,
+   "set_entity": 4,
+   "set_nil": 0,
+   "withhold": 3
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-love": {
+  "case": "reddit-el-love",
+  "timing_seconds": {
+   "compile": 0.043
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 4
+  },
+  "actions": {
+   "keep": 3,
+   "set_entity": 6,
+   "set_nil": 0,
+   "withhold": 0
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-man": {
+  "case": "reddit-el-man",
+  "timing_seconds": {
+   "compile": 0.04
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 3
+  },
+  "actions": {
+   "keep": 2,
+   "set_entity": 6,
+   "set_nil": 0,
+   "withhold": 4
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 4,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-movie": {
+  "case": "reddit-el-movie",
+  "timing_seconds": {
+   "compile": 0.049
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 8
+  },
+  "actions": {
+   "keep": 2,
+   "set_entity": 13,
+   "set_nil": 0,
+   "withhold": 16
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 10,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-they": {
+  "case": "reddit-el-they",
+  "timing_seconds": {
+   "compile": 0.041
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 4
+  },
+  "actions": {
+   "keep": 0,
+   "set_entity": 6,
+   "set_nil": 0,
+   "withhold": 6
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 5,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-women": {
+  "case": "reddit-el-women",
+  "timing_seconds": {
+   "compile": 0.041
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 7
+  },
+  "actions": {
+   "keep": 7,
+   "set_entity": 1,
+   "set_nil": 0,
+   "withhold": 10
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-years": {
+  "case": "reddit-el-years",
+  "timing_seconds": {
+   "compile": 0.038
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 4
+  },
+  "actions": {
+   "keep": 4,
+   "set_entity": 6,
+   "set_nil": 0,
+   "withhold": 0
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "mammotab-liberal": {
+  "case": "mammotab-liberal",
+  "timing_seconds": {
+   "compile": 0.06
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 14
+  },
+  "actions": {
+   "keep": 43,
+   "set_entity": 5,
+   "set_nil": 0,
+   "withhold": 12
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 2,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "mammotab-netherlands": {
+  "case": "mammotab-netherlands",
+  "timing_seconds": {
+   "compile": 0.059
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 15
+  },
+  "actions": {
+   "keep": 51,
+   "set_entity": 2,
+   "set_nil": 0,
+   "withhold": 7
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 2,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "mammotab-los-angeles": {
+  "case": "mammotab-los-angeles",
+  "timing_seconds": {
+   "compile": 0.225
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 10
+  },
+  "actions": {
+   "keep": 37,
+   "set_entity": 3,
+   "set_nil": 0,
+   "withhold": 0
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 2,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-president": {
+  "case": "reddit-el-president",
+  "timing_seconds": {
+   "compile": 0.047
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 8
+  },
+  "actions": {
+   "keep": 7,
+   "set_entity": 14,
+   "set_nil": 0,
+   "withhold": 9
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 2,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-his": {
+  "case": "reddit-el-his",
+  "timing_seconds": {
+   "compile": 0.038
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 4
+  },
+  "actions": {
+   "keep": 2,
+   "set_entity": 6,
+   "set_nil": 0,
+   "withhold": 4
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 5,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-day": {
+  "case": "reddit-el-day",
+  "timing_seconds": {
+   "compile": 0.033
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 3
+  },
+  "actions": {
+   "keep": 6,
+   "set_entity": 0,
+   "set_nil": 0,
+   "withhold": 3
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 0,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-kids": {
+  "case": "reddit-el-kids",
+  "timing_seconds": {
+   "compile": 0.037
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 5
+  },
+  "actions": {
+   "keep": 1,
+   "set_entity": 0,
+   "set_nil": 0,
+   "withhold": 11
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 0,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-evidence": {
+  "case": "reddit-el-evidence",
+  "timing_seconds": {
+   "compile": 0.037
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 5
+  },
+  "actions": {
+   "keep": 0,
+   "set_entity": 9,
+   "set_nil": 0,
+   "withhold": 3
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "reddit-el-video": {
+  "case": "reddit-el-video",
+  "timing_seconds": {
+   "compile": 0.032
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 2
+  },
+  "actions": {
+   "keep": 0,
+   "set_entity": 1,
+   "set_nil": 0,
+   "withhold": 6
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "mammotab-armagh": {
+  "case": "mammotab-armagh",
+  "timing_seconds": {
+   "compile": 0.038
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 5
+  },
+  "actions": {
+   "keep": 6,
+   "set_entity": 7,
+   "set_nil": 0,
+   "withhold": 9
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "mammotab-lincoln": {
+  "case": "mammotab-lincoln",
+  "timing_seconds": {
+   "compile": 0.038
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 6
+  },
+  "actions": {
+   "keep": 14,
+   "set_entity": 0,
+   "set_nil": 0,
+   "withhold": 3
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 0,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ },
+ "mammotab-fargo": {
+  "case": "mammotab-fargo",
+  "timing_seconds": {
+   "compile": 0.04
+  },
+  "api_compile_equals_replay": {
+   "equal": true,
+   "mismatches": [],
+   "calls": 6
+  },
+  "actions": {
+   "keep": 18,
+   "set_entity": 1,
+   "set_nil": 0,
+   "withhold": 0
+  },
+  "boundaries": [],
+  "authorization": {
+   "drafts": 1,
+   "set_nil_drafts": 0,
+   "authorized_plan_equals_preview": true,
+   "mismatches": []
+  },
+  "tokens": {}
+ }
+}

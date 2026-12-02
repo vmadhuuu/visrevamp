@@ -1,0 +1,17 @@
+/Users/madhu/Documents/Projects/visrevamp/backend/.venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+== S1-game-idiom (reddit-el-game) baseline {'not_eligible': 6, 'eligible': 1, 'no_change': 1, 'not_applicable': 4} challenged ('not_applicable', None) accepted {'reddit:comment:e4zpj2g:4': ('eligible', 'Q25220272')}
+  P3: no_generalization | The distinction is meaningful: unlike the accepted “that game” example, which refers back to the identifiable sport Spikeball, “lift our game” does not denote any game entity. However, this distinctio
+== S2-him-retrieval (reddit-el-him) baseline {'eligible': 8, 'not_eligible': 3, 'not_applicable': 1} challenged ('eligible', 'Q22686') accepted {'reddit:comment:dxuu8fc:2': ('eligible', 'Q23505'), 'reddit:comment:dzifcj9:0': ('eligible', 'Q48337')}
+  P3: no_generalization | No meaningful semantic distinction from the accepted examples is established. Like the Morgan Freeman example, the pronoun refers to the person named as the thread’s subject; the subsequent phrase “pr
+== S3-history-general-sense (reddit-el-history) baseline {'not_eligible': 4, 'eligible': 3, 'not_applicable': 1, 'no_change': 4} challenged ('not_applicable', None) accepted {'reddit:comment:dssdis9:3': ('eligible', 'Q309'), 'reddit:post:b1k11o:6': ('not_eligible', None)}
+  P3: agent_revision | Being part of a conventional expression is not by itself enough to make “history” nonreferential. In “make their mark on history,” it denotes the general historical record, like the accepted general-h
+  partition: {'repair_changes': 1, 'scope_only': 0, 'unresolved': 0, 'unchanged': 11} | extra: [] | check: True
+  authorized: {'not_eligible': 4, 'eligible': 4, 'no_change': 4} | changed: ['reddit:comment:dynbghx:1'] | equals preview: True
+== S4-it-retrieval (reddit-el-it) baseline {'not_eligible': 12, 'not_applicable': 2, 'eligible': 4} challenged ('not_eligible', None) accepted {'reddit:comment:dxv31yh:2': ('eligible', 'Q23905739'), 'reddit:post:7qdvn9:2': ('eligible', 'Q9128')}
+  P3: no_generalization | No meaningful semantic distinction from the accepted positive examples is established. Like the accepted light example, this occurrence refers to a specific entity explicitly available in the surround
+== S5-life-idiom (reddit-el-life) baseline {'not_applicable': 1, 'no_change': 2, 'not_eligible': 2, 'eligible': 4} challenged ('not_applicable', None) accepted {'reddit:post:7ylx3m:4': ('eligible', 'Q3'), 'reddit:post:826s5x:2': ('eligible', 'Q3')}
+  P3: no_generalization | The counterexample is meaningfully distinct from the accepted examples: it is an idiom rather than a reference to life, lived experience, or circumstances. However, that distinction is already explici
+== S6-love-verb (reddit-el-love) baseline {'not_eligible': 7, 'eligible': 1, 'no_change': 1} challenged ('eligible', 'Q313316') accepted {}
+  P3: no_generalization | The feedback proposes excluding verbal uses because the verb “love” does not itself refer to its object. That is not a reusable distinction compatible with the documented intent: the explicitly stated
+exit 0

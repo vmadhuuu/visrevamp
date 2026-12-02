@@ -1,0 +1,89 @@
+{
+ "case": "reddit-el-man",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately preserves the rules for particular, general, nonreferential, and unresolved uses."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly leaves interjections and forms of address unlinked."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links the occurrence to the particular person it refers to when context establishes that identity."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links an unnamed but contextually established person and leaves the occurrence unlinked when that person cannot be established."
+  },
+  "k4": {
+   "id": "k4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links explicitly generic uses to the general concept man (Q8441)."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the specified target identity for both particular referents and the general sense."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It restates the convention’s distinction between particular referents and the general concept."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly preserves all stated cases that must remain unlinked."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link “man” to the particular referent established by the comment or thread when there is one, to the general concept for generic uses, and leave nonreferential or unresolved uses unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “Man, …”: interjection or address: Leave it unlinked because it has no referent."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “this man”: points to a person named nearby: Link to the particular person identified by the surrounding comment, title, or thread."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “Man …”: an unnamed specific person: Link to the specific person established by the post or thread; leave unlinked if that identity cannot be established."
+  },
+  {
+   "id": "k4",
+   "statement": "Usage “a man” or “the man”: generic sense: Link to the general concept man (Wikidata Q8441)."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The particular work, event, organization, person, or group referred to by the occurrence when context establishes one; otherwise, for the general sense, man (Q8441)."
+  },
+  {
+   "id": "r1",
+   "statement": "Choose what “man” refers to in the comment or its thread: the specific entity when it names or stands for a particular work, event, organization, person or group; otherwise choose the general concept man (Wikidata Q8441) only for the general sense."
+  },
+  {
+   "id": "r2",
+   "statement": "The occurrence must stay unlinked when it does not refer to anything, including an interjection, a form of address, or part of an idiom, or when the referent cannot be established."
+  }
+ ]
+}

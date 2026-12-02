@@ -569,10 +569,14 @@ def test_an_ai_prediction_source_can_be_adopted_when_a_dataset_has_one_reference
 def test_cases_name_their_dataset_and_its_annotation_versions(client):
     """Every example case belongs to one dataset; references and AI sources are versions of it, not datasets."""
     datasets = {d["id"]: d for d in client.get("/api/reference-plans/datasets").json()}
-    assert {"aida-conll-yago", "msnbc", "reddit-el"} <= set(datasets)
-    aida = datasets["aida-conll-yago"]
-    kinds = {v["source"]: v["kind"] for v in aida["annotation_versions"]}
+    assert {"aida-conll-yago", "aida-stress-tests", "msnbc", "reddit-el"} <= set(datasets)
+    stress = datasets["aida-stress-tests"]
+    kinds = {v["source"]: v["kind"] for v in stress["annotation_versions"]}
     assert kinds == {"aida": "reference", "cleanconll": "reference", "refined": "prediction", "prior_linker": "prediction"}
+    # The AIDA dataset itself is reviewed like MSNBC and Reddit: AI links under repair, both references withheld.
+    aida = datasets["aida-conll-yago"]
+    assert {v["source"]: v["kind"] for v in aida["annotation_versions"]} == {"refined": "prediction"}
+    assert aida["evaluation_withheld"] == ["AIDA original annotation", "CleanCoNLL re-annotation"]
     cases = client.get("/api/reference-plans/cases").json()
     assert {c["dataset_id"] for c in cases} == set(datasets)
     for dataset in datasets.values():

@@ -1,0 +1,359 @@
+{
+ "checks": {},
+ "choices": {
+  "1361661540788f020696a400": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I have more of a problem with parents raising their kids on juice and soft drinks."
+   ],
+   "occurrence_id": "reddit:comment:eo24z0p:2",
+   "reason": "This refers generically to parents' children rather than an identifiable family. The required general concept Q7569 is not supplied."
+  },
+  "29f3fb54d2f844db34a35106": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "it's just normal for kids to hate school."
+   ],
+   "occurrence_id": "reddit:comment:e0ygr3h:3",
+   "reason": "This is a general reference to children, requiring Q7569 under the convention, but Q7569 is not among the supplied candidates."
+  },
+  "7d69edffbded6c7d2a7eecf3": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I'm sorry you fuck kids in the ass."
+   ],
+   "occurrence_id": "reddit:comment:eiecigg:1",
+   "reason": "The mention refers to children generally, requiring Q7569, which is absent from the supplied candidates."
+  },
+  "7ed3f8ff3c885e806f8ecf23": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I've already got three kids"
+   ],
+   "occurrence_id": "reddit:comment:edqjg87:9",
+   "reason": "The mention denotes the commenter's particular three children, and no supplied candidate represents that group."
+  },
+  "93b53f4be59a17a06a1f7ff6": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "President Snowflake doesn't understand why black kids don't want a Confederate memorial outside their school"
+   ],
+   "occurrence_id": "reddit:comment:epm1lo3:4",
+   "reason": "The mention refers broadly to Black children, requiring the general concept Q7569, which is absent from the supplied candidates."
+  },
+  "93e73b56d68acdde4a8f06ee": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "My kids were both heavily into Minecraft in the summer"
+   ],
+   "occurrence_id": "reddit:comment:ds5gt03:0",
+   "reason": "“My kids” denotes the commenter's particular two children. That specific group is not among the candidates; Q7569 is only the general concept."
+  },
+  "d05eceb6d0d7fb7033a8f186": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Bo Fucking Jackson said he wouldn't let his kids play football."
+   ],
+   "occurrence_id": "reddit:comment:dwdhzwg:4",
+   "reason": "The mention denotes Bo Jackson's particular children, but that group is not represented by any supplied candidate."
+  },
+  "dd1bcb22e74e7133dc7bb728": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "German Parents Have No Right to Homeschool Their Kids, European Rights Court Rules"
+   ],
+   "occurrence_id": "reddit:post:aek0hj:4",
+   "reason": "“Their Kids” denotes the particular group of children of the German parents affected by the reported homeschooling ruling. No candidate represents that contextual group; Q7569 is the general concept of a child and is therefore too broad."
+  },
+  "e8e52746d31fda142fdfc888": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Raising kids on French fries and chicken nuggets should be a crime too.",
+    "I think the focus should be on nutrition not life style choices."
+   ],
+   "occurrence_id": "reddit:comment:eo23uqr:1",
+   "reason": "The mention refers to children generally, requiring Q7569, which is absent from the supplied candidates."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "06aba426c8f3395ebf8563f0": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "A specific reported group of 992 children who died, but the event defining that group cannot be reliably established from the supplied context.",
+   "evidence": [
+    "992 kids have died, the vast majority in the last 6 weeks"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:egye9e7:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": "The text supplies a number and time frame but does not identify the deaths' cause or event; the title reports 167 measles cases and does not establish that the 992 deaths belong to that outbreak."
+  },
+  "0ea97383fb62500d59c8bc28": {
+   "applicability": "applies",
+   "contextual_meaning": "The commenter's particular three children.",
+   "evidence": [
+    "I've already got three kids"
+   ],
+   "intended_target_description": "The commenter's three children, considered as a group.",
+   "occurrence_id": "reddit:comment:edqjg87:9",
+   "retrieval_hints": {
+    "attributes": [
+     "three children"
+    ],
+    "names": [],
+    "relationships": [
+     "children of the commenter"
+    ],
+    "types": [
+     "group of children",
+     "family members"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "17de09493ecc22ab28063233": {
+   "applicability": "applies",
+   "contextual_meaning": "A particular pair of children belonging to the commenter, not children generally.",
+   "evidence": [
+    "My kids were both heavily into Minecraft in the summer"
+   ],
+   "intended_target_description": "The commenter's two children who were heavily interested in Minecraft.",
+   "occurrence_id": "reddit:comment:ds5gt03:0",
+   "retrieval_hints": {
+    "attributes": [
+     "two children",
+     "were heavily into Minecraft during the summer"
+    ],
+    "names": [],
+    "relationships": [
+     "children of the commenter"
+    ],
+    "types": [
+     "group of children",
+     "siblings"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3a7f4c1b3e75edd6a4fe05f1": {
+   "applicability": "applies",
+   "contextual_meaning": "The four particular children attributed to Federer in the hypothetical quotation.",
+   "evidence": [
+    "like Federer says, \"I could not have cheated, I have 4 kids. They're twins!\"."
+   ],
+   "intended_target_description": "Federer's four children, referred to collectively in the hypothetical quotation.",
+   "occurrence_id": "reddit:comment:e5ocpag:4",
+   "retrieval_hints": {
+    "attributes": [
+     "four children",
+     "includes twins"
+    ],
+    "names": [],
+    "relationships": [
+     "children of Federer"
+    ],
+    "types": [
+     "group of children",
+     "family members"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7e7eea21e925ff2afb2611b3": {
+   "applicability": "applies",
+   "contextual_meaning": "Children in general, discussed in relation to being raised on an unhealthy diet.",
+   "evidence": [
+    "Raising kids on French fries and chicken nuggets should be a crime too.",
+    "I think the focus should be on nutrition not life style choices."
+   ],
+   "intended_target_description": "The general concept of a child.",
+   "occurrence_id": "reddit:comment:eo23uqr:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "child",
+     "children",
+     "kids"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a003c861534a6a88ffb88bbe": {
+   "applicability": "applies",
+   "contextual_meaning": "Black children generally, rather than an identifiable set of individual children.",
+   "evidence": [
+    "President Snowflake doesn't understand why black kids don't want a Confederate memorial outside their school"
+   ],
+   "intended_target_description": "The general concept of a child.",
+   "occurrence_id": "reddit:comment:epm1lo3:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Black"
+    ],
+    "names": [
+     "child",
+     "children",
+     "kids"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a53df397bc23bd42b1e93a5b": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular children of Bo Jackson.",
+   "evidence": [
+    "Bo Fucking Jackson said he wouldn't let his kids play football."
+   ],
+   "intended_target_description": "Bo Jackson's children, considered as a group.",
+   "occurrence_id": "reddit:comment:dwdhzwg:4",
+   "retrieval_hints": {
+    "attributes": [
+     "would not be allowed to play football according to the comment"
+    ],
+    "names": [],
+    "relationships": [
+     "children of Bo Jackson"
+    ],
+    "types": [
+     "group of children",
+     "family members"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a60849c40d1f18f50649cd08": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "A form of address calling out to audience members who identify as 1990s gamers.",
+   "evidence": [
+    "Where are my 90s gamer kids at?"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dwgzweu:6",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "bdd38f1bf08cd0270980e762": {
+   "applicability": "applies",
+   "contextual_meaning": "Children or students generally, rather than a particular identifiable set.",
+   "evidence": [
+    "it's just normal for kids to hate school."
+   ],
+   "intended_target_description": "The general concept of a child.",
+   "occurrence_id": "reddit:comment:e0ygr3h:3",
+   "retrieval_hints": {
+    "attributes": [
+     "school-age"
+    ],
+    "names": [
+     "child",
+     "children",
+     "kids"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c06bed658111da9d6ab0714f": {
+   "applicability": "applies",
+   "contextual_meaning": "The children of German parents subject to the reported European court ruling on homeschooling.",
+   "evidence": [
+    "German Parents Have No Right to Homeschool Their Kids, European Rights Court Rules"
+   ],
+   "intended_target_description": "The particular group of children of German parents involved in or affected by the reported European court ruling concerning homeschooling.",
+   "occurrence_id": "reddit:post:aek0hj:4",
+   "retrieval_hints": {
+    "attributes": [
+     "German",
+     "homeschooled"
+    ],
+    "names": [
+     "children of German parents in the homeschooling ruling"
+    ],
+    "relationships": [
+     "children of the German parents covered by the ruling",
+     "subject of a European rights court ruling on homeschooling"
+    ],
+    "types": [
+     "group of children"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "deb208901d432565d4b81b4d": {
+   "applicability": "applies",
+   "contextual_meaning": "Children generally as the object of the alleged sexual abuse, not a form of address.",
+   "evidence": [
+    "I'm sorry you fuck kids in the ass."
+   ],
+   "intended_target_description": "The general concept of a child.",
+   "occurrence_id": "reddit:comment:eiecigg:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "child",
+     "children",
+     "kids"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f62f038aa30c7a101c61ed94": {
+   "applicability": "applies",
+   "contextual_meaning": "Children generally, expressed relationally as the children of parents who raise them on juice and soft drinks; no particular family is identified.",
+   "evidence": [
+    "I have more of a problem with parents raising their kids on juice and soft drinks."
+   ],
+   "intended_target_description": "The general concept of a child.",
+   "occurrence_id": "reddit:comment:eo24z0p:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "child",
+     "children",
+     "kids"
+    ],
+    "relationships": [
+     "children of parents"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

@@ -1,0 +1,186 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-independence",
+ "convention": {
+  "statement": "“independence” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept independence (Wikidata Q37055). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word independence",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of “independence” in the news articles. Resolve contextually to a specific entity when the mention names or stands for one, otherwise to the general concept independence (Q37055); nonreferential and unresolved occurrences must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "independence"
+    ],
+    "clause": "the word independence",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The contextually determined referent of “independence”: a particular work, event, organization, person or group when it names or stands for one; otherwise the general concept independence (Q37055).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“independence” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept independence (Wikidata Q37055)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity referred to by the occurrence when it names or stands for a particular work, event, organization, person or group; otherwise choose the general concept independence (Wikidata Q37055).",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept independence (Wikidata Q37055).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Use the entity referred to, and use the general concept only for the general sense.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything, including an interjection, a form of address, or part of an idiom, must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence whose referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each mention of “independence” to the specific entity it denotes, using the general concept only for genuine general senses and leaving nonreferential or unresolved uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “independence”: the general political concept (The mention describes independence as a political status or objective rather than naming a distinct entity): Link to the general concept of independence. Example: “attack Taiwan if the island declares formal independence . Currently it is not possible”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “independence” to the specific entity it denotes, using the general concept only for genuine general senses and leaving nonreferential or unresolved uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“independence”: the general political concept",
+    "description": "The mention describes independence as a political status or objective rather than naming a distinct entity.",
+    "occurrence_ids": [
+     "mewsli:en-1846:0",
+     "mewsli:en-3202:10"
+    ],
+    "treatment": "Link to the general concept of independence.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "attack Taiwan if the island declares formal independence . Currently it is not possible",
+    "quote_occurrence_id": "mewsli:en-3202:10",
+    "requirement": {
+     "text": "Usage “independence”: the general political concept (The mention describes independence as a political status or objective rather than naming a distinct entity): Link to the general concept of independence. Example: “attack Taiwan if the island declares formal independence . Currently it is not possible”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A genuine general use is linked to the general concept of independence."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Independence”: a place name",
+    "description": "The capitalized mention names a locality in a list of places affected by the storm.",
+    "occurrence_ids": [
+     "mewsli:en-87141:7"
+    ],
+    "treatment": "Link to the specific place identified by the surrounding list and article context.",
+    "basis": "stated",
+    "clause": "“independence” links to what it refers to in the news article: the specific entity",
+    "literal_treatment": "",
+    "quote": "received in Poplar Grove. Edna, Columbus, Pittsburg, Independence and Hutchinson, Kansas have all received",
+    "quote_occurrence_id": "mewsli:en-87141:7",
+    "requirement": {
+     "text": "Usage “Independence”: a place name (The capitalized mention names a locality in a list of places affected by the storm): Link to the specific place identified by the surrounding list and article context. Example: “received in Poplar Grove. Edna, Columbus, Pittsburg, Independence and Hutchinson, Kansas have all received”.",
+     "kind": "target",
+     "clause": "“independence” links to what it refers to in the news article: the specific entity",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "widens_scope",
+     "reviewer_words": "a particular work, event, organization, person or group",
+     "explanation": "It adds place-name referents to the listed kinds of specific entities that receive links."
+    },
+    "approval_requirement": {
+     "text": "Usage “Independence”: a place name (The capitalized mention names a locality in a list of places affected by the storm): Link to the specific place identified by the surrounding list and article context. Example: “received in Poplar Grove. Edna, Columbus, Pittsburg, Independence and Hutchinson, Kansas have all received”.",
+     "kind": "target",
+     "clause": "“independence” links to what it refers to in the news article: the specific entity",
+     "origin": "intent:approved:k2",
+     "authority": "approved"
+    }
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “independence” to the specific entity it denotes, using the general concept only for genuine general senses and leaving nonreferential or unresolved uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the specific-referent, general-concept, and unlinked-use rules."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.318,
+  "P1": 10.505,
+  "fidelity": 7.385
+ },
+ "recorded_at": "2026-11-26T06:07:33+00:00"
+}

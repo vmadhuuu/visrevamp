@@ -1,0 +1,260 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-movie",
+ "convention": {
+  "statement": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word movie",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “movie.” Resolve each occurrence contextually to the particular entity established by its comment or thread, or to film (Q11424) when used in the general sense. Leave it unresolved when it is nonreferential or its referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "movie"
+    ],
+    "clause": "the word movie",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The particular entity referred to by the occurrence, including a particular work, event, organization, person, or group; otherwise the general concept film (Q11424) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “movie” does not refer to anything—for example, when it is an interjection, form of address, or part of an idiom—or when contextual inference cannot establish its referent.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “movie” refers to from the comment or its thread: a specific entity when it names or stands for one, and film (Wikidata Q11424) only for the general sense.",
+    "kind": "target",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The general concept is permitted only when the occurrence has the general sense, rather than merely because no particular referent was found.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity"
+   },
+   {
+    "text": "Leave the occurrence unlinked when it is an interjection, a form of address, part of an idiom, or otherwise does not refer to anything.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave the occurrence unlinked when its referent cannot be established from the available comment or thread context.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “movie” to the particular referent established by the comment or thread, use film (Wikidata Q11424) for general uses, and leave it unlinked when no referent is identifiable.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “the movie”: a work identified nearby (The mention denotes a particular film named or otherwise clearly established in the title or surrounding text): Link to the particular work identified by the nearby wording, post title, or thread. Example: “in Mississippi didn't deserve to see the movie (or why she would buy them”.",
+    "kind": "target",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “this/same/our movie”: pointing to the thread’s work (The mention anaphorically points to a particular work whose identity must be recovered from the wider thread): Link to the particular work indicated by the possessive, demonstrative, prior discussion, title, or other thread context. Example: “Yup same movie , but dont give it a”.",
+    "kind": "target",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “a/any movie”: film in general (The mention describes films generically, quantifies over them, or uses movie as a type or category): Link to the general concept film (Wikidata Q11424), not to any particular work. Example: “for $10 a month and see a movie a day at the theaters for”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3"
+   },
+   {
+    "text": "Usage “a live action movie”: a proposed adaptation (The mention denotes a contemplated adaptation rather than an already named, clearly established released film): Link to a specific adaptation project if the thread establishes one; otherwise link to the general concept film. Example: “play Aloy in a Horizon Zero Dawn movie .”.",
+    "kind": "target",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "origin": "intent:stated:k4"
+   },
+   {
+    "text": "Usage “saw a movie”: unidentified work (The mention refers to some particular film, but the supplied comment and thread context do not establish which one): Leave it unlinked because the particular work cannot be established from the context. Example: “crap, I just went and saw a movie and came back to this. Gold”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k5"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “movie” to the particular referent established by the comment or thread, use film (Wikidata Q11424) for general uses, and leave it unlinked when no referent is identifiable.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the movie”: a work identified nearby",
+    "description": "The mention denotes a particular film named or otherwise clearly established in the title or surrounding text.",
+    "occurrence_ids": [
+     "reddit:comment:dsf55rn:2",
+     "reddit:comment:dsf55rn:5",
+     "reddit:comment:dth7dhj:1",
+     "reddit:comment:dtjm0t7:4",
+     "reddit:comment:dwh0nn7:5",
+     "reddit:comment:e0b5u6i:3",
+     "reddit:comment:eddn31z:0",
+     "reddit:comment:edyfecz:3",
+     "reddit:comment:eea4c4s:12",
+     "reddit:comment:eea5ao0:2",
+     "reddit:comment:eghufyc:0",
+     "reddit:comment:ejatfgy:2",
+     "reddit:comment:ejau4zq:2",
+     "reddit:comment:ejau4zq:3",
+     "reddit:comment:ekgpbui:6",
+     "reddit:post:7sazyu:3",
+     "reddit:post:an5hxz:3"
+    ],
+    "treatment": "Link to the particular work identified by the nearby wording, post title, or thread.",
+    "basis": "stated",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "literal_treatment": "",
+    "quote": "in Mississippi didn't deserve to see the movie (or why she would buy them",
+    "quote_occurrence_id": "reddit:comment:dtjm0t7:4",
+    "requirement": {
+     "text": "Usage “the movie”: a work identified nearby (The mention denotes a particular film named or otherwise clearly established in the title or surrounding text): Link to the particular work identified by the nearby wording, post title, or thread. Example: “in Mississippi didn't deserve to see the movie (or why she would buy them”.",
+     "kind": "target",
+     "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“this/same/our movie”: pointing to the thread’s work",
+    "description": "The mention anaphorically points to a particular work whose identity must be recovered from the wider thread.",
+    "occurrence_ids": [
+     "reddit:comment:dvvekcq:1",
+     "reddit:comment:dwgzweu:0",
+     "reddit:comment:ehkjkmb:0",
+     "reddit:comment:ehkjkmb:3",
+     "reddit:post:7nmf6a:1"
+    ],
+    "treatment": "Link to the particular work indicated by the possessive, demonstrative, prior discussion, title, or other thread context.",
+    "basis": "stated",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "literal_treatment": "",
+    "quote": "Yup same movie , but dont give it a",
+    "quote_occurrence_id": "reddit:comment:ehkjkmb:0",
+    "requirement": {
+     "text": "Usage “this/same/our movie”: pointing to the thread’s work (The mention anaphorically points to a particular work whose identity must be recovered from the wider thread): Link to the particular work indicated by the possessive, demonstrative, prior discussion, title, or other thread context. Example: “Yup same movie , but dont give it a”.",
+     "kind": "target",
+     "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“a/any movie”: film in general",
+    "description": "The mention describes films generically, quantifies over them, or uses movie as a type or category.",
+    "occurrence_ids": [
+     "reddit:comment:ds2vvd5:3",
+     "reddit:comment:dt5tzy8:1",
+     "reddit:comment:duyjsox:3",
+     "reddit:comment:dyt6uey:0",
+     "reddit:post:855ijv:2",
+     "reddit:post:ad47q3:0"
+    ],
+    "treatment": "Link to the general concept film (Wikidata Q11424), not to any particular work.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "for $10 a month and see a movie a day at the theaters for",
+    "quote_occurrence_id": "reddit:comment:duyjsox:3",
+    "requirement": {
+     "text": "Usage “a/any movie”: film in general (The mention describes films generically, quantifies over them, or uses movie as a type or category): Link to the general concept film (Wikidata Q11424), not to any particular work. Example: “for $10 a month and see a movie a day at the theaters for”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“a live action movie”: a proposed adaptation",
+    "description": "The mention denotes a contemplated adaptation rather than an already named, clearly established released film.",
+    "occurrence_ids": [
+     "reddit:comment:edfzon7:1",
+     "reddit:post:addjkl:3"
+    ],
+    "treatment": "Link to a specific adaptation project if the thread establishes one; otherwise link to the general concept film.",
+    "basis": "stated",
+    "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+    "literal_treatment": "",
+    "quote": "play Aloy in a Horizon Zero Dawn movie .",
+    "quote_occurrence_id": "reddit:post:addjkl:3",
+    "requirement": {
+     "text": "Usage “a live action movie”: a proposed adaptation (The mention denotes a contemplated adaptation rather than an already named, clearly established released film): Link to a specific adaptation project if the thread establishes one; otherwise link to the general concept film. Example: “play Aloy in a Horizon Zero Dawn movie .”.",
+     "kind": "target",
+     "clause": "“movie” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept film (Wikidata Q11424).",
+     "origin": "intent:stated:k4"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k5",
+    "name": "“saw a movie”: unidentified work",
+    "description": "The mention refers to some particular film, but the supplied comment and thread context do not establish which one.",
+    "occurrence_ids": [
+     "reddit:comment:ejatfgy:7"
+    ],
+    "treatment": "Leave it unlinked because the particular work cannot be established from the context.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "crap, I just went and saw a movie and came back to this. Gold",
+    "quote_occurrence_id": "reddit:comment:ejatfgy:7",
+    "requirement": {
+     "text": "Usage “saw a movie”: unidentified work (The mention refers to some particular film, but the supplied comment and thread context do not establish which one): Leave it unlinked because the particular work cannot be established from the context. Example: “crap, I just went and saw a movie and came back to this. Gold”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k5"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “movie” to the particular referent established by the comment or thread, use film (Wikidata Q11424) for general uses, and leave it unlinked when no referent is identifiable.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 31,
+  "total": 31,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 23.056,
+  "P1": 10.891
+ }
+}

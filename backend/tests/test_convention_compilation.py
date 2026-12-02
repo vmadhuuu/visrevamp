@@ -235,7 +235,8 @@ def test_the_agent_gets_one_grounding_retry_and_its_proposal_is_marked_as_agent_
     bad.applies_when[0].clause = "every baseball table"
     client = _FakeClient(bad, good)
     body, provenance = compiler.propose(load_case(item["case_id"]), item["convention"], convention_text(item["convention"]), client)
-    assert body == good and provenance == {"kind": "agent", "model": "test-model", "prompt_version": compiler.PROMPT_VERSION}
+    assert body == good and provenance == {"kind": "agent", "model": "test-model", "prompt_version": compiler.PROMPT_VERSION,
+                                       "relations_checked": False, "unsupported": []}  # no KG given: relations not checked
     assert "not verbatim" in client.calls[1]["input"][-1]["content"]
     sent = json.dumps(client.calls[0]["input"])
     assert "gold" not in sent.lower() and "grasp" not in sent.lower()  # a label-free profile, no source names

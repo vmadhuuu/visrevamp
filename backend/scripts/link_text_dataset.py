@@ -6,6 +6,7 @@
        {mention_id, qid, title, score, top_k: [[qid, title, score], ...]}
    `score` is ReFinED's linking confidence as reported, not a calibrated probability.
 2. Wikidata ids for the titles the dataset's humans gave, in this order, recorded per title:
+   - "dataset": the dataset gives the id itself (Mewsli-9); taken as given;
    - "refined-exact": exact title match in ReFinED's own qcode_to_wiki table (offline);
    - "wikipedia-api": the free Wikipedia API, following redirects (only for titles left over);
    - "unresolved": neither found it (the label keeps the dataset's title; nothing is guessed).
@@ -72,6 +73,13 @@ def _titles(bundle: dict) -> set[str]:
     return {label["title"] for label in labels if label["kind"] == "entity"}
 
 
+def _given(bundle: dict) -> dict[str, dict]:
+    """Titles whose Wikidata id the dataset itself gives (e.g. Mewsli-9): taken as given, not looked up."""
+    labels = [label for m in bundle["mentions"] for label in m["references"].values()]
+    return {label["title"]: {"qid": label["qid"], "title": _page(label["title"]), "method": "dataset"}
+            for label in labels if label["kind"] == "entity" and label.get("qid")}
+
+
 def _page(title: str) -> str:
     """The page a title names: without a section, a copied URL's tracking query, or doubled quotes."""
     page = re.sub(r"\?wprov=\S*(\s+\d+)?$", "", title.split("#", 1)[0]).replace("''", "'").strip()
@@ -81,7 +89,8 @@ def _page(title: str) -> str:
 def resolve(bundle: dict, out: Path, online: bool) -> None:
     import lmdb
 
-    wanted = {title: _page(title) for title in _titles(bundle)}
+    given = _given(bundle)
+    wanted = {title: _page(title) for title in _titles(bundle) if title not in given}
     pages = set(wanted.values())
     found: dict[str, str] = {}
     env = lmdb.open(str(MODEL_DATA / "wikipedia_data" / "qcode_to_wiki.lmdb"), readonly=True, subdir=False, lock=False)
@@ -90,7 +99,7 @@ def resolve(bundle: dict, out: Path, online: bool) -> None:
             title = json.loads(value)
             if title in pages:
                 found[title] = key.decode()
-    resolved = {t: {"qid": found[p], "title": p, "method": "refined-exact"} for t, p in wanted.items() if p in found}
+    resolved = {t: {"qid": found[p], "title": p, "method": "refined-exact"} for t, p in wanted.items() if p in found} | given
     left = sorted({p for t, p in wanted.items() if t not in resolved})
     api: dict[str, dict] = {}
     if online:

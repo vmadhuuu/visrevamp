@@ -1,0 +1,79 @@
+{
+ "case": "reddit-el-women",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking to the contextual referent, using Q467 for the general sense, and leaving unresolved mentions unlinked."
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It correctly distinguishes references to women in general from references to a particular contextually established group."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "widens_scope",
+   "reviewer_words": "the referent cannot be established, it stays unlinked",
+   "explanation": "It assigns Q467 whenever no particular group is identifiable, thereby linking unresolved mentions that the convention says must stay unlinked."
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It applies the rule that “women” may stand for a particular entity named by the complete phrase rather than express the general concept."
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately states the two possible linked targets: the specific contextual referent or Q467 for the general sense."
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the contextual-target rule and the listed categories of specific entities."
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately preserves all stated circumstances in which the mention remains unlinked."
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link each “women” mention to the specific person, group, or other entity it denotes in context; use woman (Q467) for general references and no link when no referent is established."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “women”: women in general: Link to the general concept woman (Q467) unless the surrounding thread establishes a particular group."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “these women” or role-defined women: a contextual group: Link to the particular group established by the comment, title, or thread; use woman (Q467) only if no group is identifiable."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “women's … team”: part of an entity description: Link to the particular entity named by the complete phrase, rather than separately treating “women” as the general concept."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific entity denoted by the mention in its comment or thread, or woman (Q467) when the mention has the general sense."
+  },
+  {
+   "id": "r1",
+   "statement": "Contextually determine what “women” refers to in the comment or its thread. Select the specific work, event, organization, person, or group when it names or stands for one; otherwise select the general concept woman (Q467)."
+  },
+  {
+   "id": "r2",
+   "statement": "Abstain when the mention does not refer to anything, including an interjection, form of address, or part of an idiom, or when its referent cannot be established."
+  }
+ ]
+}

@@ -1,0 +1,250 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-governor-eval--derivation",
+ "convention": {
+  "statement": "When an article mentions a “governor”, link it to whoever or whatever the writer actually means. If it is clearly about one particular governor or governorship, link to that. If it is about governors in general, link to the general idea of a governor. If you honestly can't tell from the article, leave it unlinked.",
+  "applies_when": "the word governor",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “governor” by linking each to the particular person, governorship, or general concept actually meant in context; exclude interjections, forms of address, and idioms, and require no link when the intended referent cannot honestly be determined.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "governor"
+    ],
+    "clause": "the word governor",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The person, governorship, or general concept of governor that the writer actually means in the occurrence context.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "When an article mentions a “governor”, link it to whoever or whatever the writer actually means. If it is clearly about one particular governor or governorship, link to that. If it is about governors in general, link to the general idea of a governor."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Interjections, forms of address and idioms are excluded from this convention.",
+    "kind": "exclusion",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "convention.exceptions",
+    "authority": "human"
+   },
+   {
+    "text": "For a clearly particular use, the target must be the particular governor or governorship meant by the writer.",
+    "kind": "target",
+    "clause": "If it is clearly about one particular governor or governorship, link to that.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "For a genuinely generic use, the target must be the general idea of a governor.",
+    "kind": "target",
+    "clause": "If it is about governors in general, link to the general idea of a governor.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If the intended referent cannot honestly be determined from the article, the occurrence must carry no link.",
+    "kind": "unlink",
+    "clause": "If you honestly can't tell from the article, leave it unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each mention of “governor” to the particular person or governorship actually meant, using the general concept only for genuinely generic uses and leaving ambiguous mentions unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “governor” followed by a person’s name (The word is used as a title identifying a particular named officeholder): Link to the person named immediately after the title. Example: “than a mile from the Superdome. Louisiana Governor Kathleen Babineaux Blanco commented, \"The buses”.",
+    "kind": "target",
+    "clause": "If it is clearly about one particular governor or governorship, link to that.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the Minnesota … Governor”: unnamed officeholder (The word denotes a particular officeholder identified by jurisdiction and article context rather than by name): Link to the particular Minnesota officeholder meant, if the article identifies them; otherwise leave it unlinked. Example: “Both the Minnesota Secretary of State and Governor have refused to certify the results”.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:inferred:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Governor of…”: a particular governorship (The word names a specific office held or sought rather than serving as a person’s title): Link to the governorship of the jurisdiction named in the surrounding phrase. Example: “the Peace and Freedom Party's nominee for governor of California in 2014, took some”.",
+    "kind": "target",
+    "clause": "If it is clearly about one particular governor or governorship, link to that.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “governor” to the particular person or governorship actually meant, using the general concept only for genuinely generic uses and leaving ambiguous mentions unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“governor” followed by a person’s name",
+    "description": "The word is used as a title identifying a particular named officeholder.",
+    "occurrence_ids": [
+     "mewsli:en-112639:9",
+     "mewsli:en-162967:2",
+     "mewsli:en-20623:0",
+     "mewsli:en-2342319:10",
+     "mewsli:en-2342319:13",
+     "mewsli:en-2342319:5",
+     "mewsli:en-2378969:4",
+     "mewsli:en-270698:2",
+     "mewsli:en-273178:0",
+     "mewsli:en-276695:0",
+     "mewsli:en-2786203:10",
+     "mewsli:en-313369:3",
+     "mewsli:en-319971:0",
+     "mewsli:en-326697:0",
+     "mewsli:en-331652:11",
+     "mewsli:en-337447:0",
+     "mewsli:en-381258:23",
+     "mewsli:en-381258:31",
+     "mewsli:en-381258:33",
+     "mewsli:en-381258:4",
+     "mewsli:en-432483:1",
+     "mewsli:en-432483:11",
+     "mewsli:en-432483:22",
+     "mewsli:en-450543:0",
+     "mewsli:en-45372:2",
+     "mewsli:en-476821:11",
+     "mewsli:en-476821:5",
+     "mewsli:en-476821:7",
+     "mewsli:en-500861:2"
+    ],
+    "treatment": "Link to the person named immediately after the title.",
+    "basis": "stated",
+    "clause": "If it is clearly about one particular governor or governorship, link to that.",
+    "literal_treatment": "",
+    "quote": "than a mile from the Superdome. Louisiana Governor Kathleen Babineaux Blanco commented, \"The buses",
+    "quote_occurrence_id": "mewsli:en-20623:0",
+    "requirement": {
+     "text": "Usage “governor” followed by a person’s name (The word is used as a title identifying a particular named officeholder): Link to the person named immediately after the title. Example: “than a mile from the Superdome. Louisiana Governor Kathleen Babineaux Blanco commented, \"The buses”.",
+     "kind": "target",
+     "clause": "If it is clearly about one particular governor or governorship, link to that.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A title directly applied to a named person refers to that particular person."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“the Minnesota … Governor”: unnamed officeholder",
+    "description": "The word denotes a particular officeholder identified by jurisdiction and article context rather than by name.",
+    "occurrence_ids": [
+     "mewsli:en-124877:7"
+    ],
+    "treatment": "Link to the particular Minnesota officeholder meant, if the article identifies them; otherwise leave it unlinked.",
+    "basis": "inferred",
+    "clause": "",
+    "literal_treatment": "",
+    "quote": "Both the Minnesota Secretary of State and Governor have refused to certify the results",
+    "quote_occurrence_id": "mewsli:en-124877:7",
+    "requirement": {
+     "text": "Usage “the Minnesota … Governor”: unnamed officeholder (The word denotes a particular officeholder identified by jurisdiction and article context rather than by name): Link to the particular Minnesota officeholder meant, if the article identifies them; otherwise leave it unlinked. Example: “Both the Minnesota Secretary of State and Governor have refused to certify the results”.",
+     "kind": "target",
+     "clause": "",
+     "origin": "intent:inferred:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links an identifiable particular officeholder and leaves the occurrence unlinked when the intended individual cannot be determined."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Governor of…”: a particular governorship",
+    "description": "The word names a specific office held or sought rather than serving as a person’s title.",
+    "occurrence_ids": [
+     "mewsli:en-313369:6",
+     "mewsli:en-782875:0"
+    ],
+    "treatment": "Link to the governorship of the jurisdiction named in the surrounding phrase.",
+    "basis": "stated",
+    "clause": "If it is clearly about one particular governor or governorship, link to that.",
+    "literal_treatment": "",
+    "quote": "the Peace and Freedom Party's nominee for governor of California in 2014, took some",
+    "quote_occurrence_id": "mewsli:en-782875:0",
+    "requirement": {
+     "text": "Usage “Governor of…”: a particular governorship (The word names a specific office held or sought rather than serving as a person’s title): Link to the governorship of the jurisdiction named in the surrounding phrase. Example: “the Peace and Freedom Party's nominee for governor of California in 2014, took some”.",
+     "kind": "target",
+     "clause": "If it is clearly about one particular governor or governorship, link to that.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule allowing a clearly particular use to link to the governorship meant."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “governor” to the particular person or governorship actually meant, using the general concept only for genuinely generic uses and leaving ambiguous mentions unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately preserves the rules for particular, generic, and indeterminate mentions."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 32,
+  "total": 32,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 16.572,
+  "P1": 10.452,
+  "fidelity": 7.027
+ },
+ "recorded_at": "2026-11-29T16:42:50+00:00"
+}

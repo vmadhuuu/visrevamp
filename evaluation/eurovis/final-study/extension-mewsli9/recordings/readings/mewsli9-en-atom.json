@@ -1,0 +1,173 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-atom",
+ "convention": {
+  "statement": "“atom” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept atom (Wikidata Q9121). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word atom",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “atom”: link each to the entity it denotes in context, using the general atom concept Q9121 for the general sense; otherwise require no link when it has no identifiable referent.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "atom"
+    ],
+    "clause": "the word atom",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “atom” in the news article: a specific work, event, organization, person, or group when applicable; otherwise the general concept atom (Q9121) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“atom” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept atom (Wikidata Q9121)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “atom” refers to in the news article: the specific entity when it names or stands for one, and otherwise the general concept atom (Wikidata Q9121).",
+    "kind": "target",
+    "clause": "“atom” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept atom (Wikidata Q9121).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything—an interjection, a form of address, or part of an idiom—or whose referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “atom” to the specific entity it denotes in context, use the general atom concept for general scientific senses, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “an atom”: the general scientific concept (The mention refers generically to an atom as a physical unit of matter): Link to the general concept atom (Wikidata Q9121). Example: “elementary or composite particle smaller than an atom . Particle physics and nuclear physics”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Atom feeds”: part of a technology name (The capitalized mention names the Atom web-feed format rather than the scientific concept): Link to the specific entity denoted by “Atom” in the surrounding technology context. Example: “browser-based reader lets users add RSS and Atom feeds and search for them too.”.",
+    "kind": "target",
+    "clause": "“atom” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “atom” to the specific entity it denotes in context, use the general atom concept for general scientific senses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“an atom”: the general scientific concept",
+    "description": "The mention refers generically to an atom as a physical unit of matter.",
+    "occurrence_ids": [
+     "mewsli:en-120489:17",
+     "mewsli:en-120489:55"
+    ],
+    "treatment": "Link to the general concept atom (Wikidata Q9121).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "elementary or composite particle smaller than an atom . Particle physics and nuclear physics",
+    "quote_occurrence_id": "mewsli:en-120489:55",
+    "requirement": {
+     "text": "Usage “an atom”: the general scientific concept (The mention refers generically to an atom as a physical unit of matter): Link to the general concept atom (Wikidata Q9121). Example: “elementary or composite particle smaller than an atom . Particle physics and nuclear physics”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "The indefinite general usage denotes the general scientific concept atom, matching Q9121."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Atom feeds”: part of a technology name",
+    "description": "The capitalized mention names the Atom web-feed format rather than the scientific concept.",
+    "occurrence_ids": [
+     "mewsli:en-23777:0"
+    ],
+    "treatment": "Link to the specific entity denoted by “Atom” in the surrounding technology context.",
+    "basis": "stated",
+    "clause": "“atom” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "browser-based reader lets users add RSS and Atom feeds and search for them too.",
+    "quote_occurrence_id": "mewsli:en-23777:0",
+    "requirement": {
+     "text": "Usage “Atom feeds”: part of a technology name (The capitalized mention names the Atom web-feed format rather than the scientific concept): Link to the specific entity denoted by “Atom” in the surrounding technology context. Example: “browser-based reader lets users add RSS and Atom feeds and search for them too.”.",
+     "kind": "target",
+     "clause": "“atom” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule of linking “Atom” to the specific entity that the term denotes in context."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “atom” to the specific entity it denotes in context, use the general atom concept for general scientific senses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction among specific referents, the general atom concept, and unlinked nonreferential or unresolved uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.103,
+  "P1": 10.245,
+  "fidelity": 9.271
+ },
+ "recorded_at": "2026-11-26T06:02:17+00:00"
+}

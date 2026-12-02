@@ -1,0 +1,216 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-shooter",
+ "convention": {
+  "statement": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept shooter (Wikidata Q109648129). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word shooter",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “shooter.” Link each referential occurrence to the entity it denotes in the comment or thread; use the general shooter concept only for a genuinely general sense. Nonreferential uses and uses whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "shooter"
+    ],
+    "clause": "the word shooter",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “shooter” in the comment or thread, which may be a particular work, event, organization, person or group, or the general concept shooter (Q109648129) when the usage has only the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept shooter (Wikidata Q109648129)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity referred to in the comment or its thread when “shooter” names or stands for a particular work, event, organization, person or group; otherwise choose the general concept shooter (Wikidata Q109648129).",
+    "kind": "target",
+    "clause": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept shooter (Wikidata Q109648129).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything because it is an interjection, a form of address, or part of an idiom must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence whose referent cannot be established must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “shooter” to the specific person, group, event, or other entity meant in context; use the general concept only for genuinely generic uses, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the shooter”: the perpetrator in the reported event (The definite phrase points to the particular perpetrator discussed in the post or thread): Link to the specific perpetrator entity established by the surrounding post, title, or thread. Example: “This person is believed to be the shooter who had shot the priest 5”.",
+    "kind": "target",
+    "clause": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “possible active shooter”: a particular unfolding situation (The phrase reports a possible shooter associated with a specific place and incident): Use the post and thread to identify the specific person or event meant; leave unlinked if no referent can be established. Example: “Possible active shooter at Youtube in San Bruno”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “active shooter drill”: generic scenario (Here “shooter” describes the general kind of threat simulated by a drill, not a particular perpetrator): Link to the general shooter concept because no particular shooter is meant. Example: “Pittsburgh high school to have school active shooter drill with blanks shot in hallways”.",
+    "kind": "target",
+    "clause": "otherwise the general concept shooter (Wikidata Q109648129).",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “shooter” to the specific person, group, event, or other entity meant in context; use the general concept only for genuinely generic uses, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the shooter”: the perpetrator in the reported event",
+    "description": "The definite phrase points to the particular perpetrator discussed in the post or thread.",
+    "occurrence_ids": [
+     "reddit:comment:e4vl1u4:2",
+     "reddit:comment:edaan0y:3",
+     "reddit:post:7xrgyt:7"
+    ],
+    "treatment": "Link to the specific perpetrator entity established by the surrounding post, title, or thread.",
+    "basis": "stated",
+    "clause": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "This person is believed to be the shooter who had shot the priest 5",
+    "quote_occurrence_id": "reddit:comment:edaan0y:3",
+    "requirement": {
+     "text": "Usage “the shooter”: the perpetrator in the reported event (The definite phrase points to the particular perpetrator discussed in the post or thread): Link to the specific perpetrator entity established by the surrounding post, title, or thread. Example: “This person is believed to be the shooter who had shot the priest 5”.",
+     "kind": "target",
+     "clause": "“shooter” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A particular perpetrator is a specific person referred to by “shooter,” so linking to that established entity follows the convention."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“possible active shooter”: a particular unfolding situation",
+    "description": "The phrase reports a possible shooter associated with a specific place and incident.",
+    "occurrence_ids": [
+     "reddit:post:89hxnm:0"
+    ],
+    "treatment": "Use the post and thread to identify the specific person or event meant; leave unlinked if no referent can be established.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Possible active shooter at Youtube in San Bruno",
+    "quote_occurrence_id": "reddit:post:89hxnm:0",
+    "requirement": {
+     "text": "Usage “possible active shooter”: a particular unfolding situation (The phrase reports a possible shooter associated with a specific place and incident): Use the post and thread to identify the specific person or event meant; leave unlinked if no referent can be established. Example: “Possible active shooter at Youtube in San Bruno”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It allows the contextual referent to be the particular person or event meant and leaves the occurrence unlinked when that referent cannot be established."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“active shooter drill”: generic scenario",
+    "description": "Here “shooter” describes the general kind of threat simulated by a drill, not a particular perpetrator.",
+    "occurrence_ids": [
+     "reddit:post:9fh1us:2"
+    ],
+    "treatment": "Link to the general shooter concept because no particular shooter is meant.",
+    "basis": "stated",
+    "clause": "otherwise the general concept shooter (Wikidata Q109648129).",
+    "literal_treatment": "",
+    "quote": "Pittsburgh high school to have school active shooter drill with blanks shot in hallways",
+    "quote_occurrence_id": "reddit:post:9fh1us:2",
+    "requirement": {
+     "text": "Usage “active shooter drill”: generic scenario (Here “shooter” describes the general kind of threat simulated by a drill, not a particular perpetrator): Link to the general shooter concept because no particular shooter is meant. Example: “Pittsburgh high school to have school active shooter drill with blanks shot in hallways”.",
+     "kind": "target",
+     "clause": "otherwise the general concept shooter (Wikidata Q109648129).",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It treats “shooter” as generic when no particular shooter is meant and links it to the named general concept."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “shooter” to the specific person, group, event, or other entity meant in context; use the general concept only for genuinely generic uses, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction among specific referents, the general concept, and unlinked nonreferential or indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.844,
+  "P1": 9.74,
+  "fidelity": 9.85
+ },
+ "recorded_at": "2026-11-21T07:40:42+00:00"
+}

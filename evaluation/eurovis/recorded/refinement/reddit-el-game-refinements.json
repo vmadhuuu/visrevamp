@@ -1,0 +1,19 @@
+{
+ "2452c4f698cbd4287f507003": {
+  "challenge": {
+   "feedback": "“lift our game” is an idiom (improve our performance); the convention leaves idioms unlinked, but the plan keeps the existing link to game (Q11410).",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:egvhmuy:4"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The distinction is meaningful: unlike the accepted “that game” example, which refers back to the identifiable sport Spikeball, “lift our game” does not denote any game entity. However, this distinction is already fully represented by the existing abstention rule and semantic requirement for idioms, including an explicit intent example using this exact phrase.",
+   "outcome": "no_generalization",
+   "rationale": "No refinement is needed. The current interpretation already says that idiomatic uses stay unlinked, and the recorded original outcome correctly found this occurrence not applicable and proposed no entity. Adding a phrase-specific predicate would merely duplicate the existing semantic abstention requirement rather than repair the interpretation.",
+   "why_included": "The occurrence was initially considered because its surface is exactly “game,” satisfying the declarative applies_when condition. Contextual review then correctly treated “lift our game” as a nonreferential idiom meaning improve our performance and returned no target."
+  }
+ }
+}

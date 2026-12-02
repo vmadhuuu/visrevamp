@@ -1,0 +1,262 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-his",
+ "condition": "R",
+ "convention": {
+  "statement": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+  "applies_when": "the pronoun his",
+  "granularity": "the specific entity referred to",
+  "authority": "",
+  "exceptions": "dummy or generic uses; referents the text does not establish"
+ },
+ "interpretation": {
+  "summary": "For each matched “his”, contextually identify the specific entity to which the possessive pronoun refers in the comment or thread. If it is dummy or generic, has no specific referent, or the referent cannot be established from the text, it must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "his"
+    ],
+    "clause": "the pronoun his",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity—whether a person, group, organization, thing, or work—to which the pronoun refers in the comment or its thread.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread."
+  },
+  "abstain_when": "",
+  "assumptions": [
+   {
+    "text": "A match consisting of the letters “his” inside the word “this” is not the possessive pronoun governed by the convention. The population nevertheless includes such a match, and reviewer_intent infers that it should be left unlinked.",
+    "clause": ""
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "The occurrence must be the pronoun “his”, rather than the same letters occurring within another word.",
+    "kind": "applicability",
+    "clause": "the pronoun his",
+    "origin": "convention.applies_when",
+    "authority": "human"
+   },
+   {
+    "text": "Select the specific entity (a person, group, organization, thing or work) that the pronoun refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each genuine possessive “his” to the specific referent established by the surrounding comment, post, title, or thread; otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “He … his”: local coreference (The possessive shares its referent with a nearby pronoun or referring expression in the same comment): Link to the entity denoted by the nearby coreferential pronoun or expression, using the title or thread to identify it when needed. Example: “He actually got out of his shooting stance, contemplated how he just”.",
+    "kind": "target",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “his”: referent supplied by the title (The comment assumes the subject named in the post title without repeating that subject locally): Link to the specific entity established as the possessive's referent by the post title. Example: “1876 days since his last win. I have never in”.",
+    "kind": "target",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “name … his”: explicit nearby antecedent (A named person or specific described individual appears near the possessive and supplies its referent): Link to the specific named or described entity that the possessive refers back to nearby. Example: “Bo Fucking Jackson said he wouldn't let his kids play football. Think about that.”.",
+    "kind": "target",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “this”: letters inside another word (The matched letters form part of the demonstrative “this,” not an occurrence of the possessive pronoun “his.”): Leave unlinked because the text is “this,” not the possessive pronoun “his.”. Example: “that some diligent reporter could uncover t his story. It wouldn’t matter to his”.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:inferred:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each genuine possessive “his” to the specific referent established by the surrounding comment, post, title, or thread; otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“He … his”: local coreference",
+    "description": "The possessive shares its referent with a nearby pronoun or referring expression in the same comment.",
+    "occurrence_ids": [
+     "reddit:comment:dsitmn5:1",
+     "reddit:comment:dsitmn5:5",
+     "reddit:comment:duapk27:6",
+     "reddit:comment:dv07hi5:1",
+     "reddit:comment:dxutmgh:9"
+    ],
+    "treatment": "Link to the entity denoted by the nearby coreferential pronoun or expression, using the title or thread to identify it when needed.",
+    "basis": "stated",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "He actually got out of his shooting stance, contemplated how he just",
+    "quote_occurrence_id": "reddit:comment:dv07hi5:1",
+    "requirement": {
+     "text": "Usage “He … his”: local coreference (The possessive shares its referent with a nearby pronoun or referring expression in the same comment): Link to the entity denoted by the nearby coreferential pronoun or expression, using the title or thread to identify it when needed. Example: “He actually got out of his shooting stance, contemplated how he just”.",
+     "kind": "target",
+     "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to local coreference while preserving the specific entity referred to as the target."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“his”: referent supplied by the title",
+    "description": "The comment assumes the subject named in the post title without repeating that subject locally.",
+    "occurrence_ids": [
+     "reddit:comment:e6ijto5:0"
+    ],
+    "treatment": "Link to the specific entity established as the possessive's referent by the post title.",
+    "basis": "stated",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "1876 days since his last win. I have never in",
+    "quote_occurrence_id": "reddit:comment:e6ijto5:0",
+    "requirement": {
+     "text": "Usage “his”: referent supplied by the title (The comment assumes the subject named in the post title without repeating that subject locally): Link to the specific entity established as the possessive's referent by the post title. Example: “1876 days since his last win. I have never in”.",
+     "kind": "target",
+     "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It uses the title as textual context for establishing the possessive’s specific referent without changing the target."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“name … his”: explicit nearby antecedent",
+    "description": "A named person or specific described individual appears near the possessive and supplies its referent.",
+    "occurrence_ids": [
+     "reddit:comment:dwdhzwg:3",
+     "reddit:comment:eh1bzp8:2",
+     "reddit:post:9iccci:2",
+     "reddit:post:9irh40:3",
+     "reddit:post:atvypd:3"
+    ],
+    "treatment": "Link to the specific named or described entity that the possessive refers back to nearby.",
+    "basis": "stated",
+    "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+    "literal_treatment": "",
+    "quote": "Bo Fucking Jackson said he wouldn't let his kids play football. Think about that.",
+    "quote_occurrence_id": "reddit:comment:dwdhzwg:3",
+    "requirement": {
+     "text": "Usage “name … his”: explicit nearby antecedent (A named person or specific described individual appears near the possessive and supplies its referent): Link to the specific named or described entity that the possessive refers back to nearby. Example: “Bo Fucking Jackson said he wouldn't let his kids play football. Think about that.”.",
+     "kind": "target",
+     "clause": "The pronoun “his” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links an occurrence with an explicit nearby antecedent to the specific entity to which the pronoun refers."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“this”: letters inside another word",
+    "description": "The matched letters form part of the demonstrative “this,” not an occurrence of the possessive pronoun “his.”",
+    "occurrence_ids": [
+     "reddit:comment:enybjoc:2"
+    ],
+    "treatment": "Leave unlinked because the text is “this,” not the possessive pronoun “his.”",
+    "basis": "inferred",
+    "clause": "",
+    "literal_treatment": "",
+    "quote": "that some diligent reporter could uncover t his story. It wouldn’t matter to his",
+    "quote_occurrence_id": "reddit:comment:enybjoc:2",
+    "requirement": {
+     "text": "Usage “this”: letters inside another word (The matched letters form part of the demonstrative “this,” not an occurrence of the possessive pronoun “his.”): Leave unlinked because the text is “this,” not the possessive pronoun “his.”. Example: “that some diligent reporter could uncover t his story. It wouldn’t matter to his”.",
+     "kind": "target",
+     "clause": "",
+     "origin": "intent:inferred:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "Letters embedded in “this” are not an occurrence of the pronoun “his,” so leaving them unlinked follows the convention’s scope."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each genuine possessive “his” to the specific referent established by the surrounding comment, post, title, or thread; otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It links the pronoun to its textually established specific referent and otherwise leaves it unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 15.172,
+  "P1": 10.879,
+  "fidelity": 6.459
+ }
+}

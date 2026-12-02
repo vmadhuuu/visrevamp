@@ -1,0 +1,209 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-report",
+ "convention": {
+  "statement": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word report",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of “report”: link each referential use to the entity it denotes in the comment or thread, using the general report concept for the general sense; nonreferential and indeterminate uses must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "report"
+    ],
+    "clause": "the word report",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “report” refers to in the comment or its thread: a particular work, event, organization, person or group for a specific referential use, or report (Q10870555) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555).",
+    "kind": "target",
+    "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “report” to the particular referent established by context, use the general report concept for general reporting, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the report” or “full report”: a specific work (The noun points to a particular report identified by the comment’s thread or title): Link to the specific report identified by the thread title or surrounding context. Example: “I'm interested to see the full report . I admit, I didn't expect”.",
+    "kind": "target",
+    "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “report experiencing/effects”: reporting in general (The verb describes people generally communicating or stating their experiences): Link to the general report concept when the word expresses reporting generally rather than a particular referent. Example: “People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Report:”: unspecified attribution (The headline label attributes a claim to an unidentified report without establishing which report it is): Leave unlinked when context does not establish which particular report is meant. Example: “Report : President George H.W. Bush is”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “report” to the particular referent established by context, use the general report concept for general reporting, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the report” or “full report”: a specific work",
+    "description": "The noun points to a particular report identified by the comment’s thread or title.",
+    "occurrence_ids": [
+     "reddit:comment:e3ql4xd:0",
+     "reddit:comment:ejadks1:0"
+    ],
+    "treatment": "Link to the specific report identified by the thread title or surrounding context.",
+    "basis": "stated",
+    "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "I'm interested to see the full report . I admit, I didn't expect",
+    "quote_occurrence_id": "reddit:comment:ejadks1:0",
+    "requirement": {
+     "text": "Usage “the report” or “full report”: a specific work (The noun points to a particular report identified by the comment’s thread or title): Link to the specific report identified by the thread title or surrounding context. Example: “I'm interested to see the full report . I admit, I didn't expect”.",
+     "kind": "target",
+     "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "A contextually identified specific report is a particular work and is linked to that referent."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“report experiencing/effects”: reporting in general",
+    "description": "The verb describes people generally communicating or stating their experiences.",
+    "occurrence_ids": [
+     "reddit:post:7yq4zf:5",
+     "reddit:post:86aqe6:2"
+    ],
+    "treatment": "Link to the general report concept when the word expresses reporting generally rather than a particular referent.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known",
+    "quote_occurrence_id": "reddit:post:86aqe6:2",
+    "requirement": {
+     "text": "Usage “report experiencing/effects”: reporting in general (The verb describes people generally communicating or stating their experiences): Link to the general report concept when the word expresses reporting generally rather than a particular referent. Example: “People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links a genuinely general use of “report” to the stated general report concept."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Report:”: unspecified attribution",
+    "description": "The headline label attributes a claim to an unidentified report without establishing which report it is.",
+    "occurrence_ids": [
+     "reddit:post:8efpsu:0"
+    ],
+    "treatment": "Leave unlinked when context does not establish which particular report is meant.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Report : President George H.W. Bush is",
+    "quote_occurrence_id": "reddit:post:8efpsu:0",
+    "requirement": {
+     "text": "Usage “Report:”: unspecified attribution (The headline label attributes a claim to an unidentified report without establishing which report it is): Leave unlinked when context does not establish which particular report is meant. Example: “Report : President George H.W. Bush is”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It leaves the occurrence unlinked when context does not establish its referent."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “report” to the particular referent established by context, use the general report concept for general reporting, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between specific referents, the general concept, and nonreferential or indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 12.126,
+  "P1": 8.858,
+  "fidelity": 5.321
+ },
+ "recorded_at": "2026-11-21T07:37:19+00:00"
+}

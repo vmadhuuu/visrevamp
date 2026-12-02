@@ -1,0 +1,156 @@
+{
+ "checks": {},
+ "choices": {
+  "850163d4212d59216b00e9b8": {
+   "decision": "select",
+   "entity_id": "Q43421",
+   "evidence": [
+    "header: City",
+    "Date: August 23, 2009",
+    "column 3: United States",
+    "Venue: Richmond Coliseum"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:WMPAN04J:30:1",
+   "reason": "The City column, United States country value, and Richmond Coliseum venue establish Richmond, Virginia, as the intended city."
+  },
+  "a91cb88457eb8b299920ce32": {
+   "decision": "select",
+   "entity_id": "Q3431486",
+   "evidence": [
+    "header: Riding",
+    "Riding: Léonel Beaudoin",
+    "column 3: Social Credit Party"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:58PBNSGQ:53:0",
+   "reason": "The Riding header and the candidate-and-party row identify Richmond as the Quebec federal electoral district associated with Léonel Beaudoin; Richmond—Wolfe is the matching electoral-district candidate."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "24b766a4ae1626163a93ad6e": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The cell is under a Party header, but the row already identifies “Liberal” and does not establish what entity “Richmond” denotes.",
+   "evidence": [
+    "Party",
+    "Peter Samuel George Mackenzie",
+    "Liberal"
+   ],
+   "intended_target_description": "Unresolved entity named Richmond in the row concerning Peter Samuel George Mackenzie and Liberal.",
+   "occurrence_id": "mammotab:N3EXNLWE:56:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Richmond"
+    ],
+    "relationships": [
+     "appears in a row with Peter Samuel George Mackenzie",
+     "appears in a row with Liberal"
+    ],
+    "types": []
+   },
+   "uncertainty_reason": "The header suggests a party while the row separately contains “Liberal”; without a caption or clearer column structure, the specific Richmond entity cannot be established."
+  },
+  "3708f8f0d81fc9ed8e9fcde0": {
+   "applicability": "applies",
+   "contextual_meaning": "“Richmond” denotes the United States city where the dated event took place at Richmond Coliseum.",
+   "evidence": [
+    "City",
+    "August 23, 2009",
+    "United States",
+    "Richmond Coliseum"
+   ],
+   "intended_target_description": "Richmond, Virginia, United States—the city containing Richmond Coliseum.",
+   "occurrence_id": "mammotab:WMPAN04J:30:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Richmond"
+    ],
+    "relationships": [
+     "contains Richmond Coliseum",
+     "venue city for the event dated August 23, 2009"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4860313a9709c8d0623799ff": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The cell is under a Party header, but the row already identifies “Liberal” and does not establish what entity “Richmond” denotes.",
+   "evidence": [
+    "Party",
+    "Peter Samuel George Mackenzie",
+    "Liberal"
+   ],
+   "intended_target_description": "Unresolved entity named Richmond in the row concerning Peter Samuel George Mackenzie and Liberal.",
+   "occurrence_id": "mammotab:HIQTTJZY:61:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Richmond"
+    ],
+    "relationships": [
+     "appears in a row with Peter Samuel George Mackenzie",
+     "appears in a row with Liberal"
+    ],
+    "types": []
+   },
+   "uncertainty_reason": "The header suggests a party while the row separately contains “Liberal”; without a caption or clearer column structure, the specific Richmond entity cannot be established."
+  },
+  "95db058852d222c5b27d73a9": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The cell is under a Party header, but the row already identifies “Conservative” and does not establish what entity “Richmond” denotes.",
+   "evidence": [
+    "Party",
+    "Joseph Bédard",
+    "Conservative"
+   ],
+   "intended_target_description": "Unresolved entity named Richmond in the row concerning Joseph Bédard and Conservative.",
+   "occurrence_id": "mammotab:AHRXXWAU:55:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Richmond"
+    ],
+    "relationships": [
+     "appears in a row with Joseph Bédard",
+     "appears in a row with Conservative"
+    ],
+    "types": []
+   },
+   "uncertainty_reason": "The header suggests a party while the row separately contains “Conservative”; without a caption or clearer column structure, the specific Richmond entity cannot be established."
+  },
+  "9e45c916ce70085cef78d347": {
+   "applicability": "applies",
+   "contextual_meaning": "“Richmond” denotes an electoral riding associated in this row with Léonel Beaudoin and the Social Credit Party.",
+   "evidence": [
+    "Riding",
+    "Léonel Beaudoin",
+    "Social Credit Party"
+   ],
+   "intended_target_description": "The electoral riding named Richmond associated with Léonel Beaudoin and the Social Credit Party.",
+   "occurrence_id": "mammotab:58PBNSGQ:53:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Richmond"
+    ],
+    "relationships": [
+     "associated with Léonel Beaudoin",
+     "associated with the Social Credit Party"
+    ],
+    "types": [
+     "electoral riding",
+     "electoral district"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

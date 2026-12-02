@@ -1,6 +1,10 @@
-"""Build the reference-planner example cases from recorded experiment data.
+"""Build the reference-planner development stress tests from recorded AIDA experiment data.
 
-The cases are development stress tests for a dataset-agnostic interface, not special cases of it:
+The cases are development stress tests for a dataset-agnostic interface, not special cases of it, and
+not the AIDA dataset a reviewer opens: they were hand-picked where the two expert references disagree,
+so they live in their own development-fixture manifest (`aida-stress-tests`, unlisted in the dataset
+selector). The AIDA dataset itself is built label-blind like MSNBC and Reddit, with both references
+withheld (build_aida_text_fixtures.py, docs/decisions.md 302). The stress tests are:
 OSCE (NIL / reference disagreement), Wall Street (tutorial), World Cup (granularity ambiguity),
 England (multi-target interpretation) and Washington (ordinary corrections with ONE AI source and
 no reference: the working annotation is ReFinED's output and there is nothing to compare it with
@@ -75,13 +79,14 @@ CASES = {
     },
 }
 DATASET = {
-    "id": "aida-conll-yago",
-    "name": "AIDA CoNLL-YAGO",
+    "id": "aida-stress-tests",
+    "name": "AIDA reference stress tests",
     "modality": "text",
     "task": "entity linking in news text",
     "split": "dev",
     "status": "prototype",
-    "status_note": "Selected development-split mentions prepared for the reference planner; not the full corpus.",
+    "status_note": "Hand-picked development-split mentions where the AIDA and CleanCoNLL references disagree: "
+                   "development stress tests for the planner, not a discovered review queue.",
     "annotation_versions": [
         {"source": "aida", "kind": "reference", "label": "AIDA", "description": AIDA_REFS["aida"]},
         {"source": "cleanconll", "kind": "reference", "label": "CleanCoNLL", "description": AIDA_REFS["cleanconll"]},
@@ -100,7 +105,12 @@ DATASET |= {"workspace_dataset_id": "reference-planner-aida-dev",
             "license_note": LICENSE_NOTE,
             # Nothing is withheld: AIDA (under repair) and CleanCoNLL are both published expert
             # annotations, shown as competing references; these cases measure no repair accuracy.
-            "evaluation_withheld": []}
+            "evaluation_withheld": [],
+            "provider_inference": {
+                "allowed": False,
+                "reason": "Reuters RCV1 text (licensed): not sent to an external provider without explicit "
+                          "authorization (REFERENCE_PROVIDER_AUTHORIZED_DATASETS).",
+            }}
 
 
 def desk_classes(m: pd.DataFrame, min_docs: int = 5) -> pd.Series:
@@ -203,7 +213,7 @@ def main() -> None:
         print(case_id, len(occurrences), "occurrences,", rows.doc_id.nunique(), "documents")
     # The corpus the cases come from, kept beside them (not inside: case digests stay unchanged).
     (OUT / "datasets").mkdir(exist_ok=True)
-    (OUT / "datasets" / "aida-conll-yago.json").write_text(json.dumps(DATASET, ensure_ascii=False, indent=1) + "\n")
+    (OUT / "datasets" / f"{DATASET['id']}.json").write_text(json.dumps(DATASET, ensure_ascii=False, indent=1) + "\n")
 
 
 if __name__ == "__main__":

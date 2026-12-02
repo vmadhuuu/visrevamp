@@ -1,0 +1,111 @@
+{
+ "checks": {},
+ "choices": {
+  "5c604fdf81519b1a29f4f7c1": {
+   "decision": "select",
+   "entity_id": "Q1904322",
+   "evidence": [
+    "Edna, Columbus, Pittsburg, Independence and Hutchinson, Kansas have all received at least one inch of ice"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-87141:7",
+   "reason": "The list explicitly places Independence among Kansas localities; Q1904322 is Independence, Kansas."
+  },
+  "60ffedb0e8140ac9723fed96": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Taiwan's opposition parties defeated the pro-independence coalition in the country's legislative elections."
+   ],
+   "missing_referent_name": "pro-independence coalition",
+   "occurrence_id": "mewsli:en-1846:0",
+   "reason": "The occurrence refers to the particular pro-independence coalition defeated in Taiwan's elections. The supplied Taiwan candidate Q708772 is a political movement, not that coalition."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "5b4d047ed05c9fac890be33b": {
+   "applicability": "applies",
+   "contextual_meaning": "“independence” is part of the description “pro-independence coalition,” referring to the particular Taiwanese political coalition defeated in the legislative elections.",
+   "evidence": [
+    "Taiwan's opposition parties defeated the pro-independence coalition in the country's legislative elections.",
+    "The result means President Chen Shui-bian may have trouble pursuing his agenda of distancing Taiwan from mainland China."
+   ],
+   "intended_target_description": "The particular pro-independence political coalition in Taiwan that was defeated by the opposition parties in the legislative elections.",
+   "occurrence_id": "mewsli:en-1846:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Taiwanese",
+     "supports distancing Taiwan from mainland China"
+    ],
+    "names": [
+     "pro-independence coalition"
+    ],
+    "relationships": [
+     "defeated by Taiwan's opposition parties in legislative elections",
+     "associated contextually with President Chen Shui-bian's agenda"
+    ],
+    "types": [
+     "political coalition",
+     "political group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9bb00e47f500fe0046f2043b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Independence” is a place name in a list of Kansas locations that received ice.",
+   "evidence": [
+    "Edna, Columbus, Pittsburg, Independence and Hutchinson, Kansas have all received at least one inch of ice"
+   ],
+   "intended_target_description": "Independence, Kansas, the Kansas locality reported as receiving at least one inch of ice.",
+   "occurrence_id": "mewsli:en-87141:7",
+   "retrieval_hints": {
+    "attributes": [
+     "located in Kansas",
+     "received at least one inch of ice"
+    ],
+    "names": [
+     "Independence",
+     "Independence, Kansas"
+    ],
+    "relationships": [
+     "listed alongside Edna, Columbus, Pittsburg, and Hutchinson"
+    ],
+    "types": [
+     "city",
+     "locality"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a8d26954ec680e864917fcbf": {
+   "applicability": "applies",
+   "contextual_meaning": "“formal independence” denotes the general political status of Taiwan becoming independent, rather than the name of a distinct event or organization.",
+   "evidence": [
+    "The PRC has even threatened to attack Taiwan if the island declares formal independence."
+   ],
+   "intended_target_description": "The general concept of political independence, specifically Taiwan declaring independence from the People's Republic of China's claimed sovereignty.",
+   "occurrence_id": "mewsli:en-3202:10",
+   "retrieval_hints": {
+    "attributes": [
+     "formal",
+     "concerning Taiwan"
+    ],
+    "names": [
+     "independence",
+     "formal independence"
+    ],
+    "relationships": [
+     "potentially declared by Taiwan",
+     "opposed by the PRC"
+    ],
+    "types": [
+     "political concept",
+     "political status"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

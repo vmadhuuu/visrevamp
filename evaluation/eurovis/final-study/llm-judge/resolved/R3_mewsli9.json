@@ -1,0 +1,687 @@
+{
+ "status": "complete",
+ "sheet": "R3",
+ "reference_process": "llm_judge",
+ "label": "LLM-judge references (one LLM annotator, blind to system outputs, baselines and benchmark labels; no human validation); not human or independent ground truth",
+ "agreement_statistics": "none (one LLM judge; no human validation)",
+ "counts": {
+  "items": 67,
+  "decided": 67,
+  "concept": 8,
+  "entity": 47,
+  "undecidable": 12,
+  "undecidable_excluded_from_denominators": 12
+ },
+ "references": {
+  "mewsli:en-120489:17": {
+   "reference": "entity:Q9121",
+   "item": "M001",
+   "case": "mewsli9-en-atom",
+   "origin": "llm_judge",
+   "reason": "'information, if reduced in size smaller than an atom' uses atom in the general physical sense.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "atom"
+  },
+  "mewsli:en-120489:55": {
+   "reference": "entity:Q9121",
+   "item": "M002",
+   "case": "mewsli9-en-atom",
+   "origin": "llm_judge",
+   "reason": "'A subatomic particle is an elementary or composite particle smaller than an atom' is a general definition.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "atom"
+  },
+  "mewsli:en-23777:0": {
+   "reference": "entity:Q267956",
+   "item": "M003",
+   "case": "mewsli9-en-atom",
+   "origin": "llm_judge",
+   "reason": "'add RSS and Atom feeds' refers to the Atom web feed format.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": ""
+  },
+  "mewsli:en-157851:6": {
+   "reference": "entity:Q636207",
+   "item": "M004",
+   "case": "mewsli9-en-attorney-general",
+   "origin": "llm_judge",
+   "reason": "'Attorney General Eric H. Holder Jr.' names the office of the U.S. Attorney General.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "United States Attorney General"
+  },
+  "mewsli:en-33030:2": {
+   "reference": "entity:Q636207",
+   "item": "M005",
+   "case": "mewsli9-en-attorney-general",
+   "origin": "llm_judge",
+   "reason": "'a speech given by Attorney General Gonzales' in a White House/Bush context names the U.S. Attorney General office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "United States Attorney General"
+  },
+  "mewsli:en-40238:14": {
+   "reference": "entity:Q3406492",
+   "item": "M006",
+   "case": "mewsli9-en-attorney-general",
+   "origin": "llm_judge",
+   "reason": "'Massachusetts \"Attorney General Tom Reilly' names the Massachusetts Attorney General office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Massachusetts Attorney General"
+  },
+  "mewsli:en-53513:4": {
+   "reference": "entity:Q2631987",
+   "item": "M007",
+   "case": "mewsli9-en-attorney-general",
+   "origin": "llm_judge",
+   "reason": "'The Attorney General, Lord Goldsmith' in a London/UK context names the Attorney General for England and Wales.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Attorney General for England and Wales"
+  },
+  "mewsli:en-1846:8": {
+   "reference": "entity:Q179975",
+   "item": "M008",
+   "case": "mewsli9-en-civil-war",
+   "origin": "llm_judge",
+   "reason": "'Taiwan and mainland China split in 1949 after a civil war divided the country' refers to the Chinese Civil War.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Chinese Civil War"
+  },
+  "mewsli:en-6398:0": {
+   "reference": "entity:Q842380",
+   "item": "M009",
+   "case": "mewsli9-en-civil-war",
+   "origin": "llm_judge",
+   "reason": "'a peace plan that ended the country's 21 year long civil war' in southern Sudan refers to the Second Sudanese Civil War.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Second Sudanese Civil War"
+  },
+  "mewsli:en-6884:10": {
+   "reference": "entity:Q179975",
+   "item": "M010",
+   "case": "mewsli9-en-civil-war",
+   "origin": "llm_judge",
+   "reason": "'before they lost the civil war with the Communists and evacuated to Taiwan in 1949' refers to the Chinese Civil War.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Chinese Civil War"
+  },
+  "mewsli:en-108571:1": {
+   "reference": "entity:Q7185007",
+   "item": "M011",
+   "case": "mewsli9-en-coast-guard",
+   "origin": "llm_judge",
+   "reason": "'combined teams of the Philippine Navy and Coast Guard' refers to the Philippine Coast Guard.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Philippine Coast Guard"
+  },
+  "mewsli:en-110404:3": {
+   "reference": "entity:Q11224",
+   "item": "M012",
+   "case": "mewsli9-en-coast-guard",
+   "origin": "llm_judge",
+   "reason": "'The New York City Police Department, Coast Guard, and the FBI searched the area' refers to the U.S. Coast Guard.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "United States Coast Guard"
+  },
+  "mewsli:en-58087:1": {
+   "reference": "entity:Q11224",
+   "item": "M013",
+   "case": "mewsli9-en-coast-guard",
+   "origin": "llm_judge",
+   "reason": "'New York City's Health Department, the Coast Guard, and Con Ed' refers to the U.S. Coast Guard.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "United States Coast Guard"
+  },
+  "mewsli:en-89018:6": {
+   "reference": "entity:Q11224",
+   "item": "M014",
+   "case": "mewsli9-en-coast-guard",
+   "origin": "llm_judge",
+   "reason": "'Starrett had served in the Coast Guard', an Alaskan pilot in a US (NTSB) story, points to the U.S. Coast Guard though the country is implied.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "United States Coast Guard"
+  },
+  "mewsli:en-102539:0": {
+   "reference": "undecidable",
+   "item": "M015",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'an earthquake with a preliminary magnitude 7.2 has struck the Xinjiang region of China' (March 21, 2008) is a specific event, but no Wikidata item was found for it.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-117746:1": {
+   "reference": "undecidable",
+   "item": "M016",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'struck by a magnitude 5.1 earthquake' east of Barstow (December 2008) is a specific event with no Wikidata item found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-148486:13": {
+   "reference": "entity:Q43777",
+   "item": "M017",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'the earthquake in Haiti' at the January 2010 Golden Globes refers to the 2010 Haiti earthquake.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "2010 Haiti earthquake"
+  },
+  "mewsli:en-164133:0": {
+   "reference": "entity:Q151835",
+   "item": "M018",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'On the Feb. 27, Chile was hit by an magnitude 8.8 earthquake' refers to the 2010 Chile earthquake.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "2010 Chile earthquake"
+  },
+  "mewsli:en-24384:0": {
+   "reference": "entity:Q210137",
+   "item": "M019",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'regions of Pakistan affected by this month's devastating earthquake' (October 2005) refers to the 2005 Kashmir earthquake.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "2005 Kashmir earthquake"
+  },
+  "mewsli:en-29769:0": {
+   "reference": "undecidable",
+   "item": "M020",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'A powerful earthquake measuring 7.1' off Fiji (January 2006) is a specific event with no Wikidata item found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-34290:0": {
+   "reference": "undecidable",
+   "item": "M021",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'An earthquake struck Ottawa, Canada ... on February 24, 2006' is a specific event with no Wikidata item found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-44987:2": {
+   "reference": "entity:Q7944",
+   "item": "M022",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'described the shockwave from the blast as being similar to an earthquake' is a comparison to earthquakes in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "earthquake"
+  },
+  "mewsli:en-63320:2": {
+   "reference": "entity:Q986103",
+   "item": "M023",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'a magnitude 7.1 earthquake off the west coast island of Honshu' on March 25, 2007 refers to the 2007 Noto earthquake.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "2007 Noto earthquake"
+  },
+  "mewsli:en-76364:0": {
+   "reference": "entity:Q12483789",
+   "item": "M024",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'a powerful magnitude 7.5 earthquake struck Indonesia's main island, Java' (August 8, 2007) refers to the 2007 Java earthquake.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "2007 Java earthquake"
+  },
+  "mewsli:en-80124:1": {
+   "reference": "undecidable",
+   "item": "M025",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'a magnitude 6.1 earthquake has struck Sumatra' on September 19, 2007 is a later event than the previous week's 8.4 quake, and no Wikidata item for it was found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-82530:0": {
+   "reference": "undecidable",
+   "item": "M026",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'a magnitude 4.2 earthquake ... northeast of Wrightwood' (October 2007) is a specific event with no Wikidata item found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-89306:0": {
+   "reference": "undecidable",
+   "item": "M027",
+   "case": "mewsli9-en-earthquake",
+   "origin": "llm_judge",
+   "reason": "'a preliminary magnitude 6.4 earthquake has struck off the coast of Oregon' (January 2008) is a specific event with no Wikidata item found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-119533:13": {
+   "reference": "entity:Q7166256",
+   "item": "M028",
+   "case": "mewsli9-en-first-lady",
+   "origin": "llm_judge",
+   "reason": "'First Lady Michelle LaVaughn Robinson Obama' names the position of First Lady of the United States.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "First Lady of the United States"
+  },
+  "mewsli:en-83104:0": {
+   "reference": "entity:Q7166256",
+   "item": "M029",
+   "case": "mewsli9-en-first-lady",
+   "origin": "llm_judge",
+   "reason": "'United States First Lady Laura Bush' names the First Lady of the United States position.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "First Lady of the United States"
+  },
+  "mewsli:en-96653:4": {
+   "reference": "entity:Q7166256",
+   "item": "M030",
+   "case": "mewsli9-en-first-lady",
+   "origin": "llm_judge",
+   "reason": "'former First Lady Hillary Clinton' refers to the First Lady of the United States position.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "First Lady of the United States"
+  },
+  "mewsli:en-111230:0": {
+   "reference": "entity:Q7330070",
+   "item": "M031",
+   "case": "mewsli9-en-foreign-minister",
+   "origin": "llm_judge",
+   "reason": "'Deputy Foreign Minister Grigory Karasin' uses the mention inside a different title, so no specific foreign-minister office is named.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "foreign minister"
+  },
+  "mewsli:en-13222:1": {
+   "reference": "entity:Q6865844",
+   "item": "M032",
+   "case": "mewsli9-en-foreign-minister",
+   "origin": "llm_judge",
+   "reason": "'Fiji's Foreign Minister, Kaliopate Tavola' names the foreign minister of Fiji.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Minister for Foreign Affairs"
+  },
+  "mewsli:en-4910:4": {
+   "reference": "entity:Q1355043",
+   "item": "M033",
+   "case": "mewsli9-en-foreign-minister",
+   "origin": "llm_judge",
+   "reason": "'Japanese Foreign Minister Nobutaka Machimura' names Japan's Minister for Foreign Affairs.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Minister for Foreign Affairs"
+  },
+  "mewsli:en-79966:0": {
+   "reference": "entity:Q29962890",
+   "item": "M034",
+   "case": "mewsli9-en-foreign-minister",
+   "origin": "llm_judge",
+   "reason": "'French Foreign Minister Bernard Kouchner' names the French foreign minister office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Minister of Europe and Foreign Affairs"
+  },
+  "mewsli:en-12273:3": {
+   "reference": "entity:Q7700086",
+   "item": "M035",
+   "case": "mewsli9-en-general-assembly",
+   "origin": "llm_judge",
+   "reason": "'Tennessee Governor ... authorizing the General Assembly to begin drafting new ethics laws' refers to the Tennessee General Assembly.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Tennessee General Assembly"
+  },
+  "mewsli:en-22223:1": {
+   "reference": "entity:Q47423",
+   "item": "M036",
+   "case": "mewsli9-en-general-assembly",
+   "origin": "llm_judge",
+   "reason": "'the only one of the 191 represented nations not to address the General Assembly' at the UN summit refers to the UN General Assembly.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "United Nations General Assembly"
+  },
+  "mewsli:en-52514:0": {
+   "reference": "entity:Q47423",
+   "item": "M037",
+   "case": "mewsli9-en-general-assembly",
+   "origin": "llm_judge",
+   "reason": "'endorsed unanimously by the general assembly to succeed Kofi Annan' refers to the UN General Assembly.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "United Nations General Assembly"
+  },
+  "mewsli:en-1846:0": {
+   "reference": "entity:Q708772",
+   "item": "M038",
+   "case": "mewsli9-en-independence",
+   "origin": "llm_judge",
+   "reason": "'the pro-independence coalition' in Taiwan's elections refers to the Taiwan independence cause.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Taiwan independence movement"
+  },
+  "mewsli:en-3202:10": {
+   "reference": "entity:Q37055",
+   "item": "M039",
+   "case": "mewsli9-en-independence",
+   "origin": "llm_judge",
+   "reason": "'if the island declares formal independence' refers to the political status of independence in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "independence"
+  },
+  "mewsli:en-87141:7": {
+   "reference": "entity:Q1904322",
+   "item": "M040",
+   "case": "mewsli9-en-independence",
+   "origin": "llm_judge",
+   "reason": "'Edna, Columbus, Pittsburg, Independence and Hutchinson, Kansas' names the city of Independence, Kansas.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Independence"
+  },
+  "mewsli:en-215128:1": {
+   "reference": "entity:Q6627657",
+   "item": "M041",
+   "case": "mewsli9-en-mayor",
+   "origin": "llm_judge",
+   "reason": "'Pichilemu ... Its current Mayor is Roberto Córdova Carreño' names the mayor of Pichilemu office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "mayor of Pichilemu"
+  },
+  "mewsli:en-2794166:43": {
+   "reference": "entity:Q38931",
+   "item": "M042",
+   "case": "mewsli9-en-mayor",
+   "origin": "llm_judge",
+   "reason": "'Former London Mayor Boris Johnson' names the Mayor of London office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Mayor of London"
+  },
+  "mewsli:en-318322:1": {
+   "reference": "entity:Q22001405",
+   "item": "M043",
+   "case": "mewsli9-en-mayor",
+   "origin": "llm_judge",
+   "reason": "'Former Salt Lake City, Utah mayor ... Rocky Anderson' names the mayor of Salt Lake City office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "mayor of Salt Lake City"
+  },
+  "mewsli:en-9259:8": {
+   "reference": "entity:Q29631244",
+   "item": "M044",
+   "case": "mewsli9-en-mayor",
+   "origin": "llm_judge",
+   "reason": "'Bern mayor Alexander Tschäppät' names the Mayor of Bern office.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Mayor of Bern"
+  },
+  "mewsli:en-146601:14": {
+   "reference": "undecidable",
+   "item": "M045",
+   "case": "mewsli9-en-opera",
+   "origin": "llm_judge",
+   "reason": "'The Klingon Terran Research Ensemble ... created an opera in Klingon' points to one particular work, but no Wikidata item for it was found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-19475:2": {
+   "reference": "entity:Q1344",
+   "item": "M046",
+   "case": "mewsli9-en-opera",
+   "origin": "llm_judge",
+   "reason": "'banned ... certain performing arts like opera and ballet' refers to opera as an art form.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "opera"
+  },
+  "mewsli:en-8464:1": {
+   "reference": "entity:Q41242",
+   "item": "M047",
+   "case": "mewsli9-en-opera",
+   "origin": "llm_judge",
+   "reason": "'Opera 8 for Windows and Linux was released' refers to the Opera web browser.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Opera"
+  },
+  "mewsli:en-10246:5": {
+   "reference": "entity:Q629",
+   "item": "M048",
+   "case": "mewsli9-en-oxygen",
+   "origin": "llm_judge",
+   "reason": "'produces oxygen as a byproduct' refers to oxygen in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "oxygen"
+  },
+  "mewsli:en-124487:1": {
+   "reference": "entity:Q629",
+   "item": "M049",
+   "case": "mewsli9-en-oxygen",
+   "origin": "llm_judge",
+   "reason": "'was receiving oxygen for medical problems' refers to oxygen in general, not a specific entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "oxygen"
+  },
+  "mewsli:en-90969:4": {
+   "reference": "entity:Q15657",
+   "item": "M050",
+   "case": "mewsli9-en-oxygen",
+   "origin": "llm_judge",
+   "reason": "'Oxygen, a new style guide and default icon set' for KDE 4 refers to the Oxygen Project.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Oxygen Project"
+  },
+  "mewsli:en-1337:0": {
+   "reference": "entity:Q176296",
+   "item": "M051",
+   "case": "mewsli9-en-parliament",
+   "origin": "llm_judge",
+   "reason": "'The Ukrainian parliament passed a vote of no-confidence' refers to the Verkhovna Rada.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Verkhovna Rada"
+  },
+  "mewsli:en-2813852:2": {
+   "reference": "entity:Q11010",
+   "item": "M052",
+   "case": "mewsli9-en-parliament",
+   "origin": "llm_judge",
+   "reason": "'UK Prime Minister Theresa May ... cited the need for Parliament to unite' refers to the UK Parliament.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Parliament of the United Kingdom"
+  },
+  "mewsli:en-39014:3": {
+   "reference": "entity:Q695252",
+   "item": "M053",
+   "case": "mewsli9-en-parliament",
+   "origin": "llm_judge",
+   "reason": "'speaker of the Indian parliament Somnath Chatterjee' refers to the Parliament of India.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Parliament of India"
+  },
+  "mewsli:en-6686:5": {
+   "reference": "entity:Q206171",
+   "item": "M054",
+   "case": "mewsli9-en-parliament",
+   "origin": "llm_judge",
+   "reason": "'in Scotland, the Parliament hopes to have a ban in effect' refers to the Scottish Parliament.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Scottish Parliament"
+  },
+  "mewsli:en-79659:5": {
+   "reference": "undecidable",
+   "item": "M055",
+   "case": "mewsli9-en-partnership",
+   "origin": "llm_judge",
+   "reason": "'Chanderpaul and Devon Smith steadied the ship with a 95 run partnership' is one particular cricket stand with no Wikidata item, and the cooperation-arrangement concept does not fit it.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-79671:3": {
+   "reference": "undecidable",
+   "item": "M056",
+   "case": "mewsli9-en-partnership",
+   "origin": "llm_judge",
+   "reason": "'Pietersen and Paul Collingwood shared a partnership of 100 runs' is one particular cricket stand with no Wikidata item, and the cooperation-arrangement concept does not fit it.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-80092:9": {
+   "reference": "undecidable",
+   "item": "M057",
+   "case": "mewsli9-en-partnership",
+   "origin": "llm_judge",
+   "reason": "'Dilshan and Jehan Mubarak shared a partnership of 51 runs' is one particular cricket stand with no Wikidata item, and the cooperation-arrangement concept does not fit it.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-100310:4": {
+   "reference": "entity:Q1393444",
+   "item": "M058",
+   "case": "mewsli9-en-referendum",
+   "origin": "llm_judge",
+   "reason": "'the Socialist Cuban Constitution was approved by 97.7% of voters in a referendum in 1976' refers to the 1976 Cuban constitutional referendum.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Cuban constitutional referendum"
+  },
+  "mewsli:en-11211:3": {
+   "reference": "undecidable",
+   "item": "M059",
+   "case": "mewsli9-en-referendum",
+   "origin": "llm_judge",
+   "reason": "'The referendum of allowing the registration of same-sex partnerships' (Swiss vote, June 5, 2005) is a specific vote, but no Wikidata item for it was found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "mewsli:en-65633:2": {
+   "reference": "entity:Q7094949",
+   "item": "M060",
+   "case": "mewsli9-en-referendum",
+   "origin": "llm_judge",
+   "reason": "'A binding referendum on the question ... during the general elections on October 10' refers to the 2007 Ontario electoral reform referendum.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Ontario electoral reform referendum, 2007"
+  },
+  "mewsli:en-26052:3": {
+   "reference": "entity:Q215987",
+   "item": "M061",
+   "case": "mewsli9-en-senate",
+   "origin": "llm_judge",
+   "reason": "'presented on Tuesday to the National Assembly and on Wednesday to the Senate' refers to the French Senate.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Senate"
+  },
+  "mewsli:en-61126:3": {
+   "reference": "entity:Q633872",
+   "item": "M062",
+   "case": "mewsli9-en-senate",
+   "origin": "llm_judge",
+   "reason": "'both in Italian Chamber of Deputies and Senate' refers to the Italian Senate of the Republic.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Senate of the Republic"
+  },
+  "mewsli:en-63103:4": {
+   "reference": "entity:Q633872",
+   "item": "M063",
+   "case": "mewsli9-en-senate",
+   "origin": "llm_judge",
+   "reason": "'Italian Prime Minister Romano Prodi ... after a defeat in the Senate' refers to the Italian Senate of the Republic.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Senate of the Republic"
+  },
+  "mewsli:en-22570:1": {
+   "reference": "entity:Q11201",
+   "item": "M064",
+   "case": "mewsli9-en-supreme-court",
+   "origin": "llm_judge",
+   "reason": "'Senate Judiciary Committee confirmed Supreme Court Chief Justice candidate John Roberts' refers to the U.S. Supreme Court.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Supreme Court of the United States"
+  },
+  "mewsli:en-230951:0": {
+   "reference": "entity:Q2458921",
+   "item": "M065",
+   "case": "mewsli9-en-supreme-court",
+   "origin": "llm_judge",
+   "reason": "'the Alaska Supreme Court ruled against Republican Senate candidate Joe Miller' names the Alaska Supreme Court.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Alaska Supreme Court"
+  },
+  "mewsli:en-4135:0": {
+   "reference": "entity:Q3001111",
+   "item": "M066",
+   "case": "mewsli9-en-supreme-court",
+   "origin": "llm_judge",
+   "reason": "'a New York state Supreme Court justice' refers to the New York Supreme Court.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "New York Supreme Court"
+  },
+  "mewsli:en-74826:0": {
+   "reference": "entity:Q2989473",
+   "item": "M067",
+   "case": "mewsli9-en-supreme-court",
+   "origin": "llm_judge",
+   "reason": "'the Supreme Court of Pakistan reinstated Justice Iftikhar Muhammad Chaudhry' names the Supreme Court of Pakistan.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Supreme Court of Pakistan"
+  }
+ }
+}

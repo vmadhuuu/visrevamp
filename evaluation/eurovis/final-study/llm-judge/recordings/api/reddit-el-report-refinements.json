@@ -1,0 +1,190 @@
+{
+ "1935f7cf3dda87d9885a0193": {
+  "challenge": {
+   "feedback": "\"tend to also report experiencing emotional bluntness\" is the verb 'report', referring to no document.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:post:86aqe6:2"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the word report",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "report"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "authority": "human",
+      "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555)."
+     },
+     {
+      "authority": "human",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "convention.statement",
+      "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "",
+      "kind": "target",
+      "origin": "intent:principle",
+      "text": "The reviewer's intent: Link “report” to the particular referent established by context, use the general report concept for general reporting, and leave nonreferential or indeterminate uses unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+      "kind": "target",
+      "origin": "intent:stated:k1",
+      "text": "Usage “the report” or “full report”: a specific work (The noun points to a particular report identified by the comment’s thread or title): Link to the specific report identified by the thread title or surrounding context. Example: “I'm interested to see the full report . I admit, I didn't expect”."
+     },
+     {
+      "authority": "agent",
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k2",
+      "text": "Usage “report experiencing/effects”: reporting in general (The verb describes people generally communicating or stating their experiences): Link to the general report concept when the word expresses reporting generally rather than a particular referent. Example: “People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known”."
+     },
+     {
+      "authority": "agent",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "target",
+      "origin": "intent:stated:k3",
+      "text": "Usage “Report:”: unspecified attribution (The headline label attributes a claim to an unidentified report without establishing which report it is): Leave unlinked when context does not establish which particular report is meant. Example: “Report : President George H.W. Bush is”."
+     },
+     {
+      "authority": "refinement",
+      "clause": "\"tend to also report experiencing emotional bluntness\" is the verb 'report', referring to no document.",
+      "kind": "unlink",
+      "origin": "challenge.feedback",
+      "text": "A verbal use of “report” that describes the act of communicating or stating something, without denoting a document or another specific entity, stays unlinked."
+     }
+    ],
+    "summary": "Govern occurrences of “report”: link each referential use to the entity it denotes in the comment or thread, using the general report concept for the general sense; nonreferential and indeterminate uses must remain unlinked.",
+    "target": {
+     "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555).",
+     "constraints": [],
+     "contextual": true,
+     "description": "The entity that “report” refers to in the comment or its thread: a particular work, event, organization, person or group for a specific referential use, or report (Q10870555) for the general sense.",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "The counterexample establishes that a verbal use describing an act of reporting does not thereby denote a report, document, or other entity. Such a non-denoting verbal use must be unlinked. This semantic distinction cannot be stated reliably with the available lexical predicates, and there are no explicitly accepted examples that contradict it.",
+   "outcome": "refinement",
+   "rationale": "The smallest reusable change is a binding semantic unlink requirement. It resolves the confirmed error and overrides the conflicting agent-authored usage guidance without changing the convention’s surface scope, exceptions, or contextual target rule. A phrase-based predicate would improperly generalize from neighboring words rather than capture the intended denotation distinction.",
+   "why_included": "The occurrence satisfied the surface-form condition, and contextual inference treated the verb’s general reporting sense as denoting the general concept report (Q10870555), following the existing agent-authored usage interpretation."
+  }
+ },
+ "39e8380bebc004b236b62b3b": {
+  "challenge": {
+   "feedback": "\"About 80% report very negative effects\" is the verb 'report', which does not refer to any document.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:post:7yq4zf:5"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "",
+    "applies_when": [
+     {
+      "clause": "the word report",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "report"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "authority": "human",
+      "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555)."
+     },
+     {
+      "authority": "human",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "convention.statement",
+      "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "",
+      "kind": "target",
+      "origin": "intent:principle",
+      "text": "The reviewer's intent: Link “report” to the particular referent established by context, use the general report concept for general reporting, and leave nonreferential or indeterminate uses unlinked."
+     },
+     {
+      "authority": "agent",
+      "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+      "kind": "target",
+      "origin": "intent:stated:k1",
+      "text": "Usage “the report” or “full report”: a specific work (The noun points to a particular report identified by the comment’s thread or title): Link to the specific report identified by the thread title or surrounding context. Example: “I'm interested to see the full report . I admit, I didn't expect”."
+     },
+     {
+      "authority": "agent",
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k2",
+      "text": "Usage “report experiencing/effects”: reporting in general (The verb describes people generally communicating or stating their experiences): Link to the general report concept when the word expresses reporting generally rather than a particular referent. Example: “People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known”."
+     },
+     {
+      "authority": "agent",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "target",
+      "origin": "intent:stated:k3",
+      "text": "Usage “Report:”: unspecified attribution (The headline label attributes a claim to an unidentified report without establishing which report it is): Leave unlinked when context does not establish which particular report is meant. Example: “Report : President George H.W. Bush is”."
+     },
+     {
+      "authority": "refinement",
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "unlink",
+      "origin": "challenge.feedback",
+      "text": "When “report” is a verb meaning that a subject communicates or states information, and does not itself refer to a document or another specific entity, it stays unlinked."
+     }
+    ],
+    "summary": "Govern occurrences of “report”: link each referential use to the entity it denotes in the comment or thread, using the general report concept for the general sense; nonreferential and indeterminate uses must remain unlinked.",
+    "target": {
+     "clause": "“report” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept report (Wikidata Q10870555).",
+     "constraints": [],
+     "contextual": true,
+     "description": "The entity that “report” refers to in the comment or its thread: a particular work, event, organization, person or group for a specific referential use, or report (Q10870555) for the general sense.",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "The counterexample establishes that a verbal use meaning “communicate or state” does not itself denote a report or other linkable entity. This semantic/grammatical distinction cannot be reliably expressed using the supported substring predicates. There are no explicitly accepted positive examples conflicting with this refinement.",
+   "outcome": "refinement",
+   "rationale": "The smallest reusable change is an authoritative semantic unlink requirement for nonreferential verbal uses. It corrects the agent-inferred treatment of general reporting verbs without changing noun uses, contextual target selection, predicates, or exceptions.",
+   "why_included": "The original interpretation treated the verb “report” as reporting in the general sense and therefore selected the general report concept (Q10870555). This followed an agent-inferred usage example, not an explicitly approved example."
+  }
+ }
+}

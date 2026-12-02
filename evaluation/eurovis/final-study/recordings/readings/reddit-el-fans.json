@@ -1,0 +1,164 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-fans",
+ "convention": {
+  "statement": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fan (Wikidata Q193432). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word fans",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “fans,” determine from the comment or thread what the mention itself refers to. Use the contextually identified specific entity when applicable, the general fan concept for the general sense, and no link for nonreferential uses or when the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "fans"
+    ],
+    "clause": "the word fans",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “fans” in the comment or thread: a specific work, event, organization, person, or group when it names or stands for one; otherwise, for the general sense, fan (Q193432).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fan (Wikidata Q193432)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fan (Wikidata Q193432).",
+    "kind": "target",
+    "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept fan (Wikidata Q193432).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “fans” to the specific entity whose supporters are meant when context establishes one, use the general fan concept only generically, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Their fans”: pointing back to a named organization",
+    "description": "The possessive phrase identifies fans of an organization named immediately beforehand.",
+    "occurrence_ids": [
+     "reddit:post:7os6c3:3"
+    ],
+    "treatment": "Link to the organization identified by the possessive antecedent in the surrounding text.",
+    "basis": "stated",
+    "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "after 17 years of not qualifying. Their fans are tailgating appropriately.",
+    "quote_occurrence_id": "reddit:post:7os6c3:3",
+    "requirement": {
+     "text": "Usage “Their fans”: pointing back to a named organization (The possessive phrase identifies fans of an organization named immediately beforehand): Link to the organization identified by the possessive antecedent in the surrounding text. Example: “after 17 years of not qualifying. Their fans are tailgating appropriately.”.",
+     "kind": "target",
+     "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "the entity referred to",
+     "explanation": "It links to the possessive antecedent or organization owning the fans rather than requiring that “fans” itself refer to or stand for that organization."
+    },
+    "approval_requirement": {
+     "text": "Usage “Their fans”: pointing back to a named organization (The possessive phrase identifies fans of an organization named immediately beforehand): Link to the organization identified by the possessive antecedent in the surrounding text. Example: “after 17 years of not qualifying. Their fans are tailgating appropriately.”.",
+     "kind": "target",
+     "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k1",
+     "authority": "approved"
+    }
+   },
+   {
+    "id": "k2",
+    "name": "“Philadelphia/Japanese fans”: context-qualified supporters",
+    "description": "A place or nationality modifier and the reported event identify a particular body of supporters.",
+    "occurrence_ids": [
+     "reddit:post:7veu4r:1",
+     "reddit:post:8scf4w:1"
+    ],
+    "treatment": "Use the title and event context to identify and link the specific team, group, or event whose supporters are meant.",
+    "basis": "stated",
+    "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Japanese fans clean up stadium after their win",
+    "quote_occurrence_id": "reddit:post:8scf4w:1",
+    "requirement": {
+     "text": "Usage “Philadelphia/Japanese fans”: context-qualified supporters (A place or nationality modifier and the reported event identify a particular body of supporters): Use the title and event context to identify and link the specific team, group, or event whose supporters are meant. Example: “Japanese fans clean up stadium after their win”.",
+     "kind": "target",
+     "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "redefines_target",
+     "reviewer_words": "the entity referred to",
+     "explanation": "It targets the team, group, or event whose supporters they are rather than requiring that “fans” itself refer to or stand for that entity."
+    },
+    "approval_requirement": {
+     "text": "Usage “Philadelphia/Japanese fans”: context-qualified supporters (A place or nationality modifier and the reported event identify a particular body of supporters): Use the title and event context to identify and link the specific team, group, or event whose supporters are meant. Example: “Japanese fans clean up stadium after their win”.",
+     "kind": "target",
+     "clause": "“fans” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:approved:k2",
+     "authority": "approved"
+    }
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “fans” to the specific entity whose supporters are meant when context establishes one, use the general fan concept only generically, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "redefines_target",
+   "reviewer_words": "what it refers to",
+   "explanation": "It makes the target the entity supported by the fans rather than the entity to which “fans” itself refers or stands for."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.884,
+  "P1": 9.739,
+  "fidelity": 6.954
+ },
+ "recorded_at": "2026-11-21T07:53:04+00:00"
+}

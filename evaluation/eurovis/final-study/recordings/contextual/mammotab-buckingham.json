@@ -1,0 +1,317 @@
+{
+ "checks": {},
+ "choices": {
+  "83299f7f881b6ef5e28ff0d1": {
+   "decision": "select",
+   "entity_id": "Q1070140",
+   "evidence": [
+    "Constituency: Buckingham",
+    "column 2: Speaker",
+    "column 3: 1997"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:FHXYPZT3:4:0",
+   "reason": "The cell is explicitly under the Constituency header and the row associates it with the Speaker from 1997. Q1070140 is the corresponding UK parliamentary constituency."
+  },
+  "8c9060f8799690971a8cd28e": {
+   "decision": "select",
+   "entity_id": "Q1070140",
+   "evidence": [
+    "Name: Robert Maxwell",
+    "Constituency: Buckingham",
+    "Defeated by: William Benyon"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:VA8E9CG9:16:1",
+   "reason": "The cell is explicitly a constituency and the row describes an electoral contest involving Robert Maxwell and William Benyon. Q1070140 is the UK parliamentary constituency named Buckingham."
+  },
+  "c3b2d1a6cb1516b5ce1aee65": {
+   "decision": "select",
+   "entity_id": "Q1070140",
+   "evidence": [
+    "Constituency: Buckingham",
+    "column 2: Speaker of the House",
+    "column 3: 1997"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:KKACTOR8:3:0",
+   "reason": "The Constituency header and parliamentary role establish that Buckingham denotes the UK parliamentary constituency. Q1070140 matches that entity."
+  },
+  "cc42e4313a336223647b8a2b": {
+   "decision": "select",
+   "entity_id": "Q13529856",
+   "evidence": [
+    "Constituency: Guildford",
+    "1923: Sir Henry Cecil Buckingham",
+    "28: Buckingham",
+    "1929: Buckingham"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:8",
+   "reason": "The row's nearby full-name entry identifies this surname-only occurrence as Sir Henry Cecil Buckingham. Q13529856 is the matching British politician."
+  },
+  "d65f22a558a7ccf97f56aeca": {
+   "decision": "select",
+   "entity_id": "Q13529856",
+   "evidence": [
+    "Constituency: Guildford",
+    "1923: Sir Henry Cecil Buckingham",
+    "1924: Buckingham",
+    "1929: Buckingham"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:9",
+   "reason": "The repeated surname is shorthand for Sir Henry Cecil Buckingham, whose full name appears in the same Guildford row. Q13529856 is the matching British politician."
+  },
+  "e1b3b2a26a908284bad0054b": {
+   "decision": "select",
+   "entity_id": "Q1070140",
+   "evidence": [
+    "Constituency: Buckingham",
+    "column 2: Conservative",
+    "In constituency   since: 2019"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:DEX12G6V:73:0",
+   "reason": "The column identifies Buckingham as a constituency, and the row describes its Conservative representation since 2019. Q1070140 is the UK parliamentary constituency named Buckingham."
+  },
+  "f36261d41f37b21fc17c64e5": {
+   "decision": "select",
+   "entity_id": "Q13529856",
+   "evidence": [
+    "Constituency: Guildford",
+    "1923: Sir Henry Cecil Buckingham",
+    "1924: Buckingham",
+    "1929: Buckingham"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:7",
+   "reason": "The repeated surname is shorthand for the fully named Sir Henry Cecil Buckingham in the same Guildford row. Q13529856 is the matching British politician."
+  },
+  "fb50f7115813cb83d43dfb6b": {
+   "decision": "select",
+   "entity_id": "Q13529856",
+   "evidence": [
+    "Constituency: Guildford",
+    "1922: Sir Henry Cecil Buckingham",
+    "23: Buckingham",
+    "1923: Sir Henry Cecil Buckingham"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:5",
+   "reason": "Within the Guildford row, the nearby full-name cells establish that the surname-only cell denotes Sir Henry Cecil Buckingham. Q13529856 is the British politician Henry Buckingham."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "1355d52c78aadc7f5e4774d4": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” denotes the constituency associated with the Speaker from 1997.",
+   "evidence": [
+    "Constituency: Buckingham",
+    "column 2: Speaker",
+    "column 3: 1997"
+   ],
+   "intended_target_description": "The political constituency named Buckingham represented by the Speaker from 1997.",
+   "occurrence_id": "mammotab:FHXYPZT3:4:0",
+   "retrieval_hints": {
+    "attributes": [
+     "represented by the Speaker from 1997"
+    ],
+    "names": [
+     "Buckingham"
+    ],
+    "relationships": [],
+    "types": [
+     "political constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "19952f5dc74de0077025dae8": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” is surname shorthand for Sir Henry Cecil Buckingham in the Guildford row.",
+   "evidence": [
+    "Constituency: Guildford",
+    "1923: Sir Henry Cecil Buckingham",
+    "28: Buckingham",
+    "1929: Buckingham"
+   ],
+   "intended_target_description": "Sir Henry Cecil Buckingham, the person represented by surname shorthand in the Guildford row.",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:8",
+   "retrieval_hints": {
+    "attributes": [
+     "appears in the Guildford row for 1922, 1923, 1924, 1928, and 1929"
+    ],
+    "names": [
+     "Sir Henry Cecil Buckingham",
+     "Buckingham"
+    ],
+    "relationships": [
+     "associated with Guildford constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "25161a93d7dfe496b634ae37": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” is surname shorthand for Sir Henry Cecil Buckingham in the Guildford row.",
+   "evidence": [
+    "Constituency: Guildford",
+    "1923: Sir Henry Cecil Buckingham",
+    "1924: Buckingham",
+    "1929: Buckingham"
+   ],
+   "intended_target_description": "Sir Henry Cecil Buckingham, the person represented by surname shorthand in the Guildford row.",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:7",
+   "retrieval_hints": {
+    "attributes": [
+     "appears in the Guildford row for 1922, 1923, 1924, 1928, and 1929"
+    ],
+    "names": [
+     "Sir Henry Cecil Buckingham",
+     "Buckingham"
+    ],
+    "relationships": [
+     "associated with Guildford constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6bff5fe79ed3e22e72c88a75": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” is surname shorthand for Sir Henry Cecil Buckingham in the Guildford row.",
+   "evidence": [
+    "Constituency: Guildford",
+    "1923: Sir Henry Cecil Buckingham",
+    "1924: Buckingham",
+    "1929: Buckingham"
+   ],
+   "intended_target_description": "Sir Henry Cecil Buckingham, the person represented by surname shorthand in the Guildford row.",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:9",
+   "retrieval_hints": {
+    "attributes": [
+     "appears in the Guildford row for 1922, 1923, 1924, 1928, and 1929"
+    ],
+    "names": [
+     "Sir Henry Cecil Buckingham",
+     "Buckingham"
+    ],
+    "relationships": [
+     "associated with Guildford constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8bba83462dae0e785aa2b8bd": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” denotes the constituency represented by a Conservative since 2019.",
+   "evidence": [
+    "Constituency: Buckingham",
+    "column 2: Conservative",
+    "In constituency   since: 2019"
+   ],
+   "intended_target_description": "The political constituency named Buckingham, identified by the row as having Conservative representation since 2019.",
+   "occurrence_id": "mammotab:DEX12G6V:73:0",
+   "retrieval_hints": {
+    "attributes": [
+     "Conservative representation since 2019"
+    ],
+    "names": [
+     "Buckingham"
+    ],
+    "relationships": [],
+    "types": [
+     "political constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "96fbff129f8b6be9cba1554a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” denotes the constituency in which Robert Maxwell was defeated by William Benyon.",
+   "evidence": [
+    "Name: Robert Maxwell",
+    "Constituency: Buckingham",
+    "Defeated by: William Benyon"
+   ],
+   "intended_target_description": "The political constituency named Buckingham contested by Robert Maxwell, who was defeated there by William Benyon.",
+   "occurrence_id": "mammotab:VA8E9CG9:16:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Buckingham"
+    ],
+    "relationships": [
+     "contested by Robert Maxwell",
+     "constituency in which Robert Maxwell was defeated by William Benyon"
+    ],
+    "types": [
+     "political constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ce99c1c1ec6361ce1279e940": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” is surname shorthand for Sir Henry Cecil Buckingham in the Guildford row.",
+   "evidence": [
+    "Constituency: Guildford",
+    "1922: Sir Henry Cecil Buckingham",
+    "23: Buckingham",
+    "1923: Sir Henry Cecil Buckingham"
+   ],
+   "intended_target_description": "Sir Henry Cecil Buckingham, the person represented by surname shorthand in the Guildford row.",
+   "occurrence_id": "mammotab:GEJ23Y8C:5:5",
+   "retrieval_hints": {
+    "attributes": [
+     "appears in the Guildford row for 1922, 1923, 1924, 1928, and 1929"
+    ],
+    "names": [
+     "Sir Henry Cecil Buckingham",
+     "Buckingham"
+    ],
+    "relationships": [
+     "associated with Guildford constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e368a193667072c1b084d0ef": {
+   "applicability": "applies",
+   "contextual_meaning": "“Buckingham” denotes the constituency associated with the Speaker of the House from 1997.",
+   "evidence": [
+    "Constituency: Buckingham",
+    "column 2: Speaker of the House",
+    "column 3: 1997"
+   ],
+   "intended_target_description": "The political constituency named Buckingham represented by the Speaker of the House from 1997.",
+   "occurrence_id": "mammotab:KKACTOR8:3:0",
+   "retrieval_hints": {
+    "attributes": [
+     "represented by the Speaker of the House from 1997"
+    ],
+    "names": [
+     "Buckingham"
+    ],
+    "relationships": [],
+    "types": [
+     "political constituency"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

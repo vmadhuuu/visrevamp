@@ -1,0 +1,174 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-coast-guard",
+ "convention": {
+  "statement": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Coast Guard",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences whose surface is “Coast Guard,” contextually identify the specific entity denoted; use the general coast guard concept only for a genuinely general sense. Nonreferential or indeterminate occurrences must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Coast Guard"
+    ],
+    "clause": "the word Coast Guard",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to in the news article: a specific work, event, organization, person, or group when one is denoted; otherwise the general concept Coast guard (Q1353040).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+    "kind": "target",
+    "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “Coast Guard” to the specific organization it denotes in context, using the general coast guard concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the Coast Guard” as a responding organization (The mention names an organization participating in a search, rescue, investigation, or emergency response): Link to the particular coast guard organization identified by the article’s country, location, and surrounding agencies. Example: “combined teams of the Philippine Navy and Coast Guard were able to penetrate the interior”.",
+    "kind": "target",
+    "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “served in the Coast Guard” as prior service (The mention identifies the organization or service in which a person formerly served): Link to the particular coast guard organization implied by the person’s service and the article’s geographic context. Example: “said that Starrett had served in the Coast Guard , and that those involved were”.",
+    "kind": "target",
+    "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “Coast Guard” to the specific organization it denotes in context, using the general coast guard concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the Coast Guard” as a responding organization",
+    "description": "The mention names an organization participating in a search, rescue, investigation, or emergency response.",
+    "occurrence_ids": [
+     "mewsli:en-108571:1",
+     "mewsli:en-110404:3",
+     "mewsli:en-58087:1"
+    ],
+    "treatment": "Link to the particular coast guard organization identified by the article’s country, location, and surrounding agencies.",
+    "basis": "stated",
+    "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+    "literal_treatment": "",
+    "quote": "combined teams of the Philippine Navy and Coast Guard were able to penetrate the interior",
+    "quote_occurrence_id": "mewsli:en-108571:1",
+    "requirement": {
+     "text": "Usage “the Coast Guard” as a responding organization (The mention names an organization participating in a search, rescue, investigation, or emergency response): Link to the particular coast guard organization identified by the article’s country, location, and surrounding agencies. Example: “combined teams of the Philippine Navy and Coast Guard were able to penetrate the interior”.",
+     "kind": "target",
+     "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“served in the Coast Guard” as prior service",
+    "description": "The mention identifies the organization or service in which a person formerly served.",
+    "occurrence_ids": [
+     "mewsli:en-89018:6"
+    ],
+    "treatment": "Link to the particular coast guard organization implied by the person’s service and the article’s geographic context.",
+    "basis": "stated",
+    "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+    "literal_treatment": "",
+    "quote": "said that Starrett had served in the Coast Guard , and that those involved were",
+    "quote_occurrence_id": "mewsli:en-89018:6",
+    "requirement": {
+     "text": "Usage “served in the Coast Guard” as prior service (The mention identifies the organization or service in which a person formerly served): Link to the particular coast guard organization implied by the person’s service and the article’s geographic context. Example: “said that Starrett had served in the Coast Guard , and that those involved were”.",
+     "kind": "target",
+     "clause": "“Coast Guard” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept coast guard (Wikidata Q1353040).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “Coast Guard” to the specific organization it denotes in context, using the general coast guard concept only for genuinely generic uses and leaving indeterminate or nonreferential uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.147,
+  "P1": 8.855,
+  "fidelity": 2.842
+ },
+ "recorded_at": "2026-11-26T06:04:00+00:00"
+}

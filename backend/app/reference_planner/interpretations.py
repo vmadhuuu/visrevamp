@@ -17,13 +17,15 @@ always reflect the current saved decisions and never call the network.
 
 from __future__ import annotations
 
+import re
 import uuid
 from typing import Any, Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from app.core.config import get_settings
 from app.db.models import (
     ReferenceCompilation,
     ReferenceConvention,
@@ -32,12 +34,24 @@ from app.db.models import (
 )
 
 from .cases import load_case
-from .compilation import Evaluation, OtherConvention, evaluate
+from .compilation import Evaluation, OtherConvention, evaluate, resolve_targets
+from .contextual import (
+    ContextualInference,
+    ContextualResult,
+    ContextualRun,
+    Provider,
+    added_requirements,
+    example_prompt,
+    provider_for,
+    results_from_snapshot,
+    seed_cache,
+    to_snapshot,
+)
 from .conventions import STORE as CONVENTIONS
 from .conventions import authorize_convention, create_convention
 from .examples import Example, ScopeDraft, check_examples, scope_report
-from .interpretation import InterpretationBody, grounding, validate_for_case
-from .kg import KG, ChainKG, RecordingKG, ReplayKG
+from .interpretation import InterpretationBody, grounding, semantic_key, validate_for_case
+from .kg import KG, ChainKG, RecordingKG, ReplayKG, merge_snapshot
 from .ledger import DecisionConflictError, DecisionNotFoundError, current_decisions
 from .planner import PlanningError
 from .schemas import ConventionDraft, Decision
@@ -51,6 +65,16 @@ class Proposer(BaseModel):
     model: str | None = None
     prompt_version: str | None = None
     edited_from: str | None = None
+    # The agent's target relations checked against Wikidata (None: not checked, e.g. a reviewer's reading);
+    # each relation that does not hold, in plain words and with its technical detail.
+    relations_checked: bool | None = None
+    unsupported: list[dict[str, str]] = Field(default_factory=list)
+    # Relations the agent's first answer got wrong, re-asked once with Wikidata's evidence.
+    relations_retried: list[str] = Field(default_factory=list)
+    # Set when the dataset's text was withheld from the provider (licensing): only the convention and field names were sent.
+    context_withheld: str | None = None
+    # The recovered intent map the reading was built from (decision 304): its model, prompt version, and whether it was cached.
+    intent: dict[str, Any] | None = None
 
 
 class Interpretation(BaseModel):
@@ -226,17 +250,96 @@ def _others(db: Session, row: ReferenceInterpretation | None, case_id: str | Non
 
 
 def evaluate_version(db: Session, row: ReferenceInterpretation, version: ReferenceInterpretationVersion, kg: KG,
-                     body: InterpretationBody | None = None, extra: list[Decision] | tuple[Decision, ...] = ()) -> Evaluation:
+                     body: InterpretationBody | None = None, extra: list[Decision] | tuple[Decision, ...] = (),
+                     contextual: dict[str, ContextualResult] | None = None, contextual_run: ContextualRun | None = None) -> Evaluation:
     """An interpretation version's proposal and assessment against the current saved decisions; a
-    what-if passes a candidate `body` and reviewer-drafted decisions (`extra`, treated as saved)."""
+    what-if passes a candidate `body` and reviewer-drafted decisions (`extra`, treated as saved), and
+    the contextual results that hold for that body (pinned, or re-evaluated)."""
     payload = version.payload
     convention = _convention_version(db, row.convention_id, payload["convention_version"]).payload
     return evaluate(load_case(row.case_id), row.convention_id, convention_text(convention),
-                    body or InterpretationBody.model_validate(payload["body"]), kg, [*current_decisions(db, row.case_id), *extra], _others(db, row))
+                    body or InterpretationBody.model_validate(payload["body"]), kg, [*current_decisions(db, row.case_id), *extra], _others(db, row),
+                    contextual=contextual, contextual_run=contextual_run)
 
 
-def _evaluate(db: Session, row: ReferenceInterpretation, version: ReferenceInterpretationVersion, kg: KG) -> Evaluation:
-    return evaluate_version(db, row, version, kg)
+def _evaluate(db: Session, row: ReferenceInterpretation, version: ReferenceInterpretationVersion, kg: KG, snapshot: dict[str, Any] | None = None) -> Evaluation:
+    """Recompute offline from a compilation's snapshot, including its pinned contextual results."""
+    results, run = results_from_snapshot(snapshot)
+    return evaluate_version(db, row, version, kg, contextual=results, contextual_run=run)
+
+
+# ---- the contextual stage of a compile --------------------------------------------------------------
+
+_QID_NAMED = re.compile(r"\bQ[1-9][0-9]*\b")
+
+
+def explicit_targets(convention_text_: str, body: InterpretationBody) -> list[str]:
+    """Decision 318: entities a contextual target names explicitly (in the authorized convention's words or the reading's
+    target clause and description, e.g. "otherwise the general concept worker (Wikidata Q327055)"). They join every
+    in-scope occurrence's candidate set, so the convention's own target is always selectable; they are verified and
+    selected like any other candidate, never imposed. Empty for a deterministic target (it is resolved directly) and for
+    a convention that names no entity."""
+    if body.target.entity is not None or get_settings().reference_compat_pre_318:
+        return []
+    named = [convention_text_, body.target.clause or "", body.target.description or ""]
+    return list(dict.fromkeys(m.group(0) for text in named for m in _QID_NAMED.finditer(text)))
+
+def contextual_stage(case_id: str, convention: dict[str, Any], body: InterpretationBody, kg: KG, provider: Provider | None, reason: str,
+                     examples: list[Any] | None = None, requested: bool | None = None, feedback: list[dict[str, Any]] | None = None,
+                     only: set[str] | None = None) -> tuple[dict[str, ContextualResult], ContextualRun]:
+    """Run P2a → retrieval → P2b on the in-scope occurrences (contextual.py) for one compile or preview.
+    `requested` True runs it (reported as unavailable when it cannot run); False or None does not: the
+    stage is an explicit choice of the caller (View 3 asks for it when the status endpoint says it is
+    available for the case), never a side effect of compiling, so no compile reaches the provider
+    unasked. With recorded answers configured (REFERENCE_CONTEXTUAL_REPLAY) None also runs it, since a
+    replay is deterministic and costs nothing. `only` limits the stage to some occurrence ids."""
+    if requested is False or (requested is None and not get_settings().reference_contextual_replay):
+        return {}, ContextualRun(status="not_requested", reason="script-only compile: contextual inference was not requested")
+    if provider is None:
+        return {}, ContextualRun(status="unavailable", reason=reason)
+    case = load_case(case_id)
+    text = convention_text(convention)
+    scopes, _, deterministic = resolve_targets(case, body, kg)
+    in_scope = [o for o in case.occurrences if scopes[o.id][0] == "in" and (only is None or o.id in only)]
+    stage = ContextualInference(provider, case, text, body, kg, examples=example_prompt(case, examples or []),
+                                constraints=[p for c in body.target.constraints for p in c.properties], feedback=feedback)
+    explicit = explicit_targets(text, body)
+    convention_ids = {oid: ([target] if target else list(dict.fromkeys([*found, *explicit]))) for oid, (target, _, found) in deterministic.items()}
+    results = stage.run(in_scope, {o.id: case.current(o) for o in in_scope}, convention_ids)
+    return _complete_or_unavailable(results, stage.summary(results), provider)
+
+
+def _complete_or_unavailable(results: dict[str, ContextualResult], run: ContextualRun, provider: Provider) -> tuple[dict[str, ContextualResult], ContextualRun]:
+    """Under replay, missing recorded answers must not read as abstentions: the stage is then reported as not run
+    for this reading, and the deterministic pipeline stands (said in the run's reason, shown in View 3)."""
+    if run.unanswered and provider.source == "recorded provider":
+        return {}, ContextualRun(status="unavailable", reason=f"no recorded contextual answers for {run.unanswered} occurrence(s) of this reading",
+                                 model=run.model, unanswered=run.unanswered)
+    return results, run
+
+
+def incremental_stage(case_id: str, convention: dict[str, Any], body: InterpretationBody, kg: KG, provider: Provider, pinned: dict[str, ContextualResult],
+                      added: list[Any], examples: list[Any] | None = None) -> tuple[dict[str, ContextualResult], ContextualRun]:
+    """Re-inference for a reading that only adds requirements (contextual.added_requirements): the pinned
+    judgments of the occurrences still in scope are kept, and only those that applied are checked against
+    what was added."""
+    case = load_case(case_id)
+    scopes, _, _ = resolve_targets(case, body, kg)
+    in_scope = [o for o in case.occurrences if scopes[o.id][0] == "in"]
+    keep = {o.id: pinned[o.id] for o in in_scope if o.id in pinned}
+    stage = ContextualInference(provider, case, convention_text(convention), body, kg, examples=example_prompt(case, examples or []))
+    results = stage.check_added(keep, added, in_scope)
+    run = stage.summary(results)
+    run.re_inference, run.checked, run.kept = "added_requirement", stage.checked, stage.kept
+    run.prompt_versions = {**run.prompt_versions, "check": "contextual-requirement-v1"}
+    return _complete_or_unavailable(results, run, provider)
+
+
+def pinned_state(db: Session, item: ReferenceCompilation) -> tuple[dict[str, ContextualResult], ContextualRun | None, InterpretationBody, list[Any]]:
+    """A compilation's pinned contextual results, its run, and the reading and examples they were made under."""
+    results, run = results_from_snapshot(item.kg_snapshot)
+    payload = STORE.version(db, item.interpretation_id, item.interpretation_version).payload
+    return results, run, InterpretationBody.model_validate(payload["body"]), payload.get("examples", [])
 
 
 def _compilation_view(db: Session, item: ReferenceCompilation, result: Evaluation) -> CompilationView:
@@ -255,9 +358,12 @@ def _compilation_view(db: Session, item: ReferenceCompilation, result: Evaluatio
                            kg_source=item.kg_snapshot.get("source", "recorded"), stale=stale, interpretation_state=state)
 
 
-def compile_interpretation(db: Session, interpretation_id: str, kg: KG, actor: str) -> CompilationView:
+def compile_interpretation(db: Session, interpretation_id: str, kg: KG, actor: str, contextual: bool | None = None,
+                           provider: tuple[Provider | None, str] | None = None) -> CompilationView:
     """Resolve and verify the current interpretation version (an explicit action: it may read live
-    Wikidata). Stores what the KG answered; writes no decision and changes no annotation."""
+    Wikidata and, when a provider is available and the dataset's licensing allows, run contextual
+    inference on the in-scope occurrences). Stores what the KG and the model answered, pinned to this
+    compilation; writes no decision and changes no annotation."""
     row = STORE.row(db, interpretation_id)
     version = STORE.current(db, row)
     if version.status == "rejected":
@@ -267,10 +373,32 @@ def compile_interpretation(db: Session, interpretation_id: str, kg: KG, actor: s
     earlier = db.scalar(select(ReferenceCompilation).where(ReferenceCompilation.interpretation_id == row.id)
                         .order_by(ReferenceCompilation.created_at.desc()).limit(1))
     recording = RecordingKG(ChainKG(ReplayKG(earlier.kg_snapshot), kg) if earlier else kg)
-    result = _evaluate(db, row, version, recording)
+    # Earlier pinned judgments of this interpretation are reusable only where their dependency keys still
+    # match (same model, prompts, convention text, semantic reading, context, baseline and examples).
+    for item in db.scalars(select(ReferenceCompilation).where(ReferenceCompilation.interpretation_id == row.id)):
+        seed_cache((item.kg_snapshot.get("contextual") or {}).get("results"))
+    body = InterpretationBody.model_validate(version.payload["body"])
+    convention = _convention_version(db, row.convention_id, version.payload["convention_version"]).payload
+    found, why = provider if provider is not None else provider_for(row.case_id)
+    examples = version.payload.get("examples", [])
+    results, run = {}, None
+    wants = bool(contextual) or (contextual is None and bool(get_settings().reference_contextual_replay))  # as contextual_stage decides
+    if wants and found is not None and earlier is not None:
+        # A refinement that only ADDS requirements reuses the pinned judgments and checks only what it added: the
+        # same answers the what-if preview showed (cached by key), so the authorized result is the previewed one.
+        pinned, pinned_run, pinned_body, pinned_examples = pinned_state(db, earlier)
+        added = added_requirements(pinned_body, body) if pinned and pinned_run and pinned_run.status == "run" and pinned_examples == examples else None
+        if added:
+            results, run = incremental_stage(row.case_id, convention, body, recording, found, pinned, added, examples)
+            if run.status != "run":
+                run = None
+    if run is None:
+        results, run = contextual_stage(row.case_id, convention, body, recording, found, why, examples=examples, requested=contextual)
+    result = evaluate_version(db, row, version, recording, contextual=results, contextual_run=run)
     item = ReferenceCompilation(id=f"cmp_{uuid.uuid4().hex[:12]}", case_id=row.case_id, interpretation_id=row.id,
                                 interpretation_version=version.version, convention_id=row.convention_id,
-                                convention_version=version.payload["convention_version"], kg_snapshot=recording.snapshot(),
+                                convention_version=version.payload["convention_version"],
+                                kg_snapshot={**recording.snapshot(), "contextual": to_snapshot(results, run)},
                                 actor=actor, created_at=now())
     db.add(item)
     db.commit()
@@ -283,7 +411,7 @@ def get_compilation(db: Session, compilation_id: str) -> CompilationView:
     if item is None:
         raise DecisionNotFoundError(compilation_id)
     version = STORE.version(db, item.interpretation_id, item.interpretation_version)
-    result = _evaluate(db, STORE.row(db, item.interpretation_id), version, ReplayKG(item.kg_snapshot))
+    result = _evaluate(db, STORE.row(db, item.interpretation_id), version, ReplayKG(item.kg_snapshot), item.kg_snapshot)
     return _compilation_view(db, item, result)
 
 
@@ -301,26 +429,44 @@ DRAFT_STATE = "draft"
 _PREVIEW_KG: dict[str, dict[str, Any]] = {}
 
 
-def preview_draft(db: Session, case_id: str, convention: ConventionDraft, body: InterpretationBody, examples: list[Example], kg: KG) -> dict[str, Any]:
+def preview_draft(db: Session, case_id: str, convention: ConventionDraft, body: InterpretationBody, examples: list[Example], kg: KG,
+                  contextual: bool | None = None, provider: tuple[Provider | None, str] | None = None) -> dict[str, Any]:
     """NON-DESTRUCTIVE preview of a convention being authored (not yet authorized): the same
-    evaluation a compilation runs, against the current saved decisions. Stores nothing in the
-    database (KG answers are cached in memory for re-previews); it may read Wikidata, as an explicit
-    action, never during rendering."""
+    evaluation a compilation runs, against the current saved decisions, including the contextual
+    stage when a provider is available (its judgments are cached in memory by dependency key, so the
+    later compile of the authorized convention re-asks nothing that is unchanged). Stores nothing in
+    the database; it may read Wikidata and call the provider, as an explicit action, never during
+    rendering."""
     _validated(case_id, body, examples)
     cached = _PREVIEW_KG.get(case_id)
     recording = RecordingKG(ChainKG(ReplayKG(cached), kg) if cached else kg)
     text = convention_text(convention.model_dump())
-    result = evaluate(load_case(case_id), "draft", text, body, recording, current_decisions(db, case_id), _others(db, None, case_id))
+    found, why = provider if provider is not None else provider_for(case_id)
+    results, run = contextual_stage(case_id, convention.model_dump(), body, recording, found, why, examples=examples, requested=contextual)
+    result = evaluate(load_case(case_id), "draft", text, body, recording, current_decisions(db, case_id), _others(db, None, case_id),
+                      contextual=results, contextual_run=run)
     snapshot = recording.snapshot()
-    merged = _PREVIEW_KG.setdefault(case_id, {"source": snapshot["source"], "selects": {}, "facts": {}})
-    merged["selects"].update(snapshot["selects"])
-    merged["facts"].update(snapshot["facts"])
+    merge_snapshot(_PREVIEW_KG.setdefault(case_id, {"source": snapshot["source"], "selects": {}, "searches": {}, "facts": {}, "fetched": {}}), snapshot)
     report = scope_report(load_case(case_id), _scope_of(body, examples))
     return {**result.model_dump(mode="json"), "id": f"preview_{uuid.uuid4().hex[:10]}", "case_id": case_id, "convention_id": "draft",
             "convention_version": 0, "interpretation_id": "", "interpretation_version": 0, "created_at": now().isoformat(),
             "kg_source": recording.source, "interpretation_state": DRAFT_STATE,
             "stale": ["a convention draft from examples: not authorized, nothing saved"], "examples": report["examples"],
             "agreement": report["agreement"]}
+
+
+def pinned_contextual(db: Session, item: ReferenceCompilation, body: InterpretationBody | None) -> tuple[dict[str, ContextualResult], ContextualRun | None, str]:
+    """The compilation's pinned contextual results that still hold for `body`: all of them when the
+    body asks the same contextual questions (same semantic key), none when it does not (a changed
+    requirement makes every judgment stale; nothing is reused silently). Returns the results, the run
+    and why they were or were not reused."""
+    results, run = results_from_snapshot(item.kg_snapshot)
+    if not results or body is None:
+        return results, run, ""
+    pinned = InterpretationBody.model_validate(STORE.version(db, item.interpretation_id, item.interpretation_version).payload["body"])
+    if semantic_key(pinned) == semantic_key(body):
+        return results, run, "the refined reading asks the same contextual questions: pinned judgments reused"
+    return {}, None, "the refined reading changes a semantic requirement or the target: pinned contextual judgments are stale and were not reused"
 
 
 def _scope_of(body: InterpretationBody, examples: list[Example]) -> ScopeDraft:

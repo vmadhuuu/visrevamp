@@ -1,0 +1,214 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-children",
+ "convention": {
+  "statement": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word children",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “children.” Resolve it contextually to the specific entity it denotes when one is established; otherwise use the general concept child (Q7569) for the general sense. Interjections, forms of address, idiomatic uses, and occurrences whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "children"
+    ],
+    "clause": "the word children",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “children” in the comment or thread: a specific work, event, organization, person, or group when the mention names or stands for one; otherwise the general concept child (Q7569) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569).",
+    "kind": "target",
+    "clause": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “children”: children in general (The mention describes children as a general class, including broad demographic or policy-defined subsets): Link to the general concept child (Wikidata Q7569). Example: “They passed a law mandating all children go to school, way back in”.",
+    "kind": "target",
+    "clause": "otherwise the general concept child (Wikidata Q7569).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “my/their children”: a context-defined family group (The mention denotes particular children through a parent, family, or other possessor identified in context): Link to the particular children or family group established by the possessor and surrounding post or thread. Example: “Killed journalist Jamal Khashoggi's children are reportedly barred from leaving Saudi”.",
+    "kind": "target",
+    "clause": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Two/50 children”: a particular reported group (The mention identifies a bounded group of children involved in a reported event or statistic): Link to the particular group established by the reported event or statistic; leave unlinked if that referent cannot be established. Example: “50 children have been rescued and nine people”.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each mention of “children” to the particular person or group it denotes when context establishes one, otherwise to the general child concept, leaving it unlinked when no referent can be determined.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“children”: children in general",
+    "description": "The mention describes children as a general class, including broad demographic or policy-defined subsets.",
+    "occurrence_ids": [
+     "reddit:comment:dt2tige:4",
+     "reddit:comment:du1fvk7:3",
+     "reddit:comment:dvp4chu:3",
+     "reddit:comment:dz6n92h:2",
+     "reddit:comment:eauht4s:11",
+     "reddit:comment:edpx0re:2",
+     "reddit:comment:eefzmnn:1",
+     "reddit:comment:eml4bpx:4",
+     "reddit:post:bmw7jf:11",
+     "reddit:post:bq847c:2"
+    ],
+    "treatment": "Link to the general concept child (Wikidata Q7569).",
+    "basis": "stated",
+    "clause": "otherwise the general concept child (Wikidata Q7569).",
+    "literal_treatment": "",
+    "quote": "They passed a law mandating all children go to school, way back in",
+    "quote_occurrence_id": "reddit:comment:edpx0re:2",
+    "requirement": {
+     "text": "Usage “children”: children in general (The mention describes children as a general class, including broad demographic or policy-defined subsets): Link to the general concept child (Wikidata Q7569). Example: “They passed a law mandating all children go to school, way back in”.",
+     "kind": "target",
+     "clause": "otherwise the general concept child (Wikidata Q7569).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“my/their children”: a context-defined family group",
+    "description": "The mention denotes particular children through a parent, family, or other possessor identified in context.",
+    "occurrence_ids": [
+     "reddit:comment:e86n0jg:2",
+     "reddit:comment:ee7i54c:2",
+     "reddit:post:9r2d2v:2",
+     "reddit:post:arngoz:4"
+    ],
+    "treatment": "Link to the particular children or family group established by the possessor and surrounding post or thread.",
+    "basis": "stated",
+    "clause": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Killed journalist Jamal Khashoggi's children are reportedly barred from leaving Saudi",
+    "quote_occurrence_id": "reddit:post:9r2d2v:2",
+    "requirement": {
+     "text": "Usage “my/their children”: a context-defined family group (The mention denotes particular children through a parent, family, or other possessor identified in context): Link to the particular children or family group established by the possessor and surrounding post or thread. Example: “Killed journalist Jamal Khashoggi's children are reportedly barred from leaving Saudi”.",
+     "kind": "target",
+     "clause": "“children” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“Two/50 children”: a particular reported group",
+    "description": "The mention identifies a bounded group of children involved in a reported event or statistic.",
+    "occurrence_ids": [
+     "reddit:comment:du8ekcb:11",
+     "reddit:comment:ejs0nuw:1",
+     "reddit:post:bs4dor:0"
+    ],
+    "treatment": "Link to the particular group established by the reported event or statistic; leave unlinked if that referent cannot be established.",
+    "basis": "stated",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "50 children have been rescued and nine people",
+    "quote_occurrence_id": "reddit:post:bs4dor:0",
+    "requirement": {
+     "text": "Usage “Two/50 children”: a particular reported group (The mention identifies a bounded group of children involved in a reported event or statistic): Link to the particular group established by the reported event or statistic; leave unlinked if that referent cannot be established. Example: “50 children have been rescued and nine people”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept child (Wikidata Q7569). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each mention of “children” to the particular person or group it denotes when context establishes one, otherwise to the general child concept, leaving it unlinked when no referent can be determined.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "the specific entity (a particular work, event, organization, person or group)",
+   "explanation": "It limits particular targets to persons or groups, omitting cases where “children” names or stands for a work, event, or organization."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 17,
+  "total": 17,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 15.713,
+  "P1": 8.574,
+  "fidelity": 4.382
+ },
+ "recorded_at": "2026-11-21T07:44:32+00:00"
+}

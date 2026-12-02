@@ -1,0 +1,175 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-media",
+ "convention": {
+  "statement": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word media",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For every occurrence of the word “media,” use context from the comment or thread to identify its referent. Link specific referential uses to that specific entity and general-sense uses to mass media (Q11033). Nonreferential uses and uses whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "media"
+    ],
+    "clause": "the word media",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “media” refers to in the comment or thread: a particular work, event, organization, person or group when one is referred to, otherwise the general concept mass media (Q11033).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033).",
+    "kind": "target",
+    "clause": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “media” to the specific referent established by context when there is one, otherwise to mass media, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “media depictions/coverage”: mass communication generally (“Media” modifies depictions or coverage without identifying a particular organization, work, person, event, or group): Link to the general concept mass media because no specific referent is established. Example: “so focused on the idea that perceptions/ media depictions control real life that I”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the media” or “invite media”: the press collectively (“Media” denotes news organizations or journalists collectively rather than a particular named organization or group): Link to the general concept mass media unless the surrounding thread establishes a particular organization or group. Example: “North Korea will open air space, invite media to cover dismantlement of nuclear test”.",
+    "kind": "target",
+    "clause": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “media” to the specific referent established by context when there is one, otherwise to mass media, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“media depictions/coverage”: mass communication generally",
+    "description": "“Media” modifies depictions or coverage without identifying a particular organization, work, person, event, or group.",
+    "occurrence_ids": [
+     "reddit:comment:dvznfq4:2",
+     "reddit:comment:e6lztb2:0"
+    ],
+    "treatment": "Link to the general concept mass media because no specific referent is established.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "so focused on the idea that perceptions/ media depictions control real life that I",
+    "quote_occurrence_id": "reddit:comment:dvznfq4:2",
+    "requirement": {
+     "text": "Usage “media depictions/coverage”: mass communication generally (“Media” modifies depictions or coverage without identifying a particular organization, work, person, event, or group): Link to the general concept mass media because no specific referent is established. Example: “so focused on the idea that perceptions/ media depictions control real life that I”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the general-sense rule to media depictions or coverage when no specific referent is established."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“the media” or “invite media”: the press collectively",
+    "description": "“Media” denotes news organizations or journalists collectively rather than a particular named organization or group.",
+    "occurrence_ids": [
+     "reddit:comment:edadsdx:0",
+     "reddit:comment:ei9slx5:0",
+     "reddit:post:8iwood:2"
+    ],
+    "treatment": "Link to the general concept mass media unless the surrounding thread establishes a particular organization or group.",
+    "basis": "stated",
+    "clause": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033).",
+    "literal_treatment": "",
+    "quote": "North Korea will open air space, invite media to cover dismantlement of nuclear test",
+    "quote_occurrence_id": "reddit:post:8iwood:2",
+    "requirement": {
+     "text": "Usage “the media” or “invite media”: the press collectively (“Media” denotes news organizations or journalists collectively rather than a particular named organization or group): Link to the general concept mass media unless the surrounding thread establishes a particular organization or group. Example: “North Korea will open air space, invite media to cover dismantlement of nuclear test”.",
+     "kind": "target",
+     "clause": "“media” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mass media (Wikidata Q11033).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It treats the collective press as the general mass-media concept while allowing a contextually established particular organization or group to be the target."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “media” to the specific referent established by context when there is one, otherwise to mass media, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the specific-referent/general-concept distinction and the rule that nonreferential or indeterminate uses remain unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.541,
+  "P1": 9.788,
+  "fidelity": 4.009
+ },
+ "recorded_at": "2026-11-21T07:52:24+00:00"
+}

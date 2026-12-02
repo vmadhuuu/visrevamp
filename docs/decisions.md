@@ -3576,3 +3576,1246 @@ propagation. Annotator disagreement is a review-risk signal, not confidence and 
      authorized in View 3 like any refinement; the saved version records the agent as its author
      only when it is the server's own suggestion, unchanged. No loop runs on its own; the planner is
      unchanged.
+
+268. **MSNBC and Reddit cases are re-selected label-blind; the gold-selected populations are removed
+     (supersedes "Known bias, kept" in 244).** View 1's opportunities must not benefit from
+     information a reviewer would not have, or a study of discovery measures the benchmark, not the
+     system. `build_text_dataset_fixtures.py` now runs with its default label-blind rule, unchanged
+     from 244 and fixed before these results were seen: surfaces with >= 3 mentions, ranked by
+     (links off the surface's most frequent link + low-confidence links + NIL among links) x
+     log2(1 + documents), top 15.
+     - MSNBC: 5 surfaces are eligible (was 11 cases). alabama, new-york, miami and diaz stay; sharp
+       is new; lsu, pfeiffer, rohling, saban, shehadeh, tide and washington score zero (ReFinED links
+       them consistently and confidently) and are removed with their withheld gold.
+     - Reddit EL: people, he, movie, country and money stay; it, they, game, history, him, years,
+       women, life, man and love are new; administration, american, americans, film, germany, guns,
+       investigation, president, russian and trump are removed. The new populations are mostly
+       pronouns and generic nouns: real AI inconsistencies (ReFinED links "he" to Bai He, "they" to
+       Scientist), kept as selected rather than filtered after seeing them.
+     - Kept cases differ only in `provenance.selection`. Context maps were rebuilt; local bridged
+       regions of kept cases need `refresh-planner-regions` (their digest covers provenance).
+       Regions of removed cases stay in a local database, unlisted. The new cases do not overlap
+       the recorded verification / intent-vs-factual evaluation populations.
+     - Still not label-blind: mention spans come from each dataset's annotation (MSNBC gold spans,
+       the Reddit annotators' span union), i.e. linking with given spans. The AIDA cases remain
+       hand-picked development stress tests whose two references are reviewer-visible; they are
+       demonstrations, not discovered opportunities.
+     - Tests and e2e that used msnbc-saban / reddit-el-administration now use msnbc-alabama /
+       reddit-el-country (a recorded "sovereign state" Wikidata search replaces the Trump-presidency
+       search for the off-list retrieval journey).
+
+## 2026-11-06 — Views 3 and 4 rebuilt around counterexample-driven boundary refinement
+
+269. **View 4's refinement encoding reads only the backend's what-if diffs.** A previewed
+     refinement (B) gives each occurrence one role, from `refinement.py` `what_if` diffs and the
+     challenge's own occurrence ids (`consequenceModel.ts` `refinementRole`), never from positions,
+     similarity or a threshold: *challenged*; *no longer repaired* (eligible → not eligible);
+     *newly repaired* (not eligible → eligible); *no longer governed* (B takes it out of the
+     convention's scope although no repair was proposed either way, e.g. it already had the target);
+     *other change*. "No longer governed" is kept apart from "no longer repaired" because the genuine
+     AIDA England case showed that a reusable restriction mostly changes the scope of occurrences that
+     were not going to be repaired: calling them withdrawn repairs would overstate the consequence.
+     Roles are halos on stable Context positions, dashed links from the challenged occurrence to each
+     other changed one, an outlined petal with "+N changed by B", and a strip legend whose counts are
+     the diff ids. A match is the planner applying the stated condition, not a check of semantic
+     correctness; every occurrence card says so. (The roles and their drawing are revised by
+     decision 274: two tiers, repair change and scope only, and a separate challenged mark.)
+270. **View 4 is one field, one strip and one task panel.** The tabbed inspector, the tool rail and
+     the experimental "Worth a look" list are removed. The fixed-height panel shows the selected
+     occurrence (context, current → proposed, its repair status, one primary "Challenge this repair"
+     with "wrong target" / "not enough evidence" as secondary kinds), a petal, the challenge workspace
+     (A: exact exception, B: a reusable rule chosen among the backend's suggested conditions, or an
+     AI-revised reading on request; "no reusable rule" when the backend derives none), or what B
+     changes by context group. Its footer is the what-if history (Original → B1 → B2 …), real previews
+     scoped to the challenge; selecting one restores it, nothing is authorized there, and "Review for
+     authorization" drafts the chosen one on the challenge and opens View 3. The challenge is recorded
+     once, by View 4, when its kind is clicked (a panel that remounts never records a second one).
+271. **View 3 has two states.** A, define intent: one sentence, "Interpret with AI", the proposed
+     reading as WHEN / THEN / EXCEPT (marked as a proposal; Wikidata checks folded), "Explore
+     consequences", then "Adopt this convention" (authorize the text with a reason) and "Approve this
+     reading". Approving a reading now also compiles it, because compiling is computation (KG checks
+     and the planner's proposal) that saves no decision; the convention text and its reading remain
+     separately authorized. One-off correction is a header segment ("One mention"); examples and the
+     full text editor are secondary disclosures. B, review refinement: why (the challenged
+     occurrence in context), the original reading with the refinement's additions marked, the
+     planner's impact split into challenged and not challenged, the required acknowledgement of
+     every additional occurrence, and a required reason, which is recorded on the new interpretation
+     version (or the drafted decisions). The original convention is a read-only tab beside it.
+272. **Legacy and duplicated controls leave the governed views.** The governed View 3 no longer
+     offers the legacy entity correction (machine-boundary propagation); non-governed regions keep
+     it. The plan dock under View 4 is one line (state, versions, "Apply repairs · not available");
+     its counts and A/B provenance remain for assistive technology, since View 4's strip shows them.
+     The convention badge reads "Authorized" instead of "Authorized · not compiled", which was false
+     once its reading was compiled.
+273. **Known gap, not changed here: the convention compiler sends case context to its provider.**
+     The evidence detective refuses reference-planner cases ("licensed Reuters text … never sent
+     out"), but `compiler.propose` and `agent_revision` send label-free context of AIDA occurrences
+     when "Interpret with AI" or "Ask the AI instead" is used with a configured key. The redesign's
+     browser walkthrough therefore ran with no key and wrote the reading by hand. Whether the same
+     policy should guard the compiler is a data-licensing decision for the project.
+
+## 2026-11-07 — The counterexample mechanism, made visible
+
+274. **Three tiers on the field, and every suggested condition shows what it reads.**
+     - *Tiers* (`consequenceModel.ts` `changeKind`, `refinementMarks`), still read only from the
+       backend's what-if diffs: a **repair change** (a repair withdrawn, newly proposed or
+       retargeted: the annotation outcome differs) is a solid filled ring with a solid link from the
+       challenged occurrence; a **scope-only change** (B takes it out of the convention's scope, or
+       changes its review status, conflicts or obligations, with no repair before or after) is a thin
+       dashed ring with a dotted link; **unchanged** occurrences fade. *Challenged* is a separate mark
+       (a reticle, unlike any outcome or change ring) drawn around whichever tier its own change has.
+       Marks sit in their own layer above all glyphs, so a stacked cluster never hides them, and the
+       glyph order (and Context positions) never change. The strip groups counts by tier
+       ("1 challenged | Repair changes 3 no longer repaired | Scope only 1 leave the scope | 36
+       unchanged"); the planner's own totals stay for assistive technology only while a refinement
+       is shown. Petals say "+2 repair · +1 scope only".
+     - *Conditions are candidate reasons, never reasons.* `refinement.suggestions` now returns, for
+       each scope restriction, its `basis` (document metadata, a value in the same table row, or a
+       neighbouring word) and, per affected occurrence, the `evidence` it matched (the value, and for a
+       neighbouring word the source excerpt around it). View 4 states the condition in plain words
+       beside the challenged occurrence ("B · not when the next word is “s”"), and lists each other
+       affected occurrence with the matched value highlighted in its own source ("England **'s**
+       opening World Cup qualifier…", "Year 2018 · AL West: **Houston**"). The B card, the occurrence
+       card and View 3's refinement review all say what the condition reads and that a shared value is
+       not evidence it is why the repair is wrong; a neighbouring word "matches spelling, not meaning".
+     - *Why:* in the genuine AIDA England case the suggested restriction is the possessive "’s", and
+       in MAmmoTab Los Angeles the 2017 challenge's broadest suggestion is "the row's AL West is
+       Houston", a coincidence of four rows that withdraws three season repairs and takes a held-back
+       cell out of scope. Both are lexical or tabular coincidences; presenting them as a "general rule"
+       without their basis would invite authorizing them as conventions.
+     - *Proposed-entity grouping, verified in a browser on MAmmoTab* (17 proposed repairs, each to a
+       different season entity): 19 petals, each holding exactly one backend destination, with no
+       destination split; under the Houston refinement the three withdrawn repairs join the
+       "Los Angeles Dodgers" petal (19 → 16 petals). Context positions are identical before and after
+       every switch. In Context mode the four Houston rows sit almost on top of each other (adjacent
+       rows of one table have near-identical context), so the field shows *where* the rule reaches
+       (one table, one spot) and the list shows *which* rows; zoom separates them.
+
+## 2026-11-07 — Proposed-entity transitions that show consolidation and splits
+
+275. **Proposed entity shows where each group's occurrences come from; a broad one-off override says what it is.**
+     - *Origin bands* (`consequenceModel.ts` `proposedEntityItems(…, other)`, `originBands`): while A and B are
+       compared, every occurrence also carries its group under the *other* candidate (read from the two planner
+       results only). Inside each target petal, occurrences are ordered by that origin (largest first, ties by key;
+       an optional `layout_rank` the layout engine sorts by before context distance), so each origin is one
+       contiguous band. A rim arc per band, coloured by the origin's target, holds exactly those glyphs, and the
+       petal label reads "25 · from A: Money 19, NIL 3, United States dollar 3". Context positions are untouched;
+       glyphs keep stable identity and move with the existing 650 ms transition.
+     - *Selecting a target group* opens its inspector with the context groups it comes from and its origins under
+       the other candidate; "See them in Context" switches layout and keeps exactly those occurrences highlighted.
+     - *Broad one-off decisions* keep their versioned semantics. Their preview now says "A one-off override, not a
+       convention. It sets 25 “money” mentions to United States dollar in 7 subreddits, whatever their context",
+       and "Specify when it applies instead" discards the unsaved draft and opens the convention composer with a
+       starting sentence ("“money” links to United States dollar when "). Nothing is saved or converted.
+     - *Measured on the genuine Reddit "money" case* (browser walkthrough, test backend): the every-mention
+       correction to the US dollar changes 22; Proposed entity A is Money 19 / United States dollar 3 / NIL 3, B is
+       United States dollar 25 with bands Money 19 · United States dollar 3 · NIL 3. A reviewer-authored
+       convention with the same target (`tests/fixtures/conventions/reddit-el-money.json`, recorded Wikidata
+       answers) compiles to the same 22; challenging an r/Economics repair and previewing the suggested metadata
+       restriction "subreddit is Economics" withdraws 8 repairs and takes 2 out of scope, and the USD group splits
+       into United States dollar 17 and Money 8 (whose band reads "from A: United States dollar 8"); authorizing
+       it recompiles to 14 changed, 11 retained. Glyph motion is modest (A→B: 16 of 25 move more than 10 px, median
+       15 px; for the split: 7 of 25, median 3 px), because occurrences keep their context radius and the large
+       petals occupy similar angles: the consolidation and the split read mainly from petal boundaries, rim bands
+       and labels, not from long glyph paths.
+
+
+276. **Views 3 and 4: one visible line per question (what changed, why it matters, what next); the rest under Details.**
+     View 4's strip is one sentence from the backend's counts ("22 would change · 3 stay as they are"; under a
+     refinement "8 repairs prevented · 2 more outside scope · 15 unchanged", never counting scope-only changes
+     as repairs). Petal outlines, context links and outcome rims recede (rims fade under a refinement), the
+     repeated "differs" ring is gone from Proposed entity, and the target-group card shows its sources and
+     origins with the occurrence list on request. View 3 shows a plain WHEN / THEN / EXCEPT (one line flags an
+     assumption not in the text); quoted clauses, Wikidata checks, abstain, assumptions, versions, edit/undo,
+     recompute and convention metadata are in a single Details. The refinement review is Your convention →
+     Proposed change (with its basis on one line) → impact → acknowledgement, reason, Authorize; both readings
+     and provenance are in Details. Approval, acknowledgement, reason and authorization checks are unchanged.
+
+## 2026-11-07 — Reliable intent-to-repair compilation
+
+277. **Wikidata answers are cached per entity and per property; the compiler's target relations are checked
+     against Wikidata before a reading is offered.**
+     - *Cache* (`kg.py`): a snapshot records, per entity, which properties were read (`fetched`). A statement
+       missing from a read property is a confirmed absence; a property never read is unknown. Live caches
+       (draft previews, recompilation over an earlier snapshot) fetch it; a pinned replay (what-if over a
+       compilation) reports it as a knowledge-graph gap and the preview says it is incomplete. Snapshots recorded
+       before `fetched` existed replay exactly as pinned; chained to a live KG they trust only the statements
+       they hold. A compilation's snapshot is never altered; a recompilation records its own.
+     - *Why:* in a live session, previewing the AI's P2378 reading cached the US dollar's statements for P2378;
+       the corrected P562 reading then reused that entry and reported "no P562 statement" (0 repairs until restart).
+     - *Relation check* (`compiler.py`, explicit AI actions only): each target constraint's property must have the
+       right datatype, and some entity of the target type must actually have it with the named value; a target
+       whose fixed or field-mapped values never single out one entity is ambiguous. On a failure the agent is
+       asked once more with Wikidata's own evidence (the properties that do link the target type to the value,
+       or the actual matches and their types); a relation still unsupported is returned in the provenance
+       (`unsupported`, plain message and technical detail; `relations_retried`), never passed off as confident.
+       The prompt (convention-compiler-v3) adds: one entity per occurrence; "P31 = a class" singles nothing out;
+       "except … where it means something else" is an outside-scope condition.
+     - *View 3* shows such a reading with one sentence ("This reading would repair nothing: …") and "Revise
+       interpretation"; property ids are under Details. View 4 is unchanged.
+     - *Measured live* (gpt-5.6-sol, live Wikidata, Reddit "money"): the broad sentence compiled to 22 proposals
+       in 4 of 5 samples (one via the grounded retry) and was reported unsupported in the fifth; the revised
+       sentence ("…except in r/Economics, where money is the general concept") failed silently in 4 of 5 samples
+       before the field-map check and prompt change, and compiled to 14 proposals (8 r/Economics repairs
+       withdrawn) in 6 of 6 after (3 via the retry).
+
+278. **View 4's lower panel is one Context × Outcome matrix.** Rows are the currently selected grouping from the
+     shared dataset adapter (a metadata feature, the source document/table, or the computed "Similar context"
+     groups), unfolded and keyed by group value (two documents with one title stay apart; an occurrence without
+     the feature is "(none)", never guessed). Columns are mutually exclusive, per occurrence: under a refinement,
+     the backend's exact what-if diff (repair change vs scope only); otherwise A → B (or now → proposed) — a repair
+     change when the resulting annotation differs, scope only when it stays but the outcome differs (held back,
+     conflict, unresolved), else unchanged. Cells are shaded by count (relative to their column; unchanged recedes
+     in grey), print the exact count, show count and share on hover, and highlight exactly their occurrence ids on
+     click; "Inspect affected mentions" lists them on request. The entity-transition and context-bar charts are
+     replaced; the strip above remains the impact summary and legend. Verified cell by cell against backend
+     outcomes on Reddit money (by subreddit), AIDA England (by desk and by document), MSNBC Alabama (by document,
+     a one-off A/B) and BioDivTab Actinobacteria (by table, column header, table source; computed context groups
+     verified by totals only).
+
+279. **A convention may NAME its target entity; a described target must still single one out.**
+     - *Why* (Reddit "people", live): "The generic plural "people" links to people (Wikidata Q2472587) …" gave
+       0 repairs, 58 of 58 in scope. The target language could only DESCRIBE an entity (a type plus relations that
+       match exactly one Wikidata item), and nothing singles out Q2472587 that way (Wikidata types it as a "name").
+       The AI wrote "P31 = Q2472587" (matches 5 ethnic groups) or "a group of humans that is a group of humans"
+       (thousands); the relation check reported it, the retry could not fix it, every occurrence abstained.
+     - *Now* (`interpretation.TargetRule.entity`): a target either names one entity ({id, label}) or gives
+       constraints (at least one of the two). A named entity is proposed as named, without a Wikidata search, and
+       only when Wikidata's own label for that id matches the label it is named by (a mistyped or invented id is
+       never proposed; the reason is shown). Its own statements are then verified like any proposal: an "identity"
+       obligation (basis: the convention) plus any type or constraint the reading states. Described targets
+       (years, field maps, the current link) are unchanged.
+     - *Compiler* (convention-compiler-v4): a fixed entity is named, not described; the relation check verifies a
+       named entity's label, type and stated relations on Wikidata and retries once with the actual values.
+     - *View 3*: the reading shows "the named entity people (Q2472587)" with a Wikidata link; the builder has an
+       optional "is Q… / label" row, so a named target needs no constraint.
+     - *Measured* (live, gpt-5.6-sol, localhost UI): both sentences, with and without the QID, compiled to the named
+       entity with no retry; View 4: 22 would change (NIL → people), 36 stay as they are.
+
+280. **View 2's candidates are a vertical bar chart.** One column per entity, left to right by descending stored
+     score, each bar's height its stored score from a shared zero baseline on the source's own scale (axis maximum
+     printed; each value printed above its bar; no rescaling). The current link is in the interface blue; identical
+     titles show their Q-id under the name. The seven leading candidates are shown, the rest on request. Bars grow
+     up from the baseline on mount (staggered 50 ms, 800 ms ease-out, values fade in after; none under reduced
+     motion). Hover shows id, score and rank; click pins the details. The ranked-list fallback (rank-only, missing
+     or single scores) is unchanged.
+
+## 2026-11-11 — Intent-grounded, counterexample-guided contextual repair (P1 → P2 → planner → P3)
+
+281. **Contextual repair inference is a bounded stage between the compiled reading and the deterministic planner
+     (`reference_planner/contextual.py`); the planner still decides.**
+     - *Why.* Reddit "money" compiled to 22 US-dollar repairs for a convention that meant currency, "he" (42 in
+       scope) could never resolve its referent, and "people" either abstained everywhere or linked every occurrence:
+       the script-only pipeline evaluates predicates without reading what each occurrence means.
+     - *P1* (`compiler.py`, prompt convention-compiler-v5): the reading keeps what no predicate can express as
+       `semantic_requirements` (applicability / target / exclusion / abstention, each quoting the convention) instead
+       of weakening it, and a target may be `contextual` (the referent is read from the occurrence's own context)
+       besides named or described. Explicit requirements and assumptions stay apart; nothing invents policies,
+       exclusions or property ids.
+     - *P2a assess*, per in-scope occurrence, in batches of 8 with structured output: applies / does_not_apply /
+       uncertain, the contextual meaning, exact quotations (checked against the source; invented ones are dropped,
+       and an "applies" with no verifiable quotation becomes uncertain), the intended target and label-free retrieval
+       hints. Occurrence ids are validated; an id the model returns that was not asked is ignored; an occurrence it
+       does not answer is uncertain and counted (`unanswered`). The existing annotation is sent as an unverified
+       baseline; references, panels, plans and gold never are. Source text is declared untrusted data.
+     - *Retrieval*: a finite candidate set, each member verified on Wikidata (label, description, P31 and the
+       reading's properties): what the reading names or resolves, the linkers' candidates, the baseline, and items
+       found by searching the hints (`kg.search`, recorded like every other answer); one bounded revision from the
+       target description when the hints find nothing. No open-ended search.
+     - *P2b select*: one id from that set or candidate_missing / ambiguous / not_applicable / insufficient_evidence,
+       with grounded evidence; an id outside the set is refused and reported.
+     - *Planner integration* (`compilation.py`): a contextual result can only withhold (does_not_apply →
+       not_applicable with the reason; uncertain or an abstaining selection → not_eligible) or supply the target the
+       obligations are then checked on. Scope predicates, saved human decisions, obligations on the entity's own
+       statements and conflicts are never bypassed; a selected target that fails an obligation is not proposed. Every
+       assessment carries its `contextual` axis; `semantic.status` stays not_performed: a proposal is model-supported,
+       never verified. `summary.why_no_repairs` groups the actual reasons (with ids) when nothing is proposed.
+     - *Governance of the call.* The stage runs only when the compile or draft preview asks for it (`contextual: true`;
+       View 3 asks when `GET /compiler?case_id` says it is available) and only when the dataset manifest's
+       `provider_inference` allows sending its text to the provider (Reddit, BioDivTab, MAmmoTab) or the project
+       authorizes it explicitly (`REFERENCE_PROVIDER_AUTHORIZED_DATASETS`; AIDA/Reuters and MSNBC are restricted):
+       otherwise the deterministic pipeline stands and the compile reports the limitation. No compile reaches the
+       provider as a side effect.
+
+282. **Every contextual judgment is pinned and keyed; stale judgments are re-asked, never reused.**
+     - A compilation's snapshot holds each occurrence's result with its dependency key (model, prompt versions,
+       convention text, the reading's *semantic key* — target, requirements, abstention, assumptions, summary; not the
+       scope predicates — the occurrence's source context, its baseline, the human examples) and, for a selection,
+       the candidate set with its KG evidence. Reads and what-ifs replay it offline; the searches and facts the
+       candidates needed are pinned with the KG answers.
+     - A what-if over a refined reading reuses the pinned judgments when the semantic key is unchanged (a scope
+       restriction or exception), and otherwise says they are stale: with `contextual: true` and a provider it
+       re-evaluates exactly the in-scope occurrences (an explicit "Preview"), else the preview is incomplete. A
+       recompile seeds the process cache from earlier compilations of the interpretation, so unchanged questions are
+       not asked again (26 of 26 reused in the test). `REFERENCE_CONTEXTUAL_REPLAY` replays recorded answers by key;
+       an unrecorded key is reported (incomplete under what-if), never a false absence.
+
+283. **P3: at most one reusable semantic refinement from a confirmed counterexample, checked before it is offered
+     (`refinement.agent_revision`, prompt counterexample-refinement-v1).**
+     - Input: the convention and reading, the challenged occurrences in native context with the original outcome and
+       its contextual reading, the challenge kind and feedback, the accepted ("applies") and rejected examples, the
+       authorized exceptions and earlier authorized challenges, and the fields and operators predicates support; never
+       eligibility reasons (they may name a human reference), references, panels or gold.
+     - Output: `no_generalization` (with why the reading included the occurrence and why no distinction is supported)
+       or a whole refined reading changed as little as possible: a condition, a semantic requirement, or (wrong target)
+       a target rule. New elements carry the challenge as origin; the reviewer's exceptions are kept; a reading
+       returned unchanged is no_generalization.
+     - The *contrastive check* runs on the exact what-if: addresses every challenged occurrence; preserves the
+       explicitly accepted positives (unreviewed annotations are not positives); new elements are grounded (a quoted
+       clause or the challenge); executable (validated for the case); and the preview partitions the exact ids into
+       repair changes, scope-only changes, unresolved or conflicted, and unchanged. `supported` is the conjunction and
+       the reasons are listed; nothing is scored or ranked. The backend's exact exception (A) is always offered
+       independently; the deterministic shared-context suggestions remain, each with its basis.
+     - Wrong target: `POST /challenges/{id}/reassess-target` re-reads the challenged occurrences in context with the
+       reviewer's feedback as an explicit constraint and the rejected target excluded from the candidates, and
+       returns per-occurrence explicit_label drafts to preview, never a convention change.
+
+284. **Views 3 and 4 stay as they were; the contextual reading is one line where it matters.**
+     - View 3: the reading gains a "Meaning" row (the semantic requirements) and says when a target is read from
+       context; the approved line adds "read in context: N apply, M do not apply, K uncertain" or "not read in
+       context: reason" with one "Read in context" action; each assessment under Details shows its reading, quotation,
+       candidates and selection; zero repairs show the grouped reasons and the next action instead of an empty table.
+       The refinement review shows the semantic distinction and the check's verdict (or its reasons) above the impact;
+       unresolved outcomes are counted apart.
+     - View 4: the occurrence card reads "In context: applies — … → Donald Trump (3 verified candidates)" with the
+       quotation, or "does not apply — …", or "no target: ambiguous"; the B card shows P3's distinction, the change in
+       words and the check; "No reusable rule is supported" keeps A; wrong-target challenges offer "Reassess in
+       context", whose candidate joins the target choice with its evidence. The matrix's empty state explains zero
+       repairs. No new view, control row, chart or slider.
+
+285. **Measured (live gpt-5.6-sol, live Wikidata, 2026-11-11; post-hoc comparison with the WITHHELD gold is offline
+     evaluation only and never reaches inference; `docs/reference-planner/contextual-validation.md`).**
+     - A (context-dependent target), Reddit "he": script-only 0 of 42 (the target is contextual); contextual 24
+       proposed (22 agree with the annotators' label, 2 do not), 12 do not apply, 6 abstain. A (applicability), Reddit
+       "money… when it refers to US currency": script-only 22 US-dollar repairs; contextual 1 (23 do not apply).
+     - B (counterexample refinement), Reddit "people", challenging "Get a grip, people." as a vocative with two
+       accepted examples: P3 proposes one exclusion requirement (vocative address), the live re-evaluation withdraws
+       the challenged repair, keeps both accepted examples, and changes 7 occurrences the reviewer did not inspect
+       (2 repair changes, 6 scope-only, 0 unresolved): supported, and every id is listed for acknowledgement.
+     - C (no valid generalization): the same case with "citizens of one country" on an occurrence whose text does
+       not say so, and Reddit "he" with "a person the comment never names": P3 returns no_generalization with its
+       reason; the exact exception remains the offer.
+     - D (zero repairs), Reddit "people": the earlier described-target reading abstained with "no target
+       established"; the named reading proposes 22 script-only and 19 in context (4 do not apply, 4 uncertain, of
+       which 3 where the baseline agrees with the annotators). The reason line replaces the empty chart.
+     - E (regression): the recorded Reddit "money" fixture still compiles to 22 and BioDivTab Actinobacteria to
+       52 of 52 under both pipelines.
+     - *Limits.* Re-evaluating a changed requirement re-reads every in-scope occurrence, and the model's variance
+       between reads appears as additional changes (the 7 above); candidate search by hint over-fetches (bounded at
+       12; P2b still chose correctly); the compiler's own prompt still sends label-free context for restricted datasets
+       (273) while the contextual stage refuses them; nothing here is a correctness guarantee.
+
+## 2026-11-11 — Research-validity audit of the contextual pipeline (before freezing for evaluation)
+
+286. **Script-only and contextual results are reconciled on one snapshot; every occurrence has one outcome class.**
+     `backend/scripts/contextual_audit.py` replays both pipelines offline on the same convention, reading, pinned
+     Wikidata snapshot and recorded model answers (0 unanswered, 0 KG gaps) and classifies each occurrence once
+     (out of scope, proposed repair, already the target, does not apply in context, needs review, abstains: uncertain /
+     no candidate selected / no target resolved, obligation, human-governed); `docs/reference-planner/contextual-audit.json`.
+     Reddit "people" gave 0 repairs under the earlier DESCRIBED reading ("P31 = people": Wikidata returns 5 entities, so
+     every occurrence abstains; reproduced live and pinned) and 22 under the NAMED reading (decision 279); the 22 is
+     the script-only baseline of the named reading, not a change in the planner.
+
+287. **Reddit "he" agreement is restated: the held-out reference covers 3 of 42 occurrences, and none confirms a proposal.**
+     The dataset's held-out reference is the 2-of-3 annotator majority. 38 of the 42 "he" spans were marked by one
+     annotator only, so the benchmark's own majority does not link them; "22 of 24 match gold" (decision 285) counted
+     agreement with a single annotator's vote and is withdrawn as a gold claim. Of the 3 majority-labelled
+     occurrences: `dxh7o21:0` is an incorrect proposal (Sean Hannity from the thread title; majority: Michael
+     Avenatti); `epbiabg:2` and `es85eci:1` are withheld because their span is "he" inside "the president" / "the
+     mayor" (the majority label belongs to that noun phrase). All 12 "does not apply" judgments are exactly the 12
+     spans that sit inside a longer word (span misalignment in the population: "t[he]", "w[he]re", "w[he]n"). Gold is
+     read only by the audit and validation scripts after inference (`tests/test_gold_isolation.py`).
+
+288. **A refinement that only ADDS requirements re-checks only what it added (`contextual.added_requirements`,
+     `check_added`; prompt contextual-requirement-v1).**
+     - *Why.* Re-reading the same 58 "people" occurrences with identical inputs flips 7 and 9 applicability judgments
+       (`contextual-variance.json`); the 7 "additional affected" occurrences of the first Case B run are all in that
+       unstable set, and that run also compiled its baseline before the accepted examples were set. Those differences
+       were not attributable to the vocative requirement.
+     - *Now.* When a candidate reading differs from the pinned one only by added applicability, exclusion or abstention
+       requirements (and the examples are unchanged), every pinned judgment is kept; a judgment that did not apply stays
+       (an addition can only narrow); each that applied is asked only whether the addition excludes it (an exclusion
+       needs a verified quotation, else it is uncertain). Any other change (target, an existing requirement, summary,
+       abstention text) re-reads every in-scope occurrence and the preview says so (`re_inference: full`). The recompile
+       after authorization reuses the same checks, so the authorized result equals the previewed one (0 new calls).
+     - Under replay, missing recorded answers never read as abstentions: the stage is reported as not run for that
+       reading ("no recorded contextual answers for N occurrence(s)") and the deterministic result stands, a what-if says
+       it is incomplete, and an unrecorded P3 request is refused rather than sent live. View 3's authorization
+       recompiles in the mode the preview used.
+
+289. **Restricted text never reaches the provider from P1 or P3.** For a dataset whose manifest restricts provider
+     inference (AIDA/Reuters, MSNBC) and that the project has not authorized, "Interpret with AI" sends only the
+     reviewer's convention and the field names (no surface, context, feature value, current link, example or
+     challenged occurrence; provenance `context_withheld`), and the P3 refinement is refused (503) with the exact
+     exception and the suggested conditions remaining; View 4 does not offer "Ask the AI instead" there. Writing the
+     reading by hand is unchanged. This closes the gap of decision 273.
+
+290. **Case B, re-run as the interface runs it (`scripts/record_people_walkthrough.py`, browser:
+     `e2e/people-walkthrough.spec.ts`).** Accepted examples `dtjksyp:0` and `dvgy2la:4` set at authoring; baseline 17
+     repairs (48 apply, 6 do not apply, 4 uncertain). Challenging `reddit:post:7p0qjq:1` ("Get a grip, people.") with no
+     feedback text, P3 adds one exclusion requirement (an audience directly addressed as "people" counts as a specific
+     group); 48 applying judgments were checked (47 not excluded, each with a reason), 10 kept; the partition is 1 repair
+     change (the challenged occurrence), 0 scope-only, 0 unresolved, 57 unchanged; authorized: 16 repairs. Limits: no
+     other direct address occurs among the 58, so the rule's generality is untested on this population; the held-out
+     majority links this very occurrence to *people*, so the refinement departs from the benchmark's annotators; and
+     P3 justified it by widening the convention's "specific group" exclusion, an interpretive step the reviewer owns.
+
+## 2026-11-12 — View 4: one encoding for current entity, repair and selection; A → B for a compiled proposal
+
+291. **A compiled proposal is compared with the current annotations, and every glyph says current → proposed in one mark.**
+     - *A/B.* A compiled proposal on its own is now an A/B comparison through the existing toggle: A "Now" (the saved
+       plan: the current annotations and any saved decisions), B "Proposed". Context positions never change between them
+       (MiniLM context radius and context petals are label-free). In Proposed entity, switching animates each occurrence,
+       by its stable id, from its current-entity petal to the petal of its actual planner destination; occurrences that
+       stay keep their group, and the petal rim shows where its occurrences come from. A petal that receives occurrences
+       is outlined for 1.4 s (`overlay-arriving-*`, with its exact incoming count); no data or geometry changes.
+     - *Glyph.* The core is the entity the occurrence links to now. A repair is a solid ring in the PROPOSED entity's
+       colour (so a NIL core in a purple ring reads "NIL → people"); held back or unresolved is a thin dashed ring; a
+       conflict keeps its split ring; staying is a faint ring. Selection is one dark ring outside every mark. Removed as
+       redundant: the separate "towards" chip, the A/B dashed difference ring, the refinement fill halo (the refinement's
+       own ring stays), resting context links (only the hovered occurrence's path is traced), petal difference outlines
+       and the label's outcome bar (the matrix holds the outcome mix). The strip's icons are the same marks, the repair
+       icon in the most common current → proposed colours.
+     - *Card.* The selected occurrence shows its mention and status, Current → Proposed as the field's own marks (an
+       arrow only when the planner changes the entity; a proposal outside the plan is muted with a dashed arrow; otherwise
+       "stays as it is", "held back", "left unresolved"), at most two lines of its source, "Challenge repair" and "View
+       source". The contextual reading, the first eligibility reason, the condition it matched, the other challenge kinds
+       and the document are under Details. The hover card shows only the mention, current → proposed and the status,
+       with the reason only when nothing changes.
+     - *Verified in a browser* (`e2e/view4-encoding.spec.ts`, `view4-recording.spec.ts`; screenshots `view4-*`): on Reddit
+       "people" (17 repairs NIL → people, one target) and MAmmoTab "Los Angeles" (17 repairs to 17 distinct season
+       entities), every occurrence's petal in A equals its current entity and in B its planner destination, the repair
+       rings are exactly the eligible occurrences, Context transforms are identical in A and B, the arriving counts equal
+       the backend's per-target counts, and the selected glyph stays selected through the animation.
+
+292. **View 4's lower panel is a context-to-entity repair flow (replaces the Context × Outcome matrix).**
+     - *Encoding* (`consequence/RepairFlow.tsx`, layout in `flowModel.ts`, no new dependency): left, the source-context
+       groups of the selected dataset grouping (the same groups and labels the matrix used); right, each occurrence's
+       effective entity under the shown plan, A or B (the radial Proposed-entity grouping: the planner's destination, or
+       a status group for a conflict or an unresolved outcome). A ribbon's width is its exact occurrence count; ribbons
+       whose occurrences' resulting annotation differs between A and B are saturated, the rest faint; scope-only changes
+       (the outcome changes, the annotation does not) stay in the faint ribbons and are counted in a small note shown
+       only when there are some. Ribbon size is a count, never a correctness signal.
+     - *Aggregation*: at most 7 nodes per side; the rest fold into one node labelled "+N smaller groups" / "+N other
+       entities" that keeps every occurrence id (status groups are never folded into entities). Two different entities
+       with one name (BioDivTab's phylum and class "Actinobacteria") keep their identifier.
+     - *Interaction*: hover shows source → target and the count (and "A ≠ B"); a ribbon or node click highlights exactly
+       its occurrences on the field and in Views 1–3, which persists across Context and Proposed entity; a click on empty
+       flow space clears. A/B and refinements re-flow the same keyed ribbons in 450 ms (none under reduced motion); a
+       transition always ends on the intended geometry. The same flow replaces the matrix in the petal inspector and
+       under a refinement. When a compiled reading proposes nothing and nothing differs, the panel shows the zero-repair
+       reasons instead (this restores an explanation the A/B comparison of decision 291 had hidden).
+     - *Verified in a browser* (`e2e/repair-flow.spec.ts`) on Reddit "people" and "money", AIDA "England" and BioDivTab
+       "Actinobacteria": each occurrence is in exactly one ribbon; its target equals the planner's destination in A (saved
+       plan) and B (compiled plan); saturated ribbons are exactly the occurrences whose resulting annotation differs; a
+       ribbon highlights exactly its glyphs in both layouts; the money refinement "subreddit is Economics" shows its 8
+       withdrawn US-dollar repairs flowing to Money and a "2 scope only" note.
+
+293. **The repair flow shows each occurrence's path in four columns; the exploring strip under View 4 is gone.**
+     - *Columns* (`consequence/RepairFlow.tsx`, `flowModel.ts`): context group → current entity → what the shown plan
+       does → resulting entity. Before anything is proposed only the first two exist. A segment groups occurrences by
+       its two nodes and by whether the entity differs between A and B, so a change can be followed from its context to
+       its result; every segment holds every occurrence exactly once.
+     - *Outcome column*: the planner's own status (Repair, Blocked, Conflict, Unresolved). A kept occurrence says why
+       only when the shown plan is the compiled proposal, from that proposal's assessment: "Already the target"
+       (no_change), "Held back" (not_eligible or needs_review), "Does not apply" (not_applicable). Elsewhere (a saved
+       plan, a draft, a refinement's B) a kept occurrence is "No decision", or "Already the target" when a decision
+       keeps it. Each node's hover text says what it means. Nothing is inferred beyond those fields.
+     - *Tracing*: occurrences highlighted anywhere (a ribbon or node click, a glyph selection, another view) are drawn as
+       an exact band of their count inside every ribbon they pass through.
+     - *Space*: the first and last margins are sized to the names (up to ~14 characters a line; longer names, and all
+       headings, wrap); middle names sit on a white halo inside the flow. Folded context groups read "+N groups", with the
+       folded names as hover text. The bottom dock's "Repair impact" line ("Exploring current annotations", or the
+       shown artifact with its authorization and the disabled "Apply repairs") duplicated View 4's own A/B switch, status
+       badge and counts, so in every state it is now screen-reader only (counts, version and provenance kept for
+       consistency checks) and its row goes to View 4's task panel: 312 px, up from 236 px, so four columns fit. The
+       legacy machine boundary keeps its own row when an entity correction opens it.
+     - *Verified in a browser* (`e2e/repair-flow.spec.ts`): the same accounting as decision 292 on every segment, the
+       outcome column equal to the compiled assessments occurrence by occurrence under B, the trace equal to the
+       highlighted count in every segment, and the dock taking no height while exploring or showing a proposal.
+
+294. **View 4's challenge drawer: the counterexample workflow beside the field, reachable from a draft, and faster.**
+     - *Why*: the challenge controls lived in the task panel under the field and only for an adopted, compiled
+       convention. After "Explore consequences in View 4" (a draft) a card said to adopt in View 3, which reviewers
+       did not find. "View source" re-selected the occurrence View 2 already showed, so nothing visibly happened.
+     - *Drawer* (`consequence/ChallengeDrawer.tsx`): selecting an occurrence (or several) opens a drawer on View 4's
+       left that pushes the field right; it holds the occurrence card, the challenge starter, the open challenge
+       (`ChallengeWorkspace`, options stacked) and its what-if history with "Review for authorization". The field
+       and the repair flow below stay visible, so each preview is seen as B while the reviewer works. Escape, the close
+       button or a click on empty field space close it; the field then returns to its exact layout (to within a pixel
+       of re-measurement). While it is open, previews, A/B and history never move a glyph.
+     - *Starting a challenge*: one of three concerns (shouldn't be repaired, wrong entity, not enough evidence) with
+       icons, an optional "why" recorded as the challenge's feedback (P3 reads it when asked), then one click. The
+       challenge is recorded on that click, no longer when the panel opens.
+     - *From a draft*: the drawer offers "Adopt and challenge" for the draft View 3's builder previewed (published
+       with that preview as `draftSource`, so exactly the previewed text, reading and examples are adopted). It needs
+       a reason and performs View 3's own governed steps in order: authorize the convention, approve the reading,
+       compile; then the challenge opens on the same occurrences if they are still in scope. A failure says which
+       state it left. The compile reuses the preview's contextual judgments by dependency key (no model call; tested),
+       so adopting takes seconds. Nothing is applied to annotations.
+     - *View source*: View 2 opens the Document (or Cell) tab, scrolls the mention or cell into view and flashes it.
+     - *Speed*: contextual batches (readings, choices, added-requirement checks) and Wikidata retrievals run up to
+       `CONTEXTUAL_CONCURRENCY` (default 8) at once; answers, keys, pins and counts are identical to one at a time
+       (tested). Live, the Reddit "money" preview went from 49.9 s to 24.7 s; the model's per-call time is unchanged.
+     - *Bug found by the browser test*: challenge suggestions failed (500) when the challenged cells shared a value
+       longer than an operand may be (BioDivTab's 187-character `layout`); such a value is now not offered as a
+       condition and the exception and other conditions stand.
+     - *Verified*: `e2e/challenge-drawer.spec.ts` (BioDivTab: preview a draft → drawer → adopt and challenge → the
+       exception previewed on the field and the flow → authorized in View 3; under 10 s from the click to the open
+       challenge, measured 7 s for the whole test), the updated steering, walkthrough, encoding and flow specs, and
+       unit tests for the drawer, the adoption order and its failure.
+
+295. **View 4's challenge drawer is a quiet sidebar; it does not repeat the source.**
+     - *Why*: the drawer had grown into a dense panel (a source passage, help sentences under every control, long
+       notes), and the passage duplicated View 2, which already shows the selected occurrence.
+     - *Change*: the drawer has a title bar (what is open; Discard or close) and grouped inset sections ("What's
+       wrong", "Adopt draft", "Fixes", "Preview") with short labels; explanations, cautions and model provenance are
+       hover text, not paragraphs. The occurrence card shows the mention, its status, current → proposed and "View
+       source"; its contextual reading, eligibility reason and matched condition are under "Why". The source passage
+       is no longer rendered in the drawer. The fixes are rows of one group (A exception, B rule, Ask the AI); a fix
+       already previewed shows its B chip instead of its Preview button. The rule's basis caution is a tag ("wording
+       match", "shared row value", "shared metadata") whose hover text keeps the full caution.
+     - *Unchanged*: the governed steps, their order, every test id and count, and what is recorded; only presentation
+       and copy changed.
+
+296. **A challenge runs straight through: the AI reads it, the fix is previewed at once, similar repairs are offered,
+     and the reviewer authorizes in View 4's drawer.**
+     - *Why*: the reviewer found challenging laborious and opaque. A wrong-entity fix meant choosing from a list by
+       hand, "Reassess in context" printed the raw code "not run" (the convention's own reading refused the note,
+       which the UI never said), authorization meant a trip to View 3, and nothing generalized: a fix changed one
+       occurrence and the reviewer was never told whether others had the same problem.
+     - *The AI step* (`reference_planner/assist.py`, `POST /challenges/{id}/assist`, prompt `challenge-assist-v1`)
+       runs on the reviewer's Challenge click (their explicit action; never on rendering or preview), in one round of
+       parallel calls: for the challenged occurrence, the entity the note names (only from its listed candidates, never
+       the rejected one; when none fits, up to two Wikidata searches by name and one more choice among the verified
+       items found), whether the source supports the note (with a quotation verified in the source), and a clause of
+       the convention the fix contradicts (verbatim in the convention, else dropped); for up to 40 other repairs
+       (same proposed entity first, 8 per call), whether the same problem holds, with a quotation verified in that
+       repair's own source (a "yes" without one is "unclear" and not offered) and, for a wrong entity, its listed
+       entity. The model never sees a reference label or a candidate's role. Nothing is stored. Without a provider or
+       for restricted text (AIDA/Reuters) the answer is deterministic: the candidates, and as similar the repairs that
+       share a context feature with the challenged one (a feature shared by more than half of the convention's
+       occurrences is not offered). Under replay (tests, the browser walkthrough) an unrecorded request is never sent
+       live. Measured live on the reviewer's Reddit "people" challenge: 10–12 s, 20 other repairs read.
+     - *The drawer* (`ChallengeFix.tsx`): the fix (an exception; the entity, prefilled; or withholding) is previewed as B
+       without a click and re-previewed on every change; "Same problem elsewhere" lists the AI's (or the deterministic)
+       similar repairs, each off until ticked (recommended items still need approval), and ticked ones join the same
+       exact what-if (exceptions, or reviewer decisions with their own entities). A manual Wikidata search is always
+       available for the entity. P3's reusable rule, the A/B choice cards, the B1/B2 history and "Reassess in
+       context" are no longer in the drawer (P3 stays in the backend).
+     - *Authorization* (`governance/authorizeRefinement.ts`): a reason and "Authorize fix" in the drawer run the governed
+       steps View 3's review panel ran (draft the action on the challenge; a changed reading is saved as a new version
+       citing the challenge and approved; decisions are saved and the challenge resolved citing them; recompile on the
+       baseline's pipeline). View 3's review panel and the hand-off to it are removed; View 3 shows the new version.
+       The drawer then says what changed (repairs proposed before → after) and offers the next repair to check (one
+       needing review, then one whose reading was uncertain, never one already checked). Nothing is applied to
+       annotations (applying is still not implemented).
+     - *Verified*: `tests/test_assist.py` (choices checked against the lists, quotations and the convention; search;
+       deterministic fallback; no call for missing evidence), the counterexample unit tests, and the browser specs
+       (BioDivTab drawer, steering on text and table, Reddit "money" with ticked similar repairs = the 8 withdrawn
+       repairs of decision 275, the "he" contextual repair, and the "people" walkthrough on a recorded AI answer).
+
+297. **Boundary-aware contrastive review: View 4 points to at most three occurrences worth a look before authorizing.**
+     - *What*: numbered neutral pins (1–3) beside glyphs on the radial field and one control, "Review suggestions · N",
+       which hides or shows them. A pin's hover text is one short reason ("Similar context, different outcome",
+       "Affected by refinement", "Affected by refinement (scope only)", "Different context") and says it is a place to
+       look, not a judgment. Clicking a pin selects its occurrence exactly as clicking the glyph does (the drawer opens
+       with "Challenge repair" where it applies); for a contrast, the partner is ringed and linked by a dashed line while
+       the suggestion is selected. No panel, list, score or slider; selecting a suggestion writes nothing.
+     - *Selection* (`consequence/reviewSuggestions.ts`, pure, deterministic): contrast, after contrastive acquisition
+       (Margatina et al., EMNLP 2021): pairs within each other's 5 nearest neighbours whose computed outcomes differ
+       (planner outcome, proposed target, applicability, contextual reading); the proposed repair is suggested, the other
+       is its partner; pairs across the repair's edge first, then by neighbour rank, similarity and id. Boundary, when a
+       refinement is shown (as Nemo, Hsieh et al., PVLDB 2022, directs review to what a rule change affects): the
+       occurrences it changes, repair changes before scope-only ones, never the challenged or an inspected one.
+       Diversity, after coverage-based selection (Gupta et al., EMNLP 2023): the most central proposed repair of a
+       context group (the field's petals) that nothing selected, inspected or confirmed covers. A greedy pass in that
+       priority (boundary first when a refinement exists), then filling, skipping near-duplicates (within each other's 3
+       nearest neighbours) and preferring uncovered groups within a tier; ties by occurrence id. No score thresholds, no
+       training, no model call. Confirmed examples are never suggested (one may be a contrast's partner). What the
+       reviewer opened counts as inspected from the next plan, refinement or challenge on, so pins never jump while they
+       look. Fewer than three meaningful suggestions show fewer; none show none.
+     - *Similarity* (`reference_planner/context_similarity.py`, `GET /cases/{id}/context-neighbours`): cosine of the
+       context maps' cached label-blind MiniLM vectors (text: mention + sentence; MAmmoTab: the table map's vectors), used
+       only when the cache's digest matches the map's corpus and encoder (a stale cache is refused; no model runs). The
+       corpus helpers moved from `scripts/build_text_context_maps.py` into `context_map.py` so both read one definition.
+       Without vectors (BioDivTab) the field's own context distance (token overlap) is used and the control's hover text
+       says so ("shared wording"). Reference labels are never read (a test replaces every reference and the suggestions
+       are unchanged).
+     - *Challenge*: a suggestion is challenged through the ordinary drawer (decision 296): the explicit challenge is
+       recorded, the AI step reads it, the fix is previewed as B and authorized with a reason. P3's reusable-rule
+       refinement is not in the drawer since decision 296; suggestions do not change that.
+     - *Validated* (`e2e/review-suggestions.spec.ts`, real cases on the test-mode backend): every contrast's two outcomes
+       differ in the backend's compilation and its partner is a similarity neighbour; boundary suggestions are exactly
+       occurrences the refinement changes (Reddit "money": the repair change before the scope-only one), never the
+       challenged one; pins sit on glyphs and open them; a reload gives the same suggestions. A small diagnostic against
+       priority-order and random picks of the proposed repairs (`docs/reference-planner/review-suggestions-diagnostic.json`):
+       across five cases the selection had 0 near-duplicate pairs (random: 0.14–0.88 on average; priority order: 0–1) and
+       covered as many or more context groups. This measures redundancy and coverage only, not accuracy or user benefit.
+
+298. **Challenges run through P3's refinement workspace again; review suggestions put actionable occurrences first.**
+     Supersedes decision 296's drawer flow (the AI step's similar-repair list, authorization in the drawer, "Next repair").
+     - *Why*: the counterexample must reach the P3 counterexample-guided refinement, with the exact what-if comparison and
+       View 3's authorization; decision 296 had replaced that with a separate drawer flow, so there were two workflows.
+     - *Workflow*: a review pin only opens its occurrence; "Challenge repair" records the ordinary challenge and opens the
+       refinement workspace of decision 295, restored: A the exact exception; B P3's one reusable refinement, asked as soon
+       as the challenge is recorded where a provider may read the dataset (cached per challenge, never asked twice); on
+       `no_generalization` only the exception is offered ("No reusable refinement: only this exception."); where P3 cannot
+       run (no provider, restricted text, or no recorded answer under replay) the backend's shared-context conditions stand
+       in as before. Each Preview is a what-if shown as B with its B1/B2 history; "Review for authorization" hands the chosen
+       one to View 3's review panel, restored with its acknowledgement of additional occurrences and authorization. Wrong
+       target stays a reviewer decision for that occurrence: the AI step (decision 296, now with `peers: false`) prefills
+       the entity the note names and flags a note the text does not support or a contradicted clause; "Reassess in
+       context" is replaced by it and a Wikidata search. Insufficient evidence still withholds.
+     - *P3 under replay*: with a replay fixture directory, P3 is never sent live without a recording, whether or not the
+       case has a recordings file (previously only when it had one), so automatic asking cannot reach a provider in tests.
+     - *Suggestions*: unchanged algorithm, one ordering rule: when the plan proposes repairs, every slot is first filled
+       with actionable picks (a contrast whose suggested member is a proposed repair, a repair change under the refinement, a
+       repair from another context); non-actionable contrasts and scope-only changes then fill what is left.
+     - *Verified*: on Reddit "people" a review pin leads to `reddit:post:7yez56:0`; with the reviewer's note P3 proposed an
+       exclusion of place-bounded populations reaching `7yez56:0` and `bg3b50:3` (the exception: `7yez56:0` alone); after
+       View 3's authorization the recompiled proposal differs from the earlier one in exactly those two occurrences, the
+       challenge is authorized, and no annotation changed (`e2e/review-suggestions.spec.ts`, P3 answer recorded once from
+       the live model and replayed).
+
+299. **Review suggestions are marked by colour, not numbers; View 4 loses its status text; candidates are named.**
+     - *What*: decision 297's small numbered neutral pins were hard to spot on the tan petals and indigo glyphs. Each
+       suggested glyph now carries a translucent teal halo with a solid teal ring (`#0f766e` / `#14b8a6`), a hue no
+       outcome, entity, A/B change or challenge colour uses. Until the suggestion is opened, a second ring breathes
+       outwards (none under reduced motion); once opened, the halo fades. The contrast link and partner ring use the same
+       teal, and the "Review suggestions" control carries a teal dot as its legend.
+     - *Unchanged*: the selection, its order, the hover reason ("…a place to look, not a judgment"), clicking selects the
+       occurrence, and no score is shown. The order survives in each marker's accessible name and test id; it is no longer
+       drawn, since nothing depends on reading a sequence.
+     - *Click-through*: the halo takes no pointer events, so a suggested glyph keeps its own click and Shift-click
+       (multi-select); opening a suggested glyph opens its suggestion (a contrast shows its partner). The halo stays
+       keyboard-focusable.
+     - *Less text in View 4*: the "What-if preview · not authorized" state chip, the A/B description beside the A/B
+       switch ("Convention draft (not authorized)"), and the "Nearer the centre: more typical context" caption are no
+       longer drawn; the A/B and intent descriptions stay as hidden attributes for tests and as the switch's tooltips.
+       The Sankey summary has no frame border.
+     - *Legend*: no longer a collapsible box floating over the field. One entity per line (colour, name, count before
+       → after), with "Review suggestions" (its teal halo, the show/hide control) at the end. It sits in a fixed-width
+       column beside the field when the field area is at least 31rem wide, and in a fixed-height band under it
+       otherwise (the field lays out at no less than 320px), so it never covers petals, glyphs or labels and its
+       contents never move the field.
+     - *Names for bare Wikidata ids*: stored candidates often carry only an id ("Q4172847"). `GET /cases/{id}` now fills
+       such labels' title and description from the local entity-label store (`app/reference_planner/display.py`); the
+       stored case, ids, scores and every planner, P3 or contextual request (and their recorded digests) are
+       unchanged, and rendering never contacts Wikidata. `refresh-entity-labels` now also collects the planner
+       fixtures' bare ids; it was run once (169 of 170 named; Q5519812 has no English label). The store is local
+       (`backend/data/` is gitignored), like the context-map caches.
+
+300. **View 2 "Usages": a context clustergram that fills View 2, before a convention is written.**
+     - *Why*: a convention of the form "X when Y, except when Z" needs to show which contexts go with which entity.
+       View 1's map is corpus-wide, the phrase tree is literal next/previous words, and View 4 groups by context only
+       around a plan. Two earlier versions were replaced on the same day: a scatter of mentions with clustered usage
+       groups (after Giulianelli et al., ACL 2020; Coenen et al., NeurIPS 2019), which repeated View 1's kind of map
+       with much text and overlapping groups; and a small word × entity heatmap, which was too small to read and lost
+       where in the item's contexts a word occurs.
+     - *Form* (`GET /cases/{id}/usages`, `context_similarity.usages`; `source-context/UsageMap.tsx`, d3): a clustergram
+       (a heatmap with a dendrogram, as in Eisen et al., PNAS 1998), with its rows drawn as small stacked streams
+       (after ThemeRiver, Havre et al., InfoVis 2000) and a LineUp-style bar column (Gratzl et al., InfoVis 2013).
+       - *Columns* are the item's mentions, in the optimal leaf order of a Ward tree over their cached, digest-verified,
+         label-blind MiniLM vectors, so similar contexts sit side by side. The tree is drawn on top. Its cut with the
+         best cosine silhouette (2 to 8 groups, each a contiguous run) shades the groups behind everything.
+       - *Strip*: under the tree, one tick per mention in its current entity's colour, so a run of one colour under one
+         branch reads as a candidate "when …".
+       - *Rows* are context words (from each mention's own sentence; never the mention's words, English stop words or
+         filler; around two or more mentions, or one when fewer than eight words reach two). Each row is a stream
+         along the same axis, stacked by current entity, which swells wherever the word occurs, with one dot per
+         mention. A row in one colour under one branch suggests a "when …"; a different colour inside a run suggests an
+         "except when …".
+       - *Bars*: on the right, each word's mentions by entity, its length the count, against the item's overall mix.
+     - *Visual only*: the words are the only text. Entity names and each mention's sentence appear on hover. Words
+       around exactly the same mentions are one row (marked "+", the others on hover).
+     - *Which rows*: as many as fit (22 to 44 px each, at most 30), chosen in the browser from the current annotation.
+       The selected mention's words come first, then the words whose mentions lean furthest from the item's overall
+       mix (total variation, weighted by log support), skipping a word whose mentions mostly repeat a chosen row's
+       (Jaccard 0.6 or more), so the rows cover the axis. They are drawn by the median position of their mentions, so
+       the matrix reads as a diagonal. The current annotation is the working one (on Reddit, the AI's links), never
+       gold; the view shows what the annotations do, not what is correct.
+     - *Label-blind backend*: the order, tree, groups and words read only text and vectors. A test blanks references
+       and predictions and gets the identical result.
+     - *Interaction*: each of these highlights its mentions across views, as a phrase-tree branch does:
+       - clicking a branch of the tree;
+       - brushing a run of the strip;
+       - clicking a word;
+       - clicking a bar segment.
+       Clicking a dot or a strip tick selects the mention, and a line follows it through every row. Hovering shows a
+       crosshair and the sentence. Read-only: no model run, no provider call, no write, no hand-off into View 3.
+     - *Limits*:
+       - Most words occur around two or three mentions, so a row is suggestive, not evidence.
+       - Topic words appear alongside sense words.
+       - View 2's height fits about nine rows at 1440 × 900.
+       - With about 60 mentions, each column is about 4 px wide.
+       - Table datasets, and text datasets without a local context-map cache, show the reason instead.
+301. **View 2 "Usages V2": a semantic axis (experimental, beside decision 300 so one can be kept).**
+     - *Why*: the clustergram (300) shows which contexts exist and which words go with them. A convention ("X when Y,
+       except when Z") also needs to see, for the entity in hand, which contexts lean toward it, which lean toward the
+       others, and which mentions sit on the wrong side.
+     - *Earlier versions*: two V2 drafts were dropped the same day. A flow tree of greedy splits repeated View 4's
+       Sankey, and a Circos-style wheel repeated View 4's radial field.
+     - *Form* (`source-context/UsageAxis.tsx`, d3; `GET /cases/{id}/usages`, which now also returns the label-blind
+       MiniLM cosine between every pair of the item's mentions):
+       - *The axis* is a direction in embedding space, in the manner of concept activation vectors (Kim et al., ICML
+         2018), SemAxis (An et al., ACL 2018) and POLAR (Mathew et al., WWW 2020). It is explored as in Latent Space
+         Cartography (Liu et al., EuroVis 2019) and DimBridge (Montambault et al., VIS 2023), where regions are
+         explained by predicates (here, context words).
+       - *A mention's position* is its mean cosine to the mentions currently linked like the selected mention, minus
+         its mean cosine to the rest, never counting itself. Right means "context like this entity's", left means
+         "like the others'". With a single entity, the axis is plain similarity to the selected mention.
+       - *Top*: a two-sided beeswarm (a deterministic dodge) over density ridges, with the selected entity above the
+         line and the rest below. The dashed boundary lies midway between the two sides' medians, which stays
+         balanced however unequal the sides are. A mention past it is ringed: its context reads like the other
+         side's, the "except when …".
+       - *Below*: each context word as a distribution on the same axis (range, middle half, median, one dot per
+         mention). Words are ranked by median, as LLM Comparator ranks rationale groups (Kahng et al., VIS 2024), so
+         the entity's "when …" words sit at the top and the others' at the bottom.
+       - *Which words*: as many as fit, alternating the two sides of the overall median and scored by distance from
+         it, support and tightness. The selected mention's words come first. Words around identical mentions are
+         shown once.
+     - *Visual only*: the words are the only text. The poles are colour swatches with their names on hover, and the
+       axis has no numbers.
+     - *Honesty*: the similarities never read labels. The poles are the current, working annotation (on Reddit, the
+       AI's links), never gold. A ringed mention is a context that reads like the other side's, not an error, and no
+       score is shown. Selecting a mention of another entity re-poles the axis.
+     - *Interaction*:
+       - Brushing the swarm highlights the mentions in that band across views.
+       - Clicking a word highlights its mentions.
+       - Clicking a dot selects its mention, and hovering shows its sentence.
+       - Hovering a word dims the other mentions.
+       - Read-only: no model run, no provider call, no write, no hand-off into View 3.
+     - *Limits*:
+       - With more than two entities, "the others" is one pole.
+       - Mean cosine over few mentions is noisy.
+       - Most words occur around two or three mentions.
+
+## 2026-11-19 — AIDA is reviewed like MSNBC and Reddit; its stress tests become a development fixture
+
+302. **AIDA CoNLL-YAGO is re-selected label-blind with AI links under repair; both expert references are
+     withheld.** The AIDA dataset showed the disagreement between two human references (AIDA vs CleanCoNLL) in
+     every view: "Sources disagree" in View 1, amber marks in View 2, "policy" as the default action. The
+     research focus is contextual similarity among an AI run's links, as on Reddit, so AIDA now has the same
+     setup.
+     - *Working annotation*: ReFinED (aida_model) on every dev mention, as for MSNBC and Reddit.
+     - *Gold*: AIDA and CleanCoNLL are evaluation gold (`app/evaluation/gold/reference_planner/aida-conll-yago-*.json`),
+       withheld from the review case and labelled "AIDA original annotation" and "CleanCoNLL re-annotation" so a
+       leak check can tell them from the corpus name. Only the dev split is read.
+     - *Selection*: `build_aida_text_fixtures.py` feeds AIDA's recorded mentions and ReFinED links to the generic
+       builder's `emit` (`build_text_dataset_fixtures.py`, now split into bundle loading and emitting), so the rule
+       is decision 268's, unchanged: surfaces with >= 3 mentions, ranked by (links off the most frequent link +
+       low-confidence links + NIL among links) x log2(1 + documents), top 15. No reference label ranks a surface.
+     - *Result*: Australia, Belgium, Chicago, Detroit, Florida, France, Kurdish, Lithuania, Milwaukee, New York,
+       Northampton, Romania, Scotland, Wang and Washington. These are mostly country vs national-team and city vs
+       club links. The context map was rebuilt from the cached MiniLM vectors; the corpus digest is unchanged.
+     - *Gold isolation*: the hand-picked stress tests show both references for their mentions. A mention that a
+       reviewer-visible case shows with a withheld source's label is therefore left out before selection, which is
+       why England (all 37 dev mentions are in the stress test) is not an AIDA case.
+       `test_no_reviewer_visible_case_shows_a_mention_with_the_gold_another_case_withholds` checks this.
+     - *Stress tests*: OSCE, Wall Street, World Cup, England and Washington stay byte-identical as development
+       stress tests of reference handling. Their manifest is now `aida-stress-tests`, which keeps
+       `workspace_dataset_id: reference-planner-aida-dev`, so their bridged regions are unchanged. The dataset
+       menu lists them only while one is open, like MAmmoTab. Tests and e2e that used them now open
+       `?dataset=aida-stress-tests`. The new AIDA dataset uses the default workspace id,
+       `reference-planner-aida-conll-yago`.
+     - *Local setup*: a local `.env` that authorized `aida-conll-yago` for provider inference so it could
+       exercise the stress tests must now name `aida-stress-tests`. AIDA stays restricted by default
+       (Reuters RCV1).
+
+## 2026-11-19 — A news dataset for case studies: Mewsli-9 English WikiNews
+
+303. **Mewsli-9's English WikiNews joins the planner through the generic text pipeline; its links are withheld gold.**
+     - *Why this dataset.* The case study needs text anyone can judge without expertise, names that recur so one
+       convention reaches many mentions, and an AI that is wrong in a pattern a reviewer can name. Candidates were
+       checked against that, not against annotator disagreement:
+       - ShadowLink (Provatorova et al., EMNLP 2021; CC BY 4.0) has two snippets per ambiguous name (one popular
+         entity, one overshadowed), under the three-mention minimum of a case. Not used.
+       - WNED-Wiki's AI errors are one-offs (`experiments/annotation_repair_feasibility/failure_taxonomy.md`). Not used.
+       - Mewsli-X keeps single sentences, balanced by entity frequency, so names rarely recur. Not used.
+       - Mewsli-9 English (Botha, Shan and Gillick, EMNLP 2020): 12,679 WikiNews articles, 80,242 links by the
+         articles' authors, each with a Wikidata id; 5,622 names recur three or more times. Used.
+     - *Text.* Mewsli's own recipe runs a patched third-party WikiExtractor; that was not run. The pinned
+       2019-01-01 dump is checked against Mewsli's published md5, every article is found at Mewsli's revision, and a
+       standard-library cleaner (`text_dataset_bundle.py`, `wikinews_text`) keeps prose and the authors' Wikipedia
+       links. It reads the same but is not byte-identical, so Mewsli's offsets are not used: each Mewsli mention is
+       paired with the cleaner's link of the same anchor and target, in order. 19,168 of 19,409 pair (98.8%); the
+       241 unpaired are dropped and counted. Tests: `tests/test_mewsli_dataset.py`.
+     - *Subset.* 3,000 articles, those whose sha256(docid) sorts first: label-blind, about twice Reddit's size, so
+       ReFinED (18 minutes on CPU), the context map (3 minutes) and every case stay at the scale already in use.
+     - *Labels.* Mewsli's Wikidata ids are taken as given (stage 2's new "dataset" method; no title lookup). They are
+       evaluation gold ("Mewsli-9 links"), withheld from every case like MSNBC's (decision 244). The working
+       annotation is ReFinED on the authors' spans. Candidate names for 265 unnamed QIDs were fetched once into the
+       local label store (ids only).
+     - *Cases.* `build_text_dataset_fixtures.py`, unchanged and label-blind (decision 268): 164 names eligible, top
+       15 — "Australia" (42), "New Zealand" (41), "France", "governor", "Melbourne", "Canada", "India", "World Cup",
+       "Prime Minister", "Ireland", "police", "Scotland" and the years 2003/2007/2008. Documents carry their year.
+     - *Story.* `e2e/mewsli-walkthrough.spec.ts` records "Australia", picked by reading the articles and the AI's
+       links, never the gold: the AI links most mentions to the country and some to national teams; "Australia
+       received its largest medal haul" is the country's delegation but is linked, at 0.489, to the netball team.
+       The reviewer reads it in View 2 and both Usages tabs, writes a convention, corrects the mention from the AI's
+       own candidates, previews exactly one change in View 4 and saves. No model is called.
+     - *Licence.* Article text is English WikiNews, CC BY 2.5 (public domain before 25 September 2005); the manifest's
+       licence note asks for attribution. The mention index is Google Research's; the raw data stays in the
+       unversioned `backend/data/external/mewsli9/`.
+     - *Also.* Usages V2 widens its word column (96 px) and truncates at 11 characters; "commonwealth" was clipped.
+
+## 2026-11-19 — Intent over wording: View 3 recovers what the reviewer means and asks only where the words conflict
+
+304. **"Interpret with AI" first recovers the reviewer's intent from their loose words and the population, then reads the convention through it.**
+     - *Why.* The convention compiler translates the words literally ("Stay within what the convention says"). On
+       Reddit "country", a reviewer's loose convention named "a / the / that country" and "my / our country" but not
+       "this country": five mentions fell outside its reading and the preview proposed 2 repairs, against 7–10 for a
+       longer wording of the same intent. A reviewer should not have to enumerate cases to be understood, nor spend
+       time correcting the AI's understanding.
+     - *What* (`reference_planner/intent.py`). One bounded, structured model call inside the explicit "Interpret with
+       AI" action (never while rendering or previewing), only where the dataset's text may reach the provider. It is
+       label-blind (mention, context, title, metadata; no current link, prediction or reference) and returns the
+       PRINCIPLE behind the words and the USAGES present in the population (2–6, how the mention is used, not topic),
+       each with its occurrences, a treatment stated as a rule, and its basis: *stated* (the words cover it; the
+       clause must be verbatim in the convention or it is shown as inferred), *inferred* (the words leave it open; the
+       principle fills it), or *conflict* (the literal words go against the evident intent there; needs the literal
+       reading too). The example is cut from the source around the mention itself, never the model's quotation. The
+       answer is cached by model, prompt, convention text and the population's contexts, so re-interpreting the same
+       text gives the same map.
+     - *Into the repairs.* The compiler is told the intent (`+intent-v1`): its scope must cover every usage, and usages
+       with different treatments need a contextual target; one retry when its reading leaves usages out or names one
+       entity. The principle and one requirement per usage are then added to the reading as semantic requirements
+       (origin `intent:principle`, `intent:stated|inferred|conflict|literal:<usage>`), which contextual inference
+       already checks per occurrence and which are stored, keyed and replayed with the interpretation. Nothing is
+       stored or authorized; the plan is previewed in View 4 as before. Provenance records the intent's model and
+       prompt version.
+     - *What the reviewer reads.* One line ("Your intent …"), one line of coverage ("Covers 19 mentions in 5 usages · 8
+       filled in from your intent"), the usages folded away (each highlights its mentions), and a question ONLY for a
+       conflict usage, with the intent pre-selected: zero clicks is a valid path, one click switches that usage to the
+       literal wording (its requirement is swapped). The reading below does not repeat the intent's rules; a stored
+       reading shows the principle and "(N usage rules)", the full list under Details.
+     - *Measured, live, on Reddit "country" (gpt-5.6-sol; 19 mentions; repairs checked by hand against each thread).*
+       Before: the loose convention 2 repairs, the detailed one 7–10. With the intent: the loose convention 10 (one
+       question) and, after a prompt revision asking for rules rather than per-mention answers, 12 with two questions
+       at their defaults (the extra two are "a … country" naming a nation: Madagascar, Saudi Arabia); the detailed
+       convention 12 at its default and 10 with its one question answered "as my words say". The difference between
+       wordings is exactly what their questions isolate. Not a benchmark: one case, a handful of runs, no gold used.
+     - *Limits.* The intent map can vary between runs (which usage is flagged as a conflict); the cache makes it stable
+       within a server process, not across restarts. At most 80 occurrences are read (evenly spread). A dataset whose
+       text stays local (AIDA, MSNBC) is interpreted from the words alone, and says so. A failed intent call never
+       blocks the interpretation; the reading then follows the words only, and says so.
+     - Tests: `tests/test_intent.py` (checking, label-blindness, cache, compiler retry, endpoint, restricted dataset,
+       failure), `EvidenceWorkbench.test.tsx` ("recovers the intent").
+
+## 2026-11-21 — EuroVis revision 1: intent fidelity, candidate recovery, repair actions, routed challenges
+
+The first frozen EuroVis evaluation (`evaluation/eurovis/`) exposed four mechanism failures. This revision corrects them
+inside the existing architecture. The original evaluation still replays byte for byte from a snapshot of the code it ran
+on (`evaluation/eurovis/revision1/original_code`, checked by `scripts/eurovis/revision1/check_original_replay.py`).
+Bug found by the evaluation: `WikidataKG.facts` asked only for English labels. Wikidata now keeps many English names
+only as the language-independent `mul` label, so items such as *The Prestige* (Q46551), *Christopher Nolan* (Q25191)
+and several films were dropped from verified candidate sets as "not in Wikidata". Labels now fall back from `en` to
+`mul`. The original results are reported as measured, with this bug in place.
+
+305. **The agent's reading of a convention never binds unless the reviewer's words or the reviewer's approval do.**
+     - *Why.* On Reddit *love*, intent recovery turned "what it refers to" into "the object of affection". On *history*
+       it became "the entity whose history is meant". Both were marked `stated`, because the usage quoted a verbatim
+       clause. P1 then repeated the shift in its paraphrases, and P2 received it as a binding requirement.
+     - *What.*
+       - Every `SemanticRequirement` has an `authority`:
+         - `human`: a clause quoted verbatim; a claimed `human` without one is downgraded;
+         - `agent`;
+         - `approved`;
+         - `refinement`.
+       - Contextual inference receives `binding_requirements` (human, approved, refinement) apart from a non-binding
+         `agent_interpretation`. The prompt says the agent's reading never changes which entity counts as the target.
+       - A **fidelity check** (`intent.fidelity`, one bounded call, `intent-fidelity-v1`) compares the principle, each
+         usage treatment, the target description and each paraphrase with the reviewer's words. It returns
+         `consistent`, `redefines_target`, `widens_scope`, `narrows_scope` or `contradicts`.
+       - The check only demotes:
+         - a flagged usage or principle is withheld until the reviewer approves it in View 3;
+         - a flagged paraphrase is replaced by the reviewer's verbatim clause, "As the reviewer wrote: …".
+       - A reported conflict now starts on the reviewer's words; previously the intent was pre-selected.
+       - The check is a detector, not a certificate: it never promotes anything to binding.
+     - *Limits.* The detector is the same model family as the interpreter. Its recall is measured on a predeclared
+       fidelity set (revision 1, Phase 2), not assumed.
+306. **Four repair actions; NIL only under the convention's own unlink rule.**
+     - *What.* Each assessment has an `action`:
+       - `keep`: already the target, or the convention does not govern it;
+       - `set_entity`;
+       - `set_nil`;
+       - `withhold`.
+     - A new requirement kind, `unlink`, carries the convention's "stays unlinked" clause. P1 is asked for it
+       (`convention-compiler-v6`), and P2a gains the status `non_referential` (`contextual-assess-v2`).
+     - A NIL proposal (an `explicit_label` NIL draft, eligible and still authorized by a human) requires all three:
+       - an `unlink` requirement of human (verbatim) or approved/refinement authority;
+       - a `non_referential` finding with a verified quotation;
+       - a current link.
+     - Without the rule, a non-referential finding keeps the annotation, and says why.
+     - **Research assumption:** "the referent cannot be established" *withholds*; it never unlinks. Absence of evidence
+       is not evidence of non-reference. This departs from a literal reading of conventions that say such mentions
+       "stay unlinked".
+307. **One bounded retrieval-recovery pass; abstentions say why.**
+     - *What.*
+       - P2b `candidate_missing` returns `missing_referent_name` (`contextual-select-v2`).
+       - The recovery pass runs only when that name is grounded: verbatim in the source, or a fuller form of a hint
+         name the source writes.
+       - It makes at most two searches (the name and one title-derived alias), verifies the new items like every
+         candidate, and re-asks P2b once, over the enlarged set, for those occurrences only.
+       - Each abstention is classified:
+         - `candidate_missing`: a named referent not found;
+         - `not_represented`: no named referent (an unnamed event, a bounded group or an object);
+         - `ambiguous`;
+         - `insufficient_evidence`;
+         - `uncertain`.
+     - *Limits.* Grounding by expansion ("Trump" → "Donald Trump") uses the model's knowledge of the fuller name. Only
+       the Wikidata verification and the P2b selection guard it.
+308. **Challenges are routed by their failure source; P3 only for a semantic boundary.**
+     - *What.* `refinement.diagnose` derives the source from three inputs: the reviewer's concern, an optional
+       `expected` label (an entity, NIL, or missing), and the pinned trace (contextual status, selection, candidate
+       set). Each source is routed to one mechanism:
+       - `semantic_applicability` → P3, with the exact-exception fallback;
+       - `incorrect_target` → per-occurrence correction;
+       - `retrieval` → reassessment with recovery;
+       - `insufficient_evidence` → withholding;
+       - `intent_misinterpretation` → the View 3 reading.
+     - `agent-revision` refuses (409) any challenge whose source is not semantic.
+     - View 4 shows the diagnosis and offers the routed action. P3 is now reachable from a "Wrong entity" challenge
+       diagnosed as semantic.
+     - "Search again in context" calls the existing reassessment. A fourth concern, "Misreads my convention", opens
+       View 3.
+     - *Limits.* The rules are deterministic, written in advance, and evaluated on a predeclared failure-type set. When
+       no `expected` label is given, a selected-but-wrong entity is assumed to be a selection error, not a semantic one.
+     - Tests: `tests/test_revision1_mechanisms.py`, `tests/test_intent.py`, `ConsequenceOverlay.test.tsx` (routing),
+       `EvidenceWorkbench.test.tsx` (fidelity questions).
+
+## 2026-11-21 — EuroVis final corrections: expected outcomes, NIL versus scope exclusion, actionable routing, stable layout
+
+Revision 1 (`evaluation/eurovis/revision1/RESULTS.md`) exposed four functional defects. They are corrected here, with
+no new model, prompt version, retriever or visualization. The evidence is in `evaluation/eurovis/final-corrections/`.
+This is correctness validation; no benchmark number is re-measured.
+
+309. **A challenge says what should happen; "outside the convention" never means "no link"; every diagnosis is actionable; the field does not re-lay out when the inspector opens.**
+     - *Expected outcome.* A challenge may state `expected_action`, one of:
+       - `set_entity`, with `expected` naming the entity;
+       - `set_nil`;
+       - `keep_existing`;
+       - `withhold`.
+
+       The API validates it. It is recorded with the challenge, the actor and the note, routes the diagnosis, and is
+       sent to P3 as data. It is not part of the system prompt, so recordings of challenges without an expectation
+       replay unchanged. View 4's challenge starter offers it as one optional "It should…" choice. "Link to…" uses the
+       existing Wikidata search.
+       - `withhold` routes to insufficient evidence.
+       - `keep_existing` routes as if the current label were the expected one.
+     - *Five actions.* `Assessment.action` adds `outside_scope`, which covers not-applicable occurrences: an exception,
+       a scope restriction, or a contextual "does not apply". It was folded into `keep` before. Its effective
+       annotation is the current one, and it never implies NIL. `effective_label` (the plan outcome's proposed label
+       if changed, else the current one) is the single definition used by:
+       - the expectation check;
+       - the A/B preview;
+       - the authorization checks.
+     - *Expectation check.* `refinement.expectation_check` reads a preview's exact candidate plan. A fix achieves an
+       expected `set_entity` or `set_nil` only if the occurrence then carries that label. It achieves `keep_existing`
+       or `withhold` only if the current annotation stays.
+       - Every preview asked with its `challenge_id` reports `achieves`, `incomplete` or `not_checked`.
+       - P3's `contrastive_check` counts the counterexample as addressed only when the expectation is achieved. Before,
+         any change of the proposal counted.
+       - So a refinement that excludes an occurrence the reviewer expects unlinked is reported as not supported, with
+         the reason ("still carries its current link"). The exact exception carries the same note.
+     - *Actionable routing.* The diagnosis lists its `actions`, routed first:
+       - semantic → P3, then the exact exception;
+       - incorrect target → correction;
+       - retrieval → reassessment, then correction or leave open;
+       - insufficient evidence → withhold;
+       - misread intent → the View 3 reading.
+
+       An expected NIL adds a one-off **NIL correction**: an annotation-scope `explicit_label` NIL draft, authorized
+       only in View 3. Suggestions and View 4 build their options from these actions plus the concern's own.
+       - A wrong-entity challenge diagnosed as insufficient evidence now offers Withhold.
+       - A wrong entity is still not treated as semantic unless the trace or the expectation makes it so.
+     - *Layout.* View 4 computes its radial layout at a size that changes only when the browser window changes
+       (`useStableLayoutSize`). A frame resize, such as the inspector opening, is one uniform, centred viewport
+       transform (`fitTransform`, the `overlay-fit` group). Petal labels counter-scale to stay readable.
+       - Glyph positions in layout coordinates, groups, selection and encodings are unchanged across opening and
+         closing the inspector.
+       - The cost: while the inspector is open the field is drawn smaller (scale 0.69 at 1600×1000).
+     - *Limits.*
+       - P3 is given the expectation but was not re-run: no new inference in this correction cycle. Whether it now
+         proposes refinements that produce NIL is not measured.
+       - A semantic refinement still cannot express "these carry no link" unless the convention's own unlink clause
+         exists (decision 306). The NIL correction is per occurrence.
+       - The window-keyed layout re-lays out on a window resize, by design. A field first mounted with the inspector
+         open keeps that size until the window changes.
+     - Tests: `tests/test_final_corrections.py`, `ConsequenceOverlay.test.tsx` (expected outcomes, Withhold routing,
+       NIL versus exclusion), `layoutStability.test.tsx`. Browser checks: `frontend/eurovis-capture-final/`.
+310. **The EuroVis final study adds 34 new label-blind cases, split at source level, and leaves correctness to independent reviewers.**
+     - *Cases.* 21 Reddit EL cases (builder ranks 22–70, inclusion rules R1–R4) and 13 MAmmoTab cases (ranks 7–20) are added
+       to the fixtures and manifests (`evaluation/eurovis/final-study/protocol.json`).
+     - *Source-level split.* Occurrences whose comment or table appears in any earlier case are dropped (amendment 1: the
+       comment level, not the thread level, because Reddit EL's few threads are mostly used). A case left with fewer than 3
+       occurrences is dropped.
+     - *Gold files.* The withheld gold files are restricted by key to the kept occurrences (`tests/test_gold_isolation.py`).
+     - *Correctness.* Convention-relative correctness comes only from two independent human reviewers' resolved
+       references. Without them, Table 1's correctness and the oracle simulation report BLOCKED, never a benchmark
+       substitute.
+     - *A known S3 limit.* An expected NIL routes to the one-off NIL correction before P3, so the simulated Convera
+       condition asks P3 only for semantic challenges with an expected entity.
+     - *Defect found, not fixed.* A challenge whose expected entity equals the selected proposal is diagnosed as
+       `incorrect_target` ("the wrong candidate was chosen"), while the preview's expectation check correctly reports
+       "achieves".
+311. **The final study's references may come from one author assisted by AI suggestions: a single-author mode, documented as a deviation.**
+     - *Why.* No independent reviewers were recruited. The author supplied AI-assisted suggestions for first-author review
+       (`R1_text_referents_review.csv`, `R2_table_referents_review.csv`). Protocol `references` requires two independent
+       reviewers, and `protocol.json` is not edited. The deviation is recorded separately in
+       `evaluation/eurovis/final-study/single-author-references/AMENDMENT_SA1.json`.
+     - *Rule.* An AI suggestion is never a reference. A row becomes one only through an explicit `author_status`:
+       - `confirmed` adopts the AI's QID or no-link answer;
+       - `corrected` gives the author's own answer;
+       - `undecidable` marks it genuinely undecidable, with a reason.
+
+       An AI "undecidable" placeholder cannot be confirmed.
+     - *Agreement.* No kappa or agreement statistic is computed.
+     - *Unchanged.* These stay as frozen: predictions, conditions, metrics, weights, bootstrap and oracle policy. The
+       mode only changes where references are read from and where outputs are written (`single_author.py`).
+     - *Labelling.* Every output is labelled "author-adjudicated references (one adjudicator, assisted by AI
+       suggestions); not independent ground truth".
+     - *6.2 uncertainty.* The single-author analysis adds the predeclared convention-cluster bootstrap of the
+       seed-averaged curves and the paired differences. The frozen `oracle_sim.summarize` did not compute them.
+     - *Accept path.* S3's accept → authorize → recompile path was verified on synthetic data through the real API
+       (`harness_accept.py`). This was required before any real run.
+     - *Status at the time of the decision.* 0 of 227 rows were author-confirmed, so 6.1 correctness and 6.2 remain BLOCKED.
+312. **The final study adds a third dataset, Mewsli-9 English WikiNews, as a separately frozen extension (E-1).**
+     - *Why.* The paper reported two datasets. Every other dataset on disk was checked first. AIDA CoNLL-YAGO and MSNBC
+       are copyrighted text that may not be sent to the provider. BioDivTab has no held-out baseline run (decision 310).
+       ShadowLink and Mewsli-X have no baseline predictions, and their mentions are proper names, which no convention
+       template covers. Mewsli-9 has a ReFinED baseline and CC BY 2.5 text.
+     - *Authorization.* The first author authorized sending Mewsli-9 text to the provider on 2026-11-26. The
+       authorization is given through `REFERENCE_PROVIDER_AUTHORIZED_DATASETS=mewsli9-en` for the extension's process
+       only. The dataset manifest is not edited.
+     - *Frozen first.* `evaluation/eurovis/final-study/extension-mewsli9/protocol.json` was written before any case was
+       built or any inference was run. It records:
+       - the code digests, byte-identical to the final study's;
+       - the model and the prompts, unchanged;
+       - the builder ranks 16–164, with an R1–R4 decision for every rank (22 included);
+       - an article-level split;
+       - the noun template, with one substitution ("in the comment or its thread" → "in the news article").
+     - *Population.* 17 conventions and 67 occurrences in 65 articles. 18 occurrences were dropped by the split; 5
+       conventions fell below 3 occurrences.
+     - *Run.* One live run: 89 calls, 0 errors, gold never imported. The offline replay is byte-identical (17/17).
+     - *References.* Sheet R3 covers all 67 occurrences and is decided by the first author under SA-1. Unlike R1 and R2,
+       it carries no AI suggestions. `score_mx.py` reports BLOCKED until every row has a decision.
+     - *Results (benchmark agreement against the Mewsli-9 links; secondary).*
+
+       | Condition | Benchmark agreement |
+       |---|---|
+       | ReFinED | 73.1% (49/67) |
+       | Convera | 71.6% (48/67) |
+       | Fixed target | 40.3% (27/67) |
+
+       The fixed target overturns 51.0% of the benchmark-agreeing annotations; Convera overturns 14.3%.
+     - *Unchanged.* The final study's population, recordings and results are not changed. The scripts run unchanged
+       through `backend/scripts/eurovis/extension_mewsli9/ext.py`.
+313. **The first author decides the reference sheets on a review page that never shows the AI suggestions.**
+     - *What.* `backend/scripts/eurovis/final_study/review_page.py build` writes
+       `evaluation/eurovis/final-study/single-author-references/review/convention_review.html`. It shows one item at a
+       time from R1, R2 and the Mewsli-9 sheet R3: the convention, the source, and the text or table with the mention
+       marked. A Wikidata search replaces typing Q-numbers. `apply` writes the exported decisions into the author
+       columns.
+     - *Why.* Reading the sheets in a spreadsheet was too error-prone. The AI suggestion columns are left out of the
+       page. Its rows carry only the sheets' context columns, which the build asserts. This follows SA-1's own advice
+       to decide before looking at a suggestion.
+     - *Recording.*
+       - On R1 and R2, an answer is recorded as `author_status = corrected`. The resolver then records it with origin
+         `author_answer`, even when it coincides with the AI suggestion that the page did not show.
+       - "Can't decide" is recorded as `undecidable`, with its reason.
+       - On R3, an answer is `decided` or `undecidable`.
+     - *Reasons.* An R1 reason is required for every item. Section 6.2's simulated reviewer otherwise falls back to the
+       AI's reason, which may argue for a different answer.
+     - *Unchanged.* The resolvers, scorers, metrics and SA-1 are unchanged, and `apply` passes the resolvers' own
+       validity checks.
+     - *Guide.* The page shows the order of tests the convention text implies, the first "yes" deciding: idiom,
+       interjection or form of address → unlinked; one particular thing → that entity, or unlinked when the text does not
+       identify it; otherwise the general concept. Tables ask the column's kind, then whether the row pins down one entity,
+       else not established. Its examples are made up and use no convention word or concept name; a test checks this.
+     - *Paper wording.* `single_author.py`'s label still says "assisted by preliminary AI suggestions". For decisions
+       made on the page, the accurate description is that the first author decided each item without viewing the AI
+       suggestions. They are still not independent ground truth.
+314. **Amendment LJ-1: convention-relative correctness is scored against a blind LLM judge, labelled as such.**
+     - *What.* The first author declined to decide the reference sheets by hand (2026-11-27), so an LLM judge labels every
+       item of R1, R2 and the Mewsli-9 sheet R3. That is 294 items.
+     - *The judge.*
+       - Claude (`claude-opus-5-5`), run as six fresh agents with no conversation history, one batch each.
+       - It saw only the review page's items (`review_page.items()`): the convention, the source, and the text or table
+         with the mention marked.
+       - It had a Wikidata search and lookup helper, and no other file or web access.
+       - It never saw an AI suggestion, a Convera output, a baseline or a benchmark label.
+       - The instructions are the reviewer rules, condensed, with the review page's decision order.
+       - It is a different model family from Convera's (`gpt-5.6-sol`). This reduces circularity but does not remove it.
+     - *Checks.* `llm_judge.py collect` requires exactly one valid answer for every item. A general-concept answer must be
+       the printed concept QID, and every answer QID must exist on Wikidata. Otherwise nothing is written.
+     - *Separation.* Labels and scores live in `evaluation/eurovis/final-study/llm-judge/`. The author's sheets,
+       `single-author-references/resolved/` and the frozen scorers are untouched. `llm_judge.py score` calls
+       `single_author.score` and `score_mx`'s counting unchanged, with the folder, process name and label pointed at
+       LJ-1.
+     - *Paper wording.*
+       - The references are "LLM-judge references", never human, author or independent references.
+       - No human has validated them, so no agreement figure exists.
+       - The paper must disclose this, and the results are secondary to the user study.
+       - If the author later decides a random subset by hand, judge–author agreement on that subset should be reported.
+     - *Section 6.2 (run 2026-11-27, at the author's request).* `llm_judge.py simulate` runs the frozen `oracle_sim`
+       conditions, policy, budgets and 25 seeds unchanged on the R1 LLM-judge references, with the oracle's reason
+       taken from the judge. It also runs single-author's convention-cluster bootstrap, extended to the secondary
+       start from B0. P3 recordings would go to `llm-judge/recordings/api/`, but none were made: no challenge was
+       routed to P3, so no live call happened. Outputs are `llm-judge/summary/oracle_*_llm_judge.json`,
+       `llm-judge/raw/` and `llm-judge/figures/fig_oracle_simulation_llm_judge.*` (`plot`). S1 and S2 were recounted
+       independently.
+       - S3 equals S1 exactly. Over 25 seeds there were 390 challenges on 33 occurrences:
+         - 212 were retrieval failures (the expected entity was never a verified candidate), routed to reassessment;
+         - 92 were semantic-boundary failures expecting no link, routed first to the NIL correction (the decision 310
+           limit);
+         - 86 had insufficient evidence, routed to withhold.
+
+         No refinement was proposed or authorized, and S3 without the reason is identical.
+       - Accuracy from B2 rose from 75.2% to 86.6% after 60 judgments (S1 and S3; S2 86.0%). ALC was 0.811 vs 0.806.
+       - S2 propagated 558 changes: 213 were harmful (38.2%) and 187 beneficial.
+       - From B0, S2 ended at 74.5% against 71.4% for S1, with 320 of 1444 propagated changes harmful.
+       - Every paired-difference interval includes 0.
+       - Paper wording: the simulation did not exercise the refinement path; it is not evidence of reuse gains.
+     - *Run (2026-11-27).*
+       - All 294 items are labelled. Every answer QID exists on Wikidata.
+       - Undecidable items: 34 in total (15 R1, 7 R2, 12 R3). 31 have no Wikidata item; 3 are about meaning.
+       - Wikidata rate-limited the judges during the run. Each judge retried its own "no item found" lookups, and no
+         answer changed.
+       - The scorer's numbers match an independent recount.
+       - Results are in `llm-judge/summary/`:
+
+         | Dataset | Convera accuracy | Existing annotations |
+         |---|---|---|
+         | Reddit EL | 75.2% (91/121) | ReFinED 49.6% |
+         | Mewsli-9 | 69.1% (38/55) | ReFinED 63.6%; fixed target 14.5% |
+         | MAmmoTab (weighted) | 87.5% | GRASP 77.9% |
+
+       - On Reddit EL nouns, Convera's precision is 84.2% against 61.0% for the fixed target. Its recall is 57.1%
+         against 64.3%.
+       - The bootstrap intervals are wide.
+315. **Amendment EX-1: an exploratory, post hoc 6.2 condition that asks the refinement agent when it is offered but not first.**
+     - *Why.* In the frozen 6.2 run (decision 314), no challenge reached P3. The 92 semantic-boundary challenges expected no
+       link, and the routing offers the NIL correction first and a refinement second. The frozen simulation therefore
+       never exercised the refinement path.
+     - *Declared before running.* The declaration is `evaluation/eurovis/final-study/llm-judge/EXPLORATORY_EX1.json`.
+       - `S3_explore` is the frozen S3 with one change: P3 is also called when `agent_revision` is among the routed
+         actions but not first.
+       - Everything else is unchanged: system, prompts, model, policy, seeds and the LJ-1 references.
+       - P3 answers are recorded once and replayed. Every outcome is reported.
+     - *Reporting.* It is labelled exploratory and post hoc. It sits beside the frozen result and never replaces it.
+     - *Run (2026-11-27).* `llm_judge.py explore` wrote `llm-judge/summary/oracle_explore_llm_judge.json` and
+       `raw/oracle_steps_S3_explore.jsonl`. The frozen outputs are unchanged.
+       - P3 was asked 82 times about 8 distinct occurrences, with 8 live calls (recorded in
+         `llm-judge/recordings/api/*-refinements.json`).
+         - For 4 occurrences it returned no_generalization: the reading already requires no link.
+         - For 4 it proposed refinements excluding verb uses of *report* and *power*.
+       - 8 proposals were rejected by clause (a): the preview was incomplete, so the expectation was not checked.
+       - 28 were authorized. Their 26 verification queries all ended correct, and 0 changes were harmful.
+       - Accuracy after 60 judgments was 87.1% against 86.6% for S1: higher in 13 of the 25 seeds and lower in none.
+         The paired difference is +0.5 points, 95% CI [-0.1, 1.4]. ALC was 0.814 vs 0.811.
+
+## 2026-11-28 — Usability-study sessions start from a clean case
+
+316. **A study session may delete one case's governance history, and only when both the server and the URL ask for it.**
+     - *Why.* In the formative usability study every participant must start the Reddit "people" walkthrough from the
+       same state. Conventions, interpretations, compilations, challenges and decisions are stored with full version
+       history, so a page refresh shows everything a previous participant authorized.
+     - *Now.* `POST /api/reference-plans/cases/{id}/study-reset` (`app/reference_planner/study.py`) deletes that case's
+       conventions, interpretations, compilations, challenges and saved decisions with their versions, in one
+       transaction, and nothing of any other case. The page calls it before its first query when the URL has
+       `?study=fresh&plan=<case>` (`frontend/src/app/studyReset.ts`), so every load of that URL starts clean.
+     - *Prepared start.* `?study=prepared` (endpoint `?prepare=true`) clears the case and then authorizes its prepared
+       convention, proposed reading and accepted examples through the same path as View 3's authorization
+       (`study.PREPARED`; for Reddit "people", the recorded walkthrough of decision 290). The reading still awaits
+       approval. Participants author their own convention from an empty case (`fresh`, live compiler), then all continue
+       the repair tasks from the same prepared convention (`prepared`), whose recorded answers replay identically.
+     - *Guard.* The endpoint returns 403 unless the server runs with `STUDY_RESET_ENABLED=1` (default off). Without the
+       URL flag nothing is reset. Undo, revert and retract are unchanged and still append versions; this is the only path
+       that removes history, and it exists for study sessions, not for review work.
+     - *Tests.* `tests/test_study_reset.py` (refused when disabled; removes one case and its versions only; the prepared
+       start replaces a participant's convention, and a case without one is refused untouched) and
+       `src/app/studyReset.test.ts` (no flag, no call; the right case and mode; a refusal does not block the page).
+317. **The proposed reading is shown in plain words, grouped by what each part does to a mention.**
+     - *Why.* A first pilot of the usability study's Task 1 (stating intent) showed that the reading assumed
+       entity-linking vocabulary. A contextual target read "read from each occurrence's own context: chosen among
+       verified Wikidata candidates, or left unresolved", so a reader could not tell that the reading never committed to
+       the concept they had named. A model-written "must carry no link" requirement looked like a restatement of "not
+       covered", although once approved it is the basis for removing links (decision 306).
+     - *What.* View 3's reading (the `Reading` component, everywhere it appears) labels its rows
+       *Applies to* / *Links to*, and groups `semantic_requirements` by kind:
+       - *Only if*: applicability and target;
+       - *Not for*: exclusion;
+       - *Holds back*: abstention;
+       - *Removes links*: unlink, highlighted, with the note that approving lets matching mentions lose their link.
+     - *Links to* reads "Decided mention by mention: no single entity…" for a contextual target, and the entity's label
+       with its QID for a named one. The model's own target description moves to a tooltip and to Details.
+     - Coverage lines say what they count: the intent summary "sorts N mentions into K usages"; the deterministic scope
+       "applies to N of M mentions".
+     - Display only: no reading, compilation, authority rule or model prompt changes.
+     - *Tests.* `src/views/evidence-workbench/Reading.test.tsx`.
+
+## 2026-11-29 — EuroVis final evaluation: refinement eligibility, no-op challenges, execution failures, preview causes
+
+The refinement audit (2026-11-29) found that the diagnosis could not route a semantic-boundary disagreement to P3 when
+the reviewer expected an entity. It also found that an expected outcome equal to the plan was misread as a defect, and
+that some challenges diagnosed as semantic were really failures to execute a condition the reading already held.
+Preview diffs did not say why an occurrence changed. These are corrected here, before the final evaluation
+(`evaluation/eurovis/final-eval/`) is frozen. The changes were tested on development cases only.
+
+318. **A semantic boundary can expect an entity; a no-op challenge is not a defect; an existing condition that failed is not a missing one; every previewed change names its cause.**
+     - *Expected entity among the verified candidates → `semantic_applicability`.* When the reviewer expects an entity
+       (stated, or "keep the current annotation"), the entity was a verified candidate, and the selection read past it,
+       retrieval did its job. Read past means the selection chose another candidate, or chose `candidate_missing`
+       because it judged the referent to be something else. The disagreement is about what the convention's target
+       means here, so P3 is offered first, with the exact correction after it.
+       - This replaces the earlier ordering, where `candidate_missing` meant retrieval even when the expected entity was
+         a candidate.
+       - An expected entity outside the candidates is still `retrieval`.
+       - An abstention between candidates (`ambiguous` / `insufficient_evidence`) is still `incorrect_target`.
+     - *`no_discrepancy`.* A wrong-target challenge whose expected entity or NIL is what the plan already gives (or a
+       "keep" the plan already keeps) offers only `unresolved`. P3 refuses it.
+     - *`execution`.* An expected NIL where the reading already holds the convention's unlink rule is routed to the
+       one-occurrence correction (NIL correction first), never P3. This applies when the occurrence was withheld only
+       because its quotation could not be verified (`uncertain` with `unverified_evidence > 0`).
+     - *P3's answer carries `failure`.* The values are:
+       - `missing_condition` (a refinement);
+       - `existing_condition` (no generalization: the reading already covers it, so the selection or planner misapplied it);
+       - `unexecutable_refinement`.
+
+       It is added to the response only. The request, and so every recorded P3 answer's key, is unchanged.
+     - *Every what-if diff carries `cause`, and the summary carries `by_cause`.* The causes are:
+       - `added_requirement`: a requirement the refinement added was checked on the pinned reading and changed it;
+       - `reread`: the reading was asked again and its applicability changed;
+       - `reselection`: the applicability is unchanged but the selection was asked again and chose differently;
+       - `planner`: no contextual judgment changed.
+
+       The cause is a label for analysis, not a correctness claim.
+     - *The convention's explicit target is always a candidate.* A contextual target may name an entity in the authorized
+       convention's words or in the reading's target clause (e.g. "otherwise the general concept worker (Wikidata
+       Q327055)"). That entity now joins every in-scope occurrence's candidate set and is selected and verified like any
+       other (`interpretations.explicit_targets`).
+       - Before, it reached the candidates only when a search happened to find it; the audit found it missing for 38 of 129
+         noun occurrences.
+       - A deterministic target is unaffected.
+     - *Reproduction switch.* `REFERENCE_COMPAT_PRE_318=1` restores the pre-318 routing and candidate sets. With it, the
+       final study's 393 B2 rows replay identically on this code (verified 2026-11-29). The packages frozen before this
+       decision were an uncommitted working tree identified only by digests, so they are reproduced through the switch,
+       not by checking out a commit. Off by default.
+     - *Re-inference control.* With `REFERENCE_CONTEXTUAL_SALT` set, the salt enters the assessment and requirement-check
+       keys, so an unchanged reading is asked again instead of replayed. This is the variability baseline for `reread` /
+       `reselection`. When it is empty (the default), every key and recording is unchanged.
+     - *Table builder.* It has a predeclared population mode (`--value`, `--tables`, `--case-id`, `--max-cells`,
+       `--exclude`). That mode keeps cells whose header the source does not verify, and their header stays empty, never
+       `colN`. The renderer's "verified" mark stays truthful. The default label-blind mode is unchanged.
+     - *Text pipeline.* `text_dataset_bundle.py mewsli9_en --docids` extracts an explicit article list with the same
+       dump, cleaner and alignment as the hashed subset.
+     - *Limits.* The routing is still deterministic and reads no reason text. Whether an expected-entity boundary is a
+       missing condition is decided by P3 (`failure`), so a wrong P3 answer can misclassify it. Every such answer is
+       reported.
+     - *Tests.*
+       - `tests/test_refinement_eligibility.py` (development case `reddit-el-money`, synthetic traces);
+       - updated expectations in `tests/test_revision1_mechanisms.py` and `tests/test_final_corrections.py`;
+       - `tests/test_table_datasets.py` (missing headers stay missing);
+       - `tests/test_final_eval_experiment.py` (the five conditions, synthetic).

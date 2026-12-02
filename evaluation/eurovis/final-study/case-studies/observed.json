@@ -1,0 +1,358 @@
+{
+ "CS-A": {
+  "case": "reddit-el-children",
+  "challenge_input": {
+   "occurrence_id": "reddit:comment:dz6n92h:2",
+   "concern": "wrong_target",
+   "expected_action": "set_entity",
+   "expected_qid": "Q7569",
+   "expected_search": "child",
+   "reason": "The comment speaks of children in general ('stop interviewing children after traumatic events'), so the convention's general concept child applies."
+  },
+  "authorized": false,
+  "view1": true,
+  "view2": true,
+  "glyph_statuses": [
+   [
+    "reddit:post:bmw7jf:11",
+    "retained"
+   ],
+   [
+    "reddit:comment:eauht4s:11",
+    "retained"
+   ],
+   [
+    "reddit:comment:e86n0jg:2",
+    "retained"
+   ],
+   [
+    "reddit:comment:ee7i54c:2",
+    "retained"
+   ],
+   [
+    "reddit:post:bs4dor:0",
+    "retained"
+   ],
+   [
+    "reddit:comment:edpx0re:2",
+    "retained"
+   ],
+   [
+    "reddit:post:arngoz:4",
+    "retained"
+   ],
+   [
+    "reddit:comment:eefzmnn:1",
+    "retained"
+   ],
+   [
+    "reddit:post:bq847c:2",
+    "retained"
+   ],
+   [
+    "reddit:comment:ejs0nuw:1",
+    "retained"
+   ],
+   [
+    "reddit:post:9r2d2v:2",
+    "retained"
+   ],
+   [
+    "reddit:comment:dvp4chu:3",
+    "retained"
+   ],
+   [
+    "reddit:comment:dt2tige:4",
+    "retained"
+   ],
+   [
+    "reddit:comment:dz6n92h:2",
+    "changed"
+   ],
+   [
+    "reddit:comment:du1fvk7:3",
+    "retained"
+   ],
+   [
+    "reddit:comment:du8ekcb:11",
+    "retained"
+   ],
+   [
+    "reddit:comment:eml4bpx:4",
+    "retained"
+   ]
+  ],
+  "inspected": {
+   "reddit:comment:dt2tige:4": {
+    "action": "keep",
+    "proposed": null,
+    "current": "Child",
+    "stays": "stays as it is"
+   },
+   "reddit:comment:du8ekcb:11": {
+    "action": "withhold",
+    "proposed": null,
+    "current": "Child",
+    "stays": "withheld"
+   },
+   "reddit:comment:ee7i54c:2": {
+    "action": "withhold",
+    "proposed": null,
+    "current": "Child",
+    "stays": "withheld"
+   },
+   "reddit:post:9r2d2v:2": {
+    "action": "withhold",
+    "proposed": null,
+    "current": "NIL",
+    "stays": "withheld"
+   }
+  },
+  "challenged_before": {
+   "action": "set_entity",
+   "proposed": "Child",
+   "current": "NIL",
+   "stays": null
+  },
+  "diagnosis": {
+   "source": "incorrect_target",
+   "route": "target_correction",
+   "text": "Diagnosed: the wrong candidate was chosen → Set the right entity"
+  },
+  "options": [
+   "refinement-option-target_correction"
+  ],
+  "option_text": {
+   "refinement-distinction": null,
+   "option-expectation": null,
+   "refinement-option-agent_revision": null,
+   "refinement-option-exception": null,
+   "refinement-option-target_correction": "ASet the right entityPreviewReading your note…child (Q7569) · your expectationChild (Q10954511)Children (Q2606509)Children (Q27726177)Children (Q27959361)Children (Q28796866)autism (Q38404)children's writer (Q4853732)schoolchild (Q48942)Child: Care, Health and Development (Q5097678)Childe Hassam (Q737635)child abuse (Q167191)Search",
+   "refinement-option-nil_correction": null,
+   "refinement-option-withhold": null,
+   "p3-declined": null
+  },
+  "previews": {
+   "preview-target": {
+    "expectation": {
+     "status": "achieves",
+     "text": "Achieves what you expected: link it to the named entity."
+    },
+    "summary": "B1 target ±1"
+   }
+  }
+ },
+ "CS-B": {
+  "case": "mammotab-cycling",
+  "challenge_input": {
+   "occurrence_id": "mammotab:6TM94K4F:33:1",
+   "concern": "wrong_target",
+   "expected_action": "set_entity",
+   "expected_qid": "Q2215841",
+   "expected_search": "cycle sport",
+   "reason": "The cell is in the 'Sport' column of Olympic results (event: men's 100 km team time trial), so it denotes the sport, cycle sport."
+  },
+  "authorized": false,
+  "view1": true,
+  "view2": true,
+  "glyph_statuses": [
+   [
+    "mammotab:K7SWN3P5:14:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:79:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:75:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:17:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:78:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:13:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:16:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:40:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:41:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:76:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:43:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:80:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:39:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:19:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:38:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:10:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:11:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:37:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:42:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:74:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:77:0",
+    "retained"
+   ],
+   [
+    "mammotab:K7SWN3P5:18:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:12:0",
+    "changed"
+   ],
+   [
+    "mammotab:K7SWN3P5:15:0",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:33:1",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:64:1",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:63:1",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:59:1",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:61:1",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:62:1",
+    "changed"
+   ],
+   [
+    "mammotab:6TM94K4F:60:1",
+    "changed"
+   ],
+   [
+    "mammotab:HTYJ3NEL:19:1",
+    "changed"
+   ],
+   [
+    "mammotab:HTYJ3NEL:20:1",
+    "changed"
+   ],
+   [
+    "mammotab:HTYJ3NEL:21:1",
+    "changed"
+   ],
+   [
+    "mammotab:HTYJ3NEL:39:1",
+    "changed"
+   ],
+   [
+    "mammotab:HTYJ3NEL:54:1",
+    "retained"
+   ]
+  ],
+  "inspected": {
+   "mammotab:HTYJ3NEL:54:1": {
+    "action": "keep",
+    "proposed": null,
+    "current": "cycle sport",
+    "stays": "stays as it is"
+   },
+   "mammotab:K7SWN3P5:18:0": {
+    "action": "set_entity",
+    "proposed": "cycle sport",
+    "current": "cycling at the Summer Paralympics",
+    "stays": null
+   },
+   "mammotab:K7SWN3P5:42:0": {
+    "action": "set_entity",
+    "proposed": "cycle sport",
+    "current": "cycling at the Summer Paralympics",
+    "stays": null
+   }
+  },
+  "challenged_before": {
+   "action": "set_entity",
+   "proposed": "cycle sport",
+   "current": "cycling",
+   "stays": null
+  },
+  "diagnosis": {
+   "source": "incorrect_target",
+   "route": "target_correction",
+   "text": "Diagnosed: the wrong candidate was chosen → Set the right entity"
+  },
+  "options": [
+   "refinement-option-target_correction"
+  ],
+  "option_text": {
+   "refinement-distinction": null,
+   "option-expectation": null,
+   "refinement-option-agent_revision": null,
+   "refinement-option-exception": null,
+   "refinement-option-target_correction": "ASet the right entityPreviewReading your note…cycle sport (Q2215841) · your expectationcycling race (Q15091377)NSN Cycling Team (Q19726567)long-distance cycling route (Q353027)cycling (Q53121)cycling team season (Q53534649)cycling at the 2016 Summer Olympics (Q11889336)cycling team (Q1785271)Search",
+   "refinement-option-nil_correction": null,
+   "refinement-option-withhold": null,
+   "p3-declined": null
+  },
+  "previews": {
+   "preview-target": {
+    "expectation": {
+     "status": "achieves",
+     "text": "Achieves what you expected: link it to the named entity."
+    },
+    "summary": "B1 target ±1"
+   }
+  }
+ }
+}

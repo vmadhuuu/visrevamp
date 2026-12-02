@@ -1,0 +1,333 @@
+{
+ "_note": "Extension E-1 to the final study (evaluation/eurovis/final-study): one more held-out text dataset, Mewsli-9 English WikiNews. Written and frozen BEFORE building the population's cases, before any inference, and before any Mewsli-9 reference was read. The final study's own protocol, population, recordings and results are unchanged.",
+ "frozen_at": "2026-11-26T06:01:13+00:00",
+ "author": "first author (requested 2026-11-26), with the AI assistant applying the predeclared rules; every per-surface decision is listed below",
+ "why": "The paper reported two datasets. Every other dataset on disk was checked: AIDA CoNLL-YAGO and MSNBC are copyrighted text (provider inference forbidden); BioDivTab has no held-out baseline run (final-study protocol); ShadowLink and Mewsli-X have no baseline predictions and their mentions are proper names, which no convention template covers. Mewsli-9 has a ReFinED baseline and CC BY 2.5 text.",
+ "provider_authorization": {
+  "dataset": "mewsli9-en",
+  "decided_by": "first author, 2026-11-26 (in session: 'yeah can you add more datasets')",
+  "license": "English WikiNews 2019-01-01 dump, CC BY 2.5 (articles before 25 September 2005 public domain); attribute WikiNews",
+  "mechanism": "REFERENCE_PROVIDER_AUTHORIZED_DATASETS=mewsli9-en set for the extension's inference process only; the dataset manifest is not edited"
+ },
+ "code": {
+  "base_commit": "2edf7370d1ff0b977ecfd78eb965687888aceb56",
+  "source_sha256_16": {
+   "backend/app/reference_planner/intent.py": "bbf4d383ac9dba86",
+   "backend/app/reference_planner/compiler.py": "4ccd767cf9c29d4e",
+   "backend/app/reference_planner/contextual.py": "be8aecceae20e604",
+   "backend/app/reference_planner/compilation.py": "31b8dc17bc100e44",
+   "backend/app/reference_planner/refinement.py": "e40d183b4349a329",
+   "backend/app/reference_planner/interpretation.py": "6b7c2b8b01f477e1",
+   "backend/app/reference_planner/kg.py": "e55c01ef75551b16",
+   "backend/app/reference_planner/interpretations.py": "0b94ef78cbdf614c",
+   "backend/app/reference_planner/cases.py": "1bc84284309989a9",
+   "backend/app/api/reference_planner.py": "f9aae3ccb9cf6819",
+   "frontend/src/views/petal-graph/consequence/RefinementWorkspace.tsx": "08635220dadc5741",
+   "frontend/src/views/petal-graph/consequence/ConsequenceOverlay.tsx": "198c45cc5452c5e2",
+   "frontend/src/views/petal-graph/consequence/ChallengeDrawer.tsx": "b454f7337d777e71"
+  },
+  "note": "byte-identical to the final study's evaluated code (verified when this protocol was frozen)"
+ },
+ "model": {
+  "provider": "OpenAI Responses API, structured output",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "temperature": "provider default (not settable); no seed exists, so every answer is recorded by dependency key and replayed",
+  "prompt_versions": {
+   "intent": "intent-map-v3",
+   "fidelity": "intent-fidelity-v1",
+   "P1": "convention-compiler-v6+intent-v2",
+   "P2a": "contextual-assess-v2",
+   "P2b": "contextual-select-v2",
+   "P2_check": "contextual-requirement-v1",
+   "P3": "counterexample-refinement-v1"
+  },
+  "no_tuning": "No prompt, model, threshold or retrieval setting is changed for or during this study."
+ },
+ "population": {
+  "_principle": "Label-blind: the repository's own builders rank repair opportunities by the EXISTING annotator's inconsistency and uncertainty only (docs/decisions.md 268, 302). No benchmark gold, reference, model output or earlier result is read to choose cases. Cases are taken in rank order after those already used, subject to the predeclared inclusion rules below.",
+  "dataset": "Mewsli-9 English WikiNews subset (3000 articles, label-blind by hashed article id); baseline under repair = ReFinED aida_model (local), on the WikiNews authors' own link spans",
+  "builder": "backend/scripts/build_text_dataset_fixtures.py, label_blind_priority, MIN_MENTIONS = 3 (unchanged)",
+  "builder_limit": 250,
+  "ranks_considered": "16-164 (all eligible surfaces; ranks 1-15 are the repository's existing Mewsli-9 cases, excluded by R2)",
+  "inclusion_rules": "R1-R4 exactly as in final-study/protocol.json population.text.inclusion_rules; R4's Wikidata lookups by wbsearchentities on 2026-11-26",
+  "included": [
+   "army",
+   "atom",
+   "attorney-general",
+   "civil-war",
+   "coalition",
+   "coast-guard",
+   "earthquake",
+   "first-lady",
+   "foreign-minister",
+   "general-assembly",
+   "golf",
+   "golfer",
+   "independence",
+   "mayor",
+   "opera",
+   "oxygen",
+   "parliament",
+   "partnership",
+   "referendum",
+   "senate",
+   "senator",
+   "supreme-court"
+  ],
+  "excluded_with_rule": {
+   "england": "R1: proper name (place, organization, person, event, work or brand)",
+   "ipc": "R1: proper name (place, organization, person, event, work or brand)",
+   "2004": "R1: a year, not a common noun",
+   "sri-lanka": "R1: proper name (place, organization, person, event, work or brand)",
+   "new-york": "R1: proper name (place, organization, person, event, work or brand)",
+   "georgia": "R1: proper name (place, organization, person, event, work or brand)",
+   "italy": "R1: proper name (place, organization, person, event, work or brand)",
+   "2002": "R1: a year, not a common noun",
+   "commons": "R1: proper name in this corpus (short form of the House of Commons); the common noun sense does not occur",
+   "queensland-state-election": "R1: proper name (place, organization, person, event, work or brand)",
+   "renault": "R1: proper name (place, organization, person, event, work or brand)",
+   "argentina": "R1: proper name (place, organization, person, event, work or brand)",
+   "g8": "R1: proper name (place, organization, person, event, work or brand)",
+   "president": "R2: in the earlier gold-selected Reddit build (git history)",
+   "english": "R1: adjective, demonym or party/group name; no noun template applies",
+   "house-of-commons": "R1: proper name (place, organization, person, event, work or brand)",
+   "house-of-representatives": "R1: proper name (place, organization, person, event, work or brand)",
+   "itv": "R1: proper name (place, organization, person, event, work or brand)",
+   "2000": "R1: a year, not a common noun",
+   "japan": "R1: proper name (place, organization, person, event, work or brand)",
+   "winnie-the-pooh": "R1: proper name (place, organization, person, event, work or brand)",
+   "romania": "R1: proper name (place, organization, person, event, work or brand)",
+   "portugal": "R1: proper name (place, organization, person, event, work or brand)",
+   "1996": "R1: a year, not a common noun",
+   "conservative": "R1: adjective, demonym or party/group name; no noun template applies",
+   "greens": "R1: proper name (place, organization, person, event, work or brand)",
+   "socialist-party": "R1: proper name (place, organization, person, event, work or brand)",
+   "victoria": "R1: proper name (place, organization, person, event, work or brand)",
+   "japanese": "R1: adjective, demonym or party/group name; no noun template applies",
+   "liverpool": "R1: proper name (place, organization, person, event, work or brand)",
+   "1995": "R1: a year, not a common noun",
+   "1997": "R1: a year, not a common noun",
+   "civil-aviation-authority": "R1: proper name (place, organization, person, event, work or brand)",
+   "magnitude": "R4: Wikidata has no item for the everyday sense (size, importance); its items are the mathematical, seismic and astronomical magnitudes",
+   "noosa": "R1: proper name (place, organization, person, event, work or brand)",
+   "yala": "R1: proper name (place, organization, person, event, work or brand)",
+   "dublin": "R1: proper name (place, organization, person, event, work or brand)",
+   "spanish": "R1: adjective, demonym or party/group name; no noun template applies",
+   "titan": "R1: proper name (place, organization, person, event, work or brand)",
+   "charleston": "R1: proper name (place, organization, person, event, work or brand)",
+   "football": "R4: equally dominant senses (association, American, Australian, Canadian football), so no single general concept can be named",
+   "greek": "R1: adjective, demonym or party/group name; no noun template applies",
+   "milwaukee": "R1: proper name (place, organization, person, event, work or brand)",
+   "the-nation": "R1: proper name (place, organization, person, event, work or brand)",
+   "china": "R1: proper name (place, organization, person, event, work or brand)",
+   "bombardier": "R1: proper name (place, organization, person, event, work or brand)",
+   "conservatives": "R1: adjective, demonym or party/group name; no noun template applies",
+   "fiji": "R1: proper name (place, organization, person, event, work or brand)",
+   "granma": "R1: proper name (place, organization, person, event, work or brand)",
+   "labour-party": "R1: proper name (place, organization, person, event, work or brand)",
+   "medicare": "R1: proper name (place, organization, person, event, work or brand)",
+   "national-party": "R1: proper name (place, organization, person, event, work or brand)",
+   "social-democrats": "R1: proper name (place, organization, person, event, work or brand)",
+   "1999": "R1: a year, not a common noun",
+   "abc-news": "R1: proper name (place, organization, person, event, work or brand)",
+   "big-brother": "R1: proper name (place, organization, person, event, work or brand)",
+   "brisbane": "R1: proper name (place, organization, person, event, work or brand)",
+   "dalai-lama": "R1: proper name (place, organization, person, event, work or brand)",
+   "liberal": "R1: adjective, demonym or party/group name; no noun template applies",
+   "malaysian-grand-prix": "R1: proper name (place, organization, person, event, work or brand)",
+   "national-assembly": "R4: wbsearchentities returns only specific legislatures; no general-concept item for the word",
+   "paris": "R1: proper name (place, organization, person, event, work or brand)",
+   "scarborough": "R1: proper name (place, organization, person, event, work or brand)",
+   "springfield": "R1: proper name (place, organization, person, event, work or brand)",
+   "subway": "R4: unrelated senses equally dominant (rapid transit; pedestrian underpass) besides the Subway restaurant chain",
+   "south-africa": "R1: proper name (place, organization, person, event, work or brand)",
+   "ferrari": "R1: proper name (place, organization, person, event, work or brand)",
+   "indonesia": "R1: proper name (place, organization, person, event, work or brand)",
+   "saudi-arabia": "R1: proper name (place, organization, person, event, work or brand)",
+   "spain": "R1: proper name (place, organization, person, event, work or brand)",
+   "mexico": "R1: proper name (place, organization, person, event, work or brand)",
+   "muslim": "R1: adjective, demonym or party/group name; no noun template applies",
+   "sweden": "R1: proper name (place, organization, person, event, work or brand)",
+   "texas": "R1: proper name (place, organization, person, event, work or brand)",
+   "ukraine": "R1: proper name (place, organization, person, event, work or brand)",
+   "bbc-news": "R1: proper name (place, organization, person, event, work or brand)",
+   "detroit": "R1: proper name (place, organization, person, event, work or brand)",
+   "malaysia": "R1: proper name (place, organization, person, event, work or brand)",
+   "movement-for-democratic-change": "R1: proper name (place, organization, person, event, work or brand)",
+   "wall-street": "R1: proper name (place, organization, person, event, work or brand)",
+   "atlanta": "R1: proper name (place, organization, person, event, work or brand)",
+   "jordan": "R1: proper name (place, organization, person, event, work or brand)",
+   "mercedes": "R1: proper name (place, organization, person, event, work or brand)",
+   "vienna": "R1: proper name (place, organization, person, event, work or brand)",
+   "vietnam": "R1: proper name (place, organization, person, event, work or brand)",
+   "captain": "R4: equally dominant senses (military rank, team captain, ship's captain), so no single general concept can be named",
+   "chinese": "R1: adjective, demonym or party/group name; no noun template applies",
+   "democrats": "R1: proper name (place, organization, person, event, work or brand)",
+   "hamilton": "R1: proper name (place, organization, person, event, work or brand)",
+   "italian": "R1: adjective, demonym or party/group name; no noun template applies",
+   "korea": "R1: proper name (place, organization, person, event, work or brand)",
+   "turkey": "R1: proper name (place, organization, person, event, work or brand)",
+   "united-arab-emirates": "R1: proper name (place, organization, person, event, work or brand)",
+   "abc": "R1: proper name (place, organization, person, event, work or brand)",
+   "aboriginal": "R1: adjective, demonym or party/group name; no noun template applies",
+   "alexandria": "R1: proper name (place, organization, person, event, work or brand)",
+   "bahrain": "R1: proper name (place, organization, person, event, work or brand)",
+   "bbc-one": "R1: proper name (place, organization, person, event, work or brand)",
+   "chicago": "R1: proper name (place, organization, person, event, work or brand)",
+   "civil-rights": "R4: two Wikidata items for the same general sense (Q191600, Q25447176), so no single general concept can be named",
+   "czech-republic": "R1: proper name (place, organization, person, event, work or brand)",
+   "democratic-party": "R1: proper name (place, organization, person, event, work or brand)",
+   "free-democrats": "R1: proper name (place, organization, person, event, work or brand)",
+   "hindu": "R1: adjective, demonym or party/group name; no noun template applies",
+   "hollywood": "R1: proper name (place, organization, person, event, work or brand)",
+   "hong-kong": "R1: proper name (place, organization, person, event, work or brand)",
+   "london": "R1: proper name (place, organization, person, event, work or brand)",
+   "middlesbrough": "R1: proper name (place, organization, person, event, work or brand)",
+   "milan": "R1: proper name (place, organization, person, event, work or brand)",
+   "narathiwat": "R1: proper name (place, organization, person, event, work or brand)",
+   "ndp": "R1: proper name (place, organization, person, event, work or brand)",
+   "newcastle": "R1: proper name (place, organization, person, event, work or brand)",
+   "pacific-highway": "R1: proper name (place, organization, person, event, work or brand)",
+   "qatar": "R1: proper name (place, organization, person, event, work or brand)",
+   "republicans": "R1: proper name (place, organization, person, event, work or brand)",
+   "sydney-fc": "R1: proper name (place, organization, person, event, work or brand)",
+   "uruguay": "R1: proper name (place, organization, person, event, work or brand)",
+   "uzbekistan": "R1: proper name (place, organization, person, event, work or brand)",
+   "wales": "R1: proper name (place, organization, person, event, work or brand)",
+   "wimbledon": "R1: proper name (place, organization, person, event, work or brand)",
+   "finnish": "R1: adjective, demonym or party/group name; no noun template applies",
+   "greenland": "R1: proper name (place, organization, person, event, work or brand)",
+   "rolls-royce": "R1: proper name (place, organization, person, event, work or brand)",
+   "tajikistan": "R1: proper name (place, organization, person, event, work or brand)",
+   "tibet": "R1: proper name (place, organization, person, event, work or brand)",
+   "oval": "R1: proper name in this corpus (The Oval) and otherwise an adjective",
+   "warren-street": "R1: proper name (place, organization, person, event, work or brand)"
+  },
+  "pronoun_cases": [],
+  "case_inputs_noun_concepts": {
+   "parliament": [
+    "Q35749",
+    "parliament"
+   ],
+   "earthquake": [
+    "Q7944",
+    "earthquake"
+   ],
+   "partnership": [
+    "Q728646",
+    "partnership"
+   ],
+   "army": [
+    "Q37726",
+    "army"
+   ],
+   "mayor": [
+    "Q30185",
+    "mayor"
+   ],
+   "first-lady": [
+    "Q203184",
+    "First Lady"
+   ],
+   "attorney-general": [
+    "Q1501926",
+    "attorney general"
+   ],
+   "supreme-court": [
+    "Q190752",
+    "supreme court"
+   ],
+   "civil-war": [
+    "Q8465",
+    "civil war"
+   ],
+   "independence": [
+    "Q37055",
+    "independence"
+   ],
+   "coast-guard": [
+    "Q1353040",
+    "coast guard"
+   ],
+   "foreign-minister": [
+    "Q7330070",
+    "foreign minister"
+   ],
+   "referendum": [
+    "Q43109",
+    "referendum"
+   ],
+   "coalition": [
+    "Q124964",
+    "coalition"
+   ],
+   "general-assembly": [
+    "Q2100614",
+    "general assembly"
+   ],
+   "golf": [
+    "Q5377",
+    "golf"
+   ],
+   "golfer": [
+    "Q11303721",
+    "golfer"
+   ],
+   "opera": [
+    "Q1344",
+    "opera"
+   ],
+   "oxygen": [
+    "Q629",
+    "oxygen"
+   ],
+   "senate": [
+    "Q2570643",
+    "senate"
+   ],
+   "senator": [
+    "Q15686806",
+    "senator"
+   ],
+   "atom": [
+    "Q9121",
+    "atom"
+   ]
+  },
+  "source_split": "article level: occurrences in an article used by any earlier Mewsli-9 case (current fixtures and git history) are dropped; a case left with fewer than 3 occurrences is dropped"
+ },
+ "convention_templates": {
+  "_rule": "The final study's noun template, with one dataset-specific substitution: 'in the comment or its thread' -> 'in the news article'. No other wording changes; no pronoun or table cases.",
+  "noun": {
+   "statement": "“{surface}” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept {concept_label} (Wikidata {concept_qid}). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+   "applies_when": "the word {surface}",
+   "granularity": "the entity referred to; the general concept only for the general sense",
+   "authority": "",
+   "exceptions": "interjections, forms of address and idioms"
+  }
+ },
+ "conditions_6_1": {
+  "B0_existing": "The recorded annotation under repair: ReFinED (text), GRASP (tables). Resulting annotation = the baseline label.",
+  "B1_fixed_target": "Noun conventions only: the convention's named general concept, compiled deterministically (no model) wherever B2's frozen reading's scope predicates hold; resulting annotation = that concept where the plan proposes it, else the baseline. Not defined for pronoun or table conventions, which name no fixed target; it is never invented for them.",
+  "B2_convera_automatic": "The final pipeline, no human feedback: intent recovery -> P1 reading with the intent -> fidelity check -> the intent applied with NO reviewer approval (flagged items stay withheld) -> P2a/P2b contextual inference with verified Wikidata candidates and the one recovery pass -> planning with actions keep / outside_scope / set_entity / set_nil / withhold. Run live ONCE per case, recorded, and every number is recomputed by offline replay. Resulting annotation: set_entity -> the proposed entity; set_nil -> NIL; keep, outside_scope, withhold -> the baseline label retained.",
+  "historical_context": "Revision 1's O vs R benchmark-agreement results are cited only as earlier, separate evidence on different cases; they are never pooled with this study."
+ },
+ "metrics_6_1": {
+  "resulting_annotation": "per condition, as defined in conditions_6_1",
+  "repair_precision": "changes (resulting != baseline) whose resulting annotation is correct / changes with a decidable reference",
+  "error_correction_recall": "occurrences whose baseline is incorrect and whose resulting annotation is correct / occurrences with a decidable reference whose baseline is incorrect",
+  "final_accuracy": "occurrences whose resulting annotation is correct / occurrences with a decidable reference",
+  "harmful_changes": "occurrences whose baseline is correct and whose resulting annotation is incorrect (absolute count)",
+  "coverage": "B2: (set_entity + set_nil + keep) / all occurrences, where keep is the planner's affirmative judgement that the current link already is the convention's target. outside_scope (the convention does not govern the occurrence; the current link stays) and withhold (abstention) are reported separately and NOT counted as resolved. B1: occurrences where it proposes or confirms the named concept / all noun occurrences. B0: not a decision procedure; reported as 'n/a' (every occurrence carries its baseline label by construction).",
+  "reference_independent_now": "action distribution, coverage, abstention by source, change rate, NIL proposals, evidence grounding (cited quotations verify against the source and the target id has a label in the recorded Wikidata facts), fidelity flags, B1-B2 disagreement",
+  "supporting": "candidate recall@k (the reference entity among the first k verified candidates, k = 1, 3, 5, all) and selection accuracy when the reference is present, where P2a judged the convention applies; computed against the adjudicated reference when it exists, and separately, labelled 'benchmark', against the benchmark",
+  "uncertainty": "Wilson 95% intervals for single proportions; for pooled metrics a cluster bootstrap over conventions (2000 resamples, seed 20261121) to account for occurrences clustered within conventions (and documents/tables nested in them). Text and tables are always reported separately. F1 is NOT reported: B2 abstains by design and the references are convention-relative, so a linking F1 would mix policies.",
+  "failure_categories": "for every incorrect B2 resulting annotation with a reference, one of: intent mismatch (the frozen reading departs from the convention's words), wrong contextual target (the reference was among the verified candidates; another was selected), missing candidate (the reference was not among the verified candidates), incorrect granularity (the selected entity is a broader/narrower entity of the reference), unsupported evidence (proposal whose cited evidence does not verify), incorrect NIL or abstention (NIL proposed where an entity is the reference, or withheld/outside_scope where the baseline is wrong and the reference is decidable). Assigned by a script from the trace where mechanical; the rest are listed for the human reviewers."
+ },
+ "references": {
+  "benchmark": "Mewsli-9 links (the WikiNews authors' own links resolved to Wikidata): post hoc, secondary only, never Table 1 references",
+  "convention_relative": "author-adjudicated, as amendment SA-1 (single author, assisted by AI suggestions, never called independent): a sheet R3 with every extension occurrence, built only after inference"
+ },
+ "stopping_rules": "One live inference run; a recorded answer is never re-sampled; no prompt, model, threshold or retrieval change; results are reported whatever they are."
+}

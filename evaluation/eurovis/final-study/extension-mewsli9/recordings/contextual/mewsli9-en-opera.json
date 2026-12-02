@@ -1,0 +1,106 @@
+{
+ "checks": {},
+ "choices": {
+  "be16e0a75c3ccd683dc4c3c9": {
+   "decision": "select",
+   "entity_id": "Q41242",
+   "evidence": [
+    "document_title: New version of Opera web browser released",
+    "“Opera 8 for Windows and Linux was released yesterday.”",
+    "“The Opera browser is considered by many to be fast, small and standards-compliant.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-8464:1",
+   "reason": "In the product/version designation “Opera 8,” Opera denotes the Opera web browser, matching Q41242."
+  },
+  "e5ae57f13a345ae3fea177fc": {
+   "decision": "select",
+   "entity_id": "Q1344",
+   "evidence": [
+    "“banned car radios and certain performing arts like opera and ballet”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-19475:2",
+   "reason": "The mention refers generically to opera as a performing art, matching the general concept Q1344."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "36fc45a48ea90d96f7b92070": {
+   "applicability": "applies",
+   "contextual_meaning": "Opera denotes the Opera web browser in the product/version designation “Opera 8.”",
+   "evidence": [
+    "New version of Opera web browser released",
+    "Opera 8 for Windows and Linux was released yesterday.",
+    "The Opera browser is considered by many to be fast, small and standards-compliant."
+   ],
+   "intended_target_description": "The Opera web browser, specifically its Opera 8 release for Windows and Linux.",
+   "occurrence_id": "mewsli:en-8464:1",
+   "retrieval_hints": {
+    "attributes": [
+     "version 8",
+     "released for Windows and Linux"
+    ],
+    "names": [
+     "Opera",
+     "Opera 8",
+     "Opera web browser"
+    ],
+    "relationships": [
+     "associated with Opera Software"
+    ],
+    "types": [
+     "web browser",
+     "software product"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6447b19cd958f4c2c99ad0b9": {
+   "applicability": "applies",
+   "contextual_meaning": "Opera as a performing art in general, listed alongside ballet.",
+   "evidence": [
+    "banned car radios and certain performing arts like opera and ballet"
+   ],
+   "intended_target_description": "The general concept and performing art of opera.",
+   "occurrence_id": "mewsli:en-19475:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "opera"
+    ],
+    "relationships": [
+     "listed alongside ballet"
+    ],
+    "types": [
+     "performing art",
+     "art form"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9d371613b35b2f1e62447a71": {
+   "applicability": "uncertain",
+   "contextual_meaning": "A particular opera created in Klingon, but the excerpt does not provide its title or otherwise establish which work it is.",
+   "evidence": [
+    "The Klingon Terran Research Ensemble in the Netherlands created an opera in Klingon."
+   ],
+   "intended_target_description": "An unidentified Klingon-language opera created by the Klingon Terran Research Ensemble in the Netherlands.",
+   "occurrence_id": "mewsli:en-146601:14",
+   "retrieval_hints": {
+    "attributes": [
+     "created in Klingon"
+    ],
+    "names": [],
+    "relationships": [
+     "created by the Klingon Terran Research Ensemble in the Netherlands"
+    ],
+    "types": [
+     "opera",
+     "Klingon-language work"
+    ]
+   },
+   "uncertainty_reason": "The mention denotes a particular work, but the supplied context does not establish the work's identity, so the convention requires it to remain unlinked."
+  }
+ }
+}

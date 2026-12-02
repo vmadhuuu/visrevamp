@@ -1,0 +1,308 @@
+{
+ "checks": {},
+ "choices": {
+  "16029a72d9373afce2b6bc84": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "I'm gonna be the one in prison for murder."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e6dki1q:2",
+   "reason": "The speaker refers to incarceration in general as the anticipated consequence of murder."
+  },
+  "581434fcd67746d0d4cbc2a8": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "Just 3 months in prison leads to reduced self-control, measured as increased risk taking and reduced attentional performance."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7w42kd:0",
+   "reason": "The mention refers generically to time spent incarcerated."
+  },
+  "5eb4ab81637b6668b9aa5627": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "Indiana man, 34, who impregnated 10-year-old girl, gets over 100 years in prison"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:9hows8:2",
+   "reason": "The mention denotes incarceration imposed as a sentence rather than a particular prison facility."
+  },
+  "9b7dce10db2b31f84ec318e5": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "Cardinal George Pell has been sentenced to six years in prison for the sexual abuse of two choir boys in the 1990s"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:b0f9kx:2",
+   "reason": "The mention refers generally to incarceration as a six-year punishment, and the convention directs general uses to Q40357."
+  },
+  "a24759ed432d5f4bbb4e4d18": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "now you have to go to prison because you just couldn't resist joining Donald Trumps campaign for a few months until you got fired."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:duoe6jc:7",
+   "reason": "The mention refers generally to anticipated incarceration, with no particular facility identified."
+  },
+  "cc0d522a3c663ea11631eae6": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "No Prison for Grandson of Ex-Virginia Governor in Rape Case"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:93k81w:0",
+   "reason": "The headline refers to custodial punishment in general, with no specific institution named."
+  },
+  "cd04c29ecfd2dac276f346d8": {
+   "decision": "select",
+   "entity_id": "Q40357",
+   "evidence": [
+    "Larry Nassar sentenced to 175 years in prison on multiple counts."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7sosi8:2",
+   "reason": "The mention denotes incarceration as a criminal sentence, not a named facility."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0bb8c643fdb3416af4fc66cd": {
+   "applicability": "applies",
+   "contextual_meaning": "Prison denotes incarceration imposed as a sentence of more than 100 years, rather than a particular facility.",
+   "evidence": [
+    "Indiana man, 34, who impregnated 10-year-old girl, gets over 100 years in prison"
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:post:9hows8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "criminal punishment",
+     "sentence exceeding 100 years"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "sentence imposed on a 34-year-old Indiana man"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "3de88bc296050341a3b72d0a": {
+   "applicability": "applies",
+   "contextual_meaning": "The speaker says they would be incarcerated for committing murder; no particular facility is specified.",
+   "evidence": [
+    "I'm gonna be the one in prison for murder."
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:comment:e6dki1q:2",
+   "retrieval_hints": {
+    "attributes": [
+     "confinement as punishment for murder"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "hypothetical future condition of the speaker"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4334d814ea2065d7c3d6218c": {
+   "applicability": "applies",
+   "contextual_meaning": "Prison denotes the custodial punishment that was not imposed in a rape case; no specific institution is named.",
+   "evidence": [
+    "No Prison for Grandson of Ex-Virginia Governor in Rape Case"
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:post:93k81w:0",
+   "retrieval_hints": {
+    "attributes": [
+     "punishment not imposed in a rape case"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "not imposed on the grandson of an ex-Virginia governor"
+    ],
+    "types": [
+     "general concept",
+     "custodial punishment",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5f394929e46d08e65cbff3d9": {
+   "applicability": "applies",
+   "contextual_meaning": "Prison refers generically to a period of incarceration studied for its effects on self-control.",
+   "evidence": [
+    "Just 3 months in prison leads to reduced self-control, measured as increased risk taking and reduced attentional performance."
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:post:7w42kd:0",
+   "retrieval_hints": {
+    "attributes": [
+     "three-month period of confinement",
+     "associated with reduced self-control in the reported finding"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "condition experienced by prisoners before release"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "66b8da425129e0fb7a8628dd": {
+   "applicability": "applies",
+   "contextual_meaning": "A wish that the person discussed remain incarcerated until death, with no particular facility named.",
+   "evidence": [
+    "I hope this monster dies in prison."
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:comment:ehaawg0:6",
+   "retrieval_hints": {
+    "attributes": [
+     "penal confinement",
+     "confinement lasting until death"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "desired place or condition of death for the person discussed"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8073047fa9540365194727a0": {
+   "applicability": "applies",
+   "contextual_meaning": "A prediction that George Zimmerman will eventually be incarcerated, without reference to a specific facility.",
+   "evidence": [
+    "George Zimmerman is one of those guys that you just know is going to end up in prison. The question is, for what?"
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:comment:dylq07i:1",
+   "retrieval_hints": {
+    "attributes": [
+     "anticipated incarceration"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "predicted future condition of George Zimmerman"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c3fa1c506b978ad9e2b3d92e": {
+   "applicability": "applies",
+   "contextual_meaning": "“Prison” refers generally to incarceration as the punishment imposed by a six-year sentence, not to a particular correctional facility.",
+   "evidence": [
+    "Cardinal George Pell has been sentenced to six years in prison for the sexual abuse of two choir boys in the 1990s "
+   ],
+   "intended_target_description": "The general concept of prison.",
+   "occurrence_id": "reddit:post:b0f9kx:2",
+   "retrieval_hints": {
+    "attributes": [
+     "place or condition of incarceration",
+     "associated with a six-year criminal sentence"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "sentence imposed on Cardinal George Pell"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e3465eb826eaa483bd0e7bfe": {
+   "applicability": "applies",
+   "contextual_meaning": "Prison denotes incarceration imposed on Larry Nassar as a 175-year criminal sentence, not a named facility.",
+   "evidence": [
+    "Larry Nassar sentenced to 175 years in prison on multiple counts."
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:post:7sosi8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "criminal punishment",
+     "175-year sentence"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "sentence imposed on Larry Nassar on multiple counts"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fd080a914db9d0e54c894429": {
+   "applicability": "applies",
+   "contextual_meaning": "Ordinary incarceration anticipated as the consequence of illegal conduct; no particular correctional facility is identified.",
+   "evidence": [
+    "now you have to go to prison because you just couldn't resist joining Donald Trumps campaign for a few months until you got fired."
+   ],
+   "intended_target_description": "The general concept of prison or incarceration.",
+   "occurrence_id": "reddit:comment:duoe6jc:7",
+   "retrieval_hints": {
+    "attributes": [
+     "punitive confinement following illegal conduct"
+    ],
+    "names": [
+     "prison"
+    ],
+    "relationships": [
+     "anticipated destination or condition of the person addressed after joining Donald Trumps campaign"
+    ],
+    "types": [
+     "general concept",
+     "place or condition of incarceration"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

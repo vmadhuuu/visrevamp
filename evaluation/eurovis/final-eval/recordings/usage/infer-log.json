@@ -1,0 +1,186 @@
+{
+ "cases": {
+  "mewsli9-en-governor-eval": {
+   "occurrences": 58,
+   "seconds": 66.2,
+   "timing": {
+    "intent": 16.572,
+    "P1": 10.452,
+    "fidelity": 7.027
+   },
+   "contextual": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 58,
+    "calls": 17,
+    "cached": 0,
+    "selected": 53,
+    "unanswered": 0,
+    "recovery_runs": 4,
+    "recovered": 1,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 16.572,
+     "input_tokens": 5349.0,
+     "output_tokens": 1145.0,
+     "reasoning_tokens": 384.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.451,
+     "input_tokens": 4157.0,
+     "output_tokens": 824.0,
+     "reasoning_tokens": 386.0,
+     "cached_input_tokens": 0.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 7.026,
+     "input_tokens": 947.0,
+     "output_tokens": 562.0,
+     "reasoning_tokens": 221.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 8.0,
+     "seconds": 76.118,
+     "input_tokens": 22423.0,
+     "output_tokens": 9857.0,
+     "reasoning_tokens": 1630.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 9.0,
+     "seconds": 50.92300000000001,
+     "input_tokens": 57500.0,
+     "output_tokens": 4771.0,
+     "reasoning_tokens": 195.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "proposed_by": {
+    "kind": "agent",
+    "model": "gpt-5.6-sol",
+    "prompt_version": "convention-compiler-v6+intent-v2",
+    "relations_checked": false,
+    "unsupported": []
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 52,
+     "not_eligible": 5,
+     "no_change": 1
+    },
+    "proposed_changes": 52,
+    "actions": {
+     "set_entity": 52,
+     "withhold": 5,
+     "keep": 1
+    }
+   }
+  },
+  "mammotab-liberal-eval": {
+   "occurrences": 118,
+   "seconds": 64.1,
+   "timing": {
+    "intent": 12.759,
+    "P1": 7.646,
+    "fidelity": 3.521
+   },
+   "contextual": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 118,
+    "calls": 21,
+    "cached": 0,
+    "selected": 48,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 12.757,
+     "input_tokens": 4843.0,
+     "output_tokens": 1674.0,
+     "reasoning_tokens": 404.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 7.643,
+     "input_tokens": 3883.0,
+     "output_tokens": 595.0,
+     "reasoning_tokens": 211.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.52,
+     "input_tokens": 865.0,
+     "output_tokens": 223.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 15.0,
+     "seconds": 187.018,
+     "input_tokens": 43983.0,
+     "output_tokens": 26514.0,
+     "reasoning_tokens": 4782.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 6.0,
+     "seconds": 42.388000000000005,
+     "input_tokens": 46479.0,
+     "output_tokens": 4651.0,
+     "reasoning_tokens": 274.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "proposed_by": {
+    "kind": "agent",
+    "model": "gpt-5.6-sol",
+    "prompt_version": "convention-compiler-v6+intent-v2",
+    "relations_checked": false,
+    "unsupported": []
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 70,
+     "no_change": 45,
+     "eligible": 3
+    },
+    "proposed_changes": 3,
+    "actions": {
+     "withhold": 70,
+     "keep": 45,
+     "set_entity": 3
+    }
+   }
+  }
+ }
+}

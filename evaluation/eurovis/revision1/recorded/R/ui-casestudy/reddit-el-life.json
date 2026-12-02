@@ -1,0 +1,279 @@
+{
+ "checks": {},
+ "choices": {
+  "735bc6ad00c26f79b8b24ab7": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "The Role of Luck in Life Success Is Far Greater Than We Realized"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:826s5x:2",
+   "reason": "“Life” identifies the general domain of lived existence in which success occurs, not a named entity; Q3 applies."
+  },
+  "8ddd51205ac6fff3e15cc38a": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "I mean in terms of the potential loss of life on both sides"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ehdq3sq:0",
+   "reason": "“Loss of life” denotes living existence generally and does not name a specific entity, so Q3 applies."
+  },
+  "8e07031886e541d602b3a317": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "People with more wealth tend to report being happier with life, according to a new psychological study of more than 4,000 millionaires."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7ylx3m:4",
+   "reason": "“Life” refers generally to human lived existence as the object of happiness, so the convention specifies Q3."
+  },
+  "9a270c6f72b85be1ee9190c9": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "Man’s life ‘destroyed’ following classmate’s false rape allegation"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8vofqg:1",
+   "reason": "“Life” denotes the unnamed man’s lived existence rather than a distinct named entity, so the convention specifies Q3."
+  },
+  "be36eab47f8490bf43ddd5ff": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "This man died doing his job, as he was also a school security guard, giving his life for the safety of the students"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:duapk27:10",
+   "reason": "“Life” denotes the coach’s living existence, which he sacrificed; under the convention this general sense links to life (Q3)."
+  },
+  "d822da005928a76108f184ea": {
+   "decision": "select",
+   "entity_id": "Q3",
+   "evidence": [
+    "Former New York Giants linebacker and Montana State star Corey Widmer has declined his nomination to the Montana Football Hall of Fame, saying the sport ''destroyed my life.''"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:87icrb:8",
+   "reason": "“My life” means Corey Widmer’s lived existence or overall circumstances; under the convention this general sense links to Q3."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0cc3e3bc86aed146c88fc7ee": {
+   "applicability": "applies",
+   "contextual_meaning": "Human life as the domain in which success occurs; “Life Success” means success in life rather than a named work or organization.",
+   "evidence": [
+    "The Role of Luck in Life Success Is Far Greater Than We Realized"
+   ],
+   "intended_target_description": "Life in the general sense of human lived existence.",
+   "occurrence_id": "reddit:post:826s5x:2",
+   "retrieval_hints": {
+    "attributes": [
+     "domain of success"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "success in life is influenced by luck"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "36d806b0c075dea7e8651b56": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Part of the conventional expression “never wished for anything harder in my life,” emphasizing that the speaker has never wished more strongly; it does not independently denote an entity.",
+   "evidence": [
+    "Holy shit I've never wished for anything harder in my life."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dth8ass:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "38eb2a32477ad90a9abad3c7": {
+   "applicability": "applies",
+   "contextual_meaning": "Life generally as the object of a person’s happiness or satisfaction.",
+   "evidence": [
+    "People with more wealth tend to report being happier with life, according to a new psychological study of more than 4,000 millionaires."
+   ],
+   "intended_target_description": "Life in the general sense of human lived existence.",
+   "occurrence_id": "reddit:post:7ylx3m:4",
+   "retrieval_hints": {
+    "attributes": [
+     "object of reported happiness"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "evaluated by people with differing levels and sources of wealth"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "463a6bd0e0007f44f7bf7886": {
+   "applicability": "applies",
+   "contextual_meaning": "Living existence considered collectively in the prospect of deaths on both sides of a conflict.",
+   "evidence": [
+    "I mean in terms of the potential loss of life on both sides"
+   ],
+   "intended_target_description": "Life in the general sense of living existence.",
+   "occurrence_id": "reddit:comment:ehdq3sq:0",
+   "retrieval_hints": {
+    "attributes": [
+     "potentially lost on both sides"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4e62d01e6f79696f92771d33": {
+   "applicability": "applies",
+   "contextual_meaning": "The shooter’s living existence, which she ended by suicide.",
+   "evidence": [
+    "The chief confirmed the shooter wounded 3 people before taking her own life."
+   ],
+   "intended_target_description": "Life in the general sense of living existence, specifically the shooter’s life.",
+   "occurrence_id": "reddit:comment:dwr5hox:13",
+   "retrieval_hints": {
+    "attributes": [
+     "living existence",
+     "ended by the shooter herself"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "possessed by the shooter"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "56e8f5bd556d1f3f7c9d43e7": {
+   "applicability": "applies",
+   "contextual_meaning": "A person’s life or everyday existence being dominated by video games; it does not name the video game titled Life.",
+   "evidence": [
+    "When video games rule your life, ain't no time for you to go out and buy a gun then shoot up the neighborhood."
+   ],
+   "intended_target_description": "Life in the general sense of a person’s lived existence.",
+   "occurrence_id": "reddit:comment:dvh0xor:3",
+   "retrieval_hints": {
+    "attributes": [
+     "a person's lived existence",
+     "described as being ruled by video games"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "606949be040bf810b2dbf7e9": {
+   "applicability": "applies",
+   "contextual_meaning": "The living existence of the school coach, which he sacrificed while protecting students.",
+   "evidence": [
+    "This man died doing his job, as he was also a school security guard, giving his life for the safety of the students"
+   ],
+   "intended_target_description": "Life in the general sense of living existence, specifically the coach’s life that ended through his sacrifice.",
+   "occurrence_id": "reddit:comment:duapk27:10",
+   "retrieval_hints": {
+    "attributes": [
+     "living existence",
+     "sacrificed for the safety of students"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "possessed by the school football coach and security guard"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "623ca70c23ca051248ba338d": {
+   "applicability": "applies",
+   "contextual_meaning": "Corey Widmer’s lived existence or overall personal circumstances, which he says football severely harmed.",
+   "evidence": [
+    "Former New York Giants linebacker and Montana State star Corey Widmer has declined his nomination to the Montana Football Hall of Fame, saying the sport ''destroyed my life.''"
+   ],
+   "intended_target_description": "Life in the general sense of a person’s lived existence, specifically Corey Widmer’s life.",
+   "occurrence_id": "reddit:post:87icrb:8",
+   "retrieval_hints": {
+    "attributes": [
+     "lived existence described as destroyed by football"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "possessed by Corey Widmer",
+     "harmed by participation in football"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8a66d9ff4de2a71a4c1cedc9": {
+   "applicability": "applies",
+   "contextual_meaning": "“life” refers to the man’s living or personal existence as having been severely harmed, rather than naming a distinct work, event, organization, person, or group. Under the convention, this takes the general concept of life.",
+   "evidence": [
+    "Man’s ",
+    "life",
+    " ‘destroyed’ following classmate’s false rape allegation "
+   ],
+   "intended_target_description": "The general concept of life, in the sense of the unnamed man’s living or personal existence.",
+   "occurrence_id": "reddit:post:8vofqg:1",
+   "retrieval_hints": {
+    "attributes": [
+     "the man’s life is described as ‘destroyed’"
+    ],
+    "names": [
+     "life"
+    ],
+    "relationships": [
+     "associated with the unnamed man",
+     "described as harmed following a classmate’s false rape allegation"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

@@ -1,0 +1,201 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "mammotab-fargo",
+ "condition": "R",
+ "convention": {
+  "statement": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Fargo",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Fargo,” use the column header, caption, and remaining row context to identify the specific same-named entity denoted by the cell. If the table context is inconclusive, leave the existing annotation unchanged.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Fargo"
+    ],
+    "clause": "cells whose value is Fargo",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Fargo” in its table, determined from the column header, caption, and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the “Fargo” cell denotes, leave the cell as it is.",
+  "assumptions": [
+   {
+    "text": "“The cell stays as it is” is interpreted as abstaining from a repair and preserving the cell’s current annotation, rather than requiring the cell to be unlinked.",
+    "clause": "When the table does not establish which one, the cell stays as it is."
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "Determine the entity denoted by the cell from the column header, caption, and rest of the row, distinguishing among same-named entities.",
+    "kind": "target",
+    "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The target must be the specific entity described by the row.",
+    "kind": "target",
+    "clause": "the specific entity the row describes",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "If the table does not establish which entity the cell denotes, leave the cell unchanged.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Fargo” cell to the specific entity denoted by its role and surrounding table context, leaving it unchanged only when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Fargo” as a television program or series (The cell is the title of the television work associated with an actor, character, role, network, or miniseries category): Link to the specific television work established by the Program, Series, or Miniseries column and corroborating row details. Example: “Program Year: 2014 (72nd); Actor: Billy Bob Thornton; Role: Lorne Malvo; FX Fargo”.",
+    "kind": "target",
+    "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Fargo” as a film (The cell is the title of the film identified by film-related columns and details such as its cast, director, distributor, or year): Link to the specific film established by the Film, Winner, or Best Film column and corroborating row details. Example: “Film Year: 1996; Winner and nominees: William H. Macy; Role: Jerry Lundegaard Fargo”.",
+    "kind": "target",
+    "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Fargo” cell to the specific entity denoted by its role and surrounding table context, leaving it unchanged only when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Fargo” as a television program or series",
+    "description": "The cell is the title of the television work associated with an actor, character, role, network, or miniseries category.",
+    "occurrence_ids": [
+     "mammotab:3MMK60WW:24:2",
+     "mammotab:8GMO7NU8:20:3",
+     "mammotab:8GMO7NU8:21:3",
+     "mammotab:8GMO7NU8:29:3",
+     "mammotab:8GMO7NU8:35:3",
+     "mammotab:OEGD38YT:12:2",
+     "mammotab:OEGD38YT:16:2",
+     "mammotab:OEGD38YT:26:2",
+     "mammotab:OEGD38YT:36:2",
+     "mammotab:P80Y7FNX:24:3",
+     "mammotab:P80Y7FNX:26:3",
+     "mammotab:TSLQT1TS:22:3",
+     "mammotab:TSLQT1TS:39:3"
+    ],
+    "treatment": "Link to the specific television work established by the Program, Series, or Miniseries column and corroborating row details.",
+    "basis": "stated",
+    "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Program Year: 2014 (72nd); Actor: Billy Bob Thornton; Role: Lorne Malvo; FX Fargo",
+    "quote_occurrence_id": "mammotab:8GMO7NU8:20:3",
+    "requirement": {
+     "text": "Usage “Fargo” as a television program or series (The cell is the title of the television work associated with an actor, character, role, network, or miniseries category): Link to the specific television work established by the Program, Series, or Miniseries column and corroborating row details. Example: “Program Year: 2014 (72nd); Actor: Billy Bob Thornton; Role: Lorne Malvo; FX Fargo”.",
+     "kind": "target",
+     "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Fargo” as a film",
+    "description": "The cell is the title of the film identified by film-related columns and details such as its cast, director, distributor, or year.",
+    "occurrence_ids": [
+     "mammotab:DKMRDGW2:30:2",
+     "mammotab:F5G9MXHD:26:0",
+     "mammotab:G15DWKSE:31:2",
+     "mammotab:PTYHNON4:30:1",
+     "mammotab:SGEPUD7X:11:3",
+     "mammotab:YGXFPSPN:30:2"
+    ],
+    "treatment": "Link to the specific film established by the Film, Winner, or Best Film column and corroborating row details.",
+    "basis": "stated",
+    "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Film Year: 1996; Winner and nominees: William H. Macy; Role: Jerry Lundegaard Fargo",
+    "quote_occurrence_id": "mammotab:DKMRDGW2:30:2",
+    "requirement": {
+     "text": "Usage “Fargo” as a film (The cell is the title of the film identified by film-related columns and details such as its cast, director, distributor, or year): Link to the specific film established by the Film, Winner, or Best Film column and corroborating row details. Example: “Film Year: 1996; Winner and nominees: William H. Macy; Role: Jerry Lundegaard Fargo”.",
+     "kind": "target",
+     "clause": "A table cell “Fargo” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Fargo” cell to the specific entity denoted by its role and surrounding table context, leaving it unchanged only when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 19,
+  "total": 19,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 9.798,
+  "P1": 9.745,
+  "fidelity": 3.16
+ }
+}

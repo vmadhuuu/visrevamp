@@ -1,0 +1,399 @@
+{
+ "checks": {},
+ "choices": {
+  "1453becc2912c9d544ead648": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "For the first time in NCAA tournament history a 16 seed has beat a 1 seed.",
+    "UMBC (16) beats Virginia (1) 74 to 54"
+   ],
+   "occurrence_id": "reddit:post:8518cm:1",
+   "reason": "The intended referent is the NCAA tournament whose historical record is discussed. The only nominal match, Q3994601, is a Wikimedia disambiguation page rather than the tournament itself."
+  },
+  "15e1530dc84a2dd2b9896597": {
+   "decision": "select",
+   "entity_id": "Q309",
+   "evidence": [
+    "No other film in history, not even 'The Godfather' or 'Psycho', has generated quite the amount of academic research, talks, and papers that 'Alien' has"
+   ],
+   "occurrence_id": "reddit:post:b52864:6",
+   "reason": "The phrase compares films across the general historical record, so the general concept of history is intended."
+  },
+  "245a371d8fa3dfc48aaa6819": {
+   "decision": "select",
+   "entity_id": "Q1109032",
+   "evidence": [
+    "#22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football history"
+   ],
+   "occurrence_id": "reddit:post:a060qq:5",
+   "reason": "The modifying phrase scopes “history” to the sport of college football, represented by Q1109032."
+  },
+  "28e7b7fbdf145d1fc9f51b55": {
+   "decision": "select",
+   "entity_id": "Q865",
+   "evidence": [
+    "This is truly a milestone in my country's history.",
+    "I'm fuckin' proud to be Taiwanese!"
+   ],
+   "occurrence_id": "reddit:comment:envdwzi:2",
+   "reason": "The possessive phrase scopes “history” to the writer’s country, identified as Taiwan; Q865 is the country in East Asia."
+  },
+  "39bac39b235485efd63169c8": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "the cops used the womans facebook conversation history as evidence",
+    "she had edited it, deleting certain messages to change the context of what was said"
+   ],
+   "occurrence_id": "reddit:comment:ds269m0:4",
+   "reason": "“History” denotes the specific Facebook conversation record used as evidence, but no candidate represents that conversation or its record."
+  },
+  "7073012422d4e0ca8486abb0": {
+   "decision": "select",
+   "entity_id": "Q309",
+   "evidence": [
+    "In solidarity with Muslims, New Zealand Jewish community shut synagogues on Shabbat for first time in history"
+   ],
+   "occurrence_id": "reddit:post:b1k11o:6",
+   "reason": "“For first time in history” denotes historical time generally and is not explicitly scoped to a particular entity."
+  },
+  "ed8c3dcb2eadaa5842c28048": {
+   "decision": "select",
+   "entity_id": "Q309",
+   "evidence": [
+    "Betting that science is wrong & oil companies are right is the dumbest experiment in history by far."
+   ],
+   "occurrence_id": "reddit:post:a9v9st:9",
+   "reason": "“In history” refers to historical time or the general historical record, matching history (Q309)."
+  },
+  "effdc569a32ac61c64429564": {
+   "decision": "select",
+   "entity_id": "Q309",
+   "evidence": [
+    "Why don’t we ever hear about common medical conditions (like asthma or diabetes) when reading about history?",
+    "Are these modem maladies or did they just have different names?"
+   ],
+   "occurrence_id": "reddit:post:7wyw8d:3",
+   "reason": "“Reading about history” refers broadly to the past and its record, matching the general concept history (Q309)."
+  },
+  "f4512ae88c381a23db1146bc": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "China and Japan are the most uh, controversial ones. That deny their own history."
+   ],
+   "occurrence_id": "reddit:comment:eovo453:4",
+   "reason": "“Their own history” collectively refers to the respective pasts of both China and Japan. The candidates contain each country separately but no candidate representing the intended combined referent."
+  },
+  "f8a3aff304d41e34fc59707f": {
+   "decision": "select",
+   "entity_id": "Q309",
+   "evidence": [
+    "History Will Be Kind to Those Who Stood Up to This Injustice"
+   ],
+   "occurrence_id": "reddit:post:c2v3an:2",
+   "reason": "Although personified, “History” denotes the general historical record or posterity’s historical judgment."
+  },
+  "ffa84b808cf8be4b52428deb": {
+   "decision": "select",
+   "entity_id": "Q309",
+   "evidence": [
+    "donald trump has had more scandals than any president in history and it’s year 1."
+   ],
+   "occurrence_id": "reddit:comment:dssdis9:3",
+   "reason": "The phrase “any president in history” invokes the general historical record, matching history (Q309)."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "050abe8cff5be63e3a140d86": {
+   "applicability": "applies",
+   "contextual_meaning": "“college football history” means the historical record of the sport or field of college football.",
+   "evidence": [
+    "#22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football "
+   ],
+   "intended_target_description": "College football, the sport whose historical record is being invoked.",
+   "occurrence_id": "reddit:post:a060qq:5",
+   "retrieval_hints": {
+    "attributes": [
+     "played by college teams"
+    ],
+    "names": [
+     "college football"
+    ],
+    "relationships": [
+     "includes games between Texas A&M and LSU"
+    ],
+    "types": [
+     "sport",
+     "form of American football"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "18d2f933cbeb6b3a84fc6731": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "“history” is part of the conventional expression “make their mark on history,” which the annotation convention explicitly treats as a nonreferential idiom.",
+   "evidence": [
+    "The next president is going to make their mark on ",
+    "if nothing else, just by cleaning up the messes that Trump made."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dynbghx:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "2495ea060d6cad2f7e7d60d5": {
+   "applicability": "applies",
+   "contextual_meaning": "“reading about history” uses history broadly, referring to the general study or record of the past.",
+   "evidence": [
+    "ELI5: Why don’t we ever hear about common medical conditions (like asthma or diabetes) when reading about ",
+    "? Are these modem maladies or did they just have different names?"
+   ],
+   "intended_target_description": "History in the general sense.",
+   "occurrence_id": "reddit:post:7wyw8d:3",
+   "retrieval_hints": {
+    "attributes": [
+     "study or record of the past"
+    ],
+    "names": [
+     "history"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6ee93379bf42d5a5cc7b6da2": {
+   "applicability": "applies",
+   "contextual_meaning": "“their own history” refers collectively to the respective pasts or historical records of China and Japan.",
+   "evidence": [
+    "China and Japan are the most uh, controversial ones. That deny their own "
+   ],
+   "intended_target_description": "China and Japan, the two countries whose respective histories are said to be denied.",
+   "occurrence_id": "reddit:comment:eovo453:4",
+   "retrieval_hints": {
+    "attributes": [
+     "described as denying their own history"
+    ],
+    "names": [
+     "China",
+     "Japan"
+    ],
+    "relationships": [
+     "comprises China and Japan"
+    ],
+    "types": [
+     "countries",
+     "country group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7ed03e78112b553718292028": {
+   "applicability": "applies",
+   "contextual_meaning": "“NCAA tournament history” means the historical record of the NCAA tournament.",
+   "evidence": [
+    "For the first time in NCAA tournament ",
+    " a 16 seed has beat a 1 seed. UMBC (16) beats Virginia (1) 74 to 54 "
+   ],
+   "intended_target_description": "The NCAA tournament, whose competition history is being discussed.",
+   "occurrence_id": "reddit:post:8518cm:1",
+   "retrieval_hints": {
+    "attributes": [
+     "uses numbered seeds",
+     "includes UMBC and Virginia"
+    ],
+    "names": [
+     "NCAA tournament"
+    ],
+    "relationships": [
+     "UMBC defeated Virginia in the tournament"
+    ],
+    "types": [
+     "sports tournament",
+     "college basketball competition"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "84c30a37c0bd115c4c75c39e": {
+   "applicability": "applies",
+   "contextual_meaning": "“my country’s history” means the past of Taiwan; the writer identifies the country by saying they are Taiwanese.",
+   "evidence": [
+    "This is truly a milestone in my country's ",
+    "I'm fuckin' proud to be Taiwanese!"
+   ],
+   "intended_target_description": "Taiwan, the country whose history is described.",
+   "occurrence_id": "reddit:comment:envdwzi:2",
+   "retrieval_hints": {
+    "attributes": [
+     "the commenter's country"
+    ],
+    "names": [
+     "Taiwan"
+    ],
+    "relationships": [
+     "country associated with Taiwanese identity",
+     "country in which same-sex marriage was legalized in the post context"
+    ],
+    "types": [
+     "country"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "886a653e0b2d68b0ef9f6108": {
+   "applicability": "applies",
+   "contextual_meaning": "“In history” means across historical time or the general historical record, not the history of a specific entity.",
+   "evidence": [
+    "Betting that science is wrong & oil companies are right is the dumbest experiment in history by far."
+   ],
+   "intended_target_description": "The general concept of history.",
+   "occurrence_id": "reddit:post:a9v9st:9",
+   "retrieval_hints": {
+    "attributes": [
+     "historical time",
+     "historical record"
+    ],
+    "names": [
+     "history"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c40de8809d6bd04a1f8f9267": {
+   "applicability": "applies",
+   "contextual_meaning": "“No other film in history” compares films across the general historical record rather than referring to the history of one particular film.",
+   "evidence": [
+    "No other film in history, not even 'The Godfather' or 'Psycho', has generated quite the amount of academic research, talks, and papers that 'Alien' has"
+   ],
+   "intended_target_description": "The general concept of history.",
+   "occurrence_id": "reddit:post:b52864:6",
+   "retrieval_hints": {
+    "attributes": [
+     "historical time",
+     "historical record"
+    ],
+    "names": [
+     "history"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d453d00198c238ff68b90da8": {
+   "applicability": "applies",
+   "contextual_meaning": "“For first time in history” refers broadly to historical time. The wording does not explicitly scope history to Jewish history or to a particular organization.",
+   "evidence": [
+    "In solidarity with Muslims, New Zealand Jewish community shut synagogues on Shabbat for first time in history"
+   ],
+   "intended_target_description": "The general concept of history.",
+   "occurrence_id": "reddit:post:b1k11o:6",
+   "retrieval_hints": {
+    "attributes": [
+     "historical time",
+     "historical record"
+    ],
+    "names": [
+     "history"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dfecb467d9b11f840879539e": {
+   "applicability": "applies",
+   "contextual_meaning": "“History” is personified as judging how people responded to an injustice, but it still denotes the general historical record or posterity’s historical judgment.",
+   "evidence": [
+    "History Will Be Kind to Those Who Stood Up to This Injustice"
+   ],
+   "intended_target_description": "The general concept of history.",
+   "occurrence_id": "reddit:post:c2v3an:2",
+   "retrieval_hints": {
+    "attributes": [
+     "historical record",
+     "historical judgment"
+    ],
+    "names": [
+     "history"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e9aaed5a4e05820aa88006ff": {
+   "applicability": "applies",
+   "contextual_meaning": "“history” means the stored or documented record of the woman’s Facebook conversation, which police used as evidence.",
+   "evidence": [
+    "the cops used the womans facebook conversation ",
+    " as evidence. she had edited it, deleting certain messages to change the context of what was said"
+   ],
+   "intended_target_description": "The woman’s Facebook conversation record used by police as evidence.",
+   "occurrence_id": "reddit:comment:ds269m0:4",
+   "retrieval_hints": {
+    "attributes": [
+     "edited by deleting messages",
+     "used as evidence"
+    ],
+    "names": [
+     "the woman's Facebook conversation history"
+    ],
+    "relationships": [
+     "record of the woman's Facebook conversation",
+     "used by police as evidence"
+    ],
+    "types": [
+     "conversation record",
+     "digital message record"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ff968e7a7580004ee6067a07": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase “any president in history” invokes history broadly as the general historical record, rather than the past of one explicitly scoped entity.",
+   "evidence": [
+    "donald trump has had more scandals than any president in ",
+    " and it’s year 1."
+   ],
+   "intended_target_description": "History in the general sense.",
+   "occurrence_id": "reddit:comment:dssdis9:3",
+   "retrieval_hints": {
+    "attributes": [
+     "general historical record",
+     "historical time"
+    ],
+    "names": [
+     "history"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

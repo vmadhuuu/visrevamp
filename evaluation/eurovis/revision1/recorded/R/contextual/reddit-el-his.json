@@ -1,0 +1,398 @@
+{
+ "checks": {},
+ "choices": {
+  "0b56367bcbdf59e025711abe": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Trump breaks with American tradition, refuses to visit US troops in combat zones.",
+    "He's already survived his own personal Vietnam of trying to avoid AIDs while he raped his way though life."
+   ],
+   "missing_referent_name": "Trump",
+   "occurrence_id": "reddit:comment:dsitmn5:5",
+   "reason": "The continuing subject and referent is the person Trump, but no candidate represents that specific person; the family-name candidate is the wrong granularity."
+  },
+  "3d84becd9fde4768eb422739": {
+   "decision": "select",
+   "entity_id": "Q887401",
+   "evidence": [
+    "Bo Fucking Jackson said he wouldn't let his kids play football."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dwdhzwg:3",
+   "reason": "The explicit antecedent is Bo Jackson, the well-known American football and baseball player."
+  },
+  "4c54d749dbaf81a3ea899c79": {
+   "decision": "select",
+   "entity_id": "Q10993",
+   "evidence": [
+    "Tiger Woods wins his first PGA Tour victory since 2013. Finishes #1 at the Tour Championship",
+    "1876 days since his last win.",
+    "You cannot tell me golf doesn’t need Tiger winning"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e6ijto5:0",
+   "reason": "The title and comment establish golfer Tiger Woods as the person whose last win is discussed."
+  },
+  "57d1a38c7f9f7849c6dfec7f": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "a bank teller stuck in his routine that discovers he’s an NPC character in brutal open world game."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:atvypd:3",
+   "reason": "“his” refers to the fictional bank teller in “Free Guy,” and none of the supplied candidates represents that character."
+  },
+  "8d7ecda78b0410b61bd2d979": {
+   "decision": "select",
+   "entity_id": "Q136678",
+   "evidence": [
+    "James Harden drops Wesley Johnson and hits the 3",
+    "He actually got out of his shooting stance, contemplated how he just ended a career, and still drained a three"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dv07hi5:1",
+   "reason": "The title and basketball action identify the referent as American basketball player James Harden."
+  },
+  "b6c3bf1ff080e28231f06b73": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Trump breaks with American tradition, refuses to visit US troops in combat zones.",
+    "He's already survived his own personal Vietnam"
+   ],
+   "missing_referent_name": "Trump",
+   "occurrence_id": "reddit:comment:dsitmn5:1",
+   "reason": "The pronoun refers to the person Trump identified in the title, but the candidates contain only unrelated entities and the Trump family name, not the specific person."
+  },
+  "cee06334d79c9fbe915fad13": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Michael Moore’s “Fahrenheit 11/9” Aims Not at Trump But at Those Who Created the Conditions That Led to His Rise - Glenn Greenwald",
+    "Not at Trump But at Those Who Created the Conditions That Led to His Rise"
+   ],
+   "missing_referent_name": "Trump",
+   "occurrence_id": "reddit:post:9irh40:3",
+   "reason": "“His” refers to the person Trump, but the candidates contain only unrelated entities and the family name “Trump,” not the specific person."
+  },
+  "d31580df5d4c7cdfb7332ba5": {
+   "decision": "select",
+   "entity_id": "Q58132",
+   "evidence": [
+    "As a Venezuelan, fuck Maduro and fuck everyone defending his ruthless dictatorship."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh1bzp8:2",
+   "reason": "The nearby antecedent “Maduro,” in the Venezuelan political context, identifies Nicolás Maduro."
+  },
+  "f5c09e034a183a097cc13d10": {
+   "decision": "select",
+   "entity_id": "Q23505",
+   "evidence": [
+    "Report: President George H.W. Bush is in intensive care",
+    "But he was married for 73 years, was a president, had a son who was president, and is 93 years old.",
+    "He's lived his life about as full as you can"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxutmgh:9",
+   "reason": "The title and biographical details identify the referent as George H. W. Bush, the 41st U.S. president."
+  },
+  "f9e4cc4eb710ea0bb8e8c4cb": {
+   "decision": "select",
+   "entity_id": "Q10993",
+   "evidence": [
+    "Tiger Woods wins his first PGA Tour victory since 2013."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:9iccci:2",
+   "reason": "The explicit antecedent is American golfer Tiger Woods."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "1350b757a23aed6ee716205b": {
+   "applicability": "applies",
+   "contextual_meaning": "“His” refers to Trump, whose rise is attributed to conditions created by others.",
+   "evidence": [
+    "Not at Trump But at Those Who Created the Conditions That Led to His Rise"
+   ],
+   "intended_target_description": "Trump, the person whose rise is discussed in the title.",
+   "occurrence_id": "reddit:post:9irh40:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Trump"
+    ],
+    "relationships": [
+     "rose under the conditions discussed by Michael Moore’s “Fahrenheit 11/9”"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "38bb21dc325c7a421c9d5b43": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive refers to Tiger Woods, whose victory and prior win are the subject of the title and comment.",
+   "evidence": [
+    "Tiger Woods wins his first PGA Tour victory since 2013. Finishes #1 at the Tour Championship",
+    "1876 days since his last win.",
+    "You cannot tell me golf doesn’t need Tiger winning"
+   ],
+   "intended_target_description": "Tiger Woods, the golfer whose Tour Championship victory ended the stated interval since his previous win.",
+   "occurrence_id": "reddit:comment:e6ijto5:0",
+   "retrieval_hints": {
+    "attributes": [
+     "won his first PGA Tour victory since 2013",
+     "finished number one at the Tour Championship"
+    ],
+    "names": [
+     "Tiger Woods",
+     "Tiger"
+    ],
+    "relationships": [
+     "competitor on the PGA Tour"
+    ],
+    "types": [
+     "person",
+     "golfer"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6c702934bd44d757fa06b877": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive pronoun refers to the bank teller who is stuck in his own routine.",
+   "evidence": [
+    "a bank teller stuck in his routine that discovers he’s an NPC character in brutal open world game."
+   ],
+   "intended_target_description": "The fictional bank teller in “Free Guy” who discovers that he is an NPC character.",
+   "occurrence_id": "reddit:post:atvypd:3",
+   "retrieval_hints": {
+    "attributes": [
+     "stuck in a routine",
+     "exists in a brutal open-world game"
+    ],
+    "names": [],
+    "relationships": [
+     "character in “Free Guy”"
+    ],
+    "types": [
+     "fictional person",
+     "bank teller",
+     "NPC character"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6ecc14a30772ea7024be88a5": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The matched letters form part of the demonstrative “This” in “This man,” not the possessive pronoun “his.”",
+   "evidence": [
+    "This man died doing his job"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:duapk27:6",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "761a5faca06ccdde597002f7": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive refers to President George H. W. Bush, identified by the title and by details about his presidency, age, marriage, and presidential son.",
+   "evidence": [
+    "Report: President George H.W. Bush is in intensive care",
+    "But he was married for 73 years, was a president, had a son who was president, and is 93 years old.",
+    "He's lived his life about as full as you can"
+   ],
+   "intended_target_description": "President George H. W. Bush, the 93-year-old former president discussed in the thread.",
+   "occurrence_id": "reddit:comment:dxutmgh:9",
+   "retrieval_hints": {
+    "attributes": [
+     "93 years old in the comment",
+     "married for 73 years"
+    ],
+    "names": [
+     "President George H.W. Bush",
+     "George H. W. Bush"
+    ],
+    "relationships": [
+     "had a son who was president"
+    ],
+    "types": [
+     "person",
+     "president"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "82a996e26dba24a997a22dce": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive refers to Bo Jackson, the explicitly named subject of the clause.",
+   "evidence": [
+    "Bo Fucking Jackson said he wouldn't let his kids play football."
+   ],
+   "intended_target_description": "Bo Jackson, the person said to oppose letting his children play football.",
+   "occurrence_id": "reddit:comment:dwdhzwg:3",
+   "retrieval_hints": {
+    "attributes": [
+     "said he would not let his children play football"
+    ],
+    "names": [
+     "Bo Jackson"
+    ],
+    "relationships": [],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "88a57aea16080c9c80f582eb": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive refers to James Harden, who is described as leaving his shooting stance before making the three-point shot.",
+   "evidence": [
+    "James Harden drops Wesley Johnson and hits the 3",
+    "He actually got out of his shooting stance, contemplated how he just ended a career, and still drained a three"
+   ],
+   "intended_target_description": "James Harden, the basketball player who dropped Wesley Johnson and made the three-point shot.",
+   "occurrence_id": "reddit:comment:dv07hi5:1",
+   "retrieval_hints": {
+    "attributes": [
+     "made a three-point shot"
+    ],
+    "names": [
+     "James Harden"
+    ],
+    "relationships": [
+     "dropped Wesley Johnson"
+    ],
+    "types": [
+     "person",
+     "basketball player"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "947d71596b1e5927505c944e": {
+   "applicability": "applies",
+   "contextual_meaning": "The pronoun in “his way through life” refers to Trump, the continuing subject of the sentence and thread.",
+   "evidence": [
+    "Trump breaks with American tradition, refuses to visit US troops in combat zones.",
+    "He's already survived his own personal Vietnam of trying to avoid AIDs while he raped his way though life."
+   ],
+   "intended_target_description": "Trump, the person discussed in the thread title.",
+   "occurrence_id": "reddit:comment:dsitmn5:5",
+   "retrieval_hints": {
+    "attributes": [
+     "subject of the comment and thread"
+    ],
+    "names": [
+     "Trump"
+    ],
+    "relationships": [
+     "described as refusing to visit US troops in combat zones"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9dbf2462299775c14c0a7ab3": {
+   "applicability": "does_not_apply",
+   "contextual_meaning": "The matched letters are part of the demonstrative “this,” not the possessive pronoun “his.”",
+   "evidence": [
+    "some diligent reporter could uncover this story."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:enybjoc:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "d226f3e96c9020bf639394a2": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive pronoun refers to Tiger Woods; the victory is his.",
+   "evidence": [
+    "Tiger Woods wins his first PGA Tour victory since 2013."
+   ],
+   "intended_target_description": "Tiger Woods, the person who won the PGA Tour victory described in the title.",
+   "occurrence_id": "reddit:post:9iccci:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Tiger Woods"
+    ],
+    "relationships": [
+     "won the described PGA Tour victory"
+    ],
+    "types": [
+     "person",
+     "golfer"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d6ca6ab40b412b698a8c042f": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive refers to Maduro, the explicitly named person immediately preceding it.",
+   "evidence": [
+    "As a Venezuelan, fuck Maduro and fuck everyone defending his ruthless dictatorship."
+   ],
+   "intended_target_description": "Maduro, the person whom the commenter associates with the described Venezuelan dictatorship.",
+   "occurrence_id": "reddit:comment:eh1bzp8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "associated by the commenter with a ruthless dictatorship"
+    ],
+    "names": [
+     "Maduro"
+    ],
+    "relationships": [
+     "opposed by the commenter"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f3e8c859bc32dddb9f20cbbd": {
+   "applicability": "applies",
+   "contextual_meaning": "The possessive pronoun refers to Trump, the subject identified by the thread title and continued by “He's.”",
+   "evidence": [
+    "Trump breaks with American tradition, refuses to visit US troops in combat zones.",
+    "He's already survived his own personal Vietnam"
+   ],
+   "intended_target_description": "Trump, the person discussed in the thread title.",
+   "occurrence_id": "reddit:comment:dsitmn5:1",
+   "retrieval_hints": {
+    "attributes": [
+     "subject of the comment and thread"
+    ],
+    "names": [
+     "Trump"
+    ],
+    "relationships": [
+     "described as refusing to visit US troops in combat zones"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

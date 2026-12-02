@@ -1,0 +1,174 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-video-games",
+ "convention": {
+  "statement": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word video games",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences whose surface is “video games”. Resolve each occurrence contextually: use a specific entity when the phrase names or stands for one; otherwise use the general video game concept Q7889. Keep occurrences unlinked when they have no referent or the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "video games"
+    ],
+    "clause": "the word video games",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to in the comment or thread: a particular work, event, organization, person or group when specifically referred to, otherwise the general concept video game (Q7889).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “video games” refers to in the comment or its thread: a specific entity when it names or stands for one, and otherwise the general concept video game (Wikidata Q7889).",
+    "kind": "target",
+    "clause": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "An occurrence that does not refer to anything, including an interjection, form of address, or part of an idiom, or whose referent cannot be established, must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “video games” to a specific contextual referent when one is established, to the general video game concept for generic uses, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “into video games”: gaming as a general activity or interest (The phrase refers broadly to playing or being interested in video games rather than to a particular game): Link to the general video game concept. Example: “appreciate minecraft, it got my daughter into video games , and it allows them to”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “change video games”: games as a generic class (The phrase denotes video games collectively as things being modified, without identifying particular works): Link to the general video game concept unless the thread establishes particular games as the referent. Example: “documents showing they're using AI to change video games DURING gameplay to force micro-transactions”.",
+    "kind": "target",
+    "clause": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “video games” to a specific contextual referent when one is established, to the general video game concept for generic uses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“into video games”: gaming as a general activity or interest",
+    "description": "The phrase refers broadly to playing or being interested in video games rather than to a particular game.",
+    "occurrence_ids": [
+     "reddit:comment:ds5gw4v:3",
+     "reddit:post:7nybgq:3",
+     "reddit:post:83cyf7:3"
+    ],
+    "treatment": "Link to the general video game concept.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "appreciate minecraft, it got my daughter into video games , and it allows them to",
+    "quote_occurrence_id": "reddit:comment:ds5gw4v:3",
+    "requirement": {
+     "text": "Usage “into video games”: gaming as a general activity or interest (The phrase refers broadly to playing or being interested in video games rather than to a particular game): Link to the general video game concept. Example: “appreciate minecraft, it got my daughter into video games , and it allows them to”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“change video games”: games as a generic class",
+    "description": "The phrase denotes video games collectively as things being modified, without identifying particular works.",
+    "occurrence_ids": [
+     "reddit:post:7qky8p:3"
+    ],
+    "treatment": "Link to the general video game concept unless the thread establishes particular games as the referent.",
+    "basis": "stated",
+    "clause": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889).",
+    "literal_treatment": "",
+    "quote": "documents showing they're using AI to change video games DURING gameplay to force micro-transactions",
+    "quote_occurrence_id": "reddit:post:7qky8p:3",
+    "requirement": {
+     "text": "Usage “change video games”: games as a generic class (The phrase denotes video games collectively as things being modified, without identifying particular works): Link to the general video game concept unless the thread establishes particular games as the referent. Example: “documents showing they're using AI to change video games DURING gameplay to force micro-transactions”.",
+     "kind": "target",
+     "clause": "“video games” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept video game (Wikidata Q7889).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “video games” to a specific contextual referent when one is established, to the general video game concept for generic uses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 6.544,
+  "P1": 10.061,
+  "fidelity": 2.649
+ },
+ "recorded_at": "2026-11-21T07:45:21+00:00"
+}

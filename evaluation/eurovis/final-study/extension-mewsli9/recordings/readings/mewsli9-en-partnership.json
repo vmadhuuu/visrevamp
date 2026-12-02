@@ -1,0 +1,146 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-partnership",
+ "convention": {
+  "statement": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word partnership",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “partnership”; link each to its contextually identified specific referent when it names or stands for one, otherwise to the general partnership concept, and leave specified nonreferential or unestablishable uses unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "partnership"
+    ],
+    "clause": "the word partnership",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The context-dependent referent of “partnership”: a specific entity when it names or stands for one, otherwise the general concept partnership (Q728646).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646).",
+    "kind": "target",
+    "clause": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "the entity referred to; the general concept only for the general sense",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “partnership” to the particular thing it denotes in context, using the general partnership concept only for genuinely general uses and no link when no referent is identifiable.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “a partnership of … runs”: a specific batting stand (The mention denotes a particular batting partnership between players in the reported match): Link to the specific batting partnership identified by the players, match, and surrounding passage. Example: “Kevin Pietersen and Paul Collingwood shared a partnership of 100 runs. Pietersen hit 79”.",
+    "kind": "target",
+    "clause": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “partnership” to the particular thing it denotes in context, using the general partnership concept only for genuinely general uses and no link when no referent is identifiable.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“a partnership of … runs”: a specific batting stand",
+    "description": "The mention denotes a particular batting partnership between players in the reported match.",
+    "occurrence_ids": [
+     "mewsli:en-79659:5",
+     "mewsli:en-79671:3",
+     "mewsli:en-80092:9"
+    ],
+    "treatment": "Link to the specific batting partnership identified by the players, match, and surrounding passage.",
+    "basis": "stated",
+    "clause": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646).",
+    "literal_treatment": "",
+    "quote": "Kevin Pietersen and Paul Collingwood shared a partnership of 100 runs. Pietersen hit 79",
+    "quote_occurrence_id": "mewsli:en-79671:3",
+    "requirement": {
+     "text": "Usage “a partnership of … runs”: a specific batting stand (The mention denotes a particular batting partnership between players in the reported match): Link to the specific batting partnership identified by the players, match, and surrounding passage. Example: “Kevin Pietersen and Paul Collingwood shared a partnership of 100 runs. Pietersen hit 79”.",
+     "kind": "target",
+     "clause": "“partnership” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept partnership (Wikidata Q728646).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “partnership” to the particular thing it denotes in context, using the general partnership concept only for genuinely general uses and no link when no referent is identifiable.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 4.702,
+  "P1": 9.388,
+  "fidelity": 3.345
+ },
+ "recorded_at": "2026-11-26T06:10:33+00:00"
+}

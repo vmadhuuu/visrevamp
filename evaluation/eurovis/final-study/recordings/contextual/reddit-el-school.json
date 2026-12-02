@@ -1,0 +1,187 @@
+{
+ "checks": {},
+ "choices": {
+  "26a58d202086990ac068e1a7": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "“National School Walkout: Thousands of students rallying in solidarity to end gun violence”"
+   ],
+   "missing_referent_name": "National School Walkout",
+   "occurrence_id": "reddit:post:84djl2:0",
+   "reason": "The mention is part of the name of a particular protest event. The identically labeled candidate Q110053703 is an SNL sketch, not the event described in the title."
+  },
+  "387146cff2917d4140b07f59": {
+   "decision": "select",
+   "entity_id": "Q3914",
+   "evidence": [
+    "“They passed a law mandating all children go to school, way back in 1918.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:edpx0re:3",
+   "reason": "The statement refers generically to children attending school, not to a particular institution."
+  },
+  "988c206f494b11773c4bbe3f": {
+   "decision": "select",
+   "entity_id": "Q3914",
+   "evidence": [
+    "“the politicians think kids are entitled for wanting AC at school”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eeii6f3:3",
+   "reason": "“At school” denotes the generic school setting rather than a named institution."
+  },
+  "d9b69cec8edc3952a38166c3": {
+   "decision": "select",
+   "entity_id": "Q3914",
+   "evidence": [
+    "“Seriously, school funding is horribly mismanaged these days.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dtbn81a:2",
+   "reason": "“School” generically modifies funding and does not identify a particular institution or subtype."
+  },
+  "ff272818d91fa2c8c2792528": {
+   "decision": "select",
+   "entity_id": "Q3914",
+   "evidence": [
+    "“A newly released study of about 15,000 high school students has found that fewer are having sex and fewer are using drugs.”"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8scj11:1",
+   "reason": "Under the stated convention, “school” in the generic expression “high school students” links to the general school concept because no particular institution is named."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0dd6ab9505c408e49d6dff5c": {
+   "applicability": "applies",
+   "contextual_meaning": "Part of the proper name “National School Walkout,” denoting a particular student protest event.",
+   "evidence": [
+    "National School Walkout: Thousands of students rallying in solidarity to end gun violence "
+   ],
+   "intended_target_description": "The particular event named National School Walkout, involving students rallying in solidarity to end gun violence.",
+   "occurrence_id": "reddit:post:84djl2:0",
+   "retrieval_hints": {
+    "attributes": [
+     "national",
+     "concerned with ending gun violence"
+    ],
+    "names": [
+     "National School Walkout"
+    ],
+    "relationships": [
+     "involved thousands of students rallying in solidarity"
+    ],
+    "types": [
+     "event",
+     "student protest",
+     "walkout"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "79e1dc8d665c76c43182ef1f": {
+   "applicability": "applies",
+   "contextual_meaning": "The generic school setting where children want air conditioning, rather than a named institution.",
+   "evidence": [
+    "but the politicians think kids are entitled for wanting AC at ",
+    "school",
+    " because 50 years ago when the highest temperatures were 10C lower in summer they managed fine. "
+   ],
+   "intended_target_description": "The general concept of a school.",
+   "occurrence_id": "reddit:comment:eeii6f3:3",
+   "retrieval_hints": {
+    "attributes": [
+     "setting attended by children",
+     "potentially equipped with air conditioning"
+    ],
+    "names": [
+     "school"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a4e82466f1790c582cb19b7e": {
+   "applicability": "applies",
+   "contextual_meaning": "A generic reference within “high school students,” describing the educational level of the students rather than naming a particular school.",
+   "evidence": [
+    "A newly released study of about 15,000 high school students has found that fewer are having sex and fewer are using drugs. Teens identifying as sexual minorities -- including homosexual, bisexual or non-binary -- rose to 14.6 percent. "
+   ],
+   "intended_target_description": "The general concept of a school, used in the generic expression “high school students.”",
+   "occurrence_id": "reddit:post:8scj11:1",
+   "retrieval_hints": {
+    "attributes": [
+     "high-school level",
+     "attended by students"
+    ],
+    "names": [
+     "school",
+     "high school"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ae8c83765c08f0f505d90951": {
+   "applicability": "applies",
+   "contextual_meaning": "A generic reference to funding for schools, not to a particular institution.",
+   "evidence": [
+    "And appropriately compensated teachers? Seriously, ",
+    "school",
+    " funding is horribly mismanaged these days. "
+   ],
+   "intended_target_description": "The general concept of a school.",
+   "occurrence_id": "reddit:comment:dtbn81a:2",
+   "retrieval_hints": {
+    "attributes": [
+     "receives funding"
+    ],
+    "names": [
+     "school"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ca4cf51aa3737d0e503fc8b7": {
+   "applicability": "applies",
+   "contextual_meaning": "School in the general sense of the institution or setting children are legally required to attend.",
+   "evidence": [
+    "They passed a law mandating all children go to ",
+    "school",
+    ", way back in 1918. This has been interpreted over time as preventing homeschooling "
+   ],
+   "intended_target_description": "The general concept of a school.",
+   "occurrence_id": "reddit:comment:edpx0re:3",
+   "retrieval_hints": {
+    "attributes": [
+     "attended by children",
+     "contrasted with homeschooling"
+    ],
+    "names": [
+     "school"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "educational institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

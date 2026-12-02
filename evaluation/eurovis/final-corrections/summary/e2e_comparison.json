@@ -1,0 +1,132 @@
+{
+ "note": "Playwright e2e suite (frontend/playwright.config.ts, fixture replay), 57 tests. 'before' = the Revision 1 code (final-corrections/before_code overlaid on a temporary copy of the repository); 'after' = the corrected code. after_run1 ran while the backend and frontend unit suites ran concurrently.",
+ "runs": {
+  "before_run1": {
+   "counts": {
+    "failed": 14,
+    "skipped": 17,
+    "passed": 26
+   },
+   "failed": [
+    "boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary",
+    "boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordina",
+    "boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without ch",
+    "boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits te",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context a",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context an",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context a",
+    "boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved edita",
+    "contextual-repair.spec.ts:59:1 › Reddit “he”: a contextual target is read per occurrence,",
+    "people-walkthrough.spec.ts:30:1 › Reddit “people”: challenge “Get a grip, people.”, previe",
+    "reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, previe",
+    "repair-flow.spec.ts:143:1 › Reddit “people”: the flow accounts for every occurrence in A a",
+    "review-suggestions.spec.ts:169:1 › Reddit “people”: a review pin → challenge the repair →",
+    "view4-encoding.spec.ts:111:1 › Reddit “people”: A → B regroups exactly the proposed repair"
+   ]
+  },
+  "before_run2": {
+   "counts": {
+    "failed": 15,
+    "skipped": 17,
+    "passed": 25
+   },
+   "failed": [
+    "boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary",
+    "boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordina",
+    "boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without ch",
+    "boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits te",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context a",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context an",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context a",
+    "boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved edita",
+    "contextual-repair.spec.ts:59:1 › Reddit “he”: a contextual target is read per occurrence,",
+    "people-walkthrough.spec.ts:30:1 › Reddit “people”: challenge “Get a grip, people.”, previe",
+    "reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, previe",
+    "repair-flow.spec.ts:143:1 › Reddit “people”: the flow accounts for every occurrence in A a",
+    "repair-flow.spec.ts:182:1 › Reddit “money”: a counterexample refinement redistributes exac",
+    "review-suggestions.spec.ts:169:1 › Reddit “people”: a review pin → challenge the repair →",
+    "view4-encoding.spec.ts:111:1 › Reddit “people”: A → B regroups exactly the proposed repair"
+   ]
+  },
+  "after_run1_concurrent_load": {
+   "counts": {
+    "failed": 16,
+    "skipped": 17,
+    "passed": 24
+   },
+   "failed": [
+    "boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary",
+    "boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordina",
+    "boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without ch",
+    "boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits te",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context a",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context an",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context a",
+    "boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved edita",
+    "contextual-repair.spec.ts:59:1 › Reddit “he”: a contextual target is read per occurrence,",
+    "people-walkthrough.spec.ts:30:1 › Reddit “people”: challenge “Get a grip, people.”, previe",
+    "reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, previe",
+    "reference-governance.spec.ts:268:1 › Dataset first: the menu names real datasets; View 1 l",
+    "repair-flow.spec.ts:143:1 › Reddit “people”: the flow accounts for every occurrence in A a",
+    "review-suggestions.spec.ts:169:1 › Reddit “people”: a review pin → challenge the repair →",
+    "review-suggestions.spec.ts:94:1 › real cases: every suggestion is grounded in the backend'",
+    "view4-encoding.spec.ts:111:1 › Reddit “people”: A → B regroups exactly the proposed repair"
+   ]
+  },
+  "after_run2_idle": {
+   "counts": {
+    "failed": 16,
+    "skipped": 17,
+    "passed": 24
+   },
+   "failed": [
+    "boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary",
+    "boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordina",
+    "boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without ch",
+    "boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits te",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context a",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context an",
+    "boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context a",
+    "boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved edita",
+    "contextual-repair.spec.ts:59:1 › Reddit “he”: a contextual target is read per occurrence,",
+    "people-walkthrough.spec.ts:30:1 › Reddit “people”: challenge “Get a grip, people.”, previe",
+    "reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, previe",
+    "repair-flow.spec.ts:143:1 › Reddit “people”: the flow accounts for every occurrence in A a",
+    "repair-flow.spec.ts:182:1 › Reddit “money”: a counterexample refinement redistributes exac",
+    "review-suggestions.spec.ts:169:1 › Reddit “people”: a review pin → challenge the repair →",
+    "view4-encoding.spec.ts:111:1 › Reddit “people”: A → B regroups exactly the proposed repair",
+    "workflow-clarity.spec.ts:14:1 › Reddit country: disabled preview explains itself; zero-cha"
+   ]
+  }
+ },
+ "failing_in_every_run_of_both": [
+  "boundary-editor.spec.ts:167:1 › teaches and saves a dataset-independent repair boundary",
+  "boundary-editor.spec.ts:270:1 › Boundary Spectrum inspects independent states and coordina",
+  "boundary-editor.spec.ts:308:1 › Boundary Spectrum renders 561 inspectable cases without ch",
+  "boundary-editor.spec.ts:333:1 › Teach Next previews disposable alternatives and commits te",
+  "boundary-editor.spec.ts:375:3 › repair boundary flow at 100 cases retains stable context a",
+  "boundary-editor.spec.ts:375:3 › repair boundary flow at 24 cases retains stable context an",
+  "boundary-editor.spec.ts:375:3 › repair boundary flow at 500 cases retains stable context a",
+  "boundary-editor.spec.ts:413:1 › Approve boundary previews and confirms only resolved edita",
+  "contextual-repair.spec.ts:59:1 › Reddit “he”: a contextual target is read per occurrence,",
+  "people-walkthrough.spec.ts:30:1 › Reddit “people”: challenge “Get a grip, people.”, previe",
+  "reddit-proposed-layout.spec.ts:13:1 › Reddit: retrieve an off-list Wikidata entity, previe",
+  "repair-flow.spec.ts:143:1 › Reddit “people”: the flow accounts for every occurrence in A a",
+  "review-suggestions.spec.ts:169:1 › Reddit “people”: a review pin → challenge the repair →",
+  "view4-encoding.spec.ts:111:1 › Reddit “people”: A → B regroups exactly the proposed repair"
+ ],
+ "only_after_in_some_run": [
+  "reference-governance.spec.ts:268:1 › Dataset first: the menu names real datasets; View 1 l",
+  "review-suggestions.spec.ts:94:1 › real cases: every suggestion is grounded in the backend'",
+  "workflow-clarity.spec.ts:14:1 › Reddit country: disabled preview explains itself; zero-cha"
+ ],
+ "intermittent_before": [
+  "repair-flow.spec.ts:182:1 › Reddit “money”: a counterexample refinement redistributes exac"
+ ],
+ "isolated_reruns_after": {
+  "reference-governance.spec.ts:268": "passed",
+  "review-suggestions.spec.ts:94": "passed",
+  "repair-flow.spec.ts:182": "passed",
+  "workflow-clarity.spec.ts:14": "passed"
+ }
+}

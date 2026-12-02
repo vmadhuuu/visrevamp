@@ -1,0 +1,265 @@
+{
+ "_note": "Revision 1 protocol, frozen BEFORE any revised inference (one revision cycle; docs/decisions.md 305-308). The first evaluation (evaluation/eurovis/protocol.json) is unchanged; its 14 held-out cases were used to diagnose the mechanisms and are DEVELOPMENT data here. New held-out cases were selected label-blind by the repository's own builders and not inspected before the run.",
+ "frozen_at": "2026-11-20T20:40:04+00:00",
+ "code": {
+  "base_commit": "2edf7370d1ff0b977ecfd78eb965687888aceb56",
+  "working_tree": "uncommitted; revised modules identified by digest",
+  "revised_source_sha256_16": {
+   "app.reference_planner.intent": "bbf4d383ac9dba86",
+   "app.reference_planner.compiler": "4ccd767cf9c29d4e",
+   "app.reference_planner.contextual": "be8aecceae20e604",
+   "app.reference_planner.compilation": "7093197ba0643867",
+   "app.reference_planner.refinement": "92d64d6826637ca3",
+   "app.reference_planner.interpretation": "6b7c2b8b01f477e1",
+   "app.reference_planner.kg": "e55c01ef75551b16",
+   "app.reference_planner.interpretations": "0b94ef78cbdf614c",
+   "app.api.reference_planner": "e64fdc742b7dedca"
+  },
+  "revised_frontend_sha256_16": {
+   "views/petal-graph/consequence/RefinementWorkspace.tsx": "ed78bb031e21f113",
+   "views/petal-graph/consequence/drawerUi.ts": "f62c62165ffaccc2",
+   "views/evidence-workbench/EvidenceWorkbench.tsx": "4ab505809c5743e0",
+   "types/referencePlan.ts": "3a766474926435f2"
+  },
+  "original_code_snapshot": "evaluation/eurovis/revision1/original_code (SHA256SUMS; reproduces the first evaluation byte for byte: summary/original_replay_check.json)"
+ },
+ "model": {
+  "provider": "OpenAI Responses API, structured output",
+  "model": "gpt-5.6-sol",
+  "reasoning_effort": "low",
+  "temperature": "provider default (not settable for this model); no seed is available, so runs are recorded and replayed instead",
+  "prompt_versions": {
+   "intent": "intent-map-v2",
+   "P1": "convention-compiler-v5+intent-v1",
+   "P2a": "contextual-assess-v1",
+   "P2b": "contextual-select-v1",
+   "P2_check": "contextual-requirement-v1",
+   "P3": "counterexample-refinement-v1"
+  },
+  "contextual_batch_size": 8,
+  "contextual_concurrency": 8
+ },
+ "prompt_versions": {
+  "intent": "intent-map-v3",
+  "fidelity": "intent-fidelity-v1",
+  "P1": "convention-compiler-v6+intent-v2",
+  "P2a": "contextual-assess-v2",
+  "P2b": "contextual-select-v2",
+  "P2_check": "contextual-requirement-v1",
+  "P3": "counterexample-refinement-v1"
+ },
+ "conditions": {
+  "O": "the ORIGINAL code (snapshot via scripts/eurovis/revision1/original_overlay.py): intent-map-v2, convention-compiler-v5+intent-v1, contextual-assess-v1/select-v1, English-only Wikidata labels. On development cases: the first evaluation's B run 1, replayed (no new calls). On new held-out cases: run live once and recorded.",
+  "R": "the REVISED code: intent-map-v3 + intent-fidelity-v1 (applied with no reviewer approval: what the check flags is withheld), convention-compiler-v6+intent-v2, contextual-assess-v2/select-v2 with the one recovery pass, en|mul labels. Run live once per case and recorded.",
+  "A_named": "nouns only, as in the first evaluation (amendment there): the named general concept wherever the reading's scope holds; deterministic; reported for comparison, not changed by this revision."
+ },
+ "runs": "one reading (intent + P1 [+ fidelity]) and one P2 run per case per condition; no variance rerun (budget). Differences are read against the first evaluation's measured P2 run-to-run variance (27 of 315 applicability flips, 13 of 315 final labels, 0 of 207 targets).",
+ "kg": "each condition records its own live Wikidata answers during its run (same day); every number is recomputed offline from the recordings",
+ "splits": {
+  "development": {
+   "cases": [
+    "reddit-el-game",
+    "reddit-el-him",
+    "reddit-el-history",
+    "reddit-el-it",
+    "reddit-el-life",
+    "reddit-el-love",
+    "reddit-el-man",
+    "reddit-el-movie",
+    "reddit-el-they",
+    "reddit-el-women",
+    "reddit-el-years",
+    "mammotab-liberal",
+    "mammotab-netherlands",
+    "mammotab-los-angeles",
+    "reddit-el-he",
+    "reddit-el-money",
+    "reddit-el-people",
+    "reddit-el-country",
+    "biodivtab-actinobacteria"
+   ],
+   "note": "the first evaluation's held-out and development cases; the revision was designed on them"
+  },
+  "held_out_revision1": {
+   "cases": [
+    "reddit-el-president",
+    "reddit-el-his",
+    "reddit-el-day",
+    "reddit-el-kids",
+    "reddit-el-evidence",
+    "reddit-el-video",
+    "mammotab-armagh",
+    "mammotab-lincoln",
+    "mammotab-fargo"
+   ],
+   "selection": "evaluation/eurovis/revision1/selection_reddit.json, selection_mammotab.json",
+   "note": "text: Reddit EL ranks 16-21 of the builder's label-blind ranking; tables: MAmmoTab populations after the existing 3, authentic verified source headers. A second table benchmark with a baseline under repair is not available locally (BioDivTab: 52 annotated cells, all in its development case; ToughTables / WikidataTables2024: no baseline run)."
+  }
+ },
+ "convention_templates": {
+  "_rule": "Every held-out text case gets the template for its word class; the only per-case inputs are the surface form and, for nouns, the Wikidata item of the word's general sense (verified on Wikidata by label/description, not by any annotation). Table cases share one template.",
+  "pronoun": {
+   "statement": "The pronoun “{surface}” links to the specific entity (a person, group, organization, thing or work) it refers to in the comment or its thread. When it refers to nothing specific (a dummy or generic use) or the referent cannot be established from the text, it stays unlinked.",
+   "applies_when": "the pronoun {surface}",
+   "granularity": "the specific entity referred to",
+   "authority": "",
+   "exceptions": "dummy or generic uses; referents the text does not establish"
+  },
+  "noun": {
+   "statement": "“{surface}” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept {concept_label} (Wikidata {concept_qid}). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+   "applies_when": "the word {surface}",
+   "granularity": "the entity referred to; the general concept only for the general sense",
+   "authority": "",
+   "exceptions": "interjections, forms of address and idioms"
+  },
+  "table": {
+   "statement": "A table cell “{surface}” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+   "applies_when": "cells whose value is {surface}",
+   "granularity": "the specific entity the row describes",
+   "authority": "",
+   "exceptions": "cells whose table does not establish the entity"
+  }
+ },
+ "case_inputs": {
+  "reddit-el-game": {
+   "template": "noun",
+   "surface": "game",
+   "concept_qid": "Q11410",
+   "concept_label": "game"
+  },
+  "reddit-el-history": {
+   "template": "noun",
+   "surface": "history",
+   "concept_qid": "Q309",
+   "concept_label": "history"
+  },
+  "reddit-el-life": {
+   "template": "noun",
+   "surface": "life",
+   "concept_qid": "Q3",
+   "concept_label": "life"
+  },
+  "reddit-el-love": {
+   "template": "noun",
+   "surface": "love",
+   "concept_qid": "Q316",
+   "concept_label": "love"
+  },
+  "reddit-el-man": {
+   "template": "noun",
+   "surface": "man",
+   "concept_qid": "Q8441",
+   "concept_label": "man"
+  },
+  "reddit-el-movie": {
+   "template": "noun",
+   "surface": "movie",
+   "concept_qid": "Q11424",
+   "concept_label": "film"
+  },
+  "reddit-el-women": {
+   "template": "noun",
+   "surface": "women",
+   "concept_qid": "Q467",
+   "concept_label": "woman"
+  },
+  "reddit-el-years": {
+   "template": "noun",
+   "surface": "years",
+   "concept_qid": "Q577",
+   "concept_label": "year"
+  },
+  "reddit-el-him": {
+   "template": "pronoun",
+   "surface": "him"
+  },
+  "reddit-el-it": {
+   "template": "pronoun",
+   "surface": "it"
+  },
+  "reddit-el-they": {
+   "template": "pronoun",
+   "surface": "they"
+  },
+  "mammotab-liberal": {
+   "template": "table",
+   "surface": "Liberal"
+  },
+  "mammotab-netherlands": {
+   "template": "table",
+   "surface": "Netherlands"
+  },
+  "mammotab-los-angeles": {
+   "template": "table",
+   "surface": "Los Angeles"
+  },
+  "reddit-el-president": {
+   "template": "noun",
+   "surface": "president",
+   "concept_qid": "Q30461",
+   "concept_label": "president"
+  },
+  "reddit-el-his": {
+   "template": "pronoun",
+   "surface": "his"
+  },
+  "reddit-el-day": {
+   "template": "noun",
+   "surface": "day",
+   "concept_qid": "Q573",
+   "concept_label": "day"
+  },
+  "reddit-el-kids": {
+   "template": "noun",
+   "surface": "kids",
+   "concept_qid": "Q7569",
+   "concept_label": "child"
+  },
+  "reddit-el-evidence": {
+   "template": "noun",
+   "surface": "evidence",
+   "concept_qid": "Q176763",
+   "concept_label": "evidence"
+  },
+  "reddit-el-video": {
+   "template": "noun",
+   "surface": "video",
+   "concept_qid": "Q34508",
+   "concept_label": "video recording"
+  },
+  "mammotab-armagh": {
+   "template": "table",
+   "surface": "Armagh"
+  },
+  "mammotab-lincoln": {
+   "template": "table",
+   "surface": "Lincoln"
+  },
+  "mammotab-fargo": {
+   "template": "table",
+   "surface": "Fargo"
+  }
+ },
+ "recovery_trigger": "P2b reports candidate_missing with a missing_referent_name grounded in the source (verbatim, or a fuller form of a hint name the source writes); at most 2 searches (the name, one title-derived alias); new items verified; P2b re-asked once for those occurrences only (decision 307)",
+ "nil_rule": "a NIL proposal only under an unlink requirement of human (verbatim clause) or approved/refinement authority AND a non_referential finding with a verified quotation AND a current link (decision 306); 'referent cannot be established' withholds",
+ "routing": "refinement.diagnose_one rules (decision 308), evaluated on sets/failure_types.json against the original traces",
+ "test_sets": {
+  "intent_fidelity": "sets/intent_fidelity.json (140 statements)",
+  "failure_types": "sets/failure_types.json (16 challenges)"
+ },
+ "measures": {
+  "intent_fidelity": "detector precision and recall of 'departs' (any verdict but consistent) on the fidelity set, clear items; borderline reported apart; per-run counts of flagged and withheld statements; binding agent requirements reaching P2 (must be 0)",
+  "candidate_recall": "post hoc: among occurrences P2a judged to apply, the fraction whose benchmark reference entity (2-of-3 majority; table CEA gold) is in the verified candidate set; per condition, on matched occurrences",
+  "selection_quality": "post hoc benchmark agreement of proposals (as in the first evaluation, with policy caveats), and the abstention breakdown by kind (R only)",
+  "recovery": "runs, re-selections, and the recovered selections' agreement with the reference where one exists",
+  "convention_relative_correctness": "ONLY from independent human adjudication of the blinded revision packets (adjudication/); not computed by any model",
+  "nil": "count of set_nil proposals; their correctness only from adjudication",
+  "routing_accuracy": "diagnose_one's source vs the set's true source, overall and on trace-dependent items (wrong_target) apart from concern-determined ones",
+  "p3": "P3 run (recorded) on failure-set items routed to semantic_applicability: refinement vs no_generalization, additional affected occurrences (partition), preview = authorized recompile",
+  "authorization_consistency": "for NIL proposals and any P3 refinement: the authorized recompile equals the preview (API, temp database)",
+  "runtime_cost": "per-stage wall clock and tokens (metered), fidelity and recovery overhead apart"
+ },
+ "gold_policy": "benchmark references are read only by revision1 scoring, after all inference and after the test sets were frozen; never by inference, selection, routing or refinement",
+ "adjudication": "the first evaluation's packets (evaluation/eurovis/adjudication) are prepared and NOT yet completed: arranged, not done. Revision packets are prepared after the run. No human adjudication was performed by the assistant.",
+ "stop_rules": "each prompt changed once and frozen; one measured run; results reported whatever they are"
+}

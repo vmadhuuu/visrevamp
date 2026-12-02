@@ -18,7 +18,10 @@ backend/        FastAPI + SQLAlchemy service: data, inference, propagation, cons
   app/boundary_graph/        context graph, HarmonyGNN, gates, inference, inspection, teaching
   app/repair_boundaries/     saved boundaries: versions, transitions, provenance (transactional)
   app/consequences.py        consequence projections (uses sim/ cost and scope models)
-  app/reference_planner/     reference-aware repair planner and its region bridge (TECHNICAL_DESIGN.md)
+  app/reference_planner/     reference-aware repair planner and its region bridge (TECHNICAL_DESIGN.md);
+                             contextual.py: bounded contextual repair inference (assess in context → verified
+                             KG candidates → select or abstain), pinned per compilation; refinement.py: challenges,
+                             what-if previews and P3 counterexample-guided refinement (docs/decisions.md 281–285)
   app/propagation/           propagation strategies for the table-correction workflow
   app/evidence_questions.py  View 3 Enquiry Lens evidence questions (provider-backed, validated)
   app/annotations/, datasets/ ingestion, annotation runs, corpora (offline preparation)
@@ -51,7 +54,7 @@ views/                   each view: one UI file (.tsx), one logic file (.ts), on
   evidence-workbench/      View 3 · EvidenceWorkbench.tsx, evidenceModel.ts, evidenceWorkbench.css (+ .test.tsx)
   petal-graph/             View 4 · PetalGraphView.tsx (shell), BoundaryField.tsx (field + panel),
                            petalGraph.ts (layout, gates, clue, teaching hook) (+ two .test.tsx)
-    consequence/             Consequences mode · ConsequenceOverlay.tsx, consequenceModel.ts (+ .test.tsx)
+    consequence/             Consequences mode · ConsequenceOverlay.tsx (field, strip, task panel), RefinementWorkspace.tsx (occurrence card, challenge A/B, what-if history), consequenceModel.ts (+ .test.tsx)
   consequence-preview/     Consequence Preview · ConsequencePreview.tsx, previewModel.ts (+ .test.tsx)
 governance/              reference governance for planner regions: query/draft hook, context, form rules
 components/common.tsx    shared presentational components (disclosure, step tag, convention card, view header, history drawer)
@@ -90,7 +93,7 @@ deleted: `legacy/` (with its tests), `EntityCandidatesView` + `candidate-atlas/`
 | `petal-graph/{PetalGraphView,BoundaryClueBar,ProposalDeltaBar}.tsx` | `PetalGraphView.tsx` |
 | `petal-graph/{BoundaryInspectionView,RepairBoundaryView,OccurrenceHex}.tsx`, `evidence-field/{EvidenceField,LeanLegend}.tsx` | `BoundaryField.tsx` |
 | `petal-graph/{view4Mode,logic/*,hooks/*,layout/*}`, `evidence-field/*.ts` | `petalGraph.ts` |
-| `petal-graph/consequence/*.tsx`; `*.ts` | `consequence/ConsequenceOverlay.tsx`; `consequence/consequenceModel.ts` |
+| `petal-graph/consequence/*.tsx`; `*.ts` | `consequence/ConsequenceOverlay.tsx`; `consequence/RefinementWorkspace.tsx`; `consequence/consequenceModel.ts` |
 | `consequence-preview/*.tsx`; `impactSegments.ts`, `useConsequencePreview.ts` | `ConsequencePreview.tsx`; `previewModel.ts` |
 | `components/*.tsx` | `components/common.tsx` |
 

@@ -1,0 +1,17 @@
+{
+ "amendment": "EX-1 (docs/decisions.md 315)",
+ "status": "EXPLORATORY, POST HOC: declared after the frozen 6.2 result (S3 identical to S1, 0 of 390 challenges routed to P3) was seen",
+ "declared_at": "2026-11-27T15:31:12.214170+00:00",
+ "question": "When the refinement agent is asked, does it produce verified refinements that reach unreviewed occurrences?",
+ "condition": {
+  "name": "S3_explore",
+  "rule": "identical to the frozen S3 (oracle, seeds 1..25, budgets, authorization policy a/b/c with V=2, fallback) except one change: P3 is also called when the system's routed actions INCLUDE agent_revision but do not list it first (in this pool: the semantic-boundary challenges that expect no link, which the interface offers a refinement for as its second option)"
+ },
+ "references": "the LLM-judge R1 references and reasons (LJ-1), unchanged",
+ "fixed_in_advance": [
+  "no change to the system, prompts, model, policy, seeds or references",
+  "P3 answers are recorded once and replayed; no resampling, no reruns to change answers",
+  "everything is reported whatever it shows: refinements proposed, rejected by clause, authorized, beneficial and harmful extra changes, curves and paired differences against S1"
+ ],
+ "reporting": "Secondary and labelled exploratory/post hoc in the paper; never replaces or is merged with the frozen S3 result"
+}

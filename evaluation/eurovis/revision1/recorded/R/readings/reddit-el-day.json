@@ -1,0 +1,213 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-day",
+ "condition": "R",
+ "convention": {
+  "statement": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word day",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences whose surface is “day”. Resolve each occurrence contextually: link to the specific entity it denotes when identifiable; otherwise link to the general concept day (Q573) for the general sense. Uses that refer to nothing, including interjections, forms of address, and idioms, or whose referent cannot be established, must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "day"
+    ],
+    "clause": "the word day",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “day” in the comment or its thread: a particular work, event, organization, person, or group when “day” names or stands for one; otherwise the general concept day (Wikidata Q573) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573).",
+    "kind": "target",
+    "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “day” to a specific contextual referent when one is identifiable, otherwise to the general concept of a day, leaving idiomatic or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “all day” or “1 day”: a general duration (The word measures or describes an ordinary span of time rather than identifying a particular event or entity): Link to the general concept day (Wikidata Q573). Example: “can a tv remote sit around all day not wasting it’s batteries and immediately”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “that day” or “a dramatic day”: a contextually specific occasion (The mention denotes the particular occasion or event described in the post or its title): Link to the specific occasion or event identifiable from the comment, thread, or title. Example: “its performing dolphin shows in a dramatic day on the Gold Coast, where protesters”.",
+    "kind": "target",
+    "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “day one” or “any day now”: part of an idiom (The word occurs in a fixed expression meaning “from the beginning” or “very soon.”): Leave the mention unlinked because it is part of an idiom. Example: “has been running interference for Trump since day one.”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “day” to a specific contextual referent when one is identifiable, otherwise to the general concept of a day, leaving idiomatic or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“all day” or “1 day”: a general duration",
+    "description": "The word measures or describes an ordinary span of time rather than identifying a particular event or entity.",
+    "occurrence_ids": [
+     "reddit:comment:dur0rw2:2",
+     "reddit:comment:dyrkeb3:1",
+     "reddit:comment:e5js40z:5",
+     "reddit:post:8phmk8:2",
+     "reddit:post:8phmk8:9"
+    ],
+    "treatment": "Link to the general concept day (Wikidata Q573).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "can a tv remote sit around all day not wasting it’s batteries and immediately",
+    "quote_occurrence_id": "reddit:post:8phmk8:2",
+    "requirement": {
+     "text": "Usage “all day” or “1 day”: a general duration (The word measures or describes an ordinary span of time rather than identifying a particular event or entity): Link to the general concept day (Wikidata Q573). Example: “can a tv remote sit around all day not wasting it’s batteries and immediately”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "These uses express the general sense of day and are correctly linked to Wikidata Q573."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“that day” or “a dramatic day”: a contextually specific occasion",
+    "description": "The mention denotes the particular occasion or event described in the post or its title.",
+    "occurrence_ids": [
+     "reddit:comment:dz7l3ap:2",
+     "reddit:post:a6ec0k:4"
+    ],
+    "treatment": "Link to the specific occasion or event identifiable from the comment, thread, or title.",
+    "basis": "stated",
+    "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "its performing dolphin shows in a dramatic day on the Gold Coast, where protesters",
+    "quote_occurrence_id": "reddit:post:a6ec0k:4",
+    "requirement": {
+     "text": "Usage “that day” or “a dramatic day”: a contextually specific occasion (The mention denotes the particular occasion or event described in the post or its title): Link to the specific occasion or event identifiable from the comment, thread, or title. Example: “its performing dolphin shows in a dramatic day on the Gold Coast, where protesters”.",
+     "kind": "target",
+     "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly links a contextually identifiable occasion or event to that specific referent."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“day one” or “any day now”: part of an idiom",
+    "description": "The word occurs in a fixed expression meaning “from the beginning” or “very soon.”",
+    "occurrence_ids": [
+     "reddit:comment:efwazz4:3",
+     "reddit:comment:eobkzhx:9"
+    ],
+    "treatment": "Leave the mention unlinked because it is part of an idiom.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "has been running interference for Trump since day one.",
+    "quote_occurrence_id": "reddit:comment:efwazz4:3",
+    "requirement": {
+     "text": "Usage “day one” or “any day now”: part of an idiom (The word occurs in a fixed expression meaning “from the beginning” or “very soon.”): Leave the mention unlinked because it is part of an idiom. Example: “has been running interference for Trump since day one.”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the stated exclusion for occurrences that are part of an idiom."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “day” to a specific contextual referent when one is identifiable, otherwise to the general concept of a day, leaving idiomatic or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking identifiable referents or the general sense while leaving idiomatic and unresolvable uses unlinked."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.789,
+  "P1": 9.54,
+  "fidelity": 7.882
+ }
+}

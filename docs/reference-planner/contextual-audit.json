@@ -1,0 +1,4215 @@
+{
+ "note": "offline replay: identical convention, reading, Wikidata snapshot; recorded model answers; gold read only after inference",
+ "cases": {
+  "reddit-el-he": {
+   "occurrences": 42,
+   "convention": "A personal pronoun “he” links to the person it refers to in the comment or its thread; when the referent cannot be established, leave it unlinked.",
+   "reading_target": {
+    "description": "The human person to whom the pronoun refers in the comment or its thread.",
+    "instance_of": [
+     {
+      "id": "Q5",
+      "label": "human"
+     }
+    ],
+    "constraints": [],
+    "contextual": true,
+    "clause": "A personal pronoun “he” links to the person it refers to in the comment or its thread"
+   },
+   "script_only": {
+    "abstain_no_target_resolved": 42
+   },
+   "contextual": {
+    "proposed_repair": 24,
+    "context_does_not_apply": 12,
+    "abstain_no_candidate_selected": 4,
+    "abstain_context_uncertain": 2
+   },
+   "transitions": {
+    "abstain_no_target_resolved -> proposed_repair": 24,
+    "abstain_no_target_resolved -> context_does_not_apply": 12,
+    "abstain_no_target_resolved -> abstain_no_candidate_selected": 4,
+    "abstain_no_target_resolved -> abstain_context_uncertain": 2
+   },
+   "both_propose_same_target": 0,
+   "replay": {
+    "unanswered": 0,
+    "kg_gaps": [],
+    "calls_replayed": 10
+   },
+   "gold_script_only": {
+    "held_out_reference": {
+     "abstain_no_target_resolved: final disagrees": 3
+    },
+    "single_vote": {},
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "reddit:comment:dsitmn5:4",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt25ys2:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt25ys2:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dtalzlh:1",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:duapk27:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q48714898",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dujxwdc:2",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q979782",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duof683:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dv07hi5:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q136678",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dv07hi5:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q136678",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dwdhzwg:2",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q887401",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dx5167e:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q317008",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxgxcgn:1",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q18631289",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dxh7o21:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q43380465",
+      "top_vote": "entity:Q43380465",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxutmgh:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q23505",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dylth7h:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q14165349",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e01e33p:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q35535",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e01i695:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q35535",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:e06thzz:2",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q317521",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e15wo63:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q313316",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e3l0jrz:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q46896",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e3l0jrz:1",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q46896",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e3l0jrz:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q46896",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e6m19oa:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:e7mof4r:2",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "entity:Q675883",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mof4r:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "entity:Q675883",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mof4r:5",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mof4r:7",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "entity:Q675883",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mr94h:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:eaex23a:6",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q6576344",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eaexa4l:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q6576344",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ecbwive:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:edq0774:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q216160",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ee5qzd4:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q51489",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eghwb8e:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q166389",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:eh3t1r7:1",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q192682",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:els1ihr:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q375419",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:els1ihr:4",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q375419",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:epbiabg:2",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q715156",
+      "top_vote": "entity:Q715156",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:es85eci:0",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q7173106",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:es85eci:1",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q7173106",
+      "top_vote": "entity:Q7173106",
+      "top_vote_annotators": 3,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:post:c048y7:8",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:c2yccx:3",
+      "outcome": "abstain_no_target_resolved",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q110154",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     }
+    ]
+   },
+   "gold_contextual": {
+    "held_out_reference": {
+     "proposed_repair: final disagrees": 1,
+     "context_does_not_apply: final disagrees": 2
+    },
+    "single_vote": {
+     "proposal agrees with a 1-of-3 vote": 22,
+     "proposal disagrees with a 1-of-3 vote": 1
+    },
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "reddit:comment:dsitmn5:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q22686",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt25ys2:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q22686",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt25ys2:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dtalzlh:1",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:duapk27:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q133897676",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q48714898",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dujxwdc:2",
+      "outcome": "abstain_no_candidate_selected",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q979782",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duof683:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dv07hi5:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q136678",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q136678",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dv07hi5:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q136678",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q136678",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dwdhzwg:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q887401",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q887401",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dx5167e:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q317008",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q317008",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxgxcgn:1",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q18631289",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dxh7o21:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q557730",
+      "current": "nil:",
+      "majority": "entity:Q43380465",
+      "top_vote": "entity:Q43380465",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxutmgh:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q23505",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:dylth7h:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q14165349",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q14165349",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e01e33p:0",
+      "outcome": "abstain_no_candidate_selected",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q35535",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e01i695:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q35535",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:e06thzz:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q317521",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q317521",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e15wo63:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q313316",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q313316",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e3l0jrz:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q46896",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q46896",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e3l0jrz:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q46896",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q46896",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e3l0jrz:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q46896",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q46896",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e6m19oa:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:e7mof4r:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q1189",
+      "current": "entity:Q675883",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mof4r:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q1189",
+      "current": "entity:Q675883",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mof4r:5",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q1189",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mof4r:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q1189",
+      "current": "entity:Q675883",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e7mr94h:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1189",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:eaex23a:6",
+      "outcome": "abstain_no_candidate_selected",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q6576344",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eaexa4l:0",
+      "outcome": "abstain_context_uncertain",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q6576344",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ecbwive:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q22686",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:edq0774:0",
+      "outcome": "abstain_context_uncertain",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q216160",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ee5qzd4:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q51489",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q51489",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eghwb8e:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q166389",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:eh3t1r7:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q192682",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q192682",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:els1ihr:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q375419",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q375419",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:els1ihr:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q375419",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q375419",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:epbiabg:2",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q715156",
+      "top_vote": "entity:Q715156",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:es85eci:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q7173106",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:comment:es85eci:1",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q7173106",
+      "top_vote": "entity:Q7173106",
+      "top_vote_annotators": 3,
+      "panel_size": 3,
+      "span_inside_word": true
+     },
+     {
+      "id": "reddit:post:c048y7:8",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q22686",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q22686",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:c2yccx:3",
+      "outcome": "abstain_no_candidate_selected",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q110154",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     }
+    ]
+   },
+   "span_inside_word": [
+    "reddit:comment:dt25ys2:3",
+    "reddit:comment:dtalzlh:1",
+    "reddit:comment:duof683:3",
+    "reddit:comment:dxgxcgn:1",
+    "reddit:comment:dxutmgh:0",
+    "reddit:comment:e01i695:0",
+    "reddit:comment:e6m19oa:0",
+    "reddit:comment:e7mr94h:0",
+    "reddit:comment:eghwb8e:3",
+    "reddit:comment:epbiabg:2",
+    "reddit:comment:es85eci:0",
+    "reddit:comment:es85eci:1"
+   ]
+  },
+  "reddit-el-money": {
+   "occurrences": 25,
+   "convention": "“money” links to the United States dollar when it refers to US currency; money in general, the concept, stays as it is.",
+   "reading_target": {
+    "description": "The United States dollar when “money” denotes US currency.",
+    "entity": {
+     "id": "Q4917",
+     "label": "United States dollar"
+    },
+    "instance_of": [],
+    "constraints": [],
+    "clause": "“money” links to the United States dollar when it refers to US currency"
+   },
+   "script_only": {
+    "proposed_repair": 22,
+    "already_target": 3
+   },
+   "contextual": {
+    "context_does_not_apply": 23,
+    "already_target": 1,
+    "proposed_repair": 1
+   },
+   "transitions": {
+    "proposed_repair -> context_does_not_apply": 21,
+    "already_target -> context_does_not_apply": 2,
+    "already_target -> already_target": 1,
+    "proposed_repair -> proposed_repair": 1
+   },
+   "both_propose_same_target": 1,
+   "replay": {
+    "unanswered": 0,
+    "kg_gaps": [],
+    "calls_replayed": 5
+   },
+   "gold_script_only": {
+    "held_out_reference": {
+     "proposed_repair: final disagrees": 8,
+     "already_target: final disagrees": 2
+    },
+    "single_vote": {
+     "proposal disagrees with a 1-of-3 vote": 14
+    },
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "reddit:comment:dsir4x9:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dsq0b2i:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt4guyy:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt4h0id:5",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtf9ao0:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtmraiy:6",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtmtg7e:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duhv3ln:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duof683:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duwo7ml:6",
+      "outcome": "already_target",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q4917",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duxrip2:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dv4n67m:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q4917",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxbri5w:15",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e5p99xg:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eb8azva:6",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eerfrxf:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehet5km:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q4917",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:emucu61:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:emucu61:8",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:evg0ba8:5",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:evg0ba8:8",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:exouzr5:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7sfxao:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7zq953:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8eboxa:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "nil:",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     }
+    ]
+   },
+   "gold_contextual": {
+    "held_out_reference": {
+     "context_does_not_apply: final agrees": 7,
+     "already_target: final disagrees": 1,
+     "context_does_not_apply: final disagrees": 2
+    },
+    "single_vote": {
+     "proposal disagrees with a 1-of-3 vote": 1
+    },
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "reddit:comment:dsir4x9:7",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dsq0b2i:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt4guyy:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt4h0id:5",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtf9ao0:2",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtmraiy:6",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtmtg7e:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duhv3ln:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duof683:1",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duwo7ml:6",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q4917",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:duxrip2:2",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dv4n67m:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q4917",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxbri5w:15",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e5p99xg:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eb8azva:6",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eerfrxf:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehet5km:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q4917",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:emucu61:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:emucu61:8",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:evg0ba8:5",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:evg0ba8:8",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:exouzr5:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q4917",
+      "current": "entity:Q1368",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7sfxao:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q1368",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7zq953:2",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8eboxa:4",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q1368",
+      "top_vote": "entity:Q1368",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     }
+    ]
+   }
+  },
+  "reddit-el-people": {
+   "occurrences": 58,
+   "convention": "The generic plural “people” links to people (Wikidata Q2472587); a specific people, nation or group is not covered.",
+   "reading_target": {
+    "description": "people",
+    "entity": {
+     "id": "Q2472587",
+     "label": "people"
+    },
+    "instance_of": [],
+    "constraints": [],
+    "clause": "The generic plural “people” links to people (Wikidata Q2472587)"
+   },
+   "script_only": {
+    "already_target": 36,
+    "proposed_repair": 22
+   },
+   "contextual": {
+    "already_target": 31,
+    "proposed_repair": 19,
+    "context_does_not_apply": 4,
+    "abstain_context_uncertain": 4
+   },
+   "transitions": {
+    "already_target -> already_target": 31,
+    "proposed_repair -> proposed_repair": 19,
+    "already_target -> context_does_not_apply": 2,
+    "proposed_repair -> context_does_not_apply": 2,
+    "already_target -> abstain_context_uncertain": 3,
+    "proposed_repair -> abstain_context_uncertain": 1
+   },
+   "both_propose_same_target": 19,
+   "replay": {
+    "unanswered": 0,
+    "kg_gaps": [],
+    "calls_replayed": 15
+   },
+   "gold_script_only": {
+    "held_out_reference": {
+     "already_target: final agrees": 4,
+     "proposed_repair: final agrees": 5
+    },
+    "single_vote": {
+     "proposal agrees with a 1-of-3 vote": 13,
+     "proposal disagrees with a 1-of-3 vote": 4
+    },
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "reddit:comment:dsrwi9c:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt0oz5l:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtjksyp:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtll1gp:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtw5whd:12",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtw5whd:9",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:du3fwy9:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dug48iq:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q5",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dv818un:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q215627",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dvfi4qs:6",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dvfj15m:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q5",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dvgy2la:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dw5jcp6:7",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dx5phy6:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q33659",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dx5phy6:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxiflsq:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxkob7y:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxq3q6i:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5y0m0:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5y0m0:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5ycfr:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5ycfr:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5ycfr:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy7e8ya:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dz1e4p5:16",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dz1e4p5:9",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dztqs8r:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e19h3q6:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ebu9lmo:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ec1vyue:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ec7m4d6:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ed8b1m5:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:edw9u3j:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:edwahec:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eh0v5rx:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eh6c2vf:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eh6c2vf:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehdq3sq:8",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehet5km:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehxpv97:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eiwz42y:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ek3enz4:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:emucqdl:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7p0qjq:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7vxito:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7yez56:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q5",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7ylx3m:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:835qwp:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8awi3z:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8dpue5:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8ebkxs:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8ebkxs:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8ejz8f:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:avfo94:6",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:ay28k4:8",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:b6606a:12",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:bg3b50:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:bpwoal:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q215627",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     }
+    ]
+   },
+   "gold_contextual": {
+    "held_out_reference": {
+     "already_target: final agrees": 1,
+     "context_does_not_apply: final disagrees": 1,
+     "abstain_context_uncertain: final agrees": 2,
+     "context_does_not_apply: final agrees": 1,
+     "proposed_repair: final agrees": 4
+    },
+    "single_vote": {
+     "proposal agrees with a 1-of-3 vote": 11,
+     "proposal disagrees with a 1-of-3 vote": 4
+    },
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "reddit:comment:dsrwi9c:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dt0oz5l:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtjksyp:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtll1gp:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtw5whd:12",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dtw5whd:9",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:du3fwy9:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dug48iq:2",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q5",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dv818un:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q215627",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dvfi4qs:6",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dvfj15m:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q5",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dvgy2la:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dw5jcp6:7",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dx5phy6:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q33659",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dx5phy6:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxiflsq:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxkob7y:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dxq3q6i:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5y0m0:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5y0m0:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5ycfr:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5ycfr:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy5ycfr:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dy7e8ya:2",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dz1e4p5:16",
+      "outcome": "abstain_context_uncertain",
+      "proposal": null,
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dz1e4p5:9",
+      "outcome": "abstain_context_uncertain",
+      "proposal": null,
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:dztqs8r:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:e19h3q6:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ebu9lmo:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ec1vyue:7",
+      "outcome": "abstain_context_uncertain",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ec7m4d6:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ed8b1m5:1",
+      "outcome": "abstain_context_uncertain",
+      "proposal": null,
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:edw9u3j:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:edwahec:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eh0v5rx:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eh6c2vf:0",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "entity:Q2472587",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eh6c2vf:3",
+      "outcome": "context_does_not_apply",
+      "proposal": null,
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehdq3sq:8",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehet5km:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ehxpv97:2",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:eiwz42y:2",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:ek3enz4:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:comment:emucqdl:7",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7p0qjq:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7vxito:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7yez56:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q5",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:7ylx3m:0",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:835qwp:5",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8awi3z:1",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8dpue5:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8ebkxs:1",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8ebkxs:4",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:8ejz8f:0",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": "entity:Q2472587",
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 2,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:avfo94:6",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:ay28k4:8",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:b6606a:12",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:bg3b50:3",
+      "outcome": "already_target",
+      "proposal": "entity:Q2472587",
+      "current": "entity:Q2472587",
+      "majority": null,
+      "top_vote": "entity:Q2472587",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     },
+     {
+      "id": "reddit:post:bpwoal:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q2472587",
+      "current": "nil:",
+      "majority": null,
+      "top_vote": "entity:Q215627",
+      "top_vote_annotators": 1,
+      "panel_size": 3,
+      "span_inside_word": false
+     }
+    ]
+   },
+   "earlier_described_reading": {
+    "target": {
+     "description": "people, described by its type",
+     "entity": null,
+     "instance_of": [],
+     "constraints": [
+      {
+       "properties": [
+        "P31"
+       ],
+       "compare": "entity",
+       "clause": "",
+       "value": {
+        "source": "literal",
+        "entity": {
+         "id": "Q2472587",
+         "label": "people"
+        }
+       }
+      }
+     ],
+     "clause": ""
+    },
+    "classes": {
+     "abstain_no_target_resolved": 58
+    },
+    "reasons": {
+     "5 entities satisfy the target rule; none is chosen": 58
+    }
+   }
+  },
+  "biodivtab-actinobacteria": {
+   "occurrences": 52,
+   "convention": "Link a taxon name to the taxon of the rank its column names.",
+   "reading_target": {
+    "description": "the taxon with this name at the column's rank",
+    "instance_of": [],
+    "constraints": [
+     {
+      "properties": [
+       "P225"
+      ],
+      "value": {
+       "source": "field",
+       "field": "surface",
+       "parse": "text",
+       "map": []
+      },
+      "compare": "text",
+      "clause": "a taxon name"
+     },
+     {
+      "properties": [
+       "P105"
+      ],
+      "value": {
+       "source": "field",
+       "field": "feature",
+       "key": "column_header",
+       "parse": "entity",
+       "map": [
+        {
+         "when": "phylum",
+         "entity": {
+          "id": "Q38348",
+          "label": "phylum"
+         }
+        },
+        {
+         "when": "class",
+         "entity": {
+          "id": "Q37517",
+          "label": "class"
+         }
+        }
+       ]
+      },
+      "compare": "entity",
+      "clause": "the rank its column names"
+     }
+    ],
+    "clause": "the taxon of the rank its column names"
+   },
+   "script_only": {
+    "proposed_repair": 52
+   },
+   "contextual": {
+    "proposed_repair": 52
+   },
+   "transitions": {
+    "proposed_repair -> proposed_repair": 52
+   },
+   "both_propose_same_target": 52,
+   "replay": {
+    "unanswered": 0,
+    "kg_gaps": [],
+    "calls_replayed": 14
+   },
+   "gold_script_only": {
+    "held_out_reference": {
+     "proposed_repair: final agrees": 52
+    },
+    "single_vote": {},
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:0:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:0:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:1:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:1:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:2:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:2:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:3:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:3:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:4:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:4:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:5:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:5:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:6:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:6:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:7:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:7:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:8:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:8:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:9:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:9:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:10:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:10:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:11:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:11:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:12:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:12:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:13:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:13:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:14:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:14:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:0:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:0:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:1:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:2:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:2:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:3:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:3:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:4:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:5:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:6:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:7:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:7:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:8:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:8:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:9:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:9:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:10:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:10:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:12:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:13:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:13:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:14:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     }
+    ]
+   },
+   "gold_contextual": {
+    "held_out_reference": {
+     "proposed_repair: final agrees": 52
+    },
+    "single_vote": {},
+    "no_label": 0,
+    "rows": [
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:0:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:0:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:1:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:1:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:2:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:2:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:3:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:3:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q25326",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:4:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:4:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:5:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:5:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:6:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:6:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:7:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25326",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:7:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:8:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:8:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:9:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:9:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:10:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:10:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:11:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:11:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:12:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:12:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:13:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:13:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:14:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:0bc67e05a4d14011a2cf3fca2f869495:14:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:0:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:0:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q4751143",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:1:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:2:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:2:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:3:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:3:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:4:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:5:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:6:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q25381",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:7:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:7:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:8:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:8:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:9:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:9:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:10:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:10:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:12:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:13:3",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q130914",
+      "current": "entity:Q10876",
+      "majority": "entity:Q130914",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:13:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     },
+     {
+      "id": "biodivtab:1d09a099d3964602aca9425adcde89cd:14:4",
+      "outcome": "proposed_repair",
+      "proposal": "entity:Q26262282",
+      "current": "entity:Q10876",
+      "majority": "entity:Q26262282",
+      "top_vote": null,
+      "top_vote_annotators": 0,
+      "panel_size": 0,
+      "span_inside_word": false
+     }
+    ]
+   }
+  }
+ }
+}

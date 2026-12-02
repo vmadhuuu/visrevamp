@@ -1,0 +1,19 @@
+{
+ "b6bcb9fcc1790fcf4d05e988": {
+  "challenge": {
+   "feedback": "\"a third person ... is believed to be the shooter who had shot the priest\" points to one particular person whose identity the text does not give.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:edaan0y:3"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The feedback confirms a meaningful distinction between understanding a descriptive referent (“the third person believed to have shot the priest”) and establishing that referent’s identity well enough to link it. However, this distinction is already explicitly governed by the existing human-authority requirement: “An occurrence whose referent cannot be established must carry no link.”",
+   "outcome": "no_generalization",
+   "rationale": "The reviewer-expected NIL outcome already follows from the current interpretation and its verbatim clause “When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.” The contextual result also recorded candidate_missing and proposed no target. Adding a predicate or another semantic requirement would duplicate the existing rule and would not address any separate annotation-update or eligibility behavior that allowed the unverified current annotation to remain.",
+   "why_included": "The occurrence matched the exact surface condition “the word shooter.” Contextual inference correctly recognized that it denotes a particular suspected person, while also finding that no verified candidate represented that person. The unrelated existing annotation “Shooting” therefore was not a valid target, but the original outcome made no replacement proposal."
+  }
+ }
+}

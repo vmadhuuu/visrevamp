@@ -1,0 +1,223 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-question",
+ "convention": {
+  "statement": "“question” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept question (Wikidata Q189756). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word question",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “question.” Select from context or the thread the specific entity it denotes when identifiable; otherwise select the general concept question (Q189756) for the general sense. Interjections, forms of address, idiomatic uses, and occurrences whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "question"
+    ],
+    "clause": "the word question",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “question” refers in the comment or its thread: a specific work, event, organization, person, or group when it denotes one; otherwise the general concept question (Q189756) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“question” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept question (Wikidata Q189756)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “question” refers to in the comment or its thread.",
+    "kind": "target",
+    "clause": "“question” links to what it refers to in the comment or its thread",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Use the specific entity when “question” names or stands for a particular work, event, organization, person, or group.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Otherwise, for the general sense, use the general concept question (Q189756).",
+    "kind": "target",
+    "clause": "otherwise the general concept question (Wikidata Q189756)",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If “question” does not refer to anything because it is an interjection, a form of address, or part of an idiom, or if its referent cannot be established, it must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “question” to the particular entity it contextually denotes when one is identifiable, use the general question concept for ordinary lexical uses, and otherwise leave it unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the real question”: introduces a question (The mention labels a question that is formulated immediately afterward): Link to the general concept of a question unless the surrounding thread establishes a distinct entity. Example: “The real question that needs to be answered and”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the question is”: rhetorical question (The mention introduces or frames an immediately following rhetorical question): Link to the general concept of a question, since it is an ordinary lexical use rather than a separately identifiable entity. Example: “going to end up in prison. The question is, for what?”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the question”: points back to the title (The mention refers anaphorically to the specific proposed census question identified by the thread title): Use the thread and title to identify and link the particular entity being referred to. Example: “that was the whole point of the question being added in the first place?”.",
+    "kind": "target",
+    "clause": "“question” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “question” to the particular entity it contextually denotes when one is identifiable, use the general question concept for ordinary lexical uses, and otherwise leave it unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the real question”: introduces a question",
+    "description": "The mention labels a question that is formulated immediately afterward.",
+    "occurrence_ids": [
+     "reddit:comment:dti4kck:0",
+     "reddit:comment:dyblozm:0"
+    ],
+    "treatment": "Link to the general concept of a question unless the surrounding thread establishes a distinct entity.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "The real question that needs to be answered and",
+    "quote_occurrence_id": "reddit:comment:dti4kck:0",
+    "requirement": {
+     "text": "Usage “the real question”: introduces a question (The mention labels a question that is formulated immediately afterward): Link to the general concept of a question unless the surrounding thread establishes a distinct entity. Example: “The real question that needs to be answered and”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“the question is”: rhetorical question",
+    "description": "The mention introduces or frames an immediately following rhetorical question.",
+    "occurrence_ids": [
+     "reddit:comment:dstryq3:9",
+     "reddit:comment:dylq07i:2"
+    ],
+    "treatment": "Link to the general concept of a question, since it is an ordinary lexical use rather than a separately identifiable entity.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "going to end up in prison. The question is, for what?",
+    "quote_occurrence_id": "reddit:comment:dylq07i:2",
+    "requirement": {
+     "text": "Usage “the question is”: rhetorical question (The mention introduces or frames an immediately following rhetorical question): Link to the general concept of a question, since it is an ordinary lexical use rather than a separately identifiable entity. Example: “going to end up in prison. The question is, for what?”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“the question”: points back to the title",
+    "description": "The mention refers anaphorically to the specific proposed census question identified by the thread title.",
+    "occurrence_ids": [
+     "reddit:comment:es6ug0m:0"
+    ],
+    "treatment": "Use the thread and title to identify and link the particular entity being referred to.",
+    "basis": "stated",
+    "clause": "“question” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "that was the whole point of the question being added in the first place?",
+    "quote_occurrence_id": "reddit:comment:es6ug0m:0",
+    "requirement": {
+     "text": "Usage “the question”: points back to the title (The mention refers anaphorically to the specific proposed census question identified by the thread title): Use the thread and title to identify and link the particular entity being referred to. Example: “that was the whole point of the question being added in the first place?”.",
+     "kind": "target",
+     "clause": "“question” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “question” to the particular entity it contextually denotes when one is identifiable, use the general question concept for ordinary lexical uses, and otherwise leave it unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 11.774,
+  "P1": 9.295,
+  "fidelity": 3.521
+ },
+ "recorded_at": "2026-11-21T07:42:58+00:00"
+}

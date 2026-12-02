@@ -1,0 +1,415 @@
+{
+ "checks": {},
+ "choices": {
+  "0cb0bb2634a1a82ae2fad7b8": {
+   "decision": "select",
+   "entity_id": "Q29468",
+   "evidence": [
+    "The GOP will fight it to the death. They don't want two more Democratic senators."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dy1x6l9:3",
+   "reason": "“They” refers directly to the GOP, the American Republican Party."
+  },
+  "257803a75ca0a348a12bb7dd": {
+   "decision": "select",
+   "entity_id": "Q20660854",
+   "evidence": [
+    "Excessive culling of opossums reliably results in a tick population explosion, causing an increase in tick-borne diseases among people, pets, and livestock. They're just not the prettiest animals out there, so they don't get much sympathy from some people."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dz1e4p5:14",
+   "reason": "The pronoun refers to opossums generally, matching the common-name opossum entity."
+  },
+  "4b5507f7bb96b6815693314a": {
+   "decision": "select",
+   "entity_id": "Q148",
+   "evidence": [
+    "document_title: China destroys 30,000 ‘incorrect’ world maps for not mentioning Arunachal Pradesh and Taiwan as part of its territory ",
+    "Just like they destroy anything that mentions the Tienanmen square protests of 1989."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ejejxs2:0",
+   "reason": "The title establishes China as the actor, and the comment says the same actor destroys references to the Tiananmen Square protests. In this contemporary political context, China denotes the People's Republic of China."
+  },
+  "4f45c5317e45d47001ead1bf": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners. They all use Square’s “enter tip amount” buttons before you can get your bill. Why don’t they just pay themselves more?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eixecw0:11",
+   "reason": "The referent is the bounded group of owner-employees described in the comment, and no candidate represents that group."
+  },
+  "678abc988e560f3b64eb70d6": {
+   "decision": "select",
+   "entity_id": "Q277633",
+   "evidence": [
+    "document_title: Wealthy millennials are saving their money instead of investing it",
+    "Millennials apparently invest in the relatively volatile big tech companies"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dt4h0id:1",
+   "reason": "The pronoun refers to Millennials as the generational cohort, matching the candidate's description."
+  },
+  "902956a405266be9ea2e9440": {
+   "decision": "select",
+   "entity_id": "Q20660854",
+   "evidence": [
+    "document_title: Teens charged with brutally killing opossum and her babies on Snapchat",
+    "They are also pretty resistant to rabies."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dz1f6mn:0",
+   "reason": "The thread title establishes opossums as the animals to which “They” refers."
+  },
+  "9a0b344e009c465aff6708bf": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners. They all use Square’s “enter tip amount” buttons before you can get your bill."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eixecw0:4",
+   "reason": "The referent is the bounded group of owners who are also the restaurants' only employees, and no candidate represents that group."
+  },
+  "f049ede399fe885d03b352a9": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: #22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football history",
+    "LSU dumped the cooler of gatorade on their coach thinking they had won before the first OT."
+   ],
+   "missing_referent_name": "LSU",
+   "occurrence_id": "reddit:comment:eaex23a:4",
+   "reason": "The referent is LSU's football team, but the candidates include only Louisiana State University itself and unrelated entities, not the team at the intended granularity."
+  },
+  "f50846383699af969754024d": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "SWAT told Olathe, KS police not to go in, body cams show. They did anyway and killed a woman"
+   ],
+   "missing_referent_name": "Olathe, KS police",
+   "occurrence_id": "reddit:post:8hgtbt:4",
+   "reason": "“They” specifically refers to the Olathe, Kansas police who entered despite SWAT's instruction. None of the supplied candidates represents that police group or organization."
+  },
+  "f956373c7f9b3d2ff9b1de1c": {
+   "decision": "select",
+   "entity_id": "Q859257",
+   "evidence": [
+    "document_title: ELI5: Why do flies constantly risk their lives by landing on and flying around me, even when I’ve had a few swipes at them?",
+    "Because they don't have the neurological capacity to understand what is going on."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxlzzpc:0",
+   "reason": "The title establishes ordinary flies as the referent; the common-name entity matches that granularity."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "28babf7cb525f3a61b945287": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“They” denotes people responsible for shaping the film's presentation of Jason Statham's character, but the supplied text does not identify that group specifically.",
+   "evidence": [
+    "Fast & Furious Presents: Hobbs & Shaw - Official Trailer ",
+    "They sure are doing a good job making us forget that Jason Statham was a terrorist who orchestrated multiple bombings and murdered Han "
+   ],
+   "intended_target_description": "The unidentified people responsible for presenting or promoting Jason Statham's character in the trailer or film.",
+   "occurrence_id": "reddit:comment:efis9ab:0",
+   "retrieval_hints": {
+    "attributes": [
+     "described as making viewers forget the character's prior terrorism and murder"
+    ],
+    "names": [],
+    "relationships": [
+     "associated with Fast & Furious Presents: Hobbs & Shaw"
+    ],
+    "types": [
+     "people",
+     "film or trailer production personnel"
+    ]
+   },
+   "uncertainty_reason": "Neither the comment nor the title establishes which specific people or organization “They” denotes."
+  },
+  "3a0bf581c5cce0c633ea6745": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to China, understood as the Chinese authorities responsible for destroying censored material.",
+   "evidence": [
+    "China destroys 30,000 ‘incorrect’ world maps for not mentioning Arunachal Pradesh and Taiwan as part of its territory",
+    "Just like they destroy anything that mentions the Tienanmen square protests of 1989."
+   ],
+   "intended_target_description": "China or the Chinese state authorities carrying out the described censorship and destruction.",
+   "occurrence_id": "reddit:comment:ejejxs2:0",
+   "retrieval_hints": {
+    "attributes": [
+     "destroys materials that mention the Tiananmen Square protests of 1989"
+    ],
+    "names": [
+     "China",
+     "Chinese authorities"
+    ],
+    "relationships": [
+     "claims Arunachal Pradesh and Taiwan as part of its territory"
+    ],
+    "types": [
+     "country",
+     "government authorities"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "453cabbe26b3940a8d039d01": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to LSU's college football team, which is described as mistakenly believing it had won.",
+   "evidence": [
+    "#22 Texas A&M defeats #7 LSU 74-72 in 7th overtime, winning the highest-scoring game in college football history ",
+    "LSU dumped the cooler of gatorade on their coach thinking they had won before the first OT."
+   ],
+   "intended_target_description": "The LSU college football team that played Texas A&M in the referenced game.",
+   "occurrence_id": "reddit:comment:eaex23a:4",
+   "retrieval_hints": {
+    "attributes": [
+     "played against Texas A&M",
+     "lost 74-72 in the seventh overtime"
+    ],
+    "names": [
+     "LSU"
+    ],
+    "relationships": [
+     "team of LSU",
+     "opponent of Texas A&M in the referenced game"
+    ],
+    "types": [
+     "college football team",
+     "sports team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4da629d995fefb821676b397": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to the owner-employees of the tiny restaurants described immediately beforehand.",
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners. They all use Square’s “enter tip amount” buttons before you can get your bill. Why don’t they just pay themselves more? "
+   ],
+   "intended_target_description": "The owners who are also the only employees of the tiny restaurants being discussed.",
+   "occurrence_id": "reddit:comment:eixecw0:11",
+   "retrieval_hints": {
+    "attributes": [
+     "own tiny restaurants with no table service",
+     "are the restaurants' only employees",
+     "use Square's enter-tip-amount buttons"
+    ],
+    "names": [],
+    "relationships": [
+     "owners and employees of the described tiny restaurants"
+    ],
+    "types": [
+     "restaurant owners",
+     "employees",
+     "group of people"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "596540e1bf40eeb9a24b1c64": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“They” denotes some actors whom the commenter believes must be shut down, but the supplied text does not identify them.",
+   "evidence": [
+    "Considering McConnell is blocking all election security bills, this seems like a pretty naked setup to repeat and normalize what happened in 2016. They need to be shut down"
+   ],
+   "intended_target_description": "An unspecified group of actors allegedly involved in setting up a repeat of what happened in 2016.",
+   "occurrence_id": "reddit:comment:er16i3y:6",
+   "retrieval_hints": {
+    "attributes": [
+     "allegedly involved in a setup to repeat and normalize what happened in 2016"
+    ],
+    "names": [],
+    "relationships": [
+     "discussed in connection with McConnell blocking election security bills"
+    ],
+    "types": [
+     "unspecified group of people or organizations"
+    ]
+   },
+   "uncertainty_reason": "The text names McConnell but uses the plural “They” and does not establish which plural group is intended."
+  },
+  "5a7e8413f485e835eb9fbdc8": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers to opossums, the animals established by the post title and thread topic.",
+   "evidence": [
+    "Teens charged with brutally killing opossum and her babies on Snapchat ",
+    "They are also pretty resistant to rabies. "
+   ],
+   "intended_target_description": "Opossums as an animal group.",
+   "occurrence_id": "reddit:comment:dz1f6mn:0",
+   "retrieval_hints": {
+    "attributes": [
+     "described as relatively resistant to rabies"
+    ],
+    "names": [
+     "opossum",
+     "opossums"
+    ],
+    "relationships": [],
+    "types": [
+     "animal",
+     "marsupial"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7860a5c49fad4e4acf2e79d5": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to millennials, explicitly named immediately afterward and also established by the title.",
+   "evidence": [
+    "Wealthy millennials are saving their money instead of investing it ",
+    "What's interesting is what they(I guess we, I'm a college student) do put their money into. Millennials apparently invest in the relatively volatile big tech companies, apple, facebook, amazon, tesla, netflix, snapchat, and twitter. "
+   ],
+   "intended_target_description": "Millennials, the generational group discussed in the comment.",
+   "occurrence_id": "reddit:comment:dt4h0id:1",
+   "retrieval_hints": {
+    "attributes": [
+     "described as investing in large technology companies"
+    ],
+    "names": [
+     "Millennials"
+    ],
+    "relationships": [],
+    "types": [
+     "generation",
+     "demographic group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9845bd34836d6bf8ba6969de": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers to the owner-employees of the tiny restaurants.",
+   "evidence": [
+    "Tiny restaurants with no table service. Only employees are the owners. They all use Square’s “enter tip amount” buttons before you can get your bill."
+   ],
+   "intended_target_description": "The owners, who are the only employees, of the tiny restaurants being discussed.",
+   "occurrence_id": "reddit:comment:eixecw0:4",
+   "retrieval_hints": {
+    "attributes": [
+     "owners are the only employees",
+     "use Square’s enter tip amount buttons"
+    ],
+    "names": [],
+    "relationships": [
+     "own and work at the tiny restaurants being discussed"
+    ],
+    "types": [
+     "restaurant owners",
+     "restaurant employees",
+     "group of people"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b02a5c90983c0f0ea100d117": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to the flies discussed in the post title.",
+   "evidence": [
+    "ELI5: Why do flies constantly risk their lives by landing on and flying around me, even when I’ve had a few swipes at them? ",
+    "Because they don't have the neurological capacity to understand what is going on."
+   ],
+   "intended_target_description": "Flies, the insects discussed in the post and comment.",
+   "occurrence_id": "reddit:comment:dxlzzpc:0",
+   "retrieval_hints": {
+    "attributes": [
+     "described as lacking the neurological capacity to understand the danger"
+    ],
+    "names": [
+     "flies"
+    ],
+    "relationships": [],
+    "types": [
+     "insect",
+     "animal"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b7a03403079c416c7de9a6e6": {
+   "applicability": "applies",
+   "contextual_meaning": "“they” refers to opossums, named in the preceding sentence.",
+   "evidence": [
+    "Excessive culling of opossums reliably results in a tick population explosion, causing an increase in tick-borne diseases among people, pets, and livestock. They're just not the prettiest animals out there, so they don't get much sympathy from some people. "
+   ],
+   "intended_target_description": "Opossums as the animal group discussed in the comment.",
+   "occurrence_id": "reddit:comment:dz1e4p5:14",
+   "retrieval_hints": {
+    "attributes": [
+     "described as receiving little sympathy from some people"
+    ],
+    "names": [
+     "opossums"
+    ],
+    "relationships": [
+     "their culling is described as causing tick population increases"
+    ],
+    "types": [
+     "animal",
+     "marsupial"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c14480acb19c03c197b0b077": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers to the Olathe, Kansas police who were told not to enter but did so anyway.",
+   "evidence": [
+    "SWAT told Olathe, KS police not to go in, body cams show. They did anyway and killed a woman"
+   ],
+   "intended_target_description": "The Olathe, Kansas police officers who entered despite SWAT's instruction and killed a woman.",
+   "occurrence_id": "reddit:post:8hgtbt:4",
+   "retrieval_hints": {
+    "attributes": [
+     "entered despite being told not to go in",
+     "killed a woman"
+    ],
+    "names": [
+     "Olathe, KS police",
+     "Olathe police"
+    ],
+    "relationships": [
+     "were told by SWAT not to go in"
+    ],
+    "types": [
+     "police department",
+     "police officers",
+     "law-enforcement group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f451d1987fe54185424f8546": {
+   "applicability": "applies",
+   "contextual_meaning": "“They” refers back to the GOP.",
+   "evidence": [
+    "The GOP will fight it to the death. They don't want two more Democratic senators."
+   ],
+   "intended_target_description": "The GOP, meaning the United States Republican Party or its members acting collectively.",
+   "occurrence_id": "reddit:comment:dy1x6l9:3",
+   "retrieval_hints": {
+    "attributes": [
+     "opposed in the comment to adding two Democratic senators"
+    ],
+    "names": [
+     "GOP",
+     "Republican Party"
+    ],
+    "relationships": [],
+    "types": [
+     "political party",
+     "political organization"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

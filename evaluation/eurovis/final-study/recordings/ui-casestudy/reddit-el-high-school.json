@@ -1,0 +1,226 @@
+{
+ "checks": {},
+ "choices": {
+  "44833990c505627c783be638": {
+   "decision": "select",
+   "entity_id": "Q9826",
+   "evidence": [
+    "I don't know if you're a high school student or not"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dvs9ks8:3",
+   "reason": "“High school” modifies “student” to indicate a general educational level, so the convention requires the general high-school concept."
+  },
+  "77ce35ca9dbe1990d4ccc583": {
+   "decision": "select",
+   "entity_id": "Q9826",
+   "evidence": [
+    "Tyreek Hill's high school 200m time vs. the fastest runners in the world"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:9y8tts:1",
+   "reason": "“High school” identifies the general educational stage when Tyreek Hill recorded the time, rather than a specific institution."
+  },
+  "995202c564cbfa334628af5d": {
+   "decision": "select",
+   "entity_id": "Q9826",
+   "evidence": [
+    "For perspective here are their high school times"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e9zqmz3:0",
+   "reason": "The phrase indicates the general educational stage during which the athletic times were recorded, not a particular school."
+  },
+  "b8bb0245388e36260c567165": {
+   "decision": "select",
+   "entity_id": "Q9826",
+   "evidence": [
+    "He was on those black and white photos in those high school old textbooks",
+    "those books were used for like 15 years already by the time I was in high school"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:edyvujx:1",
+   "reason": "Both the textbook-level modifier and “in high school” refer generically to the high-school educational level or stage; no particular school is identified."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "355a43583a4138b58e1881e9": {
+   "applicability": "applies",
+   "contextual_meaning": "“High school” identifies the general educational stage during which the listed athletic times were recorded.",
+   "evidence": [
+    "For perspective here are their high school times"
+   ],
+   "intended_target_description": "The general concept of high school as an educational stage.",
+   "occurrence_id": "reddit:comment:e9zqmz3:0",
+   "retrieval_hints": {
+    "attributes": [
+     "period associated with athletes' recorded times"
+    ],
+    "names": [
+     "high school"
+    ],
+    "relationships": [],
+    "types": [
+     "educational stage"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4e6e23fadbd1a44801b4e31d": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“My high school” denotes the commenter's particular former school, but the supplied context does not identify that school.",
+   "evidence": [
+    "My high school did not have a sweet big screen Jumbotron on the wall. We had a poorly painted pirate."
+   ],
+   "intended_target_description": "The commenter's unidentified former high school.",
+   "occurrence_id": "reddit:comment:dtbmwtr:0",
+   "retrieval_hints": {
+    "attributes": [
+     "attended by the commenter",
+     "had a poorly painted pirate rather than a large wall-mounted Jumbotron"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "high school"
+    ]
+   },
+   "uncertainty_reason": "The phrase refers to a specific school, but its identity cannot be established from the comment or supplied thread context."
+  },
+  "7076cb6cd4c88ee461d05db8": {
+   "applicability": "applies",
+   "contextual_meaning": "“High school” describes the educational level for which the old textbooks were intended; it does not identify a particular school.",
+   "evidence": [
+    "He was on those black and white photos in those high school old textbooks"
+   ],
+   "intended_target_description": "The general concept of high school as an educational level.",
+   "occurrence_id": "reddit:comment:edyvujx:1",
+   "retrieval_hints": {
+    "attributes": [
+     "educational level associated with textbooks"
+    ],
+    "names": [
+     "high school"
+    ],
+    "relationships": [],
+    "types": [
+     "educational stage",
+     "school type"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bc739b436ec25dcfbb2cf1c6": {
+   "applicability": "applies",
+   "contextual_meaning": "“High school” identifies the educational stage during which Tyreek Hill recorded the referenced 200-metre time.",
+   "evidence": [
+    "Tyreek Hill's high school 200m time vs. the fastest runners in the world"
+   ],
+   "intended_target_description": "The general concept of high school as an educational stage.",
+   "occurrence_id": "reddit:post:9y8tts:1",
+   "retrieval_hints": {
+    "attributes": [
+     "stage when the referenced 200-metre time was recorded"
+    ],
+    "names": [
+     "high school"
+    ],
+    "relationships": [
+     "associated with Tyreek Hill's 200-metre performance"
+    ],
+    "types": [
+     "educational stage"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bea5fd537f21b5b80c92b781": {
+   "applicability": "applies",
+   "contextual_meaning": "“High school” specifies the general educational level of a possible student rather than naming a particular school.",
+   "evidence": [
+    "I don't know if you're a high school student or not"
+   ],
+   "intended_target_description": "The general concept of high school as an educational level or stage.",
+   "occurrence_id": "reddit:comment:dvs9ks8:3",
+   "retrieval_hints": {
+    "attributes": [
+     "level associated with the student category"
+    ],
+    "names": [
+     "high school"
+    ],
+    "relationships": [],
+    "types": [
+     "educational stage",
+     "school type"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d50142eae4ddbef89b2d7709": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The phrase denotes the particular Pittsburgh school scheduled to conduct the active-shooter drill, but the school is not named.",
+   "evidence": [
+    "Pittsburgh high school to have school active shooter drill with blanks shot in hallways to expose students to the sound of gunfire"
+   ],
+   "intended_target_description": "The unidentified Pittsburgh high school scheduled to conduct an active-shooter drill using blank gunfire.",
+   "occurrence_id": "reddit:post:9fh1us:1",
+   "retrieval_hints": {
+    "attributes": [
+     "located in Pittsburgh",
+     "scheduled an active-shooter drill with blanks fired in hallways"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "high school"
+    ]
+   },
+   "uncertainty_reason": "The phrase refers to a specific school, but its identity cannot be established from the supplied context."
+  },
+  "f453f0351d04045a131ffce8": {
+   "applicability": "applies",
+   "contextual_meaning": "“In high school” refers generally to the commenter's period of high-school attendance.",
+   "evidence": [
+    "those books were used for like 15 years already by the time I was in high school."
+   ],
+   "intended_target_description": "The general concept of high school as an educational stage.",
+   "occurrence_id": "reddit:comment:edyvujx:3",
+   "retrieval_hints": {
+    "attributes": [
+     "stage attended by the commenter"
+    ],
+    "names": [
+     "high school"
+    ],
+    "relationships": [],
+    "types": [
+     "educational stage"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "fd56aff1b72cc92d90934068": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The phrase denotes the particular Columbus, Ohio high school targeted in a planned mass shooting, but the school is not named in the supplied context.",
+   "evidence": [
+    "Teen sentenced to 4 years planning mass shooting at high school in Columbus, Ohio"
+   ],
+   "intended_target_description": "The unidentified high school in Columbus, Ohio that was the target of the planned mass shooting.",
+   "occurrence_id": "reddit:post:7ytvjj:3",
+   "retrieval_hints": {
+    "attributes": [
+     "located in Columbus, Ohio",
+     "target of a planned mass shooting"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "high school"
+    ]
+   },
+   "uncertainty_reason": "The wording indicates a specific school, but the supplied context does not establish its identity."
+  }
+ }
+}

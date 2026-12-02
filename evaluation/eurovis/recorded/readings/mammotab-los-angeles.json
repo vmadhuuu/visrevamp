@@ -1,0 +1,179 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "mammotab-los-angeles",
+ "convention": {
+  "statement": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Los Angeles",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For every table cell whose value is “Los Angeles,” use the table context to identify the specific entity denoted. The target is contextual because it may be a place, sports team, national team, political party, or another same-named entity. Preserve the existing cell when the table is inconclusive.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Los Angeles"
+    ],
+    "clause": "cells whose value is Los Angeles",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Los Angeles” in the table, determined from the column header, caption, and remainder of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which same-named entity the cell denotes, leave the cell as it is.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Read the column header, the caption and the rest of the row to decide which of the same-named entities the cell denotes.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "If the table does not establish which entity “Los Angeles” denotes, do not resolve it and leave the cell unchanged.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Los Angeles” cell to the specific place, team, or other entity identified by its table context, and leave it unlinked when that context is inconclusive.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “Los Angeles” in a city column (The cell uses “Los Angeles” as the city associated with a venue, airport, organization, or civic record): Link to the city established by the city column, country or state, and associated venue, airport, organization, or website. Example: “City Date: 23 June 2009; Country: United States; Venue: Henry Fonda Theater Los Angeles”.",
+    "kind": "target",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “Los Angeles” as a baseball division winner (The cell uses “Los Angeles” for a team occupying an AL West or NL West result column in a given year): Link to the baseball team identified by the division column, year, and other divisional results, not to the city. Example: “NL West Year: 1995; AL East: Boston; AL Central: Cleveland; AL West: Seattle; NL East: Atlanta; NL Central: Cincinnati Los Angeles”.",
+    "kind": "target",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k2"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Los Angeles” cell to the specific place, team, or other entity identified by its table context, and leave it unlinked when that context is inconclusive.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Los Angeles” in a city column",
+    "description": "The cell uses “Los Angeles” as the city associated with a venue, airport, organization, or civic record.",
+    "occurrence_ids": [
+     "mammotab:2YJWEWJG:30:1",
+     "mammotab:7E6XS9QL:2:1",
+     "mammotab:9GAVCUPC:8:1",
+     "mammotab:9GAVCUPC:9:1",
+     "mammotab:CUHNYSVE:77:1",
+     "mammotab:DID22HKQ:55:1",
+     "mammotab:DID22HKQ:56:1",
+     "mammotab:DV8WZBMM:13:1",
+     "mammotab:FGOFW6GX:69:1",
+     "mammotab:FXEKOESJ:17:1",
+     "mammotab:IBAJX44L:31:2",
+     "mammotab:MFTOJ0HX:21:1",
+     "mammotab:NEZ8GQWM:71:1",
+     "mammotab:NILL1LWO:56:1",
+     "mammotab:OHWD9IRM:4:1",
+     "mammotab:RQ5LMY86:5:1",
+     "mammotab:RQ5LMY86:6:1",
+     "mammotab:SVAUIUOO:18:1",
+     "mammotab:SVAUIUOO:30:1",
+     "mammotab:WU2R42UI:27:1",
+     "mammotab:WU2R42UI:28:1",
+     "mammotab:WU2R42UI:29:1"
+    ],
+    "treatment": "Link to the city established by the city column, country or state, and associated venue, airport, organization, or website.",
+    "basis": "stated",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "City Date: 23 June 2009; Country: United States; Venue: Henry Fonda Theater Los Angeles",
+    "quote_occurrence_id": "mammotab:2YJWEWJG:30:1",
+    "requirement": {
+     "text": "Usage “Los Angeles” in a city column (The cell uses “Los Angeles” as the city associated with a venue, airport, organization, or civic record): Link to the city established by the city column, country or state, and associated venue, airport, organization, or website. Example: “City Date: 23 June 2009; Country: United States; Venue: Henry Fonda Theater Los Angeles”.",
+     "kind": "target",
+     "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Los Angeles” as a baseball division winner",
+    "description": "The cell uses “Los Angeles” for a team occupying an AL West or NL West result column in a given year.",
+    "occurrence_ids": [
+     "mammotab:SDQMMGHJ:1:6",
+     "mammotab:SDQMMGHJ:10:6",
+     "mammotab:SDQMMGHJ:11:3",
+     "mammotab:SDQMMGHJ:13:3",
+     "mammotab:SDQMMGHJ:14:3",
+     "mammotab:SDQMMGHJ:14:6",
+     "mammotab:SDQMMGHJ:15:3",
+     "mammotab:SDQMMGHJ:15:6",
+     "mammotab:SDQMMGHJ:19:6",
+     "mammotab:SDQMMGHJ:20:3",
+     "mammotab:SDQMMGHJ:20:6",
+     "mammotab:SDQMMGHJ:21:6",
+     "mammotab:SDQMMGHJ:22:6",
+     "mammotab:SDQMMGHJ:23:6",
+     "mammotab:SDQMMGHJ:24:6",
+     "mammotab:SDQMMGHJ:25:6",
+     "mammotab:SDQMMGHJ:26:6",
+     "mammotab:SDQMMGHJ:28:6"
+    ],
+    "treatment": "Link to the baseball team identified by the division column, year, and other divisional results, not to the city.",
+    "basis": "stated",
+    "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "NL West Year: 1995; AL East: Boston; AL Central: Cleveland; AL West: Seattle; NL East: Atlanta; NL Central: Cincinnati Los Angeles",
+    "quote_occurrence_id": "mammotab:SDQMMGHJ:1:6",
+    "requirement": {
+     "text": "Usage “Los Angeles” as a baseball division winner (The cell uses “Los Angeles” for a team occupying an AL West or NL West result column in a given year): Link to the baseball team identified by the division column, year, and other divisional results, not to the city. Example: “NL West Year: 1995; AL East: Boston; AL Central: Cleveland; AL West: Seattle; NL East: Atlanta; NL Central: Cincinnati Los Angeles”.",
+     "kind": "target",
+     "clause": "A table cell “Los Angeles” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Los Angeles” cell to the specific place, team, or other entity identified by its table context, and leave it unlinked when that context is inconclusive.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 40,
+  "total": 40,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 16.21,
+  "P1": 7.63
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-senate",
+ "convention": {
+  "statement": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Senate",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “Senate”; link each to its contextually established referent, using the general senate concept only for the general sense, and leave occurrences unlinked when they have no referent or the referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Senate"
+    ],
+    "clause": "the word Senate",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “Senate” refers in the news article: a specific work, event, organization, person, or group when applicable; otherwise the general concept senate (Q2570643).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643).",
+    "kind": "target",
+    "clause": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “Senate” to the particular legislative body meant in the article, using the general senate concept only when no specific institution is intended.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Senate”: a specific national legislature (The mention names a particular country’s legislative chamber, identifiable from the article’s surrounding political context): Link to the specific legislative chamber identified by the country and political context of the article. Example: “National Assembly and on Wednesday to the Senate . The police reported 284 vehicles”.",
+    "kind": "target",
+    "clause": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “Senate” to the particular legislative body meant in the article, using the general senate concept only when no specific institution is intended.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Senate”: a specific national legislature",
+    "description": "The mention names a particular country’s legislative chamber, identifiable from the article’s surrounding political context.",
+    "occurrence_ids": [
+     "mewsli:en-26052:3",
+     "mewsli:en-61126:3",
+     "mewsli:en-63103:4"
+    ],
+    "treatment": "Link to the specific legislative chamber identified by the country and political context of the article.",
+    "basis": "stated",
+    "clause": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643).",
+    "literal_treatment": "",
+    "quote": "National Assembly and on Wednesday to the Senate . The police reported 284 vehicles",
+    "quote_occurrence_id": "mewsli:en-26052:3",
+    "requirement": {
+     "text": "Usage “Senate”: a specific national legislature (The mention names a particular country’s legislative chamber, identifiable from the article’s surrounding political context): Link to the specific legislative chamber identified by the country and political context of the article. Example: “National Assembly and on Wednesday to the Senate . The police reported 284 vehicles”.",
+     "kind": "target",
+     "clause": "“Senate” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept senate (Wikidata Q2570643).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the specific-referent rule to a national legislative chamber without changing the target."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “Senate” to the particular legislative body meant in the article, using the general senate concept only when no specific institution is intended.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule to link to the specific legislative body referred to and use the general concept only for the general sense."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 3,
+  "total": 3,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 4.851,
+  "P1": 8.266,
+  "fidelity": 3.461
+ },
+ "recorded_at": "2026-11-26T06:11:43+00:00"
+}

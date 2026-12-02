@@ -1,0 +1,89 @@
+{
+ "79b94d7de82a6524cc8ff760": {
+  "challenge": {
+   "feedback": "In “make their mark on history”, history is the general historical record (the general sense), not an idiom the convention excludes; either way the existing link to History of the United States is wrong.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:dynbghx:1"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": {
+    "abstain_when": "Leave the occurrence unresolved when it is an interjection, a form of address, part of an idiom, does not refer to anything, or its referent cannot be established.",
+    "applies_when": [
+     {
+      "clause": "the word history",
+      "field": "surface",
+      "key": null,
+      "op": "in",
+      "origin": "convention.applies_when",
+      "values": [
+       "history"
+      ]
+     }
+    ],
+    "assumptions": [],
+    "exceptions": [],
+    "outside_scope": [],
+    "semantic_requirements": [
+     {
+      "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+      "kind": "target",
+      "origin": "convention.statement",
+      "text": "Determine from the comment or its thread whether “history” refers to a specific entity—such as a particular work, event, organization, person, or group—or instead expresses the general concept history (Wikidata Q309)."
+     },
+     {
+      "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+      "kind": "abstention",
+      "origin": "convention.statement",
+      "text": "Leave “history” unlinked when it does not refer to anything, including when it is an interjection, a form of address, or part of an idiom, or when its referent cannot be established."
+     },
+     {
+      "clause": "",
+      "kind": "target",
+      "origin": "intent:principle",
+      "text": "The reviewer's intent: Link “history” to the specific thing whose past or record is meant, use the general history concept for broad historical time, and leave nonreferential idioms unlinked."
+     },
+     {
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k1",
+      "text": "Usage “conversation history”: a specific record (“History” denotes the stored or documented record of a particular conversation): Link to the specific record or conversation established by the surrounding comment or thread. Example: “the cops used the womans facebook conversation history as evidence. she had edited it,”."
+     },
+     {
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k2",
+      "text": "Usage “my country’s history”: the past of a named thing (A possessive or modifying phrase scopes “history” to a country, organization, competition, or field): Link to the specific country, organization, competition, or other entity whose history is meant, as established in context. Example: “is truly a milestone in my country's history . And it's worth mentioning that”."
+     },
+     {
+      "clause": "the entity referred to; the general concept only for the general sense",
+      "kind": "target",
+      "origin": "intent:stated:k3",
+      "text": "Usage “in history”: history in general (“History” broadly means historical time or the general historical record rather than one entity’s past): Link to the general concept of history, Wikidata Q309. Example: “(like asthma or diabetes) when reading about history ? Are these modem maladies or”."
+     },
+     {
+      "clause": "interjections, forms of address and idioms",
+      "kind": "target",
+      "origin": "challenge.feedback",
+      "text": "A conventional expression is excluded as an idiom only when “history” itself is nonreferential. When “history” denotes the general historical record within the expression, including the sense of making one’s mark on history, link it to history (Wikidata Q309)."
+     }
+    ],
+    "summary": "Govern every occurrence of the word “history.” Contextually link it either to the specific entity referred to by the comment or thread, or to history (Q309) when used in the general sense. Leave nonreferential or unresolved occurrences unlinked.",
+    "target": {
+     "clause": "“history” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept history (Wikidata Q309).",
+     "constraints": [],
+     "contextual": true,
+     "description": "The specific entity referred to in the comment or thread when one is identifiable; otherwise, for the general sense, history (Q309).",
+     "entity": null,
+     "instance_of": []
+    }
+   },
+   "distinction": "Being part of a conventional expression is not by itself enough to make “history” nonreferential. In “make their mark on history,” it denotes the general historical record, like the accepted general-history examples, and should target history (Q309), not History of the United States. The idiom exclusion applies only when “history” itself has no referent.",
+   "outcome": "refinement",
+   "rationale": "The counterexample corrects the semantic classification that caused abstention: the phrase still uses “history” referentially in its general sense. This supports a narrow semantic clarification rather than a phrase predicate, subreddit-based rule, exception, or change to the contextual target architecture.",
+   "why_included": "The interpretation classified “make their mark on history” as a nonreferential idiom under the stated idiom exception, so contextual target selection was not run."
+  }
+ }
+}

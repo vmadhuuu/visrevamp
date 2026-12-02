@@ -1,5 +1,5 @@
 /**
- * The two reference-planner cases (backend fixtures: AIDA CoNLL dev mentions with recorded AIDA,
+ * The AIDA reference stress tests (backend fixtures, manifest aida-stress-tests: AIDA CoNLL dev mentions with recorded AIDA,
  * CleanCoNLL, ReFinED and prior-linker labels) and real planner outputs for them
  * (referencePlans.json, recorded by backend/scripts/record_reference_plan_test_plans.py).
  */
@@ -12,7 +12,7 @@ import wallStreetCase from "../../../backend/app/reference_planner/fixtures/wall
 import worldCupCase from "../../../backend/app/reference_planner/fixtures/world-cup.json";
 import englandCase from "../../../backend/app/reference_planner/fixtures/england.json";
 import washingtonCase from "../../../backend/app/reference_planner/fixtures/washington.json";
-import aidaDataset from "../../../backend/app/reference_planner/fixtures/datasets/aida-conll-yago.json";
+import aidaDataset from "../../../backend/app/reference_planner/fixtures/datasets/aida-stress-tests.json";
 import { GovernanceProvider } from "../governance/GovernanceContext";
 import { currentLabel } from "../governance/model";
 import { referencePlanApi } from "../services/referencePlanApi";

@@ -1,0 +1,1541 @@
+{
+ "checks": {},
+ "choices": {
+  "0004d3793f7507a73de25205": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "Year: 2008",
+    "AL West: Los Angeles",
+    "NL West: Los Angeles"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:14:6",
+   "reason": "The NL West cell denotes the Los Angeles Dodgers, distinct from the Los Angeles Angels represented in the AL West cell."
+  },
+  "0649c3d96870c874f8997b7d": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Los Angeles",
+    "North America (Leg one): 27 November 2016",
+    "United States",
+    "North America (Leg one): Shrine Auditorium"
+   ],
+   "occurrence_id": "mammotab:WU2R42UI:28:1",
+   "reason": "The tour-stop row identifies Los Angeles as the United States city associated with Shrine Auditorium."
+  },
+  "0ba2d1f6d6dc9b01433c97c4": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Leg 1 - North America: United States",
+    "Leg 1 - North America: Shrine Auditorium",
+    "Leg 1 - North America: 22 August 2015"
+   ],
+   "occurrence_id": "mammotab:7E6XS9QL:2:1",
+   "reason": "The North American tour-stop row identifies Los Angeles as the U.S. city associated with the Shrine Auditorium."
+  },
+  "137d492d4f9db0826bb44575": {
+   "decision": "select",
+   "entity_id": "Q743309",
+   "evidence": [
+    "column_header: AL West",
+    "Year: 2014; AL East: Baltimore; AL Central: Detroit; NL East: Washington; NL Central: St. Louis; NL West: Los Angeles"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:20:3",
+   "reason": "Los Angeles in the 2014 AL West column denotes the Los Angeles Angels MLB franchise."
+  },
+  "15d6a8ca884d979e249d2201": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Leg 1 - United Kingdom & Ireland: United States",
+    "Leg 1 - United Kingdom & Ireland: Hollywood Palladium"
+   ],
+   "occurrence_id": "mammotab:FXEKOESJ:17:1",
+   "reason": "The row uses Los Angeles as the United States city hosting an event at the Hollywood Palladium."
+  },
+  "168dd86a6e8298915591ca6b": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Australia: 8 October 2011",
+    "Australia: United States",
+    "Australia: Staples Center"
+   ],
+   "occurrence_id": "mammotab:NILL1LWO:56:1",
+   "reason": "The row denotes the United States city hosting the event at Staples Center, which is Los Angeles, California."
+  },
+  "18495b98455db75b5a30c325": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Division: California",
+    "Website: https://data.lacity.org/"
+   ],
+   "occurrence_id": "mammotab:IBAJX44L:31:2",
+   "reason": "The City column, California division, United States country, and municipal website uniquely establish the city of Los Angeles."
+  },
+  "1d9341247231ff17fcf7c149": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "State: CA",
+    "Theatre Name: Center Theatre Group"
+   ],
+   "occurrence_id": "mammotab:SVAUIUOO:18:1",
+   "reason": "The City column and California state value establish that the cell denotes the city of Los Angeles, California."
+  },
+  "2006c767d5bb6a837b06a9a2": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "column 3: United States",
+    "North America Boxscore:\n*: Hollywood Bowl",
+    "North America Boxscore:\n*: June 25, 2019"
+   ],
+   "occurrence_id": "mammotab:DV8WZBMM:13:1",
+   "reason": "The North American concert row identifies Los Angeles as the U.S. city associated with the Hollywood Bowl."
+  },
+  "20db7fa89e40c06516f6e5e8": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Airport: Los Angeles International Airport"
+   ],
+   "occurrence_id": "mammotab:CUHNYSVE:77:1",
+   "reason": "The City header, country, and associated airport specifically identify the U.S. city."
+  },
+  "232877c485f9d7898ba643a8": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2013; AL East: Boston; AL Central: Detroit; AL West: Oakland; NL East: Atlanta; NL Central: St. Louis"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:19:6",
+   "reason": "Los Angeles is the 2013 NL West winner, identifying the Los Angeles Dodgers."
+  },
+  "29e18dcd6334930f1cb14ea1": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "North America: April 23, 2015",
+    "North America: United States",
+    "North America: The Wiltern"
+   ],
+   "occurrence_id": "mammotab:RQ5LMY86:5:1",
+   "reason": "The event row uses Los Angeles for the United States city containing The Wiltern."
+  },
+  "31788230149e9fa9faf1060a": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Year: 2007",
+    "AL West: Los Angeles",
+    "NL West: Arizona"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:13:3",
+   "reason": "The AL West context denotes the contemporary Los Angeles Angels MLB franchise, but that entity is not among the candidates. The listed same-named teams are former minor-league franchises."
+  },
+  "449e3eebc3174f591cfc54e1": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Year: 2009",
+    "AL West: Los Angeles",
+    "NL West: Los Angeles"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:15:3",
+   "reason": "The AL West cell denotes the Los Angeles Angels MLB franchise, distinct from the Dodgers in the NL West cell, but the Angels MLB entity is absent from the candidates."
+  },
+  "4fee89cd0df788c8ee03cdf5": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2017; AL East: Boston; AL Central: Cleveland; AL West: Houston; NL East: Washington; NL Central: Chicago"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:23:6",
+   "reason": "Los Angeles in the 2017 NL West result denotes the Los Angeles Dodgers franchise."
+  },
+  "60bb91e6d66c3bd3cd10f2cd": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "Year: 1995",
+    "NL West: Los Angeles",
+    "AL East: Boston",
+    "AL Central: Cleveland"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:1:6",
+   "reason": "The NL West column in this baseball standings row denotes the Los Angeles Dodgers."
+  },
+  "6215508cf8bff1ba29b56e57": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Year: 2005",
+    "AL West: Los Angeles",
+    "NL West: San Diego"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:11:3",
+   "reason": "The AL West context denotes the contemporary Los Angeles Angels MLB franchise, but that entity is not among the candidates. The listed Los Angeles Angels candidates are former minor-league franchises or related entities."
+  },
+  "62d4e7c9318874ca6fe194cd": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Leg 1 - North America: United States",
+    "Leg 1 - North America: Greek Theatre"
+   ],
+   "occurrence_id": "mammotab:MFTOJ0HX:21:1",
+   "reason": "The concert row denotes the United States city associated with the Greek Theatre, matching Los Angeles, California."
+  },
+  "71ad9fc98ea2d508715e49ac": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "North America Sources for tour dates in North America:\n*\n*\n*: United States",
+    "North America Sources for tour dates in North America:\n*\n*\n*: The Fonda Theatre",
+    "North America Sources for tour dates in North America:\n*\n*\n*: October 31, 2017"
+   ],
+   "occurrence_id": "mammotab:9GAVCUPC:8:1",
+   "reason": "The tour-date context and U.S. venue establish the city of Los Angeles."
+  },
+  "947a8185f2dd2409a7bb3c77": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2015; AL East: Toronto; AL Central: Kansas City; AL West: Texas; NL East: New York; NL Central: St. Louis"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:21:6",
+   "reason": "Los Angeles is the 2015 NL West winner, identifying the Los Angeles Dodgers rather than the city."
+  },
+  "98ac72251cc5c7805ec399a3": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2014; AL East: Baltimore; AL Central: Detroit; AL West: Los Angeles; NL East: Washington; NL Central: St. Louis"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:20:6",
+   "reason": "Los Angeles in the 2014 NL West column denotes the Los Angeles Dodgers, distinct from the Angels in the AL West column."
+  },
+  "9fbd735a75164034906f0f16": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Los Angeles",
+    "North America (Leg one): 26 November 2016",
+    "United States",
+    "North America (Leg one): Microsoft Theater"
+   ],
+   "occurrence_id": "mammotab:WU2R42UI:27:1",
+   "reason": "The tour-stop row identifies Los Angeles as the United States city associated with Microsoft Theater."
+  },
+  "a817b5a38a6459d2364428e5": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2018; AL East: Boston; AL Central: Cleveland; AL West: Houston; NL East: Atlanta; NL Central: Milwaukee"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:24:6",
+   "reason": "Los Angeles in the 2018 NL West result denotes the Los Angeles Dodgers franchise."
+  },
+  "ae8459d771649b294326925f": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Venue: Los Angeles State Historic Park",
+    "Date: 9 March 2013"
+   ],
+   "occurrence_id": "mammotab:DID22HKQ:56:1",
+   "reason": "The City column and U.S. venue context establish the city of Los Angeles."
+  },
+  "af93430f5baf2178b4ba97cc": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Airport: Los Angeles International Airport"
+   ],
+   "occurrence_id": "mammotab:FGOFW6GX:69:1",
+   "reason": "The City column, United States country, and associated airport establish the city of Los Angeles, California."
+  },
+  "b412dd1de8b75f76966d396c": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Venue: Los Angeles State Historic Park",
+    "Date: 8 March 2013"
+   ],
+   "occurrence_id": "mammotab:DID22HKQ:55:1",
+   "reason": "The City column and U.S. venue context establish the city of Los Angeles."
+  },
+  "bb508fb5589c44133abbe8f3": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "State: CA",
+    "Theatre Name: Geffen Playhouse"
+   ],
+   "occurrence_id": "mammotab:SVAUIUOO:30:1",
+   "reason": "The City column and California state value establish that the cell denotes the city of Los Angeles, California."
+  },
+  "bd712dfc1de6478972f7dbc8": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Venue: Henry Fonda Theater"
+   ],
+   "occurrence_id": "mammotab:2YJWEWJG:30:1",
+   "reason": "The City column, United States country value, and Los Angeles venue establish the U.S. city rather than a county, team, album, or institution."
+  },
+  "bdcd5b939208b452767d0666": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "North America Sources for tour dates in North America:\n*\n*\n*: United States",
+    "North America Sources for tour dates in North America:\n*\n*\n*: The Fonda Theatre",
+    "North America Sources for tour dates in North America:\n*\n*\n*: November 1, 2017"
+   ],
+   "occurrence_id": "mammotab:9GAVCUPC:9:1",
+   "reason": "The tour-date context and U.S. venue establish the city of Los Angeles."
+  },
+  "c73f04d081710d475ed70764": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "Year: 2004",
+    "NL West: Los Angeles",
+    "AL West: Anaheim",
+    "NL East: Atlanta"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:10:6",
+   "reason": "The 2004 NL West entry denotes the Los Angeles Dodgers."
+  },
+  "c8867411f17641dbec27e593": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "caption: List of concerts, showing date, city, country and venue",
+    "North America: United States",
+    "North America: Wiltern Theatre"
+   ],
+   "occurrence_id": "mammotab:OHWD9IRM:4:1",
+   "reason": "The concert caption and row establish Los Angeles as the United States city associated with Wiltern Theatre."
+  },
+  "d0632654aa78060aa2da7d7f": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "NL West: Los Angeles",
+    "Year: 2022",
+    "AL East: New York",
+    "NL East: Atlanta"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:28:6",
+   "reason": "In a table of MLB division results, Los Angeles in the NL West column denotes the Los Angeles Dodgers franchise."
+  },
+  "d3de10a594336d7c5998dce7": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2009; AL East: New York; AL Central: Minnesota; AL West: Los Angeles; NL East: Philadelphia; NL Central: St. Louis"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:15:6",
+   "reason": "In this table of MLB division winners, Los Angeles in the 2009 NL West column denotes the Los Angeles Dodgers franchise."
+  },
+  "dad15f6af8002091cfdb3635": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "North America: the U.S.",
+    "North America: The Wiltern",
+    "North America: April 24, 2015"
+   ],
+   "occurrence_id": "mammotab:RQ5LMY86:6:1",
+   "reason": "The U.S. concert venue The Wiltern establishes that the cell denotes the city of Los Angeles, California."
+  },
+  "e396dcd10d967448f5e1255d": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "NL West: Los Angeles",
+    "Year: 2019",
+    "AL East: New York",
+    "NL East: Atlanta"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:25:6",
+   "reason": "In a table of MLB division results, Los Angeles in the NL West column denotes the Los Angeles Dodgers franchise."
+  },
+  "eb85b710e1b2f18027fd7dda": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Year: 2008",
+    "AL West: Los Angeles",
+    "NL West: Los Angeles"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:14:3",
+   "reason": "The AL West cell denotes the Los Angeles Angels MLB franchise, distinct from the Dodgers in the NL West cell, but the Angels MLB entity is absent from the candidates."
+  },
+  "ec2b576bdf20814d73ea82c2": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "Los Angeles",
+    "North America (Leg one): 28 November 2016",
+    "United States",
+    "North America (Leg one): Shrine Auditorium"
+   ],
+   "occurrence_id": "mammotab:WU2R42UI:29:1",
+   "reason": "The tour-stop row identifies Los Angeles as the United States city associated with Shrine Auditorium."
+  },
+  "f1bfb14daad75b37f76af9cf": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "column_header: NL West",
+    "Year: 2016; AL East: Boston; AL Central: Cleveland; AL West: Texas; NL East: Washington; NL Central: Chicago"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:22:6",
+   "reason": "Los Angeles in the 2016 NL West result denotes the Los Angeles Dodgers franchise."
+  },
+  "f3984433bf46c4434e091436": {
+   "decision": "select",
+   "entity_id": "Q334634",
+   "evidence": [
+    "NL West: Los Angeles",
+    "Year: 2020",
+    "AL East: Tampa Bay",
+    "NL East: Atlanta"
+   ],
+   "occurrence_id": "mammotab:SDQMMGHJ:26:6",
+   "reason": "In a table of MLB division results, Los Angeles in the NL West column denotes the Los Angeles Dodgers franchise."
+  },
+  "f4e12a3c5af250ca793cdd0f": {
+   "decision": "select",
+   "entity_id": "Q65",
+   "evidence": [
+    "City: Los Angeles",
+    "United States",
+    "Airport: Los Angeles International Airport"
+   ],
+   "occurrence_id": "mammotab:NEZ8GQWM:71:1",
+   "reason": "The City column and Los Angeles International Airport establish the United States city of Los Angeles."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "007004f5bcd03a082eb11126": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 1995 NL West column, “Los Angeles” denotes the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "Year: 1995",
+    "NL West: Los Angeles",
+    "AL East: Boston",
+    "AL Central: Cleveland"
+   ],
+   "intended_target_description": "The Los Angeles Dodgers, the National League West baseball team represented by Los Angeles for 1995.",
+   "occurrence_id": "mammotab:SDQMMGHJ:1:6",
+   "retrieval_hints": {
+    "attributes": [
+     "National League",
+     "NL West",
+     "1995"
+    ],
+    "names": [
+     "Los Angeles Dodgers",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "00ba66763ac2954c5bc6327a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the city in California, United States, associated with Los Angeles International Airport.",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Airport: Los Angeles International Airport"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:FGOFW6GX:69:1",
+   "retrieval_hints": {
+    "attributes": [
+     "California",
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "city associated with Los Angeles International Airport"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "014c6f3c822fda043f3030fb": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” is the United States city served by Los Angeles International Airport.",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Airport: Los Angeles International Airport"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:CUHNYSVE:77:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "served by Los Angeles International Airport"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "02274d50f863d878d134f901": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the California city represented by the municipal data website data.lacity.org.",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Division: California",
+    "Website: https://data.lacity.org/"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:IBAJX44L:31:2",
+   "retrieval_hints": {
+    "attributes": [
+     "California",
+     "United States",
+     "website https://data.lacity.org/"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "03e5cefa8b3375dcd2fa86a3": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” is the United States city containing the tour venue Los Angeles State Historic Park.",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Venue: Los Angeles State Historic Park",
+    "Date: 9 March 2013"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:DID22HKQ:56:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Los Angeles State Historic Park",
+     "tour stop on 9 March 2013"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "057e08679ad2c92980160b77": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the National League West baseball team for the 2019 divisional result, the Los Angeles Dodgers.",
+   "evidence": [
+    "NL West: Los Angeles",
+    "Year: 2019",
+    "AL East: New York",
+    "NL East: Atlanta"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the Major League Baseball team shown for the NL West in 2019.",
+   "occurrence_id": "mammotab:SDQMMGHJ:25:6",
+   "retrieval_hints": {
+    "attributes": [
+     "National League West",
+     "2019"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "represents Los Angeles",
+     "competes in the National League West"
+    ],
+    "types": [
+     "Major League Baseball team",
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0717dcd22a43b4c26e0fbdea": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city associated with the North American concert at the Hollywood Bowl.",
+   "evidence": [
+    "North America",
+    "June 25, 2019",
+    "United States",
+    "Hollywood Bowl"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:DV8WZBMM:13:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States",
+     "North America"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "concert location associated with Hollywood Bowl",
+     "tour stop on June 25, 2019"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0b6572abbcb7a20a21cfcefd": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2014, namely the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "NL West",
+    "Year: 2014; AL East: Baltimore; AL Central: Detroit; AL West: Los Angeles; NL East: Washington; NL Central: St. Louis"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2014.",
+   "occurrence_id": "mammotab:SDQMMGHJ:20:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2014 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1595b30a43beca4b8dd0e083": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 2004 NL West column, “Los Angeles” denotes the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "Year: 2004",
+    "NL West: Los Angeles",
+    "AL West: Anaheim",
+    "NL East: Atlanta"
+   ],
+   "intended_target_description": "The Los Angeles Dodgers, the National League West baseball team represented by Los Angeles for 2004.",
+   "occurrence_id": "mammotab:SDQMMGHJ:10:6",
+   "retrieval_hints": {
+    "attributes": [
+     "National League",
+     "NL West",
+     "2004"
+    ],
+    "names": [
+     "Los Angeles Dodgers",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1c72c4a223a1640093f97632": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 2008 NL West column, “Los Angeles” denotes the Los Angeles Dodgers; the separate AL West Los Angeles cell denotes the Angels.",
+   "evidence": [
+    "Year: 2008",
+    "AL West: Los Angeles",
+    "NL West: Los Angeles"
+   ],
+   "intended_target_description": "The Los Angeles Dodgers, the National League West baseball team represented by Los Angeles for 2008.",
+   "occurrence_id": "mammotab:SDQMMGHJ:14:6",
+   "retrieval_hints": {
+    "attributes": [
+     "National League",
+     "NL West",
+     "2008"
+    ],
+    "names": [
+     "Los Angeles Dodgers",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "20b23b3b6f308f3088e4eaf3": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” is the United States city where the tour date and venue are located.",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Venue: Henry Fonda Theater",
+    "Date: 23 June 2009"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:2YJWEWJG:30:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Henry Fonda Theater",
+     "tour stop on 23 June 2009"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "237a851af0e5fed96dc90e5e": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 2007 AL West column, “Los Angeles” denotes the Los Angeles Angels baseball team, not the Dodgers.",
+   "evidence": [
+    "Year: 2007",
+    "AL West: Los Angeles",
+    "NL West: Arizona"
+   ],
+   "intended_target_description": "The Los Angeles Angels, the American League West baseball team represented by Los Angeles for 2007.",
+   "occurrence_id": "mammotab:SDQMMGHJ:13:3",
+   "retrieval_hints": {
+    "attributes": [
+     "American League",
+     "AL West",
+     "2007"
+    ],
+    "names": [
+     "Los Angeles Angels",
+     "Los Angeles Angels of Anaheim",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "24a7f76c61cbc4ca47e963ae": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2018, namely the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "NL West",
+    "Year: 2018; AL East: Boston; AL Central: Cleveland; AL West: Houston; NL East: Atlanta; NL Central: Milwaukee"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2018.",
+   "occurrence_id": "mammotab:SDQMMGHJ:24:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2018 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "25e2f37c56b5a69af88dbc20": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city for the North American tour date at The Fonda Theatre.",
+   "evidence": [
+    "Sources for tour dates in North America:",
+    "October 31, 2017",
+    "United States",
+    "The Fonda Theatre"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:9GAVCUPC:8:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States",
+     "North America"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "tour-stop location associated with The Fonda Theatre",
+     "tour stop on October 31, 2017"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "30b24cd1dc7dbe82c7d64b37": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 2009 AL West column, “Los Angeles” denotes the Los Angeles Angels; the separate NL West Los Angeles cell denotes the Dodgers.",
+   "evidence": [
+    "Year: 2009",
+    "AL West: Los Angeles",
+    "NL West: Los Angeles"
+   ],
+   "intended_target_description": "The Los Angeles Angels, the American League West baseball team represented by Los Angeles for 2009.",
+   "occurrence_id": "mammotab:SDQMMGHJ:15:3",
+   "retrieval_hints": {
+    "attributes": [
+     "American League",
+     "AL West",
+     "2009"
+    ],
+    "names": [
+     "Los Angeles Angels",
+     "Los Angeles Angels of Anaheim",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "351a6375e659b0692091facc": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city where the tour date at Hollywood Palladium occurred.",
+   "evidence": [
+    "Leg 1 - United Kingdom & Ireland: 19 November 2022",
+    "Leg 1 - United Kingdom & Ireland: United States",
+    "Leg 1 - United Kingdom & Ireland: Hollywood Palladium"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:FXEKOESJ:17:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Hollywood Palladium"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "40d1817ecea997a89e95a7aa": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the National League West baseball team for the 2020 divisional result, the Los Angeles Dodgers.",
+   "evidence": [
+    "NL West: Los Angeles",
+    "Year: 2020",
+    "AL East: Tampa Bay",
+    "NL East: Atlanta"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the Major League Baseball team shown for the NL West in 2020.",
+   "occurrence_id": "mammotab:SDQMMGHJ:26:6",
+   "retrieval_hints": {
+    "attributes": [
+     "National League West",
+     "2020"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "represents Los Angeles",
+     "competes in the National League West"
+    ],
+    "types": [
+     "Major League Baseball team",
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4e4d16e7b59262dddbb26e19": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 2008 AL West column, “Los Angeles” denotes the Los Angeles Angels; the separate NL West Los Angeles cell denotes the Dodgers.",
+   "evidence": [
+    "Year: 2008",
+    "AL West: Los Angeles",
+    "NL West: Los Angeles"
+   ],
+   "intended_target_description": "The Los Angeles Angels, the American League West baseball team represented by Los Angeles for 2008.",
+   "occurrence_id": "mammotab:SDQMMGHJ:14:3",
+   "retrieval_hints": {
+    "attributes": [
+     "American League",
+     "AL West",
+     "2008"
+    ],
+    "names": [
+     "Los Angeles Angels",
+     "Los Angeles Angels of Anaheim",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5444ccb17ca7aa917047c0ae": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States tour-stop city associated with the Shrine Auditorium.",
+   "evidence": [
+    "Leg 1 - North America",
+    "22 August 2015",
+    "United States",
+    "Shrine Auditorium"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:7E6XS9QL:2:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States",
+     "North America"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "tour-stop location associated with Shrine Auditorium",
+     "tour stop on 22 August 2015"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5a373fcae5690aa75129412b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” is the California city in which Center Theatre Group is listed.",
+   "evidence": [
+    "City: Los Angeles",
+    "State: CA",
+    "Theatre Name: Center Theatre Group"
+   ],
+   "intended_target_description": "Los Angeles, the city in California, United States.",
+   "occurrence_id": "mammotab:SVAUIUOO:18:1",
+   "retrieval_hints": {
+    "attributes": [
+     "California",
+     "CA"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Center Theatre Group"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "607fd077681f3030ea3eb121": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2013, namely the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "NL West",
+    "Year: 2013; AL East: Boston; AL Central: Detroit; AL West: Oakland; NL East: Atlanta; NL Central: St. Louis"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2013.",
+   "occurrence_id": "mammotab:SDQMMGHJ:19:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2013 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6f8485d2931b7d18304337b8": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” is the California city in which the Geffen Playhouse is listed.",
+   "evidence": [
+    "City: Los Angeles",
+    "State: CA",
+    "Theatre Name: Geffen Playhouse"
+   ],
+   "intended_target_description": "Los Angeles, the city in California, United States.",
+   "occurrence_id": "mammotab:SVAUIUOO:30:1",
+   "retrieval_hints": {
+    "attributes": [
+     "California",
+     "CA"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Geffen Playhouse"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "76e70ed43b545e9ab577a213": {
+   "applicability": "applies",
+   "contextual_meaning": "In the 2005 AL West column, “Los Angeles” denotes the Los Angeles Angels baseball team.",
+   "evidence": [
+    "Year: 2005",
+    "AL West: Los Angeles",
+    "NL West: San Diego"
+   ],
+   "intended_target_description": "The Los Angeles Angels, the American League West baseball team represented by Los Angeles for 2005.",
+   "occurrence_id": "mammotab:SDQMMGHJ:11:3",
+   "retrieval_hints": {
+    "attributes": [
+     "American League",
+     "AL West",
+     "2005"
+    ],
+    "names": [
+     "Los Angeles Angels",
+     "Los Angeles Angels of Anaheim",
+     "Los Angeles"
+    ],
+    "relationships": [],
+    "types": [
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7d2a65dd07fd619fda68393c": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2016, namely the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "NL West",
+    "Year: 2016; AL East: Boston; AL Central: Cleveland; AL West: Texas; NL East: Washington; NL Central: Chicago"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2016.",
+   "occurrence_id": "mammotab:SDQMMGHJ:22:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2016 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "89e4de3297034d66debec138": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city hosting the April 23, 2015 event at The Wiltern.",
+   "evidence": [
+    "North America: April 23, 2015",
+    "North America: United States",
+    "North America: The Wiltern"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:RQ5LMY86:5:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of The Wiltern"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8fbbb674ec0b4a85891c5d77": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2017, namely the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "NL West",
+    "Year: 2017; AL East: Boston; AL Central: Cleveland; AL West: Houston; NL East: Washington; NL Central: Chicago"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2017.",
+   "occurrence_id": "mammotab:SDQMMGHJ:23:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2017 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9e353f49023f11dab7f7197a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city associated with Los Angeles International Airport.",
+   "evidence": [
+    "City: Los Angeles",
+    "United States",
+    "Airport: Los Angeles International Airport"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:NEZ8GQWM:71:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "city associated with Los Angeles International Airport"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a488dd47c019aa93e4d04715": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city associated with the Shrine Auditorium stop on 28 November 2016.",
+   "evidence": [
+    "Los Angeles",
+    "North America (Leg one): 28 November 2016",
+    "United States",
+    "North America (Leg one): Shrine Auditorium"
+   ],
+   "intended_target_description": "Los Angeles, California, the United States city associated with Shrine Auditorium.",
+   "occurrence_id": "mammotab:WU2R42UI:29:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Shrine Auditorium"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a570bf84e8495e6f9466d677": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2015, namely the Los Angeles Dodgers baseball team rather than the city of Los Angeles.",
+   "evidence": [
+    "NL West",
+    "Year: 2015; AL East: Toronto; AL Central: Kansas City; AL West: Texas; NL East: New York; NL Central: St. Louis"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2015.",
+   "occurrence_id": "mammotab:SDQMMGHJ:21:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2015 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b60e1669ba396312d311694e": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the National League West baseball team for the 2022 divisional result, the Los Angeles Dodgers.",
+   "evidence": [
+    "NL West: Los Angeles",
+    "Year: 2022",
+    "AL East: New York",
+    "NL East: Atlanta"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the Major League Baseball team shown for the NL West in 2022.",
+   "occurrence_id": "mammotab:SDQMMGHJ:28:6",
+   "retrieval_hints": {
+    "attributes": [
+     "National League West",
+     "2022"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "represents Los Angeles",
+     "competes in the National League West"
+    ],
+    "types": [
+     "Major League Baseball team",
+     "baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b8ad87144f830fb4d8ccbf80": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city associated with the Microsoft Theater stop on 26 November 2016.",
+   "evidence": [
+    "Los Angeles",
+    "North America (Leg one): 26 November 2016",
+    "United States",
+    "North America (Leg one): Microsoft Theater"
+   ],
+   "intended_target_description": "Los Angeles, California, the United States city associated with Microsoft Theater.",
+   "occurrence_id": "mammotab:WU2R42UI:27:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Microsoft Theater"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c17b26c4c1ac5758ea314cf2": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” is the United States city containing the tour venue Los Angeles State Historic Park.",
+   "evidence": [
+    "City: Los Angeles",
+    "Country: United States",
+    "Venue: Los Angeles State Historic Park",
+    "Date: 8 March 2013"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:DID22HKQ:55:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Los Angeles State Historic Park",
+     "tour stop on 8 March 2013"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "da21ed3c457fb407158f866b": {
+   "applicability": "applies",
+   "contextual_meaning": "The AL West division winner for 2014, namely the Los Angeles Angels baseball team.",
+   "evidence": [
+    "AL West",
+    "Year: 2014; AL East: Baltimore; AL Central: Detroit; NL East: Washington; NL Central: St. Louis; NL West: Los Angeles"
+   ],
+   "intended_target_description": "Los Angeles Angels, the American League West baseball team listed for 2014.",
+   "occurrence_id": "mammotab:SDQMMGHJ:20:3",
+   "retrieval_hints": {
+    "attributes": [
+     "2014 AL West division winner"
+    ],
+    "names": [
+     "Los Angeles Angels"
+    ],
+    "relationships": [
+     "member of the American League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dd028103b12a0e9c184692df": {
+   "applicability": "applies",
+   "contextual_meaning": "The NL West division winner for 2009, namely the Los Angeles Dodgers baseball team.",
+   "evidence": [
+    "NL West",
+    "Year: 2009; AL East: New York; AL Central: Minnesota; AL West: Los Angeles; NL East: Philadelphia; NL Central: St. Louis"
+   ],
+   "intended_target_description": "Los Angeles Dodgers, the National League West baseball team listed for 2009.",
+   "occurrence_id": "mammotab:SDQMMGHJ:15:6",
+   "retrieval_hints": {
+    "attributes": [
+     "2009 NL West division winner"
+    ],
+    "names": [
+     "Los Angeles Dodgers"
+    ],
+    "relationships": [
+     "member of the National League West"
+    ],
+    "types": [
+     "baseball team",
+     "Major League Baseball team"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e41911e83d099631318dfcfe": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the U.S. city associated with the concert venue The Wiltern.",
+   "evidence": [
+    "North America: the U.S.",
+    "North America: The Wiltern",
+    "North America: April 24, 2015"
+   ],
+   "intended_target_description": "Los Angeles, the city in California, United States, where The Wiltern is located.",
+   "occurrence_id": "mammotab:RQ5LMY86:6:1",
+   "retrieval_hints": {
+    "attributes": [
+     "California",
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of The Wiltern"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e8d3425cd8e1e5ce77061de6": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city hosting the September 9, 2022 event at the Greek Theatre.",
+   "evidence": [
+    "Leg 1 - North America: September 9, 2022",
+    "Leg 1 - North America: United States",
+    "Leg 1 - North America: Greek Theatre"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:MFTOJ0HX:21:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of the Greek Theatre venue in this tour row"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ea4c852fbb6c3a080b68352f": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city for the October 12, 2017 concert at Wiltern Theatre.",
+   "evidence": [
+    "List of concerts, showing date, city, country and venue",
+    "North America: October 12, 2017",
+    "North America: United States",
+    "North America: Wiltern Theatre"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:OHWD9IRM:4:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Wiltern Theatre"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f10c3a01efdef28b1603abf3": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city hosting the October 8, 2011 event at Staples Center.",
+   "evidence": [
+    "Australia: 8 October 2011",
+    "Australia: United States",
+    "Australia: Staples Center"
+   ],
+   "intended_target_description": "The city of Los Angeles, California, United States.",
+   "occurrence_id": "mammotab:NILL1LWO:56:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Staples Center"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f2c8645e95c97960fc65af9a": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city associated with the Shrine Auditorium stop on 27 November 2016.",
+   "evidence": [
+    "Los Angeles",
+    "North America (Leg one): 27 November 2016",
+    "United States",
+    "North America (Leg one): Shrine Auditorium"
+   ],
+   "intended_target_description": "Los Angeles, California, the United States city associated with Shrine Auditorium.",
+   "occurrence_id": "mammotab:WU2R42UI:28:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "location of Shrine Auditorium"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "f3b9750c1cbb71ed50fe2e64": {
+   "applicability": "applies",
+   "contextual_meaning": "“Los Angeles” denotes the United States city for the North American tour date at The Fonda Theatre.",
+   "evidence": [
+    "Sources for tour dates in North America:",
+    "November 1, 2017",
+    "United States",
+    "The Fonda Theatre"
+   ],
+   "intended_target_description": "The city of Los Angeles in the United States.",
+   "occurrence_id": "mammotab:9GAVCUPC:9:1",
+   "retrieval_hints": {
+    "attributes": [
+     "United States",
+     "North America"
+    ],
+    "names": [
+     "Los Angeles"
+    ],
+    "relationships": [
+     "tour-stop location associated with The Fonda Theatre",
+     "tour stop on November 1, 2017"
+    ],
+    "types": [
+     "city"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

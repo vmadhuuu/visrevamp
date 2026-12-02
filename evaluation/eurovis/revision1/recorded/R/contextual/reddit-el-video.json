@@ -1,0 +1,229 @@
+{
+ "checks": {},
+ "choices": {
+  "028913615c93214adb82c0c4": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Here is a stunning video summarizing them all."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eoo9nnp:2",
+   "reason": "The mention identifies a particular linked YouTube video summarizing nuclear explosions, but no candidate represents that specific work."
+  },
+  "9076d7df55c126c5340a31f8": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "click and watch the video of her crash in the Kill Bill set"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dtoe2tm:3",
+   "reason": "The mention denotes a particular recording of Uma Thurman's crash, but no candidate represents that specific recording."
+  },
+  "c9a12ed5374e0fd616b68720": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Another video of the Japanese fans cleaning their seating area"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e0y9zsy:3",
+   "reason": "The linked recording is a particular work, and that specific recording is absent from the candidates."
+  },
+  "dba340989b7c5eb4269c2b1c": {
+   "decision": "select",
+   "entity_id": "Q34508",
+   "evidence": [
+    "not because they watched some video on youtube"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eh6c2vf:7",
+   "reason": "“Some video” is nonspecific and uses video in the general sense, matching the general concept video recording."
+  },
+  "f17a1a8c81ddd3372ce69af0": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "both the Christians and Satanists in the video were all actually pretty decent about it while the senator was a total douchebag"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e4cnjjj:2",
+   "reason": "The definite phrase refers to the particular video associated with the thread, which is not represented by any candidate."
+  },
+  "fd05bbe0a588355e89307933": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "I wouldn't be surprised if they have a full video of the killing"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ebjh0tw:3",
+   "reason": "The mention denotes a hypothesized particular recording of the killing, not video recording in the general sense; that specific recording has no candidate."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0350683433101ff46bce52be": {
+   "applicability": "applies",
+   "contextual_meaning": "A particular linked video summarizing nuclear explosions since 1945.",
+   "evidence": [
+    "Here is a stunning video summarizing them all."
+   ],
+   "intended_target_description": "The linked YouTube video summarizing the nuclear explosions since 1945.",
+   "occurrence_id": "reddit:comment:eoo9nnp:2",
+   "retrieval_hints": {
+    "attributes": [
+     "summarizes over 2,000 nuclear explosions since 1945"
+    ],
+    "names": [],
+    "relationships": [
+     "about nuclear explosions"
+    ],
+    "types": [
+     "video recording",
+     "summary video"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "04ebddf3d8fea34db168c9e3": {
+   "applicability": "applies",
+   "contextual_meaning": "Video evidence in a general, nonspecific sense.",
+   "evidence": [
+    "if there was no video?"
+   ],
+   "intended_target_description": "The general concept of video recording.",
+   "occurrence_id": "reddit:comment:dxdgx0h:1",
+   "retrieval_hints": {
+    "attributes": [
+     "potential evidence"
+    ],
+    "names": [
+     "video"
+    ],
+    "relationships": [],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "47c9c6a5bbaf0aa83a3205e5": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific recording showing Uma Thurman's crash during filming on the Kill Bill set.",
+   "evidence": [
+    "click and watch the video of her crash in the Kill Bill set"
+   ],
+   "intended_target_description": "The particular video recording of Uma Thurman's crash on the Kill Bill set.",
+   "occurrence_id": "reddit:comment:dtoe2tm:3",
+   "retrieval_hints": {
+    "attributes": [
+     "shows Uma Thurman's crash",
+     "recorded on the Kill Bill set"
+    ],
+    "names": [],
+    "relationships": [
+     "depicts Uma Thurman",
+     "associated with Kill Bill"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "755e559a2fd6540bd3980f9d": {
+   "applicability": "applies",
+   "contextual_meaning": "A particular linked recording of Japanese fans cleaning their seating area.",
+   "evidence": [
+    "Another video of the Japanese fans cleaning their seating area"
+   ],
+   "intended_target_description": "The linked video recording showing Japanese fans cleaning their seating area after the match.",
+   "occurrence_id": "reddit:comment:e0y9zsy:3",
+   "retrieval_hints": {
+    "attributes": [
+     "shows Japanese fans cleaning their seating area"
+    ],
+    "names": [],
+    "relationships": [
+     "depicts Japanese fans"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "82d92673e2e175208e0d855e": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular thread video showing Christians, Satanists, and a senator at the event discussed.",
+   "evidence": [
+    "both the Christians and Satanists in the video were all actually pretty decent about it while the senator was a total douchebag"
+   ],
+   "intended_target_description": "The particular video associated with the thread about the Satanic Temple statue unveiling at the Arkansas State Capitol.",
+   "occurrence_id": "reddit:comment:e4cnjjj:2",
+   "retrieval_hints": {
+    "attributes": [
+     "shows Christians and Satanists",
+     "shows a senator"
+    ],
+    "names": [],
+    "relationships": [
+     "associated with the Satanic Temple statue unveiling"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "cbb58d9e672bd4c88901276d": {
+   "applicability": "applies",
+   "contextual_meaning": "An unspecified YouTube video, used generically rather than identifying a particular work.",
+   "evidence": [
+    "not because they watched some video on youtube"
+   ],
+   "intended_target_description": "The general concept of video recording.",
+   "occurrence_id": "reddit:comment:eh6c2vf:7",
+   "retrieval_hints": {
+    "attributes": [
+     "available on YouTube",
+     "unspecified"
+    ],
+    "names": [
+     "video"
+    ],
+    "relationships": [],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dbc90af1517ab6038f3d42b9": {
+   "applicability": "applies",
+   "contextual_meaning": "A hypothesized complete recording of the killing under discussion.",
+   "evidence": [
+    "I wouldn't be surprised if they have a full video of the killing"
+   ],
+   "intended_target_description": "The possible full video recording of Jamal Khashoggi's killing.",
+   "occurrence_id": "reddit:comment:ebjh0tw:3",
+   "retrieval_hints": {
+    "attributes": [
+     "hypothesized to be complete",
+     "depicts the killing"
+    ],
+    "names": [],
+    "relationships": [
+     "associated with Jamal Khashoggi's killing",
+     "possibly possessed by Turkey"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

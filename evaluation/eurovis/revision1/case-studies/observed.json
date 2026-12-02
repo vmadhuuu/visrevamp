@@ -1,0 +1,95 @@
+{
+ "CS-A": {
+  "case": "reddit-el-history",
+  "possessor": {
+   "occurrence": "reddit:comment:envdwzi:2",
+   "proposed": "history of Taiwan",
+   "current": "History of the United States"
+  },
+  "idiom": {
+   "occurrence": "reddit:comment:dynbghx:1",
+   "proposed": "NIL",
+   "current": "History of the United States"
+  },
+  "challenge": {
+   "kind": "wrong_target",
+   "reason": "In “make their mark on history”, history is the general historical record (the general sense), not an idiom the convention excludes; either way the existing link to History of the United States is wrong.",
+   "diagnosis": {
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "text": "Diagnosed: a boundary of the convention's meaning → Refine the convention"
+   },
+   "options": [
+    "refinement-option-agent_revision",
+    "refinement-option-target_correction"
+   ],
+   "p3_distinction": "The counterexample establishes that appearing in an idiomatic expression is not by itself enough to make “history” non-referential. In “make one’s mark on history,” “history” denotes the general historical record and therefore takes the general-concept target Q309. This is a semantic distinction rather than a reliable neighboring-word rule. There are no explicitly accepted examples to compare.",
+   "p3_text": "BAI-revised readingPreviewThe counterexample establishes that appearing in an idiomatic expression is not by itself enough to make “history” non-referential. In “make one’s mark on history,” “history” denotes the general historical record and therefore takes the general-concept target Q309. This is a semantic distinction rather than a reliable neighboring-word rule. There are no explicitly accepted examples to compare.Reaches 1 · only the challengedAddresses the counterexample · grounded and executable",
+   "preview": "B1Changes 1 occurrence",
+   "authorized": false
+  }
+ },
+ "CS-B": {
+  "case": "reddit-el-love",
+  "occurrence": {
+   "id": "reddit:comment:e15uj5e:0",
+   "proposed": "Love",
+   "current": "NIL"
+  },
+  "challenge": {
+   "kind": "outside_scope",
+   "reason": "“Love Lukaku” uses love as a verb (the commenter loves the player); the word does not refer to Lukaku, so it must not be linked to him.",
+   "diagnosis": {
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "text": "Diagnosed: a boundary of the convention's meaning → Refine the convention"
+   },
+   "options": [
+    "refinement-option-exception",
+    "refinement-option-scope_restriction"
+   ],
+   "shown": {
+    "refinement-distinction": "This establishes a semantic distinction between “love” used to name or stand for an entity or denote love as a general concept, and “love” used as a verb expressing affection toward an object. In the latter use, the word does not refer to that object and, under the convention’s existing no-referent rule, must remain unlinked. This distinction cannot be reliably expressed by the supported lexical predicates, so it requires contextual inference.",
+    "refinement-option-agent_revision": null,
+    "refinement-option-scope_restriction": "BAI-revised readingPreviewReaches 8 · 7 not inspectedThis establishes a semantic distinction between “love” used to name or stand for an entity or denote love as a general concept, and “love” used as a verb expressing affection toward an object. In the latter use, the word does not refer to that object and, under the convention’s existing no-referent rule, must remain unlinked. This distinction cannot be reliably expressed by the supported lexical predicates, so it requires contextual inference.in context: When “love” is used as a verb expressing affection toward its object, it does not thereby name or stand for that object; if no other referent is established, the occurrence must carry no link.Addresses the counterexample · grounded and executable",
+    "refinement-option-exception": "AExclude only thisPreview",
+    "refinement-option-withhold": null,
+    "p3-declined": null
+   },
+   "exception_preview": "B1Changes 1 occurrence",
+   "authorized": false
+  }
+ },
+ "CS-C": {
+  "case": "reddit-el-game",
+  "item": "F12",
+  "occurrence": {
+   "id": "reddit:post:akvz16:3",
+   "proposed": null,
+   "current": "Simulation video game",
+   "status": "retained"
+  },
+  "challenge": {
+   "kind": "wrong_target",
+   "reason": "a requested, not-yet-existing game is neither a specific work nor outside the convention: the boundary between the specific-entity and general senses",
+   "diagnosis": {
+    "source": "insufficient_evidence",
+    "route": "withhold",
+    "text": "Diagnosed: the evidence does not settle it → Withhold the proposal"
+   },
+   "options": [
+    "refinement-option-target_correction"
+   ],
+   "shown": {
+    "refinement-distinction": null,
+    "refinement-option-agent_revision": null,
+    "refinement-option-scope_restriction": null,
+    "refinement-option-exception": null,
+    "refinement-option-withhold": null,
+    "p3-declined": null
+   },
+   "preview": null,
+   "authorized": false
+  }
+ }
+}

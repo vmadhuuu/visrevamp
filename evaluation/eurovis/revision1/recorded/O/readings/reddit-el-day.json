@@ -1,0 +1,208 @@
+{
+ "_note": "AGENT-PROPOSED reading (O code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-day",
+ "condition": "O",
+ "convention": {
+  "statement": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word day",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “day”: resolve contextually to a specific entity when it names or stands for one, otherwise to the general concept day (Q573) for the general sense; leave nonreferential, idiomatic, or unresolved occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "day"
+    ],
+    "clause": "the word day",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to in the comment or thread: a particular work, event, organization, person, or group when identifiable; otherwise the general concept day (Q573) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when it is an interjection, a form of address, part of an idiom, does not refer to anything, or its referent cannot be established from the comment or thread.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “day” refers to in the comment or its thread: the specific entity when it names or stands for a particular work, event, organization, person or group; otherwise choose the general concept day (Wikidata Q573).",
+    "kind": "target",
+    "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept day (Wikidata Q573).",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave “day” unlinked when it does not refer to anything because it is an interjection, a form of address, or part of an idiom.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave “day” unlinked when its referent cannot be established from the available comment or thread context.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “day” to the particular thing or occasion it denotes when identifiable, to the general day concept for ordinary temporal uses, and leave nonreferential or unresolved uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “all day”: an ordinary temporal duration (“Day” denotes the general unit or span of time rather than a particular named occasion): Link to the general concept day (Wikidata Q573). Example: “filling it. You could stand there all day and be fine. That's how Kilauea”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “that day”: a specific occasion (“Day” refers to a particular occasion or event established by the surrounding post or thread): Link to the specific event or other entity the day represents, using the title and surrounding context. Example: “its performing dolphin shows in a dramatic day on the Gold Coast, where protesters”.",
+    "kind": "target",
+    "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “that day”: an unidentifiable day (“Day” points deictically to a day whose specific referent cannot be established from the available context): Leave unlinked when the particular day or entity it represents cannot be established from the post or thread. Example: “Netflix has decided to make up that day .”.",
+    "kind": "target",
+    "clause": "or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k3"
+   },
+   {
+    "text": "Usage “day one” or “any day now”: idiomatic use (“Day” occurs inside a conventional expression and does not denote a day or another specific entity): Leave unlinked because “day” is part of an idiom rather than an entity-referring mention. Example: “will liberalize into a market economy any day now.”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k4"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “day” to the particular thing or occasion it denotes when identifiable, to the general day concept for ordinary temporal uses, and leave nonreferential or unresolved uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“all day”: an ordinary temporal duration",
+    "description": "“Day” denotes the general unit or span of time rather than a particular named occasion.",
+    "occurrence_ids": [
+     "reddit:comment:dur0rw2:2",
+     "reddit:comment:dyrkeb3:1",
+     "reddit:post:8phmk8:2",
+     "reddit:post:8phmk8:9"
+    ],
+    "treatment": "Link to the general concept day (Wikidata Q573).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "filling it. You could stand there all day and be fine. That's how Kilauea",
+    "quote_occurrence_id": "reddit:comment:dyrkeb3:1",
+    "requirement": {
+     "text": "Usage “all day”: an ordinary temporal duration (“Day” denotes the general unit or span of time rather than a particular named occasion): Link to the general concept day (Wikidata Q573). Example: “filling it. You could stand there all day and be fine. That's how Kilauea”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“that day”: a specific occasion",
+    "description": "“Day” refers to a particular occasion or event established by the surrounding post or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dz7l3ap:2",
+     "reddit:post:a6ec0k:4"
+    ],
+    "treatment": "Link to the specific event or other entity the day represents, using the title and surrounding context.",
+    "basis": "stated",
+    "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "its performing dolphin shows in a dramatic day on the Gold Coast, where protesters",
+    "quote_occurrence_id": "reddit:post:a6ec0k:4",
+    "requirement": {
+     "text": "Usage “that day”: a specific occasion (“Day” refers to a particular occasion or event established by the surrounding post or thread): Link to the specific event or other entity the day represents, using the title and surrounding context. Example: “its performing dolphin shows in a dramatic day on the Gold Coast, where protesters”.",
+     "kind": "target",
+     "clause": "“day” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“that day”: an unidentifiable day",
+    "description": "“Day” points deictically to a day whose specific referent cannot be established from the available context.",
+    "occurrence_ids": [
+     "reddit:comment:e5js40z:5"
+    ],
+    "treatment": "Leave unlinked when the particular day or entity it represents cannot be established from the post or thread.",
+    "basis": "stated",
+    "clause": "or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "Netflix has decided to make up that day .",
+    "quote_occurrence_id": "reddit:comment:e5js40z:5",
+    "requirement": {
+     "text": "Usage “that day”: an unidentifiable day (“Day” points deictically to a day whose specific referent cannot be established from the available context): Leave unlinked when the particular day or entity it represents cannot be established from the post or thread. Example: “Netflix has decided to make up that day .”.",
+     "kind": "target",
+     "clause": "or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“day one” or “any day now”: idiomatic use",
+    "description": "“Day” occurs inside a conventional expression and does not denote a day or another specific entity.",
+    "occurrence_ids": [
+     "reddit:comment:efwazz4:3",
+     "reddit:comment:eobkzhx:9"
+    ],
+    "treatment": "Leave unlinked because “day” is part of an idiom rather than an entity-referring mention.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "will liberalize into a market economy any day now.",
+    "quote_occurrence_id": "reddit:comment:eobkzhx:9",
+    "requirement": {
+     "text": "Usage “day one” or “any day now”: idiomatic use (“Day” occurs inside a conventional expression and does not denote a day or another specific entity): Leave unlinked because “day” is part of an idiom rather than an entity-referring mention. Example: “will liberalize into a market economy any day now.”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k4"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “day” to the particular thing or occasion it denotes when identifiable, to the general day concept for ordinary temporal uses, and leave nonreferential or unresolved uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 13.361,
+  "P1": 9.849
+ }
+}

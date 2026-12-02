@@ -1,7 +1,8 @@
 """Stage 3 of the text-dataset pipeline: a bundle + AI links -> reference-planner cases and a manifest.
 
 Generic: it reads only the bundle contract (text_dataset_bundle.py) and stage 2's outputs
-(link_text_dataset.py); nothing here names a dataset, a surface or an entity.
+(link_text_dataset.py); nothing here names a dataset, a surface or an entity. A corpus without a
+bundle may call `emit` with occurrences of the same shape (build_aida_text_fixtures.py does).
 
 - Working annotation: the AI run (`refined`), on every mention.
 - Evaluation gold stays out of the review case. A dataset's references and its annotator panel are
@@ -18,9 +19,9 @@ Generic: it reads only the bundle contract (text_dataset_bundle.py) and stage 2'
   label-blind, by what the AI run itself shows: (mentions off the surface's most frequent link +
   low-confidence links + NIL among links) x log2(1 + documents); the top LIMIT become cases. Gold,
   references and annotator splits never rank (they would select populations by their errors).
-  `--selection keep` instead re-emits the populations the manifest already lists. The MSNBC and
-  Reddit populations in the repository were chosen, before gold was withheld, by disagreement
-  with gold; they are kept that way (docs/decisions.md 243) and say so in their provenance.
+  `--selection keep` instead re-emits the populations the manifest already lists. The MSNBC,
+  Reddit and AIDA populations in the repository were selected label-blind (docs/decisions.md 268,
+  302); the earlier gold-selected populations were removed.
 
 Run (backend venv; downloaded data, isolated mode):
     backend/.venv/bin/python -I backend/scripts/build_text_dataset_fixtures.py <bundle dir> [--limit N] [--selection keep]
@@ -145,12 +146,28 @@ def split_gold(item: dict, visible: set[str], panel_visible: bool) -> tuple[dict
     return review, gold
 
 
-def main(folder: Path, limit: int, keep: bool = False) -> None:
+def load_bundle(folder: Path) -> tuple[dict, list[dict], dict]:
+    """(dataset meta, review items, provenance of the inputs) from a bundle folder (stages 1 and 2)."""
     bundle = json.loads((folder / "bundle.json").read_text(encoding="utf-8"))
-    meta = bundle["dataset"]
     predictions = {json.loads(line)["mention_id"]: json.loads(line) for line in (folder / "predictions.jsonl").read_text(encoding="utf-8").splitlines()}
     titles = json.loads((folder / "titles.json").read_text(encoding="utf-8"))
-    items = occurrences(bundle, predictions, titles)
+    inputs = {
+        "dataset_source": bundle["dataset"]["source"],
+        "inputs": {name: sha16(folder / name) for name in ("bundle.json", "predictions.jsonl", "titles.json")},
+        "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
+        "title_resolution": dict(Counter(item["method"] for item in titles.values())),
+    }
+    return bundle["dataset"], occurrences(bundle, predictions, titles), inputs
+
+
+# Manifest fields a builder does not own (written by hand or by another step); kept on a rebuild unless meta gives them.
+CARRIED = ("workspace_dataset_id", "provider_inference")
+
+
+def emit(meta: dict, items: list[dict], inputs: dict, limit: int = LIMIT, keep: bool = False) -> list[str]:
+    """Select the label-blind repair opportunities among `items` and write their cases, withheld gold and the
+    dataset manifest. `items` are review occurrences with every reference still attached (split out here);
+    `inputs` is the provenance of whatever produced them."""
     groups: dict[str, list[dict]] = {}
     for item in items:
         groups.setdefault(normalize_surface(item["surface"]), []).append(item)
@@ -177,10 +194,7 @@ def main(folder: Path, limit: int, keep: bool = False) -> None:
         ["annotator panel"] if meta.get("annotator_panel") and not panel_visible else [])
     provenance = {
         "generator": "backend/scripts/build_text_dataset_fixtures.py",
-        "dataset_source": meta["source"],
-        "inputs": {name: sha16(folder / name) for name in ("bundle.json", "predictions.jsonl", "titles.json")},
-        "working_annotation": "ReFinED (aida_model, wikipedia entity set) linking the dataset's mention spans, local inference",
-        "title_resolution": dict(Counter(item["method"] for item in titles.values())),
+        **inputs,
         "candidate_titles": "each top-k candidate named by its own QID from the local Wikidata label store "
                             "(ReFinED's top-k repeats the top entity's title); an unresolved QID is shown as the QID",
         "selection": selection,
@@ -214,7 +228,8 @@ def main(folder: Path, limit: int, keep: bool = False) -> None:
             (GOLD / f"{case['id']}.json").write_text(json.dumps(gold, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         case_ids.append(case["id"])
     manifest_path = OUT / "datasets" / f"{meta['id']}.json"
-    stale = sorted(set(json.loads(manifest_path.read_text())["cases"]) - set(case_ids)) if manifest_path.exists() else []
+    previous = json.loads(manifest_path.read_text()) if manifest_path.exists() else {}
+    stale = sorted(set(previous.get("cases", [])) - set(case_ids))
     manifest = {
         "id": meta["id"], "name": meta["name"], "modality": meta["modality"], "task": meta["task"], "split": meta["split"],
         "status": meta["status"], "status_note": meta["status_note"],
@@ -228,11 +243,20 @@ def main(folder: Path, limit: int, keep: bool = False) -> None:
         "license_note": meta["license_note"],
         "cases": sorted(case_ids),
     }
+    for field in CARRIED:
+        if field in meta or field in previous:
+            manifest[field] = meta.get(field, previous.get(field))
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print({"mentions": len(items), "surfaces": len(groups), "eligible": len(eligible), "cases": len(case_ids),
            "withheld": withheld})
     if stale:
         print("cases no longer selected (left in place; remove them deliberately):", stale)
+    return case_ids
+
+
+def main(folder: Path, limit: int, keep: bool = False) -> None:
+    meta, items, inputs = load_bundle(folder)
+    emit(meta, items, inputs, limit, keep)
 
 
 if __name__ == "__main__":

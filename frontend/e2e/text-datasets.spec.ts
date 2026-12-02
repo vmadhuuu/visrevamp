@@ -1,10 +1,10 @@
 import { expect, test, type APIRequestContext, type Page } from "@playwright/test";
 import type { PlanDataset, ReferenceDecision } from "../src/types";
 
-/** View 3 B (one-off repair decisions) is collapsed by default: open it before using its panel. */
+/** View 3 opens on the convention: switch to "One mention" before using the one-off decision panel. */
 async function openOneOff(page: Page) {
-  const toggle = page.getByTestId("open-repair-decision");
-  if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+  const tab = page.getByTestId("intent-choice-one-mention");
+  if ((await tab.getAttribute("aria-selected")) !== "true") await tab.click();
 }
 
 /**
@@ -82,8 +82,9 @@ async function correctAndAuthorize(page: Page, request: APIRequestContext, caseI
   const [decision] = await decisions(request, caseId);
   expect(decision).toMatchObject({ kind: "explicit_label", status: "active", version: 3, convention_id: conventionId });
   // The cited convention is referenced by that decision; View 2 and View 4 show the intent.
+  await page.getByTestId("intent-choice-convention").click(); // back from the one-off decision to the convention
   await expect(page.getByTestId("annotation-intent").getByTestId("convention-state")).toHaveAttribute("data-state", "referenced");
-  await expect(page.getByTestId("view2-conventions").getByTestId("convention-state")).toHaveAttribute("data-state", "referenced");
+  await expect(page.getByTestId("view2-conventions").locator("[data-state]").first()).toHaveAttribute("data-state", "referenced");  // no badge in View 2
   await expect(view4.getByTestId("overlay-intent")).toHaveAttribute("data-cited", "1");
   await expect(view4.getByTestId("overlay-tab-verify")).toHaveCount(0);
 }
@@ -93,7 +94,7 @@ const withheld = (d: PlanDataset) => (d.evaluation_withheld ?? []).length > 0 &&
 test("No-reference text dataset (gold withheld): choose it, read the document, correct from AI candidates, authorize its document, preview, save, undo", async ({ page, request }) => {
   const dataset = (await datasets(request)).find((d) => d.modality === "text" && withheld(d) && !d.annotator_panel);
   expect(dataset, "a text dataset with its gold withheld is integrated").toBeTruthy();
-  await page.goto("/?dataset=aida-conll-yago");
+  await page.goto("/?dataset=aida-stress-tests");
   await expect(page.getByTestId("governance-overview")).toBeVisible();
   await chooseDataset(page, dataset!.id);
   const overview = page.getByTestId("governance-overview");
@@ -137,4 +138,48 @@ test("Table dataset (real headers, gold withheld): the cell in its source table,
   await expect(page.getByTestId("consequence-overlay").locator("[data-testid^='overlay-case-']")).toHaveCount(cells);
 
   await correctAndAuthorize(page, request, caseId, "This table");
+});
+
+test("Reddit “people”, View 2 · Usages: a context clustergram; brushing, a branch, a word or a bar highlights mentions, a dot opens one; nothing written", async ({ page, request }) => {
+  const writes: string[] = [];
+  page.on("request", (item) => {
+    const path = new URL(item.url()).pathname;
+    if (item.method() !== "GET" && /\/decisions(?:\/|$)|\/corrections(?:\/|$)|\/conventions(?:\/|$)|\/challenges(?:\/|$)|\/(?:apply|undo)$/.test(path)) writes.push(path);
+  });
+  const usages = await (await request.get("/api/reference-plans/cases/reddit-el-people/usages")).json() as { basis: string | null; order: string[]; groups: number[]; words: Array<{ word: string; members: string[] }> };
+  test.skip(!usages.basis, "no local context-map vectors");
+  await page.goto("/?dataset=reddit-el&plan=reddit-el-people");
+  const view2 = page.getByTestId("reference-evidence");
+  await view2.getByTestId("view2-tab-usages").click();
+  const map = view2.getByTestId("usage-clustergram");
+  await expect(map).toHaveAttribute("data-rows", /^(?:[3-9]|[12]\d|30)$/);
+  // It fills View 2: the drawing is as tall as the panel leaves it.
+  const box = (await view2.getByTestId("usage-map").boundingBox())!;
+  expect(box.height).toBeGreaterThan(300);
+  // One strip tick per mention in the backend's order, a tree of n − 1 merges, one dot per mention around each word.
+  const n = usages.order.length;
+  expect(await map.getByTestId("usage-strip").locator("rect").evaluateAll((rects) => rects.map((r) => r.getAttribute("data-testid")!.slice(12)))).toEqual(usages.order);
+  await expect(map.getByTestId("usage-tree").locator("[data-testid^='usage-node-']")).toHaveCount(n - 1);
+  await expect(map).toHaveAttribute("data-groups", String(new Set(usages.groups).size));
+  const shown = await map.locator("[data-testid^='usage-row-']").evaluateAll((rows) => rows.map((row) => row.getAttribute("data-testid")!.slice(10)));
+  for (const word of shown) await expect(map.getByTestId(`usage-row-${word}`).locator("circle")).toHaveCount(usages.words.find((w) => w.word === word)!.members.length);
+  await page.mouse.move(0, 0);
+  await view2.screenshot({ path: "../docs/reference-planner/screenshots/usages-reddit-el-people.png" });
+  // Brush a run of the strip: those neighbouring contexts are highlighted.
+  const strip = (await map.getByTestId("usage-strip").boundingBox())!;
+  await page.mouse.move(strip.x + 2, strip.y + strip.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(strip.x + strip.width * 0.3, strip.y + strip.height / 2, { steps: 6 });
+  await page.mouse.up();
+  await expect(view2.getByTestId("tab-highlight")).toContainText(/Highlighting \d+: \d+ neighbouring contexts/);
+  // A word highlights its mentions; hovering a dot shows its sentence.
+  await map.getByTestId(`usage-word-${shown[0]}`).dispatchEvent("click");
+  await expect(view2.getByTestId("tab-highlight")).toContainText(`“${shown[0]}”`);
+  const dot = map.locator("[data-testid^='usage-dot-']").nth(1);
+  await dot.hover();
+  await expect(map.getByTestId("usage-tooltip")).toBeVisible();
+  const testid = (await dot.getAttribute("data-testid"))!;
+  await dot.dispatchEvent("click");
+  await expect(map.getByTestId(testid)).toHaveAttribute("stroke", "#0f172a");
+  expect(writes).toEqual([]);
 });

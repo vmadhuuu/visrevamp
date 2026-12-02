@@ -1,0 +1,243 @@
+{
+ "_note": "Workflow-figure reading: AGENT-PROPOSED from the plain-language convention, recorded once.",
+ "case_id": "reddit-el-power",
+ "convention": {
+  "statement": "When a comment uses the word “power”, link it to what the writer means by it: a specific group or organisation if it stands for one, or the general idea of power if it's used that way. If it doesn't really refer to anything, leave it unlinked.",
+  "applies_when": "the word power",
+  "granularity": "what the writer means: a specific group, or the general idea",
+  "authority": "",
+  "exceptions": "uses that don't refer to anything"
+ },
+ "interpretation": {
+  "summary": "For each occurrence of “power” in the governed user text, determine its context-dependent referent: link to the specific group or organisation it denotes, or to the contextually intended general concept of power. If it is non-referring wording, it must carry no link.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "power"
+    ],
+    "clause": "the word power",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The contextually determined referent of “power”: either the specific group or organisation it stands for, or the general idea of power intended by the writer.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "link it to what the writer means by it: a specific group or organisation if it stands for one, or the general idea of power if it's used that way"
+  },
+  "abstain_when": "",
+  "assumptions": [
+   {
+    "text": "The convention’s word “comment” is interpreted as covering the supplied population of user-authored text, including the one occurrence whose kind feature is “post”, because reviewer_intent treats all seven occurrences as governed usages.",
+    "clause": "When a comment uses the word “power”"
+   }
+  ],
+  "semantic_requirements": [
+   {
+    "text": "link it to what the writer means by it: a specific group or organisation if it stands for one, or the general idea of power if it's used that way.",
+    "kind": "target",
+    "clause": "link it to what the writer means by it: a specific group or organisation if it stands for one, or the general idea of power if it's used that way.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "If it doesn't really refer to anything, leave it unlinked.",
+    "kind": "unlink",
+    "clause": "If it doesn't really refer to anything, leave it unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “power” to the group or concept it contextually denotes, and leave it unlinked when it merely functions as non-referring wording.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “wealth and power”: the general idea (“Power” is used as an abstract noun for influence, authority, or electrical energy): Link to the general concept matching the intended sense of power in context. Example: “rape. If you have unimaginable wealth and power , still don't rape.”.",
+    "kind": "target",
+    "clause": "or the general idea of power if it's used that way.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “in power”: people holding authority (“Power” stands for the governing or otherwise authoritative people in the place under discussion): Link to the governing or authoritative group meant, identifying it from the place and topic in context. Example: “out. I can't believe no one in power is taking the climate crisis seriously.”.",
+    "kind": "target",
+    "clause": "a specific group or organisation if it stands for one",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “power shot”: part of a descriptive phrase (“Power” modifies a noun to characterize a forceful type of action rather than independently naming something): Leave it unlinked when it only modifies another word and does not independently denote an entity or concept. Example: “try to get up, taking another uncontested power shot to the head and slumping”.",
+    "kind": "target",
+    "clause": "If it doesn't really refer to anything, leave it unlinked.",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “power engines”: a non-referring verb (“Power” is used as a verb describing what fuel can do, not as a mention of an entity): Leave it unlinked when it is merely the verb describing supplying energy to machinery. Example: “makes gasoline so special that it can power engines and why is it so”.",
+    "kind": "target",
+    "clause": "If it doesn't really refer to anything, leave it unlinked.",
+    "origin": "intent:stated:k4",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “power” to the group or concept it contextually denotes, and leave it unlinked when it merely functions as non-referring wording.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“wealth and power”: the general idea",
+    "description": "“Power” is used as an abstract noun for influence, authority, or electrical energy.",
+    "occurrence_ids": [
+     "reddit:comment:dsjt8uz:1",
+     "reddit:comment:dzjxtb1:2",
+     "reddit:comment:e0bbjzj:10"
+    ],
+    "treatment": "Link to the general concept matching the intended sense of power in context.",
+    "basis": "stated",
+    "clause": "or the general idea of power if it's used that way.",
+    "literal_treatment": "",
+    "quote": "rape. If you have unimaginable wealth and power , still don't rape.",
+    "quote_occurrence_id": "reddit:comment:dzjxtb1:2",
+    "requirement": {
+     "text": "Usage “wealth and power”: the general idea (“Power” is used as an abstract noun for influence, authority, or electrical energy): Link to the general concept matching the intended sense of power in context. Example: “rape. If you have unimaginable wealth and power , still don't rape.”.",
+     "kind": "target",
+     "clause": "or the general idea of power if it's used that way.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“in power”: people holding authority",
+    "description": "“Power” stands for the governing or otherwise authoritative people in the place under discussion.",
+    "occurrence_ids": [
+     "reddit:comment:eh96umc:4"
+    ],
+    "treatment": "Link to the governing or authoritative group meant, identifying it from the place and topic in context.",
+    "basis": "stated",
+    "clause": "a specific group or organisation if it stands for one",
+    "literal_treatment": "",
+    "quote": "out. I can't believe no one in power is taking the climate crisis seriously.",
+    "quote_occurrence_id": "reddit:comment:eh96umc:4",
+    "requirement": {
+     "text": "Usage “in power”: people holding authority (“Power” stands for the governing or otherwise authoritative people in the place under discussion): Link to the governing or authoritative group meant, identifying it from the place and topic in context. Example: “out. I can't believe no one in power is taking the climate crisis seriously.”.",
+     "kind": "target",
+     "clause": "a specific group or organisation if it stands for one",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“power shot”: part of a descriptive phrase",
+    "description": "“Power” modifies a noun to characterize a forceful type of action rather than independently naming something.",
+    "occurrence_ids": [
+     "reddit:comment:dzzqidu:2"
+    ],
+    "treatment": "Leave it unlinked when it only modifies another word and does not independently denote an entity or concept.",
+    "basis": "stated",
+    "clause": "If it doesn't really refer to anything, leave it unlinked.",
+    "literal_treatment": "",
+    "quote": "try to get up, taking another uncontested power shot to the head and slumping",
+    "quote_occurrence_id": "reddit:comment:dzzqidu:2",
+    "requirement": {
+     "text": "Usage “power shot”: part of a descriptive phrase (“Power” modifies a noun to characterize a forceful type of action rather than independently naming something): Leave it unlinked when it only modifies another word and does not independently denote an entity or concept. Example: “try to get up, taking another uncontested power shot to the head and slumping”.",
+     "kind": "target",
+     "clause": "If it doesn't really refer to anything, leave it unlinked.",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“power engines”: a non-referring verb",
+    "description": "“Power” is used as a verb describing what fuel can do, not as a mention of an entity.",
+    "occurrence_ids": [
+     "reddit:comment:ds7npa2:5",
+     "reddit:post:7o8ncn:1"
+    ],
+    "treatment": "Leave it unlinked when it is merely the verb describing supplying energy to machinery.",
+    "basis": "stated",
+    "clause": "If it doesn't really refer to anything, leave it unlinked.",
+    "literal_treatment": "",
+    "quote": "makes gasoline so special that it can power engines and why is it so",
+    "quote_occurrence_id": "reddit:post:7o8ncn:1",
+    "requirement": {
+     "text": "Usage “power engines”: a non-referring verb (“Power” is used as a verb describing what fuel can do, not as a mention of an entity): Leave it unlinked when it is merely the verb describing supplying energy to machinery. Example: “makes gasoline so special that it can power engines and why is it so”.",
+     "kind": "target",
+     "clause": "If it doesn't really refer to anything, leave it unlinked.",
+     "origin": "intent:stated:k4",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “power” to the group or concept it contextually denotes, and leave it unlinked when it merely functions as non-referring wording.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 7,
+  "total": 7,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "recorded_at": "2026-11-29T06:25:42+00:00"
+}

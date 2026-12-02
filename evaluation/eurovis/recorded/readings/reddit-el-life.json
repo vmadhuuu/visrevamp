@@ -1,0 +1,186 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-life",
+ "convention": {
+  "statement": "“life” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept life (Wikidata Q3). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word life",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “life,” infer from the comment or thread whether it refers to a specific entity or to life in the general sense. Link to that contextually established referent; leave idiomatic, nonreferential, or indeterminate uses unresolved.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "life"
+    ],
+    "clause": "the word life",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity contextually referred to by “life”: a particular work, event, organization, person, or group when one is represented; otherwise the general concept life (Q3) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“life” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept life (Wikidata Q3)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “life” is nonreferential—such as an interjection, form of address, or part of an idiom—or when its referent cannot be established from the comment or thread.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Determine from the comment or its thread what “life” refers to.",
+    "kind": "target",
+    "clause": "“life” links to what it refers to in the comment or its thread",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Choose the specific entity when “life” names or stands for a particular work, event, organization, person, or group; otherwise choose the general concept life (Wikidata Q3).",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept life (Wikidata Q3).",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Treat interjections, forms of address, and uses that are merely part of an idiom as nonreferential and leave them unlinked.",
+    "kind": "exclusion",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom)",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave the occurrence unlinked when its referent cannot be established.",
+    "kind": "abstention",
+    "clause": "or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “life” to the specific thing it contextually represents when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “in my life”: idiomatic time expression (The mention is part of an idiom meaning roughly “ever” rather than referring to life itself): Leave unlinked when “life” functions only as part of an idiom. Example: “never wished for anything harder in my life .”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “giving his life”: existence or death (The mention refers generally to being alive, dying, or lives potentially being lost): Link to the general concept of life when referring to existence, death, or loss of life without another specific referent. Example: “also a school security guard, giving his life for the safety of the students”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “destroyed my life”: lived experience or circumstances (The mention denotes a person’s life as a whole, including their experiences, success, happiness, or circumstances): Link to the general concept of life when it means someone’s overall lived experience or circumstances. Example: “of Fame, saying the sport ''destroyed my life .''”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “life” to the specific thing it contextually represents when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“in my life”: idiomatic time expression",
+    "description": "The mention is part of an idiom meaning roughly “ever” rather than referring to life itself.",
+    "occurrence_ids": [
+     "reddit:comment:dth8ass:3"
+    ],
+    "treatment": "Leave unlinked when “life” functions only as part of an idiom.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "never wished for anything harder in my life .",
+    "quote_occurrence_id": "reddit:comment:dth8ass:3",
+    "requirement": {
+     "text": "Usage “in my life”: idiomatic time expression (The mention is part of an idiom meaning roughly “ever” rather than referring to life itself): Leave unlinked when “life” functions only as part of an idiom. Example: “never wished for anything harder in my life .”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“giving his life”: existence or death",
+    "description": "The mention refers generally to being alive, dying, or lives potentially being lost.",
+    "occurrence_ids": [
+     "reddit:comment:duapk27:10",
+     "reddit:comment:dwr5hox:13",
+     "reddit:comment:ehdq3sq:0"
+    ],
+    "treatment": "Link to the general concept of life when referring to existence, death, or loss of life without another specific referent.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "also a school security guard, giving his life for the safety of the students",
+    "quote_occurrence_id": "reddit:comment:duapk27:10",
+    "requirement": {
+     "text": "Usage “giving his life”: existence or death (The mention refers generally to being alive, dying, or lives potentially being lost): Link to the general concept of life when referring to existence, death, or loss of life without another specific referent. Example: “also a school security guard, giving his life for the safety of the students”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“destroyed my life”: lived experience or circumstances",
+    "description": "The mention denotes a person’s life as a whole, including their experiences, success, happiness, or circumstances.",
+    "occurrence_ids": [
+     "reddit:comment:dvh0xor:3",
+     "reddit:post:7ylx3m:4",
+     "reddit:post:826s5x:2",
+     "reddit:post:87icrb:8",
+     "reddit:post:8vofqg:1"
+    ],
+    "treatment": "Link to the general concept of life when it means someone’s overall lived experience or circumstances.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "of Fame, saying the sport ''destroyed my life .''",
+    "quote_occurrence_id": "reddit:post:87icrb:8",
+    "requirement": {
+     "text": "Usage “destroyed my life”: lived experience or circumstances (The mention denotes a person’s life as a whole, including their experiences, success, happiness, or circumstances): Link to the general concept of life when it means someone’s overall lived experience or circumstances. Example: “of Fame, saying the sport ''destroyed my life .''”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “life” to the specific thing it contextually represents when identifiable, otherwise to the general concept of life, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 9,
+  "total": 9,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 9.039,
+  "P1": 11.833
+ }
+}

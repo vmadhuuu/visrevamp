@@ -1,0 +1,1378 @@
+{
+ "status": "complete",
+ "sheet": "R1",
+ "reference_process": "llm_judge",
+ "label": "LLM-judge references (one LLM annotator, blind to system outputs, baselines and benchmark labels; no human validation); not human or independent ground truth",
+ "agreement_statistics": "none (one LLM judge; no human validation)",
+ "counts": {
+  "items": 136,
+  "decided": 136,
+  "concept": 84,
+  "undecidable": 15,
+  "entity": 17,
+  "none": 20,
+  "undecidable_excluded_from_denominators": 15
+ },
+ "references": {
+  "reddit:comment:dtzf3e9:3": {
+   "reference": "entity:Q729",
+   "item": "T001",
+   "case": "reddit-el-animals",
+   "origin": "llm_judge",
+   "reason": "\"I am all for rearing animals ethically\" refers to animals in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "animal"
+  },
+  "reddit:comment:e19t4z0:5": {
+   "reference": "entity:Q729",
+   "item": "T002",
+   "case": "reddit-el-animals",
+   "origin": "llm_judge",
+   "reason": "\"taking care of animals and the elderly\" refers to animals in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "animal"
+  },
+  "reddit:comment:eg6r7p2:3": {
+   "reference": "entity:Q729",
+   "item": "T003",
+   "case": "reddit-el-animals",
+   "origin": "llm_judge",
+   "reason": "\"how poorly we treat the earth and animals\" refers to animals in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "animal"
+  },
+  "reddit:comment:dxob7ab:1": {
+   "reference": "entity:Q729",
+   "item": "T004",
+   "case": "reddit-el-animals",
+   "origin": "llm_judge",
+   "reason": "\"general decency towards animals there\" refers to animals as a class.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "animal"
+  },
+  "reddit:post:82uyiv:3": {
+   "reference": "entity:Q729",
+   "item": "T005",
+   "case": "reddit-el-animals",
+   "origin": "llm_judge",
+   "reason": "\"some animals tamed themselves\" refers to animals as a kind.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "animal"
+  },
+  "reddit:comment:eauht4s:11": {
+   "reference": "entity:Q7569",
+   "item": "T006",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"we prefer our children die before reaching puberty\" refers to children generically.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:post:arngoz:4": {
+   "reference": "entity:Q7569",
+   "item": "T007",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"didn't vaccinate children\" uses children as a common noun for the father's unnamed offspring, not a named group.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "child"
+  },
+  "reddit:post:bmw7jf:11": {
+   "reference": "entity:Q7569",
+   "item": "T008",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"give birth and raise children\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:eefzmnn:1": {
+   "reference": "entity:Q7569",
+   "item": "T009",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"Disney won't allow children in\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:dvp4chu:3": {
+   "reference": "entity:Q7569",
+   "item": "T010",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"learning and growth of children\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:edpx0re:2": {
+   "reference": "entity:Q7569",
+   "item": "T011",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"a law mandating all children go to school\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:dz6n92h:2": {
+   "reference": "entity:Q7569",
+   "item": "T012",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"stop interviewing children immediately after ... traumatic events\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:ee7i54c:2": {
+   "reference": "entity:Q7569",
+   "item": "T013",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"the health of not only their own children\" refers generically to anti-vaxxers' children.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:eml4bpx:4": {
+   "reference": "entity:Q7569",
+   "item": "T014",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"75% of children in rural areas\" refers to children as a population.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:post:bq847c:2": {
+   "reference": "entity:Q7569",
+   "item": "T015",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"Parents who raise children as vegans\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:e86n0jg:2": {
+   "reference": "entity:Q7569",
+   "item": "T016",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"what ... are my children going to have to put up with\" uses children as a common noun for unnamed (possibly future) offspring.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "child"
+  },
+  "reddit:post:9r2d2v:2": {
+   "reference": "undecidable",
+   "item": "T017",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"Jamal Khashoggi's children\" denotes his particular set of children, a group with no Wikidata item, so whether it is an entity or the concept is unclear.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:post:bs4dor:0": {
+   "reference": "entity:Q7569",
+   "item": "T018",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"50 children have been rescued\" counts unnamed children, using the common noun rather than naming a group.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:dt2tige:4": {
+   "reference": "entity:Q7569",
+   "item": "T019",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"the health and safety of others, especially children\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:du1fvk7:3": {
+   "reference": "entity:Q7569",
+   "item": "T020",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"priests that sexually abuse innocent children\" refers to children in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:ejs0nuw:1": {
+   "reference": "entity:Q7569",
+   "item": "T021",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"Two British children died in 2012\" counts unnamed children with the common noun.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "child"
+  },
+  "reddit:comment:du8ekcb:11": {
+   "reference": "entity:Q7569",
+   "item": "T022",
+   "case": "reddit-el-children",
+   "origin": "llm_judge",
+   "reason": "\"pediatric flu deaths were children who were not vaccinated\" refers to children as a population.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "child"
+  },
+  "reddit:post:a0m6tr:2": {
+   "reference": "undecidable",
+   "item": "T023",
+   "case": "reddit-el-death",
+   "origin": "llm_judge",
+   "reason": "\"Beaten in ICE Custody Before Death\" refers to the particular death of Roxsana Rodriguez, an event with no Wikidata item.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:epm8pvj:2": {
+   "reference": "undecidable",
+   "item": "T024",
+   "case": "reddit-el-death",
+   "origin": "llm_judge",
+   "reason": "\"added to the memorial after his death\" refers to the particular death of John McCain, an event with no Wikidata item found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:dtfb0fw:2": {
+   "reference": "entity:Q131412667",
+   "item": "T025",
+   "case": "reddit-el-death",
+   "origin": "llm_judge",
+   "reason": "\"the message Pablo Escobars death sent\" refers to the specific 1993 killing of Pablo Escobar.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Death of Pablo Escobar"
+  },
+  "reddit:post:7xvumf:0": {
+   "reference": "entity:Q3030248",
+   "item": "T026",
+   "case": "reddit-el-discussion",
+   "origin": "llm_judge",
+   "reason": "\"Official Discussion: Black Panther\" labels the thread as a discussion; the thread itself is not a catalogued entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "discussion"
+  },
+  "reddit:post:87yv63:1": {
+   "reference": "entity:Q3030248",
+   "item": "T027",
+   "case": "reddit-el-discussion",
+   "origin": "llm_judge",
+   "reason": "\"Official Discussion: Ready Player One\" labels the thread as a discussion; the thread itself is not a catalogued entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "discussion"
+  },
+  "reddit:post:7vcelr:0": {
+   "reference": "entity:Q3030248",
+   "item": "T028",
+   "case": "reddit-el-discussion",
+   "origin": "llm_judge",
+   "reason": "\"Official Discussion: The Cloverfield Paradox\" labels the thread as a discussion; the thread itself is not a catalogued entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "discussion"
+  },
+  "reddit:post:8pg2ma:0": {
+   "reference": "entity:Q3030248",
+   "item": "T029",
+   "case": "reddit-el-discussion",
+   "origin": "llm_judge",
+   "reason": "\"Official Discussion: Hereditary\" labels the thread as a discussion; the thread itself is not a catalogued entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "discussion"
+  },
+  "reddit:post:7zqsdy:0": {
+   "reference": "entity:Q3030248",
+   "item": "T030",
+   "case": "reddit-el-discussion",
+   "origin": "llm_judge",
+   "reason": "\"Official Discussion: Annihilation\" labels the thread as a discussion; the thread itself is not a catalogued entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "discussion"
+  },
+  "reddit:comment:eifhu0s:6": {
+   "reference": "entity:Q3030248",
+   "item": "T031",
+   "case": "reddit-el-discussion",
+   "origin": "llm_judge",
+   "reason": "\"it would change the entire discussion\" refers to the public discussion of the climate crisis, not a named entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "discussion"
+  },
+  "reddit:post:7veu4r:1": {
+   "reference": "entity:Q193432",
+   "item": "T032",
+   "case": "reddit-el-fans",
+   "origin": "llm_judge",
+   "reason": "\"Philadelphia fans set fire\" describes unnamed supporters with the common noun fans.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "fan"
+  },
+  "reddit:post:8scf4w:1": {
+   "reference": "entity:Q193432",
+   "item": "T033",
+   "case": "reddit-el-fans",
+   "origin": "llm_judge",
+   "reason": "\"Japanese fans clean up stadium\" describes unnamed supporters with the common noun fans.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "fan"
+  },
+  "reddit:post:7os6c3:3": {
+   "reference": "entity:Q193432",
+   "item": "T034",
+   "case": "reddit-el-fans",
+   "origin": "llm_judge",
+   "reason": "\"Their fans are tailgating\" describes Buffalo Bills supporters with the common noun fans; no named group is used.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "fan"
+  },
+  "reddit:post:9ahlj3:1": {
+   "reference": "nil:",
+   "item": "T035",
+   "case": "reddit-el-fire",
+   "origin": "llm_judge",
+   "reason": "\"Gunman Opens Fire\" is the idiom open fire (start shooting), not fire as a phenomenon.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:post:atihi3:3": {
+   "reference": "nil:",
+   "item": "T036",
+   "case": "reddit-el-fire",
+   "origin": "llm_judge",
+   "reason": "\"national guard opens fire on opposition supporters\" is the idiom open fire (start shooting).",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:dt91czu:0": {
+   "reference": "nil:",
+   "item": "T037",
+   "case": "reddit-el-fire",
+   "origin": "llm_judge",
+   "reason": "\"he will fire Mueller\" means dismiss from a job and does not refer to fire.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:post:7veu4r:2": {
+   "reference": "entity:Q3196",
+   "item": "T038",
+   "case": "reddit-el-fire",
+   "origin": "llm_judge",
+   "reason": "\"fans set fire, damage property\" refers to fire as a phenomenon.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "fire"
+  },
+  "reddit:comment:ekyfkkz:2": {
+   "reference": "entity:Q3196",
+   "item": "T039",
+   "case": "reddit-el-fire",
+   "origin": "llm_judge",
+   "reason": "\"it's been on fire a few times before\" refers to burning in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "fire"
+  },
+  "reddit:post:bdilj8:0": {
+   "reference": "entity:Q63167656",
+   "item": "T040",
+   "case": "reddit-el-fire",
+   "origin": "llm_judge",
+   "reason": "\"Fire breaks out at historic Notre-Dame cathedral in Paris\" names the specific 2019 fire.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "2019 fire at Notre-Dame de Paris"
+  },
+  "reddit:comment:dyrnbvk:0": {
+   "reference": "undecidable",
+   "item": "T041",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"a perfect ELI5 worthy of gold\" refers to the Reddit Gold award, which has no Wikidata item.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:dyrnbvk:2": {
+   "reference": "undecidable",
+   "item": "T042",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"Thanks for spotting me some gold for this guy\" refers to the Reddit Gold award, which has no Wikidata item.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:post:7x68xs:3": {
+   "reference": "undecidable",
+   "item": "T043",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"win Gold in the Women's Halfpipe\" means a gold medal, which is neither the metal concept nor a specific item for this event.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:e1enivj:6": {
+   "reference": "undecidable",
+   "item": "T044",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"Thank you kind stranger for the Gold\" refers to the Reddit Gold award, which has no Wikidata item.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:eddli5l:2": {
+   "reference": "undecidable",
+   "item": "T045",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"Thanks for the gold and silver kind strangers\" refers to the Reddit Gold award, which has no Wikidata item.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:du5t7rp:2": {
+   "reference": "undecidable",
+   "item": "T046",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"she had already won the gold with a 93.75\" means a gold medal, which is neither the metal concept nor a specific item for this event.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:dspm5jo:2": {
+   "reference": "undecidable",
+   "item": "T047",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"Thank you for the gold, stranger!\" thanks someone for a Reddit Gold award, a specific thing, but Wikidata searches found no item for it.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:edpzy5t:1": {
+   "reference": "nil:",
+   "item": "T048",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"he's got a heart of gold\" is an idiom.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:post:ajtha0:3": {
+   "reference": "entity:Q897",
+   "item": "T049",
+   "case": "reddit-el-gold",
+   "origin": "llm_judge",
+   "reason": "\"Pull $1.2 Billion in Gold from England\" refers to the metal held as a reserve asset, not a named entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "gold"
+  },
+  "reddit:comment:dxvxsfb:4": {
+   "reference": "entity:Q7188",
+   "item": "T050",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"large corporations working with the government\" is a hypothetical conspiracy pattern about governments in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "government"
+  },
+  "reddit:comment:dxjhm20:2": {
+   "reference": "entity:Q7188",
+   "item": "T051",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"where government services are lacking\" speaks of government services in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "government"
+  },
+  "reddit:comment:dxvxsfb:1": {
+   "reference": "entity:Q7188",
+   "item": "T052",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"a government mind control chip\" is a generic conspiracy trope, not a particular government.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "government"
+  },
+  "reddit:comment:epeiv7m:4": {
+   "reference": "nil:",
+   "item": "T053",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"a distraction tactic by our government\" points to the commenter's own government, but the text does not establish whether that is Canada's or the US's.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:eovknrv:1": {
+   "reference": "entity:Q936190",
+   "item": "T054",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "In a thread about China and the Tiananmen crackdown, \"the government really likes it out of sight and mind\" refers to China's government.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "government of the People's Republic of China"
+  },
+  "reddit:comment:efx5i3t:0": {
+   "reference": "entity:Q7188",
+   "item": "T055",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"a lot of government agencies\" speaks of government agencies generally rather than naming one.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "government"
+  },
+  "reddit:comment:eeiq7qg:1": {
+   "reference": "entity:Q2991162",
+   "item": "T056",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "In a thread about Australia's heat, \"this mentality of our government\" and \"our policies\" refer to the Australian government.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Australian Government"
+  },
+  "reddit:comment:ejahmda:1": {
+   "reference": "entity:Q48525",
+   "item": "T057",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "In the Mueller report thread, \"the Mad Libs version of the government\" refers to the US government.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Federal Government of the United States"
+  },
+  "reddit:post:8d1ds1:2": {
+   "reference": "entity:Q7188",
+   "item": "T058",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"better government services were related to lower religiosity among countries\" compares governments in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "government"
+  },
+  "reddit:comment:ej27jno:6": {
+   "reference": "entity:Q3526359",
+   "item": "T059",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"NZ government doesn't have to deal with the complication of having states\" names New Zealand's government.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Government of New Zealand"
+  },
+  "reddit:post:atgll9:4": {
+   "reference": "entity:Q12351757",
+   "item": "T060",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"Iceland announces plan ... the government opted to remain in defiance\" refers to Iceland's government.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Government of Iceland"
+  },
+  "reddit:post:8d1ds1:0": {
+   "reference": "entity:Q7188",
+   "item": "T061",
+   "case": "reddit-el-government",
+   "origin": "llm_judge",
+   "reason": "\"if the government provides what people need\" states a general claim about governments.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "government"
+  },
+  "reddit:comment:dtbmwtr:0": {
+   "reference": "nil:",
+   "item": "T062",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"My high school\" points to one particular school, but the text never says which.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:post:9fh1us:1": {
+   "reference": "nil:",
+   "item": "T063",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"Pittsburgh high school\" is one particular school that the title does not name.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:e9zqmz3:0": {
+   "reference": "entity:Q9826",
+   "item": "T064",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"their high school times\" refers to the high-school stage in general for several athletes.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "high school"
+  },
+  "reddit:post:9y8tts:1": {
+   "reference": "entity:Q9826",
+   "item": "T065",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"Tyreek Hill's high school 200m time\" refers to his time at the high-school level, not to a named institution.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "high school"
+  },
+  "reddit:comment:dvs9ks8:3": {
+   "reference": "entity:Q9826",
+   "item": "T066",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"a high school student\" uses the general concept.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "high school"
+  },
+  "reddit:post:7ytvjj:3": {
+   "reference": "nil:",
+   "item": "T067",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"mass shooting at high school in Columbus, Ohio\" points to one particular school that is not named.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:edyvujx:3": {
+   "reference": "entity:Q9826",
+   "item": "T068",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"by the time I was in high school\" refers to high school in general as a stage of life.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "high school"
+  },
+  "reddit:comment:edyvujx:1": {
+   "reference": "entity:Q9826",
+   "item": "T069",
+   "case": "reddit-el-high-school",
+   "origin": "llm_judge",
+   "reason": "\"those high school old textbooks\" uses high school generically.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "high school"
+  },
+  "reddit:comment:edadsdx:0": {
+   "reference": "entity:Q11033",
+   "item": "T070",
+   "case": "reddit-el-media",
+   "origin": "llm_judge",
+   "reason": "\"the media and the internet\" refers to mass media in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "mass media"
+  },
+  "reddit:comment:dvznfq4:2": {
+   "reference": "entity:Q11033",
+   "item": "T071",
+   "case": "reddit-el-media",
+   "origin": "llm_judge",
+   "reason": "\"perceptions/media depictions\" refers to mass media in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "mass media"
+  },
+  "reddit:comment:e6lztb2:0": {
+   "reference": "entity:Q11033",
+   "item": "T072",
+   "case": "reddit-el-media",
+   "origin": "llm_judge",
+   "reason": "\"negative media coverage nowadays\" refers to media in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "mass media"
+  },
+  "reddit:post:8iwood:2": {
+   "reference": "entity:Q11033",
+   "item": "T073",
+   "case": "reddit-el-media",
+   "origin": "llm_judge",
+   "reason": "\"invite media to cover dismantlement\" refers to the press in general, with no particular outlet named.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "mass media"
+  },
+  "reddit:comment:ei9slx5:0": {
+   "reference": "entity:Q11033",
+   "item": "T074",
+   "case": "reddit-el-media",
+   "origin": "llm_judge",
+   "reason": "\"media in the USA\" refers to a country's media in general, not a single organization.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "mass media"
+  },
+  "reddit:comment:dsjt8uz:1": {
+   "reference": "entity:Q25107",
+   "item": "T075",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"Consolidated power is dramatically more effective than distributed power\" means the ability to influence others.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "power"
+  },
+  "reddit:comment:ds7npa2:5": {
+   "reference": "nil:",
+   "item": "T076",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"lots of things can power an internal combustion engine\" is a verb meaning to drive an engine; it does not refer to the printed concept, the ability to influence others.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:e0bbjzj:10": {
+   "reference": "undecidable",
+   "item": "T077",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"it'll consume power\" means electrical power, a sense that differs from the printed concept, the ability to influence others.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:dzjxtb1:2": {
+   "reference": "entity:Q25107",
+   "item": "T078",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"unimaginable wealth and power\" means social power.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "power"
+  },
+  "reddit:comment:dzzqidu:2": {
+   "reference": "nil:",
+   "item": "T079",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"uncontested power shot to the head\" describes a hard punch and does not refer to the printed concept, the ability to influence others.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:eh96umc:4": {
+   "reference": "entity:Q25107",
+   "item": "T080",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"no one in power\" refers to holding power in general, without naming a particular body.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "power"
+  },
+  "reddit:post:7o8ncn:1": {
+   "reference": "nil:",
+   "item": "T081",
+   "case": "reddit-el-power",
+   "origin": "llm_judge",
+   "reason": "\"can power engines\" is a verb about fuel, not the printed concept, the ability to influence others.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:post:7sosi8:2": {
+   "reference": "entity:Q40357",
+   "item": "T082",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"sentenced to 175 years in prison\" refers to imprisonment in general, with no particular facility named.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:post:9hows8:2": {
+   "reference": "entity:Q40357",
+   "item": "T083",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"gets over 100 years in prison\" names no particular facility.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:post:b0f9kx:2": {
+   "reference": "entity:Q40357",
+   "item": "T084",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"sentenced to six years in prison\" names no particular facility.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:comment:duoe6jc:7": {
+   "reference": "entity:Q40357",
+   "item": "T085",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"now you have to go to prison\" refers to prison in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:post:7w42kd:0": {
+   "reference": "entity:Q40357",
+   "item": "T086",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"Just 3 months in prison leads to reduced self-control\" refers to prison in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:comment:e6dki1q:2": {
+   "reference": "entity:Q40357",
+   "item": "T087",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"I'm gonna be the one in prison for murder\" refers to prison in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:comment:ehaawg0:6": {
+   "reference": "entity:Q40357",
+   "item": "T088",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"I hope this monster dies in prison\" names no particular facility.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:comment:dylq07i:1": {
+   "reference": "entity:Q40357",
+   "item": "T089",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"going to end up in prison\" refers to prison in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:post:93k81w:0": {
+   "reference": "entity:Q40357",
+   "item": "T090",
+   "case": "reddit-el-prison",
+   "origin": "llm_judge",
+   "reason": "\"No Prison for Grandson\" refers to a prison sentence in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "prison"
+  },
+  "reddit:comment:dxkdk3k:2": {
+   "reference": "entity:Q2424752",
+   "item": "T091",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "\"greater control over the final product\" refers to output products in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "product"
+  },
+  "reddit:comment:el9aide:2": {
+   "reference": "entity:Q231458",
+   "item": "T092",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "\"Palm oil is appalling ... The product is unfortunately ubiquitous\" uses \"the product\" for palm oil.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "palm oil"
+  },
+  "reddit:post:btkpgp:5": {
+   "reference": "entity:Q311269",
+   "item": "T093",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "In \"Bolton a 'war monger' and 'defective human product'\" the epithet stands for Bolton himself, used metaphorically rather than for a manufactured product.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "John Bolton"
+  },
+  "reddit:comment:dwugl51:9": {
+   "reference": "entity:Q2424752",
+   "item": "T094",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "\"increased product manufacturing\" refers to manufactured goods in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "product"
+  },
+  "reddit:comment:dwugl51:5": {
+   "reference": "entity:Q2424752",
+   "item": "T095",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "\"demand for locally manufactured product\" refers to goods in general, not a particular product.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "product"
+  },
+  "reddit:comment:dwugl51:8": {
+   "reference": "entity:Q2424752",
+   "item": "T096",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "\"increased product supply\" refers to goods in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "product"
+  },
+  "reddit:comment:dwugl51:6": {
+   "reference": "entity:Q2424752",
+   "item": "T097",
+   "case": "reddit-el-product",
+   "origin": "llm_judge",
+   "reason": "\"increased product demand\" refers to goods in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "product"
+  },
+  "reddit:comment:dylq07i:2": {
+   "reference": "entity:Q189756",
+   "item": "T098",
+   "case": "reddit-el-question",
+   "origin": "llm_judge",
+   "reason": "\"The question is, for what?\" uses question in its general sense of an open query, not a named work or event.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "question"
+  },
+  "reddit:comment:dti4kck:0": {
+   "reference": "entity:Q189756",
+   "item": "T099",
+   "case": "reddit-el-question",
+   "origin": "llm_judge",
+   "reason": "\"The real question that needs to be answered\" is a question in the general sense, not a named entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "question"
+  },
+  "reddit:comment:dstryq3:9": {
+   "reference": "entity:Q189756",
+   "item": "T100",
+   "case": "reddit-el-question",
+   "origin": "llm_judge",
+   "reason": "\"raises the question.....why is she still there?\" uses question in its general sense (a query being posed).",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "question"
+  },
+  "reddit:comment:es6ug0m:0": {
+   "reference": "undecidable",
+   "item": "T101",
+   "case": "reddit-el-question",
+   "origin": "llm_judge",
+   "reason": "\"the whole point of the question being added\" refers, per the thread title, to the specific 'citizenship question to 2020 census', for which no Wikidata item was found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:dyblozm:0": {
+   "reference": "entity:Q189756",
+   "item": "T102",
+   "case": "reddit-el-question",
+   "origin": "llm_judge",
+   "reason": "\"Real question, please don't kill me... Why don't the girl scouts...\" introduces a question in the general sense, not a named entity.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "question"
+  },
+  "reddit:post:7yq4zf:5": {
+   "reference": "nil:",
+   "item": "T103",
+   "case": "reddit-el-report",
+   "origin": "llm_judge",
+   "reason": "\"About 80% report very negative effects\" is the verb 'report', which does not refer to any document.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:e3ql4xd:0": {
+   "reference": "nil:",
+   "item": "T104",
+   "case": "reddit-el-report",
+   "origin": "llm_judge",
+   "reason": "\"The report states that the agency will no longer consider...\" points to one particular report but the text does not establish which document it is.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:post:86aqe6:2": {
+   "reference": "nil:",
+   "item": "T105",
+   "case": "reddit-el-report",
+   "origin": "llm_judge",
+   "reason": "\"tend to also report experiencing emotional bluntness\" is the verb 'report', referring to no document.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:ejadks1:0": {
+   "reference": "entity:Q63213423",
+   "item": "T106",
+   "case": "reddit-el-report",
+   "origin": "llm_judge",
+   "reason": "\"I'm interested to see the full report\" in a thread titled \"Mueller report summary delivered to Congress\" refers to the Mueller report.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Report on the Investigation into Russian interference in the 2016 Presidential Election"
+  },
+  "reddit:post:8efpsu:0": {
+   "reference": "nil:",
+   "item": "T107",
+   "case": "reddit-el-report",
+   "origin": "llm_judge",
+   "reason": "\"Report: President George H.W. Bush is in intensive care\" is a headline label for an unspecified news report; the text does not establish which report.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:eeii6f3:3": {
+   "reference": "entity:Q3914",
+   "item": "T108",
+   "case": "reddit-el-school",
+   "origin": "llm_judge",
+   "reason": "\"kids are entitled for wanting AC at school\" refers to schools in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "school"
+  },
+  "reddit:comment:edpx0re:3": {
+   "reference": "entity:Q3914",
+   "item": "T109",
+   "case": "reddit-el-school",
+   "origin": "llm_judge",
+   "reason": "\"a law mandating all children go to school\" refers to school as an institution in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "school"
+  },
+  "reddit:comment:dtbn81a:2": {
+   "reference": "entity:Q3914",
+   "item": "T110",
+   "case": "reddit-el-school",
+   "origin": "llm_judge",
+   "reason": "\"school funding is horribly mismanaged these days\" refers to schools in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "school"
+  },
+  "reddit:post:84djl2:0": {
+   "reference": "undecidable",
+   "item": "T111",
+   "case": "reddit-el-school",
+   "origin": "llm_judge",
+   "reason": "\"National School Walkout\" names a particular 2018 protest event, but Wikidata search found only an SNL sketch of that name and the broader 2018 gun violence protests, not the walkout itself.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:post:8scj11:1": {
+   "reference": "entity:Q3914",
+   "item": "T112",
+   "case": "reddit-el-school",
+   "origin": "llm_judge",
+   "reason": "\"about 15,000 high school students\" uses school in the generic sense (students of high schools in general).",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "school"
+  },
+  "reddit:comment:ernhu4e:0": {
+   "reference": "nil:",
+   "item": "T113",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"She believes she is\" has no antecedent in the comment or the thread title about George Takei, so the referent cannot be established.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:erndhu8:4": {
+   "reference": "entity:Q266863",
+   "item": "T114",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"Ingraham better hope her religion isn't real because when she goes, she ain't going\" - she refers back to Ingraham.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Laura Ingraham"
+  },
+  "reddit:comment:du5t7rp:4": {
+   "reference": "entity:Q15649119",
+   "item": "T115",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"which she had not done in her first run\" refers to the snowboarder in the thread title \"Chloe Kim land back-to-back 1080s\".",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Chloe Kim"
+  },
+  "reddit:comment:erndhu8:3": {
+   "reference": "entity:Q266863",
+   "item": "T116",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"Ingraham better hope her religion isn't real because when she goes\" - she refers back to Ingraham.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Laura Ingraham"
+  },
+  "reddit:comment:ernhu4e:1": {
+   "reference": "nil:",
+   "item": "T117",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"She believes she is\" has no antecedent in the comment or the thread title about George Takei, so the referent cannot be established.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:epc237e:0": {
+   "reference": "entity:Q170581",
+   "item": "T118",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"she calling up her Republican friends and rich donors... to keep doing nothing\" refers to Nancy Pelosi from the thread title \"Robert Mueller Was Telling Nancy Pelosi to Begin Impeachment Proceedings\".",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Nancy Pelosi"
+  },
+  "reddit:comment:du5t7rp:1": {
+   "reference": "entity:Q15649119",
+   "item": "T119",
+   "case": "reddit-el-she",
+   "origin": "llm_judge",
+   "reason": "\"This was a run where she had already won the gold\" refers to Chloe Kim from the thread title.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Chloe Kim"
+  },
+  "reddit:comment:edaan0y:3": {
+   "reference": "nil:",
+   "item": "T120",
+   "case": "reddit-el-shooter",
+   "origin": "llm_judge",
+   "reason": "\"a third person ... is believed to be the shooter who had shot the priest\" points to one particular person whose identity the text does not give.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": null
+  },
+  "reddit:comment:e4vl1u4:2": {
+   "reference": "undecidable",
+   "item": "T121",
+   "case": "reddit-el-shooter",
+   "origin": "llm_judge",
+   "reason": "\"the shooter was someone playing in the tournament\" refers to the specific gunman at the Madden Championship event, but no Wikidata item for that person was found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:post:89hxnm:0": {
+   "reference": "entity:Q51380223",
+   "item": "T122",
+   "case": "reddit-el-shooter",
+   "origin": "llm_judge",
+   "reason": "\"Possible active shooter at Youtube in San Bruno\" refers to the particular person who carried out the YouTube headquarters shooting.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "Nasim Najafi Aghdam"
+  },
+  "reddit:post:7xrgyt:7": {
+   "reference": "entity:Q48886558",
+   "item": "T123",
+   "case": "reddit-el-shooter",
+   "origin": "llm_judge",
+   "reason": "\"shielding them from the shooter\" at \"Marjory Stoneman Douglas High School\" refers to the Stoneman Douglas gunman.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "Nikolas Cruz"
+  },
+  "reddit:post:9fh1us:2": {
+   "reference": "entity:Q109648129",
+   "item": "T124",
+   "case": "reddit-el-shooter",
+   "origin": "llm_judge",
+   "reason": "\"school active shooter drill\" refers to shooters in general for a training drill, not a particular person.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "shooter"
+  },
+  "reddit:comment:duxt8rv:2": {
+   "reference": "entity:Q1318295",
+   "item": "T125",
+   "case": "reddit-el-story",
+   "origin": "llm_judge",
+   "reason": "\"deleted three key words that change the story entirely\" uses story as an account of events in the general sense; it is not a named work.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "narrative"
+  },
+  "reddit:comment:ej40l42:0": {
+   "reference": "entity:Q1318295",
+   "item": "T126",
+   "case": "reddit-el-story",
+   "origin": "llm_judge",
+   "reason": "\"Let me tell you a little story about the Catholic Church\" uses story in the general sense of a narrative being told.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": "narrative"
+  },
+  "reddit:comment:ekm8lyb:1": {
+   "reference": "nil:",
+   "item": "T127",
+   "case": "reddit-el-story",
+   "origin": "llm_judge",
+   "reason": "\"Doubt he will be able to tell that story to anyone\" points to a particular story that the text does not identify.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:dt5hzls:1": {
+   "reference": "undecidable",
+   "item": "T128",
+   "case": "reddit-el-story",
+   "origin": "llm_judge",
+   "reason": "\"this story has taken more attention in the news cycle\" refers to the specific news story of the thread \"NFL Rejects 'Please Stand' Ad from Veterans Group\", for which no Wikidata item was found.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:comment:dscn15y:0": {
+   "reference": "nil:",
+   "item": "T129",
+   "case": "reddit-el-story",
+   "origin": "llm_judge",
+   "reason": "\"What a story, The Lameloid!\" is an exclamatory catchphrase echoing 'What a story, Mark!' and refers to no story.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "low",
+   "wikidata_label": null
+  },
+  "reddit:post:83cyf7:3": {
+   "reference": "entity:Q7889",
+   "item": "T130",
+   "case": "reddit-el-video-games",
+   "origin": "llm_judge",
+   "reason": "\"showed no interest in video games\" refers to video games in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "video game"
+  },
+  "reddit:post:7qky8p:3": {
+   "reference": "entity:Q7889",
+   "item": "T131",
+   "case": "reddit-el-video-games",
+   "origin": "llm_judge",
+   "reason": "\"using AI to change video games DURING gameplay\" refers to video games in general, not a named title.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "video game"
+  },
+  "reddit:post:7nybgq:3": {
+   "reference": "entity:Q7889",
+   "item": "T132",
+   "case": "reddit-el-video-games",
+   "origin": "llm_judge",
+   "reason": "\"after a morning of video games\" refers to video games in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "video game"
+  },
+  "reddit:comment:ds5gw4v:3": {
+   "reference": "entity:Q7889",
+   "item": "T133",
+   "case": "reddit-el-video-games",
+   "origin": "llm_judge",
+   "reason": "\"it got my daughter into video games\" refers to video games in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "video game"
+  },
+  "reddit:comment:e5c8ddr:3": {
+   "reference": "entity:Q327055",
+   "item": "T134",
+   "case": "reddit-el-workers",
+   "origin": "llm_judge",
+   "reason": "\"Nike tell its Chinese factory workers\" refers to workers as a class, not a named group or organization.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "worker"
+  },
+  "reddit:comment:ef2boow:7": {
+   "reference": "entity:Q327055",
+   "item": "T135",
+   "case": "reddit-el-workers",
+   "origin": "llm_judge",
+   "reason": "\"some good incentives for the workers\" refers to coal workers in general, not a named group.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "worker"
+  },
+  "reddit:comment:en7jffa:2": {
+   "reference": "entity:Q327055",
+   "item": "T136",
+   "case": "reddit-el-workers",
+   "origin": "llm_judge",
+   "reason": "\"the influx of workers has driven up the cost of accommodation\" refers to workers in general.",
+   "reason_origin": "llm_judge",
+   "judge_confidence": "high",
+   "wikidata_label": "worker"
+  }
+ }
+}

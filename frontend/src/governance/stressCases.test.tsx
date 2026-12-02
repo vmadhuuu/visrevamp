@@ -264,12 +264,16 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
       "conflicting",
       "unresolved",
     ] as const) {
-      await waitFor(() =>
-        expect(screen.getByTestId(`overlay-count-${status}`)).toHaveAttribute(
-          "data-count",
-          String(plan.counts[status]),
-        ),
-      );
+      // View 4's boundary strip always lists "changed" (zero repairs is an answer) and the other outcomes
+      // when they occur; the dock carries all five (for assistive technology).
+      if (plan.counts[status] > 0 || status === "changed")
+        await waitFor(() =>
+          expect(screen.getByTestId(`overlay-count-${status}`)).toHaveAttribute(
+            "data-count",
+            String(plan.counts[status]),
+          ),
+        );
+      else expect(screen.queryByTestId(`overlay-count-${status}`)).toBeNull();
       expect(screen.getByTestId(`plan-impact-count-${status}`)).toHaveAttribute(
         "data-count",
         String(plan.counts[status]),
@@ -315,18 +319,21 @@ describe.each(STRESS)("$id ($problem)", ({ id }) => {
       expect(positions()).toEqual(onB);
       fireEvent.click(screen.getByTestId("overlay-show-B"));
     }
-    // Every planned outcome is listed with its reason; the panel never saves.
+    // Per context group: each petal's inspector lists exactly its occurrences, and its outcome
+    // counts add up, petal by petal, to the planner's count shown in View 4 and the dock.
     const status = (["changed", "retained"] as const).find(
       (item) => plan.counts[item] > 0,
     )!;
-    fireEvent.click(screen.getByTestId(`plan-impact-count-${status}`));
-    const rows = within(
-      screen.getByTestId(`plan-impact-list-${status}`),
-    ).getAllByTestId(/^plan-impact-row-/);
-    expect(rows).toHaveLength(plan.counts[status]);
-    expect(
-      screen.getByTestId(`plan-impact-contexts-${status}`),
-    ).toHaveTextContent("In:");
+    let perPetal = 0;
+    for (const petal of screen.getAllByTestId(/^overlay-petal-/)) {
+      fireEvent.click(petal);
+      const inspector = await screen.findByTestId("inspector-petal");
+      expect(within(inspector).getByTestId("inspector-group-occurrences").querySelectorAll("li")).toHaveLength(Number(petal.getAttribute("data-count")));
+      const chip = within(within(inspector).getByTestId("inspector-petal-outcomes")).queryAllByRole("button")
+        .find((button) => button.textContent?.startsWith(status));
+      perPetal += chip ? Number(chip.textContent!.replace(/\D+/g, "")) : 0;
+    }
+    expect(perPetal).toBe(plan.counts[status]);
   });
 
   it("ranks disagreement patterns in View 1 and highlights their mentions in View 2", async () => {

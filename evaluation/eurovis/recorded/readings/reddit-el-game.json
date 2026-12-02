@@ -1,0 +1,229 @@
+{
+ "_note": "AGENT-PROPOSED reading of the frozen convention (intent recovery + P1), recorded once and used unchanged by A and B.",
+ "case_id": "reddit-el-game",
+ "convention": {
+  "statement": "“game” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept game (Wikidata Q11410). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word game",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “game.” Resolve each occurrence contextually to the specific entity it denotes, or to the general game concept (Q11410) when used in the general sense; leave nonreferential and indeterminable uses unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "game"
+    ],
+    "clause": "the word game",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity contextually referred to by “game”: a specific work, event, organization, person or group when one is denoted; otherwise the general concept game (Q11410) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“game” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept game (Wikidata Q11410)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when it does not refer to anything, including an interjection, form of address, or part of an idiom, or when its referent cannot be established from the comment or thread.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “game” refers to in the comment or its thread: the specific entity when it names or stands for one, and otherwise the general concept game (Wikidata Q11410).",
+    "kind": "target",
+    "clause": "“game” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept game (Wikidata Q11410).",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Leave the occurrence unlinked when it is an interjection, a form of address, part of an idiom, or when the referent cannot be established.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “game” to the specific work, event, organization, person, or group it contextually denotes; otherwise link the general game concept, leaving nonreferential or indeterminable uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “Game Preserve”: part of an organization’s name (The mention occurs within the proper name of a venue or organization): Link the complete name to the organization identified by the comment and thread. Example: “Spring there is a place called the Game Preserve. $15 but no bar. Even”.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “that game”: points to a named game or sport (The mention refers back to a game or sport identified elsewhere in the thread): Link to the named game or sport that the mention refers back to in the comment or thread. Example: “kick started on The Shark. And that game is fun as hell.”.",
+    "kind": "target",
+    "clause": "“game” links to what it refers to in the comment or its thread",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “the game”: a particular match (The mention denotes a specific sporting event identifiable from the title or nearby wording): Link to the particular match identified by the teams, result, location, or other context. Example: “the Pittsburgh Pirates vs San Diego Padres game”.",
+    "kind": "target",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "origin": "intent:stated:k3"
+   },
+   {
+    "text": "Usage “a game”: general sense (The mention describes games generally rather than identifying one particular event or work): Link to the general concept game (Wikidata Q11410). Example: “margin of +5 or better in a game are 132-4-1. The Browns are responsible”.",
+    "kind": "target",
+    "clause": "otherwise the general concept game (Wikidata Q11410)",
+    "origin": "intent:stated:k4"
+   },
+   {
+    "text": "Usage “game”: idiomatic or indeterminate activity/work (The wording is idiomatic or describes a private or hypothetical game without an establishable knowledge-graph referent): Leave unlinked when the use is idiomatic or no specific knowledge-graph referent can be established from context. Example: “are going to need to lift our game generally on security. Whatever evil they”.",
+    "kind": "target",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k5"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “game” to the specific work, event, organization, person, or group it contextually denotes; otherwise link the general game concept, leaving nonreferential or indeterminable uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Game Preserve”: part of an organization’s name",
+    "description": "The mention occurs within the proper name of a venue or organization.",
+    "occurrence_ids": [
+     "reddit:comment:e47yl44:1"
+    ],
+    "treatment": "Link the complete name to the organization identified by the comment and thread.",
+    "basis": "stated",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "Spring there is a place called the Game Preserve. $15 but no bar. Even",
+    "quote_occurrence_id": "reddit:comment:e47yl44:1",
+    "requirement": {
+     "text": "Usage “Game Preserve”: part of an organization’s name (The mention occurs within the proper name of a venue or organization): Link the complete name to the organization identified by the comment and thread. Example: “Spring there is a place called the Game Preserve. $15 but no bar. Even”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“that game”: points to a named game or sport",
+    "description": "The mention refers back to a game or sport identified elsewhere in the thread.",
+    "occurrence_ids": [
+     "reddit:comment:e4zpj2g:4"
+    ],
+    "treatment": "Link to the named game or sport that the mention refers back to in the comment or thread.",
+    "basis": "stated",
+    "clause": "“game” links to what it refers to in the comment or its thread",
+    "literal_treatment": "",
+    "quote": "kick started on The Shark. And that game is fun as hell.",
+    "quote_occurrence_id": "reddit:comment:e4zpj2g:4",
+    "requirement": {
+     "text": "Usage “that game”: points to a named game or sport (The mention refers back to a game or sport identified elsewhere in the thread): Link to the named game or sport that the mention refers back to in the comment or thread. Example: “kick started on The Shark. And that game is fun as hell.”.",
+     "kind": "target",
+     "clause": "“game” links to what it refers to in the comment or its thread",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“the game”: a particular match",
+    "description": "The mention denotes a specific sporting event identifiable from the title or nearby wording.",
+    "occurrence_ids": [
+     "reddit:post:7p4vtu:2",
+     "reddit:post:81g5s8:2",
+     "reddit:post:8kf0m8:5",
+     "reddit:post:8uj9jk:3",
+     "reddit:post:a060qq:3",
+     "reddit:post:a4kwv9:4"
+    ],
+    "treatment": "Link to the particular match identified by the teams, result, location, or other context.",
+    "basis": "stated",
+    "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+    "literal_treatment": "",
+    "quote": "the Pittsburgh Pirates vs San Diego Padres game",
+    "quote_occurrence_id": "reddit:post:8kf0m8:5",
+    "requirement": {
+     "text": "Usage “the game”: a particular match (The mention denotes a specific sporting event identifiable from the title or nearby wording): Link to the particular match identified by the teams, result, location, or other context. Example: “the Pittsburgh Pirates vs San Diego Padres game”.",
+     "kind": "target",
+     "clause": "the specific entity (a particular work, event, organization, person or group) when it names or stands for one",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“a game”: general sense",
+    "description": "The mention describes games generally rather than identifying one particular event or work.",
+    "occurrence_ids": [
+     "reddit:comment:e5oxo0m:2"
+    ],
+    "treatment": "Link to the general concept game (Wikidata Q11410).",
+    "basis": "stated",
+    "clause": "otherwise the general concept game (Wikidata Q11410)",
+    "literal_treatment": "",
+    "quote": "margin of +5 or better in a game are 132-4-1. The Browns are responsible",
+    "quote_occurrence_id": "reddit:comment:e5oxo0m:2",
+    "requirement": {
+     "text": "Usage “a game”: general sense (The mention describes games generally rather than identifying one particular event or work): Link to the general concept game (Wikidata Q11410). Example: “margin of +5 or better in a game are 132-4-1. The Browns are responsible”.",
+     "kind": "target",
+     "clause": "otherwise the general concept game (Wikidata Q11410)",
+     "origin": "intent:stated:k4"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k5",
+    "name": "“game”: idiomatic or indeterminate activity/work",
+    "description": "The wording is idiomatic or describes a private or hypothetical game without an establishable knowledge-graph referent.",
+    "occurrence_ids": [
+     "reddit:comment:egvhmuy:4",
+     "reddit:comment:ejatfgy:0",
+     "reddit:post:akvz16:3"
+    ],
+    "treatment": "Leave unlinked when the use is idiomatic or no specific knowledge-graph referent can be established from context.",
+    "basis": "stated",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "are going to need to lift our game generally on security. Whatever evil they",
+    "quote_occurrence_id": "reddit:comment:egvhmuy:4",
+    "requirement": {
+     "text": "Usage “game”: idiomatic or indeterminate activity/work (The wording is idiomatic or describes a private or hypothetical game without an establishable knowledge-graph referent): Leave unlinked when the use is idiomatic or no specific knowledge-graph referent can be established from context. Example: “are going to need to lift our game generally on security. Whatever evil they”.",
+     "kind": "target",
+     "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k5"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “game” to the specific work, event, organization, person, or group it contextually denotes; otherwise link the general game concept, leaving nonreferential or indeterminable uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "timing_seconds": {
+  "intent": 17.623,
+  "P1": 8.572
+ }
+}

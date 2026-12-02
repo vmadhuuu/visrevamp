@@ -1,0 +1,54 @@
+% Section 6.2, "Held-Out Semantic Refinement": observed results only (run 2026-12-01, protocol amendments A-1..A-4).
+% Numbers come from summary/experiment.json and section6_2/contrast_6_2.json; tables from table_6_2.tex.
+
+\textbf{Held-Out Semantic Refinement.}
+To investigate whether interpretation refinements capture reusable semantic distinctions beyond reviewed examples, we
+evaluate two occurrence populations that were not used during development: 58 \emph{governor} mentions in 44 Mewsli-9
+news articles, and 118 cells of a \emph{Liberal} party column in six MAmmoTab tables. Each population is split once
+into a derivation set, which a simulated reviewer inspects, and a held-out test set (26 mentions; 51 cells), which no
+condition queries, verifies or reads before an interpretation is frozen. References follow predefined semantic policies
+(the governorship of the stated jurisdiction, not its holder; the party at the jurisdictional level the electoral
+context establishes). They were produced by blind Claude annotators, a different model family from \sys's, and were not
+validated by a human. Results are therefore agreement with these references, not human-validated correctness, and every
+reference is an entity: the populations test repair toward entities and the preservation of correct links, not the
+preservation of withheld or out-of-scope decisions. We compare instance-only correction (S1), fixed-scope propagation
+(S2), propagation with verification (S3, $V{=}2$), unguarded LLM refinement (S4), and the verified refinement mechanism
+of \sys{} (S5) over 25 review orders, with the same judgment budget per condition (Tables~\ref{tab:refinement}
+and~\ref{tab:agreement}).
+
+\emph{Starting points differ.} On Governor, \sys's initial annotations link the officeholder rather than the office: they
+agree with the reference on 1 of 26 test mentions, although the decision to link agrees on 24. On Liberal, the initial
+annotations agree on all 51 test cells, but only 35.3\% of them by an explicit link; the rest are kept by withholding.
+Liberal therefore tests preservation, not repair.
+
+\emph{Governor.} Instance-only correction leaves 25 of 26 test mentions unchanged and wrong. Fixed-scope propagation
+raises test agreement to 64.0\% with no harmful change; verification spent 150 judgments and rejected nothing, so S3 equals
+S2. Unguarded refinement reached 90.5\%. \sys{} reached 59.4\% on average, but the mean hides two regimes. In 17 of 25
+review orders an authorized refinement changed 15--25 test mentions to the reference office; in the other 8, at most 2 test mentions were corrected, and in 4 of them nothing was authorized. Of 253 refinement
+proposals, 193 were rejected because the preview could not confirm the reviewer's expectation, in 175 cases because
+affected occurrences needed knowledge-graph facts the pinned compilation had not recorded, and 10 failed verification.
+The safeguard was thus conservative mainly where the preview was incomplete, not where a proposal was shown to be wrong.
+
+\emph{Harm.} The pre-registered contrast did not favour \sys: S5 made 0.56 more harmful test changes per review order
+than S3 (seed bootstrap 95\% interval $[0.36, 0.76]$; article-cluster bootstrap $[0, 1.68]$ over 22 test articles).
+All of this harm is one mention. ``Florida will elect \ldots\ a Governor'' names the office being sought, and its initial
+annotation was right. Refinements phrased around a title next to a named officeholder withheld it, reverting it to the
+generic concept; S4 did the same. In 11 of the 41 authorized S5 refinements, no other derivation occurrence changed, so
+verification had nothing to check before the change reached the test set.
+
+\emph{Liberal.} Fixed-scope propagation broke 3.4 correct test cells per review order, and verification prevented this
+(S3: no harmful change). \sys{} never invoked refinement: every challenge was diagnosed as insufficient evidence and
+corrected individually, so all 51 test cells were preserved with their decisions unchanged. Unguarded refinement made 1.1
+harmful changes per review order and changed the reasoning behind 15.2 cells whose annotation stayed the same; its
+decision agreement fell from 35.3\% to 27.8\%, while outcome agreement stayed at 97.8\%. Outcome agreement alone would
+hide this change.
+
+\emph{Re-inference control.} Re-asking the unchanged interpretation altered 2 of 58 Governor and 2--3 of 118 Liberal
+annotations, so the large shifts above follow from the refinements rather than from inference variability.
+
+Taken together, verified refinement generalized beyond the reviewed examples when it was authorized, but on these
+populations it did not outperform verified propagation in agreement or harm. Its main effect was to block refinements
+whose consequences could not be previewed. Seeds are review orders over one fixed split, so the intervals describe
+variability across review orders, not population-level generalizability; with 26 and 51 test occurrences and
+unvalidated references, these results characterize behaviour on two populations rather than establish general
+superiority.

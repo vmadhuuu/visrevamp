@@ -1,0 +1,748 @@
+{
+ "id": "mammotab-richmond",
+ "title": "“Richmond”",
+ "description": "GRASP's links for “Richmond” in 6 tables under review: 4 distinct links.",
+ "medium": "table",
+ "working_reference": "grasp",
+ "references": {},
+ "occurrences": [
+  {
+   "id": "mammotab:58PBNSGQ:53:0",
+   "document_id": "58PBNSGQ",
+   "document_title": "Riding · Riding",
+   "surface": "Richmond",
+   "context": {},
+   "features": {
+    "column_header": "Riding",
+    "layout": "Riding · Riding · ?"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q3431486",
+      "title": "Richmond—Wolfe",
+      "description": "former federal electoral district in Quebec, Canada (1867–1968)"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43421",
+        "title": "Richmond"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1009324",
+        "title": "Richmond"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2500974",
+        "title": "Richmond"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q548664",
+        "title": "Richmond"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16882071",
+        "title": "Richmond"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1115878",
+        "title": "University of Richmond"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3407391",
+        "title": "Richmond"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19968319",
+        "title": "Richmond"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-ca1c0c300c0546fb005a7b69"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "58PBNSGQ",
+    "row_index": 53,
+    "column_index": 0,
+    "headers": [
+     "Riding",
+     "Riding",
+     ""
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "Quebec East",
+      "Gérard Duquet",
+      "Canadian Liberals"
+     ],
+     [
+      "Richelieu",
+      "Florian Côté",
+      "Liberal"
+     ],
+     [
+      "Richmond",
+      "Léonel Beaudoin",
+      "Social Credit Party"
+     ],
+     [
+      "Rimouski",
+      "Eudore Allard",
+      "Social Credit"
+     ],
+     [
+      "Roberval",
+      "Charles-Arthur Gauthier",
+      "Social Credit"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.856,
+     "challenge_tags": [
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:AHRXXWAU:55:2",
+   "document_id": "AHRXXWAU",
+   "document_title": "Party",
+   "surface": "Richmond",
+   "context": {},
+   "features": {
+    "column_header": "Party",
+    "layout": "? · ? · Party"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q3431486",
+      "title": "Richmond—Wolfe",
+      "description": "former federal electoral district in Quebec, Canada (1867–1968)"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43421",
+        "title": "Richmond"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1009324",
+        "title": "Richmond"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2500974",
+        "title": "Richmond"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q548664",
+        "title": "Richmond"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16882071",
+        "title": "Richmond"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1115878",
+        "title": "University of Richmond"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3407391",
+        "title": "Richmond"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19968319",
+        "title": "Richmond"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-e1919ae2978f4b45412e32b9"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "AHRXXWAU",
+    "row_index": 55,
+    "column_index": 2,
+    "headers": [
+     "",
+     "",
+     "Party"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "Owen Murphy",
+      "Quebec Liberal Party",
+      "Québec-Ouest"
+     ],
+     [
+      "Louis-Pierre-Paul Cardin",
+      "Liberal",
+      "Richelieu"
+     ],
+     [
+      "Joseph Bédard",
+      "Conservative",
+      "Richmond"
+     ],
+     [
+      "Auguste Tessier",
+      "Parti liberal du Quebec",
+      "Rimouski"
+     ],
+     [
+      "Alfred Girard",
+      "Liberal",
+      "Rouville"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.916,
+     "challenge_tags": [
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:HIQTTJZY:61:2",
+   "document_id": "HIQTTJZY",
+   "document_title": "Party",
+   "surface": "Richmond",
+   "context": {},
+   "features": {
+    "column_header": "Party",
+    "layout": "? · ? · Party"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "nil"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43421",
+        "title": "Richmond"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1009324",
+        "title": "Richmond"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2500974",
+        "title": "Richmond"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q548664",
+        "title": "Richmond"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16882071",
+        "title": "Richmond"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1115878",
+        "title": "University of Richmond"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3407391",
+        "title": "Richmond"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19968319",
+        "title": "Richmond"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-8b7af4fc832dbb3d2ed0e521"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "HIQTTJZY",
+    "row_index": 61,
+    "column_index": 2,
+    "headers": [
+     "",
+     "",
+     "Party"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "John Charles Kaine",
+      "Liberal",
+      "Québec-Ouest"
+     ],
+     [
+      "Maurice-Louis Péloquin",
+      "Liberal",
+      "Richelieu"
+     ],
+     [
+      "Peter Samuel George Mackenzie",
+      "Liberal",
+      "Richmond"
+     ],
+     [
+      "Auguste-Maurice Tessier",
+      "Quebec Liberal Party",
+      "Rimouski"
+     ],
+     [
+      "Joseph-Edmond Robert",
+      "Liberal",
+      "Rouville"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.909,
+     "challenge_tags": [
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:N3EXNLWE:56:2",
+   "document_id": "N3EXNLWE",
+   "document_title": "Party",
+   "surface": "Richmond",
+   "context": {},
+   "features": {
+    "column_header": "Party",
+    "layout": "? · ? · Party"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q3431483",
+      "title": "Richmond—Arthabaska",
+      "description": "federal electoral district in Quebec, Canada (Since 1997)"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43421",
+        "title": "Richmond"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1009324",
+        "title": "Richmond"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2500974",
+        "title": "Richmond"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q548664",
+        "title": "Richmond"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16882071",
+        "title": "Richmond"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1115878",
+        "title": "University of Richmond"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3407391",
+        "title": "Richmond"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19968319",
+        "title": "Richmond"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-92cd746700452e7fd17a9c51"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "N3EXNLWE",
+    "row_index": 56,
+    "column_index": 2,
+    "headers": [
+     "",
+     "",
+     "Party"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "John Charles Kaine",
+      "PLQ",
+      "Québec-Ouest"
+     ],
+     [
+      "Louis-Pierre-Paul Cardin",
+      "Parti liberal du Quebec",
+      "Richelieu"
+     ],
+     [
+      "Peter Samuel George Mackenzie",
+      "Liberal",
+      "Richmond"
+     ],
+     [
+      "Pierre-Émile D'Anjou",
+      "Parti liberal du Quebec",
+      "Rimouski"
+     ],
+     [
+      "Alfred Girard",
+      "Quebec Liberal Party",
+      "Rouville"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.858,
+     "challenge_tags": [
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  },
+  {
+   "id": "mammotab:WMPAN04J:30:1",
+   "document_id": "WMPAN04J",
+   "document_title": "Date · City · Venue",
+   "surface": "Richmond",
+   "context": {},
+   "features": {
+    "column_header": "City",
+    "layout": "Date · City · ? · Venue"
+   },
+   "references": {},
+   "predictions": [
+    {
+     "source": "grasp",
+     "label": {
+      "kind": "entity",
+      "id": "Q43421",
+      "title": "Richmond"
+     },
+     "score": null,
+     "margin": null,
+     "candidates": [
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q43421",
+        "title": "Richmond"
+       },
+       "score": 1.0
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1009324",
+        "title": "Richmond"
+       },
+       "score": 0.92
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q2500974",
+        "title": "Richmond"
+       },
+       "score": 0.84
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q548664",
+        "title": "Richmond"
+       },
+       "score": 0.76
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q16882071",
+        "title": "Richmond"
+       },
+       "score": 0.6799999999999999
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q1115878",
+        "title": "University of Richmond"
+       },
+       "score": 0.6
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q3407391",
+        "title": "Richmond"
+       },
+       "score": 0.52
+      },
+      {
+       "label": {
+        "kind": "entity",
+        "id": "Q19968319",
+        "title": "Richmond"
+       },
+       "score": 0.43999999999999995
+      }
+     ],
+     "provenance": {
+      "model": "Qwen/Qwen3-Next-80B-A3B-Instruct",
+      "run": "adfr_grasp_published",
+      "target_id": "m25-710e37b6e43d01c8af58d810"
+     }
+    }
+   ],
+   "cell": {
+    "table_id": "WMPAN04J",
+    "row_index": 30,
+    "column_index": 1,
+    "headers": [
+     "Date",
+     "City",
+     "",
+     "Venue"
+    ],
+    "caption": "",
+    "rows": [
+     [
+      "August 21, 2009",
+      "Uncasville",
+      "United States",
+      "Mohegan Sun"
+     ],
+     [
+      "August 22, 2009",
+      "Albany",
+      "U. S.",
+      "Times Union Center"
+     ],
+     [
+      "August 23, 2009",
+      "Richmond",
+      "United States",
+      "Richmond Coliseum"
+     ],
+     [
+      "August 27, 2009",
+      "New Orleans",
+      "United States",
+      "New Orleans Arena"
+     ],
+     [
+      "August 28, 2009",
+      "Jacksonville",
+      "the States",
+      "Jacksonville Veterans Memorial Arena"
+     ]
+    ],
+    "target_row_offset": 2,
+    "provenance": {
+     "headers": "original MAmmoTab DuckDB; row-index, width, and cell-value alignment",
+     "header_check": "verified source headers",
+     "equal_cell_fraction": 0.898,
+     "challenge_tags": [
+      "header",
+      "multi_column",
+      "repeated_values"
+     ]
+    }
+   }
+  }
+ ],
+ "reference_usage": [],
+ "provenance": {
+  "generator": "backend/scripts/build_table_dataset_fixtures.py",
+  "dataset_source": "MAmmoTab, SemTab 2025 round 1 (benchmark rows; original tables for headers and captions)",
+  "working_annotation": "published GRASP submission (AD Freiburg, SemTab 2025), adfr_grasp_published",
+  "evidence": "Wikidata candidates from the label-blind KG candidate cache (cell text)",
+  "selection": "label-blind: values in >= 3 tables with verified headers, ranked by (cells off the value's most frequent GRASP link + NIL among links) x log2(1 + tables); top 20; at most 60 cells",
+  "evaluation_gold": "withheld from the review case (app/evaluation/gold/reference_planner)",
+  "license_note": "Wikipedia tables via MAmmoTab (CC BY-SA)",
+  "final_study_split": "1 occurrence(s) dropped: their table was used by an earlier case (source-level split, evaluation/eurovis/final-study/protocol.json)"
+ }
+}

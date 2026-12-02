@@ -1,0 +1,152 @@
+{
+ "checks": {},
+ "choices": {
+  "2079c95a75350432eff22228": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Italy: President Napolitano dismisses Prodi's resignation",
+    "The confidence votes, both in Italian Chamber of Deputies and Senate, will be held in the coming week."
+   ],
+   "missing_referent_name": "Senate",
+   "occurrence_id": "mewsli:en-61126:3",
+   "reason": "The context identifies the specific Italian Senate, but the Senate of the Republic (Italy) is not among the supplied candidates; the general concept is too broad."
+  },
+  "2d36778a8637d84729a139e5": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Italy: President Napolitano dismisses Prodi's resignation",
+    "The confidence votes, both in Italian Chamber of Deputies and Senate, will be held in the coming week.",
+    "Thanks to the vote of independent Senator Luigi Pallaro"
+   ],
+   "missing_referent_name": "Senate",
+   "occurrence_id": "mewsli:en-61126:3",
+   "reason": "The mention refers specifically to Italy's Senate of the Republic, but that chamber is not among the supplied candidates."
+  },
+  "91de9bbef5a56c5eb6d953e2": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Italy confirms swapping Taliban for Mastrogiacomo",
+    "Prodi briefly resigned last month after a defeat in the Senate over his foreign policy, including Afghanistan, and needs the Senate next week to approve a refinancing of the mission."
+   ],
+   "missing_referent_name": "Senate",
+   "occurrence_id": "mewsli:en-63103:4",
+   "reason": "The context identifies the specific Italian Senate, but the Senate of the Republic (Italy) is not among the supplied candidates; the general concept is too broad."
+  },
+  "985321d66cc7b9c7c7f4f9bc": {
+   "decision": "select",
+   "entity_id": "Q215987",
+   "evidence": [
+    "document_title: France plans on extending anti-riot powers",
+    "a bill on that effect will be presented on Tuesday to the National Assembly and on Wednesday to the Senate"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-26052:3",
+   "reason": "The French political context and pairing with the National Assembly identify the upper house of the French Parliament."
+  },
+  "ac49d3a4cccca6cb3968c568": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Italy confirms swapping Taliban for Mastrogiacomo",
+    "Prodi briefly resigned last month after a defeat in the Senate over his foreign policy, including Afghanistan, and needs the Senate next week to approve a refinancing of the mission."
+   ],
+   "missing_referent_name": "Senate",
+   "occurrence_id": "mewsli:en-63103:4",
+   "reason": "The Italian political context identifies the Senate of the Republic, but that specific chamber is absent from the supplied candidates."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "14da4f1c91f4861095385a64": {
+   "applicability": "applies",
+   "contextual_meaning": "The Senate of the Italian Republic, where Romano Prodi suffered a foreign-policy defeat.",
+   "evidence": [
+    "Italy confirms swapping Taliban for Mastrogiacomo",
+    "for Italian Prime Minister Romano Prodi, who has fought hard to keep troops in Afghanistan despite resistance from pacifists within his centre-left coalition. Prodi briefly resigned last month after a defeat in the Senate over his foreign policy, including Afghanistan, and needs the Senate next week to approve a refinancing of the mission."
+   ],
+   "intended_target_description": "The Senate of the Republic of Italy, the legislative chamber involved in votes on Prime Minister Romano Prodi's foreign policy and refinancing the Afghanistan mission.",
+   "occurrence_id": "mewsli:en-63103:4",
+   "retrieval_hints": {
+    "attributes": [
+     "Italian"
+    ],
+    "names": [
+     "Senate",
+     "Senate of the Republic",
+     "Italian Senate"
+    ],
+    "relationships": [
+     "part of the Parliament of Italy",
+     "associated with Prime Minister Romano Prodi's government"
+    ],
+    "types": [
+     "national legislative chamber",
+     "upper house"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "447082a315f771c5f9d36498": {
+   "applicability": "applies",
+   "contextual_meaning": "The Senate of the Italian Republic, one of the two chambers in which confidence votes will be held.",
+   "evidence": [
+    "Italy: President Napolitano dismisses Prodi's resignation",
+    "The confidence votes, both in Italian Chamber of Deputies and Senate, will be held in the coming week.",
+    "Thanks to the vote of independent Senator Luigi Pallaro, Marco Follini, leader of a centrist movement, and the votes of four senators for life"
+   ],
+   "intended_target_description": "The Senate of the Republic of Italy, the chamber of the Italian Parliament mentioned alongside the Italian Chamber of Deputies.",
+   "occurrence_id": "mewsli:en-61126:3",
+   "retrieval_hints": {
+    "attributes": [
+     "Italian"
+    ],
+    "names": [
+     "Senate",
+     "Senate of the Republic",
+     "Italian Senate"
+    ],
+    "relationships": [
+     "part of the Parliament of Italy",
+     "paired with the Italian Chamber of Deputies"
+    ],
+    "types": [
+     "national legislative chamber",
+     "upper house"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4688e03aa282733133b9f7ca": {
+   "applicability": "applies",
+   "contextual_meaning": "The upper chamber of the French Parliament, to which the proposed emergency-powers bill will be presented after the National Assembly.",
+   "evidence": [
+    "France plans on extending anti-riot powers",
+    "Ministers agreed on the extension at a meeting chaired by President Jacques Chirac, and a bill on that effect will be presented on Tuesday to the National Assembly and on Wednesday to the Senate."
+   ],
+   "intended_target_description": "The Senate of France, the upper legislative chamber of the French Parliament.",
+   "occurrence_id": "mewsli:en-26052:3",
+   "retrieval_hints": {
+    "attributes": [
+     "French"
+    ],
+    "names": [
+     "Senate",
+     "French Senate",
+     "Senate of France"
+    ],
+    "relationships": [
+     "part of the Parliament of France",
+     "paired with the National Assembly of France"
+    ],
+    "types": [
+     "national legislative chamber",
+     "upper house"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

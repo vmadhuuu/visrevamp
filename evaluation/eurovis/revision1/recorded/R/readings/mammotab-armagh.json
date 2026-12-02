@@ -1,0 +1,192 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "mammotab-armagh",
+ "condition": "R",
+ "convention": {
+  "statement": "A table cell “Armagh” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means. When the table does not establish which one, the cell stays as it is.",
+  "applies_when": "cells whose value is Armagh",
+  "granularity": "the specific entity the row describes",
+  "authority": "",
+  "exceptions": "cells whose table does not establish the entity"
+ },
+ "interpretation": {
+  "summary": "For table cells whose value is “Armagh,” use the table context to identify the specific same-named entity denoted by the cell; if the table does not establish a unique entity, preserve the cell’s current state.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Armagh"
+    ],
+    "clause": "cells whose value is Armagh",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity denoted by “Armagh” in its table, determined from the column header, caption and rest of the row.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "A table cell “Armagh” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means."
+  },
+  "abstain_when": "When the table does not establish which one, the cell stays as it is.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "kind": "target",
+    "clause": "read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When the table does not establish which one, the cell stays as it is.",
+    "kind": "abstention",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Armagh” cell to the specific entity established by its table context, and leave it unlinked when that context is insufficient.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Armagh” in the Constituency column (The cell is used as the constituency associated with a named political candidate and party): Link to the constituency denoted by “Armagh,” as established by the Constituency header and the candidate-and-party row. Example: “Constituency Name: David Calvert; Party: Democratic Unionist Party Armagh”.",
+    "kind": "target",
+    "clause": "A table cell “Armagh” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Armagh” beside championship results (The cell labels an entity’s year-by-year championship record, but the supplied table does not identify the competition or entity type): Leave the cell unlinked unless the table’s broader caption or context identifies the particular Armagh entity whose championship record is shown. Example: “Championship 2001: Q3; 2002: W; 2003: F; 2004: QF; 2005: SF; 2006: QF; 2007: Q1; 2008: QF; 2009: Q1; 2010: Q3; 2011: Q3; 2012: Q1; 2013: Q3; 2014: QF; 2015: Q2…”.",
+    "kind": "target",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Armagh” cell to the specific entity established by its table context, and leave it unlinked when that context is insufficient.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Armagh” in the Constituency column",
+    "description": "The cell is used as the constituency associated with a named political candidate and party.",
+    "occurrence_ids": [
+     "mammotab:ALB1TNDZ:0:0",
+     "mammotab:ALB1TNDZ:1:0",
+     "mammotab:ALB1TNDZ:2:0",
+     "mammotab:ALB1TNDZ:3:0",
+     "mammotab:ALB1TNDZ:4:0",
+     "mammotab:ALB1TNDZ:5:0",
+     "mammotab:ALB1TNDZ:6:0",
+     "mammotab:FKJHW4GS:0:0",
+     "mammotab:FKJHW4GS:1:0",
+     "mammotab:FKJHW4GS:2:0",
+     "mammotab:FKJHW4GS:3:0",
+     "mammotab:FKJHW4GS:4:0",
+     "mammotab:FKJHW4GS:5:0",
+     "mammotab:FKJHW4GS:6:0",
+     "mammotab:UMVYNKY4:0:0",
+     "mammotab:UMVYNKY4:1:0",
+     "mammotab:UMVYNKY4:2:0",
+     "mammotab:UMVYNKY4:3:0",
+     "mammotab:UMVYNKY4:4:0",
+     "mammotab:UMVYNKY4:5:0",
+     "mammotab:UMVYNKY4:6:0"
+    ],
+    "treatment": "Link to the constituency denoted by “Armagh,” as established by the Constituency header and the candidate-and-party row.",
+    "basis": "stated",
+    "clause": "A table cell “Armagh” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+    "literal_treatment": "",
+    "quote": "Constituency Name: David Calvert; Party: Democratic Unionist Party Armagh",
+    "quote_occurrence_id": "mammotab:ALB1TNDZ:0:0",
+    "requirement": {
+     "text": "Usage “Armagh” in the Constituency column (The cell is used as the constituency associated with a named political candidate and party): Link to the constituency denoted by “Armagh,” as established by the Constituency header and the candidate-and-party row. Example: “Constituency Name: David Calvert; Party: Democratic Unionist Party Armagh”.",
+     "kind": "target",
+     "clause": "A table cell “Armagh” links to the entity it denotes in its table: read the column header, the caption and the rest of the row to decide which of the same-named entities (for example a place, a sports team, a national team or a political party) the row means.",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule to a constituency usage and links the cell to the entity denoted by “Armagh” as established by the table context."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Armagh” beside championship results",
+    "description": "The cell labels an entity’s year-by-year championship record, but the supplied table does not identify the competition or entity type.",
+    "occurrence_ids": [
+     "mammotab:CXWFZJA5:1:0"
+    ],
+    "treatment": "Leave the cell unlinked unless the table’s broader caption or context identifies the particular Armagh entity whose championship record is shown.",
+    "basis": "stated",
+    "clause": "When the table does not establish which one, the cell stays as it is.",
+    "literal_treatment": "",
+    "quote": "Championship 2001: Q3; 2002: W; 2003: F; 2004: QF; 2005: SF; 2006: QF; 2007: Q1; 2008: QF; 2009: Q1; 2010: Q3; 2011: Q3; 2012: Q1; 2013: Q3; 2014: QF; 2015: Q2…",
+    "quote_occurrence_id": "mammotab:CXWFZJA5:1:0",
+    "requirement": {
+     "text": "Usage “Armagh” beside championship results (The cell labels an entity’s year-by-year championship record, but the supplied table does not identify the competition or entity type): Leave the cell unlinked unless the table’s broader caption or context identifies the particular Armagh entity whose championship record is shown. Example: “Championship 2001: Q3; 2002: W; 2003: F; 2004: QF; 2005: SF; 2006: QF; 2007: Q1; 2008: QF; 2009: Q1; 2010: Q3; 2011: Q3; 2012: Q1; 2013: Q3; 2014: QF; 2015: Q2…”.",
+     "kind": "target",
+     "clause": "When the table does not establish which one, the cell stays as it is.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly leaves the cell unlinked unless the broader table context establishes the specific entity denoted by “Armagh.”"
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Armagh” cell to the specific entity established by its table context, and leave it unlinked when that context is insufficient.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves both the context-based entity selection rule and the instruction to leave ambiguous cells unchanged."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 22,
+  "total": 22,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.695,
+  "P1": 8.538,
+  "fidelity": 3.834
+ }
+}

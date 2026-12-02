@@ -1,0 +1,442 @@
+{
+ "F13_nil_vs_scope_exclusion": {
+  "item": "F13",
+  "occurrence_id": "reddit:comment:ds269m0:4",
+  "before_revision1": {
+   "item": "F13",
+   "occurrence_id": "reddit:comment:ds269m0:4",
+   "expected": "nil:",
+   "R_outcome": {
+    "action": "withhold",
+    "final": "entity:Q309",
+    "contextual": {
+     "status": "applies",
+     "selection": "candidate_missing",
+     "selected": null,
+     "meaning": "The word denotes the woman's record of Facebook conversations/messages, which police used as evidence and which she allegedly edited."
+    }
+   },
+   "diagnosis": {
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "occurrences": [
+     {
+      "occurrence_id": "reddit:comment:ds269m0:4",
+      "source": "semantic_applicability",
+      "route": "agent_revision",
+      "basis": "the reviewer says it should carry no link: a boundary of the convention's meaning"
+     }
+    ],
+    "p3_warranted": true,
+    "rules": "decision 308: the reviewer's concern and expectation, then the pinned trace (contextual status, selection, candidate set)"
+   },
+   "p3_seconds": 23.163,
+   "p3": {
+    "http": 200,
+    "kind": "agent_revision",
+    "description": "The AI's refined reading (gpt-5.6-sol): The counterexample establishes a semantic boundary between history as the general concept or as standing for a convention-covered specific entity, and “history”",
+    "distinction": "The counterexample establishes a semantic boundary between history as the general concept or as standing for a convention-covered specific entity, and “history” meaning a stored log or record, such as conversation history. This is a sense-level distinction that cannot safely be encoded from neighboring words alone. There are no explicitly accepted positive examples that conflict with this exclusion.",
+    "why_included": "The occurrence satisfied the sole declarative applicability condition because its surface was “history.” Contextual inference then treated the woman’s Facebook conversation record as the specific referent, but could not select a knowledge-graph candidate for that record.",
+    "changes": {
+     "outside_scope": [],
+     "applies_when": [],
+     "dropped": [],
+     "semantic_requirements": [
+      "Exclude occurrences where “history” means a stored log or record, such as conversation history, rather than the general concept history or a specific entity covered by the convention."
+     ],
+     "dropped_requirements": [],
+     "target_changed": false,
+     "reading_text": []
+    },
+    "constraints": {
+     "addresses_counterexample": false,
+     "addressed": [],
+     "preserves_positives": true,
+     "positives": [],
+     "violated_positives": [],
+     "negatives": [],
+     "ungrounded_new_elements": [],
+     "executable": true,
+     "preview_complete": true,
+     "supported": false,
+     "reasons": [
+      "does not address every challenged occurrence"
+     ]
+    },
+    "partition": {
+     "repair_changes": [],
+     "scope_only": [
+      "reddit:comment:ds269m0:4"
+     ],
+     "unresolved": [],
+     "unchanged": [
+      "reddit:comment:dssdis9:3",
+      "reddit:comment:dynbghx:1",
+      "reddit:comment:envdwzi:2",
+      "reddit:comment:eovo453:4",
+      "reddit:post:7wyw8d:3",
+      "reddit:post:8518cm:1",
+      "reddit:post:a060qq:5",
+      "reddit:post:a9v9st:9",
+      "reddit:post:b1k11o:6",
+      "reddit:post:b52864:6",
+      "reddit:post:c2v3an:2"
+     ]
+    },
+    "affected": [
+     "reddit:comment:ds269m0:4"
+    ],
+    "extra": [],
+    "detail": null
+   },
+   "authorized": {
+    "recompile_equals_preview": true,
+    "mismatches": [],
+    "contextual": {
+     "re_inference": "added_requirement",
+     "calls": 0,
+     "cached": 10,
+     "checked": 10,
+     "kept": 2
+    },
+    "challenged_after": [
+     "not_applicable",
+     "keep",
+     null,
+     null
+    ]
+   }
+  },
+  "after": {
+   "challenge": {
+    "kind": "wrong_target",
+    "expected": {
+     "kind": "nil",
+     "id": null,
+     "title": null,
+     "description": null
+    },
+    "expected_action": "set_nil",
+    "feedback": "'conversation history' (a stored record) is a sense the convention does not address: neither the general concept nor a knowledge-graph entity; the boundary of the convention's meaning"
+   },
+   "diagnosis": {
+    "source": "semantic_applicability",
+    "route": "agent_revision",
+    "p3_warranted": true,
+    "actions": [
+     "nil_correction",
+     "agent_revision",
+     "exception"
+    ]
+   },
+   "options": [
+    {
+     "kind": "nil_correction",
+     "routed": true
+    },
+    {
+     "kind": "exception",
+     "routed": true,
+     "note": "Excluding an occurrence from the convention keeps its current annotation; it never removes a link."
+    },
+    {
+     "kind": "target_correction",
+     "routed": false
+    },
+    {
+     "kind": "unresolved",
+     "routed": false
+    }
+   ],
+   "recorded_p3_refinement": {
+    "distinction": "The counterexample establishes a semantic boundary between history as the general concept or as standing for a convention-covered specific entity, and “history” meaning a stored log or record, such as conversation history. This is a sense-level distinction that cannot safely be encoded from neighboring words alone. There are no explicitly accepted positive examples that conflict with this exclusion.",
+    "preview_complete": true,
+    "reason": null,
+    "challenged_after": {
+     "occurrence_id": "reddit:comment:ds269m0:4",
+     "current": {
+      "kind": "entity",
+      "id": "Q309",
+      "title": "History",
+      "description": null
+     },
+     "proposal": null,
+     "eligibility": "not_applicable",
+     "applicability": "in_scope",
+     "obligations": "indeterminate",
+     "action": "outside_scope",
+     "planner_status": "retained"
+    },
+    "expectation": {
+     "expected_action": "set_nil",
+     "expected": {
+      "kind": "nil",
+      "id": null,
+      "title": null,
+      "description": null
+     },
+     "status": "incomplete",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:ds269m0:4",
+       "effective": {
+        "kind": "entity",
+        "id": "Q309",
+        "title": "History",
+        "description": null
+       },
+       "action": "outside_scope",
+       "achieved": false,
+       "detail": "still carries its current link: the fix excludes it from the convention, which keeps the link"
+      }
+     ],
+     "summary": "Does not achieve what you expected (carry no link (NIL)) for 1 of 1: still carries its current link: the fix excludes it from the convention, which keeps the link"
+    }
+   },
+   "exact_exception": {
+    "expectation": {
+     "expected_action": "set_nil",
+     "expected": {
+      "kind": "nil",
+      "id": null,
+      "title": null,
+      "description": null
+     },
+     "status": "incomplete",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:ds269m0:4",
+       "effective": {
+        "kind": "entity",
+        "id": "Q309",
+        "title": "History",
+        "description": null
+       },
+       "action": "outside_scope",
+       "achieved": false,
+       "detail": "still carries its current link: the fix excludes it from the convention, which keeps the link"
+      }
+     ],
+     "summary": "Does not achieve what you expected (carry no link (NIL)) for 1 of 1: still carries its current link: the fix excludes it from the convention, which keeps the link"
+    }
+   },
+   "nil_correction": {
+    "expectation": {
+     "expected_action": "set_nil",
+     "expected": {
+      "kind": "nil",
+      "id": null,
+      "title": null,
+      "description": null
+     },
+     "status": "achieves",
+     "occurrences": [
+      {
+       "occurrence_id": "reddit:comment:ds269m0:4",
+       "effective": {
+        "kind": "nil",
+        "id": null,
+        "title": null,
+        "description": null
+       },
+       "action": "withhold",
+       "achieved": true,
+       "detail": "carries the expected NIL"
+      }
+     ],
+     "summary": "Achieves what you expected: carry no link (NIL)."
+    },
+    "decisions_saved_by_preview": 0,
+    "authorized_effective": {
+     "kind": "nil",
+     "id": null,
+     "title": null,
+     "description": null
+    },
+    "authorized_plan_equals_preview": true,
+    "mismatches": []
+   }
+  }
+ },
+ "CS-C_withhold_routing": {
+  "item": "F12 / CS-C",
+  "before_revision1": {
+   "diagnosis": {
+    "source": "insufficient_evidence",
+    "route": "withhold",
+    "text": "Diagnosed: the evidence does not settle it → Withhold the proposal"
+   },
+   "options_shown_in_view4": [
+    "refinement-option-target_correction"
+   ]
+  },
+  "after": {
+   "diagnosis": {
+    "source": "insufficient_evidence",
+    "route": "withhold",
+    "p3_warranted": false,
+    "actions": [
+     "withhold"
+    ]
+   },
+   "options": [
+    {
+     "kind": "withhold",
+     "routed": true
+    },
+    {
+     "kind": "target_correction",
+     "routed": false
+    },
+    {
+     "kind": "unresolved",
+     "routed": false
+    }
+   ]
+  }
+ },
+ "planner_actions_vs_revision1": {
+  "mammotab-armagh": {
+   "occurrences": 22,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "mammotab-fargo": {
+   "occurrences": 19,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "mammotab-liberal": {
+   "occurrences": 60,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "mammotab-lincoln": {
+   "occurrences": 17,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "mammotab-los-angeles": {
+   "occurrences": 40,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "mammotab-netherlands": {
+   "occurrences": 60,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-day": {
+   "occurrences": 9,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-evidence": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-game": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-him": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-his": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {
+    "keep->outside_scope": 2
+   },
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-history": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-it": {
+   "occurrences": 18,
+   "eligibility_differs": [],
+   "action_changes": {
+    "keep->outside_scope": 1
+   },
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-kids": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-life": {
+   "occurrences": 9,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-love": {
+   "occurrences": 9,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-man": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-movie": {
+   "occurrences": 31,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-president": {
+   "occurrences": 30,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-they": {
+   "occurrences": 12,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-video": {
+   "occurrences": 7,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-women": {
+   "occurrences": 18,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  },
+  "reddit-el-years": {
+   "occurrences": 10,
+   "eligibility_differs": [],
+   "action_changes": {},
+   "only_keep_to_outside_scope_on_not_applicable": true
+  }
+ }
+}

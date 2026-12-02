@@ -1,0 +1,162 @@
+{
+ "checks": {},
+ "choices": {
+  "0a78ffbd71bb868c679565f3": {
+   "decision": "select",
+   "entity_id": "Q3196",
+   "evidence": [
+    "Notre Dame is an 850 year old building, it's been on fire a few times before."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ekyfkkz:2",
+   "reason": "“On fire” describes ordinary combustion on prior occasions, so the general fire concept is the intended granularity."
+  },
+  "48566b5c62a58d030d3597de": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Fire breaks out at historic Notre-Dame cathedral in Paris"
+   ],
+   "missing_referent_name": "Fire breaks out at historic Notre-Dame cathedral in Paris",
+   "occurrence_id": "reddit:post:bdilj8:0",
+   "reason": "The title identifies the particular Notre-Dame Cathedral fire event, but none of the supplied candidates represents that specific event; Q3196 is only the general phenomenon."
+  },
+  "5153f4d82bab77b8ac64fd83": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Fire breaks out at historic Notre-Dame cathedral in Paris"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:bdilj8:0",
+   "reason": "The context identifies a specific fire event at Notre-Dame de Paris, but no candidate represents that particular event. General fire, conflagration, and structure fire candidates do not match the intended event-level granularity."
+  },
+  "a3f9dbdc379b0fd3a29b508e": {
+   "decision": "select",
+   "entity_id": "Q3196",
+   "evidence": [
+    "Philadelphia fans set fire, damage property after Super Bowl win"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7veu4r:2",
+   "reason": "“Set fire” denotes causing ordinary combustion rather than naming a distinct fire event."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "494abd9ae4703fd95162d8b4": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Here “fire” is a verb meaning to dismiss Mueller, not a reference to combustion or a specific linkable entity.",
+   "evidence": [
+    "Given enough time, ~~I think~~ he will fire Mueller"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:dt91czu:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "6379444bd47ad41b86cbe4c7": {
+   "applicability": "applies",
+   "contextual_meaning": "“Set fire” denotes causing ordinary combustion during property damage after the Super Bowl win.",
+   "evidence": [
+    "Philadelphia fans set fire, damage property after Super Bowl win"
+   ],
+   "intended_target_description": "The general concept of fire or combustion.",
+   "occurrence_id": "reddit:post:7veu4r:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "fire"
+    ],
+    "relationships": [],
+    "types": [
+     "physical phenomenon",
+     "combustion"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7290c363d452bbddebc3cf53": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Opens fire” is an idiomatic expression meaning that the Venezuelan national guard began shooting; “fire” does not independently refer to an entity.",
+   "evidence": [
+    "One dead, multiple injured after Venezuelan national guard opens fire on opposition supporters"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:atihi3:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "794e472b2531dd9aebaec5b1": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase “on fire” describes the building undergoing ordinary combustion on prior occasions, rather than naming the particular Notre-Dame fire reported by the thread title.",
+   "evidence": [
+    "Notre Dame is an 850 year old building, it's been on fire a few times before."
+   ],
+   "intended_target_description": "The general concept of fire or combustion.",
+   "occurrence_id": "reddit:comment:ekyfkkz:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "fire"
+    ],
+    "relationships": [],
+    "types": [
+     "physical phenomenon",
+     "combustion"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "cfcd04d9b49a8406fbec0cbc": {
+   "applicability": "applies",
+   "contextual_meaning": "“Fire” identifies the particular fire event that broke out at Notre-Dame cathedral in Paris.",
+   "evidence": [
+    "Fire breaks out at historic Notre-Dame cathedral in Paris"
+   ],
+   "intended_target_description": "The specific fire event at the historic Notre-Dame cathedral in Paris reported by the post.",
+   "occurrence_id": "reddit:post:bdilj8:0",
+   "retrieval_hints": {
+    "attributes": [
+     "occurred in Paris"
+    ],
+    "names": [
+     "Fire at Notre-Dame cathedral in Paris"
+    ],
+    "relationships": [
+     "broke out at Notre-Dame cathedral"
+    ],
+    "types": [
+     "fire event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "dfca250af7bde4984995cdc6": {
+   "applicability": "non_referential",
+   "contextual_meaning": "“Opens fire” is an idiomatic expression meaning that the gunman began shooting; “Fire” does not independently refer to fire or another entity.",
+   "evidence": [
+    "Report: Gunman Opens Fire at Madden Championship Event (Video)"
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:post:9ahlj3:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

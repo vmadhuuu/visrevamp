@@ -1,0 +1,271 @@
+{
+ "checks": {},
+ "choices": {
+  "076d23e0d495b57174cb2970": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "how can a tv remote sit around all day not wasting it’s batteries"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8phmk8:2",
+   "reason": "“all day” describes an ordinary duration, matching the general concept day."
+  },
+  "28c1f9a3d9b436f8aee3fcc9": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "You could stand there all day and be fine."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dyrkeb3:1",
+   "reason": "“all day” describes an ordinary duration, matching the general concept day."
+  },
+  "a13f0cc3d8220ef230b5cf86": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "we’ve had 1 day with more than 1 cm of snow this winter"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dur0rw2:2",
+   "reason": "“day” is an ordinary unit of time used to count days with sufficient snowfall, matching the general concept day."
+  },
+  "e4bed39754360769cabc5cba": {
+   "decision": "select",
+   "entity_id": "Q573",
+   "evidence": [
+    "if you left it on all day it would drain the batteries even while not in use?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8phmk8:9",
+   "reason": "“all day” describes an ordinary duration, matching the general concept day."
+  },
+  "f0baf26a57396340b85bf3eb": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Sea World has been forced to cancel two of its performing dolphin shows in a dramatic day on the Gold Coast",
+    "where protesters invaded the pools as part of a co-ordinated sting, leading to several arrests."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:a6ec0k:4",
+   "reason": "“day” denotes the particular occasion involving cancelled dolphin shows, pool invasions, and arrests. No candidate represents that event; New Year's Day is unsupported."
+  },
+  "f61353837028b25fe92cb08d": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Dad was was proud that day.",
+    "Little kid makes an impressive catch during the Pittsburgh Pirates vs San Diego Padres game"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dz7l3ap:2",
+   "reason": "“that day” refers to the particular occasion of the child's catch at the game. None of the candidates represents that occasion; New Year's Day is unsupported."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "4f67647d707f69b432d279e6": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary day's duration, describing how long a game controller could be left on.",
+   "evidence": [
+    "if you left it on all day it would drain the batteries even while not in use?"
+   ],
+   "intended_target_description": "The general concept of a day.",
+   "occurrence_id": "reddit:post:8phmk8:9",
+   "retrieval_hints": {
+    "attributes": [
+     "duration"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time",
+     "time period"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6c5c51f22b153e4cbde18005": {
+   "applicability": "uncertain",
+   "contextual_meaning": "A contextually indicated day on which Netflix supposedly created the displayed genres, but the context does not establish which actual day this was.",
+   "evidence": [
+    "lost in the myriad weirdly specific genres Netflix has decided to make up that day."
+   ],
+   "intended_target_description": "The unspecified day on which Netflix supposedly made up the genres being displayed.",
+   "occurrence_id": "reddit:comment:e5js40z:5",
+   "retrieval_hints": {
+    "attributes": [
+     "unspecified",
+     "associated with the creation of Netflix genre categories"
+    ],
+    "names": [],
+    "relationships": [
+     "Netflix supposedly made up the displayed genres on this day"
+    ],
+    "types": [
+     "day"
+    ]
+   },
+   "uncertainty_reason": "The demonstrative “that” suggests a particular day, but no date or sufficiently definite occasion is supplied to establish its referent."
+  },
+  "87106ed6ff18b0bcf27ce4d4": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Part of the idiom “since day one,” meaning since the beginning.",
+   "evidence": [
+    "Nunes has been running interference for Trump since day one."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:efwazz4:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "af86f28c07a478e78c6ec31e": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular day on which the child made the impressive catch during the Pittsburgh Pirates versus San Diego Padres game.",
+   "evidence": [
+    "Little kid makes an impressive catch during the Pittsburgh Pirates vs San Diego Padres game",
+    "Dad was was proud that day."
+   ],
+   "intended_target_description": "The particular game day when the child made an impressive catch during the Pittsburgh Pirates versus San Diego Padres game.",
+   "occurrence_id": "reddit:comment:dz7l3ap:2",
+   "retrieval_hints": {
+    "attributes": [
+     "day of the child's impressive catch"
+    ],
+    "names": [],
+    "relationships": [
+     "occurred during the Pittsburgh Pirates versus San Diego Padres game"
+    ],
+    "types": [
+     "day",
+     "occasion"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ba4c81baa12cdd3616268047": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary day's duration, describing how long a television remote can remain unused.",
+   "evidence": [
+    "how can a tv remote sit around all day not wasting it’s batteries"
+   ],
+   "intended_target_description": "The general concept of a day.",
+   "occurrence_id": "reddit:post:8phmk8:2",
+   "retrieval_hints": {
+    "attributes": [
+     "duration"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time",
+     "time period"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "bbbcbb59ab1bfc05784f8747": {
+   "applicability": "applies",
+   "contextual_meaning": "“day” denotes the particular occasion on the Gold Coast during which the dolphin shows were cancelled, protesters invaded the pools, and arrests followed.",
+   "evidence": [
+    "Sea World has been forced to cancel two of its performing dolphin shows in a dramatic day on the Gold Coast",
+    "where protesters invaded the pools as part of a co-ordinated sting, leading to several arrests."
+   ],
+   "intended_target_description": "The particular dramatic day or occasion on the Gold Coast marked by the cancellation of Sea World dolphin shows, protesters entering the pools, and several arrests.",
+   "occurrence_id": "reddit:post:a6ec0k:4",
+   "retrieval_hints": {
+    "attributes": [
+     "dramatic",
+     "occurred on the Gold Coast",
+     "involved cancellation of two performing dolphin shows",
+     "involved protesters invading pools",
+     "led to several arrests"
+    ],
+    "names": [],
+    "relationships": [
+     "associated with Sea World",
+     "associated with the Gold Coast"
+    ],
+    "types": [
+     "day",
+     "occasion",
+     "event"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "cf6e5f08693a67382711b53d": {
+   "applicability": "non_referential",
+   "contextual_meaning": "Part of the idiom “any day now,” meaning very soon.",
+   "evidence": [
+    "China will liberalize into a market economy any day now."
+   ],
+   "intended_target_description": "",
+   "occurrence_id": "reddit:comment:eobkzhx:9",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [],
+    "relationships": [],
+    "types": []
+   },
+   "uncertainty_reason": ""
+  },
+  "e63303f417c74243b212994b": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary day used as a unit for counting days with more than one centimetre of snow.",
+   "evidence": [
+    "we’ve had 1 day with more than 1 cm of snow this winter"
+   ],
+   "intended_target_description": "The general concept of a day.",
+   "occurrence_id": "reddit:comment:dur0rw2:2",
+   "retrieval_hints": {
+    "attributes": [
+     "ordinary day used in a count"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time",
+     "time period"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "e7e7b66b98572327dbb377e1": {
+   "applicability": "applies",
+   "contextual_meaning": "An ordinary day's duration in the expression describing how long someone could stand filling a leaking water balloon.",
+   "evidence": [
+    "You could stand there all day and be fine."
+   ],
+   "intended_target_description": "The general concept of a day.",
+   "occurrence_id": "reddit:comment:dyrkeb3:1",
+   "retrieval_hints": {
+    "attributes": [
+     "duration"
+    ],
+    "names": [
+     "day"
+    ],
+    "relationships": [],
+    "types": [
+     "unit of time",
+     "time period"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

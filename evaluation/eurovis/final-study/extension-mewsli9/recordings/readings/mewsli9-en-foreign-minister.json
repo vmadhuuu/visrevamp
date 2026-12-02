@@ -1,0 +1,140 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-foreign-minister",
+ "convention": {
+  "statement": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Foreign Minister",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of “Foreign Minister” by linking them to the contextually referred-to specific entity, or to the general concept foreign minister (Q7330070) when the expression is genuinely generic. Interjections, forms of address, idiomatic uses, and cases whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Foreign Minister"
+    ],
+    "clause": "the word Foreign Minister",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity to which “Foreign Minister” refers in the article: a particular work, event, organization, person, or group when it denotes one; otherwise the general concept foreign minister (Q7330070).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070).",
+    "kind": "target",
+    "clause": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “Foreign Minister” to the specific person or other entity it denotes in context, using the general concept only for genuinely generic references.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Foreign Minister [name]”: an official’s title (The mention forms an occupational title immediately identifying a named person): Link to the named person whom the title identifies. Example: “August 10, 2008 Deputy Foreign Minister Grigory Karasin accused Western countries and”.",
+    "kind": "target",
+    "clause": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “Foreign Minister” to the specific person or other entity it denotes in context, using the general concept only for genuinely generic references.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“Foreign Minister [name]”: an official’s title",
+    "description": "The mention forms an occupational title immediately identifying a named person.",
+    "occurrence_ids": [
+     "mewsli:en-111230:0",
+     "mewsli:en-13222:1",
+     "mewsli:en-4910:4",
+     "mewsli:en-79966:0"
+    ],
+    "treatment": "Link to the named person whom the title identifies.",
+    "basis": "stated",
+    "clause": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070).",
+    "literal_treatment": "",
+    "quote": "August 10, 2008 Deputy Foreign Minister Grigory Karasin accused Western countries and",
+    "quote_occurrence_id": "mewsli:en-111230:0",
+    "requirement": {
+     "text": "Usage “Foreign Minister [name]”: an official’s title (The mention forms an occupational title immediately identifying a named person): Link to the named person whom the title identifies. Example: “August 10, 2008 Deputy Foreign Minister Grigory Karasin accused Western countries and”.",
+     "kind": "target",
+     "clause": "“Foreign Minister” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept foreign minister (Wikidata Q7330070).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It correctly treats the title as standing for the named person in this usage."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “Foreign Minister” to the specific person or other entity it denotes in context, using the general concept only for genuinely generic references.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the rule of linking to the contextually denoted specific entity and using the general concept only for generic usage."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 5.288,
+  "P1": 7.947,
+  "fidelity": 3.319
+ },
+ "recorded_at": "2026-11-26T06:06:12+00:00"
+}

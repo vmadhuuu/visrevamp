@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
 import { labelKey, labelText } from "../../../governance/decisionForm";
 import { currentLabel, DOCUMENT_GROUPING, groupOf as groupOfGrouping, MAX_PETALS, evidenceRows } from "../../../governance/model";
-import type { OutcomeStatus, PlanBlock, PlanCase, PlanLabel, PlanOutcome, RepairPlan, AnnotationCase, BoundaryInference, BoundaryInferenceNode, PlanOccurrence } from "../../../types";
+import type { OutcomeStatus, PlanBlock, PlanCase, PlanLabel, PlanOutcome, RepairPlan, AnnotationCase, BoundaryInference, BoundaryInferenceNode, PlanOccurrence, WhatIfDiff, ChallengeOption, Predicate } from "../../../types";
+import { describePredicate } from "../../../governance/interpretation";
 import { CONTAINER_LABELS, contextText } from "../../../governance/medium";
 import { computeFieldLayout, layoutGroupLabels, contextRegions, pathDistance, type ContextRow } from "../petalGraph";
 import { useGovernance } from "../../../governance/context";
@@ -113,8 +114,24 @@ export type OutcomeDiff = {
   a: OverlayOutcome | null;
   b: OverlayOutcome | null;
   change: "status" | "target" | "status+target";
+  /** The technical account: each side's status, target and responsible decisions. */
   why: string;
+  /** The same in plain words, for the hover card ("A keeps South Africa · B changes it to United Kingdom"). */
+  plain: string;
 };
+
+/** What a plan does to one mention, in plain words: "keeps South Africa", "changes it to United Kingdom". */
+export function plainOutcome(outcome: OverlayOutcome | null, targetText: (key: string | null) => string): string {
+  if (!outcome) return "does not cover it";
+  const name = (key: string | null) => targetText(key).replace(/ \(Q\d+\)$/, "");
+  switch (outcome.status) {
+    case "changed": return `changes it to ${name(outcome.proposedKey)}`;
+    case "retained": return `keeps ${name(outcome.currentKey)}`;
+    case "blocked": return `would change it, but a rule stops that, so it keeps ${name(outcome.currentKey)}`;
+    case "conflicting": return `has decisions that disagree (${outcome.towards.map(name).join(" or ")})`;
+    case "unresolved": return "leaves it unresolved";
+  }
+}
 
 const sameTarget = (a: OverlayOutcome, b: OverlayOutcome) => a.proposedKey === b.proposedKey && a.towards.join("|") === b.towards.join("|");
 
@@ -147,6 +164,7 @@ export function compareOutcomes(a: Map<string, OverlayOutcome>, b: Map<string, O
       b: y,
       change: statusDiffers && targetDiffers ? "status+target" : statusDiffers ? "status" : "target",
       why: `${side("A", x)} · ${side("B", y)}`,
+      plain: `A ${plainOutcome(x, targetText)} · B ${plainOutcome(y, targetText)}`,
     });
   }
   return diffs;
@@ -243,20 +261,54 @@ export function explainOutcome(outcome: OverlayOutcome | null | undefined, text:
  * is an input, so the default state, a draft, candidates A and B and any selection share one layout.
  */
 
-export type OverlayItem = { caseId: string; occurrenceId: string; group: string; groupLabel: string; distance: number };
+export type OverlayItem = {
+  caseId: string; occurrenceId: string; group: string; groupLabel: string; distance: number;
+  /** Proposed-entity layout while A and B are compared: the occurrence's group under the OTHER candidate. */
+  origin?: string; originLabel?: string;
+  /** Its origin's place among its petal's origins (largest first), so each origin is one contiguous band. */
+  rank?: number;
+};
+
+/** An occurrence's group in the Proposed-entity layout: its effective destination in a planner result.
+ * A conflict or unresolved outcome has no single destination and gets its own status group. */
+export function entityGroupOf(outcome: OverlayOutcome | undefined, targets: Map<string, OverlayTarget>): { group: string; label: string } {
+  if (!outcome || outcome.status === "unresolved") return { group: "status:unresolved", label: "Unresolved · no proposed target" };
+  if (outcome.status === "conflicting") return { group: "status:conflicting", label: "Conflicting targets" };
+  const key = effectiveTargetKey(outcome);
+  if (!key) return { group: "status:unresolved", label: "Unresolved · no proposed target" };
+  const target = targets.get(key);
+  return { group: `target:${key}`, label: target?.kind === "nil" ? "NIL · no entity" : target?.text ?? key };
+}
 
 /** Re-group the same stable occurrences by their effective destination in the shown planner result.
- * A conflict or unresolved outcome has no single destination and gets its own status group. */
-export function proposedEntityItems(items: OverlayItem[], outcomes: Map<string, OverlayOutcome>, targets: Map<string, OverlayTarget>): OverlayItem[] {
-  return items.map((item) => {
-    const outcome = outcomes.get(item.caseId);
-    if (!outcome || outcome.status === "unresolved") return { ...item, group: "status:unresolved", groupLabel: "Unresolved · no proposed target" };
-    if (outcome.status === "conflicting") return { ...item, group: "status:conflicting", groupLabel: "Conflicting targets" };
-    const key = effectiveTargetKey(outcome);
-    if (!key) return { ...item, group: "status:unresolved", groupLabel: "Unresolved · no proposed target" };
-    const target = targets.get(key);
-    return { ...item, group: `target:${key}`, groupLabel: target?.kind === "nil" ? "NIL · no entity" : target?.text ?? key };
-  });
+ * With `other` (the candidate not shown), each occurrence also carries where it goes under that
+ * candidate, and its petal orders those origins as contiguous bands (largest first, ties by key):
+ * deterministic, read only from the two planner results. */
+export function proposedEntityItems(items: OverlayItem[], outcomes: Map<string, OverlayOutcome>, targets: Map<string, OverlayTarget>, other?: Map<string, OverlayOutcome>): OverlayItem[] {
+  const grouped = items.map((item) => { const { group, label } = entityGroupOf(outcomes.get(item.caseId), targets); return { ...item, group, groupLabel: label }; });
+  if (!other) return grouped;
+  const withOrigin = grouped.map((item) => { const { group, label } = entityGroupOf(other.get(item.caseId), targets); return { ...item, origin: group, originLabel: label }; });
+  const sizes = new Map<string, number>();
+  for (const item of withOrigin) sizes.set(`${item.group}|${item.origin}`, (sizes.get(`${item.group}|${item.origin}`) ?? 0) + 1);
+  const ranks = new Map<string, number>();
+  for (const group of new Set(withOrigin.map((item) => item.group))) {
+    const origins = [...new Set(withOrigin.filter((item) => item.group === group).map((item) => item.origin))]
+      .sort((x, y) => (sizes.get(`${group}|${y}`) ?? 0) - (sizes.get(`${group}|${x}`) ?? 0) || x.localeCompare(y));
+    origins.forEach((origin, index) => ranks.set(`${group}|${origin}`, index));
+  }
+  return withOrigin.map((item) => ({ ...item, rank: ranks.get(`${item.group}|${item.origin}`) }));
+}
+
+/** A petal's origin bands, in its angular order: [origin key, label, member ids]. */
+export function originBands(memberIds: string[], originOf: Map<string, { origin?: string; originLabel?: string }>) {
+  const bands: Array<{ origin: string; label: string; ids: string[] }> = [];
+  for (const id of memberIds) {
+    const { origin = "", originLabel = "" } = originOf.get(id) ?? {};
+    const last = bands[bands.length - 1];
+    if (last && last.origin === origin) last.ids.push(id);
+    else bands.push({ origin, label: originLabel, ids: [id] });
+  }
+  return bands;
 }
 
 /** One item per bridged case, grouped by `groupFor` (default: source document), ranked within its group. */
@@ -364,7 +416,8 @@ export function contextSeed(planCase: PlanCase, items: OverlayItem[], position: 
 }
 
 /** A layout-only node for the original layout engine: its connection is context similarity; it carries no proposal. */
-const layoutNode = (caseId: string, similarity: number): BoundaryInferenceNode => ({
+const layoutNode = (caseId: string, similarity: number, rank?: number): BoundaryInferenceNode => ({
+  ...(rank === undefined ? {} : { layout_rank: rank }),
   case_id: caseId, suggestion: "unresolved", teaching_role: "none", include_support: 0, exclude_support: 0, support_balance: 0,
   evidence_mass: 0, positive_connection: similarity, negative_connection: 0, eligible: true, reason_code: "consequence_context_layout", reason: "",
 });
@@ -377,12 +430,12 @@ export function overlayRows(items: OverlayItem[], groupingLabel = "Document", si
     .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
     .map(([key, members], index) => {
       const letter = String.fromCharCode(65 + (index % 26));
-      const ordered = [...members].sort((a, b) => a.distance - b.distance || a.occurrenceId.localeCompare(b.occurrenceId));
+      const ordered = [...members].sort((a, b) => (a.rank ?? 0) - (b.rank ?? 0) || a.distance - b.distance || a.occurrenceId.localeCompare(b.occurrenceId));
       return {
         key, label: CONTAINER_LABELS.has(groupingLabel) ? `${groupingLabel} ${letter}` : members[0].groupLabel, letter, title: CONTAINER_LABELS.has(groupingLabel) ? `${groupingLabel} ${letter}` : members[0].groupLabel,
         // The original label's mini row (8 boxes wide) holds the petal's entity and outcome bars here.
         layout: { columns: 8, valueColumn: null, headers: null }, example: "", tables: new Set(members.map((member) => documentOf(member.caseId))).size,
-        nodes: ordered.map((member) => layoutNode(member.caseId, similarity.get(member.caseId) ?? 0.02)), keys: [key], caseIds: ordered.map((member) => member.caseId),
+        nodes: ordered.map((member) => layoutNode(member.caseId, similarity.get(member.caseId) ?? 0.02, member.rank)), keys: [key], caseIds: ordered.map((member) => member.caseId),
       };
     });
 }
@@ -393,6 +446,17 @@ const LEVELS = [0.9, 0.7, 0.5, 0.3, 0.1];
 export const CAPTION_HEIGHT = 20;
 
 /** The original evidence field's layout for a population, from context alone. */
+/**
+ * The viewport transform that shows a layout computed at `layout` size inside a frame of `frame` size (decision 309):
+ * one uniform scale (the largest that fits) and centring. Applied to the whole field, it preserves every glyph's
+ * normalized position, its group and every relative distance, so resizing the frame (an inspector opening beside it)
+ * never re-runs the semantic layout.
+ */
+export function fitTransform(layout: { width: number; height: number }, frame: { width: number; height: number }) {
+  const k = Math.min(frame.width / layout.width, frame.height / layout.height);
+  return { k, x: (frame.width - layout.width * k) / 2, y: (frame.height - layout.height * k) / 2 };
+}
+
 export function consequenceLayout(items: OverlayItem[], seed: ContextSeed, size: { width: number; height: number }, groupingLabel = "Document", documentOf?: (caseId: string) => string, targetGrouping = false) {
   const rows = overlayRows(items, groupingLabel, seed.similarity, documentOf);
   const nodes = rows.flatMap((row) => row.nodes);
@@ -708,3 +772,87 @@ export function useVerificationQuestions(enabled = true) {
     staleTime: Infinity,
   });
 }
+
+// ── refinementMarks.ts ────────────────────────────────────────────────────────────────────────
+/**
+ * What a previewed refinement (B) does to each occurrence, read only from the backend's exact
+ * what-if diffs and the challenge's own occurrence ids (refinement.py what_if); never inferred from
+ * positions, similarity or a threshold. Two tiers, drawn differently on the field:
+ * - repair changes (the annotation outcome differs):
+ *   - leaves:     a proposed repair B withdraws (eligible before, not under B);
+ *   - enters:     a repair B newly proposes (not eligible before, eligible under B);
+ *   - retargeted: still repaired, to a different target;
+ * - scope only (no repair either way):
+ *   - unscoped:   B takes it out of the convention's scope (it was held back or already right);
+ *   - status:     any other difference (review status, conflict, obligations) without a repair change.
+ * "Challenged" is a separate mark: the counterexample the reviewer raised, whatever B does to it.
+ */
+export type ChangeKind = "leaves" | "enters" | "retargeted" | "unscoped" | "status";
+export type ChangeTier = "repair" | "scope";
+export const CHANGE_ORDER: ChangeKind[] = ["leaves", "enters", "retargeted", "unscoped", "status"];
+
+export const CHANGE: Record<ChangeKind, { tier: ChangeTier; color: string; label: string; plural: string; help: string }> = {
+  leaves: { tier: "repair", color: "#ea580c", label: "is no longer repaired", plural: "no longer repaired", help: "A proposed repair that B withdraws" },
+  enters: { tier: "repair", color: "#0891b2", label: "is newly repaired", plural: "newly repaired", help: "A repair that B newly proposes" },
+  retargeted: { tier: "repair", color: "#b45309", label: "is repaired to a different target", plural: "different target", help: "Still repaired under B, to another target" },
+  unscoped: { tier: "scope", color: "#7c3aed", label: "leaves the convention's scope; no repair either way", plural: "leave the scope", help: "B stops the convention governing it; it had no proposed repair before or after" },
+  status: { tier: "scope", color: "#64748b", label: "changes status only; no repair either way", plural: "status only", help: "Its review status, conflicts or obligations change under B; no repair is added or withdrawn" },
+};
+
+/** Repair changes: a solid ring and a solid link. Scope only: a thin dashed ring and a dotted link. */
+export const TIER: Record<ChangeTier, { label: string; help: string; ring: number; dash?: string; link: number; linkDash?: string }> = {
+  repair: { label: "Repair changes", help: "The annotation would change: a repair is withdrawn, added or retargeted", ring: 2.6, link: 2 },
+  scope: { label: "Scope only", help: "The convention's reach changes, but no annotation would change", ring: 1.4, dash: "2.6 1.8", link: 1.3, linkDash: "1.5 3" },
+};
+
+export const CHALLENGED = { color: "#db2777", label: "challenged", help: "The counterexample you challenged" } as const;
+
+export function changeKind(diff: WhatIfDiff): ChangeKind {
+  const before = diff.before.eligibility, after = diff.after.eligibility;
+  if (before === "eligible" && after !== "eligible") return "leaves";
+  if (before !== "eligible" && after === "eligible") return "enters";
+  if (diff.changes.includes("target_changed")) return "retargeted";
+  if (diff.changes.includes("applicability_changed") && diff.after.applicability === "out_of_scope") return "unscoped";
+  return "status";
+}
+
+export type RefinementMark = { challenged: boolean; change: ChangeKind | null };
+/** The single word a glyph's data-role carries: "challenged", else its change kind. */
+export const markRole = (mark: RefinementMark) => (mark.challenged ? "challenged" : mark.change!);
+
+/** Occurrence id → mark, for every challenged occurrence and every occurrence the preview changes. */
+export function refinementMarks(diffs: WhatIfDiff[], challenged: string[]): Map<string, RefinementMark> {
+  const marks = new Map<string, RefinementMark>();
+  for (const diff of diffs) marks.set(diff.occurrence_id, { challenged: false, change: changeKind(diff) });
+  for (const id of challenged) marks.set(id, { challenged: true, change: marks.get(id)?.change ?? null });
+  return marks;
+}
+
+/** The occurrences B changes beyond the challenged ones, by the petal (context group) they sit in, largest first. */
+export function rippleByGroup(marks: Map<string, RefinementMark>, groupOf: (occurrenceId: string) => string | undefined) {
+  const groups = new Map<string, string[]>();
+  for (const [id, mark] of marks) {
+    if (mark.challenged || !mark.change) continue;
+    const group = groupOf(id) ?? "";
+    groups.set(group, [...(groups.get(group) ?? []), id]);
+  }
+  return [...groups].map(([group, ids]) => ({ group, ids })).sort((a, b) => b.ids.length - a.ids.length || a.group.localeCompare(b.group));
+}
+
+// ── A restriction's condition, in the reviewer's terms ────────────────────────────────────────
+/** What the condition reads. A shared value is a candidate reason, never evidence that it is the reason. */
+export const BASIS: Record<NonNullable<ChallengeOption["basis"]>, { label: string; short: string; caution: string }> = {
+  metadata: { label: "document metadata", short: "shared metadata, not a verified reason", caution: "Shared metadata is a reason only if it is why the repair is wrong." },
+  table_row: { label: "a value in the same table row", short: "a shared row value; it may be coincidence", caution: "A shared cell value can be coincidence: it is a reason only if it is why the repair is wrong." },
+  wording: { label: "a neighbouring word", short: "a neighbouring word: it matches spelling, not meaning", caution: "It matches spelling, not meaning: a neighbouring word is not a convention unless it states why the repair is wrong." },
+};
+
+export function conditionPhrase(predicate: Predicate) {
+  const values = predicate.values.map((value) => `“${value}”`).join(" or ");
+  if (predicate.field === "row" && predicate.op === "in") return `the row's ${predicate.key} is ${values}`;
+  if (predicate.field === "feature" && predicate.op === "in") return `${predicate.key} is ${values}`;
+  if (predicate.field === "after" && predicate.op === "starts_with") return `the next word is ${values}`;
+  if (predicate.field === "before" && predicate.op === "ends_with") return `the previous word is ${values}`;
+  return describePredicate(predicate);
+}
+

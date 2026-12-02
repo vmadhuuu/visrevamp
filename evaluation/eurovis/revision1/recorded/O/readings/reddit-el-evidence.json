@@ -1,0 +1,211 @@
+{
+ "_note": "AGENT-PROPOSED reading (O code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-evidence",
+ "condition": "O",
+ "convention": {
+  "statement": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word evidence",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “evidence.” Resolve each occurrence contextually to the specific entity it denotes or points to, or to the general concept evidence (Q176763) when used in the general sense. Leave it unresolved when it is nonreferential or its referent cannot be established.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "evidence"
+    ],
+    "clause": "the word evidence",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity referred to by “evidence” in the comment or thread, or the general concept evidence when no specific entity is denoted and the word has its general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763)."
+  },
+  "abstain_when": "Leave the occurrence unresolved when “evidence” does not refer to anything, including an interjection, a form of address, or part of an idiom, or when contextual inference cannot establish its referent.",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose what “evidence” refers to from the comment or its thread: a particular work, event, organization, person or group when it names or stands for one; otherwise choose the general concept evidence (Q176763) only for the general sense.",
+    "kind": "target",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Do not link occurrences that function as an interjection, a form of address, or part of an idiom.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "Abstain when the referent cannot be established from the comment or its thread.",
+    "kind": "abstention",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement"
+   },
+   {
+    "text": "The reviewer's intent: Link “evidence” to the particular thing it denotes or points to; use the general evidence concept for a general sense, and leave it unlinked when no referent is established.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle"
+   },
+   {
+    "text": "Usage “as evidence”: something serving as proof (The word characterizes a nearby item, such as conversation history or movie plots, as support for a claim): Link to the nearby item serving as evidence when it is an identifiable entity; otherwise use the general concept. Example: “used the womans facebook conversation history as evidence . she had edited it, deleting”.",
+    "kind": "target",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+    "origin": "intent:stated:k1"
+   },
+   {
+    "text": "Usage “this is evidence”: pointing back to stated facts (The demonstrative construction treats facts just mentioned as evidence for a conclusion): Link to the identifiable fact or event indicated by the preceding context; leave unlinked if that referent cannot be established. Example: “way faster than exports. Perhaps this is evidence that a weak currency is in”.",
+    "kind": "target",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k2"
+   },
+   {
+    "text": "Usage “evidence that/for”: support for a proposition (Evidence is asserted, sought, or denied in relation to a stated proposition without naming a particular evidentiary object): Use the general evidence concept unless the surrounding post or thread identifies a particular work, event, or other entity as the evidence. Example: “on joints. But researchers provide the first evidence that bacteria in the gut –”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3"
+   },
+   {
+    "text": "Usage “the available evidence”: a context-bound body of support (The definite or qualified phrase denotes the body of evidence concerning the subject under discussion): Link to a specific body, work, or event only if context identifies one; otherwise use the general evidence concept. Example: “A look at the available evidence for civilization on Earth before humans”.",
+    "kind": "target",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+    "origin": "intent:stated:k4"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v5+intent-v1",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “evidence” to the particular thing it denotes or points to; use the general evidence concept for a general sense, and leave it unlinked when no referent is established.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“as evidence”: something serving as proof",
+    "description": "The word characterizes a nearby item, such as conversation history or movie plots, as support for a claim.",
+    "occurrence_ids": [
+     "reddit:comment:ds269m0:5",
+     "reddit:comment:dt5tzy8:12"
+    ],
+    "treatment": "Link to the nearby item serving as evidence when it is an identifiable entity; otherwise use the general concept.",
+    "basis": "stated",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+    "literal_treatment": "",
+    "quote": "used the womans facebook conversation history as evidence . she had edited it, deleting",
+    "quote_occurrence_id": "reddit:comment:ds269m0:5",
+    "requirement": {
+     "text": "Usage “as evidence”: something serving as proof (The word characterizes a nearby item, such as conversation history or movie plots, as support for a claim): Link to the nearby item serving as evidence when it is an identifiable entity; otherwise use the general concept. Example: “used the womans facebook conversation history as evidence . she had edited it, deleting”.",
+     "kind": "target",
+     "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+     "origin": "intent:stated:k1"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“this is evidence”: pointing back to stated facts",
+    "description": "The demonstrative construction treats facts just mentioned as evidence for a conclusion.",
+    "occurrence_ids": [
+     "reddit:comment:dt9vjbc:4"
+    ],
+    "treatment": "Link to the identifiable fact or event indicated by the preceding context; leave unlinked if that referent cannot be established.",
+    "basis": "stated",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "way faster than exports. Perhaps this is evidence that a weak currency is in",
+    "quote_occurrence_id": "reddit:comment:dt9vjbc:4",
+    "requirement": {
+     "text": "Usage “this is evidence”: pointing back to stated facts (The demonstrative construction treats facts just mentioned as evidence for a conclusion): Link to the identifiable fact or event indicated by the preceding context; leave unlinked if that referent cannot be established. Example: “way faster than exports. Perhaps this is evidence that a weak currency is in”.",
+     "kind": "target",
+     "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k2"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“evidence that/for”: support for a proposition",
+    "description": "Evidence is asserted, sought, or denied in relation to a stated proposition without naming a particular evidentiary object.",
+    "occurrence_ids": [
+     "reddit:comment:dx3dbh0:1",
+     "reddit:comment:dxpdilo:8",
+     "reddit:comment:em57cj8:8",
+     "reddit:post:7s6a9z:0",
+     "reddit:post:7s6a9z:5",
+     "reddit:post:7ylx3m:7",
+     "reddit:post:8dpue5:8"
+    ],
+    "treatment": "Use the general evidence concept unless the surrounding post or thread identifies a particular work, event, or other entity as the evidence.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "on joints. But researchers provide the first evidence that bacteria in the gut –",
+    "quote_occurrence_id": "reddit:post:8dpue5:8",
+    "requirement": {
+     "text": "Usage “evidence that/for”: support for a proposition (Evidence is asserted, sought, or denied in relation to a stated proposition without naming a particular evidentiary object): Use the general evidence concept unless the surrounding post or thread identifies a particular work, event, or other entity as the evidence. Example: “on joints. But researchers provide the first evidence that bacteria in the gut –”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3"
+    },
+    "literal_requirement": null
+   },
+   {
+    "id": "k4",
+    "name": "“the available evidence”: a context-bound body of support",
+    "description": "The definite or qualified phrase denotes the body of evidence concerning the subject under discussion.",
+    "occurrence_ids": [
+     "reddit:post:8cbozf:0",
+     "reddit:post:8earc2:2"
+    ],
+    "treatment": "Link to a specific body, work, or event only if context identifies one; otherwise use the general evidence concept.",
+    "basis": "stated",
+    "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+    "literal_treatment": "",
+    "quote": "A look at the available evidence for civilization on Earth before humans",
+    "quote_occurrence_id": "reddit:post:8cbozf:0",
+    "requirement": {
+     "text": "Usage “the available evidence”: a context-bound body of support (The definite or qualified phrase denotes the body of evidence concerning the subject under discussion): Link to a specific body, work, or event only if context identifies one; otherwise use the general evidence concept. Example: “A look at the available evidence for civilization on Earth before humans”.",
+     "kind": "target",
+     "clause": "“evidence” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept evidence (Wikidata Q176763).",
+     "origin": "intent:stated:k4"
+    },
+    "literal_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “evidence” to the particular thing it denotes or points to; use the general evidence concept for a general sense, and leave it unlinked when no referent is established.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle"
+  },
+  "read": 12,
+  "total": 12,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v2",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 18.729,
+  "P1": 9.187
+ }
+}

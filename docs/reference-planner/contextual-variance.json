@@ -1,0 +1,85 @@
+{
+ "case": "reddit-el-people",
+ "model": "gpt-5.6-sol",
+ "identical_inputs": true,
+ "runs": [
+  {
+   "run": 1,
+   "calls": 15,
+   "status_flips": {
+    "reddit:comment:dxkob7y:4": [
+     "applies",
+     "uncertain"
+    ],
+    "reddit:comment:dxq3q6i:7": [
+     "applies",
+     "does_not_apply"
+    ],
+    "reddit:comment:dy5y0m0:5": [
+     "applies",
+     "uncertain"
+    ],
+    "reddit:comment:dz1e4p5:16": [
+     "uncertain",
+     "applies"
+    ],
+    "reddit:comment:ec1vyue:7": [
+     "uncertain",
+     "does_not_apply"
+    ],
+    "reddit:comment:ed8b1m5:1": [
+     "uncertain",
+     "applies"
+    ],
+    "reddit:comment:eh6c2vf:0": [
+     "does_not_apply",
+     "applies"
+    ]
+   },
+   "selection_flips": {}
+  },
+  {
+   "run": 2,
+   "calls": 14,
+   "status_flips": {
+    "reddit:comment:dug48iq:2": [
+     "does_not_apply",
+     "applies"
+    ],
+    "reddit:comment:dxkob7y:4": [
+     "applies",
+     "uncertain"
+    ],
+    "reddit:comment:dxq3q6i:7": [
+     "applies",
+     "uncertain"
+    ],
+    "reddit:comment:dy5y0m0:5": [
+     "applies",
+     "uncertain"
+    ],
+    "reddit:comment:dz1e4p5:16": [
+     "uncertain",
+     "applies"
+    ],
+    "reddit:comment:ec1vyue:7": [
+     "uncertain",
+     "does_not_apply"
+    ],
+    "reddit:comment:ed8b1m5:1": [
+     "uncertain",
+     "applies"
+    ],
+    "reddit:comment:edw9u3j:0": [
+     "applies",
+     "does_not_apply"
+    ],
+    "reddit:comment:ehet5km:4": [
+     "applies",
+     "does_not_apply"
+    ]
+   },
+   "selection_flips": {}
+  }
+ ]
+}

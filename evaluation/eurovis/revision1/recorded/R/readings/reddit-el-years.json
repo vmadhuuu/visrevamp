@@ -1,0 +1,221 @@
+{
+ "_note": "AGENT-PROPOSED reading (R code), recorded once; no reviewer approval was given.",
+ "case_id": "reddit-el-years",
+ "condition": "R",
+ "convention": {
+  "statement": "“years” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept year (Wikidata Q577). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word years",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “years.” Link each occurrence to the specific entity it refers to when context establishes one; otherwise use the general concept year (Q577) for the general temporal sense. Nonreferential and unestablishable cases must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "years"
+    ],
+    "clause": "the word years",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity that “years” names or stands for in the comment or thread, or otherwise the general concept year (Q577) when used in the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“years” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept year (Wikidata Q577)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "Choose the specific entity referred to in the comment or its thread when “years” names or stands for one; otherwise choose the general concept year (Wikidata Q577).",
+    "kind": "target",
+    "clause": "“years” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept year (Wikidata Q577).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Occurrences that do not refer to anything, including interjections, forms of address, and parts of idioms, or whose referent cannot be established, must carry no link.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Use the general concept only for the general sense.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "convention.granularity",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “years” to the specific thing it stands for when context establishes one; otherwise link ordinary temporal-unit uses to year (Wikidata Q577) and leave nonreferential or unclear uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “years ago”: elapsed time before now (The mention measures how long before the present or another reference point something occurred): Link ordinary elapsed-time uses to the general concept year (Wikidata Q577). Example: “other hydrological events compared even with five years ago”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “for years” or “in years”: a duration (The mention expresses a past or continuing span of time without naming another entity): Link ordinary duration uses to the general concept year (Wikidata Q577). Example: “it has been theorized for over 40 years but nobody actually got a direct”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “in 3 years”: a future span (The mention measures an expected future duration or how long a future condition may last): Link ordinary future-duration uses to the general concept year (Wikidata Q577). Example: “now that will be ready in 3 years , out of complete confidence that”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “years” to the specific thing it stands for when context establishes one; otherwise link ordinary temporal-unit uses to year (Wikidata Q577) and leave nonreferential or unclear uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“years ago”: elapsed time before now",
+    "description": "The mention measures how long before the present or another reference point something occurred.",
+    "occurrence_ids": [
+     "reddit:comment:dw5jcp6:9",
+     "reddit:post:86igcf:12",
+     "reddit:post:86igcf:7"
+    ],
+    "treatment": "Link ordinary elapsed-time uses to the general concept year (Wikidata Q577).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "other hydrological events compared even with five years ago",
+    "quote_occurrence_id": "reddit:post:86igcf:12",
+    "requirement": {
+     "text": "Usage “years ago”: elapsed time before now (The mention measures how long before the present or another reference point something occurred): Link ordinary elapsed-time uses to the general concept year (Wikidata Q577). Example: “other hydrological events compared even with five years ago”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "An ordinary elapsed-time use of “years” has the general sense and therefore links to the general concept year."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“for years” or “in years”: a duration",
+    "description": "The mention expresses a past or continuing span of time without naming another entity.",
+    "occurrence_ids": [
+     "reddit:comment:dt0oat3:2",
+     "reddit:comment:duq0v6a:6",
+     "reddit:comment:dxv31yh:9",
+     "reddit:comment:eem5xmh:1",
+     "reddit:post:817elz:7"
+    ],
+    "treatment": "Link ordinary duration uses to the general concept year (Wikidata Q577).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "it has been theorized for over 40 years but nobody actually got a direct",
+    "quote_occurrence_id": "reddit:comment:dxv31yh:9",
+    "requirement": {
+     "text": "Usage “for years” or “in years”: a duration (The mention expresses a past or continuing span of time without naming another entity): Link ordinary duration uses to the general concept year (Wikidata Q577). Example: “it has been theorized for over 40 years but nobody actually got a direct”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "An ordinary duration use of “years” has the general sense and therefore links to the general concept year."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“in 3 years”: a future span",
+    "description": "The mention measures an expected future duration or how long a future condition may last.",
+    "occurrence_ids": [
+     "reddit:comment:dwsdyly:2",
+     "reddit:comment:e1e5eln:3"
+    ],
+    "treatment": "Link ordinary future-duration uses to the general concept year (Wikidata Q577).",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "now that will be ready in 3 years , out of complete confidence that",
+    "quote_occurrence_id": "reddit:comment:dwsdyly:2",
+    "requirement": {
+     "text": "Usage “in 3 years”: a future span (The mention measures an expected future duration or how long a future condition may last): Link ordinary future-duration uses to the general concept year (Wikidata Q577). Example: “now that will be ready in 3 years , out of complete confidence that”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "An ordinary future-duration use of “years” has the general sense and therefore links to the general concept year."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “years” to the specific thing it stands for when context establishes one; otherwise link ordinary temporal-unit uses to year (Wikidata Q577) and leave nonreferential or unclear uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It preserves the distinction between contextually established specific referents, general temporal-unit uses, and nonreferential or unclear uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 10,
+  "total": 10,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 8.479,
+  "P1": 8.866,
+  "fidelity": 4.278
+ }
+}

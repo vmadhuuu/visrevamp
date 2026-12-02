@@ -1,0 +1,167 @@
+{
+ "checks": {},
+ "choices": {
+  "113552e907f735df4ba62536": {
+   "decision": "select",
+   "entity_id": "Q63213423",
+   "evidence": [
+    "document_title: Mueller report summary delivered to Congress",
+    "I'm interested to see the full report."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ejadks1:0",
+   "reason": "The thread title establishes that “the full report” is the Mueller report; Q63213423 is the specific 2019 U.S. government report."
+  },
+  "1ae3176b2c96f63cda547928": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: EPA is now allowing asbestos back into manufacturing",
+    "The report states that the agency will no longer consider the effect or presence of substances in the air, ground, or water in its risk assessments."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e3ql4xd:0",
+   "reason": "The mention denotes a specific report about the EPA’s risk-assessment policy, but none of the supplied candidates is that report."
+  },
+  "47fbd6b2f742750d557b32eb": {
+   "decision": "select",
+   "entity_id": "Q10870555",
+   "evidence": [
+    "About 80% report very negative effects on work and wages, and almost 50% very negative effects on family life."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7yq4zf:5",
+   "reason": "Here “report” expresses reporting in the general sense rather than denoting a particular work, so the convention specifies the general report concept."
+  },
+  "5507f79025763f9f35d215e7": {
+   "decision": "select",
+   "entity_id": "Q10870555",
+   "evidence": [
+    "People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known as alexithymia, according to a preliminary study published in the journal Experimental and Clinical Psychopharmacology."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:86aqe6:2",
+   "reason": "The verb describes people generally communicating an experience, so the convention directs linking to the general report concept."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0a97629bf35537427846453a": {
+   "applicability": "applies",
+   "contextual_meaning": "The verb “report” means that people generally communicate experiencing emotional bluntness, not that the word denotes a particular report.",
+   "evidence": [
+    "People on antidepressant medication tend to also report experiencing emotional bluntness, a condition known as alexithymia, according to a preliminary study published in the journal Experimental and Clinical Psychopharmacology."
+   ],
+   "intended_target_description": "The general concept of a report or reporting.",
+   "occurrence_id": "reddit:post:86aqe6:2",
+   "retrieval_hints": {
+    "attributes": [
+     "communicating or stating an experience"
+    ],
+    "names": [
+     "report",
+     "reporting"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "0c54a6401848dfdc324131bb": {
+   "applicability": "applies",
+   "contextual_meaning": "“The report” denotes a particular report describing the agency’s approach to risk assessments.",
+   "evidence": [
+    "EPA is now allowing asbestos back into manufacturing ",
+    "The report states that the agency will no longer consider the effect or presence of substances in the air, ground, or water in its risk assessments."
+   ],
+   "intended_target_description": "The particular report concerning the EPA’s treatment of substances in air, ground, or water in its risk assessments.",
+   "occurrence_id": "reddit:comment:e3ql4xd:0",
+   "retrieval_hints": {
+    "attributes": [
+     "discusses risk assessments",
+     "states that effects or presence of substances in air, ground, or water will no longer be considered"
+    ],
+    "names": [],
+    "relationships": [
+     "concerns the EPA"
+    ],
+    "types": [
+     "report"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "1486dd08c385265f3ee511ed": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Report:” attributes the claim about President George H.W. Bush to an unspecified report, but the source does not identify that report.",
+   "evidence": [
+    "Report: President George H.W. Bush is in intensive care "
+   ],
+   "intended_target_description": "An unidentified report claiming that President George H.W. Bush was in intensive care.",
+   "occurrence_id": "reddit:post:8efpsu:0",
+   "retrieval_hints": {
+    "attributes": [
+     "claims that President George H.W. Bush is in intensive care"
+    ],
+    "names": [],
+    "relationships": [
+     "concerns President George H.W. Bush"
+    ],
+    "types": [
+     "report"
+    ]
+   },
+   "uncertainty_reason": "The context provides no title, publisher, author, or other information sufficient to establish which particular report is meant."
+  },
+  "185baa69571d00d8ee2ae138": {
+   "applicability": "applies",
+   "contextual_meaning": "“The full report” denotes the particular Mueller report whose summary was delivered to Congress.",
+   "evidence": [
+    "Mueller report summary delivered to Congress ",
+    "I'm interested to see the full report."
+   ],
+   "intended_target_description": "The Mueller report associated with the summary delivered to Congress.",
+   "occurrence_id": "reddit:comment:ejadks1:0",
+   "retrieval_hints": {
+    "attributes": [
+     "has a summary"
+    ],
+    "names": [
+     "Mueller report"
+    ],
+    "relationships": [
+     "summary delivered to Congress"
+    ],
+    "types": [
+     "report"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c4dd643166eecdd06d9b5452": {
+   "applicability": "applies",
+   "contextual_meaning": "The verb “report” means that whistleblowers communicate or state that they experienced negative effects; it is reporting in the general sense rather than the name of a particular report.",
+   "evidence": [
+    "About 80% report very negative effects on work and wages, and almost 50% very negative effects on family life."
+   ],
+   "intended_target_description": "The general concept of a report or reporting.",
+   "occurrence_id": "reddit:post:7yq4zf:5",
+   "retrieval_hints": {
+    "attributes": [
+     "communicating or stating experienced effects"
+    ],
+    "names": [
+     "report",
+     "reporting"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

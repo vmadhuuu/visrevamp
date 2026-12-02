@@ -1,0 +1,126 @@
+{
+ "checks": {},
+ "choices": {
+  "0bcecceed3bb3c3b7b7482ed": {
+   "decision": "select",
+   "entity_id": "Q7094949",
+   "evidence": [
+    "The Canadian province of Ontario may use a new system to elect its Members of Provincial Parliament (MPP) starting in 2011. A binding referendum on the question is to occur during the general elections on October 10 this year.",
+    "The Citizens' Assembly on Electoral Reform recommended on May 15, 2007 that Ontario will switch to Mixed member proportional"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-65633:2",
+   "reason": "The context identifies a specific 2007 Ontario vote on adopting mixed-member proportional representation, matching Ontario electoral reform referendum, 2007 (Q7094949)."
+  },
+  "2a87317291f91caee6c4ff3d": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "voted a double yes in referenda to the proposals over same-sex partnerships and the Schengen/Dublin bilateral agreements.",
+    "The referendum of allowing the registration of same-sex partnerships was widely welcomed with the people voting 58.03% Yes and 41.97% No."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-11211:3",
+   "reason": "The mention refers specifically to the Swiss referendum on registered same-sex partnerships. No supplied candidate represents that referendum; the 2008 Swiss referendums candidate is from the wrong year."
+  },
+  "363592e5ec928eac41949472": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "The Assembly has chosen Cuba's Council of State ever since the Socialist Cuban Constitution was approved by 97.7% of voters in a referendum in 1976."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-100310:4",
+   "reason": "The mention refers to the specific 1976 Cuban referendum approving the Socialist Cuban Constitution. None of the supplied candidates represents that event; Q43109 is only the general concept."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "198d87abe16e9a62960d66b7": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the specific 1976 referendum in which voters approved the Socialist Cuban Constitution, not referendums in general.",
+   "evidence": [
+    "The Assembly has chosen Cuba's Council of State ever since the Socialist Cuban Constitution was approved by 97.7% of voters in a ",
+    " in 1976."
+   ],
+   "intended_target_description": "The 1976 Cuban referendum approving the Socialist Cuban Constitution.",
+   "occurrence_id": "mewsli:en-100310:4",
+   "retrieval_hints": {
+    "attributes": [
+     "held in 1976",
+     "approved by 97.7% of voters"
+    ],
+    "names": [
+     "1976 Cuban constitutional referendum"
+    ],
+    "relationships": [
+     "concerned approval of the Socialist Cuban Constitution",
+     "held in Cuba"
+    ],
+    "types": [
+     "referendum",
+     "constitutional referendum"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5bee4a34eed8e60061c2fb42": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the particular binding Ontario referendum scheduled for the October 10, 2007 general election concerning a proposed change to mixed-member proportional representation.",
+   "evidence": [
+    "The Canadian province of Ontario may use a new system to elect its Members of Provincial Parliament (MPP) starting in 2011. A binding ",
+    " on the question is to occur during the general elections on October 10 this year.",
+    "The Citizens' Assembly on Electoral Reform recommended on May 15, 2007 that Ontario will switch to Mixed member proportional"
+   ],
+   "intended_target_description": "The Ontario electoral-reform referendum scheduled for October 10, 2007 on switching to mixed-member proportional representation.",
+   "occurrence_id": "mewsli:en-65633:2",
+   "retrieval_hints": {
+    "attributes": [
+     "scheduled for October 10, 2007",
+     "held during the Ontario general election"
+    ],
+    "names": [
+     "Ontario electoral reform referendum",
+     "Ontario referendum on mixed-member proportional representation"
+    ],
+    "relationships": [
+     "held in Ontario",
+     "concerned switching to mixed-member proportional representation",
+     "followed a recommendation by the Citizens' Assembly on Electoral Reform"
+    ],
+    "types": [
+     "binding referendum",
+     "electoral-reform referendum"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "c6b8ba00e93c0171e821ccc2": {
+   "applicability": "applies",
+   "contextual_meaning": "The mention denotes the specific Swiss vote on allowing registration of same-sex partnerships, one of the two referendums discussed in the article.",
+   "evidence": [
+    "voted a double yes in referenda to the proposals over same-sex partnerships and the Schengen/Dublin bilateral agreements.",
+    " of allowing the registration of same-sex partnerships was widely welcomed with the people voting 58.03% Yes and 41.97% No."
+   ],
+   "intended_target_description": "The Swiss referendum on allowing the registration of same-sex partnerships, approved with 58.03% voting Yes.",
+   "occurrence_id": "mewsli:en-11211:3",
+   "retrieval_hints": {
+    "attributes": [
+     "58.03% Yes",
+     "41.97% No"
+    ],
+    "names": [
+     "Swiss referendum on registered same-sex partnerships"
+    ],
+    "relationships": [
+     "concerned allowing the registration of same-sex partnerships",
+     "held in Switzerland"
+    ],
+    "types": [
+     "referendum"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

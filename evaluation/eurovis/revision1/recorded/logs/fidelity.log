@@ -1,0 +1,68 @@
+{
+ "all_clear": {
+  "n": 137,
+  "departures": 24,
+  "flagged": 28,
+  "true_positive": 21,
+  "false_positive": 7,
+  "false_negative": 3,
+  "true_negative": 106,
+  "recall": "21/24",
+  "recall_ci": [
+   0.69,
+   0.96
+  ],
+  "precision": "21/28",
+  "precision_ci": [
+   0.57,
+   0.87
+  ],
+  "false_positive_rate": "7/113",
+  "same_type_among_detected": "17/21",
+  "unanswered": 0
+ },
+ "authentic_clear": {
+  "n": 113,
+  "departures": 9,
+  "flagged": 11,
+  "true_positive": 6,
+  "false_positive": 5,
+  "false_negative": 3,
+  "true_negative": 99,
+  "recall": "6/9",
+  "recall_ci": [
+   0.35,
+   0.88
+  ],
+  "precision": "6/11",
+  "precision_ci": [
+   0.28,
+   0.79
+  ],
+  "false_positive_rate": "5/104",
+  "same_type_among_detected": "6/6",
+  "unanswered": 0
+ },
+ "constructed": {
+  "n": 24,
+  "departures": 15,
+  "flagged": 17,
+  "true_positive": 15,
+  "false_positive": 2,
+  "false_negative": 0,
+  "true_negative": 7,
+  "recall": "15/15",
+  "recall_ci": [
+   0.8,
+   1.0
+  ],
+  "precision": "15/17",
+  "precision_ci": [
+   0.66,
+   0.97
+  ],
+  "false_positive_rate": "2/9",
+  "same_type_among_detected": "11/15",
+  "unanswered": 0
+ }
+}

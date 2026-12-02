@@ -1,0 +1,196 @@
+{
+ "checks": {},
+ "choices": {
+  "4e1d6050fbea3c71efa2e487": {
+   "decision": "select",
+   "entity_id": "Q16198301",
+   "evidence": [
+    "Constituency: Derbyshire North East",
+    "04: Bolton",
+    "1892: Thomas Dolling Bolton"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:LB6PZHQO:4:9",
+   "reason": "The same chronological constituency row repeatedly identifies Bolton by the full name “Thomas Dolling Bolton,” matching the British politician candidate."
+  },
+  "8d47234823e0e2ffdd5bcf94": {
+   "decision": "select",
+   "entity_id": "Q16198301",
+   "evidence": [
+    "Constituency: Derbyshire North East",
+    "1886: Bolton",
+    "1892: Thomas Dolling Bolton"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:LB6PZHQO:4:2",
+   "reason": "The row repeatedly gives the full name “Thomas Dolling Bolton,” establishing that the abbreviated “Bolton” cell denotes the British politician candidate."
+  },
+  "a38ec5332df89b198bcae25e": {
+   "decision": "select",
+   "entity_id": "Q1364541",
+   "evidence": [
+    "Name: Bolton",
+    "Country: England",
+    "Population: 285,372"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mammotab:ZTTLBLL7:6:0",
+   "reason": "The table describes an English population unit, and the listed population identifies the metropolitan borough of Bolton rather than the smaller town or village candidates."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "2007d212fdc15deb1442e053": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The cell appears to denote a person surnamed Bolton in a chronological Stirlingshire constituency row, but the table provides no full name or caption establishing that person's identity.",
+   "evidence": [
+    "Constituency: Stirlingshire",
+    "89: Bolton",
+    "1886: Bolton",
+    "1892: Jacks"
+   ],
+   "intended_target_description": "An unidentified person surnamed Bolton associated with the Stirlingshire row during the entries headed 86, 1886, and 89.",
+   "occurrence_id": "mammotab:VEFX3OFM:10:5",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Bolton"
+    ],
+    "relationships": [
+     "associated with the Stirlingshire constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": "Only the surname is supplied, and the caption is empty; the row does not distinguish which person named Bolton is meant."
+  },
+  "66f2559efa7a714ee868d9f0": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The cell appears to denote a person surnamed Bolton in a chronological Stirlingshire constituency row, but the table provides no full name or caption establishing that person's identity.",
+   "evidence": [
+    "Constituency: Stirlingshire",
+    "86: Bolton",
+    "1886: Bolton",
+    "89: Bolton"
+   ],
+   "intended_target_description": "An unidentified person surnamed Bolton associated with the Stirlingshire row during the entries headed 86, 1886, and 89.",
+   "occurrence_id": "mammotab:VEFX3OFM:10:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Bolton"
+    ],
+    "relationships": [
+     "associated with the Stirlingshire constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": "Only the surname is supplied, and the caption is empty; the row does not distinguish which person named Bolton is meant."
+  },
+  "8bbb9f78525cb4c6e875a0ff": {
+   "applicability": "applies",
+   "contextual_meaning": "“Bolton” is an abbreviated surname reference to Thomas Dolling Bolton in the Derbyshire North East chronological row.",
+   "evidence": [
+    "Constituency: Derbyshire North East",
+    "1886: Bolton",
+    "column 4: Thomas Dolling Bolton",
+    "1892: Thomas Dolling Bolton"
+   ],
+   "intended_target_description": "Thomas Dolling Bolton, the person represented by the Bolton entries in the Derbyshire North East row.",
+   "occurrence_id": "mammotab:LB6PZHQO:4:2",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Thomas Dolling Bolton",
+     "Bolton"
+    ],
+    "relationships": [
+     "associated with the Derbyshire North East constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "95aa6d7fcf09d93f269c808b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Bolton” is an abbreviated surname reference to Thomas Dolling Bolton in the Derbyshire North East chronological row.",
+   "evidence": [
+    "Constituency: Derbyshire North East",
+    "04: Bolton",
+    "column 11: Thomas Dolling Bolton",
+    "1892: Thomas Dolling Bolton"
+   ],
+   "intended_target_description": "Thomas Dolling Bolton, the person represented by the Bolton entries in the Derbyshire North East row.",
+   "occurrence_id": "mammotab:LB6PZHQO:4:9",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Thomas Dolling Bolton",
+     "Bolton"
+    ],
+    "relationships": [
+     "associated with the Derbyshire North East constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9ee6da979ae5cd16d72e6e01": {
+   "applicability": "uncertain",
+   "contextual_meaning": "The cell appears to denote a person surnamed Bolton in a chronological Stirlingshire constituency row, but the table provides no full name or caption establishing that person's identity.",
+   "evidence": [
+    "Constituency: Stirlingshire",
+    "1886: Bolton",
+    "86: Bolton",
+    "89: Bolton"
+   ],
+   "intended_target_description": "An unidentified person surnamed Bolton associated with the Stirlingshire row during the entries headed 86, 1886, and 89.",
+   "occurrence_id": "mammotab:VEFX3OFM:10:3",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "Bolton"
+    ],
+    "relationships": [
+     "associated with the Stirlingshire constituency"
+    ],
+    "types": [
+     "person"
+    ]
+   },
+   "uncertainty_reason": "Only the surname is supplied, and the caption is empty; the row does not distinguish which person named Bolton is meant."
+  },
+  "c64e6c0ec6d651e784e51010": {
+   "applicability": "applies",
+   "contextual_meaning": "“Bolton” denotes the populated place in England listed with a population of 285,372.",
+   "evidence": [
+    "Name: Bolton",
+    "Country: England",
+    "Population: 285,372"
+   ],
+   "intended_target_description": "Bolton, the populated place in England identified in this table by the listed population of 285,372.",
+   "occurrence_id": "mammotab:ZTTLBLL7:6:0",
+   "retrieval_hints": {
+    "attributes": [
+     "in England",
+     "population listed as 285,372"
+    ],
+    "names": [
+     "Bolton"
+    ],
+    "relationships": [],
+    "types": [
+     "populated place"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

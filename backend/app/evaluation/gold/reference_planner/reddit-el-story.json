@@ -1,0 +1,119 @@
+{
+ "case_id": "reddit-el-story",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:comment:dscn15y:0": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q1318295",
+       "title": "Narrative"
+      },
+      "annotators": 1,
+      "surface": "story",
+      "start": 7,
+      "end": 12
+     }
+    ]
+   }
+  },
+  "reddit:comment:dt5hzls:1": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q38926",
+       "title": "News"
+      },
+      "annotators": 1,
+      "surface": "story",
+      "start": 60,
+      "end": 65
+     }
+    ]
+   }
+  },
+  "reddit:comment:duxt8rv:2": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q958511",
+     "title": "Story"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q958511",
+       "title": "Story"
+      },
+      "annotators": 2,
+      "surface": "story",
+      "start": 168,
+      "end": 173
+     }
+    ]
+   }
+  },
+  "reddit:comment:ej40l42:0": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q958511",
+       "title": "Story"
+      },
+      "annotators": 1,
+      "surface": "story",
+      "start": 25,
+      "end": 30
+     }
+    ]
+   }
+  },
+  "reddit:comment:ekm8lyb:1": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q958511",
+       "title": "Story"
+      },
+      "annotators": 1,
+      "surface": "story",
+      "start": 35,
+      "end": 40
+     }
+    ]
+   }
+  }
+ }
+}

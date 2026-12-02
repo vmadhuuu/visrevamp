@@ -1,0 +1,109 @@
+{
+ "case": "reddit-el-it",
+ "model": "gpt-5.6-sol",
+ "prompt_version": "intent-fidelity-v1",
+ "verdicts": {
+  "principle": {
+   "id": "principle",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k1": {
+   "id": "k1",
+   "verdict": "narrows_scope",
+   "reviewer_words": "in the comment or its thread",
+   "explanation": "Requiring the entity to be named in the immediately surrounding text excludes referents established elsewhere in the comment or thread."
+  },
+  "k2": {
+   "id": "k2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k3": {
+   "id": "k3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "k4": {
+   "id": "k4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "target": {
+   "id": "target",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r1": {
+   "id": "r1",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r2": {
+   "id": "r2",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r3": {
+   "id": "r3",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "r4": {
+   "id": "r4",
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  }
+ },
+ "statements": [
+  {
+   "id": "principle",
+   "statement": "Link each genuine pronoun “it” to the specific entity it denotes from the surrounding post or thread, leaving dummy, generic, indeterminate, or non-pronominal occurrences unlinked."
+  },
+  {
+   "id": "k1",
+   "statement": "Usage “it”: referring to something named locally: Link it to the specific entity named in the immediately surrounding text."
+  },
+  {
+   "id": "k2",
+   "statement": "Usage “it”: referring back through the title or thread: Identify the specific referent from the post title or preceding thread context and link to it."
+  },
+  {
+   "id": "k3",
+   "statement": "Usage “it’s”: dummy construction: Leave dummy uses unlinked because they have no specific referent."
+  },
+  {
+   "id": "k4",
+   "statement": "Usage “it” inside “prerequisite”: Leave it unlinked because it is not a pronoun mention."
+  },
+  {
+   "id": "target",
+   "statement": "The target: The specific person, group, organization, thing, or work to which the pronoun refers in the comment or its thread."
+  },
+  {
+   "id": "r1",
+   "statement": "The occurrence must be a genuine use of the pronoun “it”, rather than the character sequence appearing inside another word."
+  },
+  {
+   "id": "r2",
+   "statement": "Choose the specific entity (a person, group, organization, thing or work) that “it” refers to in the comment or its thread."
+  },
+  {
+   "id": "r3",
+   "statement": "Exclude dummy or generic uses in which “it” refers to nothing specific."
+  },
+  {
+   "id": "r4",
+   "statement": "Abstain when the referent cannot be established from the text."
+  }
+ ]
+}

@@ -1,0 +1,259 @@
+{
+ "checks": {},
+ "choices": {
+  "417b48a9bfca13ae15a85e10": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "There have been over 2000 nuclear explosions since 1945. [Here is a stunning video summarizing them all.](https://www.youtube.com/watch?v=LLCF7vPanrY)"
+   ],
+   "occurrence_id": "reddit:comment:eoo9nnp:2",
+   "reason": "The hyperlink identifies a particular YouTube work summarizing nuclear explosions, but that specific work is absent from the candidates."
+  },
+  "4f06bbcdafced12a6056799f": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: Satanic Temple statue unveiled at the Arkansas State Capitol ",
+    "Funny how both the Christians and Satanists in the video were all actually pretty decent about it while the senator was a total douchebag."
+   ],
+   "occurrence_id": "reddit:comment:e4cnjjj:2",
+   "reason": "The comment refers to the particular recording discussed by the thread, but no candidate represents that recording."
+  },
+  "6eee1b1fbd8b7510143aea38": {
+   "decision": "select",
+   "entity_id": "Q34508",
+   "evidence": [
+    "They arent vaccinated because they're destitute, not because they watched some video on youtube."
+   ],
+   "occurrence_id": "reddit:comment:eh6c2vf:7",
+   "reason": "“Some video” is nonspecific and does not identify a particular work, so the general video-recording concept applies."
+  },
+  "82d97ce159dd77ba66ff73a0": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "document_title: This Is Why Uma Thurman Is Angry ",
+    "click and watch the video of her crash in the Kill Bill set."
+   ],
+   "occurrence_id": "reddit:comment:dtoe2tm:3",
+   "reason": "The context identifies a particular recording of Uma Thurman's crash, but no candidate represents that specific recording."
+  },
+  "85803d7e9eed4f7d40f944f8": {
+   "decision": "select",
+   "entity_id": "Q34508",
+   "evidence": [
+    "I wouldn't be surprised if they have a full video of the killing."
+   ],
+   "occurrence_id": "reddit:comment:ebjh0tw:3",
+   "reason": "The recording is hypothetical and unspecified, so the general video-recording concept applies."
+  },
+  "b7935f9e01cf15736257eced": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "[Another video of the Japanese fans cleaning their seating area](https://streamable.com/6ky47)"
+   ],
+   "occurrence_id": "reddit:comment:e0y9zsy:3",
+   "reason": "The linked text denotes a particular Streamable recording, but that specific work is not among the candidates."
+  },
+  "f434fb79d4906b57de8363f0": {
+   "decision": "select",
+   "entity_id": "Q34508",
+   "evidence": [
+    "Would the kid of got charged with attempted burglary if there was no video?"
+   ],
+   "occurrence_id": "reddit:comment:dxdgx0h:1",
+   "reason": "This is a nonspecific reference to video evidence, so the general video-recording concept applies."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "09e323c8b7cf941797b16d77": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” is used generically for any recording that might have provided evidence; no particular recording is identified.",
+   "evidence": [
+    "Would the kid of got charged with attempted burglary if there was no ",
+    "video",
+    "? "
+   ],
+   "intended_target_description": "The general concept of a video recording.",
+   "occurrence_id": "reddit:comment:dxdgx0h:1",
+   "retrieval_hints": {
+    "attributes": [
+     "audiovisual recording"
+    ],
+    "names": [
+     "video",
+     "video recording"
+    ],
+    "relationships": [],
+    "types": [
+     "media concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "474e6200f46803e5bd0bf982": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” labels a particular linked work summarizing more than 2,000 nuclear explosions since 1945.",
+   "evidence": [
+    "There have been over 2000 nuclear explosions since 1945. [Here is a stunning ",
+    "video",
+    " summarizing them all.](https://www.youtube.com/watch?v=LLCF7vPanrY)"
+   ],
+   "intended_target_description": "The specific YouTube video at the supplied link that summarizes nuclear explosions since 1945.",
+   "occurrence_id": "reddit:comment:eoo9nnp:2",
+   "retrieval_hints": {
+    "attributes": [
+     "YouTube URL https://www.youtube.com/watch?v=LLCF7vPanrY",
+     "summarizes more than 2,000 nuclear explosions since 1945"
+    ],
+    "names": [
+     "video summarizing nuclear explosions since 1945"
+    ],
+    "relationships": [
+     "about nuclear explosions"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "526f7fc2972c77c781296068": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” denotes the particular recording being discussed in the thread, showing Christians, Satanists, and a senator at the Satanic Temple statue event.",
+   "evidence": [
+    "Satanic Temple statue unveiled at the Arkansas State Capitol ",
+    "Funny how both the Christians and Satanists in the ",
+    "video",
+    " were all actually pretty decent about it while the senator was a total douchebag."
+   ],
+   "intended_target_description": "The specific recording of the Satanic Temple statue unveiling at the Arkansas State Capitol discussed by the comment.",
+   "occurrence_id": "reddit:comment:e4cnjjj:2",
+   "retrieval_hints": {
+    "attributes": [
+     "depicts Christians, Satanists, and a senator"
+    ],
+    "names": [
+     "video of the Satanic Temple statue unveiling at the Arkansas State Capitol"
+    ],
+    "relationships": [
+     "about the Satanic Temple statue unveiling",
+     "associated with the Arkansas State Capitol"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "6a1278ac232e0f34b5ea2619": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” denotes a particular recording showing Uma Thurman's crash on the Kill Bill set.",
+   "evidence": [
+    "This Is Why Uma Thurman Is Angry ",
+    "click and watch the ",
+    "video",
+    " of her crash in the Kill Bill set."
+   ],
+   "intended_target_description": "The specific recording of Uma Thurman's crash while performing a stunt on the Kill Bill set.",
+   "occurrence_id": "reddit:comment:dtoe2tm:3",
+   "retrieval_hints": {
+    "attributes": [
+     "depicts a crash during a stunt"
+    ],
+    "names": [
+     "video of Uma Thurman's crash on the Kill Bill set"
+    ],
+    "relationships": [
+     "depicts Uma Thurman",
+     "associated with the Kill Bill set"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "7db7272663894566ff415b4a": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” labels a particular linked recording of Japanese fans cleaning their seating area.",
+   "evidence": [
+    "Another ",
+    "video",
+    " of the Japanese fans cleaning their seating area](https://streamable.com/6ky47)"
+   ],
+   "intended_target_description": "The specific Streamable recording showing Japanese fans cleaning their seating area after the match.",
+   "occurrence_id": "reddit:comment:e0y9zsy:3",
+   "retrieval_hints": {
+    "attributes": [
+     "Streamable URL https://streamable.com/6ky47",
+     "depicts fans cleaning a stadium seating area"
+    ],
+    "names": [
+     "video of the Japanese fans cleaning their seating area"
+    ],
+    "relationships": [
+     "depicts Japanese fans"
+    ],
+    "types": [
+     "video recording"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "d6ef671bb6456bfbea9a9a40": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” refers hypothetically to an unspecified complete recording of the killing, not to an established particular work.",
+   "evidence": [
+    "I wouldn't be surprised if they have a full ",
+    "video",
+    " of the killing."
+   ],
+   "intended_target_description": "The general concept of a video recording.",
+   "occurrence_id": "reddit:comment:ebjh0tw:3",
+   "retrieval_hints": {
+    "attributes": [
+     "audiovisual recording"
+    ],
+    "names": [
+     "video",
+     "video recording"
+    ],
+    "relationships": [],
+    "types": [
+     "media concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ffec93e51678cd4b30e138ec": {
+   "applicability": "applies",
+   "contextual_meaning": "“video” is a nonspecific reference to some YouTube recording rather than an identifiable work.",
+   "evidence": [
+    "not because they watched some ",
+    "video",
+    " on youtube."
+   ],
+   "intended_target_description": "The general concept of a video recording.",
+   "occurrence_id": "reddit:comment:eh6c2vf:7",
+   "retrieval_hints": {
+    "attributes": [
+     "audiovisual recording",
+     "potentially hosted on YouTube"
+    ],
+    "names": [
+     "video",
+     "video recording"
+    ],
+    "relationships": [],
+    "types": [
+     "media concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

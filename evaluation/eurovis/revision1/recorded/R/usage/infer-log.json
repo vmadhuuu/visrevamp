@@ -1,0 +1,3892 @@
+{
+ "cases": {
+  "reddit-el-video": {
+   "occurrences": 7,
+   "timing_seconds": {
+    "intent": 11.552,
+    "P1": 8.444,
+    "fidelity": 8.924,
+    "P2_stage": 17.747,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 6,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "withhold": 6,
+     "set_entity": 1
+    },
+    "contextual": {
+     "applies": 6,
+     "uncertain": 1,
+     "assessed": 7,
+     "selected": 1,
+     "abstained": 5
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 7,
+    "calls": 2,
+    "cached": 0,
+    "selected": 1,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 11.552,
+     "input_tokens": 1825.0,
+     "output_tokens": 890.0,
+     "reasoning_tokens": 400.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.442,
+     "input_tokens": 3975.0,
+     "output_tokens": 779.0,
+     "reasoning_tokens": 318.0,
+     "cached_input_tokens": 0.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 8.923,
+     "input_tokens": 975.0,
+     "output_tokens": 793.0,
+     "reasoning_tokens": 454.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 9.717,
+     "input_tokens": 2513.0,
+     "output_tokens": 1090.0,
+     "reasoning_tokens": 231.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 6.119,
+     "input_tokens": 4936.0,
+     "output_tokens": 590.0,
+     "reasoning_tokens": 126.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-game": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 14.161,
+    "P1": 9.222,
+    "fidelity": 7.114,
+    "P2_stage": 24.135,
+    "planning": 0.629
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 8,
+     "eligible": 2,
+     "no_change": 2
+    },
+    "proposed_changes": 2,
+    "actions": {
+     "withhold": 8,
+     "set_entity": 1,
+     "keep": 2,
+     "set_nil": 1
+    },
+    "contextual": {
+     "applies": 8,
+     "non_referential": 1,
+     "uncertain": 3,
+     "assessed": 12,
+     "selected": 3,
+     "abstained": 5
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 3,
+    "cached": 0,
+    "selected": 3,
+    "unanswered": 0,
+    "recovery_runs": 1,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 14.161,
+     "input_tokens": 2361.0,
+     "output_tokens": 1441.0,
+     "reasoning_tokens": 498.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.216,
+     "input_tokens": 4307.0,
+     "output_tokens": 845.0,
+     "reasoning_tokens": 369.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 7.111,
+     "input_tokens": 1106.0,
+     "output_tokens": 572.0,
+     "reasoning_tokens": 222.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 26.034,
+     "input_tokens": 5421.0,
+     "output_tokens": 2669.0,
+     "reasoning_tokens": 786.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 6.949,
+     "input_tokens": 7121.0,
+     "output_tokens": 773.0,
+     "reasoning_tokens": 65.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-him": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 9.818,
+    "P1": 7.652,
+    "fidelity": 2.754,
+    "P2_stage": 24.248,
+    "planning": 0.004
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 9,
+     "not_eligible": 3
+    },
+    "proposed_changes": 9,
+    "actions": {
+     "set_entity": 9,
+     "withhold": 3
+    },
+    "contextual": {
+     "applies": 10,
+     "uncertain": 2,
+     "assessed": 12,
+     "selected": 9,
+     "abstained": 1
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 4,
+    "cached": 0,
+    "selected": 9,
+    "unanswered": 0,
+    "recovery_runs": 1,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 9.817,
+     "input_tokens": 2373.0,
+     "output_tokens": 1008.0,
+     "reasoning_tokens": 420.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 7.652,
+     "input_tokens": 3963.0,
+     "output_tokens": 634.0,
+     "reasoning_tokens": 267.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 2.754,
+     "input_tokens": 909.0,
+     "output_tokens": 148.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 22.536,
+     "input_tokens": 4792.0,
+     "output_tokens": 2470.0,
+     "reasoning_tokens": 559.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 10.509,
+     "input_tokens": 9956.0,
+     "output_tokens": 1076.0,
+     "reasoning_tokens": 39.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-history": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 13.062,
+    "P1": 8.75,
+    "fidelity": 9.506,
+    "P2_stage": 30.356,
+    "planning": 0.004
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 4,
+     "eligible": 4,
+     "no_change": 4
+    },
+    "proposed_changes": 4,
+    "actions": {
+     "withhold": 4,
+     "set_entity": 3,
+     "set_nil": 1,
+     "keep": 4
+    },
+    "contextual": {
+     "applies": 10,
+     "non_referential": 1,
+     "uncertain": 1,
+     "assessed": 12,
+     "selected": 7,
+     "abstained": 3
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 5,
+    "cached": 0,
+    "selected": 7,
+    "unanswered": 0,
+    "recovery_runs": 3,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 13.061,
+     "input_tokens": 2497.0,
+     "output_tokens": 1200.0,
+     "reasoning_tokens": 516.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.748,
+     "input_tokens": 4199.0,
+     "output_tokens": 825.0,
+     "reasoning_tokens": 380.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 9.505,
+     "input_tokens": 1022.0,
+     "output_tokens": 858.0,
+     "reasoning_tokens": 405.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 18.041,
+     "input_tokens": 4907.0,
+     "output_tokens": 2055.0,
+     "reasoning_tokens": 386.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 15.302,
+     "input_tokens": 12757.0,
+     "output_tokens": 1281.0,
+     "reasoning_tokens": 162.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-it": {
+   "occurrences": 18,
+   "timing_seconds": {
+    "intent": 16.147,
+    "P1": 10.436,
+    "fidelity": 3.543,
+    "P2_stage": 41.648,
+    "planning": 0.432
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 11,
+     "no_change": 1,
+     "eligible": 5,
+     "not_applicable": 1
+    },
+    "proposed_changes": 5,
+    "actions": {
+     "withhold": 11,
+     "keep": 2,
+     "set_entity": 5
+    },
+    "contextual": {
+     "applies": 16,
+     "non_referential": 1,
+     "does_not_apply": 1,
+     "assessed": 18,
+     "selected": 5,
+     "abstained": 11
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 18,
+    "calls": 6,
+    "cached": 0,
+    "selected": 5,
+    "unanswered": 0,
+    "recovery_runs": 4,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 16.145,
+     "input_tokens": 3351.0,
+     "output_tokens": 1524.0,
+     "reasoning_tokens": 920.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.433,
+     "input_tokens": 4047.0,
+     "output_tokens": 878.0,
+     "reasoning_tokens": 461.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.543,
+     "input_tokens": 933.0,
+     "output_tokens": 167.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 3.0,
+     "seconds": 32.95,
+     "input_tokens": 7576.0,
+     "output_tokens": 3633.0,
+     "reasoning_tokens": 821.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 21.319,
+     "input_tokens": 18534.0,
+     "output_tokens": 2467.0,
+     "reasoning_tokens": 414.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-life": {
+   "occurrences": 9,
+   "timing_seconds": {
+    "intent": 9.475,
+    "P1": 8.392,
+    "fidelity": 7.353,
+    "P2_stage": 18.612,
+    "planning": 0.002
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 3,
+     "no_change": 2,
+     "eligible": 4
+    },
+    "proposed_changes": 4,
+    "actions": {
+     "withhold": 3,
+     "keep": 2,
+     "set_entity": 4
+    },
+    "contextual": {
+     "uncertain": 3,
+     "applies": 6,
+     "assessed": 9,
+     "selected": 6,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 9,
+    "calls": 3,
+    "cached": 0,
+    "selected": 6,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 9.474,
+     "input_tokens": 2004.0,
+     "output_tokens": 845.0,
+     "reasoning_tokens": 350.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.391,
+     "input_tokens": 4076.0,
+     "output_tokens": 832.0,
+     "reasoning_tokens": 292.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 7.35,
+     "input_tokens": 1022.0,
+     "output_tokens": 606.0,
+     "reasoning_tokens": 236.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 16.138,
+     "input_tokens": 4541.0,
+     "output_tokens": 1554.0,
+     "reasoning_tokens": 294.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 5.269,
+     "input_tokens": 5854.0,
+     "output_tokens": 567.0,
+     "reasoning_tokens": 41.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-love": {
+   "occurrences": 9,
+   "timing_seconds": {
+    "intent": 11.365,
+    "P1": 8.447,
+    "fidelity": 4.738,
+    "P2_stage": 17.599,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 6,
+     "no_change": 3
+    },
+    "proposed_changes": 6,
+    "actions": {
+     "set_entity": 6,
+     "keep": 3
+    },
+    "contextual": {
+     "applies": 9,
+     "assessed": 9,
+     "selected": 9,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 9,
+    "calls": 4,
+    "cached": 0,
+    "selected": 9,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 11.364,
+     "input_tokens": 1952.0,
+     "output_tokens": 1091.0,
+     "reasoning_tokens": 478.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.445,
+     "input_tokens": 4051.0,
+     "output_tokens": 809.0,
+     "reasoning_tokens": 370.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 4.737,
+     "input_tokens": 1006.0,
+     "output_tokens": 413.0,
+     "reasoning_tokens": 118.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 13.074,
+     "input_tokens": 4056.0,
+     "output_tokens": 1286.0,
+     "reasoning_tokens": 156.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 7.731,
+     "input_tokens": 8750.0,
+     "output_tokens": 654.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-man": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 9.968,
+    "P1": 8.358,
+    "fidelity": 12.412,
+    "P2_stage": 23.296,
+    "planning": 0.004
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 2,
+     "eligible": 6,
+     "not_eligible": 4
+    },
+    "proposed_changes": 6,
+    "actions": {
+     "keep": 2,
+     "set_entity": 6,
+     "withhold": 4
+    },
+    "contextual": {
+     "non_referential": 2,
+     "applies": 7,
+     "uncertain": 3,
+     "assessed": 12,
+     "selected": 6,
+     "abstained": 1
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 3,
+    "cached": 0,
+    "selected": 6,
+    "unanswered": 0,
+    "recovery_runs": 1,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 9.967,
+     "input_tokens": 2295.0,
+     "output_tokens": 1055.0,
+     "reasoning_tokens": 330.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.357,
+     "input_tokens": 4027.0,
+     "output_tokens": 792.0,
+     "reasoning_tokens": 328.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 12.411,
+     "input_tokens": 1020.0,
+     "output_tokens": 1112.0,
+     "reasoning_tokens": 840.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 21.748,
+     "input_tokens": 4674.0,
+     "output_tokens": 2520.0,
+     "reasoning_tokens": 556.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 6.249,
+     "input_tokens": 6547.0,
+     "output_tokens": 714.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-movie": {
+   "occurrences": 31,
+   "timing_seconds": {
+    "intent": 21.558,
+    "P1": 9.066,
+    "fidelity": 8.589,
+    "P2_stage": 28.924,
+    "planning": 0.012
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 16,
+     "eligible": 13,
+     "no_change": 2
+    },
+    "proposed_changes": 13,
+    "actions": {
+     "withhold": 16,
+     "set_entity": 13,
+     "keep": 2
+    },
+    "contextual": {
+     "uncertain": 5,
+     "applies": 26,
+     "assessed": 31,
+     "selected": 15,
+     "abstained": 11
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 31,
+    "calls": 8,
+    "cached": 0,
+    "selected": 15,
+    "unanswered": 0,
+    "recovery_runs": 4,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 21.557,
+     "input_tokens": 4791.0,
+     "output_tokens": 2161.0,
+     "reasoning_tokens": 1249.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.065,
+     "input_tokens": 4260.0,
+     "output_tokens": 797.0,
+     "reasoning_tokens": 337.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 8.588,
+     "input_tokens": 1030.0,
+     "output_tokens": 670.0,
+     "reasoning_tokens": 460.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 4.0,
+     "seconds": 50.884,
+     "input_tokens": 11256.0,
+     "output_tokens": 5629.0,
+     "reasoning_tokens": 1223.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 4.0,
+     "seconds": 26.307000000000002,
+     "input_tokens": 24220.0,
+     "output_tokens": 3038.0,
+     "reasoning_tokens": 322.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-they": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 15.177,
+    "P1": 11.898,
+    "fidelity": 3.191,
+    "P2_stage": 27.698,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 6,
+     "not_eligible": 6
+    },
+    "proposed_changes": 6,
+    "actions": {
+     "set_entity": 6,
+     "withhold": 6
+    },
+    "contextual": {
+     "applies": 10,
+     "uncertain": 2,
+     "assessed": 12,
+     "selected": 6,
+     "abstained": 4
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 4,
+    "cached": 0,
+    "selected": 6,
+    "unanswered": 0,
+    "recovery_runs": 2,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 15.177,
+     "input_tokens": 2333.0,
+     "output_tokens": 1398.0,
+     "reasoning_tokens": 678.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 11.897,
+     "input_tokens": 4027.0,
+     "output_tokens": 706.0,
+     "reasoning_tokens": 296.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.191,
+     "input_tokens": 948.0,
+     "output_tokens": 186.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 25.939,
+     "input_tokens": 4910.0,
+     "output_tokens": 2550.0,
+     "reasoning_tokens": 485.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 12.152000000000001,
+     "input_tokens": 10172.0,
+     "output_tokens": 1219.0,
+     "reasoning_tokens": 173.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-women": {
+   "occurrences": 18,
+   "timing_seconds": {
+    "intent": 17.717,
+    "P1": 10.55,
+    "fidelity": 10.15,
+    "P2_stage": 34.003,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 10,
+     "no_change": 7,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "withhold": 10,
+     "keep": 7,
+     "set_entity": 1
+    },
+    "contextual": {
+     "applies": 18,
+     "assessed": 18,
+     "selected": 8,
+     "abstained": 10
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 18,
+    "calls": 7,
+    "cached": 0,
+    "selected": 8,
+    "unanswered": 0,
+    "recovery_runs": 2,
+    "recovered": 1,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 17.716,
+     "input_tokens": 3237.0,
+     "output_tokens": 1717.0,
+     "reasoning_tokens": 917.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.549,
+     "input_tokens": 4097.0,
+     "output_tokens": 961.0,
+     "reasoning_tokens": 384.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 10.149,
+     "input_tokens": 1061.0,
+     "output_tokens": 858.0,
+     "reasoning_tokens": 453.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 3.0,
+     "seconds": 33.769999999999996,
+     "input_tokens": 7601.0,
+     "output_tokens": 3299.0,
+     "reasoning_tokens": 831.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 4.0,
+     "seconds": 23.614,
+     "input_tokens": 18865.0,
+     "output_tokens": 1926.0,
+     "reasoning_tokens": 319.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-years": {
+   "occurrences": 10,
+   "timing_seconds": {
+    "intent": 8.479,
+    "P1": 8.866,
+    "fidelity": 4.278,
+    "P2_stage": 17.053,
+    "planning": 0.003
+   },
+   "summary": {
+    "eligibility": {
+     "eligible": 6,
+     "no_change": 4
+    },
+    "proposed_changes": 6,
+    "actions": {
+     "set_entity": 6,
+     "keep": 4
+    },
+    "contextual": {
+     "applies": 10,
+     "assessed": 10,
+     "selected": 10,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 10,
+    "calls": 4,
+    "cached": 0,
+    "selected": 10,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 8.478,
+     "input_tokens": 2269.0,
+     "output_tokens": 790.0,
+     "reasoning_tokens": 308.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.864,
+     "input_tokens": 4070.0,
+     "output_tokens": 798.0,
+     "reasoning_tokens": 316.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 4.277,
+     "input_tokens": 986.0,
+     "output_tokens": 336.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 12.442,
+     "input_tokens": 4746.0,
+     "output_tokens": 1340.0,
+     "reasoning_tokens": 104.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 9.677,
+     "input_tokens": 12060.0,
+     "output_tokens": 728.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mammotab-liberal": {
+   "occurrences": 60,
+   "timing_seconds": {
+    "intent": 12.672,
+    "P1": 10.24,
+    "fidelity": 4.393,
+    "P2_stage": 30.013,
+    "planning": 0.463
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 43,
+     "eligible": 5,
+     "not_eligible": 12
+    },
+    "proposed_changes": 5,
+    "actions": {
+     "keep": 43,
+     "set_entity": 5,
+     "withhold": 12
+    },
+    "contextual": {
+     "applies": 48,
+     "uncertain": 12,
+     "assessed": 60,
+     "selected": 48,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 60,
+    "calls": 14,
+    "cached": 0,
+    "selected": 48,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 12.665,
+     "input_tokens": 5262.0,
+     "output_tokens": 1705.0,
+     "reasoning_tokens": 376.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.236,
+     "input_tokens": 3888.0,
+     "output_tokens": 816.0,
+     "reasoning_tokens": 338.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 4.393,
+     "input_tokens": 895.0,
+     "output_tokens": 250.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 8.0,
+     "seconds": 96.845,
+     "input_tokens": 21590.0,
+     "output_tokens": 12148.0,
+     "reasoning_tokens": 2772.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 6.0,
+     "seconds": 41.009,
+     "input_tokens": 45545.0,
+     "output_tokens": 4869.0,
+     "reasoning_tokens": 416.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mammotab-netherlands": {
+   "occurrences": 60,
+   "timing_seconds": {
+    "intent": 15.059,
+    "P1": 9.47,
+    "fidelity": 6.104,
+    "P2_stage": 24.265,
+    "planning": 0.012
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 51,
+     "not_eligible": 7,
+     "eligible": 2
+    },
+    "proposed_changes": 2,
+    "actions": {
+     "keep": 51,
+     "withhold": 7,
+     "set_entity": 2
+    },
+    "contextual": {
+     "applies": 53,
+     "uncertain": 7,
+     "assessed": 60,
+     "selected": 53,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 60,
+    "calls": 15,
+    "cached": 0,
+    "selected": 53,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 15.053,
+     "input_tokens": 5397.0,
+     "output_tokens": 1978.0,
+     "reasoning_tokens": 372.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.46,
+     "input_tokens": 4807.0,
+     "output_tokens": 815.0,
+     "reasoning_tokens": 365.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 6.103,
+     "input_tokens": 976.0,
+     "output_tokens": 469.0,
+     "reasoning_tokens": 134.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 8.0,
+     "seconds": 88.673,
+     "input_tokens": 22936.0,
+     "output_tokens": 9937.0,
+     "reasoning_tokens": 1659.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 7.0,
+     "seconds": 38.863,
+     "input_tokens": 50556.0,
+     "output_tokens": 4457.0,
+     "reasoning_tokens": 17.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mammotab-los-angeles": {
+   "occurrences": 40,
+   "timing_seconds": {
+    "intent": 11.675,
+    "P1": 7.246,
+    "fidelity": 3.75,
+    "P2_stage": 24.87,
+    "planning": 0.011
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 37,
+     "eligible": 3
+    },
+    "proposed_changes": 3,
+    "actions": {
+     "keep": 37,
+     "set_entity": 3
+    },
+    "contextual": {
+     "applies": 40,
+     "assessed": 40,
+     "selected": 40,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 40,
+    "calls": 10,
+    "cached": 0,
+    "selected": 40,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 11.674,
+     "input_tokens": 4470.0,
+     "output_tokens": 1422.0,
+     "reasoning_tokens": 394.0,
+     "cached_input_tokens": 0.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 7.244,
+     "input_tokens": 4440.0,
+     "output_tokens": 649.0,
+     "reasoning_tokens": 193.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.749,
+     "input_tokens": 909.0,
+     "output_tokens": 257.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 5.0,
+     "seconds": 63.410999999999994,
+     "input_tokens": 14940.0,
+     "output_tokens": 7783.0,
+     "reasoning_tokens": 1538.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 5.0,
+     "seconds": 28.829,
+     "input_tokens": 37831.0,
+     "output_tokens": 3579.0,
+     "reasoning_tokens": 53.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-president": {
+   "occurrences": 30,
+   "timing_seconds": {
+    "intent": 16.933,
+    "P1": 9.836,
+    "fidelity": 9.907,
+    "P2_stage": 36.577,
+    "planning": 0.018
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 9,
+     "eligible": 14,
+     "no_change": 7
+    },
+    "proposed_changes": 14,
+    "actions": {
+     "withhold": 9,
+     "set_entity": 14,
+     "keep": 7
+    },
+    "contextual": {
+     "uncertain": 3,
+     "applies": 27,
+     "assessed": 30,
+     "selected": 21,
+     "abstained": 6
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 30,
+    "calls": 8,
+    "cached": 0,
+    "selected": 21,
+    "unanswered": 0,
+    "recovery_runs": 4,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 16.931,
+     "input_tokens": 4429.0,
+     "output_tokens": 1771.0,
+     "reasoning_tokens": 874.0,
+     "cached_input_tokens": 4426.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.833,
+     "input_tokens": 4229.0,
+     "output_tokens": 933.0,
+     "reasoning_tokens": 307.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 9.906,
+     "input_tokens": 1084.0,
+     "output_tokens": 804.0,
+     "reasoning_tokens": 412.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 4.0,
+     "seconds": 61.457,
+     "input_tokens": 11204.0,
+     "output_tokens": 6647.0,
+     "reasoning_tokens": 1877.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 4.0,
+     "seconds": 32.696,
+     "input_tokens": 27511.0,
+     "output_tokens": 3362.0,
+     "reasoning_tokens": 846.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-his": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 15.172,
+    "P1": 10.879,
+    "fidelity": 6.459,
+    "P2_stage": 26.299,
+    "planning": 1.339
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 4,
+     "not_applicable": 2,
+     "eligible": 6
+    },
+    "proposed_changes": 6,
+    "actions": {
+     "withhold": 4,
+     "keep": 2,
+     "set_entity": 6
+    },
+    "contextual": {
+     "applies": 10,
+     "does_not_apply": 2,
+     "assessed": 12,
+     "selected": 6,
+     "abstained": 4
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 4,
+    "cached": 0,
+    "selected": 6,
+    "unanswered": 0,
+    "recovery_runs": 3,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 15.172,
+     "input_tokens": 2383.0,
+     "output_tokens": 1365.0,
+     "reasoning_tokens": 675.0,
+     "cached_input_tokens": 2380.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 10.878,
+     "input_tokens": 4076.0,
+     "output_tokens": 973.0,
+     "reasoning_tokens": 492.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 6.458,
+     "input_tokens": 991.0,
+     "output_tokens": 504.0,
+     "reasoning_tokens": 137.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 23.067,
+     "input_tokens": 5178.0,
+     "output_tokens": 2257.0,
+     "reasoning_tokens": 577.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 12.759,
+     "input_tokens": 10307.0,
+     "output_tokens": 1050.0,
+     "reasoning_tokens": 110.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-day": {
+   "occurrences": 9,
+   "timing_seconds": {
+    "intent": 10.789,
+    "P1": 9.54,
+    "fidelity": 7.882,
+    "P2_stage": 19.972,
+    "planning": 0.008
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 6,
+     "not_eligible": 3
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "keep": 6,
+     "withhold": 3
+    },
+    "contextual": {
+     "applies": 6,
+     "uncertain": 1,
+     "non_referential": 2,
+     "assessed": 9,
+     "selected": 4,
+     "abstained": 2
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 9,
+    "calls": 3,
+    "cached": 0,
+    "selected": 4,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 10.788,
+     "input_tokens": 2245.0,
+     "output_tokens": 1043.0,
+     "reasoning_tokens": 516.0,
+     "cached_input_tokens": 2242.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.538,
+     "input_tokens": 3995.0,
+     "output_tokens": 801.0,
+     "reasoning_tokens": 308.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 7.881,
+     "input_tokens": 1002.0,
+     "output_tokens": 602.0,
+     "reasoning_tokens": 332.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 16.944000000000003,
+     "input_tokens": 4762.0,
+     "output_tokens": 1590.0,
+     "reasoning_tokens": 407.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 1.0,
+     "seconds": 5.526,
+     "input_tokens": 6191.0,
+     "output_tokens": 549.0,
+     "reasoning_tokens": 44.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-kids": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 11.765,
+    "P1": 11.091,
+    "fidelity": 3.788,
+    "P2_stage": 32.198,
+    "planning": 0.004
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 11,
+     "no_change": 1
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "withhold": 11,
+     "keep": 1
+    },
+    "contextual": {
+     "applies": 11,
+     "non_referential": 1,
+     "assessed": 12,
+     "selected": 0,
+     "abstained": 11
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 5,
+    "cached": 0,
+    "selected": 0,
+    "unanswered": 0,
+    "recovery_runs": 6,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 11.763,
+     "input_tokens": 2348.0,
+     "output_tokens": 1102.0,
+     "reasoning_tokens": 453.0,
+     "cached_input_tokens": 2345.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 11.088,
+     "input_tokens": 4084.0,
+     "output_tokens": 959.0,
+     "reasoning_tokens": 380.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.787,
+     "input_tokens": 1066.0,
+     "output_tokens": 224.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 19.492,
+     "input_tokens": 5185.0,
+     "output_tokens": 1960.0,
+     "reasoning_tokens": 469.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 18.48,
+     "input_tokens": 17025.0,
+     "output_tokens": 1678.0,
+     "reasoning_tokens": 291.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "reddit-el-evidence": {
+   "occurrences": 12,
+   "timing_seconds": {
+    "intent": 13.406,
+    "P1": 8.743,
+    "fidelity": 7.765,
+    "P2_stage": 29.207,
+    "planning": 0.006
+   },
+   "summary": {
+    "eligibility": {
+     "not_eligible": 3,
+     "eligible": 9
+    },
+    "proposed_changes": 9,
+    "actions": {
+     "withhold": 3,
+     "set_entity": 9
+    },
+    "contextual": {
+     "applies": 12,
+     "assessed": 12,
+     "selected": 9,
+     "abstained": 3
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 12,
+    "calls": 5,
+    "cached": 0,
+    "selected": 9,
+    "unanswered": 0,
+    "recovery_runs": 2,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 13.405,
+     "input_tokens": 2687.0,
+     "output_tokens": 1269.0,
+     "reasoning_tokens": 653.0,
+     "cached_input_tokens": 2684.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.742,
+     "input_tokens": 4138.0,
+     "output_tokens": 805.0,
+     "reasoning_tokens": 328.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 7.763,
+     "input_tokens": 1011.0,
+     "output_tokens": 614.0,
+     "reasoning_tokens": 320.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 2.0,
+     "seconds": 22.604,
+     "input_tokens": 5201.0,
+     "output_tokens": 2409.0,
+     "reasoning_tokens": 504.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 14.745999999999999,
+     "input_tokens": 13832.0,
+     "output_tokens": 1285.0,
+     "reasoning_tokens": 139.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mammotab-armagh": {
+   "occurrences": 22,
+   "timing_seconds": {
+    "intent": 8.695,
+    "P1": 8.538,
+    "fidelity": 3.834,
+    "P2_stage": 28.698,
+    "planning": 0.005
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 6,
+     "eligible": 7,
+     "not_eligible": 9
+    },
+    "proposed_changes": 7,
+    "actions": {
+     "keep": 6,
+     "set_entity": 7,
+     "withhold": 9
+    },
+    "contextual": {
+     "applies": 13,
+     "uncertain": 9,
+     "assessed": 22,
+     "selected": 13,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 22,
+    "calls": 5,
+    "cached": 0,
+    "selected": 13,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 8.692,
+     "input_tokens": 2509.0,
+     "output_tokens": 988.0,
+     "reasoning_tokens": 274.0,
+     "cached_input_tokens": 2506.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 8.531,
+     "input_tokens": 4109.0,
+     "output_tokens": 578.0,
+     "reasoning_tokens": 161.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.834,
+     "input_tokens": 899.0,
+     "output_tokens": 257.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 3.0,
+     "seconds": 43.058,
+     "input_tokens": 8400.0,
+     "output_tokens": 5033.0,
+     "reasoning_tokens": 1245.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 2.0,
+     "seconds": 18.073,
+     "input_tokens": 11307.0,
+     "output_tokens": 1818.0,
+     "reasoning_tokens": 584.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mammotab-fargo": {
+   "occurrences": 19,
+   "timing_seconds": {
+    "intent": 9.798,
+    "P1": 9.745,
+    "fidelity": 3.16,
+    "P2_stage": 20.791,
+    "planning": 0.009
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 18,
+     "eligible": 1
+    },
+    "proposed_changes": 1,
+    "actions": {
+     "keep": 18,
+     "set_entity": 1
+    },
+    "contextual": {
+     "applies": 19,
+     "assessed": 19,
+     "selected": 19,
+     "abstained": 0
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 19,
+    "calls": 6,
+    "cached": 0,
+    "selected": 19,
+    "unanswered": 0,
+    "recovery_runs": 0,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "intent": {
+     "calls": 1.0,
+     "seconds": 9.796,
+     "input_tokens": 2303.0,
+     "output_tokens": 1070.0,
+     "reasoning_tokens": 380.0,
+     "cached_input_tokens": 2300.0
+    },
+    "P1": {
+     "calls": 1.0,
+     "seconds": 9.743,
+     "input_tokens": 4102.0,
+     "output_tokens": 861.0,
+     "reasoning_tokens": 336.0,
+     "cached_input_tokens": 3049.0
+    },
+    "fidelity": {
+     "calls": 1.0,
+     "seconds": 3.159,
+     "input_tokens": 901.0,
+     "output_tokens": 148.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2a": {
+     "calls": 3.0,
+     "seconds": 26.671,
+     "input_tokens": 7883.0,
+     "output_tokens": 3292.0,
+     "reasoning_tokens": 194.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 17.442999999999998,
+     "input_tokens": 16472.0,
+     "output_tokens": 1856.0,
+     "reasoning_tokens": 0.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  },
+  "mammotab-lincoln": {
+   "occurrences": 17,
+   "timing_seconds": {
+    "intent": 11.178,
+    "P1": 8.881,
+    "fidelity": 3.223,
+    "reused": true,
+    "P2_stage": 27.198,
+    "planning": 0.008
+   },
+   "summary": {
+    "eligibility": {
+     "no_change": 14,
+     "not_eligible": 3
+    },
+    "proposed_changes": 0,
+    "actions": {
+     "keep": 14,
+     "withhold": 3
+    },
+    "contextual": {
+     "applies": 17,
+     "assessed": 17,
+     "selected": 14,
+     "abstained": 3
+    }
+   },
+   "run": {
+    "status": "run",
+    "reason": "recorded provider: gpt-5.6-sol",
+    "model": "gpt-5.6-sol",
+    "prompt_versions": {
+     "assess": "contextual-assess-v2",
+     "select": "contextual-select-v2"
+    },
+    "assessed": 17,
+    "calls": 6,
+    "cached": 0,
+    "selected": 14,
+    "unanswered": 0,
+    "recovery_runs": 3,
+    "recovered": 0,
+    "re_inference": "full",
+    "checked": 0,
+    "kept": 0,
+    "kg_gaps": []
+   },
+   "tokens": {
+    "P2a": {
+     "calls": 1.0,
+     "seconds": 16.421,
+     "input_tokens": 3037.0,
+     "output_tokens": 1473.0,
+     "reasoning_tokens": 318.0,
+     "cached_input_tokens": 0.0
+    },
+    "P2b": {
+     "calls": 3.0,
+     "seconds": 16.683,
+     "input_tokens": 15662.0,
+     "output_tokens": 1603.0,
+     "reasoning_tokens": 78.0,
+     "cached_input_tokens": 0.0
+    }
+   },
+   "unsupported": []
+  }
+ },
+ "errors": {},
+ "condition": "R",
+ "model": "gpt-5.6-sol",
+ "started_at": "2026-11-21T02:12:06+00:00",
+ "host": {
+  "machine": "arm64",
+  "platform": "macOS-26.3-arm64-arm-64bit",
+  "python": "3.12.2"
+ },
+ "calls": [
+  {
+   "case": "reddit-el-video",
+   "stage": "intent",
+   "seconds": 11.552,
+   "input_tokens": 1825,
+   "output_tokens": 890,
+   "reasoning_tokens": 400,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-video",
+   "stage": "P1",
+   "seconds": 8.442,
+   "input_tokens": 3975,
+   "output_tokens": 779,
+   "reasoning_tokens": 318,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-video",
+   "stage": "fidelity",
+   "seconds": 8.923,
+   "input_tokens": 975,
+   "output_tokens": 793,
+   "reasoning_tokens": 454,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-video",
+   "stage": "P2a",
+   "seconds": 9.717,
+   "input_tokens": 2513,
+   "output_tokens": 1090,
+   "reasoning_tokens": 231,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-video",
+   "stage": "P2b",
+   "seconds": 6.119,
+   "input_tokens": 4936,
+   "output_tokens": 590,
+   "reasoning_tokens": 126,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-game",
+   "stage": "intent",
+   "seconds": 14.161,
+   "input_tokens": 2361,
+   "output_tokens": 1441,
+   "reasoning_tokens": 498,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-game",
+   "stage": "P1",
+   "seconds": 9.216,
+   "input_tokens": 4307,
+   "output_tokens": 845,
+   "reasoning_tokens": 369,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-game",
+   "stage": "fidelity",
+   "seconds": 7.111,
+   "input_tokens": 1106,
+   "output_tokens": 572,
+   "reasoning_tokens": 222,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-game",
+   "stage": "P2a",
+   "seconds": 11.094,
+   "input_tokens": 2354,
+   "output_tokens": 1153,
+   "reasoning_tokens": 426,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-game",
+   "stage": "P2a",
+   "seconds": 14.94,
+   "input_tokens": 3067,
+   "output_tokens": 1516,
+   "reasoning_tokens": 360,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-game",
+   "stage": "P2b",
+   "seconds": 6.949,
+   "input_tokens": 7121,
+   "output_tokens": 773,
+   "reasoning_tokens": 65,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "intent",
+   "seconds": 9.817,
+   "input_tokens": 2373,
+   "output_tokens": 1008,
+   "reasoning_tokens": 420,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "P1",
+   "seconds": 7.652,
+   "input_tokens": 3963,
+   "output_tokens": 634,
+   "reasoning_tokens": 267,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "fidelity",
+   "seconds": 2.754,
+   "input_tokens": 909,
+   "output_tokens": 148,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "P2a",
+   "seconds": 9.673,
+   "input_tokens": 2078,
+   "output_tokens": 912,
+   "reasoning_tokens": 249,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "P2a",
+   "seconds": 12.863,
+   "input_tokens": 2714,
+   "output_tokens": 1558,
+   "reasoning_tokens": 310,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "P2b",
+   "seconds": 3.492,
+   "input_tokens": 2672,
+   "output_tokens": 253,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-him",
+   "stage": "P2b",
+   "seconds": 7.017,
+   "input_tokens": 7284,
+   "output_tokens": 823,
+   "reasoning_tokens": 39,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "intent",
+   "seconds": 13.061,
+   "input_tokens": 2497,
+   "output_tokens": 1200,
+   "reasoning_tokens": 516,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "P1",
+   "seconds": 8.748,
+   "input_tokens": 4199,
+   "output_tokens": 825,
+   "reasoning_tokens": 380,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "fidelity",
+   "seconds": 9.505,
+   "input_tokens": 1022,
+   "output_tokens": 858,
+   "reasoning_tokens": 405,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "P2a",
+   "seconds": 6.365,
+   "input_tokens": 2174,
+   "output_tokens": 633,
+   "reasoning_tokens": 72,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "P2a",
+   "seconds": 11.676,
+   "input_tokens": 2733,
+   "output_tokens": 1422,
+   "reasoning_tokens": 314,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "P2b",
+   "seconds": 3.473,
+   "input_tokens": 2755,
+   "output_tokens": 188,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "P2b",
+   "seconds": 7.558,
+   "input_tokens": 7068,
+   "output_tokens": 810,
+   "reasoning_tokens": 94,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-history",
+   "stage": "P2b",
+   "seconds": 4.271,
+   "input_tokens": 2934,
+   "output_tokens": 283,
+   "reasoning_tokens": 68,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "intent",
+   "seconds": 16.145,
+   "input_tokens": 3351,
+   "output_tokens": 1524,
+   "reasoning_tokens": 920,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P1",
+   "seconds": 10.433,
+   "input_tokens": 4047,
+   "output_tokens": 878,
+   "reasoning_tokens": 461,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "fidelity",
+   "seconds": 3.543,
+   "input_tokens": 933,
+   "output_tokens": 167,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P2a",
+   "seconds": 5.393,
+   "input_tokens": 1825,
+   "output_tokens": 407,
+   "reasoning_tokens": 92,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P2a",
+   "seconds": 11.93,
+   "input_tokens": 2736,
+   "output_tokens": 1439,
+   "reasoning_tokens": 249,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P2a",
+   "seconds": 15.627,
+   "input_tokens": 3015,
+   "output_tokens": 1787,
+   "reasoning_tokens": 480,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P2b",
+   "seconds": 7.539,
+   "input_tokens": 6964,
+   "output_tokens": 872,
+   "reasoning_tokens": 114,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P2b",
+   "seconds": 7.89,
+   "input_tokens": 6677,
+   "output_tokens": 974,
+   "reasoning_tokens": 104,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-it",
+   "stage": "P2b",
+   "seconds": 5.89,
+   "input_tokens": 4893,
+   "output_tokens": 621,
+   "reasoning_tokens": 196,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-life",
+   "stage": "intent",
+   "seconds": 9.474,
+   "input_tokens": 2004,
+   "output_tokens": 845,
+   "reasoning_tokens": 350,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-life",
+   "stage": "P1",
+   "seconds": 8.391,
+   "input_tokens": 4076,
+   "output_tokens": 832,
+   "reasoning_tokens": 292,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-life",
+   "stage": "fidelity",
+   "seconds": 7.35,
+   "input_tokens": 1022,
+   "output_tokens": 606,
+   "reasoning_tokens": 236,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-life",
+   "stage": "P2a",
+   "seconds": 5.367,
+   "input_tokens": 1685,
+   "output_tokens": 326,
+   "reasoning_tokens": 132,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-life",
+   "stage": "P2a",
+   "seconds": 10.771,
+   "input_tokens": 2856,
+   "output_tokens": 1228,
+   "reasoning_tokens": 162,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-life",
+   "stage": "P2b",
+   "seconds": 5.269,
+   "input_tokens": 5854,
+   "output_tokens": 567,
+   "reasoning_tokens": 41,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "intent",
+   "seconds": 11.364,
+   "input_tokens": 1952,
+   "output_tokens": 1091,
+   "reasoning_tokens": 478,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "P1",
+   "seconds": 8.445,
+   "input_tokens": 4051,
+   "output_tokens": 809,
+   "reasoning_tokens": 370,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "fidelity",
+   "seconds": 4.737,
+   "input_tokens": 1006,
+   "output_tokens": 413,
+   "reasoning_tokens": 118,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "P2a",
+   "seconds": 2.98,
+   "input_tokens": 1569,
+   "output_tokens": 139,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "P2a",
+   "seconds": 10.094,
+   "input_tokens": 2487,
+   "output_tokens": 1147,
+   "reasoning_tokens": 156,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "P2b",
+   "seconds": 2.469,
+   "input_tokens": 1813,
+   "output_tokens": 94,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-love",
+   "stage": "P2b",
+   "seconds": 5.262,
+   "input_tokens": 6937,
+   "output_tokens": 560,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-man",
+   "stage": "intent",
+   "seconds": 9.967,
+   "input_tokens": 2295,
+   "output_tokens": 1055,
+   "reasoning_tokens": 330,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-man",
+   "stage": "P1",
+   "seconds": 8.357,
+   "input_tokens": 4027,
+   "output_tokens": 792,
+   "reasoning_tokens": 328,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-man",
+   "stage": "fidelity",
+   "seconds": 12.411,
+   "input_tokens": 1020,
+   "output_tokens": 1112,
+   "reasoning_tokens": 840,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-man",
+   "stage": "P2a",
+   "seconds": 7.842,
+   "input_tokens": 2042,
+   "output_tokens": 793,
+   "reasoning_tokens": 157,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-man",
+   "stage": "P2a",
+   "seconds": 13.906,
+   "input_tokens": 2632,
+   "output_tokens": 1727,
+   "reasoning_tokens": 399,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-man",
+   "stage": "P2b",
+   "seconds": 6.249,
+   "input_tokens": 6547,
+   "output_tokens": 714,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "intent",
+   "seconds": 21.557,
+   "input_tokens": 4791,
+   "output_tokens": 2161,
+   "reasoning_tokens": 1249,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P1",
+   "seconds": 9.065,
+   "input_tokens": 4260,
+   "output_tokens": 797,
+   "reasoning_tokens": 337,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "fidelity",
+   "seconds": 8.588,
+   "input_tokens": 1030,
+   "output_tokens": 670,
+   "reasoning_tokens": 460,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2a",
+   "seconds": 11.237,
+   "input_tokens": 2592,
+   "output_tokens": 1196,
+   "reasoning_tokens": 206,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2a",
+   "seconds": 12.277,
+   "input_tokens": 2794,
+   "output_tokens": 1447,
+   "reasoning_tokens": 331,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2a",
+   "seconds": 12.897,
+   "input_tokens": 3020,
+   "output_tokens": 1399,
+   "reasoning_tokens": 272,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2a",
+   "seconds": 14.473,
+   "input_tokens": 2850,
+   "output_tokens": 1587,
+   "reasoning_tokens": 414,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2b",
+   "seconds": 3.194,
+   "input_tokens": 2446,
+   "output_tokens": 193,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2b",
+   "seconds": 7.165,
+   "input_tokens": 6864,
+   "output_tokens": 878,
+   "reasoning_tokens": 94,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2b",
+   "seconds": 7.874,
+   "input_tokens": 7706,
+   "output_tokens": 1022,
+   "reasoning_tokens": 79,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-movie",
+   "stage": "P2b",
+   "seconds": 8.074,
+   "input_tokens": 7204,
+   "output_tokens": 945,
+   "reasoning_tokens": 149,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "intent",
+   "seconds": 15.177,
+   "input_tokens": 2333,
+   "output_tokens": 1398,
+   "reasoning_tokens": 678,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "P1",
+   "seconds": 11.897,
+   "input_tokens": 4027,
+   "output_tokens": 706,
+   "reasoning_tokens": 296,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "fidelity",
+   "seconds": 3.191,
+   "input_tokens": 948,
+   "output_tokens": 186,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "P2a",
+   "seconds": 10.448,
+   "input_tokens": 2147,
+   "output_tokens": 922,
+   "reasoning_tokens": 199,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "P2a",
+   "seconds": 15.491,
+   "input_tokens": 2763,
+   "output_tokens": 1628,
+   "reasoning_tokens": 286,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "P2b",
+   "seconds": 4.413,
+   "input_tokens": 2729,
+   "output_tokens": 314,
+   "reasoning_tokens": 72,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-they",
+   "stage": "P2b",
+   "seconds": 7.739,
+   "input_tokens": 7443,
+   "output_tokens": 905,
+   "reasoning_tokens": 101,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "intent",
+   "seconds": 17.716,
+   "input_tokens": 3237,
+   "output_tokens": 1717,
+   "reasoning_tokens": 917,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P1",
+   "seconds": 10.549,
+   "input_tokens": 4097,
+   "output_tokens": 961,
+   "reasoning_tokens": 384,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "fidelity",
+   "seconds": 10.149,
+   "input_tokens": 1061,
+   "output_tokens": 858,
+   "reasoning_tokens": 453,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2a",
+   "seconds": 5.723,
+   "input_tokens": 1859,
+   "output_tokens": 403,
+   "reasoning_tokens": 114,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2a",
+   "seconds": 12.401,
+   "input_tokens": 2925,
+   "output_tokens": 1295,
+   "reasoning_tokens": 244,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2a",
+   "seconds": 15.646,
+   "input_tokens": 2817,
+   "output_tokens": 1601,
+   "reasoning_tokens": 473,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2b",
+   "seconds": 4.393,
+   "input_tokens": 2690,
+   "output_tokens": 240,
+   "reasoning_tokens": 45,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2b",
+   "seconds": 7.415,
+   "input_tokens": 7151,
+   "output_tokens": 704,
+   "reasoning_tokens": 67,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2b",
+   "seconds": 8.017,
+   "input_tokens": 6654,
+   "output_tokens": 808,
+   "reasoning_tokens": 147,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-women",
+   "stage": "P2b",
+   "seconds": 3.789,
+   "input_tokens": 2370,
+   "output_tokens": 174,
+   "reasoning_tokens": 60,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "intent",
+   "seconds": 8.478,
+   "input_tokens": 2269,
+   "output_tokens": 790,
+   "reasoning_tokens": 308,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "P1",
+   "seconds": 8.864,
+   "input_tokens": 4070,
+   "output_tokens": 798,
+   "reasoning_tokens": 316,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "fidelity",
+   "seconds": 4.277,
+   "input_tokens": 986,
+   "output_tokens": 336,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "P2a",
+   "seconds": 3.95,
+   "input_tokens": 1853,
+   "output_tokens": 290,
+   "reasoning_tokens": 39,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "P2a",
+   "seconds": 8.492,
+   "input_tokens": 2893,
+   "output_tokens": 1050,
+   "reasoning_tokens": 65,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "P2b",
+   "seconds": 3.333,
+   "input_tokens": 3118,
+   "output_tokens": 159,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-years",
+   "stage": "P2b",
+   "seconds": 6.344,
+   "input_tokens": 8942,
+   "output_tokens": 569,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "intent",
+   "seconds": 12.665,
+   "input_tokens": 5262,
+   "output_tokens": 1705,
+   "reasoning_tokens": 376,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P1",
+   "seconds": 10.236,
+   "input_tokens": 3888,
+   "output_tokens": 816,
+   "reasoning_tokens": 338,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "fidelity",
+   "seconds": 4.393,
+   "input_tokens": 895,
+   "output_tokens": 250,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 8.293,
+   "input_tokens": 2045,
+   "output_tokens": 834,
+   "reasoning_tokens": 118,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 9.83,
+   "input_tokens": 2672,
+   "output_tokens": 1304,
+   "reasoning_tokens": 213,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 10.625,
+   "input_tokens": 2675,
+   "output_tokens": 1433,
+   "reasoning_tokens": 223,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 11.986,
+   "input_tokens": 2973,
+   "output_tokens": 1702,
+   "reasoning_tokens": 297,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 12.924,
+   "input_tokens": 2719,
+   "output_tokens": 1602,
+   "reasoning_tokens": 373,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 12.992,
+   "input_tokens": 2725,
+   "output_tokens": 1568,
+   "reasoning_tokens": 396,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 14.31,
+   "input_tokens": 3030,
+   "output_tokens": 1809,
+   "reasoning_tokens": 511,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2a",
+   "seconds": 15.885,
+   "input_tokens": 2751,
+   "output_tokens": 1896,
+   "reasoning_tokens": 641,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2b",
+   "seconds": 5.8,
+   "input_tokens": 7625,
+   "output_tokens": 711,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2b",
+   "seconds": 6.537,
+   "input_tokens": 7628,
+   "output_tokens": 796,
+   "reasoning_tokens": 90,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2b",
+   "seconds": 6.643,
+   "input_tokens": 7582,
+   "output_tokens": 744,
+   "reasoning_tokens": 40,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2b",
+   "seconds": 6.92,
+   "input_tokens": 7681,
+   "output_tokens": 800,
+   "reasoning_tokens": 41,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2b",
+   "seconds": 7.192,
+   "input_tokens": 7504,
+   "output_tokens": 901,
+   "reasoning_tokens": 87,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-liberal",
+   "stage": "P2b",
+   "seconds": 7.917,
+   "input_tokens": 7525,
+   "output_tokens": 917,
+   "reasoning_tokens": 158,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "intent",
+   "seconds": 15.053,
+   "input_tokens": 5397,
+   "output_tokens": 1978,
+   "reasoning_tokens": 372,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P1",
+   "seconds": 9.46,
+   "input_tokens": 4807,
+   "output_tokens": 815,
+   "reasoning_tokens": 365,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "fidelity",
+   "seconds": 6.103,
+   "input_tokens": 976,
+   "output_tokens": 469,
+   "reasoning_tokens": 134,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 8.574,
+   "input_tokens": 2740,
+   "output_tokens": 1132,
+   "reasoning_tokens": 99,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 8.916,
+   "input_tokens": 2793,
+   "output_tokens": 1123,
+   "reasoning_tokens": 107,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 9.803,
+   "input_tokens": 2840,
+   "output_tokens": 1110,
+   "reasoning_tokens": 86,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 10.777,
+   "input_tokens": 2375,
+   "output_tokens": 947,
+   "reasoning_tokens": 336,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 11.663,
+   "input_tokens": 3043,
+   "output_tokens": 1319,
+   "reasoning_tokens": 126,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 12.446,
+   "input_tokens": 2831,
+   "output_tokens": 1420,
+   "reasoning_tokens": 254,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 12.78,
+   "input_tokens": 2985,
+   "output_tokens": 1410,
+   "reasoning_tokens": 314,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2a",
+   "seconds": 13.714,
+   "input_tokens": 3329,
+   "output_tokens": 1476,
+   "reasoning_tokens": 337,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 4.099,
+   "input_tokens": 5137,
+   "output_tokens": 380,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 5.206,
+   "input_tokens": 7309,
+   "output_tokens": 601,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 5.39,
+   "input_tokens": 7328,
+   "output_tokens": 606,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 5.648,
+   "input_tokens": 7383,
+   "output_tokens": 610,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 5.783,
+   "input_tokens": 7667,
+   "output_tokens": 655,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 5.914,
+   "input_tokens": 7656,
+   "output_tokens": 697,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-netherlands",
+   "stage": "P2b",
+   "seconds": 6.823,
+   "input_tokens": 8076,
+   "output_tokens": 908,
+   "reasoning_tokens": 17,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "intent",
+   "seconds": 11.674,
+   "input_tokens": 4470,
+   "output_tokens": 1422,
+   "reasoning_tokens": 394,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P1",
+   "seconds": 7.244,
+   "input_tokens": 4440,
+   "output_tokens": 649,
+   "reasoning_tokens": 193,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "fidelity",
+   "seconds": 3.749,
+   "input_tokens": 909,
+   "output_tokens": 257,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2a",
+   "seconds": 11.269,
+   "input_tokens": 3027,
+   "output_tokens": 1448,
+   "reasoning_tokens": 284,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2a",
+   "seconds": 11.479,
+   "input_tokens": 2903,
+   "output_tokens": 1476,
+   "reasoning_tokens": 194,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2a",
+   "seconds": 13.08,
+   "input_tokens": 3140,
+   "output_tokens": 1687,
+   "reasoning_tokens": 274,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2a",
+   "seconds": 13.552,
+   "input_tokens": 2787,
+   "output_tokens": 1549,
+   "reasoning_tokens": 351,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2a",
+   "seconds": 14.031,
+   "input_tokens": 3083,
+   "output_tokens": 1623,
+   "reasoning_tokens": 435,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2b",
+   "seconds": 5.274,
+   "input_tokens": 8616,
+   "output_tokens": 661,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2b",
+   "seconds": 5.716,
+   "input_tokens": 6714,
+   "output_tokens": 683,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2b",
+   "seconds": 5.805,
+   "input_tokens": 6915,
+   "output_tokens": 710,
+   "reasoning_tokens": 28,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2b",
+   "seconds": 5.867,
+   "input_tokens": 7421,
+   "output_tokens": 823,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-los-angeles",
+   "stage": "P2b",
+   "seconds": 6.167,
+   "input_tokens": 8165,
+   "output_tokens": 702,
+   "reasoning_tokens": 25,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "intent",
+   "seconds": 16.931,
+   "input_tokens": 4429,
+   "output_tokens": 1771,
+   "reasoning_tokens": 874,
+   "cached_input_tokens": 4426
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P1",
+   "seconds": 9.833,
+   "input_tokens": 4229,
+   "output_tokens": 933,
+   "reasoning_tokens": 307,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "fidelity",
+   "seconds": 9.906,
+   "input_tokens": 1084,
+   "output_tokens": 804,
+   "reasoning_tokens": 412,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2a",
+   "seconds": 11.781,
+   "input_tokens": 2933,
+   "output_tokens": 1286,
+   "reasoning_tokens": 252,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2a",
+   "seconds": 13.274,
+   "input_tokens": 2455,
+   "output_tokens": 1256,
+   "reasoning_tokens": 345,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2a",
+   "seconds": 15.814,
+   "input_tokens": 2858,
+   "output_tokens": 1754,
+   "reasoning_tokens": 411,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2a",
+   "seconds": 20.588,
+   "input_tokens": 2958,
+   "output_tokens": 2351,
+   "reasoning_tokens": 869,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2b",
+   "seconds": 7.233,
+   "input_tokens": 3700,
+   "output_tokens": 586,
+   "reasoning_tokens": 285,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2b",
+   "seconds": 7.524,
+   "input_tokens": 8124,
+   "output_tokens": 755,
+   "reasoning_tokens": 27,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2b",
+   "seconds": 8.361,
+   "input_tokens": 8106,
+   "output_tokens": 984,
+   "reasoning_tokens": 197,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-president",
+   "stage": "P2b",
+   "seconds": 9.578,
+   "input_tokens": 7581,
+   "output_tokens": 1037,
+   "reasoning_tokens": 337,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "intent",
+   "seconds": 15.172,
+   "input_tokens": 2383,
+   "output_tokens": 1365,
+   "reasoning_tokens": 675,
+   "cached_input_tokens": 2380
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "P1",
+   "seconds": 10.878,
+   "input_tokens": 4076,
+   "output_tokens": 973,
+   "reasoning_tokens": 492,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "fidelity",
+   "seconds": 6.458,
+   "input_tokens": 991,
+   "output_tokens": 504,
+   "reasoning_tokens": 137,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "P2a",
+   "seconds": 8.929,
+   "input_tokens": 2269,
+   "output_tokens": 770,
+   "reasoning_tokens": 271,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "P2a",
+   "seconds": 14.138,
+   "input_tokens": 2909,
+   "output_tokens": 1487,
+   "reasoning_tokens": 306,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "P2b",
+   "seconds": 4.393,
+   "input_tokens": 2650,
+   "output_tokens": 215,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-his",
+   "stage": "P2b",
+   "seconds": 8.366,
+   "input_tokens": 7657,
+   "output_tokens": 835,
+   "reasoning_tokens": 110,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-day",
+   "stage": "intent",
+   "seconds": 10.788,
+   "input_tokens": 2245,
+   "output_tokens": 1043,
+   "reasoning_tokens": 516,
+   "cached_input_tokens": 2242
+  },
+  {
+   "case": "reddit-el-day",
+   "stage": "P1",
+   "seconds": 9.538,
+   "input_tokens": 3995,
+   "output_tokens": 801,
+   "reasoning_tokens": 308,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-day",
+   "stage": "fidelity",
+   "seconds": 7.881,
+   "input_tokens": 1002,
+   "output_tokens": 602,
+   "reasoning_tokens": 332,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-day",
+   "stage": "P2a",
+   "seconds": 4.865,
+   "input_tokens": 1748,
+   "output_tokens": 293,
+   "reasoning_tokens": 71,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-day",
+   "stage": "P2a",
+   "seconds": 12.079,
+   "input_tokens": 3014,
+   "output_tokens": 1297,
+   "reasoning_tokens": 336,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-day",
+   "stage": "P2b",
+   "seconds": 5.526,
+   "input_tokens": 6191,
+   "output_tokens": 549,
+   "reasoning_tokens": 44,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "intent",
+   "seconds": 11.763,
+   "input_tokens": 2348,
+   "output_tokens": 1102,
+   "reasoning_tokens": 453,
+   "cached_input_tokens": 2345
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "P1",
+   "seconds": 11.088,
+   "input_tokens": 4084,
+   "output_tokens": 959,
+   "reasoning_tokens": 380,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "fidelity",
+   "seconds": 3.787,
+   "input_tokens": 1066,
+   "output_tokens": 224,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "P2a",
+   "seconds": 6.268,
+   "input_tokens": 2223,
+   "output_tokens": 593,
+   "reasoning_tokens": 86,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "P2a",
+   "seconds": 13.224,
+   "input_tokens": 2962,
+   "output_tokens": 1367,
+   "reasoning_tokens": 383,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "P2b",
+   "seconds": 4.371,
+   "input_tokens": 3660,
+   "output_tokens": 338,
+   "reasoning_tokens": 68,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "P2b",
+   "seconds": 6.721,
+   "input_tokens": 6673,
+   "output_tokens": 744,
+   "reasoning_tokens": 127,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-kids",
+   "stage": "P2b",
+   "seconds": 7.388,
+   "input_tokens": 6692,
+   "output_tokens": 596,
+   "reasoning_tokens": 96,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "intent",
+   "seconds": 13.405,
+   "input_tokens": 2687,
+   "output_tokens": 1269,
+   "reasoning_tokens": 653,
+   "cached_input_tokens": 2684
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "P1",
+   "seconds": 8.742,
+   "input_tokens": 4138,
+   "output_tokens": 805,
+   "reasoning_tokens": 328,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "fidelity",
+   "seconds": 7.763,
+   "input_tokens": 1011,
+   "output_tokens": 614,
+   "reasoning_tokens": 320,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "P2a",
+   "seconds": 8.338,
+   "input_tokens": 2175,
+   "output_tokens": 806,
+   "reasoning_tokens": 173,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "P2a",
+   "seconds": 14.266,
+   "input_tokens": 3026,
+   "output_tokens": 1603,
+   "reasoning_tokens": 331,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "P2b",
+   "seconds": 4.782,
+   "input_tokens": 4411,
+   "output_tokens": 383,
+   "reasoning_tokens": 29,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "P2b",
+   "seconds": 7.02,
+   "input_tokens": 7362,
+   "output_tokens": 761,
+   "reasoning_tokens": 75,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "reddit-el-evidence",
+   "stage": "P2b",
+   "seconds": 2.944,
+   "input_tokens": 2059,
+   "output_tokens": 141,
+   "reasoning_tokens": 35,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "intent",
+   "seconds": 8.692,
+   "input_tokens": 2509,
+   "output_tokens": 988,
+   "reasoning_tokens": 274,
+   "cached_input_tokens": 2506
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "P1",
+   "seconds": 8.531,
+   "input_tokens": 4109,
+   "output_tokens": 578,
+   "reasoning_tokens": 161,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "fidelity",
+   "seconds": 3.834,
+   "input_tokens": 899,
+   "output_tokens": 257,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "P2a",
+   "seconds": 13.795,
+   "input_tokens": 2478,
+   "output_tokens": 1455,
+   "reasoning_tokens": 500,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "P2a",
+   "seconds": 14.567,
+   "input_tokens": 3124,
+   "output_tokens": 1720,
+   "reasoning_tokens": 402,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "P2a",
+   "seconds": 14.696,
+   "input_tokens": 2798,
+   "output_tokens": 1858,
+   "reasoning_tokens": 343,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "P2b",
+   "seconds": 6.48,
+   "input_tokens": 4588,
+   "output_tokens": 585,
+   "reasoning_tokens": 95,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-armagh",
+   "stage": "P2b",
+   "seconds": 11.593,
+   "input_tokens": 6719,
+   "output_tokens": 1233,
+   "reasoning_tokens": 489,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "intent",
+   "seconds": 9.796,
+   "input_tokens": 2303,
+   "output_tokens": 1070,
+   "reasoning_tokens": 380,
+   "cached_input_tokens": 2300
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P1",
+   "seconds": 9.743,
+   "input_tokens": 4102,
+   "output_tokens": 861,
+   "reasoning_tokens": 336,
+   "cached_input_tokens": 3049
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "fidelity",
+   "seconds": 3.159,
+   "input_tokens": 901,
+   "output_tokens": 148,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P2a",
+   "seconds": 6.095,
+   "input_tokens": 2023,
+   "output_tokens": 522,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P2a",
+   "seconds": 10.272,
+   "input_tokens": 2947,
+   "output_tokens": 1388,
+   "reasoning_tokens": 68,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P2a",
+   "seconds": 10.304,
+   "input_tokens": 2913,
+   "output_tokens": 1382,
+   "reasoning_tokens": 126,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P2b",
+   "seconds": 3.79,
+   "input_tokens": 3166,
+   "output_tokens": 301,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P2b",
+   "seconds": 6.477,
+   "input_tokens": 6679,
+   "output_tokens": 789,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-fargo",
+   "stage": "P2b",
+   "seconds": 7.176,
+   "input_tokens": 6627,
+   "output_tokens": 766,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-lincoln",
+   "stage": "P2a",
+   "seconds": 16.421,
+   "input_tokens": 3037,
+   "output_tokens": 1473,
+   "reasoning_tokens": 318,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-lincoln",
+   "stage": "P2b",
+   "seconds": 2.816,
+   "input_tokens": 1811,
+   "output_tokens": 108,
+   "reasoning_tokens": 0,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-lincoln",
+   "stage": "P2b",
+   "seconds": 6.583,
+   "input_tokens": 6896,
+   "output_tokens": 733,
+   "reasoning_tokens": 31,
+   "cached_input_tokens": 0
+  },
+  {
+   "case": "mammotab-lincoln",
+   "stage": "P2b",
+   "seconds": 7.284,
+   "input_tokens": 6955,
+   "output_tokens": 762,
+   "reasoning_tokens": 47,
+   "cached_input_tokens": 0
+  }
+ ]
+}

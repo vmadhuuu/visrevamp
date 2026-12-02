@@ -1,0 +1,176 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-discussion",
+ "convention": {
+  "statement": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Discussion",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern occurrences of the word “Discussion”; link each to the specific entity it contextually refers to, or to the general concept discussion (Q3030248) for the general sense. Nonreferential and indeterminate occurrences must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Discussion"
+    ],
+    "clause": "the word Discussion",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “Discussion” refers to in the comment or thread: a specific work, event, organization, person or group when applicable; otherwise the general concept discussion (Q3030248).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248).",
+    "kind": "target",
+    "clause": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link each “Discussion” mention to its identifiable referent, using the general discussion concept only for genuinely generic uses and leaving nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the entire discussion”: generic sense (The word denotes discussion generally rather than one identifiable discussion or topic entity): Link to the general concept discussion (Wikidata Q3030248). Example: “on strike, it would change the entire discussion .”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Official Discussion”: a specific titled discussion (The title uses “Discussion” for a particular official thread about the work named after the colon): Link to the specific discussion identified by the thread title and named work, not to the general concept. Example: “Official Discussion : The Cloverfield Paradox [SPOILERS]”.",
+    "kind": "target",
+    "clause": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link each “Discussion” mention to its identifiable referent, using the general discussion concept only for genuinely generic uses and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“the entire discussion”: generic sense",
+    "description": "The word denotes discussion generally rather than one identifiable discussion or topic entity.",
+    "occurrence_ids": [
+     "reddit:comment:eifhu0s:6"
+    ],
+    "treatment": "Link to the general concept discussion (Wikidata Q3030248).",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "on strike, it would change the entire discussion .",
+    "quote_occurrence_id": "reddit:comment:eifhu0s:6",
+    "requirement": {
+     "text": "Usage “the entire discussion”: generic sense (The word denotes discussion generally rather than one identifiable discussion or topic entity): Link to the general concept discussion (Wikidata Q3030248). Example: “on strike, it would change the entire discussion .”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the general-concept target to a use explicitly characterized as generic."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Official Discussion”: a specific titled discussion",
+    "description": "The title uses “Discussion” for a particular official thread about the work named after the colon.",
+    "occurrence_ids": [
+     "reddit:post:7vcelr:0",
+     "reddit:post:7xvumf:0",
+     "reddit:post:7zqsdy:0",
+     "reddit:post:87yv63:1",
+     "reddit:post:8pg2ma:0"
+    ],
+    "treatment": "Link to the specific discussion identified by the thread title and named work, not to the general concept.",
+    "basis": "stated",
+    "clause": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248).",
+    "literal_treatment": "",
+    "quote": "Official Discussion : The Cloverfield Paradox [SPOILERS]",
+    "quote_occurrence_id": "reddit:post:7vcelr:0",
+    "requirement": {
+     "text": "Usage “Official Discussion”: a specific titled discussion (The title uses “Discussion” for a particular official thread about the work named after the colon): Link to the specific discussion identified by the thread title and named work, not to the general concept. Example: “Official Discussion : The Cloverfield Paradox [SPOILERS]”.",
+     "kind": "target",
+     "clause": "“Discussion” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept discussion (Wikidata Q3030248).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It applies the rule that a mention naming or standing for a specific entity links to that entity rather than to the general concept."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link each “Discussion” mention to its identifiable referent, using the general discussion concept only for genuinely generic uses and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": "It accurately summarizes the rule for identifiable, generic, nonreferential, and indeterminate uses."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 6,
+  "total": 6,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.098,
+  "P1": 8.891,
+  "fidelity": 6.129
+ },
+ "recorded_at": "2026-11-21T07:41:30+00:00"
+}

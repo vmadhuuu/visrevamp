@@ -1,0 +1,282 @@
+{
+ "note": "Convention-relative judgments by independent human reviewers. Nothing here is filled by a model or by the authors' assistant.",
+ "S1_referents_reddit": {
+  "items": 155,
+  "filled": {
+   "reviewer_A": 0,
+   "reviewer_B": 0
+  },
+  "both_filled": 0,
+  "kappa": null,
+  "percent_agreement": null,
+  "disagreements": [],
+  "resolved": 0,
+  "status": "not started",
+  "conditions": {
+   "reviewer_A": {
+    "O": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    },
+    "R": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    },
+    "A_named": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    }
+   },
+   "reviewer_B": {
+    "O": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    },
+    "R": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    },
+    "A_named": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    }
+   },
+   "resolved": {
+    "O": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    },
+    "R": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    },
+    "A_named": {
+     "proposals_correct": "0/0",
+     "erroneous_current_corrected": "0/0",
+     "correct_current_broken": "0/0",
+     "cannot_tell": 0
+    }
+   }
+  }
+ },
+ "S2_r1_heldout_XY": {
+  "X": {
+   "items": 48,
+   "filled": {
+    "reviewer_A": 0,
+    "reviewer_B": 0
+   },
+   "both_filled": 0,
+   "kappa": null,
+   "percent_agreement": null,
+   "disagreements": [],
+   "resolved": 0,
+   "status": "not started"
+  },
+  "Y": {
+   "items": 48,
+   "filled": {
+    "reviewer_A": 0,
+    "reviewer_B": 0
+   },
+   "both_filled": 0,
+   "kappa": null,
+   "percent_agreement": null,
+   "disagreements": [],
+   "resolved": 0,
+   "status": "not started"
+  },
+  "harmful": {
+   "items": 48,
+   "filled": {
+    "reviewer_A": 0,
+    "reviewer_B": 0
+   },
+   "both_filled": 0,
+   "kappa": null,
+   "percent_agreement": null,
+   "disagreements": [],
+   "resolved": 0,
+   "status": "not started"
+  },
+  "per_condition": {
+   "reviewer_A": {
+    "O": {},
+    "R": {}
+   },
+   "reviewer_B": {
+    "O": {},
+    "R": {}
+   },
+   "resolved": {
+    "O": {},
+    "R": {}
+   }
+  }
+ },
+ "S3_r1_nil": {
+  "items": 2,
+  "filled": {
+   "reviewer_A": 0,
+   "reviewer_B": 0
+  },
+  "both_filled": 0,
+  "kappa": null,
+  "percent_agreement": null,
+  "disagreements": [],
+  "resolved": 0,
+  "status": "not started",
+  "per_item": {
+   "e408485e49": {
+    "reviewer_A": {
+     "S3": null,
+     "from_S1": null,
+     "used": null
+    },
+    "reviewer_B": {
+     "S3": null,
+     "from_S1": null,
+     "used": null
+    },
+    "resolved": {
+     "S3": null,
+     "from_S1": null,
+     "used": null
+    }
+   },
+   "083a42558c": {
+    "reviewer_A": {
+     "S3": null,
+     "from_S1": null,
+     "used": null
+    },
+    "reviewer_B": {
+     "S3": null,
+     "from_S1": null,
+     "used": null
+    },
+    "resolved": {
+     "S3": null,
+     "from_S1": null,
+     "used": null
+    }
+   }
+  }
+ },
+ "S4_refinements_6_2_ratings": {
+  "items": 6,
+  "filled": {
+   "reviewer_A": 0,
+   "reviewer_B": 0
+  },
+  "both_filled": 0,
+  "kappa": null,
+  "percent_agreement": null,
+  "disagreements": [],
+  "resolved": 0,
+  "status": "not started"
+ },
+ "S5_intent_fidelity": {
+  "items": 140,
+  "filled": {
+   "reviewer_A": 0,
+   "reviewer_B": 0
+  },
+  "both_filled": 0,
+  "kappa": null,
+  "percent_agreement": null,
+  "disagreements": [],
+  "resolved": 0,
+  "status": "not started",
+  "against_reviewers": {
+   "reviewer_A": {
+    "judged": 0,
+    "agrees_with_assistant_label": 0,
+    "detector_recall": "0/0",
+    "detector_precision": "0/0",
+    "by_set": {
+     "authentic": "0/0",
+     "constructed": "0/0"
+    }
+   },
+   "reviewer_B": {
+    "judged": 0,
+    "agrees_with_assistant_label": 0,
+    "detector_recall": "0/0",
+    "detector_precision": "0/0",
+    "by_set": {
+     "authentic": "0/0",
+     "constructed": "0/0"
+    }
+   },
+   "resolved": {
+    "judged": 0,
+    "agrees_with_assistant_label": 0,
+    "detector_recall": "0/0",
+    "detector_precision": "0/0",
+    "by_set": {
+     "authentic": "0/0",
+     "constructed": "0/0"
+    }
+   }
+  }
+ },
+ "S6_failure_sources": {
+  "items": 16,
+  "filled": {
+   "reviewer_A": 0,
+   "reviewer_B": 0
+  },
+  "both_filled": 0,
+  "kappa": null,
+  "percent_agreement": null,
+  "disagreements": [],
+  "resolved": 0,
+  "status": "not started",
+  "against_reviewers": {
+   "reviewer_A": {
+    "judged": 0,
+    "router_correct": "0/0",
+    "assistant_label_agrees": "0/0",
+    "F14": null
+   },
+   "reviewer_B": {
+    "judged": 0,
+    "router_correct": "0/0",
+    "assistant_label_agrees": "0/0",
+    "F14": null
+   },
+   "resolved": {
+    "judged": 0,
+    "router_correct": "0/0",
+    "assistant_label_agrees": "0/0",
+    "F14": null
+   }
+  }
+ },
+ "status": {
+  "S1_referents_reddit": "not started",
+  "S2_r1_heldout_XY": "not started",
+  "S3_r1_nil": "not started",
+  "S4_refinements_6_2_ratings": "not started",
+  "S5_intent_fidelity": "not started",
+  "S6_failure_sources": "not started"
+ },
+ "adjudication_complete": false
+}

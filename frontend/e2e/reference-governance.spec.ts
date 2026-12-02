@@ -2,10 +2,10 @@ import { expect, test, type APIRequestContext, type Page } from "@playwright/tes
 import { lockSharedCases, unlockSharedCases } from "./sharedCases";
 import type { ReferenceDecision } from "../src/types";
 
-/** View 3 B (one-off repair decisions) is collapsed by default: open it before using its panel. */
+/** View 3 opens on the convention: switch to "One mention" before using the one-off decision panel. */
 async function openOneOff(page: Page) {
-  const toggle = page.getByTestId("open-repair-decision");
-  if ((await toggle.getAttribute("aria-expanded")) === "false") await toggle.click();
+  const tab = page.getByTestId("intent-choice-one-mention");
+  if ((await tab.getAttribute("aria-selected")) !== "true") await tab.click();
 }
 
 /**
@@ -102,15 +102,8 @@ test("Wall Street: identical text, different targets; preview, save, retract and
   expect(history.map((item) => item.action)).toEqual(["created", "retracted", "reverted"]);
   expect(writes.every((write) => write.includes("/api/reference-plans/"))).toBe(true);
 
-  // Keep (the working annotation here is an entity) still defines a correction and its preview,
-  // and creates no reference decision.
-  const workbench = page.getByTestId("entity-diagnosis-panel");
-  await workbench.getByTestId("open-entity-correction").click();
-  await expect(workbench.getByText("Working (AIDA)")).toBeVisible();
-  const projection = page.waitForResponse((r) => r.url().endsWith("/api/consequence-projections") && r.request().method() === "POST");
-  await workbench.getByTestId("entity-diagnosis").getByRole("button", { name: "Keep current" }).click();
-  expect((await projection).status()).toBe(200);
-  await expect(workbench.getByText("Intended: New York Stock Exchange")).toBeAttached();
+  // The legacy entity correction (machine boundary) is no longer offered in a governed View 3.
+  await expect(page.getByTestId("entity-diagnosis-panel").getByTestId("open-entity-correction")).toHaveCount(0);
   expect(await decisions(request, "wall-street")).toHaveLength(1);
 });
 
@@ -148,23 +141,8 @@ test("OSCE: a NIL policy that contradicts a saved authority shows conflicts; Kee
   await expect(panel.getByTestId("preview-conflicts")).toContainText("wants");
   expect(writes).toEqual([]);
 
-  // The entity-correction workflow is the default tab and works as before, without touching the ledger.
-  const workbench = page.getByTestId("entity-diagnosis-panel");
-  await workbench.getByTestId("open-entity-correction").click();
-  await expect(workbench.getByText("Working (AIDA)")).toBeVisible();
-  // Replace: the backend proposes a boundary (HarmonyGNN) and projects consequences (Repair Impact).
-  const proposal = page.waitForResponse((r) => r.url().endsWith("/api/boundary-proposals") && r.request().method() === "POST");
-  let projection = page.waitForResponse((r) => r.url().endsWith("/api/consequence-projections") && r.request().method() === "POST");
-  await workbench.getByRole("button", { name: "Use this entity" }).click();
-  expect((await proposal).status()).toBe(201);
-  expect((await projection).status()).toBe(200);
-  await expect(workbench.getByText(/^Intended: Organization for Security and Co-operation in Europe/)).toBeAttached();
-  // NIL.
-  projection = page.waitForResponse((r) => r.url().endsWith("/api/consequence-projections") && r.request().method() === "POST");
-  await workbench.getByRole("button", { name: "No matching entity (NIL)" }).click();
-  expect((await projection).status()).toBe(200);
-  await expect(workbench.getByText("Intended: NIL")).toBeAttached();
-  await expect(page.getByTestId("impact-bar")).toBeVisible();
+  // The legacy entity correction (machine boundary) is no longer offered in a governed View 3.
+  await expect(page.getByTestId("entity-diagnosis-panel").getByTestId("open-entity-correction")).toHaveCount(0);
   expect(writes).toEqual([]);
   expect((await decisions(request, "osce")).length).toBe(Math.max(before.length, 1));
 });
@@ -214,11 +192,11 @@ test("View 4 consequence overlay: conflicts on stable positions, A/B comparison,
   await conflicts.first().hover();
   await expect(overlay.getByTestId("overlay-card")).toContainText("Conflict:");
 
-  // Nothing was written, and the boundary field is back on switching mode.
+  // Nothing was written; the legacy HarmonyGNN boundary mode is not offered in a governed region.
   expect(writes).toEqual([]);
   expect((await decisions(request, "osce")).length).toBe(count);
-  await view4.getByTestId("view4-mode-boundary").click();
-  await expect(view4).toHaveAttribute("data-view4-mode", "boundary");
+  await expect(view4.getByTestId("view4-mode-boundary")).toHaveCount(0);
+  await expect(view4).toHaveAttribute("data-view4-mode", "consequences");
 });
 
 test("Same interface, another problem (England): pattern → context → correct → authorize a context-group scope → consequences → save → undo", async ({ page, request }) => {
@@ -299,12 +277,14 @@ test("Dataset first: the menu names real datasets; View 1 lists only the active 
   await expect(page).toHaveURL(/[?&]dataset=aida-conll-yago&plan=[\w-]+/);
   await expect(page.getByTestId("dataset-strip-name")).toHaveText("AIDA CoNLL-YAGO");
   const overview = page.getByTestId("governance-overview");
-  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(5);
+  // AIDA is reviewed like MSNBC and Reddit (decision 302): its label-blind populations, AI links under repair.
+  await expect(overview.locator("[data-testid^='population-']")).toHaveCount(15);
+  await expect(page.getByTestId("dataset-strip-working")).toContainText("ReFinED");
   await expect(selector).toContainText("AIDA CoNLL-YAGO");
-  // An old opportunity link still opens, and gains its dataset.
+  // An old opportunity link still opens, and gains its dataset (the hand-picked stress tests, a development fixture).
   await page.goto("/?plan=osce");
   await expect(page.getByTestId("population-osce")).toHaveAttribute("aria-current", "true");
-  await expect(page).toHaveURL(/dataset=aida-conll-yago/);
+  await expect(page).toHaveURL(/dataset=aida-stress-tests/);
   // Back to a table dataset: unavailable ones are disabled with their reason; an available one opens by name.
   await selector.click();
   const tables = page.locator("[role='option'][data-testid^='dataset-option-']:not([data-value^='text:'])");

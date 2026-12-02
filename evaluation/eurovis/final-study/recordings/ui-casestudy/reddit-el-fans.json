@@ -1,0 +1,118 @@
+{
+ "checks": {},
+ "choices": {
+  "1279daff9da615f1e91faf33": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Japanese fans clean up stadium after their win vs Colombia"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8scf4w:1",
+   "reason": "The mention refers to the specific bounded group of Japanese supporters at this match. The similarly labeled candidates do not provide descriptions supporting this intended group, and Q193432 is only the general concept."
+  },
+  "6edd3574e80abc502d918118": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Philadelphia fans set fire, damage property after Super Bowl win"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7veu4r:1",
+   "reason": "The mention refers to the specific bounded group of Philadelphia supporters involved after the Super Bowl win. None of the candidates represents that group; Q193432 is only the general concept."
+  },
+  "fa07ec97350ad80137199c38": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "The Buffalo Bills are back into the NFL playoffs after 17 years of not qualifying. Their fans are tailgating appropriately."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7os6c3:3",
+   "reason": "“Their fans” refers to the specific bounded group of Buffalo Bills supporters, not the general fan concept Q193432. No candidate represents that group."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "0905fa77e1214f23667bfd4c": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific group of Japanese supporters at the stadium after a win against Colombia.",
+   "evidence": [
+    "Japanese fans clean up stadium after their win vs Colombia"
+   ],
+   "intended_target_description": "The group of Japanese fans present at the stadium for the win against Colombia.",
+   "occurrence_id": "reddit:post:8scf4w:1",
+   "retrieval_hints": {
+    "attributes": [
+     "Japanese",
+     "cleaned the stadium after a win against Colombia"
+    ],
+    "names": [
+     "Japanese fans"
+    ],
+    "relationships": [
+     "supporters associated with Japan",
+     "attended a match against Colombia"
+    ],
+    "types": [
+     "sports fans",
+     "supporter group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "51449ac08d242306b77d9cef": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific group of Philadelphia fans associated with the Super Bowl victory and subsequent celebrations.",
+   "evidence": [
+    "Philadelphia fans set fire, damage property after Super Bowl win"
+   ],
+   "intended_target_description": "The group of Philadelphia fans involved in celebrations after the Super Bowl win.",
+   "occurrence_id": "reddit:post:7veu4r:1",
+   "retrieval_hints": {
+    "attributes": [
+     "associated with Philadelphia",
+     "celebrating after a Super Bowl win"
+    ],
+    "names": [
+     "Philadelphia fans"
+    ],
+    "relationships": [
+     "associated with Philadelphia",
+     "associated with a Super Bowl victory"
+    ],
+    "types": [
+     "sports fans",
+     "supporter group"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ca5cc194a837ca7cad0e4bdd": {
+   "applicability": "applies",
+   "contextual_meaning": "The supporters of the Buffalo Bills, presented as a specific group who are tailgating after the team returned to the NFL playoffs.",
+   "evidence": [
+    "The Buffalo Bills are back into the NFL playoffs after 17 years of not qualifying. Their fans are tailgating appropriately."
+   ],
+   "intended_target_description": "The group of Buffalo Bills fans.",
+   "occurrence_id": "reddit:post:7os6c3:3",
+   "retrieval_hints": {
+    "attributes": [
+     "fans of an NFL team",
+     "tailgating after a playoff qualification"
+    ],
+    "names": [
+     "Buffalo Bills fans"
+    ],
+    "relationships": [
+     "supporters of the Buffalo Bills"
+    ],
+    "types": [
+     "supporter group",
+     "sports fans"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

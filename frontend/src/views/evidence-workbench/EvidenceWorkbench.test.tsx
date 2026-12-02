@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen, within, waitFor, fireEvent, cleanup } from "@testing-library/react";
+import { render, screen, within, waitFor, cleanup } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useEffect, useState } from "react";
@@ -36,7 +36,7 @@ describe("EvidenceWorkbench.governance", () => {
       expect(screen.getByRole("button", { name: "Keep current" })).toBeEnabled();
     });
 
-    it("offers convention and one-mention choices; the decision card opens on request; entity correction remains available", async () => {
+    it("offers convention and one-mention choices; the decision card opens on request; no legacy entity correction", async () => {
       vi.spyOn(api, "evidenceQuestions").mockReturnValue(new Promise(() => undefined));
       mockPlannerApi("wall-street", plans.wallStreetSaved, plans.wallStreetCleanconllPreview);
       const item = { ...developmentRegion.cases[0], dataset_metadata: { occurrence_id: "aida:1008:0", working_annotation_label: "Working (AIDA)" } };
@@ -52,16 +52,10 @@ describe("EvidenceWorkbench.governance", () => {
       await userEvent.click(screen.getByTestId("intent-choice-convention"));
       expect(screen.queryByTestId("authority-decision-panel")).toBeNull();
       await userEvent.click(screen.getByTestId("intent-choice-one-mention"));
-      await userEvent.click(screen.getByTestId("open-entity-correction"));
-      expect(screen.getByText("Working (AIDA)")).toBeInTheDocument();
-      expect(screen.queryByTestId("authority-decision-panel")).toBeNull();
-      // The entity-correction view's own Keep current.
-      await userEvent.click(within(screen.getByTestId("entity-diagnosis")).getByRole("button", { name: "Keep current" }));
-      expect(props.onCorrection).toHaveBeenCalledWith("keep", expect.anything(), "current");
-      // Back returns to the decision card.
-      await userEvent.click(screen.getByTestId("close-entity-correction"));
-      expect(await screen.findByTestId("authority-decision-panel")).toBeInTheDocument(); // still open, as the reviewer left it
-      expect(screen.queryByText("Working (AIDA)")).toBeNull();
+      // The legacy entity correction (machine boundary) is not offered in a governed region.
+      expect(screen.queryByTestId("open-entity-correction")).toBeNull();
+      expect(screen.queryByTestId("entity-diagnosis")).toBeNull();
+      expect(props.onCorrection).not.toHaveBeenCalled();
     });
   });
 });
@@ -104,6 +98,7 @@ describe("ExampleBuilder", () => {
       previewDraft: vi.spyOn(referencePlanApi, "previewDraft").mockResolvedValue(taught.preview as unknown as Compilation),
       authorize: vi.spyOn(referencePlanApi, "authorizeDraft").mockResolvedValue({ convention: authorized, interpretation: {} as Interpretation }),
       createDecision: vi.spyOn(referencePlanApi, "createDecision"),
+      authorizedConvention: authorized,
     };
     const occurrence = planCase.occurrences[0];
     const tree = (
@@ -130,8 +125,9 @@ describe("ExampleBuilder", () => {
   const row = (id: string) => screen.getAllByTestId("example-row").find((item) => item.getAttribute("data-occurrence") === id)!;
   /** The composer is View 3 A's default; the occurrence list opens on demand. */
   const open = async () => { const composer = await screen.findByTestId("example-builder"); await userEvent.click(within(composer).getByTestId("browse-examples")); return composer; };
-  const details = async () => { if (!screen.getByTestId("edit-details").hasAttribute("open")) await userEvent.click(screen.getByTestId("write-details")); };
-  const review = async () => { if (!screen.getByTestId("example-authorize").hasAttribute("open")) await userEvent.click(within(screen.getByTestId("example-authorize")).getByText("Preview & authorize")); };
+  const details = async () => { if (!screen.queryByTestId("edit-details")) await userEvent.click(screen.getByTestId("write-details")); };
+  /** "Adopt this convention" (authorize its text) opens only once there is a preview. */
+  const review = async () => { if (!screen.getByTestId("example-authorize").hasAttribute("open")) await userEvent.click(within(screen.getByTestId("example-authorize")).getByText("Adopt this convention")); };
 
   describe("View 3 A · the intent composer (Teach by examples)", () => {
     it("on real table cells: shows each cell in its row with provenance, marks examples, and suggests the separating column", async () => {
@@ -157,7 +153,7 @@ describe("ExampleBuilder", () => {
         examples: taught.examples.map(({ occurrence_id, judgment, origin }) => ({ occurrence_id, judgment, origin })) })));
       await userEvent.click(screen.getByTestId("suggest-scope"));
       await waitFor(() => expect(api.suggest).toHaveBeenCalled());
-      expect(screen.getByTestId("edit-details")).toHaveAttribute("open"); // a suggestion opens the details it filled
+      expect(screen.getByTestId("edit-details")).toBeInTheDocument(); // a suggestion opens the details it filled
       const when = await screen.findByTestId("when-0");
       expect(within(when).getByLabelText("Field")).toHaveValue("feature:column_header");
       expect(within(when).getByLabelText("Values")).toHaveValue("phylum");
@@ -171,7 +167,8 @@ describe("ExampleBuilder", () => {
       const api = renderBuilder(planCase);
       await open();
       await userEvent.click(within(row(taught.examples[0].occurrence_id)).getByTestId("judge-applies"));
-      expect(await screen.findByTestId("agent-unavailable")).toHaveTextContent("No compiler model is configured");
+      expect(await screen.findByTestId("agent-unavailable")).toHaveTextContent("AI interpretation is not configured here");
+      expect(screen.getByTestId("agent-unavailable")).toHaveAttribute("title", "No compiler model is configured.");
       expect(screen.queryByTestId("intent-steps")).toBeNull();
       await userEvent.type(screen.getByLabelText("Annotation intent"), "A taxon name links to the taxon of its column's rank");
       expect(screen.getByTestId("interpret-with-ai")).toBeDisabled();
@@ -198,9 +195,8 @@ describe("ExampleBuilder", () => {
       await userEvent.type(within(phylum).getByLabelText("Mapped entity label"), "phylum");
       for (const other of maps.filter((m) => m !== phylum)) await userEvent.click(within(other).getByLabelText("Remove mapping"));
       expect(screen.queryByTestId("example-blocked")).toBeNull();
-      await review();
-      // Authorizing needs a current preview and a reason.
-      expect(screen.getByTestId("authorize-example-convention")).toBeDisabled();
+      // Authorizing needs a current preview and a reason: there is nothing to adopt before a preview.
+      expect(screen.queryByTestId("authorize-example-convention")).toBeNull();
       await userEvent.click(screen.getByTestId("preview-example-convention"));
       await waitFor(() => expect(api.previewDraft).toHaveBeenCalled());
       const sent = api.previewDraft.mock.calls[0][1];
@@ -210,6 +206,7 @@ describe("ExampleBuilder", () => {
       expect(await screen.findByTestId("example-preview")).toHaveAttribute("data-current", "true");
       expect(screen.getByTestId("example-agreement")).toHaveTextContent("2 agree · 1 disagree");
       expect(screen.getByTestId("shown-artifact")).toHaveTextContent("draft:preview_fixture"); // View 4 shows it as a what-if
+      await review();
       expect(screen.getByTestId("authorize-example-convention")).toBeDisabled(); // no reason yet
       // An edit after the preview makes it outdated: authorize waits for a new preview.
       await userEvent.type(screen.getByLabelText("Abstain when"), "no single taxon has the name");
@@ -218,17 +215,40 @@ describe("ExampleBuilder", () => {
       expect(screen.getByTestId("authorize-example-convention")).toBeDisabled();
       await userEvent.click(screen.getByTestId("preview-example-convention"));
       await waitFor(() => expect(screen.getByTestId("authorize-example-convention")).toBeEnabled());
+      api.conventions.mockResolvedValue([api.authorizedConvention]); // the backend now lists it as authorized
       await userEvent.click(screen.getByTestId("authorize-example-convention"));
       await waitFor(() => expect(api.authorize).toHaveBeenCalled());
       const authorized = api.authorize.mock.calls[0][1];
       expect(authorized.reason).toBe("the rank comes from the column");
       expect(authorized.examples).toEqual([{ occurrence_id: taught.examples[0].occurrence_id, judgment: "applies", origin: "View 3 list" }]);
       expect(authorized.suggestion_id).toBeNull(); // nothing claims to be the agent's
-      expect(await screen.findByTestId("taught-convention")).toHaveTextContent("conv_taught");
+      // The authorized convention becomes the adopted one; its reading (next step: approve it) shows below its text.
+      const adopted = await screen.findByTestId("convention-conv_taught");
+      expect(within(adopted).getByTestId("interpretation-conv_taught")).toBeInTheDocument();
       expect(screen.getByTestId("shown-artifact")).toHaveTextContent("none"); // the what-if is withdrawn
-      expect(screen.getByTestId("taught-convention")).toHaveTextContent("approve its proposed interpretation below");
+      expect(screen.queryByTestId("example-builder")).toBeNull();
+      await userEvent.click(screen.getByTestId("new-convention"));
       expect(screen.getByLabelText("Annotation intent")).toHaveValue(""); // the composer is ready for the next convention
       expect(api.createDecision).not.toHaveBeenCalled();
+    });
+
+    it("a reading whose Wikidata relation does not hold says so in one sentence, offers Revise, and keeps the detail under Details", async () => {
+      const planCase = biodivtab as unknown as PlanCase;
+      const api = renderBuilder(planCase, { available: true });
+      const body = taught.body as unknown as Interpretation["body"];
+      const unsupported = [{ element: "target.constraints[0]", message: "No currency in Wikidata is linked to Federal Reserve System by “issued by”.",
+        detail: "no currency (Q8142) has P2378 = Federal Reserve System (Q53536); in Wikidata, currency items are linked to Federal Reserve System by P562 (central bank/issuer)" }];
+      api.agent.mockResolvedValue({ suggestion_id: "sug_x", body, proposed_by: { kind: "agent", model: "test-model", prompt_version: "v", relations_checked: true, unsupported } });
+      await screen.findByTestId("example-builder");
+      await userEvent.type(screen.getByLabelText("Annotation intent"), "money links to the US dollar, the currency the Federal Reserve issues");
+      await waitFor(() => expect(screen.getByTestId("interpret-with-ai")).toBeEnabled());
+      await userEvent.click(screen.getByTestId("interpret-with-ai"));
+      const note = await screen.findByTestId("reading-ungrounded");
+      expect(note).toHaveTextContent("This reading would repair nothing: No currency in Wikidata is linked to Federal Reserve System by “issued by”.");
+      expect(within(note).getByText(/P562 \(central bank\/issuer\)/).closest("details")).not.toHaveAttribute("open"); // ids only under Details
+      await userEvent.click(within(note).getByTestId("revise-interpretation"));
+      expect(screen.getByLabelText("Annotation intent")).toHaveFocus();
+      expect(screen.getByTestId("suggestion-note")).toHaveTextContent("Say more concretely which entity you mean");
     });
 
     it("Interpret with AI: one explicit request; the answer is summarized as WHEN / THEN, editable, and only a proposal (nothing approved)", async () => {
@@ -249,18 +269,82 @@ describe("ExampleBuilder", () => {
       expect(api.agent.mock.calls[0][1].examples).toEqual([{ occurrence_id: planCase.occurrences[0].id, judgment: "applies", origin: "View 3 list" }]);
       const summary = await screen.findByTestId("interpretation-summary");
       expect(summary).toHaveTextContent("column_header is one of “phylum”, “class”");
-      expect(summary).toHaveTextContent("P225 = the name in the text");
-      expect(summary).toHaveTextContent("assumption (not in your text)");
-      expect(screen.getByTestId("suggestion-note")).toHaveTextContent("a proposal only");
-      expect(screen.getByTestId("edit-details")).not.toHaveAttribute("open"); // details stay behind "Edit details"
-      await review();
+      // The summary is plain: the Wikidata check is behind Details; an inference is flagged in one line.
+      expect(summary).not.toHaveTextContent("P225");
+      expect(within(summary).getByTestId("reading-assumption-note")).toHaveTextContent("It assumes one thing your text does not say");
+      expect(screen.queryByTestId("suggestion-note")).toBeNull();
+      expect(screen.getByTestId("proposed-reading")).toHaveTextContent("Proposed reading");
+      expect(screen.queryByTestId("edit-details")).toBeNull(); // the editors stay behind "Edit"
       await userEvent.click(screen.getByTestId("preview-example-convention"));
+      await screen.findByTestId("example-preview");
+      await review();
       await userEvent.type(screen.getByLabelText("Authorization reason"), "as I meant it");
       await waitFor(() => expect(screen.getByTestId("authorize-example-convention")).toBeEnabled());
       await userEvent.click(screen.getByTestId("authorize-example-convention"));
       await waitFor(() => expect(api.authorize).toHaveBeenCalled());
       expect(api.authorize.mock.calls[0][1].suggestion_id).toBe("sug_live"); // the server decides whether it is still the agent's
       expect(approve).not.toHaveBeenCalled();
+    });
+
+    it("Interpret with AI recovers the intent: one line, coverage folded away, a question only where the AI's reading departs from the words, the words pre-selected", async () => {
+      const planCase = england as unknown as PlanCase;
+      const api = renderBuilder(planCase, { available: true });
+      const ids = planCase.occurrences.map((o) => o.id);
+      const req = (origin: string, text: string, clause = "", authority: "human" | "agent" | "approved" = "agent") => ({ text, kind: "target" as const, clause, origin, authority });
+      const kinds = [
+        { id: "k1", name: "“England” in match reports", description: "the side playing", occurrence_ids: ids.slice(0, 3), treatment: "Link to the national team of the report's sport.",
+          basis: "stated" as const, clause: "national team", literal_treatment: "", quote: "England beat", quote_occurrence_id: ids[0],
+          requirement: req("intent:stated:k1", "Usage “England” in match reports: the national team.", "national team"), literal_requirement: null,
+          fidelity: { verdict: "consistent" as const, reviewer_words: "", explanation: "" }, approval_requirement: null },
+        // Decision 320: the fidelity check found this usage redefines the target; it is withheld until approved.
+        { id: "k2", name: "“England” as a place", description: "the country", occurrence_ids: ids.slice(3, 5), treatment: "Link to the country.",
+          basis: "inferred" as const, clause: "", literal_treatment: "", quote: "in England", quote_occurrence_id: ids[3],
+          requirement: req("intent:inferred:k2", "Usage “England” as a place: the country."), literal_requirement: null,
+          fidelity: { verdict: "redefines_target" as const, reviewer_words: "always the national team", explanation: "Your words always link the national team." },
+          approval_requirement: req("intent:approved:k2", "Usage “England” as a place: the country.", "", "approved") },
+        { id: "k3", name: "“England” in a team name", description: "part of a name", occurrence_ids: ids.slice(5, 6), treatment: "Link to the named team.",
+          basis: "conflict" as const, clause: "always the national team", literal_treatment: "Link to the national team.", quote: "England A", quote_occurrence_id: ids[5],
+          requirement: req("intent:conflict:k3", "Usage “England” in a team name: the named team."),
+          literal_requirement: req("intent:literal:k3", "Usage “England” in a team name: the national team.", "always the national team", "human"), fidelity: null, approval_requirement: null },
+      ];
+      const principle = req("intent:principle", "The reviewer's intent: Link “England” to what it refers to in each report.");
+      // As the server applies it: the conflict on the reviewer's words, the flagged usage withheld.
+      const body = { summary: "s", applies_when: [{ field: "surface", key: null, op: "in", values: ["England"], clause: "" }], outside_scope: [], exceptions: [],
+        target: { description: "the England meant", entity: null, instance_of: [], constraints: [], contextual: true, clause: "" }, abstain_when: "", assumptions: [],
+        semantic_requirements: [principle, kinds[0].requirement, kinds[2].literal_requirement!] } as unknown as Interpretation["body"];
+      api.agent.mockResolvedValue({ suggestion_id: "sug_i", body, proposed_by: { kind: "agent", model: "test-model", prompt_version: "v+intent-v2" },
+        intent: { principle: "Link “England” to what it refers to in each report.", kinds, principle_requirement: principle, read: ids.length, total: ids.length,
+          unassigned: ids.slice(6), model: "test-model", prompt_version: "intent-map-v3", cached: false, principle_fidelity: { verdict: "consistent", reviewer_words: "", explanation: "" },
+          replaced: {}, fidelity_checked: true } });
+      await screen.findByTestId("example-builder");
+      await userEvent.type(screen.getByLabelText("Annotation intent"), "England is always the national team");
+      await waitFor(() => expect(screen.getByTestId("interpret-with-ai")).toBeEnabled());
+      await userEvent.click(screen.getByTestId("interpret-with-ai"));
+      const summary = await screen.findByTestId("intent-summary");
+      // One line of intent, one line of coverage; the usages are folded away; two questions (the conflict and the
+      // departure the check found), each with the reviewer's words pre-selected and the reason shown.
+      expect(within(summary).getByTestId("intent-principle")).toHaveTextContent("Link “England” to what it refers to in each report.");
+      expect(within(summary).getByTestId("intent-coverage")).toHaveTextContent(`Sorts 6 of ${ids.length} mentions into 3 usages · 2 filled in from your intent`);
+      expect(within(summary).getByTestId("intent-usages").closest("details")).not.toHaveAttribute("open");
+      expect(summary).toHaveAttribute("data-questions", "2");
+      expect(within(summary).getByTestId("intent-choice-k3-words")).toBeChecked();
+      expect(within(summary).getByTestId("intent-choice-k2-words")).toBeChecked();
+      expect(within(summary).getByTestId("intent-why-k2")).toHaveTextContent("Your words always link the national team.");
+      expect(within(summary).getByTestId("intent-question-k2")).toHaveTextContent("As you wrote: “always the national team”");
+      // The reading does not repeat what the summary says.
+      expect(screen.getByTestId("interpretation-summary")).not.toHaveTextContent("Usage “England”");
+      // A usage highlights its mentions in Views 1, 2 and 4.
+      await userEvent.click(within(within(summary).getByTestId("intent-usage-k2")).getByText("“England” as a place"));
+      // Approving the AI's reading is explicit, and changes exactly that requirement in what is previewed.
+      await userEvent.click(within(summary).getByTestId("intent-choice-k2-intent"));
+      await userEvent.click(within(summary).getByTestId("intent-choice-k3-intent"));
+      expect(within(summary).getByTestId("intent-choice-k3-intent")).toBeChecked();
+      await userEvent.click(screen.getByTestId("preview-example-convention"));
+      await waitFor(() => expect(api.previewDraft).toHaveBeenCalled());
+      const calls = api.previewDraft.mock.calls;
+      const sent = (calls[calls.length - 1][1].body.semantic_requirements ?? []) as Array<{ origin?: string; authority?: string }>;
+      expect(sent.map((r) => r.origin)).toEqual(["intent:principle", "intent:stated:k1", "intent:approved:k2", "intent:conflict:k3"]);
+      expect(sent.slice(2).map((r) => r.authority)).toEqual(["approved", "approved"]);
     });
 
     it("on real text: shows the mention in its passage and imports the selection made in Views 1 or 4", async () => {
@@ -329,11 +413,8 @@ describe("InterpretationPanel", () => {
     return api;
   }
 
-  const open = async (slice: Slice) => {
-    const panel = await screen.findByTestId(`interpretation-${slices[slice].interpretation.convention_id}`);
-    fireEvent.click(panel.querySelector("summary")!);
-    return panel;
-  };
+  /** The adopted convention shows its reading panel directly (no disclosure to open). */
+  const open = async (slice: Slice) => screen.findByTestId(`interpretation-${slices[slice].interpretation.convention_id}`);
   const table = { interpretations: [slices.table.interpretation as unknown as Interpretation] };
   const text = { interpretations: [slices.text.interpretation as unknown as Interpretation] };
 
@@ -360,20 +441,27 @@ describe("InterpretationPanel", () => {
       const api = renderIntent("table", table);
       const panel = await open("table");
       expect(await within(panel).findByTestId("interpretation-state")).toHaveAttribute("data-state", "proposed");
-      const body = within(panel).getByTestId("interpretation-body");
+      // The default reading is plain; Details holds the full one with its quoted clauses, checks and assumptions.
+      expect(within(panel).getByTestId("reading")).toHaveTextContent("the row's Year is a year");
+      expect(within(panel).getByTestId("reading")).not.toHaveTextContent("P5138");
+      const body = within(panel).getByTestId("reading-full");
       expect(body).toHaveTextContent("the row's Year is a year");
       expect(body).toHaveTextContent("P5138 = column_header: NL West → Los Angeles Dodgers, AL West → Los Angeles Angels");
-      expect(within(body).getAllByTestId("clause-grounded").length).toBeGreaterThan(3);
-      expect(within(body).getAllByTestId("clause-ungrounded")).toHaveLength(1); // the club-from-division assumption
+      expect(within(body).getAllByTestId("clause-grounded").length).toBeGreaterThanOrEqual(3); // the WHEN clauses and the target quote the convention
+      // The club-from-division assumption is an inference, marked as not in the reviewer's text.
+      expect(body).toHaveTextContent("Assumption (not in your text): A Los Angeles cell is identified as a club by its division column");
+      expect(api.compile).not.toHaveBeenCalled(); // nothing runs before the reviewer approves
       await userEvent.click(within(panel).getByTestId("approve-interpretation"));
       expect(api.approve).toHaveBeenCalledWith("int_la", expect.objectContaining({ expected_version: 1 }));
     });
 
-    it("table: compiles on request; eligibility against obligations, precedence and the semantic caveat are explicit", async () => {
+    it("table: approving compiles that exact version; eligibility against obligations, precedence and the semantic caveat are explicit", async () => {
       const api = renderIntent("table", table);
       const panel = await open("table");
-      await userEvent.click(await within(panel).findByTestId("compile-interpretation"));
-      expect(api.compile).toHaveBeenCalledWith("int_la");
+      expect(within(panel).queryByTestId("compile-interpretation")).toBeNull(); // a proposed reading is not compiled before approval
+      await userEvent.click(await within(panel).findByTestId("approve-interpretation"));
+      await waitFor(() => expect(api.compile).toHaveBeenCalledWith("int_la"));
+      expect(api.approve.mock.invocationCallOrder[0]).toBeLessThan(api.compile.mock.invocationCallOrder[0]);
       const result = await within(panel).findByTestId("compilation-result");
       expect(result).toHaveTextContent("18 in scope · 17 eligible proposals (17 retrieved beyond the linkers' candidates) · 0 need review · 1 not eligible");
       expect(within(result).getByTestId("eligibility-eligible-passed")).toHaveTextContent("17");
@@ -443,6 +531,8 @@ describe("RefinementReview", () => {
     vi.spyOn(referencePlanApi, "decisions").mockResolvedValue([]);
     vi.spyOn(referencePlanApi, "conventions").mockResolvedValue([]);
     vi.spyOn(referencePlanApi, "preview").mockResolvedValue(compiled.plan);
+    vi.spyOn(referencePlanApi, "interpretations").mockResolvedValue([recorded.text.interpretation as unknown as Interpretation]);
+    const authorize = vi.spyOn(referencePlanApi, "reviseInterpretation");
     const refinement: Refinement = {
       review: true, option: { kind: "scope_restriction" },
       challenge: { id: "chl_t", case_id: "england", convention_id: "conv_en", interpretation_id: "int_en", version: 2, status: "drafted", kind: "outside_scope",
@@ -461,23 +551,37 @@ describe("RefinementReview", () => {
         </GovernanceProvider>
       </QueryClientProvider>,
     );
+    return { authorize };
   }
 
   describe("View 3 · Review refinement", () => {
     it("lists the occurrences changed beyond the challenge and requires an explicit acknowledgement to authorize", async () => {
-      renderReview([diff("aida:1113:12"), diff("aida:1048:4")]);
-      await waitFor(() => expect(screen.getByTestId("refinement-challenged")).toHaveTextContent("Challenged (1): England (aida:1113:12)"));
-      expect(screen.getByTestId("refinement-beyond")).toHaveTextContent("Also changed, not challenged (1): England (aida:1048:4: eligible → not applicable)");
-      expect(screen.getByTestId("preview-split")).toHaveTextContent("1 challenged + 1 not challenged");
+      const api = renderReview([diff("aida:1113:12"), diff("aida:1048:4")]);
+      await waitFor(() => expect(screen.getByTestId("refinement-why")).toHaveTextContent("You challenged “England” in View 4"));
+      // One impact line (repairs and scope-only changes kept apart); which other occurrences change, on request.
+      expect(screen.getByTestId("refinement-preview")).toHaveTextContent("2 repairs prevented · 1 of them you did not challenge");
+      expect(screen.getByTestId("refinement-beyond")).toHaveTextContent("Show the 1 other occurrence");
+      expect(screen.getByTestId("refinement-beyond")).toHaveTextContent("England (aida:1048:4): eligible → not applicable");
       const authorize = screen.getByTestId("authorize-refinement");
       expect(authorize).toBeDisabled();
+      // A reason alone is not enough: the additional occurrences must be acknowledged too.
+      await userEvent.type(screen.getByTestId("authorization-reason"), "the place, not the team");
+      expect(authorize).toBeDisabled();
+      // The original intent stays in view; its full reading is in Details, beside the refined one.
+      expect(screen.getByTestId("original-intent")).toBeInTheDocument();
+      expect(within(screen.getByTestId("refinement-details")).getByTestId("original-convention")).toBeInTheDocument();
+      expect(screen.getByTestId("authorization-reason")).toHaveValue("the place, not the team");
       await userEvent.click(screen.getByTestId("acknowledge-beyond"));
-      expect(authorize).toBeEnabled();
+      expect(screen.getByTestId("authorize-refinement")).toBeEnabled();
+      expect(api.authorize).not.toHaveBeenCalled(); // nothing is authorized until the reviewer clicks
     });
 
     it("a refinement that changes only the challenged occurrences needs no extra acknowledgement", async () => {
       renderReview([diff("aida:1113:12")]);
-      expect(await screen.findByTestId("authorize-refinement")).toBeEnabled();
+      const authorize = await screen.findByTestId("authorize-refinement");
+      expect(authorize).toBeDisabled(); // a reason is always required
+      await userEvent.type(screen.getByTestId("authorization-reason"), "only this mention");
+      expect(authorize).toBeEnabled();
       expect(screen.queryByTestId("refinement-beyond")).toBeNull();
     });
   });

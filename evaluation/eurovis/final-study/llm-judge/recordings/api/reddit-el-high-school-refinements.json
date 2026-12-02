@@ -1,0 +1,19 @@
+{
+ "e4cbbdd8707b0e8869842d31": {
+  "challenge": {
+   "feedback": "\"My high school\" points to one particular school, but the text never says which.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:dtbmwtr:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "This is a specific-but-unidentified referent, not a generic use of the high-school concept. That distinction is meaningful, but the current interpretation already implements it through the human-authorized unlink requirement: “When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.”",
+   "outcome": "no_generalization",
+   "rationale": "The reviewer-expected NIL outcome is already required by the existing interpretation. The document title identifies Evanston High School as belonging to the post’s subject, but does not establish that it is the commenter’s school. No narrower reusable predicate or target correction is needed, and contextual features such as “My” merely signal a particular school rather than identifying its entity.",
+   "why_included": "The occurrence matched the declarative applicability condition because its surface is “high school.” The phrase denotes the commenter’s particular school, but the supplied comment and thread context do not establish which school it is."
+  }
+ }
+}

@@ -1,0 +1,407 @@
+{
+ "checks": {},
+ "choices": {
+  "4a5053e754e552763506a44a": {
+   "decision": "select",
+   "entity_id": "Q7188",
+   "evidence": [
+    "New paper suggests that if the government provides what people need, they will be less likely to seek help from supernatural entities.",
+    "They found that better government services were related to lower religiosity among countries (Study 1) and states in the United States (Study 2)."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8d1ds1:0",
+   "reason": "The cross-country and cross-state comparison discusses government as a general institution rather than one particular government."
+  },
+  "9196528f6482689aca2b9048": {
+   "decision": "select",
+   "entity_id": "Q48525",
+   "evidence": [
+    "document_title: The U.S. Treasury Department missed a deadline to hand over documents to the House Financial Services Committee explaining its decision to ease sanctions on companies owned by Russian oligarch Oleg Deripaska",
+    "I think a lot of government agencies are about to find out what it looks like when there is actual oversight."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:efx5i3t:0",
+   "reason": "The agencies are discussed in the established context of US federal institutions, so “government” denotes the Federal Government of the United States."
+  },
+  "96faeb63e084884b75cd7aef": {
+   "decision": "select",
+   "entity_id": "Q12351757",
+   "evidence": [
+    "Iceland announces plan to kill over 2,000 whales within next five years - Despite a declining global market for whale meat and falling public support, the government opted to remain in defiance of the international ban on whaling."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:atgll9:4",
+   "reason": "The title establishes Iceland as the country whose government made the decision; Q12351757 is the Government of Iceland."
+  },
+  "9bf446fb55d0248c6f57384d": {
+   "decision": "select",
+   "entity_id": "Q48525",
+   "evidence": [
+    "document_title: Mueller report summary delivered to Congress",
+    "It's like the Mad Libs version of the government."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ejahmda:1",
+   "reason": "The Mueller-report and congressional context identifies the referent as the US federal government."
+  },
+  "a07e3e9cd85c22fe8552f8a2": {
+   "decision": "select",
+   "entity_id": "Q7188",
+   "evidence": [
+    "Is that random pain you've been having from a government mind control chip?"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxvxsfb:1",
+   "reason": "This is a hypothetical, unspecified governmental source, so the general government concept applies."
+  },
+  "a4c94c8f6c96a6deb7aa05dd": {
+   "decision": "select",
+   "entity_id": "Q48525",
+   "evidence": [
+    "Is it large corporations working with the government to create regulations to discourage new competition?",
+    "document_title: People who believe the US is entitled to special treatment became more likely to endorse conspiratorial patterns of thinking over the course of the 2016 presidential campaign. According to new research with 1,685 Americans, collective narcissism predicted a strengthening of conspiracy thinking."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxvxsfb:4",
+   "reason": "The definite mention occurs in a United States political context and denotes the US federal government."
+  },
+  "a63034b43ce030d4bbddc47d": {
+   "decision": "select",
+   "entity_id": "Q7188",
+   "evidence": [
+    "Not to mention the impact of religious organizations in providing welfare where government services are lacking"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:dxjhm20:2",
+   "reason": "The attributive phrase “government services” is generic and does not identify any particular country's government."
+  },
+  "bd854d7f6acdfa915f97b843": {
+   "decision": "select",
+   "entity_id": "Q3526359",
+   "evidence": [
+    "NZ government doesn't have to deal with the complication of having states.",
+    "document_title: It took New Zealand just 6 days to ban all military-style semiautomatic weapons and assault rifles"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ej27jno:6",
+   "reason": "The explicit qualifier “NZ” identifies the central government of New Zealand."
+  },
+  "d8b5d01017b08cc9840e580b": {
+   "decision": "select",
+   "entity_id": "Q2991162",
+   "evidence": [
+    "Seriously fuck this mentality of our government.",
+    "document_title: ‘It’s like hell here’: Australia bakes as record temperatures nudge 50C"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:eeiq7qg:1",
+   "reason": "“Our government” in the Australia-focused thread denotes the Australian Government."
+  },
+  "f448dc40a3af6479781a5c40": {
+   "decision": "select",
+   "entity_id": "Q7188",
+   "evidence": [
+    "They found that better government services were related to lower religiosity among countries (Study 1) and states in the United States (Study 2)."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8d1ds1:2",
+   "reason": "“Government” is used generically and attributively for services provided by governments across multiple countries and U.S. states, not for one specific government."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "16fc95a104b13a63768c3edd": {
+   "applicability": "applies",
+   "contextual_meaning": "The government imagined as collaborating with large corporations to make anti-competitive regulations; the US-focused thread supports the United States government as the intended government.",
+   "evidence": [
+    "Is it large corporations working with the government to create regulations to discourage new competition?",
+    "People who believe the US is entitled to special treatment became more likely to endorse conspiratorial patterns of thinking over the course of the 2016 presidential campaign."
+   ],
+   "intended_target_description": "The government of the United States.",
+   "occurrence_id": "reddit:comment:dxvxsfb:4",
+   "retrieval_hints": {
+    "attributes": [
+     "creates regulations"
+    ],
+    "names": [
+     "United States government",
+     "US government"
+    ],
+    "relationships": [
+     "government of the United States",
+     "allegedly works with large corporations"
+    ],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "5537d8f4396146ffc7f36b06": {
+   "applicability": "uncertain",
+   "contextual_meaning": "A particular government that prefers something to remain “out of sight and mind,” possibly the Chinese government in the Tiananmen context, but the omitted antecedent prevents firm identification.",
+   "evidence": [
+    "Hong Kong protestors demand China be held to account for 1989 Tiananmen crackdown",
+    "Don't most countries? Just the government really likes it out of sight and mind."
+   ],
+   "intended_target_description": "An unidentified particular government, possibly the government of China.",
+   "occurrence_id": "reddit:comment:eovknrv:1",
+   "retrieval_hints": {
+    "attributes": [
+     "prefers the subject to remain out of sight and mind"
+    ],
+    "names": [],
+    "relationships": [
+     "contextually associated with China, Hong Kong, or the Tiananmen crackdown"
+    ],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": "The sentence's subject antecedent is absent, and the title alone does not establish whether “the government” means China’s government, Hong Kong’s government, or another government."
+  },
+  "5c1a117b99b886e7928bf8b9": {
+   "applicability": "applies",
+   "contextual_meaning": "The definite phrase “the government” refers to Iceland’s government, which is presented as choosing to continue whaling despite the international ban.",
+   "evidence": [
+    "Iceland announces plan to kill over 2,000 whales within next five years - Despite a declining global market for whale meat and falling public support, the government opted to remain in defiance of the international ban on whaling. "
+   ],
+   "intended_target_description": "The national government of Iceland.",
+   "occurrence_id": "reddit:post:atgll9:4",
+   "retrieval_hints": {
+    "attributes": [
+     "opted to remain in defiance of the international ban on whaling"
+    ],
+    "names": [
+     "government of Iceland",
+     "Icelandic government"
+    ],
+    "relationships": [
+     "government of Iceland"
+    ],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "62c4d910b78824dd84c9fa57": {
+   "applicability": "applies",
+   "contextual_meaning": "Generic governmental provision of welfare or public services, rather than a uniquely identified government.",
+   "evidence": [
+    "Not to mention the impact of religious organizations in providing welfare where government services are lacking"
+   ],
+   "intended_target_description": "The general concept of government.",
+   "occurrence_id": "reddit:comment:dxjhm20:2",
+   "retrieval_hints": {
+    "attributes": [
+     "provider of public services and welfare"
+    ],
+    "names": [
+     "government"
+    ],
+    "relationships": [],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8b771ba85a87c335ded9a300": {
+   "applicability": "applies",
+   "contextual_meaning": "A hypothetical, unspecified government imagined as producing or operating a mind-control chip.",
+   "evidence": [
+    "Is that random pain you've been having from a government mind control chip?"
+   ],
+   "intended_target_description": "The general concept of government.",
+   "occurrence_id": "reddit:comment:dxvxsfb:1",
+   "retrieval_hints": {
+    "attributes": [
+     "hypothetical source of a mind-control chip"
+    ],
+    "names": [
+     "government"
+    ],
+    "relationships": [],
+    "types": [
+     "concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8c46199f22facbcfed8d7c47": {
+   "applicability": "applies",
+   "contextual_meaning": "The government involved in the Mueller-report and congressional context, namely the United States federal government.",
+   "evidence": [
+    "Mueller report summary delivered to Congress",
+    "It's like the Mad Libs version of the government."
+   ],
+   "intended_target_description": "The federal government of the United States.",
+   "occurrence_id": "reddit:comment:ejahmda:1",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "United States federal government",
+     "US federal government"
+    ],
+    "relationships": [
+     "associated with Congress",
+     "contextualized by the Mueller report"
+    ],
+    "types": [
+     "federal government"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "918bc84cc6f5930802d9e7e0": {
+   "applicability": "applies",
+   "contextual_meaning": "Government as a general institution that provides people’s needs, not one particular country’s government.",
+   "evidence": [
+    "New paper suggests that if the government provides what people need, they will be less likely to seek help from supernatural entities.",
+    "They found that better government services were related to lower religiosity among countries (Study 1) and states in the United States (Study 2). "
+   ],
+   "intended_target_description": "The general concept of government.",
+   "occurrence_id": "reddit:post:8d1ds1:0",
+   "retrieval_hints": {
+    "attributes": [
+     "provides what people need"
+    ],
+    "names": [
+     "government"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "9f202430b4581ffad4a196a5": {
+   "applicability": "applies",
+   "contextual_meaning": "Government agencies in the United States federal-government context established by the Treasury Department and House Financial Services Committee.",
+   "evidence": [
+    "The U.S. Treasury Department missed a deadline to hand over documents to the House Financial Services Committee",
+    "I think a lot of government agencies are about to find out what it looks like when there is actual oversight."
+   ],
+   "intended_target_description": "The federal government of the United States, whose agencies are being discussed.",
+   "occurrence_id": "reddit:comment:efx5i3t:0",
+   "retrieval_hints": {
+    "attributes": [
+     "contains government agencies",
+     "subject to congressional oversight"
+    ],
+    "names": [
+     "United States federal government",
+     "US federal government"
+    ],
+    "relationships": [
+     "includes the U.S. Treasury Department",
+     "overseen by committees of the United States House of Representatives"
+    ],
+    "types": [
+     "federal government"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ae3e2a45bd567b73125d6763": {
+   "applicability": "applies",
+   "contextual_meaning": "“Our government” refers to the Australian government in the context of Australian heat and public policy.",
+   "evidence": [
+    "‘It’s like hell here’: Australia bakes as record temperatures nudge 50C",
+    "Seriously fuck this mentality of our government. Its a problem in almost all parts of our policies."
+   ],
+   "intended_target_description": "The national government of Australia.",
+   "occurrence_id": "reddit:comment:eeiq7qg:1",
+   "retrieval_hints": {
+    "attributes": [
+     "responsible for Australian public policies"
+    ],
+    "names": [
+     "Australian government",
+     "Government of Australia"
+    ],
+    "relationships": [
+     "government of Australia"
+    ],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "b8a649d29c3ad5fa95271015": {
+   "applicability": "applies",
+   "contextual_meaning": "A generic attributive use in “government services,” referring to services supplied by governments across multiple countries and U.S. states rather than by one specific government.",
+   "evidence": [
+    "They found that better government services were related to lower religiosity among countries (Study 1) and states in the United States (Study 2). "
+   ],
+   "intended_target_description": "The general concept of government.",
+   "occurrence_id": "reddit:post:8d1ds1:2",
+   "retrieval_hints": {
+    "attributes": [
+     "provider of government services"
+    ],
+    "names": [
+     "government"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "institution"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "cacb9b339237a3f89f1db4dc": {
+   "applicability": "uncertain",
+   "contextual_meaning": "“Our government” denotes the commenter’s own government, but the commenter’s country is not established by the supplied context. The title mentions both Trudeau and the United States, so it does not resolve the referent.",
+   "evidence": [
+    "I honestly don't understand it, it feels like a distraction tactic by our government.",
+    "Trudeau 'disappointed' by 'backsliding' on abortion rights in U.S. | CBC News "
+   ],
+   "intended_target_description": "The commenter’s own government, with the country unspecified.",
+   "occurrence_id": "reddit:comment:epeiv7m:4",
+   "retrieval_hints": {
+    "attributes": [
+     "treated by the commenter as their own government"
+    ],
+    "names": [],
+    "relationships": [],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": "The supplied comment and thread title do not establish which country the commenter identifies as their own."
+  },
+  "f88a6b1808b7dd1828ba6c53": {
+   "applicability": "applies",
+   "contextual_meaning": "The explicitly country-qualified government of New Zealand.",
+   "evidence": [
+    "It took New Zealand just 6 days to ban all military-style semiautomatic weapons and assault rifles",
+    "NZ government doesn't have to deal with the complication of having states."
+   ],
+   "intended_target_description": "The national government of New Zealand.",
+   "occurrence_id": "reddit:comment:ej27jno:6",
+   "retrieval_hints": {
+    "attributes": [
+     "does not govern through a system of states"
+    ],
+    "names": [
+     "NZ government",
+     "New Zealand government",
+     "Government of New Zealand"
+    ],
+    "relationships": [
+     "government of New Zealand"
+    ],
+    "types": [
+     "national government"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

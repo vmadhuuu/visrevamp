@@ -60,7 +60,7 @@ export const RESOLUTION: Record<Conflict["resolution"], string> = {
 
 export const SEMANTIC_NOTE = "Semantic correctness is not adjudicated: passing the encoded obligations does not make a link correct.";
 
-export const BASIS: Record<Obligation["basis"], string> = { context: "source context", kg: "KG statements" };
+export const BASIS: Record<Obligation["basis"], string> = { context: "source context", kg: "KG statements", convention: "the convention's named entity" };
 
 const FIELD: Record<string, string> = { surface: "the text", document_title: "the title", context: "the context", before: "the text before", after: "the text after" };
 const OPS: Record<Predicate["op"], string> = {
@@ -85,6 +85,13 @@ export function describeValue(value: ValueSource) {
   if (value.parse === "year") return `the year in ${where}`;
   if (value.parse === "text") return `the name in ${where}`;
   return `${where}: ${value.map.map((entry) => `${entry.when} → ${entry.entity.label}`).join(", ")}`;
+}
+
+/** What a reading says the target is, in words: a named entity, a contextual referent, or a described one. */
+export function describeTarget(body: InterpretationBody) {
+  if (body.target.entity) return body.target.description;
+  if (body.target.contextual) return `${body.target.description} (read from each occurrence's context, chosen among verified Wikidata candidates, or left unresolved)`;
+  return body.target.description;
 }
 
 export function describeConstraint(constraint: TargetConstraint) {
@@ -113,6 +120,7 @@ export const KINDS: Record<ChallengeKind, { label: string; meaning: string }> = 
   outside_scope: { label: "Outside intended scope", meaning: "The convention should not govern these occurrences: refine its scope with an exception or a restriction." },
   wrong_target: { label: "Wrong target", meaning: "The convention applies, but the entity is wrong: a reviewer's decision for these occurrences, not a convention change." },
   insufficient_evidence: { label: "Insufficient evidence", meaning: "The proposal may be plausible, but its support is inadequate: withhold it or keep the challenge open. Not proof that it is wrong." },
+  misread_intent: { label: "Misreads the convention", meaning: "The AI's reading of the convention, not this outcome, is wrong: revise the reading in View 3." },
 };
 
 /** An occurrence's compiled outcome can be challenged when the convention applies or may apply to it. */

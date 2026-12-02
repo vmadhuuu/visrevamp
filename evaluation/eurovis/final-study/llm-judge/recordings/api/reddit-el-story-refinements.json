@@ -1,0 +1,19 @@
+{
+ "5cbeba25fb1d030558ccccc2": {
+  "challenge": {
+   "feedback": "\"What a story, The Lameloid!\" is an exclamatory catchphrase echoing 'What a story, Mark!' and refers to no story.",
+   "kind": "wrong_target",
+   "occurrences": [
+    "reddit:comment:dscn15y:0"
+   ]
+  },
+  "model": "gpt-5.6-sol",
+  "proposal": {
+   "body": null,
+   "distinction": "The feedback confirms a meaningful distinction between referential/general narrative uses and a nonreferential exclamatory catchphrase. However, that distinction is already stated explicitly in the convention and represented as a binding semantic unlink requirement. The specific phrase is also already described in the interpretation as an exclamatory use. There are no accepted positive examples requiring a narrower phrase-based predicate.",
+   "outcome": "no_generalization",
+   "rationale": "No refinement is needed. Adding an outside_scope condition would be incorrect because exclusion alone would preserve any existing annotation rather than require NIL. Adding another semantic requirement would duplicate the existing human-authoritative unlink rule, which already requires this occurrence to remain unlinked.",
+   "why_included": "The occurrence matched the broad applies_when predicate because its surface is “story.” The interpretation nevertheless already repairs it through the human-authoritative unlink requirement: “When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.”"
+  }
+ }
+}

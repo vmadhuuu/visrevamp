@@ -1,0 +1,209 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-story",
+ "convention": {
+  "statement": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word story",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "Govern every occurrence of the word “story.” Use contextual inference to identify the particular entity it denotes when one is established; otherwise select the general concept narrative for the general sense. Explicitly nonreferential uses and uses whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "story"
+    ],
+    "clause": "the word story",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity that “story” refers to in the comment or its thread: a particular work, event, organization, person or group when applicable, or narrative (Q1318295) for the general sense.",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295).",
+    "kind": "target",
+    "clause": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “story” to the specific thing it denotes when context establishes one, use narrative for the general sense, and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “What a story”: exclamatory use (The word appears in a stock exclamation rather than identifying a narrative or other referent): Leave it unlinked because the exclamation does not establish a referent. Example: “What a story , The Lameloid!”.",
+    "kind": "target",
+    "clause": "interjections, forms of address and idioms",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “this/that story”: contextually identified subject (The demonstrative points to a particular subject or account established by the comment, title, or thread): Link to the specific referent established by the comment, post title, or thread; leave unlinked if it cannot be established. Example: “a school shooting happened today yet this story has taken more attention in the”.",
+    "kind": "target",
+    "clause": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “the/a story”: general narrative sense (The word means an account or narrative without naming an identifiable work or other specific entity): Link to the general concept narrative when no particular identifiable entity is meant. Example: “deleted three key words that change the story entirely, and my mouth *accidentally* started”.",
+    "kind": "target",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "origin": "intent:stated:k3",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “story” to the specific thing it denotes when context establishes one, use narrative for the general sense, and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“What a story”: exclamatory use",
+    "description": "The word appears in a stock exclamation rather than identifying a narrative or other referent.",
+    "occurrence_ids": [
+     "reddit:comment:dscn15y:0"
+    ],
+    "treatment": "Leave it unlinked because the exclamation does not establish a referent.",
+    "basis": "stated",
+    "clause": "interjections, forms of address and idioms",
+    "literal_treatment": "",
+    "quote": "What a story , The Lameloid!",
+    "quote_occurrence_id": "reddit:comment:dscn15y:0",
+    "requirement": {
+     "text": "Usage “What a story”: exclamatory use (The word appears in a stock exclamation rather than identifying a narrative or other referent): Leave it unlinked because the exclamation does not establish a referent. Example: “What a story , The Lameloid!”.",
+     "kind": "target",
+     "clause": "interjections, forms of address and idioms",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“this/that story”: contextually identified subject",
+    "description": "The demonstrative points to a particular subject or account established by the comment, title, or thread.",
+    "occurrence_ids": [
+     "reddit:comment:dt5hzls:1",
+     "reddit:comment:ekm8lyb:1"
+    ],
+    "treatment": "Link to the specific referent established by the comment, post title, or thread; leave unlinked if it cannot be established.",
+    "basis": "stated",
+    "clause": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "literal_treatment": "",
+    "quote": "a school shooting happened today yet this story has taken more attention in the",
+    "quote_occurrence_id": "reddit:comment:dt5hzls:1",
+    "requirement": {
+     "text": "Usage “this/that story”: contextually identified subject (The demonstrative points to a particular subject or account established by the comment, title, or thread): Link to the specific referent established by the comment, post title, or thread; leave unlinked if it cannot be established. Example: “a school shooting happened today yet this story has taken more attention in the”.",
+     "kind": "target",
+     "clause": "“story” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept narrative (Wikidata Q1318295). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k3",
+    "name": "“the/a story”: general narrative sense",
+    "description": "The word means an account or narrative without naming an identifiable work or other specific entity.",
+    "occurrence_ids": [
+     "reddit:comment:duxt8rv:2",
+     "reddit:comment:ej40l42:0"
+    ],
+    "treatment": "Link to the general concept narrative when no particular identifiable entity is meant.",
+    "basis": "stated",
+    "clause": "the entity referred to; the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "deleted three key words that change the story entirely, and my mouth *accidentally* started",
+    "quote_occurrence_id": "reddit:comment:duxt8rv:2",
+    "requirement": {
+     "text": "Usage “the/a story”: general narrative sense (The word means an account or narrative without naming an identifiable work or other specific entity): Link to the general concept narrative when no particular identifiable entity is meant. Example: “deleted three key words that change the story entirely, and my mouth *accidentally* started”.",
+     "kind": "target",
+     "clause": "the entity referred to; the general concept only for the general sense",
+     "origin": "intent:stated:k3",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “story” to the specific thing it denotes when context establishes one, use narrative for the general sense, and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 10.519,
+  "P1": 8.993,
+  "fidelity": 2.84
+ },
+ "recorded_at": "2026-11-21T07:43:40+00:00"
+}

@@ -1,0 +1,164 @@
+{
+ "checks": {},
+ "choices": {
+  "1388a4f3db6a7eb713989c80": {
+   "decision": "select",
+   "entity_id": "Q11033",
+   "evidence": [
+    "I like how media in the USA feels so bad for Venezuela for a 4 day blackout but could care less about Puerto Ricos 11 month blackout"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:ei9slx5:0",
+   "reason": "“Media in the USA” refers collectively to American mass media rather than a named outlet or organization."
+  },
+  "1f189014d6f947f428f008f0": {
+   "decision": "select",
+   "entity_id": "Q11033",
+   "evidence": [
+    "North Korea will open air space, invite media to cover dismantlement of nuclear test site"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:8iwood:2",
+   "reason": "“Media” collectively denotes journalists or news organizations invited to provide coverage, with no particular outlet identified."
+  },
+  "b22cc759f5d413bdef23f0de": {
+   "decision": "select",
+   "entity_id": "Q11033",
+   "evidence": [
+    "Exactly, even negative media coverage nowadays is better than none."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e6lztb2:0",
+   "reason": "“Media” modifies “coverage” in the general sense of coverage by mass communication channels; no specific outlet or organization is identified."
+  },
+  "e1d025652397d5fdd59834ad": {
+   "decision": "select",
+   "entity_id": "Q11033",
+   "evidence": [
+    "I’m sure the media and the internet had nothing at all to do with that"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:edadsdx:0",
+   "reason": "“The media” denotes mass media collectively and does not identify a specific organization or work."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "13d5b01d60a2f1d3fc9eb830": {
+   "applicability": "applies",
+   "contextual_meaning": "“Media” denotes journalists or news organizations collectively being invited to cover an event, with no particular outlet identified.",
+   "evidence": [
+    "North Korea will open air space, invite media to cover dismantlement of nuclear test site"
+   ],
+   "intended_target_description": "The general concept of mass media.",
+   "occurrence_id": "reddit:post:8iwood:2",
+   "retrieval_hints": {
+    "attributes": [
+     "invited to report on an event"
+    ],
+    "names": [
+     "mass media",
+     "the press"
+    ],
+    "relationships": [
+     "invited to cover dismantlement of a nuclear test site in North Korea"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "4406bafd7558d3f8295a5a7b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Media in the USA” refers collectively to American mass media rather than to a named outlet or organization.",
+   "evidence": [
+    "I like how media in the USA feels so bad for Venezuela for a 4 day blackout but could care less about Puerto Ricos 11 month blackout"
+   ],
+   "intended_target_description": "The general concept of mass media, here specifically media operating in the United States.",
+   "occurrence_id": "reddit:comment:ei9slx5:0",
+   "retrieval_hints": {
+    "attributes": [
+     "operating in the United States",
+     "coverage concerning Venezuela and Puerto Rico"
+    ],
+    "names": [
+     "mass media",
+     "media in the USA"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "58b9cbecbd914c9d3ea2f14d": {
+   "applicability": "applies",
+   "contextual_meaning": "“The media” denotes mass media collectively and is contrasted or paired with the internet; no particular organization is identified.",
+   "evidence": [
+    "I’m sure the media and the internet had nothing at all to do with that"
+   ],
+   "intended_target_description": "The general concept of mass media.",
+   "occurrence_id": "reddit:comment:edadsdx:0",
+   "retrieval_hints": {
+    "attributes": [],
+    "names": [
+     "mass media",
+     "the media"
+    ],
+    "relationships": [
+     "mentioned alongside the internet"
+    ],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "aa0e06fe90633285b5ef426b": {
+   "applicability": "applies",
+   "contextual_meaning": "“Media” modifies “coverage” and refers generally to publicity or coverage through mass media, without identifying a particular outlet.",
+   "evidence": [
+    "Exactly, even negative media coverage nowadays is better than none."
+   ],
+   "intended_target_description": "The general concept of mass media.",
+   "occurrence_id": "reddit:comment:e6lztb2:0",
+   "retrieval_hints": {
+    "attributes": [
+     "provides coverage"
+    ],
+    "names": [
+     "mass media"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "ee5dd526cbc678855295c28d": {
+   "applicability": "applies",
+   "contextual_meaning": "“Media” refers generally to mass-media depictions and their perceived influence on real life, not to a particular outlet or work.",
+   "evidence": [
+    "People get so focused on the idea that perceptions/media depictions control real life that I feel like some might ignore the possibility that the reason children think more scientists are female is because more scientists *are* female."
+   ],
+   "intended_target_description": "The general concept of mass media.",
+   "occurrence_id": "reddit:comment:dvznfq4:2",
+   "retrieval_hints": {
+    "attributes": [
+     "produces depictions that can shape perceptions"
+    ],
+    "names": [
+     "mass media"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

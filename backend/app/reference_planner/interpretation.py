@@ -6,9 +6,10 @@ says, for one planner case:
 
 - applies_when: label-free predicates that must all hold for the convention to apply;
 - outside_scope: predicates any of which excludes an occurrence;
-- target: how to resolve the intended entity from knowledge-graph relations (instance_of and
-  property constraints whose values come from the occurrence's own context, a literal entity or the
-  current link), so that a target can be retrieved even when no linker offered it;
+- target: the intended entity, either named (one fixed Wikidata entity, checked against its own
+  statements) or resolved from knowledge-graph relations (instance_of and property constraints whose
+  values come from the occurrence's own context, a literal entity or the current link), so that a
+  target can be retrieved even when no linker offered it;
 - abstain_when and assumptions, in words.
 
 Every element quotes the convention clause it implements (`clause`); grounding() checks that the
@@ -164,15 +165,57 @@ class TargetConstraint(Strict):
 
 
 class TargetRule(Strict):
+    """The intended entity. Either NAMED (`entity`: the convention says which entity it is, e.g. “people
+    (Q2472587)”), DESCRIBED by constraints that single it out per occurrence (a year, a field, the
+    current link), or CONTEXTUAL (`contextual`: the referent depends on the occurrence's own context, e.g.
+    the person a pronoun refers to; no predicate can state it). A named entity is not searched for: it is
+    proposed as named, and its own Wikidata statements must still carry the label it is named by, and any
+    instance_of / constraints given. A contextual target is chosen by contextual inference (contextual.py)
+    among verified knowledge-graph candidates only, and verified on its own statements like any proposal;
+    with no contextual inference it abstains, never guesses."""
+
     description: str = Field(min_length=1, max_length=TEXT)
+    entity: EntityRef | None = None
     instance_of: list[EntityRef] = Field(default_factory=list, max_length=12)
-    constraints: list[TargetConstraint] = Field(min_length=1, max_length=8)
+    constraints: list[TargetConstraint] = Field(default_factory=list, max_length=8)
+    # Left out of serialisation when false, so earlier stored readings and their digests are unchanged.
+    contextual: bool = Field(default=False, exclude_if=lambda value: not value)
     clause: str = Field(default="", max_length=TEXT)
+
+    @model_validator(mode="after")
+    def _identified(self) -> TargetRule:
+        if self.entity is None and not self.constraints and not self.contextual:
+            raise ValueError("the target names its entity (entity), gives at least one constraint that singles it out, or is contextual")
+        return self
 
 
 class Assumption(Strict):
     text: str = Field(min_length=1, max_length=TEXT)
     clause: str = Field(default="", max_length=TEXT)
+
+
+Authority = Literal["human", "agent", "approved", "refinement"]
+
+
+class SemanticRequirement(Strict):
+    """A requirement of the convention that no deterministic predicate can express (e.g. "the generic
+    plural, not a specific people"): kept as stated, for contextual inference to check per occurrence,
+    rather than silently weakened or dropped. `kind` says what it governs: `unlink` is the convention's own
+    rule that an occurrence must carry no link (NIL), distinct from `abstention` (leave it undecided).
+
+    `authority` says whose requirement it is (decision 305): `human` (it implements a clause of the reviewer's
+    convention), `agent` (an interpretation the agent inferred: a usage, a principle, a paraphrase), `approved`
+    (an agent interpretation the reviewer explicitly approved) or `refinement` (an authorized challenge
+    revision). Only human, approved and refinement requirements bind contextual inference; an agent
+    interpretation is guidance that may never redefine which entity counts as the target. Empty on readings
+    stored before this distinction (resolved by `authority_of`)."""
+
+    text: str = Field(min_length=1, max_length=TEXT)
+    kind: Literal["applicability", "target", "exclusion", "abstention", "unlink"] = "applicability"
+    clause: str = Field(default="", max_length=TEXT)
+    origin: str = Field(default="", max_length=NAME)
+    # Left out of serialisation when empty, so earlier stored readings and their digests are unchanged.
+    authority: Authority | Literal[""] = Field(default="", exclude_if=lambda value: not value)
 
 
 class OccurrenceException(Strict):
@@ -194,6 +237,8 @@ class InterpretationBody(Strict):
     target: TargetRule
     abstain_when: str = Field(default="", max_length=TEXT)
     assumptions: list[Assumption] = Field(default_factory=list, max_length=12)
+    # Requirements the predicates cannot express, kept for contextual inference (left out when empty).
+    semantic_requirements: list[SemanticRequirement] = Field(default_factory=list, max_length=12, exclude_if=lambda value: not value)
 
 
 # ---- reading an occurrence ---------------------------------------------------------------------
@@ -336,7 +381,58 @@ def elements(body: InterpretationBody) -> list[tuple[str, str, str]]:
     out.append(("target", body.target.clause, ""))
     out += [(f"target.constraints[{i}]", c.clause, "") for i, c in enumerate(body.target.constraints)]
     out += [(f"assumptions[{i}]", a.clause, "") for i, a in enumerate(body.assumptions)]
+    out += [(f"semantic_requirements[{i}]", r.clause, r.origin) for i, r in enumerate(body.semantic_requirements)]
     return out
+
+
+def semantic_key(body: InterpretationBody) -> dict[str, object]:
+    """The parts of a reading that contextual inference depends on: what the target means and the
+    requirements it must check, never the scope predicates (they choose WHICH occurrences are assessed,
+    not how). Two readings with the same key ask the same contextual questions."""
+    target = body.target
+    return {"summary": body.summary, "target": {"description": target.description, "entity": target.entity.model_dump() if target.entity else None,
+                                                "instance_of": [t.model_dump() for t in target.instance_of], "contextual": target.contextual,
+                                                "constraints": [c.model_dump(mode="json") for c in target.constraints]},
+            "abstain_when": body.abstain_when, "assumptions": [a.text for a in body.assumptions],
+            # (kind, text), plus the authority when one is recorded: approving an agent interpretation changes what
+            # binds contextual inference, so it re-asks; readings stored before decision 305 keep their keys.
+            "semantic_requirements": [(r.kind, r.text, r.authority) if r.authority else (r.kind, r.text) for r in body.semantic_requirements]}
+
+
+def authority_of(requirement: SemanticRequirement, convention_text: str) -> str:
+    """Whose requirement this is. An explicit authority stands; otherwise (readings stored before decision 305)
+    an intent requirement is the agent's, a challenge's is a refinement, and a requirement is the human's only
+    when it quotes the convention verbatim."""
+    grounded = bool(requirement.clause.strip()) and _norm(requirement.clause) in _norm(convention_text)
+    if requirement.authority:
+        # "human" is a claim about the words: it holds only for a clause quoted verbatim from the convention.
+        return requirement.authority if requirement.authority != "human" or grounded else "agent"
+    if requirement.origin.startswith("intent:"):
+        return "agent"
+    if requirement.origin.startswith("challenge"):
+        return "refinement"
+    return "human" if grounded else "agent"
+
+
+BINDING = ("human", "approved", "refinement")
+
+
+def binding(requirement: SemanticRequirement, convention_text: str) -> bool:
+    return authority_of(requirement, convention_text) in BINDING
+
+
+def unlink_rule(body: InterpretationBody, convention_text: str) -> SemanticRequirement | None:
+    """The convention's own rule that an occurrence must carry no link, when the reading holds one with human
+    authority (or the reviewer's approval) and a clause quoted verbatim from the convention: the only basis on
+    which a NIL proposal may be made (decision 306). An agent-inferred unlink rule never removes a link."""
+    source = _norm(convention_text)
+    for requirement in body.semantic_requirements:
+        if requirement.kind != "unlink":
+            continue
+        authority = authority_of(requirement, convention_text)
+        if authority in ("approved", "refinement") or (authority == "human" and requirement.clause.strip() and _norm(requirement.clause) in source):
+            return requirement
+    return None
 
 
 def grounding(body: InterpretationBody, convention_text: str) -> list[dict[str, object]]:
@@ -350,7 +446,7 @@ def grounding(body: InterpretationBody, convention_text: str) -> list[dict[str, 
 
 def entity_refs(body: InterpretationBody) -> list[EntityRef]:
     """Every entity the interpretation names, once (their labels are checked against the KG)."""
-    refs: list[EntityRef] = list(body.target.instance_of)
+    refs: list[EntityRef] = ([body.target.entity] if body.target.entity else []) + list(body.target.instance_of)
     for constraint in body.target.constraints:
         if constraint.value.entity:
             refs.append(constraint.value.entity)

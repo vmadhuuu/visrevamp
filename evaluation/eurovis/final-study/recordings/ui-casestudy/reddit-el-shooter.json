@@ -1,0 +1,183 @@
+{
+ "checks": {},
+ "choices": {
+  "066ed59579b56c70de8aa38c": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "This person is believed to be the shooter who had shot the priest 5 times with a .357 magnum.",
+    "Paedophile priest shot dead ‘by hitmen hired by dad of one of his teen victims’"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:edaan0y:3",
+   "reason": "The mention denotes a specific suspected gunman involved in the priest's murder. No supplied candidate represents that person; Q2252077 represents the act of shooting rather than the shooter."
+  },
+  "3562b6ba123286f1750dd7ca": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Possible active shooter at Youtube in San Bruno"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:89hxnm:0",
+   "reason": "The mention denotes a possible particular attacker associated with the reported YouTube incident in San Bruno. None of the supplied candidates represents that person or specific referent."
+  },
+  "5db7bc40252376961fb350dc": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Aaron Feis, an assistant football coach at Marjory Stoneman Douglas High School, died a hero yesterday as he saved countless students by shielding them from the shooter."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:post:7xrgyt:7",
+   "reason": "The mention denotes the particular attacker at Marjory Stoneman Douglas High School, but that person is absent from the supplied candidates."
+  },
+  "9741467564a22b15163b8ed9": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "the shooter was someone playing in the tournament and lost his match - and this is how he retaliated.",
+    "Report: Gunman Opens Fire at Madden Championship Event (Video)"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "reddit:comment:e4vl1u4:2",
+   "reason": "The mention denotes the particular tournament participant who opened fire after losing, but none of the supplied candidates represents that person."
+  },
+  "b98653400946139bc3c46bf4": {
+   "decision": "candidate_missing",
+   "entity_id": null,
+   "evidence": [
+    "Pittsburgh high school to have school active shooter drill with blanks shot in hallways to expose students to the sound of gunfire"
+   ],
+   "missing_referent_name": "shooter",
+   "occurrence_id": "reddit:post:9fh1us:2",
+   "reason": "The occurrence is generic and, under the convention, should link to the general shooter concept Q109648129. That required entity is not among the supplied candidates; the available Q1029371 is the narrower active-shooter concept rather than the convention's designated general target."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "276bf745f842b9e447cbc8e0": {
+   "applicability": "applies",
+   "contextual_meaning": "The specific attacker from whom Aaron Feis shielded students at Marjory Stoneman Douglas High School.",
+   "evidence": [
+    "Aaron Feis, an assistant football coach at Marjory Stoneman Douglas High School, died a hero yesterday as he saved countless students by shielding them from the shooter."
+   ],
+   "intended_target_description": "The particular shooter in the attack at Marjory Stoneman Douglas High School during which Aaron Feis shielded students.",
+   "occurrence_id": "reddit:post:7xrgyt:7",
+   "retrieval_hints": {
+    "attributes": [
+     "attacked Marjory Stoneman Douglas High School"
+    ],
+    "names": [],
+    "relationships": [
+     "Aaron Feis shielded students from this person",
+     "associated with Marjory Stoneman Douglas High School"
+    ],
+    "types": [
+     "person",
+     "school shooter"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "28ad7007cc7d6fcfc174500f": {
+   "applicability": "applies",
+   "contextual_meaning": "The particular third person whom Italian police believed shot the priest five times.",
+   "evidence": [
+    "According to the Italian police, a third person is involved in the murder as well. This person is believed to be the shooter who had shot the priest 5 times with a .357 magnum.",
+    "Paedophile priest shot dead ‘by hitmen hired by dad of one of his teen victims’ "
+   ],
+   "intended_target_description": "The specific suspected gunman described as the third person involved in the priest's murder and as having shot him five times with a .357 Magnum.",
+   "occurrence_id": "reddit:comment:edaan0y:3",
+   "retrieval_hints": {
+    "attributes": [
+     "believed by Italian police to be involved in the murder",
+     "shot the priest five times with a .357 magnum"
+    ],
+    "names": [],
+    "relationships": [
+     "third person involved in the priest's murder"
+    ],
+    "types": [
+     "person",
+     "suspected gunman"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "2a9dae0d25354c5e28d2138d": {
+   "applicability": "applies",
+   "contextual_meaning": "A possible particular active shooter reported at YouTube in San Bruno, rather than shooters in general.",
+   "evidence": [
+    "Possible active shooter at Youtube in San Bruno "
+   ],
+   "intended_target_description": "The possible active shooter associated with the reported incident at YouTube in San Bruno.",
+   "occurrence_id": "reddit:post:89hxnm:0",
+   "retrieval_hints": {
+    "attributes": [
+     "reported as possibly active"
+    ],
+    "names": [],
+    "relationships": [
+     "associated with YouTube in San Bruno"
+    ],
+    "types": [
+     "person",
+     "possible active shooter"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8df6ea07ad4685a9a653fd32": {
+   "applicability": "applies",
+   "contextual_meaning": "A specific tournament participant who reportedly opened fire after losing a match.",
+   "evidence": [
+    "the shooter was someone playing in the tournament and lost his match - and this is how he retaliated.",
+    "Report: Gunman Opens Fire at Madden Championship Event (Video) "
+   ],
+   "intended_target_description": "The particular Madden Championship tournament participant who reportedly opened fire after losing his match.",
+   "occurrence_id": "reddit:comment:e4vl1u4:2",
+   "retrieval_hints": {
+    "attributes": [
+     "played in the tournament",
+     "lost his match",
+     "retaliated by opening fire"
+    ],
+    "names": [],
+    "relationships": [
+     "participant in the Madden Championship event"
+    ],
+    "types": [
+     "person",
+     "tournament participant",
+     "gunman"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8f37dd9f01fa9fc8645ad2c4": {
+   "applicability": "applies",
+   "contextual_meaning": "The generic kind of armed attacker simulated in an active-shooter drill; no particular shooter is denoted.",
+   "evidence": [
+    "Pittsburgh high school to have school active shooter drill with blanks shot in hallways to expose students to the sound of gunfire "
+   ],
+   "intended_target_description": "The general concept of a shooter, used generically to describe the threat scenario simulated by an active-shooter drill.",
+   "occurrence_id": "reddit:post:9fh1us:2",
+   "retrieval_hints": {
+    "attributes": [
+     "generic threat simulated in an active-shooter drill"
+    ],
+    "names": [
+     "shooter",
+     "active shooter"
+    ],
+    "relationships": [],
+    "types": [
+     "general concept",
+     "armed attacker"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

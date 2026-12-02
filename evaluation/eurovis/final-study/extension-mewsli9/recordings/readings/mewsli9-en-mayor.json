@@ -1,0 +1,167 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "mewsli9-en-mayor",
+ "convention": {
+  "statement": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word Mayor",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of “Mayor,” use contextual inference to link either the specific entity the mention names or stands for, or the general concept mayor (Q30185) when the use is genuinely general. Nonreferential uses and uses whose referent cannot be established must remain unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "Mayor"
+    ],
+    "clause": "the word Mayor",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The specific entity that “Mayor” names or stands for; otherwise the general concept mayor (Q30185).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+    "kind": "target",
+    "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "Usage “current Mayor is”: office-holder identified afterward (The mention denotes a specific incumbent whose name follows the linking verb): Link to the person identified immediately after the mention. Example: “surfing spots\" in South America. Its current Mayor is Roberto Córdova Carreño, who was”.",
+    "kind": "target",
+    "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “Mayor [name]”: title identifying a person (The occupational title appears with a named person and identifies that specific person): Link to the person named directly with the title. Example: “and support for immigration restriction. Former London Mayor Boris Johnson, a leading proponent of”.",
+    "kind": "target",
+    "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “Mayor” to the particular person it identifies in context, using the general mayor concept only for genuinely generic references and leaving nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“current Mayor is”: office-holder identified afterward",
+    "description": "The mention denotes a specific incumbent whose name follows the linking verb.",
+    "occurrence_ids": [
+     "mewsli:en-215128:1"
+    ],
+    "treatment": "Link to the person identified immediately after the mention.",
+    "basis": "stated",
+    "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+    "literal_treatment": "",
+    "quote": "surfing spots\" in South America. Its current Mayor is Roberto Córdova Carreño, who was",
+    "quote_occurrence_id": "mewsli:en-215128:1",
+    "requirement": {
+     "text": "Usage “current Mayor is”: office-holder identified afterward (The mention denotes a specific incumbent whose name follows the linking verb): Link to the person identified immediately after the mention. Example: “surfing spots\" in South America. Its current Mayor is Roberto Córdova Carreño, who was”.",
+     "kind": "target",
+     "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the mention to the particular person identified by the contextual construction."
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“Mayor [name]”: title identifying a person",
+    "description": "The occupational title appears with a named person and identifies that specific person.",
+    "occurrence_ids": [
+     "mewsli:en-2794166:43",
+     "mewsli:en-318322:1",
+     "mewsli:en-9259:8"
+    ],
+    "treatment": "Link to the person named directly with the title.",
+    "basis": "stated",
+    "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+    "literal_treatment": "",
+    "quote": "and support for immigration restriction. Former London Mayor Boris Johnson, a leading proponent of",
+    "quote_occurrence_id": "mewsli:en-2794166:43",
+    "requirement": {
+     "text": "Usage “Mayor [name]”: title identifying a person (The occupational title appears with a named person and identifies that specific person): Link to the person named directly with the title. Example: “and support for immigration restriction. Former London Mayor Boris Johnson, a leading proponent of”.",
+     "kind": "target",
+     "clause": "“Mayor” links to what it refers to in the news article: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept mayor (Wikidata Q30185).",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": "It links the title mention to the named person it identifies."
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “Mayor” to the particular person it identifies in context, using the general mayor concept only for genuinely generic references and leaving nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "narrows_scope",
+   "reviewer_words": "a particular work, event, organization, person or group",
+   "explanation": "It restricts particular referents to people, omitting works, events, organizations, and groups that the convention also allows as targets."
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 4,
+  "total": 4,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.603,
+  "P1": 9.576,
+  "fidelity": 5.384
+ },
+ "recorded_at": "2026-11-26T06:08:11+00:00"
+}

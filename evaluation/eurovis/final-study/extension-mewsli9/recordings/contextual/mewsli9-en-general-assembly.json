@@ -1,0 +1,125 @@
+{
+ "checks": {},
+ "choices": {
+  "15c98129299c4a58d028e09c": {
+   "decision": "select",
+   "entity_id": "Q7700086",
+   "evidence": [
+    "document_title: Tennessee Governor signs budget bill",
+    "Bredesen also signed into law a bill authorizing the General Assembly to begin drafting new ethics laws."
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-12273:3",
+   "reason": "The Tennessee governmental context identifies the specific referent as the Tennessee General Assembly, whose candidate description is “State legislature of Tennessee.”"
+  },
+  "e28b07fffed0135b64042d4a": {
+   "decision": "select",
+   "entity_id": "Q47423",
+   "evidence": [
+    "document_title: UN agrees on reform document",
+    "Syria was the only one of the 191 represented nations not to address the General Assembly.",
+    "The Secretary General, Kofi Annan, had put forward a wide-ranging set of reform proposals"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-22223:1",
+   "reason": "The UN summit, represented nations, and Secretary-General context specifically identify the United Nations General Assembly."
+  },
+  "ece0ed556af0bcaaa48edcb3": {
+   "decision": "select",
+   "entity_id": "Q47423",
+   "evidence": [
+    "document_title: General Assembly elects Ban Ki-moon as next UN chief",
+    "South Korean Ban Ki-moon, 68, has been endorsed unanimously by the general assembly to succeed Kofi Annan as the secretary-general of the United Nations"
+   ],
+   "missing_referent_name": "",
+   "occurrence_id": "mewsli:en-52514:0",
+   "reason": "The title and the election of the UN secretary-general specifically identify the United Nations General Assembly."
+  }
+ },
+ "model": "gpt-5.6-sol",
+ "readings": {
+  "810d96b508724d2a1b1e1cd9": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase denotes the United Nations General Assembly, which endorsed Ban Ki-moon to succeed Kofi Annan as UN secretary-general.",
+   "evidence": [
+    "General Assembly elects Ban Ki-moon as next UN chief",
+    "South Korean Ban Ki-moon, 68, has been endorsed unanimously by the general assembly to succeed Kofi Annan as the secretary-general of the United Nations"
+   ],
+   "intended_target_description": "The United Nations General Assembly, the UN body that endorsed Ban Ki-moon as the next secretary-general.",
+   "occurrence_id": "mewsli:en-52514:0",
+   "retrieval_hints": {
+    "attributes": [
+     "endorsed Ban Ki-moon unanimously"
+    ],
+    "names": [
+     "United Nations General Assembly",
+     "General Assembly"
+    ],
+    "relationships": [
+     "part of the United Nations",
+     "endorsed Ban Ki-moon to succeed Kofi Annan as secretary-general"
+    ],
+    "types": [
+     "United Nations organ",
+     "international deliberative assembly"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "8fef0f36551a682ddb7cda68": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase denotes the United Nations General Assembly, addressed by the represented nations during the UN summit.",
+   "evidence": [
+    "UN agrees on reform document",
+    "Syria was the only one of the 191 represented nations not to address the General Assembly. The Secretary General, Kofi Annan, had put forward a wide-ranging set of reform proposals"
+   ],
+   "intended_target_description": "The United Nations General Assembly, the deliberative assembly of the United Nations.",
+   "occurrence_id": "mewsli:en-22223:1",
+   "retrieval_hints": {
+    "attributes": [
+     "composed of represented nations"
+    ],
+    "names": [
+     "United Nations General Assembly",
+     "General Assembly"
+    ],
+    "relationships": [
+     "part of the United Nations",
+     "associated with Secretary-General Kofi Annan"
+    ],
+    "types": [
+     "United Nations organ",
+     "international deliberative assembly"
+    ]
+   },
+   "uncertainty_reason": ""
+  },
+  "a7626dd1bfa0190b0cafb060": {
+   "applicability": "applies",
+   "contextual_meaning": "The phrase denotes Tennessee's state legislature, which enacted a bill authorizing it to begin drafting new ethics laws.",
+   "evidence": [
+    "Tennessee Governor signs budget bill",
+    "the state's reserve fund. Bredesen also signed into law a bill authorizing the General Assembly to begin drafting new ethics laws."
+   ],
+   "intended_target_description": "The Tennessee General Assembly, the state legislature of Tennessee.",
+   "occurrence_id": "mewsli:en-12273:3",
+   "retrieval_hints": {
+    "attributes": [
+     "legislature of Tennessee"
+    ],
+    "names": [
+     "Tennessee General Assembly",
+     "General Assembly"
+    ],
+    "relationships": [
+     "authorized by a bill signed into law by Governor Bredesen to begin drafting new ethics laws"
+    ],
+    "types": [
+     "state legislature",
+     "legislative body"
+    ]
+   },
+   "uncertainty_reason": ""
+  }
+ }
+}

@@ -1,0 +1,120 @@
+{
+ "WF-power": {
+  "role": "workflow figure draft (Reddit power; a fresh run with a plain-language convention, recorded in figure-replay; development data)",
+  "case": "reddit-el-power",
+  "challenge_input": {
+   "occurrence_id": "reddit:comment:eh96umc:4",
+   "concern": "wrong_target",
+   "expected_action": "set_entity",
+   "expected_search": "power",
+   "expected_qid": "Q25107",
+   "reason": "“No one in power” means the people running the country, so this is political power. It has nothing to do with electricity.",
+   "reason_source": "written for the walkthrough as a first-time reviewer would put it; chosen after seeing the fresh run's plan (the one outcome left clearly wrong); illustration only, not a reference"
+  },
+  "authorized": false,
+  "captured_at": "2026-11-29T06:28:43.834Z",
+  "view1": true,
+  "view2": true,
+  "view3": true,
+  "glyph_statuses": [
+   [
+    "reddit:comment:ds7npa2:5",
+    "retained"
+   ],
+   [
+    "reddit:comment:dsjt8uz:1",
+    "changed"
+   ],
+   [
+    "reddit:comment:dzjxtb1:2",
+    "retained"
+   ],
+   [
+    "reddit:comment:dzzqidu:2",
+    "changed"
+   ],
+   [
+    "reddit:comment:e0bbjzj:10",
+    "retained"
+   ],
+   [
+    "reddit:comment:eh96umc:4",
+    "retained"
+   ],
+   [
+    "reddit:post:7o8ncn:1",
+    "changed"
+   ]
+  ],
+  "inspected": {
+   "reddit:comment:dzjxtb1:2": {
+    "action": "withhold",
+    "proposed": null,
+    "current": "Power (social and political)",
+    "stays": "withheld"
+   },
+   "reddit:comment:e0bbjzj:10": {
+    "action": "withhold",
+    "proposed": null,
+    "current": "Electricity",
+    "stays": "withheld"
+   }
+  },
+  "challenged_before": {
+   "action": "withhold",
+   "proposed": null,
+   "current": "Electricity",
+   "stays": "withheld"
+  },
+  "diagnosis": {
+   "source": "retrieval",
+   "route": "contextual_reassessment",
+   "text": "Diagnosed: the right entity was never retrieved → Search again in context"
+  },
+  "options": [
+   "refinement-option-reassess",
+   "refinement-option-target_correction"
+  ],
+  "reassessed": "Reassessed in context (gpt-5.6-sol): no target selected",
+  "previews": {
+   "preview-target": {
+    "expectation": {
+     "status": "achieves",
+     "text": "Achieves what you expected: link it to the named entity."
+    },
+    "summary": "B1 target ±1",
+    "glyphs": [
+     [
+      "reddit:comment:ds7npa2:5",
+      "retained"
+     ],
+     [
+      "reddit:comment:dsjt8uz:1",
+      "changed"
+     ],
+     [
+      "reddit:comment:dzjxtb1:2",
+      "retained"
+     ],
+     [
+      "reddit:comment:dzzqidu:2",
+      "changed"
+     ],
+     [
+      "reddit:comment:e0bbjzj:10",
+      "retained"
+     ],
+     [
+      "reddit:comment:eh96umc:4",
+      "changed"
+     ],
+     [
+      "reddit:post:7o8ncn:1",
+      "changed"
+     ]
+    ]
+   }
+  },
+  "p3_responses": []
+ }
+}

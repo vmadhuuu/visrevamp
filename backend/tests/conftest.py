@@ -8,6 +8,9 @@ os.environ["ANNOTATION_ARTIFACT_DIR"] = "/private/tmp/visrevamp-pytest-annotatio
 os.environ["PROPAGATION_CONFIG"] = str(
     Path(__file__).parents[1] / "app/propagation/config/hybrid_evidence_v1.yaml"
 )
+# Contextual inference never reaches a live provider from a test: replay from a directory that holds no
+# recordings, so provider_for() reports "no recorded answers" unless a test substitutes its own provider.
+os.environ["REFERENCE_CONTEXTUAL_REPLAY"] = "/private/tmp/visrevamp-pytest-contextual-replay-none"
 
 import pytest
 from fastapi.testclient import TestClient

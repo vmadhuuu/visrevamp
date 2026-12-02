@@ -1,0 +1,131 @@
+{
+ "case_id": "reddit-el-animals",
+ "sources": {
+  "annotator-majority": "Annotator majority (2 of 3)"
+ },
+ "occurrences": {
+  "reddit:comment:dtzf3e9:3": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q729",
+       "title": "Animal"
+      },
+      "annotators": 1,
+      "surface": "animals",
+      "start": 162,
+      "end": 169
+     }
+    ]
+   }
+  },
+  "reddit:comment:dxob7ab:1": {
+   "references": {},
+   "panel": {
+    "size": 3,
+    "marked_by": 1,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q729",
+       "title": "Animal"
+      },
+      "annotators": 1,
+      "surface": "animals",
+      "start": 73,
+      "end": 80
+     }
+    ]
+   }
+  },
+  "reddit:comment:e19t4z0:5": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q729",
+     "title": "Animal"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q729",
+       "title": "Animal"
+      },
+      "annotators": 2,
+      "surface": "animals",
+      "start": 209,
+      "end": 216
+     }
+    ]
+   }
+  },
+  "reddit:comment:eg6r7p2:3": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q729",
+     "title": "Animal"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 3,
+    "disagreement": "none",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q729",
+       "title": "Animal"
+      },
+      "annotators": 3,
+      "surface": "animals",
+      "start": 122,
+      "end": 129
+     }
+    ]
+   }
+  },
+  "reddit:post:82uyiv:3": {
+   "references": {
+    "annotator-majority": {
+     "kind": "entity",
+     "id": "Q729",
+     "title": "Animal"
+    }
+   },
+   "panel": {
+    "size": 3,
+    "marked_by": 2,
+    "disagreement": "detection",
+    "votes": [
+     {
+      "label": {
+       "kind": "entity",
+       "id": "Q729",
+       "title": "Animal"
+      },
+      "annotators": 2,
+      "surface": "animals",
+      "start": 39,
+      "end": 46
+     }
+    ]
+   }
+  }
+ }
+}

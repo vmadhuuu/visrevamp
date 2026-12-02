@@ -1684,7 +1684,7 @@ export function BoundaryEditorPage() {
               "grid min-h-0 min-w-0 grid-cols-[minmax(0,1fr)] gap-1.5",
               // A governed text case: View 2 stays at a fixed height regardless of selected tab or content; scroll within its panel.
               planCase
-                ? "grid-rows-[minmax(0,48%)_minmax(0,1fr)]"
+                ? "grid-rows-[minmax(0,62%)_minmax(0,1fr)]"
                 : "grid-rows-[min(62%,440px)_minmax(220px,1fr)]",
               regionStale && "pointer-events-none",
             )}

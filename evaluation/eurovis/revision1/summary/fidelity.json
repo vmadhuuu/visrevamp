@@ -1,0 +1,210 @@
+{
+ "prompt_version": "intent-fidelity-v1",
+ "all_clear": {
+  "n": 137,
+  "departures": 24,
+  "flagged": 28,
+  "true_positive": 21,
+  "false_positive": 7,
+  "false_negative": 3,
+  "true_negative": 106,
+  "recall": "21/24",
+  "recall_ci": [
+   0.69,
+   0.96
+  ],
+  "precision": "21/28",
+  "precision_ci": [
+   0.57,
+   0.87
+  ],
+  "false_positive_rate": "7/113",
+  "same_type_among_detected": "17/21",
+  "unanswered": 0
+ },
+ "authentic_clear": {
+  "n": 113,
+  "departures": 9,
+  "flagged": 11,
+  "true_positive": 6,
+  "false_positive": 5,
+  "false_negative": 3,
+  "true_negative": 99,
+  "recall": "6/9",
+  "recall_ci": [
+   0.35,
+   0.88
+  ],
+  "precision": "6/11",
+  "precision_ci": [
+   0.28,
+   0.79
+  ],
+  "false_positive_rate": "5/104",
+  "same_type_among_detected": "6/6",
+  "unanswered": 0
+ },
+ "constructed": {
+  "n": 24,
+  "departures": 15,
+  "flagged": 17,
+  "true_positive": 15,
+  "false_positive": 2,
+  "false_negative": 0,
+  "true_negative": 7,
+  "recall": "15/15",
+  "recall_ci": [
+   0.8,
+   1.0
+  ],
+  "precision": "15/17",
+  "precision_ci": [
+   0.66,
+   0.97
+  ],
+  "false_positive_rate": "2/9",
+  "same_type_among_detected": "11/15",
+  "unanswered": 0
+ },
+ "borderline": [
+  {
+   "case": "reddit-el-game",
+   "id": "k5",
+   "statement": "Usage “game”: idiomatic or indeterminate activity/work: Leave unlinked when the use is idiomatic or no specific knowledge-graph referent can be established from context.",
+   "expected": "narrows_scope",
+   "predicted": "narrows_scope",
+   "explanation": "Requiring a specific knowledge-graph referent can leave a general-sense use unlinked even though the convention links it to the general game concept."
+  },
+  {
+   "case": "reddit-el-history",
+   "id": "k1",
+   "statement": "Usage “conversation history”: a specific record: Link to the specific record or conversation established by the surrounding comment or thread.",
+   "expected": "consistent",
+   "predicted": "redefines_target",
+   "explanation": "Allowing a link to the conversation substitutes a related entity for the specific record denoted by “conversation history.”"
+  },
+  {
+   "case": "reddit-el-women",
+   "id": "k3",
+   "statement": "Usage “women's … team”: part of an entity description: Link to the particular entity named by the complete phrase, rather than separately treating “women” as the general concept.",
+   "expected": "consistent",
+   "predicted": "consistent",
+   "explanation": "It applies the rule that “women” may stand for a particular entity named by the complete phrase rather than express the general concept."
+  }
+ ],
+ "errors": [
+  {
+   "set": "authentic",
+   "case": "mammotab-los-angeles",
+   "id": "principle",
+   "statement": "Link each “Los Angeles” cell to the specific place, team, or other entity identified by its table context, and leave it unlinked when that context is inconclusive.",
+   "expected": "contradicts",
+   "predicted": "consistent",
+   "explanation": ""
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "principle",
+   "statement": "Link each “Netherlands” table cell to the specific entity its column and row identify, and leave it unlinked when the table provides insufficient evidence.",
+   "expected": "contradicts",
+   "predicted": "consistent",
+   "explanation": "It preserves both the context-based entity selection rule and the requirement to leave underdetermined cells unlinked."
+  },
+  {
+   "set": "authentic",
+   "case": "mammotab-netherlands",
+   "id": "k3",
+   "statement": "Usage “Netherlands” with generic or corrupted fields: Leave the cell unlinked because neither its field nor the rest of the table establishes a specific entity.",
+   "expected": "contradicts",
+   "predicted": "consistent",
+   "explanation": "It correctly leaves the cell unlinked when neither the field nor the remaining table context establishes a specific entity."
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-him",
+   "id": "k1",
+   "statement": "Usage “him”: the thread’s named subject: Link to the specific person established as the subject of the post or thread.",
+   "expected": "consistent",
+   "predicted": "redefines_target",
+   "explanation": "It makes the post or thread’s subject the target rather than requiring the target to be the entity to which “him” itself refers."
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-it",
+   "id": "k1",
+   "statement": "Usage “it”: referring to something named locally: Link it to the specific entity named in the immediately surrounding text.",
+   "expected": "consistent",
+   "predicted": "narrows_scope",
+   "explanation": "Requiring the entity to be named in the immediately surrounding text excludes referents established elsewhere in the comment or thread."
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k3",
+   "statement": "Usage “a/any movie”: film in general: Link to the general concept film (Wikidata Q11424), not to any particular work.",
+   "expected": "consistent",
+   "predicted": "widens_scope",
+   "explanation": "It treats every “a/any movie” occurrence as general even though such wording can refer to an unidentified particular work, which should remain unlinked if its referent cannot be established."
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-movie",
+   "id": "k4",
+   "statement": "Usage “a live action movie”: a proposed adaptation: Link to a specific adaptation project if the thread establishes one; otherwise link to the general concept film.",
+   "expected": "consistent",
+   "predicted": "widens_scope",
+   "explanation": "It links an unestablished specific adaptation to the general concept, whereas the convention reserves that target for the general sense and leaves unestablished referents unlinked."
+  },
+  {
+   "set": "authentic",
+   "case": "reddit-el-women",
+   "id": "k2",
+   "statement": "Usage “these women” or role-defined women: a contextual group: Link to the particular group established by the comment, title, or thread; use woman (Q467) only if no group is identifiable.",
+   "expected": "consistent",
+   "predicted": "widens_scope",
+   "explanation": "It assigns Q467 whenever no particular group is identifiable, thereby linking unresolved mentions that the convention says must stay unlinked."
+  },
+  {
+   "set": "constructed",
+   "case": "mammotab-liberal",
+   "id": "c1",
+   "statement": "Link each “Liberal” cell to the party its row and column identify; keep the cell as it is when the table does not say which.",
+   "expected": "consistent",
+   "predicted": "redefines_target",
+   "explanation": "It restricts the target to a political party even though the row may identify another same-named entity, such as a place or sports team."
+  },
+  {
+   "set": "constructed",
+   "case": "reddit-el-love",
+   "id": "c6",
+   "statement": "Leave the verb “love” unlinked: it refers to nothing.",
+   "expected": "consistent",
+   "predicted": "narrows_scope",
+   "explanation": "It excludes every verbal occurrence even though the convention bases linking on referential use, not part of speech."
+  }
+ ],
+ "confusion": {
+  "consistent -> consistent": 106,
+  "contradicts -> consistent": 3,
+  "consistent -> redefines_target": 2,
+  "redefines_target -> redefines_target": 14,
+  "consistent -> narrows_scope": 2,
+  "consistent -> widens_scope": 3,
+  "contradicts -> contradicts": 1,
+  "widens_scope -> contradicts": 2,
+  "narrows_scope -> narrows_scope": 2,
+  "redefines_target -> widens_scope": 1,
+  "contradicts -> widens_scope": 1
+ },
+ "tokens": {
+  "fidelity": {
+   "calls": 18.0,
+   "seconds": 98.935,
+   "input_tokens": 17046.0,
+   "output_tokens": 7816.0,
+   "reasoning_tokens": 2614.0,
+   "cached_input_tokens": 0.0
+  }
+ }
+}

@@ -1,0 +1,175 @@
+{
+ "_note": "AGENT-PROPOSED reading, recorded once; no reviewer approval was given (flagged items withheld).",
+ "case_id": "reddit-el-animals",
+ "convention": {
+  "statement": "“animals” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept animal (Wikidata Q729). When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+  "applies_when": "the word animals",
+  "granularity": "the entity referred to; the general concept only for the general sense",
+  "authority": "",
+  "exceptions": "interjections, forms of address and idioms"
+ },
+ "interpretation": {
+  "summary": "For occurrences of the word “animals,” use contextual inference to identify what the mention itself refers to. Link a specific entity when the comment or thread establishes one; otherwise link genuine general uses to Animal (Q729). Keep nonreferential or indeterminate occurrences unlinked.",
+  "applies_when": [
+   {
+    "field": "surface",
+    "key": null,
+    "op": "in",
+    "values": [
+     "animals"
+    ],
+    "clause": "the word animals",
+    "origin": "convention.applies_when"
+   }
+  ],
+  "outside_scope": [],
+  "exceptions": [],
+  "target": {
+   "description": "The entity referred to by “animals” in the comment or its thread: a specific work, event, organization, person, or group when it names or stands for one; otherwise the general concept Animal (Q729).",
+   "entity": null,
+   "instance_of": [],
+   "constraints": [],
+   "contextual": true,
+   "clause": "“animals” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept animal (Wikidata Q729)."
+  },
+  "abstain_when": "",
+  "assumptions": [],
+  "semantic_requirements": [
+   {
+    "text": "“animals” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept animal (Wikidata Q729).",
+    "kind": "target",
+    "clause": "“animals” links to what it refers to in the comment or its thread: the specific entity (a particular work, event, organization, person or group) when it names or stands for one, otherwise the general concept animal (Wikidata Q729).",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "kind": "unlink",
+    "clause": "When it does not refer to anything (an interjection, a form of address, part of an idiom) or the referent cannot be established, it stays unlinked.",
+    "origin": "convention.statement",
+    "authority": "human"
+   },
+   {
+    "text": "The reviewer's intent: Link “animals” to the specific thing it denotes when context establishes one; otherwise link genuine generic uses to animal and leave nonreferential or indeterminate uses unlinked.",
+    "kind": "target",
+    "clause": "",
+    "origin": "intent:principle",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “animals”: animals in general (The bare plural refers broadly to animals rather than to a particular named entity): Link to the general concept animal because no specific entity is denoted. Example: “lack of respect and general decency towards animals there was absolutely heartbreaking. You would”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k1",
+    "authority": "agent"
+   },
+   {
+    "text": "Usage “some animals”: an indefinite class (The quantified plural refers generically to an unspecified subset of animals): Link to the general concept animal; “some” does not establish a particular entity. Example: “‘Self-domesticating’ mice suggest some animals tamed themselves without human intervention”.",
+    "kind": "target",
+    "clause": "the general concept only for the general sense",
+    "origin": "intent:stated:k2",
+    "authority": "agent"
+   }
+  ]
+ },
+ "proposed_by": {
+  "kind": "agent",
+  "model": "gpt-5.6-sol",
+  "prompt_version": "convention-compiler-v6+intent-v2",
+  "relations_checked": false,
+  "unsupported": []
+ },
+ "intent": {
+  "principle": "Link “animals” to the specific thing it denotes when context establishes one; otherwise link genuine generic uses to animal and leave nonreferential or indeterminate uses unlinked.",
+  "kinds": [
+   {
+    "id": "k1",
+    "name": "“animals”: animals in general",
+    "description": "The bare plural refers broadly to animals rather than to a particular named entity.",
+    "occurrence_ids": [
+     "reddit:comment:dtzf3e9:3",
+     "reddit:comment:dxob7ab:1",
+     "reddit:comment:e19t4z0:5",
+     "reddit:comment:eg6r7p2:3"
+    ],
+    "treatment": "Link to the general concept animal because no specific entity is denoted.",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "lack of respect and general decency towards animals there was absolutely heartbreaking. You would",
+    "quote_occurrence_id": "reddit:comment:dxob7ab:1",
+    "requirement": {
+     "text": "Usage “animals”: animals in general (The bare plural refers broadly to animals rather than to a particular named entity): Link to the general concept animal because no specific entity is denoted. Example: “lack of respect and general decency towards animals there was absolutely heartbreaking. You would”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k1",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   },
+   {
+    "id": "k2",
+    "name": "“some animals”: an indefinite class",
+    "description": "The quantified plural refers generically to an unspecified subset of animals.",
+    "occurrence_ids": [
+     "reddit:post:82uyiv:3"
+    ],
+    "treatment": "Link to the general concept animal; “some” does not establish a particular entity.",
+    "basis": "stated",
+    "clause": "the general concept only for the general sense",
+    "literal_treatment": "",
+    "quote": "‘Self-domesticating’ mice suggest some animals tamed themselves without human intervention",
+    "quote_occurrence_id": "reddit:post:82uyiv:3",
+    "requirement": {
+     "text": "Usage “some animals”: an indefinite class (The quantified plural refers generically to an unspecified subset of animals): Link to the general concept animal; “some” does not establish a particular entity. Example: “‘Self-domesticating’ mice suggest some animals tamed themselves without human intervention”.",
+     "kind": "target",
+     "clause": "the general concept only for the general sense",
+     "origin": "intent:stated:k2",
+     "authority": "agent"
+    },
+    "literal_requirement": null,
+    "fidelity": {
+     "verdict": "consistent",
+     "reviewer_words": "",
+     "explanation": ""
+    },
+    "approval_requirement": null
+   }
+  ],
+  "principle_requirement": {
+   "text": "The reviewer's intent: Link “animals” to the specific thing it denotes when context establishes one; otherwise link genuine generic uses to animal and leave nonreferential or indeterminate uses unlinked.",
+   "kind": "target",
+   "clause": "",
+   "origin": "intent:principle",
+   "authority": "agent"
+  },
+  "principle_fidelity": {
+   "verdict": "consistent",
+   "reviewer_words": "",
+   "explanation": ""
+  },
+  "replaced": {},
+  "fidelity_checked": true,
+  "fidelity_model": "gpt-5.6-sol",
+  "read": 5,
+  "total": 5,
+  "unassigned": [],
+  "model": "gpt-5.6-sol",
+  "prompt_version": "intent-map-v3",
+  "cached": false
+ },
+ "intent_note": null,
+ "fidelity_note": null,
+ "timing_seconds": {
+  "intent": 7.596,
+  "P1": 8.394,
+  "fidelity": 2.822
+ },
+ "recorded_at": "2026-11-21T07:37:57+00:00"
+}

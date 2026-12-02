@@ -1,0 +1,596 @@
+{
+ "_note": "Written from the repository's dataset manifests, case_selection.json and the recordings; no gold is read.",
+ "datasets": {
+  "reddit-el": {
+   "name": "Reddit Entity Linking",
+   "modality": "text",
+   "task": "entity linking in social media text",
+   "split": "all",
+   "license_note": "Reddit Entity Linking (Botzer, Ding and Weninger), Zenodo record 3970806, CC BY 4.0.",
+   "document_source": "Reddit post or comment; one row per mention",
+   "provider_inference": {
+    "allowed": true,
+    "reason": "CC BY 4.0 (Zenodo 3970806): comments may be sent to the configured provider for contextual inference."
+   },
+   "evaluation_withheld": [
+    "Annotator majority (2 of 3)",
+    "annotator panel"
+   ],
+   "annotation_versions": [
+    {
+     "source": "refined",
+     "kind": "prediction",
+     "label": "ReFinED",
+     "description": "AI entity linker (ReFinED aida_model, local inference): the annotation under repair"
+    }
+   ]
+  },
+  "mammotab": {
+   "name": "MAmmoTab",
+   "modality": "table",
+   "task": "cell entity annotation (CEA) in Wikipedia tables",
+   "split": "semtab-2025-round-1",
+   "license_note": "Wikipedia tables via MAmmoTab (CC BY-SA).",
+   "document_source": "Wikipedia table (MAmmoTab): real rows and verified source headers",
+   "provider_inference": {
+    "allowed": true,
+    "reason": "Wikipedia tables (CC BY-SA): rows may be sent to the configured provider for contextual inference."
+   },
+   "evaluation_withheld": [
+    "MAmmoTab CEA ground truth"
+   ],
+   "annotation_versions": [
+    {
+     "source": "grasp",
+     "kind": "prediction",
+     "label": "GRASP",
+     "description": "Published GRASP submission (AD Freiburg, SemTab 2025): the annotation under repair"
+    }
+   ]
+  }
+ },
+ "cases": {
+  "reddit-el-report": {
+   "case": "reddit-el-report",
+   "rank": 23,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 4,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "0beb48046560565c",
+   "thread_shared_with_earlier_case": 1,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:37:38+00:00",
+    "entities": 26,
+    "searches": 3
+   }
+  },
+  "reddit-el-animals": {
+   "case": "reddit-el-animals",
+   "rank": 27,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 4,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "06087095addaf089",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:38:14+00:00",
+    "entities": 12,
+    "searches": 2
+   }
+  },
+  "reddit-el-power": {
+   "case": "reddit-el-power",
+   "rank": 29,
+   "modality": "text",
+   "occurrences": 7,
+   "dropped_shared_source": 0,
+   "documents": 7,
+   "threads": 6,
+   "fixture_sha256_16": "cccf91fc8a7deea7",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:39:11+00:00",
+    "entities": 23,
+    "searches": 6
+   }
+  },
+  "reddit-el-government": {
+   "case": "reddit-el-government",
+   "rank": 32,
+   "modality": "text",
+   "occurrences": 12,
+   "dropped_shared_source": 1,
+   "documents": 10,
+   "threads": 9,
+   "fixture_sha256_16": "da0c567b2c4d2872",
+   "thread_shared_with_earlier_case": 5,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:40:13+00:00",
+    "entities": 51,
+    "searches": 12
+   }
+  },
+  "reddit-el-shooter": {
+   "case": "reddit-el-shooter",
+   "rank": 34,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "ffd9ad1c6976b807",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:41:05+00:00",
+    "entities": 23,
+    "searches": 2
+   }
+  },
+  "reddit-el-discussion": {
+   "case": "reddit-el-discussion",
+   "rank": 35,
+   "modality": "text",
+   "occurrences": 6,
+   "dropped_shared_source": 1,
+   "documents": 6,
+   "threads": 6,
+   "fixture_sha256_16": "566a394768b85832",
+   "thread_shared_with_earlier_case": 4,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:41:51+00:00",
+    "entities": 41,
+    "searches": 16
+   }
+  },
+  "reddit-el-school": {
+   "case": "reddit-el-school",
+   "rank": 36,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 3,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "d1c544a05d5c9c88",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:42:34+00:00",
+    "entities": 23,
+    "searches": 4
+   }
+  },
+  "reddit-el-question": {
+   "case": "reddit-el-question",
+   "rank": 39,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "e4cbfe44d1faff55",
+   "thread_shared_with_earlier_case": 3,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:43:17+00:00",
+    "entities": 15,
+    "searches": 4
+   }
+  },
+  "reddit-el-story": {
+   "case": "reddit-el-story",
+   "rank": 40,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "12209f67c82c8645",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:44:04+00:00",
+    "entities": 27,
+    "searches": 5
+   }
+  },
+  "reddit-el-children": {
+   "case": "reddit-el-children",
+   "rank": 43,
+   "modality": "text",
+   "occurrences": 17,
+   "dropped_shared_source": 2,
+   "documents": 17,
+   "threads": 17,
+   "fixture_sha256_16": "329af83d8d2ab863",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:45:01+00:00",
+    "entities": 23,
+    "searches": 5
+   }
+  },
+  "reddit-el-video-games": {
+   "case": "reddit-el-video-games",
+   "rank": 48,
+   "modality": "text",
+   "occurrences": 4,
+   "dropped_shared_source": 5,
+   "documents": 4,
+   "threads": 3,
+   "fixture_sha256_16": "8903861a6cc82ac1",
+   "thread_shared_with_earlier_case": 4,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:45:34+00:00",
+    "entities": 13,
+    "searches": 2
+   }
+  },
+  "reddit-el-death": {
+   "case": "reddit-el-death",
+   "rank": 49,
+   "modality": "text",
+   "occurrences": 3,
+   "dropped_shared_source": 2,
+   "documents": 3,
+   "threads": 3,
+   "fixture_sha256_16": "4ba7194eee996902",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:46:15+00:00",
+    "entities": 16,
+    "searches": 12
+   }
+  },
+  "reddit-el-product": {
+   "case": "reddit-el-product",
+   "rank": 52,
+   "modality": "text",
+   "occurrences": 7,
+   "dropped_shared_source": 0,
+   "documents": 4,
+   "threads": 4,
+   "fixture_sha256_16": "210bc6a3a7e6199a",
+   "thread_shared_with_earlier_case": 5,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:47:00+00:00",
+    "entities": 34,
+    "searches": 5
+   }
+  },
+  "reddit-el-gold": {
+   "case": "reddit-el-gold",
+   "rank": 56,
+   "modality": "text",
+   "occurrences": 9,
+   "dropped_shared_source": 4,
+   "documents": 8,
+   "threads": 7,
+   "fixture_sha256_16": "6f497f3e378508bf",
+   "thread_shared_with_earlier_case": 4,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:47:54+00:00",
+    "entities": 23,
+    "searches": 3
+   }
+  },
+  "reddit-el-high-school": {
+   "case": "reddit-el-high-school",
+   "rank": 57,
+   "modality": "text",
+   "occurrences": 8,
+   "dropped_shared_source": 1,
+   "documents": 7,
+   "threads": 6,
+   "fixture_sha256_16": "5981924ad57063e0",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:48:41+00:00",
+    "entities": 13,
+    "searches": 1
+   }
+  },
+  "reddit-el-prison": {
+   "case": "reddit-el-prison",
+   "rank": 59,
+   "modality": "text",
+   "occurrences": 9,
+   "dropped_shared_source": 1,
+   "documents": 9,
+   "threads": 8,
+   "fixture_sha256_16": "c679878022e40bfd",
+   "thread_shared_with_earlier_case": 5,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:49:29+00:00",
+    "entities": 13,
+    "searches": 1
+   }
+  },
+  "reddit-el-she": {
+   "case": "reddit-el-she",
+   "rank": 60,
+   "modality": "text",
+   "occurrences": 7,
+   "dropped_shared_source": 1,
+   "documents": 4,
+   "threads": 3,
+   "fixture_sha256_16": "a333d3a4c316667b",
+   "thread_shared_with_earlier_case": 5,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:50:17+00:00",
+    "entities": 30,
+    "searches": 3
+   }
+  },
+  "reddit-el-fire": {
+   "case": "reddit-el-fire",
+   "rank": 61,
+   "modality": "text",
+   "occurrences": 6,
+   "dropped_shared_source": 0,
+   "documents": 6,
+   "threads": 5,
+   "fixture_sha256_16": "64d6065ebb024a44",
+   "thread_shared_with_earlier_case": 2,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:51:13+00:00",
+    "entities": 21,
+    "searches": 5
+   }
+  },
+  "reddit-el-workers": {
+   "case": "reddit-el-workers",
+   "rank": 63,
+   "modality": "text",
+   "occurrences": 3,
+   "dropped_shared_source": 3,
+   "documents": 3,
+   "threads": 3,
+   "fixture_sha256_16": "f2142a380a903b25",
+   "thread_shared_with_earlier_case": 1,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:52:03+00:00",
+    "entities": 10,
+    "searches": 9
+   }
+  },
+  "reddit-el-media": {
+   "case": "reddit-el-media",
+   "rank": 66,
+   "modality": "text",
+   "occurrences": 5,
+   "dropped_shared_source": 0,
+   "documents": 5,
+   "threads": 5,
+   "fixture_sha256_16": "38f14d6b26ec78d7",
+   "thread_shared_with_earlier_case": 1,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:52:41+00:00",
+    "entities": 24,
+    "searches": 4
+   }
+  },
+  "reddit-el-fans": {
+   "case": "reddit-el-fans",
+   "rank": 69,
+   "modality": "text",
+   "occurrences": 3,
+   "dropped_shared_source": 3,
+   "documents": 3,
+   "threads": 3,
+   "fixture_sha256_16": "7e689f63392e023f",
+   "thread_shared_with_earlier_case": 1,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:53:22+00:00",
+    "entities": 20,
+    "searches": 5
+   }
+  },
+  "mammotab-cycling": {
+   "case": "mammotab-cycling",
+   "rank": 7,
+   "modality": "table",
+   "occurrences": 36,
+   "dropped_shared_source": 0,
+   "tables": 3,
+   "fixture_sha256_16": "04a1460df7b1769c",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:54:02+00:00",
+    "entities": 11,
+    "searches": 2
+   }
+  },
+  "mammotab-buckingham": {
+   "case": "mammotab-buckingham",
+   "rank": 8,
+   "modality": "table",
+   "occurrences": 8,
+   "dropped_shared_source": 0,
+   "tables": 5,
+   "fixture_sha256_16": "0571c771822239da",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:54:43+00:00",
+    "entities": 9,
+    "searches": 2
+   }
+  },
+  "mammotab-johnson": {
+   "case": "mammotab-johnson",
+   "rank": 9,
+   "modality": "table",
+   "occurrences": 9,
+   "dropped_shared_source": 0,
+   "tables": 4,
+   "fixture_sha256_16": "fdf389d09726958b",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:55:38+00:00",
+    "entities": 19,
+    "searches": 3
+   }
+  },
+  "mammotab-j2-league": {
+   "case": "mammotab-j2-league",
+   "rank": 10,
+   "modality": "table",
+   "occurrences": 39,
+   "dropped_shared_source": 0,
+   "tables": 15,
+   "fixture_sha256_16": "9b846bbbdc683818",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:56:36+00:00",
+    "entities": 19,
+    "searches": 15
+   }
+  },
+  "mammotab-richmond": {
+   "case": "mammotab-richmond",
+   "rank": 11,
+   "modality": "table",
+   "occurrences": 5,
+   "dropped_shared_source": 1,
+   "tables": 5,
+   "fixture_sha256_16": "98db39105c3a42f9",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:57:16+00:00",
+    "entities": 10,
+    "searches": 1
+   }
+  },
+  "mammotab-c-rdoba": {
+   "case": "mammotab-c-rdoba",
+   "rank": 12,
+   "modality": "table",
+   "occurrences": 15,
+   "dropped_shared_source": 0,
+   "tables": 4,
+   "fixture_sha256_16": "bde99cc6edec889a",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:58:01+00:00",
+    "entities": 19,
+    "searches": 5
+   }
+  },
+  "mammotab-victoria": {
+   "case": "mammotab-victoria",
+   "rank": 13,
+   "modality": "table",
+   "occurrences": 7,
+   "dropped_shared_source": 2,
+   "tables": 3,
+   "fixture_sha256_16": "10e470e7aa39dfc5",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:58:42+00:00",
+    "entities": 9,
+    "searches": 1
+   }
+  },
+  "mammotab-george-w-bush": {
+   "case": "mammotab-george-w-bush",
+   "rank": 14,
+   "modality": "table",
+   "occurrences": 46,
+   "dropped_shared_source": 2,
+   "tables": 7,
+   "fixture_sha256_16": "b022d32cbb1bd337",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T07:59:27+00:00",
+    "entities": 8,
+    "searches": 1
+   }
+  },
+  "mammotab-julianne-moore": {
+   "case": "mammotab-julianne-moore",
+   "rank": 15,
+   "modality": "table",
+   "occurrences": 15,
+   "dropped_shared_source": 1,
+   "tables": 6,
+   "fixture_sha256_16": "90a4f72a51e3da7a",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T08:00:06+00:00",
+    "entities": 5,
+    "searches": 1
+   }
+  },
+  "mammotab-minnesota": {
+   "case": "mammotab-minnesota",
+   "rank": 16,
+   "modality": "table",
+   "occurrences": 5,
+   "dropped_shared_source": 9,
+   "tables": 1,
+   "fixture_sha256_16": "8ab9c0ffd964fe7f",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T08:00:46+00:00",
+    "entities": 12,
+    "searches": 2
+   }
+  },
+  "mammotab-athletics": {
+   "case": "mammotab-athletics",
+   "rank": 18,
+   "modality": "table",
+   "occurrences": 60,
+   "dropped_shared_source": 0,
+   "tables": 6,
+   "fixture_sha256_16": "88f0cf739c7338a9",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T08:01:30+00:00",
+    "entities": 11,
+    "searches": 2
+   }
+  },
+  "mammotab-winchester": {
+   "case": "mammotab-winchester",
+   "rank": 19,
+   "modality": "table",
+   "occurrences": 6,
+   "dropped_shared_source": 0,
+   "tables": 6,
+   "fixture_sha256_16": "e38a42e08cf44212",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T08:02:13+00:00",
+    "entities": 10,
+    "searches": 1
+   }
+  },
+  "mammotab-bolton": {
+   "case": "mammotab-bolton",
+   "rank": 20,
+   "modality": "table",
+   "occurrences": 6,
+   "dropped_shared_source": 0,
+   "tables": 3,
+   "fixture_sha256_16": "5d0b0c9b33676729",
+   "thread_shared_with_earlier_case": 0,
+   "kg_snapshot": {
+    "retrieved_at": "2026-11-21T08:02:51+00:00",
+    "entities": 9,
+    "searches": 2
+   }
+  }
+ },
+ "totals": {
+  "conventions": 34,
+  "text_conventions": 21,
+  "table_conventions": 13,
+  "occurrences": 393,
+  "text_occurrences": 136,
+  "table_cells": 257,
+  "dropped_shared_source": 83,
+  "thread_disjoint_text_occurrences": 83
+ },
+ "kg_source": "live Wikidata (wbgetentities, wbsearchentities, SPARQL) recorded per case during the single inference run; every number replays these snapshots"
+}
