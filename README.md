@@ -7,43 +7,6 @@ graph over every other occurrence of that mention, proposes a repair _boundary_,
 requires explicit authorization before anything is applied. The unit of work is the boundary, not
 the individual annotation — which is why two judgments can repair many cells.
 
-Applied to the published AD Freiburg GRASP SemTab 2025 submission on MammoTab:
-
-|                              | GRASP  | VisRevamp                    |
-| ---------------------------- | ------ | ---------------------------- |
-| Correct cells (of 84,907)    | 64,272 | **67,241**                   |
-| CEA F1                       | 0.7570 | **0.7919**                   |
-| Errors removed               | —      | **14.4%** (2,969 of 20,635)  |
-| Reviewer judgments           | —      | **1,846** (923 sessions × 2) |
-| Net corrections per judgment | —      | **1.61**                     |
-
-Full breakdown and caveats: [docs/final-corpus-evaluation.md](docs/final-corpus-evaluation.md).
-**All evaluation uses an oracle-reviewer simulation** — the judgment counts are real, the
-per-judgment success rate is an upper bound.
-
----
-
-## Reproduce the headline result
-
-```bash
-cd reproduce
-python3 -m venv .venv && ./.venv/bin/pip install -r requirements.txt   # first time only
-./.venv/bin/python step3_evaluate.py
-```
-
-Two minutes. Prints five sanity checks and a pass/fail against every published number; ends with
-`Exact reproduction.` when they all match.
-
-| Want                               | Command                                                        | Time    |
-| ---------------------------------- | -------------------------------------------------------------- | ------- |
-| Score with the shipped checkpoint  | `./.venv/bin/python step3_evaluate.py`                         | ~2 min  |
-| Rebuild the population cache first | `../backend/.venv/bin/python step1_build_cache.py` then step 3 | ~12 min |
-| Everything, including retraining   | `./run_all.sh`                                                 | ~40 min |
-
-Step 1 uses the **backend** venv because it rebuilds graphs with VisRevamp's own code; steps 2–3
-need PyTorch, which the backend venv deliberately does not carry. See
-[reproduce/README.md](reproduce/README.md).
-
 ---
 
 ## Working on the code
@@ -132,7 +95,7 @@ Outputs land under `backend/data/mammotab25/analysis/<audit-name>/`.
 
 ```bash
 cd backend
-.venv/bin/python -m app.cli mammotab evaluate-grasp-published      # reproduce the 0.7570 baseline
+.venv/bin/python -m app.cli mammotab evaluate-grasp-published      # score the published GRASP baseline
 .venv/bin/python -m app.cli mammotab evaluate-offline              # score a local run
 .venv/bin/python -m app.cli benchmark-propagation --dataset synthetic
 ```
@@ -167,7 +130,6 @@ cd ../frontend && npm run lint && npm test && npm run build
 | [docs/data-model.md](docs/data-model.md)                                                                                     | Schemas and storage                                                  |
 | [docs/repair-boundary-workflow.md](docs/repair-boundary-workflow.md)                                                         | Historical seven-view workflow and repair semantics                  |
 | [docs/research-log/biodivtab-scenario-qualification/README.md](docs/research-log/biodivtab-scenario-qualification/README.md) | Current three-area workspace and source-backed BioDivTab walkthrough |
-| [docs/final-corpus-evaluation.md](docs/final-corpus-evaluation.md)                                                           | **The headline result**                                              |
 | [docs/modern-graph-backbone.md](docs/modern-graph-backbone.md)                                                               | The HarmonyGNN backbone and why it ships                             |
 | [docs/authorization-calibration.md](docs/authorization-calibration.md)                                                       | R1, the authorization policy                                         |
 | [docs/decisions.md](docs/decisions.md)                                                                                       | Every research assumption that affects behaviour                     |
