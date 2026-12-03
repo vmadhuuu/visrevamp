@@ -44,7 +44,7 @@ the main interface. A canonical mixed-decision example:
 http://127.0.0.1:5173/?region=synthetic-boundary-teaching-region&boundary=synthetic-boundary-teaching-boundary
 ```
 
-For a reproducible text-annotation walkthrough of one correction and bounded propagation, see the [Reddit “he” system demo](docs/reference-planner/reddit-he-demo.md) and its focused Playwright replay.
+For a reproducible convention → challenge → scope-refinement walkthrough, see the [Reddit “money” system demo](docs/reference-planner/reddit-money-challenge-demo.md) and its focused Playwright replay. A separate [Reddit “he” demo](docs/reference-planner/reddit-he-demo.md) shows one-off correction and bounded propagation.
 
 View 3's **Enquiry Lens** places the selected mention and its row context above two possible entity
 interpretations. Its evidence fork shows the checks that distinguish them: agreement, explicit
