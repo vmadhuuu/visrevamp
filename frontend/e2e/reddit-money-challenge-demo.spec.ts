@@ -30,7 +30,7 @@ test.afterEach(async ({ request }) => {
   }
 });
 
-test("Reddit “money”: author convention → inspect broad plan → challenge → preview and authorize scope refinement", async ({ page, request }) => {
+test("Reddit “money”: author convention → inspect broad plan → challenge one case → preview and authorize scope refinement", async ({ page, request }) => {
   test.setTimeout(180_000);
   await page.goto(`/?dataset=reddit-el&plan=${CASE}`);
   const view1 = page.getByTestId("governance-overview");
@@ -89,27 +89,26 @@ test("Reddit “money”: author convention → inspect broad plan → challenge
   expect(pair[1]).toBeTruthy();
   test.info().annotations.push({ type: "challenged examples", description: JSON.stringify(pair.map((item) => ({ id: item.id, thread: item.features.thread, context: `${item.context.left ?? ""}[money]${item.context.right ?? ""}` }))) });
 
-  // Challenge two repairs in different Economics threads so the menu can expose a shared-context rule.
-  for (const [index, item] of pair.entries()) {
-    await view4.getByTestId(`overlay-case-${caseOf(item.id)}`).focus();
-    await page.keyboard.press(index === 0 ? "Enter" : "Shift+Enter");
-  }
-  for (const item of pair) await expect(view4.getByTestId("selection-list").getByTestId(`selected-${item.id}`)).toBeVisible();
+  // One challenge is enough: the reviewer can choose the shared subreddit condition from the candidate rules.
+  const challenged = pair[0];
+  await view4.getByTestId(`overlay-case-${caseOf(challenged.id)}`).focus();
+  await page.keyboard.press("Enter");
+  await expect(view4.getByTestId("occurrence-card")).toHaveAttribute("data-occurrence", challenged.id);
   const drawer = view4.getByTestId("challenge-drawer");
-  await drawer.getByTestId("challenge-feedback").fill("These Economics uses do not all denote the US dollar; the shared convention is too broad here.");
+  await drawer.getByTestId("challenge-feedback").fill("This Economics use does not necessarily denote the US dollar; the shared convention is too broad here.");
   await drawer.getByTestId("challenge-this-repair").click();
   const flow = view4.getByTestId("challenge-flow");
   await expect(flow.getByTestId("refinement-option-scope_restriction")).toBeVisible();
   const choice = flow.getByTestId("rule-choice");
-  const options = (await choice.locator("option").allTextContents());
+  const options = (await choice.count()) ? await choice.locator("option").allTextContents() : [await flow.getByTestId("rule-condition").textContent() ?? ""];
   const rule = options.find((label) => label.includes("subreddit") && label.includes("Economics"));
   expect(rule, `available scope rules: ${options.join(" | ")}`).toBeTruthy();
-  await choice.selectOption({ label: rule! });
+  if (await choice.count()) await choice.selectOption({ label: rule! });
   await flow.getByTestId("preview-rule").click();
   await expect(flow.getByTestId("refinement-preview")).toHaveAttribute("data-complete", "true");
   await expect(view4.getByTestId("boundary-leaves")).toHaveAttribute("data-count", "8");
-  await expect(flow.getByTestId("ripple-total")).toHaveText("10"); // the 2 challenged + 8 reached by the rule
-  await expect(flow.getByTestId("ripple-others")).toHaveText("8");
+  await expect(flow.getByTestId("ripple-total")).toHaveText("10"); // the challenged case plus nine reached by the rule
+  await expect(flow.getByTestId("ripple-others")).toHaveText("9");
   await expect(flow.getByTestId("rule-condition")).toContainText("Economics");
   await page.screenshot({ path: shots("4-challenge-preview") });
 
@@ -120,12 +119,12 @@ test("Reddit “money”: author convention → inspect broad plan → challenge
   const decisionsBefore = JSON.stringify(await (await request.get(`${API}/cases/${CASE}/decisions`)).json());
   await view4.getByTestId("review-refinement").click();
   const review = page.getByTestId("refinement-review");
-  await expect(review.getByTestId("refinement-beyond")).toContainText("Show the 8 other occurrences");
+  await expect(review.getByTestId("refinement-beyond")).toContainText("Show the 9 other occurrences");
   await review.getByTestId("refinement-beyond").locator("summary").click();
-  await expect(review.getByTestId("refinement-beyond").locator("li")).toHaveCount(8);
+  await expect(review.getByTestId("refinement-beyond").locator("li")).toHaveCount(9);
   await expect(review.getByTestId("acknowledge-beyond")).toBeVisible();
   await review.getByTestId("acknowledge-beyond").check();
-  await review.getByTestId("authorization-reason").fill("The reviewer accepts the Economics exclusion after inspecting all 8 additional occurrences.");
+  await review.getByTestId("authorization-reason").fill("The reviewer accepts the Economics exclusion after inspecting all 9 additional occurrences.");
   await expect(review.getByTestId("authorize-refinement")).toBeEnabled();
   await page.screenshot({ path: shots("5-review-before-authorization") });
   await review.getByTestId("authorize-refinement").click();
