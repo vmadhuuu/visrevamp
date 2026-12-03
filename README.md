@@ -44,6 +44,8 @@ the main interface. A canonical mixed-decision example:
 http://127.0.0.1:5173/?region=synthetic-boundary-teaching-region&boundary=synthetic-boundary-teaching-boundary
 ```
 
+For a reproducible text-annotation walkthrough of one correction and bounded propagation, see the [Reddit “he” system demo](docs/reference-planner/reddit-he-demo.md) and its focused Playwright replay.
+
 View 3's **Enquiry Lens** places the selected mention and its row context above two possible entity
 interpretations. Its evidence fork shows the checks that distinguish them: agreement, explicit
 contradiction, or unknown. Selecting a finding reveals the exact properties, source, identifiers,
